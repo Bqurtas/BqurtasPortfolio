@@ -1,0 +1,138 @@
+/* Design Room — the twelve tabs at the TOP of the gallery, at every width.
+   Owner (2026-11-28): the portfolio is a room of its own now, so its tabs belong at the
+   top, not at the side — visible, clear, neat, balanced and beautiful.
+   main.js keeps the head in flow everywhere (.work-head-flow): the room's heading on top,
+   the tabs under it; on scroll the heading slides away and the tabs stay pinned while
+   the gallery passes UNDER them, on the sheet's own paper, so every name stays legible.
+   · laptops: one row of twelve, a disc with its name under it; the discs are evenly
+     spaced and the first and last sit flush with the gallery's edges.
+   · tablets: two rows of six with their names; phones: two rows of six discs (the names
+     stay off there, as approved on 2026-11-21).
+   · flat: tinted discs, the open one in ink, no ring and no shadow.
+   · film.css reaches five ids on these elements; these rules use six. */
+
+/* ── every width ── */
+/* one edge for the head and the gallery under it (laptops widen it below) */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow {
+  --pf-pad: clamp(16px, 3vw, 28px);
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-vp > .work-reel {
+  padding-left: var(--pf-pad) !important;
+  padding-right: var(--pf-pad) !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
+  --pf-cols: 6;
+  --pf-disc-fill: color-mix(in srgb, var(--ink) 7%, var(--bq-paper-sheet, #f3f3f3));
+  --pf-disc-hover: color-mix(in srgb, var(--ink) 13%, var(--bq-paper-sheet, #f3f3f3));
+  --pf-label-ink: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet, #f3f3f3));
+  bottom: auto !important;
+  width: 100% !important;
+  align-items: stretch !important;
+  padding-left: var(--pf-pad) !important;
+  padding-right: var(--pf-pad) !important;
+  background: var(--bq-paper-sheet, #f3f3f3) !important;
+  pointer-events: auto !important;
+}
+
+/* a little paper above the discs once the heading has slid away (the head stops 6px
+   short of the card's top) */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs-wrap {
+  padding: 8px 0 0 !important;
+}
+
+/* equal columns, widened on each side by half a column less half a disc, so the first and
+   the last disc line up with the edges of the gallery under them. Where the edge is too
+   narrow for the longest name (about 7.3em of mono capitals) to keep 14px from the card's
+   side, the row widens less: on tablets the end discs then sit a few px inside the line. */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
+  width: auto !important;
+  margin: 0 calc(-1 * max(0px, ((100% - var(--wk-disc)) / (var(--pf-cols) - 1) - var(--wk-disc)) / 2 + min(0px, (var(--pf-pad) - (7.3 * var(--wk-label) - var(--wk-disc)) / 2 - 14px) * var(--pf-cols) / (var(--pf-cols) - 1)))) !important;
+  grid-template-columns: repeat(var(--pf-cols), minmax(0, 1fr)) !important;
+  column-gap: 0 !important;
+  row-gap: clamp(12px, 2.2vw, 18px) !important;
+}
+
+/* the disc: a flat tint of ink on the paper; the open tab is ink with a paper icon */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab > i {
+  background: var(--pf-disc-fill) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover > i {
+  background: var(--pf-disc-hover) !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active > i {
+  background: var(--ink) !important;
+  color: var(--bq-paper-sheet, #f3f3f3) !important;
+  box-shadow: none !important;
+}
+
+/* keyboard focus rings the disc, not the whole column */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:focus-visible {
+  outline: none !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:focus-visible > i {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 3px !important;
+}
+
+/* the names: legible grey on paper, ink when pointed at or open. They no longer step back
+   while the gallery scrolls (film.css), because the work now passes under the paper. */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label {
+  opacity: 1 !important;
+  color: var(--pf-label-ink) !important;
+  transition: color .25s ease !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover .tab-label {
+  color: var(--ink) !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label {
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+}
+
+/* ── laptops: one row of twelve ── */
+@media (min-width: 1025px) {
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow {
+    --pf-pad: clamp(28px, 2.5vw, 44px);
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
+    --pf-cols: 12;
+    --wk-disc: clamp(42px, 3.15vw, 54px);
+    --wk-icon: clamp(15px, 1.1vw, 19px);
+    --wk-label: clamp(10.5px, .78vw, 12.5px);
+    gap: clamp(12px, 1.3vw, 22px) !important;
+    padding: clamp(22px, 2.3vw, 36px) var(--pf-pad) 16px !important;
+  }
+  /* the heading reads on one line above the row when there is room */
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head > .section-head .section-title {
+    font-size: clamp(36px, 4.4vw, 56px) !important;
+    line-height: 1.06 !important;
+    max-width: none !important;
+    margin: 4px 0 0 !important;
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs-wrap {
+    padding-top: 10px !important;
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab {
+    gap: 9px !important;
+  }
+}
+
+/* ── the pictures follow the tabs closely (owner, 2026-11-28 23:50: "when we scroll, the
+   pictures need not be far from the tabs"): the "All Work" header under the tabs keeps its
+   words but gives up its air, so the first row of works sits right under the tabs ── */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header {
+  margin: 0 0 12px !important;
+  padding: 8px 0 0 !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-title {
+  font-size: clamp(22px, 1.1vw + 14px, 30px) !important;
+  line-height: 1.1 !important;
+  margin: 0 0 4px !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-desc {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}

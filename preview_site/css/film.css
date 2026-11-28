@@ -494,14 +494,15 @@
    the film's faces go where the film used them: headlines, the hero, the
    archive and the film layer's labels. */
 :root[data-film] body #design#design#design#design .film-hero :is(.hero-edition, .hero-edition *, .hero-kicker),
-:root[data-film] body #design#design .film-archive :is(.film-archive-sum, .film-archive-link, .section-num, .section-num *) {
+:root[data-film] body #portfolio#portfolio .film-archive :is(.film-archive-sum, .film-archive-link, .section-num, .section-num *) {
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
 }
-:root[data-film] body #design#design .film-archive .film-bar-name {
+:root[data-film] body #portfolio#portfolio .film-archive .film-bar-name {
   font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
 }
 :root[data-film] body #design#design#design#design#design :is(.section-title, .recent-heading h2),
-:root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title {
+:root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title,
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio :is(.section-title, .recent-heading h2):where(.section.work, .section.work *, .film-archive, .film-archive *) {
   font-family: 'Fraunces', 'Noto Naskh Arabic', 'Noto Kufi Arabic', Georgia, serif !important;
   font-weight: 400 !important;
   letter-spacing: -.026em !important;
@@ -515,7 +516,8 @@
 :root[data-film] body #design#design#design#design#design :is(.section-title, .recent-heading h2) em,
 :root[data-film] body #design#design#design#design#design :is(.section-title, .recent-heading h2) em *,
 :root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title em,
-:root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title em * {
+:root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title em *,
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio :is(.section-title, .recent-heading h2) em:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   font-family: inherit !important;
   font-style: italic !important;
   font-weight: 400 !important;
@@ -566,13 +568,13 @@
   to { opacity: 1; transform: none; }
 }
 
-:root[data-film] body #design#design .tabs .tab-label {
+:root[data-film] body #portfolio#portfolio .tabs .tab-label {
   white-space: nowrap !important;
   overflow-wrap: normal !important;
   word-break: keep-all !important;
 }
 @media (max-width: 560px) {
-  :root[data-film] body #design#design .tabs .tab-label {
+  :root[data-film] body #portfolio#portfolio .tabs .tab-label {
     font-size: clamp(7px, 2vw, 8.5px) !important;
     letter-spacing: 0 !important;
     max-width: none !important;
@@ -922,7 +924,7 @@
   transition-delay: calc(900ms + var(--i, 0) * 55ms);
 }
 :root[dir="rtl"][data-film] .film-bar-dot { left: auto; right: calc(var(--v, 0) * 100%); transform: translate(50%, -50%) scale(0); }
-:root[data-film] body #design#design .film-bar-num {
+:root[data-film] body #portfolio#portfolio .film-bar-num {
   font-family: 'Fraunces', serif !important;
   font-weight: 300;
   font-size: 1.25em;
@@ -938,7 +940,7 @@
   justify-content: space-between;
   gap: 16px;
 }
-:root[data-film] body #design#design .film-archive-total {
+:root[data-film] body #portfolio#portfolio .film-archive-total {
   font-family: 'Fraunces', serif !important;
   font-weight: 300;
   font-size: clamp(44px, 7.4vh, 96px);
@@ -958,16 +960,16 @@
 }
 /* balanced: label, title and count centred above, the chart centred, the total and the
    archive link centred below — the same composition on every screen */
-:root[data-film] body #design#design .film-archive-head {
+:root[data-film] body #portfolio#portfolio .film-archive-head {
   justify-self: center;
   text-align: center !important;
   max-width: 920px;
 }
-:root[data-film] body #design#design .film-archive-head .section-num {
+:root[data-film] body #portfolio#portfolio .film-archive-head .section-num {
   display: inline-flex !important;
   justify-content: center;
 }
-:root[data-film] body #design#design .film-archive-foot {
+:root[data-film] body #portfolio#portfolio .film-archive-foot {
   justify-content: center;
   align-items: baseline;
   gap: clamp(16px, 3vw, 36px);
@@ -1114,8 +1116,8 @@
   :root[data-film] .film-rise .film-ch { transform: none !important; transition: none !important; }
   :root[data-film] .film-pop .tab { opacity: 1 !important; animation: none !important; }
   :root[data-film] .film-wall { display: none !important; }
-  :root[data-film] .film-bar-fill { transform: none !important; transition: none !important; }
-  :root[data-film] .film-bar-dot { transform: translate(-50%, -50%) !important; transition: none !important; }
+  :root[data-film] .film-archive:not([data-scene]) .film-bar-fill { transform: none !important; transition: none !important; }
+  :root[data-film] .film-archive:not([data-scene]) .film-bar-dot { transform: translate(-50%, -50%) !important; transition: none !important; }
   :root[data-film] #sites .site-shot.is-active,
   :root[data-film] .stats .stat-num[data-counted] { animation: none !important; }
   :root[data-film] .film-outro { transition: none !important; }
@@ -1314,6 +1316,10 @@
   animation: film-cta-line .6s var(--film-ease-out);
 }
 :root[data-film] body #design#design#design#design .film-hero .hero-cta:is(:hover, :focus-visible) :is(i, svg) { transform: translateY(3px) !important; }
+/* the hero's link opens the Design Room: its arrow points ahead (mirrored for RTL) and steps ahead */
+:root[data-film] body #design#design#design#design .film-hero .hero-cta:is(:hover, :focus-visible) .fa-arrow-right { transform: translateX(3px) !important; }
+:root[dir="rtl"][data-film] body #design#design#design#design .film-hero .hero-cta .fa-arrow-right { transform: scaleX(-1) !important; }
+:root[dir="rtl"][data-film] body #design#design#design#design .film-hero .hero-cta:is(:hover, :focus-visible) .fa-arrow-right { transform: scaleX(-1) translateX(3px) !important; }
 :root[data-film] body #design#design#design#design .film-hero .hero-cta:focus-visible { outline: 2px solid currentColor !important; outline-offset: 6px !important; }
 @keyframes film-cta-line { from { background-size: 0 1px; } to { background-size: 100% 1px; } }
 :root[dir="rtl"][data-film] body #design#design#design#design .film-hero .hero-cta { background-position: 100% calc(100% - 9px) !important; }
@@ -1586,7 +1592,7 @@
 
 /* ════════════════════════ A. THE DESIGN ROOM ════════════════════════ */
 
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
   --wk-disc: 40px;
   --wk-icon: 15px;
   --wk-label: clamp(8.5px, 2.67vw, 10.5px);
@@ -1594,20 +1600,20 @@
   --wk-disc-bg: #fff;
   --wk-disc-ring: 0 0 0 1px rgba(20, 20, 20, .07), 0 6px 14px -9px rgba(20, 20, 20, .34);
 }
-:root[data-film][data-theme="dark"] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll {
+:root[data-film][data-theme="dark"] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
   --wk-sheet: var(--bq-paper-sheet, #161616);
   --wk-disc-bg: rgba(255, 255, 255, .07);
   --wk-disc-ring: 0 0 0 1px rgba(255, 255, 255, .1), 0 8px 16px -10px rgba(0, 0, 0, .8);
 }
 
 /* ── the head (phones + tablets: JS adds .work-head-flow up to 1024 px) ── */
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
   gap: 14px !important;
   padding: 18px 16px 14px !important;
   background: transparent !important;   /* no band under the tab buttons: they float over the work */
   box-shadow: none !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head > .section-head .section-title {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head > .section-head .section-title {
   font-size: clamp(22px, 5.9vw, 34px) !important;
   line-height: 1.06 !important;
   margin: 6px 0 0 !important;
@@ -1615,13 +1621,13 @@
 }
 
 /* the grid: equal columns across the text column, each disc centred in its cell */
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs-wrap {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs-wrap {
   display: block !important;
   width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
   display: grid !important;
   grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
   column-gap: 0 !important;
@@ -1633,12 +1639,12 @@
   align-items: start !important;
   overflow: visible !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs-row {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs-row {
   display: contents !important;
 }
 
 /* the cell is the button (disc + label: one tap target); the icon is the disc */
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab {
   position: relative !important;
   box-sizing: border-box !important;
   width: auto !important;
@@ -1666,11 +1672,11 @@
   transform: none;
   -webkit-tap-highlight-color: transparent;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover {
   transform: none !important;
   background: transparent !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab > i {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab > i {
   display: grid !important;
   place-items: center !important;
   flex: none !important;
@@ -1686,20 +1692,20 @@
   line-height: 1 !important;
   transition: background-color .3s ease, color .3s ease, transform .45s var(--film-ease-out, ease) !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover > i {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover > i {
   transform: translateY(-2px) !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active > i {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active > i {
   background: var(--ink) !important;
   color: var(--wk-sheet) !important;
   box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .55) !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:focus-visible {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:focus-visible {
   outline: 2px solid var(--ink) !important;
   outline-offset: 2px !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label {
   position: static !important;
   inset: auto !important;
   display: block !important;
@@ -1732,16 +1738,16 @@
   word-break: normal !important;
   text-wrap: balance;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label {
   color: var(--ink) !important;
   font-weight: 600 !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label::before,
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label::after {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label::before,
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label::after {
   content: none !important;
 }
 /* Kurdish & Arabic labels keep their own script: no capitals, no tracking */
-:root[dir="rtl"][data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label {
+:root[dir="rtl"][data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label {
   font-family: 'Noto Kufi Arabic', system-ui, sans-serif !important;
   letter-spacing: 0 !important;
   font-size: calc(var(--wk-label) + 1px) !important;
@@ -1749,34 +1755,34 @@
 
 /* phones: the film's own grid — four across, three down */
 @media (max-width: 560px) {
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     row-gap: 10px !important;
   }
 }
 /* tablets: two rows of six, a touch larger */
 @media (min-width: 561px) {
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
     --wk-disc: 46px;
     --wk-icon: 16px;
     --wk-label: 10.5px;
   }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
     padding: 22px clamp(20px, 3vw, 34px) 16px !important;
   }
 }
 
 /* ── the rail (laptops: icon discs down the side, the label as a tooltip) ── */
 @media (min-width: 1025px) {
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
     --wk-disc: clamp(38px, 5.2vh, 50px);
     --wk-icon: clamp(13px, 1.8vh, 16px);
   }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs,
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs-row {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs,
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs-row {
     gap: clamp(8px, 1.3vh, 12px) !important;
   }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab {
     width: var(--wk-disc) !important;
     height: var(--wk-disc) !important;
     min-width: var(--wk-disc) !important;
@@ -1790,26 +1796,26 @@
     backdrop-filter: none !important;
     color: var(--ink) !important;
   }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab > i {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab > i {
     font-size: var(--wk-icon) !important;
   }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab.is-active {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab.is-active {
     background: var(--ink) !important;
     color: var(--wk-sheet) !important;
     box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .6) !important;
   }
   /* the tooltip sits beside its own disc (the top-bar nudge does not apply here) */
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs-row .tab .tab-label {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs-row .tab .tab-label {
     translate: none !important;
   }
 }
 
 /* ── "All Work": the film's Fraunces sub-head over a quiet line ── */
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work .tab-header {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header {
   margin: 0 0 clamp(16px, 2.4vw, 24px) !important;
   padding: clamp(18px, 3vw, 30px) 0 clamp(14px, 1.8vw, 18px) !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work .tab-header-title {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-title {
   font-family: 'Fraunces', 'Noto Naskh Arabic', 'Noto Kufi Arabic', Georgia, serif !important;
   font-weight: 400 !important;
   font-size: clamp(26px, 2.2vw + 16px, 46px) !important;
@@ -1817,7 +1823,7 @@
   line-height: 1.04 !important;
   margin: 0 0 10px !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work .tab-header-desc {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-desc {
   margin: 0 !important;
   max-width: 62ch !important;
   text-wrap: pretty;
@@ -1825,87 +1831,87 @@
 
 /* ════════════════════════ B. THE ARCHIVE ════════════════════════ */
 
-:root[data-film] body #design#design #archiveChart#archiveChart {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart {
   --arch-dot: clamp(18px, 2.5vh, 24px);
   --arch-ring: var(--bq-paper-sheet, #f3f3f3);
 }
 /* one padding only: the sheet already clears the dock, so the chart is never scaled */
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-mid {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-mid {
   inline-size: 100% !important;
   padding: 0 clamp(0px, 2vw, 24px) !important;
   gap: 0 !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-head {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-head {
   margin: 0 auto !important;
   max-width: 920px !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-head .section-num {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-head .section-num {
   margin: 0 0 clamp(8px, 1.4vh, 14px) !important;
 }
 /* the label's own icon, not a missing glyph */
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-head .section-num i.fa-solid {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-head .section-num i.fa-solid {
   font-family: 'Font Awesome 6 Free' !important;
   font-weight: 900 !important;
   font-style: normal !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart #archiveChartTitle {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle {
   margin: 0 auto !important;
   font-size: clamp(32px, 3vw + 12px, 64px) !important;
   text-wrap: balance;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-sum {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-sum {
   margin: clamp(10px, 1.6vh, 16px) 0 0 !important;
 }
 
 /* the bars: name · track · count — the thumbnail at the end of each bar never touches its count */
-:root[data-film] body #design#design #archiveChart#archiveChart .film-bars {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-bars {
   width: min(100%, 720px) !important;
   margin: clamp(22px, 4vh, 44px) auto 0 !important;
   gap: clamp(6px, 1.1vh, 11px) !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-bar {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-bar {
   grid-template-columns: minmax(0, 7.6em) minmax(0, 1fr) 2.6em !important;
   gap: clamp(10px, 1.4vw, 16px) !important;
   min-height: var(--arch-dot) !important;
   font-size: clamp(12px, .5vw + 7px, 14px) !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-bar-track {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-bar-track {
   margin-inline-end: calc(var(--arch-dot) / 2 + 2px) !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-bar-dot {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-bar-dot {
   width: var(--arch-dot) !important;
   height: var(--arch-dot) !important;
   box-shadow: 0 0 0 2px var(--arch-ring) !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-bar-num {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-bar-num {
   text-align: start !important;
 }
 
 /* the total and the way into the archive, centred under the chart */
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-foot {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-foot {
   margin: clamp(20px, 3.6vh, 40px) auto 0 !important;
   justify-content: center !important;
   align-items: baseline !important;
   gap: clamp(18px, 3vw, 36px) !important;
 }
-:root[data-film] body #design#design #archiveChart#archiveChart .film-archive-total {
+:root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-total {
   font-size: clamp(48px, 7.4vh, 96px) !important;
 }
 
 /* RTL + reduced motion: the thumbnail is centred on its own bar end */
 @media (prefers-reduced-motion: reduce) {
-  :root[dir="rtl"][data-film] body #design#design #archiveChart#archiveChart .film-bar-dot {
+  :root[dir="rtl"][data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-bar-dot {
     transform: translate(50%, -50%) !important;
   }
 }
 
 /* The open tab: an ink disc with its icon in the sheet's own white — flat, no shadow. */
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head .tab.is-active,
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head .tab.is-active > i {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head .tab.is-active,
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head .tab.is-active > i {
   color: var(--wk-sheet, var(--bg)) !important;
   box-shadow: none !important;
 }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head .tab.is-active > i::before {
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head .tab.is-active > i::before {
   color: var(--wk-sheet, var(--bg)) !important;
 }
 
@@ -2271,72 +2277,12 @@
 /* ── 9. THE FIVE ROOMS — the menu stays the site's own simple curtain (css/experience.css):
    one plain strip with the five room names. The film adds nothing here. ── */
 
-/* ═════ splash ═════ */
-/* ── 0. THE OPENING — the handwritten name alone, written on the theme's own paper
-   (light: ink on Paper; dark: paper on Ink); then the sheet opens like a window on
-   the hero's cut. Present only while html.film-splashing (set in the head, so the page
-   never flashes first); it removes itself even if the script never runs. ── */
-.film-splash { display: none; }
-:root.film-splashing .film-splash {
-  --fs-bg: #f3f3f3;
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: block;
-  overflow: hidden;
-  cursor: pointer;
-  animation: film-splash-failsafe .01s linear 6.5s forwards;
-}
-:root.film-splashing[data-theme="dark"] .film-splash { --fs-bg: #161616; }
-:root.film-splashing body { overflow: hidden; }
-/* the two shutters: they meet on the hero's cut (the script sets the exact line in px) */
-.film-splash > b {
-  position: absolute;
-  inset-inline: 0;
-  background: var(--fs-bg);
-  transition: transform .68s cubic-bezier(.76, 0, .24, 1);
-  will-change: transform;
-}
-.film-splash > b:nth-child(1) { inset-block: 0 auto; block-size: var(--film-splash-cut, var(--film-cut, 61.8%)); }
-.film-splash > b:nth-child(2) { inset-block: var(--film-splash-cut, var(--film-cut, 61.8%)) 0; }
-.film-splash.is-open > b:nth-child(1) { transform: translateY(-101%); }
-.film-splash.is-open > b:nth-child(2) { transform: translateY(101%); }
-/* the name: the official written clip, keyed frame by frame onto a canvas in the theme's
-   own ink (js/film-parts/splash) — ink on Paper in light, paper on Ink in dark */
-.film-splash-name {
-  position: absolute;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  inline-size: min(74vw, 640px);
-  aspect-ratio: 900 / 200;
-  transform: translate(-50%, -50%);
-  direction: ltr;
-  transition: opacity .28s ease;
-}
-:root[dir="rtl"] .film-splash-name { transform: translate(50%, -50%); }
-/* on phones the name fills the width, so the writing is felt (owner, 2026-11-23) */
-@media (max-width: 760px) { .film-splash-name { inline-size: 92vw; } }
-.film-splash-name > canvas {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  pointer-events: none;
-}
-.film-splash-name > video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; pointer-events: none; }
-.film-splash.is-open .film-splash-name { opacity: 0; }
-@keyframes film-splash-failsafe { to { visibility: hidden; pointer-events: none; } }
-/* the failsafe counts again from the first frame the opening can be seen (.is-seen, js/film.js),
-   so an opening that waited in a background tab is never hidden before anyone has seen it.
-   Without the script .is-seen never comes and the 6.5 s above still frees the page. */
-:root.film-splashing .film-splash.is-seen { animation-name: film-splash-failsafe-seen; }
-@keyframes film-splash-failsafe-seen { to { visibility: hidden; pointer-events: none; } }
-
 /* ═════ rooms ═════ */
 /* ── 11. THE ROOMS — every room opens on the same sheet and the same cut as the
    homepage: the title on paper, and under the cut an ink field carrying the
    room's number, its line and a large folio numeral. ─────────────────────── */
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet > .paper-scroll { position: relative !important; }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet > .paper-scroll::before {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll { position: relative !important; }
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll::before {
   content: "";
   position: absolute;
   inset: 61.8% 0 0 0;
@@ -2346,7 +2292,7 @@
   animation: film-room-cut .8s var(--film-ease-curtain) both;
 }
 @keyframes film-room-cut { from { transform: scaleY(1.62); } to { transform: none; } }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-inner {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-inner {
   position: absolute !important;
   inset: 0 !important;
   z-index: 1 !important;
@@ -2364,7 +2310,7 @@
   text-align: start !important;
   transform: none !important;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-title {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-title {
   grid-area: 1 / 1 / 2 / 3 !important;
   align-self: end !important;
   justify-self: start !important;
@@ -2376,7 +2322,7 @@
   text-align: start !important;
   text-wrap: balance;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-num {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-num {
   grid-area: 2 / 1 !important;
   display: block !important;
   margin: clamp(18px, 3.6vh, 36px) 0 0 !important;
@@ -2387,7 +2333,7 @@
   opacity: 1 !important;
   visibility: visible !important;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-sub {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-sub {
   grid-area: 3 / 1 !important;
   margin: clamp(8px, 1.4vh, 14px) 0 0 !important;
   max-inline-size: 32em !important;
@@ -2396,12 +2342,12 @@
   text-align: start !important;
   color: color-mix(in srgb, var(--bg) 88%, transparent) !important;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-inner > :is(a, .room-hero-link, .room-hero-meta, p ~ *):not(.room-hero-ghost) {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-inner > :is(a, .room-hero-link, .room-hero-meta, p ~ *):not(.room-hero-ghost) {
   grid-area: 4 / 1 !important;
   margin-block-start: clamp(10px, 1.8vh, 18px) !important;
   color: var(--bg) !important;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-ghost {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-ghost {
   grid-area: 2 / 2 / 6 / 3 !important;
   position: static !important;
   display: block !important;
@@ -2420,28 +2366,28 @@
   transform: none !important;
   inset: auto !important;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet :is(.room-hero-scroll, .room-hero-corner--bl) { display: none !important; }
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet :is(.room-hero-scroll, .room-hero-corner--bl) { display: none !important; }
 @media (max-width: 760px) {
-  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-title { font-size: clamp(44px, 14.5vw, 76px) !important; }
-  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet .room-hero-ghost { font-size: clamp(64px, 22vw, 104px) !important; }
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-title { font-size: clamp(44px, 14.5vw, 76px) !important; }
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-ghost { font-size: clamp(64px, 22vw, 104px) !important; }
 }
-@media (prefers-reduced-motion: reduce) { :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet > .paper-scroll::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll::before { animation: none; } }
 
 /* no stroke around the ink field: the sheet behind the scroller's 1 px border ring carries
    the same two tones as the cut (paper above, ink below), to the edge of the rounded card */
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet {
   background: linear-gradient(to bottom, var(--film-card) 0, var(--film-card) 61.8%, var(--film-field) 61.8%, var(--film-field) 100%) !important;
 }
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet > .paper-scroll { border-color: transparent !important; background-color: transparent !important; }
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll { border-color: transparent !important; background-color: transparent !important; }
 /* …and the sheet is the rounded card on all four corners */
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) > .room-hero.paper-sheet {
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet {
   border-radius: var(--bq-deck-radius, 28px) !important;
 }
 
 /* ═════ route ═════ */
-/* ── 12. THE ROOM SWITCH — a new room opens like the window: the splash's two shutters,
-   closed over the page the instant the room changes, parting on the new room's cut.
-   Light: Paper shutters; dark: Ink (the same as the opening). ── */
+/* ── 12. THE ROOM SWITCH — a new room opens like a window: two shutters, closed over
+   the page the instant the room changes, parting on the new room's cut.
+   Light: Paper shutters; dark: Ink. (The homepage has no opening of its own.) ── */
 .film-window {
   --fw-bg: #f3f3f3;
   position: fixed;
@@ -2486,9 +2432,9 @@
 /* ═════ work-head ═════ */
 /* The tab buttons have no band beneath them. While the gallery slides under them (phones and
    tablets) their labels step back, so only the round buttons float over the work. */
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label { transition: opacity .25s ease !important; }
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet.film-work-under > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
-:root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet.film-work-under > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label { opacity: 0 !important; }
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label { transition: opacity .25s ease !important; }
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet.film-work-under > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
+:root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet.film-work-under > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label { opacity: 0 !important; }
 
 /* The hero's written name is keyed onto its canvas (js/film.js keyLogo): it needs no blend
    mode, filter or backing colour, so no box can show around it on any browser. */
@@ -2499,24 +2445,20 @@
   filter: none !important;
 }
 
-/* while the opening covers the page the hero's still portrait waits unseen, so the window
-   opens straight onto the pen drawing it (no flash of the finished picture) */
-:root.film-splashing #design > .hero #heroPortrait > img { opacity: 0 !important; }
-
 /* phones: two even rows of six round buttons — no labels there (the heading under them names
    the open tab), so the buttons can be large, clear and evenly spaced */
 @media (max-width: 560px) {
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet,
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head { --wk-disc: clamp(40px, 12.6vw, 54px); --wk-icon: clamp(15px, 4.6vw, 19px); }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet,
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head { --wk-disc: clamp(40px, 12.6vw, 54px); --wk-icon: clamp(15px, 4.6vw, 19px); }
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tabs {
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     row-gap: clamp(10px, 3.2vw, 16px) !important;
     justify-items: center !important;
   }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab { gap: 0 !important; padding: 0 !important; }
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label,
-  :root[data-film] body #design#design#design#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label { display: none !important; }
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab { gap: 0 !important; padding: 0 !important; }
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active .tab-label,
+  :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label { display: none !important; }
 }
 
 /* ═════ menu-cards ═════ */
@@ -2552,15 +2494,15 @@
   opacity: 0;
   transition: transform .62s cubic-bezier(.16, 1, .3, 1), opacity .22s ease;
 }
-.film-menu-stage.is-on[data-room="design"] .film-mc[data-room="design"] > *,
+.film-menu-stage.is-on[data-room="portfolio"] .film-mc[data-room="portfolio"] > *,
 .film-menu-stage.is-on[data-room="blog"] .film-mc[data-room="blog"] > *,
 .film-menu-stage.is-on[data-room="bio"] .film-mc[data-room="bio"] > *,
 .film-menu-stage.is-on[data-room="contact"] .film-mc[data-room="contact"] > *,
 .film-menu-stage.is-on[data-room="behance"] .film-mc[data-room="behance"] > * { opacity: 1; }
 html body .film-menu-stage .mono { font-family: 'JetBrains Mono', ui-monospace, monospace !important; text-transform: uppercase; }
 
-/* 1 · Design — a hand of three works, dealt like cards */
-.film-mc[data-room="design"] > img {
+/* 1 · The Design Room — a hand of three works, dealt like cards */
+.film-mc[data-room="portfolio"] > img {
   left: 50%;
   bottom: 16px;
   width: 88px;
@@ -2572,9 +2514,9 @@ html body .film-menu-stage .mono { font-family: 'JetBrains Mono', ui-monospace, 
   transform-origin: 50% 130%;
   transform: translateY(26px);
 }
-.film-menu-stage.is-on[data-room="design"] .film-mc[data-room="design"] > img:nth-child(1) { transform: rotate(-17deg); transition-delay: .02s; }
-.film-menu-stage.is-on[data-room="design"] .film-mc[data-room="design"] > img:nth-child(2) { transform: translateY(-6px); transition-delay: .08s; z-index: 1; }
-.film-menu-stage.is-on[data-room="design"] .film-mc[data-room="design"] > img:nth-child(3) { transform: rotate(17deg); transition-delay: .14s; }
+.film-menu-stage.is-on[data-room="portfolio"] .film-mc[data-room="portfolio"] > img:nth-child(1) { transform: rotate(-17deg); transition-delay: .02s; }
+.film-menu-stage.is-on[data-room="portfolio"] .film-mc[data-room="portfolio"] > img:nth-child(2) { transform: translateY(-6px); transition-delay: .08s; z-index: 1; }
+.film-menu-stage.is-on[data-room="portfolio"] .film-mc[data-room="portfolio"] > img:nth-child(3) { transform: rotate(17deg); transition-delay: .14s; }
 
 /* 2 · The Journal — a page that drops in, and its number punched in the corner */
 .film-mc-page {
@@ -2709,8 +2651,8 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .film-mc > * { transition: opacity .2s ease !important; transform: none !important; }
-  .film-menu-stage.is-on[data-room="design"] .film-mc[data-room="design"] > img:nth-child(1) { transform: rotate(-17deg) !important; }
-  .film-menu-stage.is-on[data-room="design"] .film-mc[data-room="design"] > img:nth-child(3) { transform: rotate(17deg) !important; }
+  .film-menu-stage.is-on[data-room="portfolio"] .film-mc[data-room="portfolio"] > img:nth-child(1) { transform: rotate(-17deg) !important; }
+  .film-menu-stage.is-on[data-room="portfolio"] .film-mc[data-room="portfolio"] > img:nth-child(3) { transform: rotate(17deg) !important; }
 }
 
 /* ═════ sites-beside ═════ */
@@ -2748,12 +2690,18 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
 /* Steady while scrolling (owner, 2026-11-22): nothing on a sheet moves because the page is
    being scrolled. The archive's bars and numbers stand complete (its wall of work keeps its
    arrival). The evidence sheet plays its entrance once (owner, 2026-11-22: the numbers, the
-   text and the line must move), then settles: no transition is left to replay. */
-:root[data-film] .film-bar-fill { transform: scaleX(1) !important; transition: none !important; }
-:root[data-film] .film-bar-dot { transform: translate(-50%, -50%) scale(1) !important; transition: none !important; }
-:root[dir="rtl"][data-film] .film-bar-dot { transform: translate(50%, -50%) scale(1) !important; }
-:root[data-film] .film-evidence.is-settled :is(.film-ev-viz > *, .film-ev-rule::before, .film-ev-rule > i, .film-ev-rule > b, .film-ev-line > li) { transition: none !important; }
+   text and the line must move), then settles: no transition is left to replay.
+   Retired for a card that carries a scroll scene (data-scene; owner, 2026-11-28: the scroll
+   happens inside the cards): its renderer writes the bars, the numbers and the line from the
+   scroll, so the locks stop at it. It keeps no transition either, because scroll state never
+   runs through CSS (js/film.js shows such a card settled at once, without its entrance). */
+:root[data-film] .film-archive:not([data-scene]) .film-bar-fill { transform: scaleX(1) !important; transition: none !important; }
+:root[data-film] .film-archive:not([data-scene]) .film-bar-dot { transform: translate(-50%, -50%) scale(1) !important; transition: none !important; }
+:root[dir="rtl"][data-film] .film-archive:not([data-scene]) .film-bar-dot { transform: translate(50%, -50%) scale(1) !important; }
+:root[data-film] .film-evidence.is-settled :is(.film-ev-viz > *, .film-ev-rule > i, .film-ev-rule > b, .film-ev-line > li),
+:root[data-film] .film-evidence.is-settled .film-ev-rule::before { transition: none !important; }
 :root[data-film] .film-evidence.is-settled .film-ev-pill { transition: background-color .25s ease, color .25s ease !important; }
+:root[data-film] .film-archive[data-scene] :is(.film-bar-fill, .film-bar-dot, .film-wall, .film-wall > div) { transition: none !important; animation: none !important; }
 
 /* ═════ recent-plates ═════ */
 /* RECENT WORK — the film's S03, rebuilt (owner, 2026-11-22: "not beautiful, balanced or tidy").

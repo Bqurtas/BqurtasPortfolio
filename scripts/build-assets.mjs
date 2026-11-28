@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { minify } from 'terser';
@@ -42,6 +42,31 @@ const cssBundles = [
   ['css/hero-work-trail.css', 'css/hero-work-trail.min.css'],
   ['css/film.css', 'css/film.min.css']
 ];
+
+/* Scene cards (rooms in scroll): one common chunk, loaded first, and one chunk
+   per room, each the concatenation of classic IIFE sources in this order.
+   main.js loads them lazily from index.html's data-scene-common and
+   data-scene-src attributes, which the fingerprint pass below versions like
+   any other quoted script path. A source that is not written yet is skipped,
+   and an empty chunk is still written, so those references always resolve. */
+const sceneSources = (names) => names.map((name) => `js/scenes/${name}.js`);
+export const sceneScriptBundles = [
+  ['js/scene-common.min.js', ['js/works.js', ...sceneSources(['dock', 'loupe', 'reveal', 'living-type', 'odometer', 'tilt'])]],
+  /* The home, in its cards' order: From pencil to Illustrator first. */
+  ['js/scene-home.min.js', sceneSources([
+    'ai-build', 'xray', 'statement-live', 'books-rows', 'flight', 'book-flip', 'orbit', 'picture-list',
+    'years', 'figures', 'clients-plate', 'halftone', 'ink-talk', 'signature'
+  ])],
+  ['js/scene-portfolio.min.js', sceneSources([
+    'dots', 'zoom', 'archive-index', 'split', 'books-strip', 'posters-liquid', 'cinema', 'before-after', 'wall'
+  ])],
+  ['js/scene-bio.min.js', sceneSources(['timeline', 'bars', 'certificates'])],
+  ['js/scene-contact.min.js', sceneSources(['ink-drops', 'hewler', 'sign'])],
+  ['js/scene-rooms.min.js', sceneSources(['journal-rows'])]
+];
+/* All scene CSS ships in one sheet: the shared frame, the engine, then every
+   scene's own file in alphabetical order. */
+export const sceneStyleBundle = ['css/scenes', ['_base.css', '_engine.css'], 'css/scenes.min.css'];
 
 /* Match only quoted, first-party script and stylesheet references. This covers
    HTML attributes as well as the few lazy-loader strings in index.html, without
@@ -179,6 +204,69 @@ async function compileStylesheets() {
   }
 }
 
+async function readPresentSources(files, root) {
+  const sources = [];
+  for (const file of files) {
+    try {
+      sources.push({ file, code: await readFile(path.join(root, file), 'utf8') });
+    } catch (error) {
+      if (error?.code !== 'ENOENT') throw error;
+    }
+  }
+  return sources.filter(({ code }) => code.trim());
+}
+
+const sceneTerser = { module: false, ecma: 2020, compress: { passes: 2 }, mangle: true, format: { comments: false } };
+
+/* One scene chunk: its present sources in order, minified as one classic script.
+   A chunk with no source yet is the empty string. A source that does not parse
+   fails the build under its own name rather than the joined chunk's. */
+export async function bundleSceneScripts(files, root = siteRoot) {
+  const sources = await readPresentSources(files, root);
+  if (!sources.length) return '';
+  try {
+    // Each source ends its own statement, so a leading ( can never call the one before.
+    return (await minify(sources.map(({ code }) => code).join('\n;\n'), sceneTerser)).code || '';
+  } catch (error) {
+    for (const { file, code } of sources) {
+      try { await minify(code, sceneTerser); }
+      catch (cause) { throw new Error(`${file}: ${cause.message}`, { cause }); }
+    }
+    throw error;
+  }
+}
+
+/* The scene sheet: the leading files first, then the folder's other CSS files
+   alphabetically, minified with the cascade order kept. */
+export async function bundleSceneStyles(root = siteRoot) {
+  const [folder, leading] = sceneStyleBundle;
+  let names = [];
+  try {
+    names = (await readdir(path.join(root, folder))).filter((name) => name.endsWith('.css'));
+  } catch (error) {
+    if (error?.code !== 'ENOENT') throw error;
+  }
+  const ordered = [
+    ...leading.filter((name) => names.includes(name)),
+    ...names.filter((name) => !leading.includes(name)).sort()
+  ];
+  const sources = await readPresentSources(ordered.map((name) => `${folder}/${name}`), root);
+  if (!sources.length) return '';
+  return minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '';
+}
+
+async function compileScenes() {
+  for (const [output, files] of sceneScriptBundles) {
+    if (await writeIfChanged(path.join(siteRoot, output), `${await bundleSceneScripts(files)}\n`)) {
+      console.log(`scene sources -> ${output}`);
+    }
+  }
+  const output = sceneStyleBundle[2];
+  if (await writeIfChanged(path.join(siteRoot, output), `${await bundleSceneStyles()}\n`)) {
+    console.log(`css/scenes/*.css -> ${output}`);
+  }
+}
+
 export function useMinifiedStylesheets(source) {
   /* Keep authored files for editing, but never put comments/whitespace from
      the large overlays on the render-blocking production path. Only replace
@@ -200,6 +288,8 @@ export async function buildAssets() {
   await writeIfChanged(path.join(siteRoot, 'js/analytics.js'), archive.analyticsClient);
   await compileJavaScript();
   await compileStylesheets();
+  // Before index.html: its scene chunk references must exist to be fingerprinted.
+  await compileScenes();
   if ((await generateIconStyles(projectRoot)).changed) console.log('Font Awesome -> used icon styles');
 
   /* A previous response can remain cached under a query-only fingerprint

@@ -387,8 +387,14 @@ test('every distinct gallery image and film appears exactly once, under its own 
   const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   const homepage = urls.find(block => /<loc>https:\/\/bqurtas\.com<\/loc>/.test(block));
   assert.ok(homepage);
-  const heroSource = html.match(/id="heroPortrait"[^>]*>\s*<img[^>]*src="([^"]+)"/)[1];
-  assert.ok(homepage.includes(`<image:loc>https://bqurtas.com/${heroSource}</image:loc>`), 'the displayed hero artwork is discoverable under its exact fingerprinted URL');
+  // The home lists exactly the portraits its cards render (the X-ray and the note show his sketch),
+  // each under its exact fingerprinted URL.
+  const shown = [...html.matchAll(/<img\b[^>]*\bsrc="(assets\/(?:portrait|avatar|hero-sketch)\.webp(?:\?v=[A-Za-z0-9._-]+)?)"/g)].map((m) => m[1]);
+  assert.ok(shown.some((src) => src.startsWith('assets/hero-sketch.webp?v=')), 'the home shows his sketch');
+  for (const src of shown) {
+    assert.ok(homepage.includes(`<image:loc>https://bqurtas.com/${src}</image:loc>`), `the displayed ${src} is discoverable under its exact URL`);
+  }
+  assert.doesNotMatch(html, /id="heroPortrait"/);
   assert.doesNotMatch(homepage, /<lastmod>/, 'the homepage has no verified modification date');
   const locs = [];
   const mediaByPage = new Map();

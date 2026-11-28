@@ -598,7 +598,7 @@ Object.assign(window.I18N, {
     "d.teaser.title":"Designer av <em>trycksaker</em>, arbetat från Hewlêr sedan 2014.",
     "d.teaser.body":"Oberoende grafisk designer baserad i Erbil, Kurdistanregionen — över ett decennium av frilansarbete inom varumärke, editorial, affischer, reklam och tryck.",
     "d.teaser.link":"Läs hela biografin",
-    "st.designs":"Mönster",
+    "st.designs":"Designarbeten",
     "st.clients":"Kunder",
     "st.logos":"Logotyper",
     "st.books":"Böcker",
@@ -2903,6 +2903,15 @@ Object.assign(window.I18N, {
    dictionaries finish loading. */
 (function applyIdentityCopyAfterFullDictionaries() {
   var copy = window.BQ_IDENTITY_COPY || {};
+  Object.keys(copy).forEach(function (lang) {
+    window.I18N[lang] = Object.assign(window.I18N[lang] || {}, copy[lang]);
+  });
+})();
+
+/* Rooms in scroll — the Design Room and the scene cards keep their translations
+   after the full language dictionaries replace each table (i18n.js I18N_SCROLL). */
+(function applyScrollCopyAfterFullDictionaries() {
+  var copy = window.I18N_SCROLL || {};
   Object.keys(copy).forEach(function (lang) {
     window.I18N[lang] = Object.assign(window.I18N[lang] || {}, copy[lang]);
   });

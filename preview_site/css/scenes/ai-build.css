@@ -1,0 +1,972 @@
+/* ai-build — "From pencil to Illustrator" (catalogue Ai), the FIRST card of the site:
+   #aiBuild at the top of the home (js/scenes/ai-build.js).
+   Resting state (no renderer yet, and p = 0): the first screen, a centred title page. His
+   name in Liana is the page's h1, with his role on the same line (stacked on phones) and the
+   step under them; a white sheet lies under the head with its faint construction lines; the
+   pencil rests where the sketch begins; a small cue at the foot says what the scroll will do.
+   All of it is markup and this sheet, so the very first paint is already complete.
+   With the scroll the renderer writes CSSOM values only (a transform on the sheet and the
+   pencil, opacity / visibility / clip-path on the window, opacities, classes), never a
+   transition, so Reduce Motion takes nothing away. Ink and paper only. The sheet is white in
+   both themes (a sheet of paper, then Illustrator's artboard), so what is drawn on it is
+   always dark (--sx-ai-ink: the ink, or the dark paper in dark mode). The window is the
+   program's dark UI in both themes: ink mixed into paper in light mode, built up from the
+   dark paper in dark mode. Only the logo keeps its own colours (set by the renderer), and its
+   last frame is the untouched assets/logo.webp.
+   The site forces Noto Kufi on every element with !important, so every face here is set
+   on the element itself, with !important. */
+
+/* ---- the card's own greys and the window's measures ---- */
+:root[data-scenes] #design#design#design #aiBuild {
+  --sx-ai-sheet: #fff;
+  --sx-ai-ink: var(--ink);
+  --sx-ai-bar: color-mix(in srgb, var(--ink) 88%, var(--bq-paper-sheet));
+  --sx-ai-side: color-mix(in srgb, var(--ink) 80%, var(--bq-paper-sheet));
+  --sx-ai-panel: color-mix(in srgb, var(--ink) 74%, var(--bq-paper-sheet));
+  --sx-ai-row: color-mix(in srgb, var(--ink) 68%, var(--bq-paper-sheet));
+  --sx-ai-board: color-mix(in srgb, var(--ink) 62%, var(--bq-paper-sheet));
+  --sx-ai-rule: color-mix(in srgb, var(--ink) 94%, var(--bq-paper-sheet));
+  --sx-ai-on: color-mix(in srgb, var(--ink) 97%, var(--bq-paper-sheet));
+  --sx-ai-text: color-mix(in srgb, var(--bq-paper-sheet) 84%, var(--ink));
+  --sx-ai-soft: color-mix(in srgb, var(--bq-paper-sheet) 60%, var(--ink));
+  --sx-ai-head: color-mix(in srgb, var(--bq-paper-sheet) 95%, var(--ink));
+  --sx-ai-hi: var(--bq-paper-sheet);
+  --sx-ai-label: color-mix(in srgb, var(--ink) 52%, transparent);
+  --sx-ai-tools-w: 44px;
+  --sx-ai-panel-w: clamp(170px, 22%, 250px);
+  --sx-ai-bar-h: 30px;
+  --sx-ai-tab-h: 26px;
+  --sx-ai-status-h: 22px;
+}
+
+/* dark: the sheet stays white and its drawing dark; the window stays the program's dark UI,
+   built up from the dark paper (the light theme's order of greys, darkest bar to lightest
+   pasteboard), with light text */
+:root[data-scenes][data-theme="dark"] #design#design#design #aiBuild {
+  --sx-ai-ink: var(--bq-paper-sheet);
+  --sx-ai-bar: color-mix(in srgb, var(--ink) 10%, var(--bq-paper-sheet));
+  --sx-ai-side: color-mix(in srgb, var(--ink) 16%, var(--bq-paper-sheet));
+  --sx-ai-panel: color-mix(in srgb, var(--ink) 20%, var(--bq-paper-sheet));
+  --sx-ai-row: color-mix(in srgb, var(--ink) 26%, var(--bq-paper-sheet));
+  --sx-ai-board: color-mix(in srgb, var(--ink) 32%, var(--bq-paper-sheet));
+  --sx-ai-rule: color-mix(in srgb, var(--ink) 4%, var(--bq-paper-sheet));
+  --sx-ai-on: color-mix(in srgb, var(--ink) 2%, var(--bq-paper-sheet));
+  --sx-ai-text: color-mix(in srgb, var(--ink) 84%, var(--bq-paper-sheet));
+  --sx-ai-soft: color-mix(in srgb, var(--ink) 60%, var(--bq-paper-sheet));
+  --sx-ai-head: color-mix(in srgb, var(--ink) 95%, var(--bq-paper-sheet));
+  --sx-ai-hi: var(--ink);
+}
+
+/* ---- the stage: a centred title page — the head on top, the desk under it, the cue at
+   its foot, all on one axis (as the next card's head and bust, and as on phones). It is a
+   width container, so the name is sized from the card (cqi), never from the window: the
+   deck's own growth above 1440 x 900 then scales it once, with the rest of the card ---- */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-stage {
+  container-type: inline-size !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  row-gap: 16px !important;
+  min-height: 260px !important;
+  /* The stage clips at its edges (_base.css, overflow: clip) and its top edge is the line top
+     of his name, but Liana's tall strokes (the B's stem, the k, the t) rise about .17em above
+     that line: they were cut flat (owner, 2026-11-29). The stage reaches 32 px higher into the
+     paper's own padding (38 px or more) and gives the same 32 px back as padding, so the name's
+     whole ink is inside it and nothing on the card moves. */
+  padding-top: 32px !important;
+  margin-top: -32px !important;
+}
+
+/* the head never reflows while the take plays: the step caption has a fixed box, so
+   neither its words nor its language change the desk under it */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-top {
+  position: relative !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: center !important;
+}
+
+/* his name and his role share one baseline; the name is sized from the card (6 % of the
+   stage's width: 78 px at 1440 x 900, 69 px at 1280 x 720), the role keeps the line's
+   quiet 24 px */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 {
+  flex: none !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.012em !important;
+  text-align: center !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > span {
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-weight: 400 !important;
+}
+
+/* his name in the brand's own handwriting, the clip "written by hand, one line" (owner,
+   2026-11-29: "always written, in the way of my brand logo; balanced in size, neither too big
+   nor too small"). The box takes the handwriting's own proportion (its ink, 831 x 150 in
+   assets/film/logo-draw.bin) at about a third of the card on a desk (425 px at 1440 x 900, a
+   little narrower than the sheet under it) and four fifths of a phone's card. ai-build.js
+   (writeTheName) writes it stroke by stroke into the canvas, again and again. The heading's
+   words stay in the page for readers and crawlers, transparent, set to the box's width.
+   Rest state (no script, the map not loaded, or the writer stopped): the written name as a
+   still in --ink, the same crop of the same map. */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name {
+  --sx-ai-name-w: clamp(240px, 36cqi, 560px);
+  position: relative !important;
+  display: block !important;
+  inline-size: var(--sx-ai-name-w) !important;
+  max-inline-size: 100% !important;
+  aspect-ratio: 831 / 150 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  font-family: 'Liana', 'Fraunces', serif !important;
+  font-size: calc(var(--sx-ai-name-w) * .15) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-transform: none !important;
+  white-space: nowrap !important;
+  -webkit-text-stroke: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  -webkit-mask: url("/assets/signature/written-by-hand-still.webp") center / 100% 100% no-repeat;
+  mask: url("/assets/signature/written-by-hand-still.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+/* the writer runs: the canvas carries the name, the still steps aside */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name.is-writing::before {
+  visibility: hidden;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-name > .sx-ai-ink {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  color: var(--ink) !important;
+  pointer-events: none !important;
+}
+
+/* the name stands alone on its line; under it his role in quiet spaced capitals, like the
+   line under a signature on a card (owner, 2026-11-29: the hero's type was not yet right) */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-dash {
+  display: none !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+  display: block !important;
+  margin: 14px 0 0 !important;
+  font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  line-height: 1.4 !important;
+  letter-spacing: .26em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--ink) 58%, transparent) !important;
+}
+
+/* mono labels: the step caption (under the name) and the scroll cue (at the foot) */
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  line-height: 1.5 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: var(--sx-ai-label) !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) * {
+  font-family: inherit !important;
+  font-style: normal !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-step {
+  flex: none !important;
+  width: 27em !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  text-align: center !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-step:not(.is-live) .sx-ai-step-live,
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-step.is-live .sx-ai-step-rest,
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-tool:not(.is-live) .sx-ai-tool-live,
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-tool.is-live .sx-ai-tool-rest {
+  display: none !important;
+}
+
+/* the cue lies in the desk (at its foot on desktop, right under the sheet on phones); the
+   desk reads left to right like the program, the cue in the page's own direction */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-cue {
+  position: absolute !important;
+  inset-block: auto 0 !important;
+  inset-inline: 0 !important;
+  z-index: 3 !important;
+  direction: ltr !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0 .6em !important;
+  max-width: 100% !important;
+  pointer-events: none !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-cue-arrow {
+  flex: none;
+  display: block;
+  width: 10px;
+  height: 16px;
+  max-width: none;
+  margin-inline-end: .2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-cue-dash {
+  color: color-mix(in srgb, var(--ink) 30%, transparent) !important;
+}
+
+/* ---- the desk: the sheet rests in its middle; the window opens over the whole of it.
+   Always left to right, like the program it shows. ---- */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-desk {
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  direction: ltr !important;
+  container-type: size;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--sx-ai-tools-w) minmax(0, 1fr) var(--sx-ai-panel-w);
+  grid-template-rows: var(--sx-ai-bar-h) var(--sx-ai-tab-h) minmax(0, 1fr) var(--sx-ai-status-h);
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sx-ai-text);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over),
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) * {
+  font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
+  font-style: normal !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) .sx-mono {
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+}
+
+/* desktop: the window stops short of the desk's sides (the page's back-to-top button sits in
+   the paper's lower corner); the pasteboard is wider than the artboard needs anyway */
+@media (min-width: 821px) {
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) {
+    inset: 0 48px;
+  }
+}
+
+/* closed until the renderer opens it round the sheet */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-win {
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  visibility: hidden;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-over {
+  z-index: 3;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) svg {
+  display: block;
+  max-width: none;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-bar {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--sx-ai-bar);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--sx-ai-on);
+  color: var(--sx-ai-text);
+  font-size: 9.5px;
+  font-weight: 500;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-tab {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+  padding: 0 0 0 8px;
+  overflow: hidden;
+  background: var(--sx-ai-side);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-doc {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 4px 4px 0 0;
+  background: var(--sx-ai-board);
+  color: var(--sx-ai-text);
+  font-size: 10.5px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-tools {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 0;
+  padding: 8px 0 0;
+  overflow: hidden;
+  border-right: 1px solid var(--sx-ai-rule);
+  background: var(--sx-ai-side);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 28px;
+  border-radius: 5px;
+  color: var(--sx-ai-text);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-ic.is-on {
+  background: var(--sx-ai-on);
+  color: var(--sx-ai-hi);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-fs {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-top: 8px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-fs svg {
+  width: 30px;
+  height: 30px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-fs-edge {
+  stroke: var(--sx-ai-soft);
+  stroke-width: 1;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-fs, .sx-ai-chip).is-empty :is(.sx-ai-fs-tile, .sx-ai-chip-tile) {
+  visibility: hidden;
+}
+
+/* the pasteboard round the artboard */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-canvas {
+  grid-column: 2;
+  grid-row: 3;
+  min-width: 0;
+  min-height: 0;
+  background: var(--sx-ai-board);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-panels {
+  grid-column: 3;
+  grid-row: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 10px 0;
+  overflow: hidden;
+  border-left: 1px solid var(--sx-ai-rule);
+  background: var(--sx-ai-panel);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-ph {
+  display: block;
+  margin: 0 0 6px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--sx-ai-rule);
+  color: var(--sx-ai-head);
+  font-weight: 600;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-prop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 22px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-prop > .sx-mono {
+  color: var(--sx-ai-soft);
+  font-size: 10px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-chip {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--sx-ai-soft);
+  color: color-mix(in srgb, var(--ink) 50%, var(--bq-paper-sheet));
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-chip svg {
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-slash {
+  fill: none;
+  stroke: currentColor;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-swatches .sx-ai-chip {
+  width: 22px;
+  height: 22px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-swatches .sx-ai-chip.is-on {
+  border: 2px solid var(--sx-ai-text);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 22px;
+  padding: 0 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-row svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  color: var(--sx-ai-soft);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-row--top {
+  background: var(--sx-ai-row);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-row--child {
+  padding-left: 22px;
+}
+
+/* a layer that does not exist yet takes no row: the new groups push in on top, as they do
+   in Illustrator (the panel sits in the absolute window, so nothing outside it moves) */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-row.is-off {
+  display: none;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-row--tpl.is-dim svg {
+  opacity: .3;
+}
+
+/* the window reads left to right in every language: each translated word is its own
+   isolate, so Sorani or Arabic between Latin brackets and digits keeps them in place */
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) [data-i18n] {
+  unicode-bidi: isolate !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-row, .sx-ai-status) > span {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-status {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--sx-ai-bar);
+  color: var(--sx-ai-soft);
+  font-size: 10.5px;
+}
+
+/* ---- the sheet: on the desk at rest (centred, a little under the desk's height), on the
+   artboard once the renderer has moved it there. White in both themes. ---- */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: min(60cqw, 88cqh);
+  height: min(60cqw, 88cqh);
+  margin: auto;
+  padding: 0;
+  background: var(--sx-ai-sheet);
+  transform-origin: 50% 50%;
+  container-type: size;
+  pointer-events: none;
+}
+
+:root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-ruling, .sx-ai-art) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* the construction lines: ascender, x-height and baseline of both words, and their slants */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-guides line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sx-ai-ink) 22%, transparent);
+  stroke-width: .9px;
+  vector-effect: non-scaling-stroke;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-guides .sx-ai-slant {
+  stroke: color-mix(in srgb, var(--sx-ai-ink) 15%, transparent);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-logo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the pencil rests with its point where the sketch begins (the first stroke of the B,
+   at 32.999 % / 28.086 % of the sheet), leaning back like a right hand's pencil. It is sized
+   from the sheet (30 % of its side, its point at the box's foot), so at rest it stays on the
+   sheet at every size; the renderer places its point with the same translate */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-pencil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 3.6cqw;
+  height: 30cqw;
+  max-width: none;
+  margin: 0;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  transform: translate(calc(32.999cqw - 50%), calc(28.086cqh - 100%)) rotate(31deg);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-pen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 20px;
+  height: 20px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+/* what the renderer draws exists only while it plays */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-stage:not(.is-live) :is(.sx-ai-art, .sx-ai-pen) {
+  display: none;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-toast {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  justify-self: center;
+  max-width: calc(100% - 24px);
+  margin: 0 0 16px !important;
+  padding: 10px 14px !important;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 6px;
+  background: var(--sx-ai-on);
+  color: var(--sx-ai-hi) !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  letter-spacing: .08em !important;
+  opacity: 0;
+}
+
+/* ---- the drawing: pencil sketch, pen paths, anchors, handles, selection ---- */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-sketch path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--sx-ai-ink) 80%, transparent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-paths path {
+  fill: none;
+  stroke: var(--sx-ai-ink);
+  stroke-linejoin: round;
+}
+
+/* once the tile is dark, the paths over it are drawn light, as a selection would show */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-art.is-filled .sx-ai-paths path {
+  stroke: #fff;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-anchors path {
+  fill: var(--sx-ai-sheet);
+  stroke: var(--sx-ai-ink);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-handles line {
+  stroke: var(--sx-ai-ink);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-handles circle {
+  fill: var(--sx-ai-ink);
+  stroke: none;
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-frame {
+  fill: none;
+  stroke: var(--sx-ai-ink);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-grip {
+  fill: var(--sx-ai-sheet);
+  stroke: var(--sx-ai-ink);
+}
+
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-pen path {
+  fill: var(--sx-ai-ink);
+  stroke: var(--sx-ai-sheet);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+/* the pencil: the sheet's ink and white, like the sketch it makes on the white sheet */
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-eraser { fill: color-mix(in srgb, var(--sx-ai-ink) 20%, #fff); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-ferrule { fill: color-mix(in srgb, var(--sx-ai-ink) 46%, #fff); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-ring { fill: none; stroke: color-mix(in srgb, var(--sx-ai-ink) 64%, #fff); stroke-width: 1.2; }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-body { fill: var(--sx-ai-ink); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-shine { fill: color-mix(in srgb, #fff 18%, transparent); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-edge { fill: color-mix(in srgb, #fff 8%, transparent); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-wood { fill: color-mix(in srgb, var(--sx-ai-ink) 10%, #fff); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-lead { fill: var(--sx-ai-ink); }
+
+/* ---- Sorani and Arabic: joined letters are never tracked or slanted; the role keeps the
+   line's quiet voice in a lighter ink instead of the Latin italic ---- */
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-h1 {
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-role {
+  font-style: normal !important;
+  font-size: .9em !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue, .sx-ai-toast) {
+  letter-spacing: 0 !important;
+}
+
+/* the step and the cue take their whole words from Noto Kufi, spaces included (the mono
+   face's .6em space set the words twice as far apart); the digits still come out */
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue),
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) * {
+  font-family: 'Noto Kufi Arabic', 'JetBrains Mono', sans-serif !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-cue {
+  direction: rtl !important;
+}
+
+/* ---- phones: the name over its role, the step under them; a smaller window without its
+   panels, centred on the desk; the sheet nearly as wide as the card ---- */
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-tools-w: 34px;
+    --sx-ai-panel-w: 0px;
+    --sx-ai-bar-h: 26px;
+    --sx-ai-tab-h: 22px;
+    --sx-ai-status-h: 20px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-top {
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    text-align: center !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 {
+    flex: none !important;
+    max-width: 100% !important;
+    font-size: 23px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+
+  /* his written name: four fifths of the card, never wider than 330 px (a tablet held upright) */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name {
+    --sx-ai-name-w: min(80cqi, 330px);
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-dash {
+    display: none !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-role {
+    display: block !important;
+    margin-top: 2px !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-role {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
+    font-size: 10px !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-step {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    text-align: center !important;
+  }
+
+  /* the first screen as one title page: the sheet rests a little above the desk's middle
+     (.42 of the air above it, the rest under its cue) and the cue sits right under it, so the
+     head, the sheet and its cue read together and the air above and below them balances. The
+     window still opens out of the sheet's own box (measure() reads it), centred on the desk.
+     The sheet leaves the cue its room on a short desk. */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-desk {
+    --sx-ai-s: min(96cqw, calc(100cqh - 96px));
+    --sx-ai-st: max(12px, calc((100cqh - var(--sx-ai-s) - 40px) * .42));
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-cue {
+    inset-block: calc(var(--sx-ai-st) + var(--sx-ai-s) + 18px) auto !important;
+    inset-inline: 0 !important;
+    justify-content: center !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) {
+    inset: 0;
+    height: min(100%, 136cqw);
+    margin: auto 0;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-win {
+    border-radius: 10px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-panels {
+    display: none;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-bar {
+    gap: 11px;
+    padding: 0 9px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-bar > span:nth-child(n + 6) {
+    display: none;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-mark {
+    width: 18px;
+    height: 18px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-tab {
+    padding-left: 6px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-doc {
+    height: 19px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-ic {
+    width: 26px;
+    height: 24px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-ic svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-fs,
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-fs svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-status {
+    gap: 12px;
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-sheet {
+    width: var(--sx-ai-s);
+    height: var(--sx-ai-s);
+    margin: var(--sx-ai-st) auto auto;
+  }
+
+  /* 40 % of the sheet's side here (the sheet is the card's width): at rest it reaches into
+     the desk's air above the sheet; while it writes the renderer stands it up toward the
+     right edge, so it never leaves the stage */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-pencil {
+    width: 4.8cqw;
+    height: 40cqw;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-toast {
+    margin-bottom: 12px !important;
+    padding: 8px 11px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Sorani and Arabic: the role in Kufi, no capitals or tracking (joined letters) */
+:root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.7 !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    margin-top: 8px !important;
+    font-size: 11px !important;
+    letter-spacing: .22em !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+  }
+}

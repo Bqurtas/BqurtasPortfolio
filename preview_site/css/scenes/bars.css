@@ -1,0 +1,53 @@
+/* bars — the Designer room's languages card (js/scenes/bars.js).
+   The card's own proficiency bars (.lang-bar > span, their widths written by the markup's
+   data-css) come back as the scene: each lies on the hairline under its row, 2px of ink
+   from the row's start edge to its level, and fills with the scroll in turn. Outside the
+   scene (html without data-scenes) they stay retired, as polish.css has them.
+   Resting state (no renderer, and p = 1): every bar full. The renderer writes only
+   --sx-fill (0..1) on each bar; no transition, so Reduce Motion takes nothing away. */
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-world-sheet[data-scene="bars"] .lang-item {
+  position: relative !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-world-sheet[data-scene="bars"] .lang-bar {
+  position: absolute !important;
+  inset-inline: 0 !important;
+  bottom: -1px !important;
+  display: block !important;
+  width: auto !important;
+  height: 2px !important;
+  block-size: 2px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-world-sheet[data-scene="bars"] .lang-bar > span {
+  display: block !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: var(--ink) !important;
+  transform: scaleX(var(--sx-fill, 1));
+  transform-origin: left center;
+  transition: none !important;
+}
+
+:root[data-scenes][dir="rtl"] #bio#bio#bio#bio#bio .bio-world-sheet[data-scene="bars"] .lang-bar > span {
+  transform-origin: right center;
+}
+
+/* The legacy reveal (style.css .reveal, on every .lang-item) would hide the rows at rest
+   and replay its blur over the scroll; in this card the scene is the only entrance. */
+:root[data-scenes] #bio [data-scene="bars"] .reveal,
+:root[data-scenes] #bio [data-scene="bars"] .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}

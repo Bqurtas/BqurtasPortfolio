@@ -1,0 +1,79 @@
+/* Scene: hewler (Q) — "Start a conversation" (.contact-reach-sheet), js/scenes/hewler.js.
+   One layer, made by the renderer: a box the size of the paper that clips (so nothing in it
+   can ever read as overflow when the deck fits the card), holding the stage the renderer
+   places in measure() in the paper the letter leaves free beside the details: the particle
+   canvas, and under the word the city's coordinates in the site's mono. It sits behind the
+   card's own copy (z -1 inside the paper's isolated stacking context, above the paper's own
+   colour), never takes the pointer (the renderer listens on the paper) and keeps zoom 1 so
+   its pixels are the paper's. Without the renderer the card is exactly today's card. */
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] > .paper-scroll > .sx-hewler {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  zoom: 1 !important;
+  transform: none !important;
+  pointer-events: none !important;
+  direction: ltr;
+}
+
+/* the stage: placed by the renderer (left, top, width, height) */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] .sx-hewler > .sx-hewler-stage {
+  position: absolute !important;
+  right: auto;
+  bottom: auto;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] .sx-hewler > .sx-hewler-stage[hidden] {
+  display: none !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] .sx-hewler-stage > .sx-hewler-ink {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] .sx-hewler-stage > .sx-hewler-coords {
+  position: absolute !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 0;
+  margin: 0 !important;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+}
+
+/* Sorani and Arabic read from the right: the word and its coordinates start there */
+:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] .sx-hewler-stage > .sx-hewler-coords {
+  left: auto !important;
+  right: 0 !important;
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="hewler"] .sx-hewler-stage > .sx-hewler-coords {
+    font-size: 9.5px !important;
+    letter-spacing: .16em !important;
+  }
+}

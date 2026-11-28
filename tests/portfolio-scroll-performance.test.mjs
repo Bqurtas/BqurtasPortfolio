@@ -65,7 +65,7 @@ function style() {
   };
 }
 
-for (const room of ['design', 'bio', 'blog', 'contact']) test(`${room} progress uses measured anchors without scroll-time geometry reads`, () => {
+for (const room of ['design', 'portfolio', 'bio', 'blog', 'contact']) test(`${room} progress uses measured anchors without scroll-time geometry reads`, () => {
   const animation = frames();
   const pin = 16, height = 800;
   const starts = [0, 1000, 3000, 4500];
@@ -107,7 +107,7 @@ for (const room of ['design', 'bio', 'blog', 'contact']) test(`${room} progress 
   assert.equal(styleReads, 1, 'style is read only when the deck is measured');
 });
 
-function workFixture({ scale = 1, viewportGate = false } = {}) {
+function workFixture({ scale = 1, viewportGate = false, lastCard = false } = {}) {
   const animation = frames();
   const scrollCalls = [];
   const reads = { track: 0, card: 0 };
@@ -124,14 +124,14 @@ function workFixture({ scale = 1, viewportGate = false } = {}) {
   if (viewportGate) vm.runInNewContext(moduleSource('viewportLayoutScheduler'), {
     window, setTimeout: setTimer, clearTimeout: clearTimer,
   });
-  const body = { dataset: { room: 'design' }, classList: classList() };
+  const body = { dataset: { room: 'portfolio' }, classList: classList() };
   const stage = { parentElement: body };
-  const design = { id: 'design', parentElement: stage, classList: classList() };
+  const design = { id: 'portfolio', parentElement: stage, classList: classList() };
   const reel = { style: style(), scrollHeight: 2600, contains: () => false };
   const viewport = { clientHeight: 600, querySelector: () => reel };
   const track = {
     dataset: {}, style: style(), parentElement: design, classList: classList(['paper-sheet', 'work']),
-    nextElementSibling: { style: style(), classList: classList(['paper-sheet']) },
+    nextElementSibling: lastCard ? null : { style: style(), classList: classList(['paper-sheet']) },
     getBoundingClientRect() { reads.track++; return { top: documentTop - window.scrollY + visualShift }; },
     closest: () => design
   };
@@ -145,7 +145,7 @@ function workFixture({ scale = 1, viewportGate = false } = {}) {
   const document = {
     ...eventTarget(), body, documentElement: { classList: classList(), scrollHeight: 10000, clientHeight: 632 },
     querySelector: selector => selector.includes('.section.work') ? track : null,
-    getElementById: id => ({ design, bqPageStage: stage })[id]
+    getElementById: id => ({ portfolio: design, bqPageStage: stage })[id]
   };
   vm.runInNewContext(moduleSource('portfolioMagicScroll', '  '), {
     window, document, clamp01: value => Math.min(1, Math.max(0, value)),
@@ -154,7 +154,7 @@ function workFixture({ scale = 1, viewportGate = false } = {}) {
     performance: { now: () => 0 }, setTimeout: () => 1, clearTimeout() {}
   });
   return {
-    window, document, body, stage, design, track, reel, scrollCalls, reads,
+    window, document, body, stage, design, track, card, reel, scrollCalls, reads,
     flush: () => animation.flush(),
     settleViewport() { const pending = [...timers.values()]; timers.clear(); pending.forEach(callback => callback()); },
     requestFrame: callback => animation.request(callback),
@@ -572,7 +572,7 @@ for (const menuState of ['menu-open', 'menu-closing']) {
   });
 }
 
-test('returning to design refreshes work offsets without waiting for a ResizeObserver', () => {
+test('returning to the Design Room refreshes work offsets without waiting for a ResizeObserver', () => {
   const page = workFixture();
   page.body.dataset.room = 'bio';
   page.design.classList.add('is-hidden');
@@ -583,9 +583,9 @@ test('returning to design refreshes work offsets without waiting for a ResizeObs
   assert.equal(page.track.style['--work-track-h'], '3200px', 'hidden route geometry must not replace the visible gallery measurement');
   page.setDocumentTop(1200);
   page.reel.scrollHeight = 3000;
-  page.body.dataset.room = 'design';
+  page.body.dataset.room = 'portfolio';
   page.design.classList.remove('is-hidden');
-  page.document.fire('bq:route', { detail: { room: 'design' } });
+  page.document.fire('bq:route', { detail: { room: 'portfolio' } });
   page.flush();
   assert.equal(page.track.style['--work-track-h'], '3600px', 'route entry must measure the updated gallery height without an observer');
   page.scrollTo(1684);
@@ -617,4 +617,15 @@ test('the arriving footer toggles its classes only on a change and never restyle
   const changedClasses = classChanges.length;
   window.fire('scroll'); animation.flush();
   assert.equal(classChanges.length, changedClasses);
+});
+
+test('as the last card of the Design Room the gallery ends with its reel and stays painted as it leaves', () => {
+  const page = workFixture({ lastCard: true });
+  assert.equal(page.track.style['--work-track-h'], '2600px', 'card + reel only: no hold for a next sheet that does not exist');
+  page.scrollTo(2984);
+  assert.equal(page.reel.style.transform, 'translate3d(0,-2000px,0)', 'the reel reaches its last image while the card is pinned');
+  page.scrollTo(3284);
+  assert.equal(page.reel.style.transform, 'translate3d(0,-2000px,0)', 'leaving the room keeps the last images in place');
+  assert.notEqual(page.card.style.visibility, 'hidden', 'nothing covers the last card, so it is never hidden while it leaves');
+  assert.deepEqual(page.scrollCalls, [], 'native scrolling only');
 });

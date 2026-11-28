@@ -1,0 +1,198 @@
+/* timeline (example T) — the Designer room's experience card (js/scenes/timeline.js).
+   Under the list of roles, a ruler of years runs beneath a fixed needle with the scroll;
+   the year at the needle stands large, the role of that year comes to full ink and its
+   hairline fills with ink. Everything is ink on the paper.
+   Resting state (no renderer): a quiet ruler 2014 — 2026 under the list (small years, the
+   milestones in italic, the two roles named where they begin) and every entry in full ink.
+   Live (.is-live, set by the renderer): the years stand on one baseline and are placed and
+   scaled by CSSOM transforms; the canvas draws the months, the roles and the needle. Its
+   height never changes between the two, so the card is never refitted for it. */
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl {
+  --sx-tl-f: clamp(46px, 4.6vw, 68px);
+  --sx-tl-row: calc(var(--sx-tl-f) * .86);
+  --sx-tl-rule: 58px;
+  grid-column: 1 / -1 !important;
+  position: relative !important;
+  display: block !important;
+  height: calc(var(--sx-tl-row) + var(--sx-tl-rule)) !important;
+  margin: clamp(4px, 1.4svh, 14px) 0 0 !important;
+  padding: 0 !important;
+  overflow-x: clip;
+  direction: ltr !important;
+  color: var(--ink) !important;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---- the years ---- */
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-years {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  height: var(--sx-tl-row) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-yr {
+  display: block !important;
+  flex: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 13px !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  color: color-mix(in srgb, var(--ink) 46%, transparent) !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-yr.is-mile {
+  font-style: italic !important;
+  font-weight: 400 !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-years {
+  display: block !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-yr {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  font-size: var(--sx-tl-f) !important;
+  line-height: .74 !important;
+  letter-spacing: -.03em !important;
+  color: var(--ink) !important;
+  transform-origin: 50% 100%;
+  visibility: hidden;
+}
+
+/* ---- the ruler: a hairline at rest; the canvas and the role names once live ---- */
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-ruler {
+  position: relative !important;
+  display: block !important;
+  height: var(--sx-tl-rule) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-ruler {
+  border-top-color: transparent !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-canvas {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-canvas {
+  display: none !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-role {
+  position: absolute !important;
+  top: 12px !important;
+  left: 0 !important;
+  display: block !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace;
+  font-size: 9.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+}
+
+/* at rest each name stands where its role begins on the 2014 — 2026 rule */
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role:nth-of-type(1) {
+  left: 42.4% !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role:nth-of-type(2) {
+  left: 66% !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-role {
+  top: 41px !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-role.is-on {
+  color: var(--ink) !important;
+}
+
+/* ---- the entries: their own ink rule over the hairline under each ---- */
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .tl-item {
+  position: relative !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-mark {
+  position: absolute !important;
+  inset-inline: 0 !important;
+  bottom: -1px !important;
+  display: block !important;
+  height: 1px !important;
+  margin: 0 !important;
+  background: var(--ink) !important;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+:root[data-scenes][dir="rtl"] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-mark {
+  transform-origin: right center;
+}
+
+/* The legacy reveal (style.css .reveal: hidden until an observer adds .is-in, with a blur
+   and a long transition) would hide the entries at rest and replay over the scroll; in
+   this card the scene is the only entrance. */
+:root[data-scenes] #bio [data-scene="timeline"] .reveal,
+:root[data-scenes] #bio [data-scene="timeline"] .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}
+
+/* Sorani and Arabic role names: joined letters, never tracked */
+:root[data-scenes][dir="rtl"] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-role {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl {
+    --sx-tl-f: 38px;
+    --sx-tl-rule: 50px;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-yr {
+    font-size: 11px !important;
+  }
+
+  /* at rest on a phone only the milestones are named, so the thirteen years never crowd */
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:not(.is-mile) {
+    visibility: hidden;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-role {
+    top: 33px !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-role {
+    font-size: 9px !important;
+  }
+}

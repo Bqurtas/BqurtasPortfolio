@@ -1,0 +1,186 @@
+/* Scenes — the shared frame of a scroll-driven card (html[data-scenes]).
+   A scene card is still the site's sticky paper: the deck owns the carrier and the paper,
+   this sheet only lays out what sits on the paper (head on top, stage filling the rest).
+   Legacy room rules reach 3-6 repeated ids with !important, so the frame rules repeat the
+   room list three times to stay ahead without touching any legacy selector. */
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .sx-card.paper-sheet > .paper-scroll {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: clamp(14px, 2.4vh, 28px) !important;
+  text-align: start !important;
+}
+
+/* head: eyebrow, title, lede, call to action — the same voice as the site's own cards */
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-head {
+  position: relative !important;
+  z-index: 2 !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  max-width: 46rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .7em !important;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  letter-spacing: .18em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title {
+  margin: 0 !important;
+  max-width: 16em !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: clamp(28px, 3.75vw, 54px) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.026em !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+/* Sorani and Arabic have no italic: the accent keeps its letters upright and joined, and
+   speaks in a quieter ink instead */
+:root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
+  font-style: normal !important;
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-lede {
+  margin: 0 !important;
+  max-width: 34rem !important;
+  font-size: 15.3px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: color-mix(in srgb, var(--ink) 68%, transparent) !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .65em !important;
+  min-height: 40px !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--ink) !important;
+  color: var(--bq-paper-sheet, #f3f3f3) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+}
+
+/* stage: fills the paper under the head, inside the paper's own padding (which keeps the dock's
+   reserve free at the bottom); bleed: a layer behind everything that covers the whole paper */
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-stage {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: clip !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-bleed {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  border-radius: inherit !important;
+  overflow: clip !important;
+  pointer-events: none !important;
+}
+
+/* Latin display stays Latin in every language (the site forces Noto Kufi on body * in ku/ar) */
+html body .sx-latin,
+html body .sx-latin * {
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+}
+
+html body .sx-liana,
+html body .sx-liana * {
+  font-family: 'Liana', 'Fraunces', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+html body .sx-mono,
+html body .sx-mono * {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+}
+
+/* The legacy fit rule centres every direct child of a fitted paper with six repeated ids
+   (polish.css: margin-inline auto). A scene's stage must span the paper, so its frame
+   repeats the room list seven times to stay ahead of it. */
+html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .paper-sheet[data-scene] > .paper-scroll > .sx-stage {
+  align-self: stretch !important;
+  width: auto !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  margin-inline: 0 !important;
+}
+
+html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .paper-sheet[data-scene] > .paper-scroll > .sx-head {
+  align-self: stretch !important;
+  margin-inline: 0 !important;
+}
+
+/* A room hero's line sits on the ink field under the cut: an accent inside it keeps the line's
+   own colour (the Design Room's "printed" would otherwise be ink on ink). */
+html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .room-hero .room-hero-sub em {
+  color: inherit !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-style: italic !important;
+}
+
+/* Sorani and Arabic keep their letters joined */
+:root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) :is(.sx-eyebrow, .sx-title, .sx-cta) {
+  letter-spacing: 0 !important;
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-eyebrow {
+    font-size: 11px !important;
+  }
+
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-lede {
+    font-size: 13.5px !important;
+  }
+
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-head {
+    gap: 10px !important;
+  }
+}

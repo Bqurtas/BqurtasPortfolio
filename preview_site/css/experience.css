@@ -470,7 +470,8 @@ html.bq-compact {
 /* The sticky element is only a stable carrier. The visible paper lives in its
    child, so overlap styling never disturbs sticky geometry. */
 html body #design#design.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer),
-html body .room.room.paper-stack:not(#design) > .paper-sheet {
+html body .room.room.paper-stack:not(#design) > .paper-sheet,
+html body #portfolio#portfolio.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer):where(.section.work, .section.work *, .film-archive, .film-archive *) {
   position: sticky !important;
   top: var(--bq-stack-top) !important;
   width: 100% !important;
@@ -491,7 +492,8 @@ html body .room.room.paper-stack:not(#design) > .paper-sheet {
 }
 
 html body #design#design.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer) > .paper-scroll,
-html body .room.room.paper-stack:not(#design) > .paper-sheet > .paper-scroll {
+html body .room.room.paper-stack:not(#design) > .paper-sheet:where(:not(.work)) > .paper-scroll,
+html body #portfolio#portfolio.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer) > .paper-scroll:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   position: relative !important;
   isolation: isolate !important;
   width: 100% !important;
@@ -606,14 +608,16 @@ body::-webkit-scrollbar {
 /* Covered papers remain painted beneath the incoming rounded card. This keeps
    the corner seams solid and prevents a black flash during the final pixel. */
 html body #design#design.paper-stack > .paper-sheet.is-paper-gone,
-html body .room.room.paper-stack > .paper-sheet.is-paper-gone {
+html body .room.room.paper-stack > .paper-sheet.is-paper-gone,
+html body #portfolio#portfolio.paper-stack > .paper-sheet.is-paper-gone:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   visibility: visible !important;
 }
 
 /* Reserve the dock band inside every reading card. Longer copy scrolls within
    the paper rather than compressing or disappearing under the controls. */
 html body #design#design.paper-stack > .section:not(.work) > .paper-scroll,
-html body .room.room.paper-stack:not(#design) > .section.paper-sheet > .paper-scroll {
+html body .room.room.paper-stack:not(#design) > .section.paper-sheet > .paper-scroll,
+html body #portfolio#portfolio.paper-stack > .section:not(.work) > .paper-scroll:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   padding-bottom: clamp(94px, 11vh, 124px) !important;
 }
 
@@ -675,14 +679,14 @@ html[data-lang="ku"] :is(
    it at a weight that actually lands, using the same doubled-selector trick the
    service headings already use further down this file. Arabic script is drawn
    connected: it takes zero tracking, never negative. */
-html[data-lang="ku"] body :is(#design, #blog, #bio, #contact, #behance):is(#design, #blog, #bio, #contact, #behance) :is(
+html[data-lang="ku"] body :is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio) :is(
   .room-hero-title, .section-title, .tab-header-title, .logos-title,
   .latest-blog-title, .subscribe-title, .bio-phil-label, .pitch-head h3,
   .service-showcase-title, .service-name, .bio-teaser-title,
   .card-title, .blog-card h3
 ),
 html[data-lang="ku"] body .footer.footer.footer :is(.footer-cta-title),
-html[data-lang="ar"] body :is(#design, #blog, #bio, #contact, #behance):is(#design, #blog, #bio, #contact, #behance) :is(
+html[data-lang="ar"] body :is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio) :is(
   .room-hero-title, .section-title, .tab-header-title, .logos-title,
   .latest-blog-title, .subscribe-title, .bio-phil-label, .pitch-head h3,
   .service-showcase-title, .service-name, .bio-teaser-title,
@@ -694,8 +698,8 @@ html[data-lang="ar"] body .footer.footer.footer :is(.footer-cta-title) {
 
 /* The gallery caption carries its own themed rule at (2,3,1), so it needs the
    grid in the path to be reached at all. */
-html[data-lang="ku"] body #design#design #grid .card-caption .card-title,
-html[data-lang="ar"] body #design#design #grid .card-caption .card-title {
+html[data-lang="ku"] body #portfolio#portfolio #grid .card-caption .card-title,
+html[data-lang="ar"] body #portfolio#portfolio #grid .card-caption .card-title {
   letter-spacing: 0 !important;
 }
 
@@ -742,7 +746,8 @@ html[data-lang="ku"] :is(
   html body #design#design.paper-stack > .section:not(.work) > .paper-scroll,
   html body .room.room.paper-stack:not(#design) > .section.paper-sheet > .paper-scroll,
   html body #design#design .service-showcase.paper-sheet > .paper-scroll,
-  html body #design#design .practice-note.paper-sheet > .paper-scroll {
+  html body #design#design .practice-note.paper-sheet > .paper-scroll,
+  html body #portfolio#portfolio.paper-stack > .section:not(.work) > .paper-scroll:where(.section.work, .section.work *, .film-archive, .film-archive *) {
     padding-bottom: calc(var(--dock-h, 56px) + var(--bq-dock-inset, 10px) + 24px) !important;
   }
 
@@ -1920,7 +1925,8 @@ html body #mobileMenu#mobileMenu .mm-menu-foot {
 
 @media (prefers-reduced-motion: reduce) {
   html body #design#design > .paper-sheet,
-  html body .room.paper-stack > .paper-sheet {
+  html body .room.paper-stack > .paper-sheet,
+  html body #portfolio#portfolio > .paper-sheet:where(.section.work, .section.work *, .film-archive, .film-archive *) {
     transform: none !important;
     filter: none !important;
     opacity: 1 !important;
@@ -2046,7 +2052,8 @@ html body #design#design > .section.practice-note.paper-sheet.is-paper-gone {
   html body #design#design.paper-stack > .section:not(.work) > .paper-scroll,
   html body .room.room.paper-stack:not(#design) > .section.paper-sheet > .paper-scroll,
   html body #design#design .service-showcase.paper-sheet > .paper-scroll,
-  html body #design#design .practice-note.paper-sheet > .paper-scroll {
+  html body #design#design .practice-note.paper-sheet > .paper-scroll,
+  html body #portfolio#portfolio.paper-stack > .section:not(.work) > .paper-scroll:where(.section.work, .section.work *, .film-archive, .film-archive *) {
     padding-bottom: calc(
       var(--bq-dock-bar-h) + var(--bq-deck-gutter, 10px) +
       env(safe-area-inset-bottom, 0px) + 24px
@@ -2166,7 +2173,8 @@ html body .paper-scroll > .paper-reading-spacer {
    fade and centred-flex layer. Sticky geometry stays motionless; only the
    clipped paper interior moves, and the incoming paper provides the overlap. */
 html body #design#design.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer),
-html body .room.room.paper-stack:not(#design) > .paper-sheet {
+html body .room.room.paper-stack:not(#design) > .paper-sheet,
+html body #portfolio#portfolio.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer):where(.section.work, .section.work *, .film-archive, .film-archive *) {
   opacity: 1 !important;
   visibility: visible !important;
   filter: none !important;
@@ -2174,7 +2182,8 @@ html body .room.room.paper-stack:not(#design) > .paper-sheet {
 }
 
 html body #design#design.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer).is-paper-gone,
-html body .room.room.paper-stack:not(#design) > .paper-sheet.is-paper-gone {
+html body .room.room.paper-stack:not(#design) > .paper-sheet.is-paper-gone,
+html body #portfolio#portfolio.paper-stack > .paper-sheet:not(.work):not(.paper-sheet--footer).is-paper-gone:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   opacity: 1 !important;
   visibility: visible !important;
   filter: none !important;
@@ -2185,14 +2194,16 @@ html body .room.room.paper-stack:not(#design) > .paper-sheet.is-paper-gone {
 /* Once a paper is fully covered, retain only its opaque paper surface. Its
    old photographs/type can no longer flash through the new rounded top edge. */
 html body #design#design.paper-stack > .paper-sheet.is-paper-gone > .paper-scroll > *,
-html body .room.room.paper-stack:not(#design) > .paper-sheet.is-paper-gone > .paper-scroll > * {
+html body .room.room.paper-stack:not(#design) > .paper-sheet.is-paper-gone > .paper-scroll > *,
+html body #portfolio#portfolio.paper-stack > .paper-sheet.is-paper-gone > .paper-scroll > *:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   visibility: hidden !important;
 }
 
 html body #design#design.paper-stack > .paper-sheet.has-paper-natural-overflow:not(.work) > .paper-scroll.is-window-driven,
 html body #design#design.paper-stack > .paper-sheet.has-paper-natural-overflow:not(.work) > .paper-scroll.is-window-driven > .sheet-mid,
 html body .room.room.paper-stack:not(#design) > .section.paper-sheet.has-paper-natural-overflow > .paper-scroll.is-window-driven,
-html body .room.room.paper-stack:not(#design) > .section.paper-sheet.has-paper-natural-overflow > .paper-scroll.is-window-driven > .sheet-mid {
+html body .room.room.paper-stack:not(#design) > .section.paper-sheet.has-paper-natural-overflow > .paper-scroll.is-window-driven > .sheet-mid,
+html body #portfolio#portfolio.paper-stack > .paper-sheet.has-paper-natural-overflow:not(.work) > .paper-scroll.is-window-driven:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   justify-content: flex-start !important;
   align-content: start !important;
 }
@@ -3020,10 +3031,10 @@ html[dir="rtl"] body #design#design.paper-stack .service-detail-inner li {
    ========================================================= */
 /* Written at the same id weight as the rules that set the blur
    (`#design#design.paper-stack .work-head .tab`), or it never wins. */
-html.bq-scrolling #design#design.paper-stack .work-head .tab,
-html.bq-scrolling #design#design.paper-stack .tabs .tab,
-html.bq-scrolling #design#design.paper-stack .paper-scroll .tab,
-html.bq-scrolling #design#design .tab,
+html.bq-scrolling #portfolio#portfolio.paper-stack .work-head .tab,
+html.bq-scrolling #portfolio#portfolio.paper-stack .tabs .tab,
+html.bq-scrolling #portfolio#portfolio.paper-stack .paper-scroll .tab,
+html.bq-scrolling #portfolio#portfolio .tab,
 html.bq-scrolling body .tabs.tabs .tab,
 html.bq-scrolling body .hero-cta.hero-cta,
 html.bq-scrolling body .rail.rail,
@@ -3045,18 +3056,18 @@ html.bq-scrolling body .design-cta.design-cta {
    passes straight through to the page that is supposed to receive it. Written
    at two-id weight to clear the rule that sets `hidden`.
    ========================================================= */
-html body #design#design.paper-stack > .section.work.work.paper-sheet.paper-sheet .work-vp.work-vp.work-vp {
+html body #portfolio#portfolio.paper-stack > .section.work.work.paper-sheet.paper-sheet .work-vp.work-vp.work-vp {
   overflow: clip !important;
   overflow-clip-margin: 0px !important;
 }
 
 /* Same reasoning for the card that holds it: its interior is driven by the
    window, never by the user, so it must never intercept the wheel. */
-html body #design#design.paper-stack > .section.work.paper-sheet > .paper-scroll {
+html body #portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
   overscroll-behavior: auto !important;
 }
 
-html body #design#design.paper-stack > .section.work.paper-sheet {
+html body #portfolio#portfolio.paper-stack > .section.work.paper-sheet {
   overscroll-behavior: auto !important;
 }
 
@@ -3591,13 +3602,13 @@ html body #mobileMenu#mobileMenu .mobile-menu-close:focus-visible {
    images, and re-rasterised instead of just moving a layer. That is the catch
    the owner feels while dragging. The hint goes on the elements that actually
    move; .section.work already carries its own for the paper-stack fade. */
-#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-vp > .work-reel,
-#design#design.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-vp > .work-reel {
+#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-vp > .work-reel,
+#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-vp > .work-reel {
   will-change: transform !important;
   backface-visibility: hidden !important;
   -webkit-backface-visibility: hidden !important;
 }
-#design#design.paper-stack > .section.work.paper-sheet .work-head {
+#portfolio#portfolio.paper-stack > .section.work.paper-sheet .work-head {
   will-change: transform !important;
   backface-visibility: hidden !important;
   -webkit-backface-visibility: hidden !important;
@@ -4265,8 +4276,8 @@ html body .mobilebar-pop--lang .mobile-lang {
    ========================================================================== */
 
 /* The load-more control sits higher, with air under it. */
-html body #design .section.work .load-more-wrap,
-html body #design .section.work #loadMoreWrap {
+html body #portfolio .section.work .load-more-wrap,
+html body #portfolio .section.work #loadMoreWrap {
   margin-top: clamp(34px, 5.5vh, 62px) !important;
   padding-bottom: clamp(64px, 10vh, 96px) !important;
   transform: none !important;
@@ -4503,8 +4514,8 @@ html body #design#design #services.service-showcase .service-icon i {
 }
 
 /* Real air between the last row of work and the load-more bar. */
-html body #design#design .section.work #loadMoreWrap#loadMoreWrap,
-html body #design#design .section.work #loadMoreWrap#loadMoreWrap.load-more-wrap {
+html body #portfolio#portfolio .section.work #loadMoreWrap#loadMoreWrap,
+html body #portfolio#portfolio .section.work #loadMoreWrap#loadMoreWrap.load-more-wrap {
   margin-top: clamp(38px, 6vh, 68px) !important;
   padding-top: clamp(10px, 1.6vh, 18px) !important;
   padding-bottom: clamp(64px, 10vh, 96px) !important;
@@ -4817,7 +4828,7 @@ html[dir="rtl"] body #mobileMenu#mobileMenu.is-open .mobile-menu-close {
    was opting out with align-self: start, so its 684px column began at the top
    of an 870px card and its centre landed 70px above the card's. One word. */
 @media (min-width: 821px) {
-  html body #design#design .section.work .work-head > .tabs-wrap {
+  html body #portfolio#portfolio .section.work .work-head > .tabs-wrap {
     align-self: center !important;
   }
 }
@@ -4864,8 +4875,8 @@ html:root[data-theme][data-theme] body.menu-closing .bq-page-stage > .main {
 /* A work's title is the one thing on the card that has to be readable, and it
    was being cut with an ellipsis on a single nowrap line. Two lines, wrapped,
    no ellipsis — the caption grows by a line rather than losing the name. */
-:root[data-theme] #design #grid .card-caption .card-title,
-html body #design #grid .card-caption .card-title {
+:root[data-theme] #portfolio #grid .card-caption .card-title,
+html body #portfolio #grid .card-caption .card-title {
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: clip !important;
@@ -4878,7 +4889,7 @@ html body #design #grid .card-caption .card-title {
 /* Small print at 46% of the ink colour lands near 2.8:1 against the paper —
    under the 4.5:1 that body-sized text needs. These are the labels, dates and
    captions, the text a reader most often has to squint at. */
-html body #design .card-caption .card-tag,
+html body #portfolio .card-caption .card-tag,
 html body #design .service-showcase .service-sub,
 html body #bio .tl-date,
 html body #bio .tl-org,
@@ -4904,7 +4915,7 @@ html body #design .logos-grid .logo-mark--img {
 }
 html body #bio .cert-grid > *:focus-visible,
 html body #design .logos-grid .logo-mark--img:focus-visible,
-html body #design #grid .card-open:focus-visible {
+html body #portfolio #grid .card-open:focus-visible {
   outline: 2px solid var(--ink, #141414) !important;
   outline-offset: 3px !important;
   border-radius: 4px;
@@ -5233,7 +5244,8 @@ html body #bio .cert-grid > button.cert-item .cert-img-wrap {
   }
   html body .room .paper-scroll,
   html body #design#design.paper-stack > .section:not(.work) > .paper-scroll,
-  html body .room.room.paper-stack:not(#design) > .section.paper-sheet > .paper-scroll {
+  html body .room.room.paper-stack:not(#design) > .section.paper-sheet > .paper-scroll,
+  html body #portfolio#portfolio.paper-stack > .section:not(.work) > .paper-scroll:where(.section.work, .section.work *, .film-archive, .film-archive *) {
     padding-inline: 10px !important;
     padding-bottom: calc(var(--dock-h) + 8px) !important;
   }
@@ -5310,15 +5322,15 @@ html body #design .hero-edition-place { display: inline-flex; align-items: cente
 html body #design .hero-edition-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 html body #design h1.hero-sign { font-weight: 400; margin-bottom: 0; }
 html body #design .hero-lede { text-wrap: pretty; }
-html body #design #grid .card-art { isolation: isolate; }
-html body #design#design.paper-stack .work-head .tab.is-active i {
+html body #portfolio #grid .card-art { isolation: isolate; }
+html body #portfolio#portfolio.paper-stack .work-head .tab.is-active i {
   color: inherit !important;
 }
-html body #design #grid .card-open:focus-visible {
+html body #portfolio #grid .card-open:focus-visible {
   outline: 2px solid var(--ink) !important;
   outline-offset: 5px !important;
 }
-html body #design #grid .card-media-status {
+html body #portfolio #grid .card-media-status {
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -5330,7 +5342,7 @@ html body #design #grid .card-media-status {
   text-align: center;
   font: 500 13px/1.6 var(--font-ui, sans-serif);
 }
-html body #design #grid .card--media-error .card-art { min-height: 160px; }
+html body #portfolio #grid .card--media-error .card-art { min-height: 160px; }
 html body .lb-overlay .lb-status {
   position: absolute;
   inset: 0;
@@ -5390,9 +5402,9 @@ html[dir="rtl"] body #contact .qc-card[href^="https://wa.me/"] p { direction: lt
 
 @media (min-width: 281px) and (max-width: 820px) {
   html body #design .hero-edition { inset: 24px 24px auto; font-size: 9px; letter-spacing: .035em; }
-  html body #design#design.paper-stack .paper-scroll.work-head-flow > .work-head .tabs { row-gap: 36px !important; padding-bottom: 28px !important; overflow: visible !important; }
-  html body #design#design.paper-stack .work-head .tab .tab-label,
-  html body #design#design.paper-stack .work-head .tab:is(:hover, :focus, :active, .is-active) .tab-label {
+  html body #portfolio#portfolio.paper-stack .paper-scroll.work-head-flow > .work-head .tabs { row-gap: 36px !important; padding-bottom: 28px !important; overflow: visible !important; }
+  html body #portfolio#portfolio.paper-stack .work-head .tab .tab-label,
+  html body #portfolio#portfolio.paper-stack .work-head .tab:is(:hover, :focus, :active, .is-active) .tab-label {
     display: block !important;
     position: absolute !important;
     inset: calc(100% + 7px) auto auto 50% !important;
@@ -5418,10 +5430,10 @@ html[dir="rtl"] body #contact .qc-card[href^="https://wa.me/"] p { direction: lt
     transform: translateX(-50%) !important;
     pointer-events: none !important;
   }
-  html body #design#design.paper-stack .work-head .tab.is-active .tab-label { color: var(--ink, #111) !important; font-weight: 700 !important; }
-  html body #design#design.paper-stack .work-head .tab .tab-label::before,
-  html body #design#design.paper-stack .work-head .tab .tab-label::after { content: none !important; }
-  html body #design#design.paper-stack .work-head .tab-header { margin-top: 18px !important; }
+  html body #portfolio#portfolio.paper-stack .work-head .tab.is-active .tab-label { color: var(--ink, #111) !important; font-weight: 700 !important; }
+  html body #portfolio#portfolio.paper-stack .work-head .tab .tab-label::before,
+  html body #portfolio#portfolio.paper-stack .work-head .tab .tab-label::after { content: none !important; }
+  html body #portfolio#portfolio.paper-stack .work-head .tab-header { margin-top: 18px !important; }
 }
 @media (max-width: 280px), (max-height: 480px) {
   html body #design .hero-edition { display: none; }
@@ -5436,7 +5448,7 @@ html[dir="rtl"] body #contact .qc-card[href^="https://wa.me/"] p { direction: lt
 }
 
 html body .lb-overlay [hidden] { display: none !important; }
-html body #design #grid .card-video-badge {
+html body #portfolio #grid .card-video-badge {
   position: absolute;
   inset: 50% auto auto 50%;
   z-index: 2;
@@ -5451,7 +5463,7 @@ html body #design #grid .card-video-badge {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
-html body #design #grid .card-video-badge i { font-size: 13px; margin-left: 2px; }
+html body #portfolio #grid .card-video-badge i { font-size: 13px; margin-left: 2px; }
 
 /* Preview controls keep their own contrast in both site themes. */
 html body .lb-overlay {

@@ -25,7 +25,7 @@ function page(lang, { serverRendered = true } = {}) {
     });
     return node;
   }
-  const textKeys = ['hero.lede', 'bio.lede', 'nav.bio'];
+  const textKeys = ['sx.ai.role', 'bio.lede', 'nav.bio'];
   const nodes = {
     '[data-i18n]': textKeys.map(key => element(key, 'data-i18n', 'innerHTML')),
     '[data-i18n-ph]': [element('cf.name.ph', 'data-i18n-ph', 'placeholder')],
@@ -63,13 +63,13 @@ test('translated server pages keep their text, direction and chrome while dictio
     assert.deepEqual(writes, [], `${lang} must not be repainted in English before loading`);
     assert.equal(root.lang, codes[lang]);
     assert.equal(root.dir, ['ku', 'ar'].includes(lang) ? 'rtl' : 'ltr');
-    for (const key of ['hero.lede', 'bio.lede', 'nav.bio', 'cf.name.ph', 'a11y.menuOpen', 'cf.choose']) {
+    for (const key of ['sx.ai.role', 'bio.lede', 'nav.bio', 'cf.name.ph', 'a11y.menuOpen', 'cf.choose']) {
       assert.equal(context.window.BQ_DICT[key], LOCALIZED_COPY[lang][key], `${lang}.${key} supports initial chrome rendering`);
     }
     assert.equal(context.window.BQ_DICT['meta.title.bio'], undefined, 'initial chrome leaves the server route title intact');
     assert.deepEqual(saved, [], 'persist only a completed language choice');
     browser.complete();
-    assert.equal(context.window.BQ_DICT['hero.lede'], LOCALIZED_COPY[lang]['hero.lede']);
+    assert.equal(context.window.BQ_DICT['sx.ai.role'], LOCALIZED_COPY[lang]['sx.ai.role']);
     assert.equal(context.window.BQ_DICT['bio.lede'], LOCALIZED_COPY[lang]['bio.lede']);
     assert.deepEqual(saved, [['bq_lang', lang]], 'only the newest pending request completes');
   }
@@ -80,10 +80,10 @@ test('static previews retain English fallback even when bootstrap marks a locali
   assert.equal(browser.apply('ku'), 'en');
   assert.equal(browser.root.lang, 'en');
   assert.equal(browser.root.dir, 'ltr');
-  assert.equal(browser.context.window.BQ_DICT['hero.lede'], LOCALIZED_COPY.en['hero.lede']);
+  assert.equal(browser.context.window.BQ_DICT['sx.ai.role'], LOCALIZED_COPY.en['sx.ai.role']);
   browser.complete();
   assert.equal(browser.root.lang, 'ckb');
-  assert.equal(browser.context.window.BQ_DICT['hero.lede'], LOCALIZED_COPY.ku['hero.lede']);
+  assert.equal(browser.context.window.BQ_DICT['sx.ai.role'], LOCALIZED_COPY.ku['sx.ai.role']);
 });
 
 test('a newer language choice wins over pending SSR hydration and stale server markers', () => {
@@ -95,6 +95,6 @@ test('a newer language choice wins over pending SSR hydration and stale server m
   browser.complete();
   assert.equal(browser.root.lang, 'ar');
   assert.equal(browser.root.dir, 'rtl');
-  assert.equal(browser.context.window.BQ_DICT['hero.lede'], LOCALIZED_COPY.ar['hero.lede']);
+  assert.equal(browser.context.window.BQ_DICT['sx.ai.role'], LOCALIZED_COPY.ar['sx.ai.role']);
   assert.deepEqual(browser.saved, [['bq_lang', 'en'], ['bq_lang', 'ar']]);
 });

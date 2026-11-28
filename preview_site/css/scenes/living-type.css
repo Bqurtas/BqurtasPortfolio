@@ -1,0 +1,46 @@
+/* Scene: living-type (common chunk). The text keeps its own look; the scene only
+   writes the weight of each letter (font-variation-settings, CSSOM). Words never
+   break inside themselves, and while the scene reads the text its line breaks and
+   its width are locked (.sx-set), so a heavier letter widens its line instead of
+   re-wrapping the text. The visually hidden copy (.sx-sr) carries the words for
+   screen readers; the letters are aria-hidden. Room rules reach several repeated
+   ids, so these repeat the room list like the scenes' base sheet. */
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"] .sx-lt .sx-w {
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"] .sx-lt .sx-u {
+  font-synthesis: none !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"]:not(.is-paper-measuring) .sx-set {
+  width: var(--sx-lt-w, auto) !important;
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
+}
+
+/* While the scene re-reads the resting setting (.sx-measuring), and while the deck fits
+   the paper (.is-paper-measuring), the text is set as it rests: the locked breaks and
+   width step aside and every letter keeps its own weight, so the paper's scale always
+   comes from the text at rest, never from a frame of the wave. */
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"] .sx-measuring br.sx-br,
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"].is-paper-measuring br.sx-br {
+  display: none !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"].is-paper-measuring .sx-u {
+  font-variation-settings: normal !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="living-type"] .sx-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

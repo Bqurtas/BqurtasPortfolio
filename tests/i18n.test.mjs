@@ -79,6 +79,48 @@ test('the Behance room and its home invitation are written in every language', a
   for (const key of used) assert.ok(key in dictionaries.en, `${key} is used but not defined`);
 });
 
+test('the Design Room and the scene cards are written in every language', async () => {
+  const source = await readFile(new URL('../preview_site/js/i18n.js', import.meta.url), 'utf8');
+  const start = source.indexOf('window.I18N_SCROLL =');
+  const end = source.indexOf('\nObject.keys(window.I18N_SCROLL)', start);
+  assert.ok(start >= 0 && end > start, 'I18N_SCROLL should be declared before it is applied');
+
+  const context = { window: {} };
+  vm.runInNewContext(source.slice(start, end), context);
+  const dictionaries = context.window.I18N_SCROLL;
+  const languages = ['en', 'ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];
+  const expectedKeys = Object.keys(dictionaries.en).sort();
+  for (const language of languages) {
+    assert.deepEqual(Object.keys(dictionaries[language] || {}).sort(), expectedKeys,
+      `${language} scroll copy should cover the same keys as English`);
+    for (const key of expectedKeys) {
+      assert.ok(String(dictionaries[language][key]).trim(), `${language}.${key} should not be empty`);
+    }
+    assert.ok(source.slice(start, end).split(`  ${language}: {`)[1].includes('/* SX-MERGE: scene strings are merged above this line */'),
+      `${language} keeps the merge line for the scene strings`);
+  }
+  // Sentences are translated; a name such as the room's may coincide only by design.
+  for (const language of ['ku', 'kmr', 'ar', 'fr', 'tr', 'sv']) {
+    for (const key of ['meta.title.portfolio', 'rh.portfolio.num', 'rh.portfolio.title', 'rh.portfolio.sub', 'sx.pf.all']) {
+      assert.notEqual(dictionaries[language][key], dictionaries.en[key], `${language}.${key} should be translated`);
+    }
+  }
+  // The tab title stays the edge's own title for /design after hydration.
+  const edge = await readFile(new URL('../functions/[[route]].js', import.meta.url), 'utf8');
+  const og = JSON.parse(edge.match(/const OG = (\{.*\});\n/)[1]);
+  for (const language of languages) {
+    assert.equal(dictionaries[language]['meta.title.portfolio'], og[language].design.t, `${language} /design title`);
+  }
+  // Every scene and Design Room key the page uses is defined.
+  const html = await readFile(new URL('../preview_site/index.html', import.meta.url), 'utf8');
+  const used = new Set([...html.matchAll(/data-i18n(?:-aria)?="((?:sx|rh\.portfolio)\.[^"]+)"/g)].map((m) => m[1]));
+  assert.ok(used.size >= 4, 'the Design Room hero uses its keys');
+  for (const key of used) assert.ok(key in dictionaries.en, `${key} is used but not defined`);
+  // i18n-more.js applies the table again after the full dictionaries replace each language.
+  const more = await readFile(new URL('../preview_site/js/i18n-more.js', import.meta.url), 'utf8');
+  assert.match(more, /window\.I18N_SCROLL \|\| \{\}/);
+});
+
 test('a late dictionary callback cannot override a newer language choice', async () => {
   const source = await readFile(new URL('../preview_site/js/i18n.js', import.meta.url), 'utf8');
   const start = source.indexOf('window.applyLang = function(lang)');

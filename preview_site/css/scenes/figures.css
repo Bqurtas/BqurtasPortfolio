@@ -1,0 +1,373 @@
+/* Scene: figures (catalogue L at full card) — the home card #figures (js/scenes/figures.js).
+   The catalogue's board: hairlines round the cells, a mono index and label in each, the number
+   in Fraunces 300 at the catalogue's sizes on rolling drums (the shared odometer). As in the
+   catalogue the grid has six columns: 1,000+ designs over four beside 25+ clients over two, both
+   big; 20+ logos, 100+ books and 2014 (established) under them, two columns each, a size down,
+   so the line at four sixths runs through both rows (phones: 1,000+ across, then two by two).
+   Sizes come from the stage (a size container), so the board always fits its card.
+   The lines and words stand still, as in the catalogue: only the drums (and their "+") move,
+   driven by the renderer. Rest state (no renderer, and p = 1): the final numbers. Nothing here
+   animates the scroll state. */
+
+/* the stage: the room under the head. The board rests in its middle, but never closer to the
+   stage's foot than --fg-reserve: the site's floating go-up button stands over the last
+   ~40-48px of every card's stage, at its end side (two spacers share the free room; the lower
+   one never gets less than the reserve, which shrinks with a short stage so the board is not
+   pushed up against the head: the button then only meets the empty end of the last line) */
+:root[data-scenes] #design#design#design#design #figures .fg-stage {
+  --fg-reserve: min(50px, 4cqh);
+  container-type: size !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  /* a wheel's soft sides may lean past the board's edge while it turns; up and down the
+     stage still clips */
+  overflow-x: visible !important;
+  overflow-y: clip !important;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-stage::before,
+:root[data-scenes] #design#design#design#design #figures .fg-stage::after {
+  content: "" !important;
+  display: block !important;
+  flex: 1 1 0 !important;
+  min-block-size: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-stage::after {
+  min-block-size: var(--fg-reserve) !important;
+}
+/* the head's gap above the stage is a little smaller than the dock's below it: the board sits
+   a few pixels under the stage's middle, so the free room reads the same above and below */
+:root[data-scenes] #design#design#design#design #figures .fg-stage::before {
+  margin-block-start: min(6px, 1.2cqh) !important;
+}
+
+/* the board: six columns, as the catalogue drew it */
+:root[data-scenes] #design#design#design#design #figures .fg-board {
+  --fg-big: min(15.2cqw, 32cqh, 226px);
+  --fg-mid: min(10.5cqw, 22cqh, 150px);
+  --fg-small: min(8.4cqw, 18cqh, 124px);
+  --fg-pad-y: clamp(6px, 2.8cqh, 22px);
+  --fg-pad-x: clamp(14px, 2cqw, 28px);
+  --fg-gap: clamp(4px, 1.6cqh, 14px);
+  --fg-line: color-mix(in srgb, var(--ink) 13%, transparent);
+  position: relative !important;
+  display: grid !important;
+  flex: none !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  inline-size: 100% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+/* the board's last hairline */
+:root[data-scenes] #design#design#design#design #figures .fg-board::after {
+  content: "" !important;
+  position: absolute !important;
+  inset-inline: 0 !important;
+  inset-block-end: 0 !important;
+  display: block !important;
+  block-size: 1px !important;
+  background: var(--fg-line) !important;
+  pointer-events: none !important;
+}
+
+/* a figure's cell, and the size of its number and word (--fg-size, --fg-lab-size):
+   row 1 big (1,000+ over four columns, 25+ over two), row 2 a size down (two columns each) */
+:root[data-scenes] #design#design#design#design #figures .fg-item {
+  --fg-size: var(--fg-mid);
+  --fg-lab-size: 11.5px;
+  position: relative !important;
+  display: flex !important;
+  grid-column: span 2 !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(1),
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(2) {
+  --fg-size: var(--fg-big);
+  --fg-lab-size: 12.5px;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(1) {
+  grid-column: 1 / span 4 !important;
+}
+
+/* each figure's hairline over it (row 1's are the board's top line) */
+:root[data-scenes] #design#design#design#design #figures .fg-item::before {
+  content: "" !important;
+  position: absolute !important;
+  inset-inline: 0 !important;
+  inset-block-start: 0 !important;
+  display: block !important;
+  block-size: 1px !important;
+  background: var(--fg-line) !important;
+  pointer-events: none !important;
+}
+
+/* and the hairline at its start side, where a figure stands beside another: 25+ beside
+   1,000+, 100+ beside 20+ and 2014 beside 100+ (the line at four sixths runs through both rows) */
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(2)::after,
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(4)::after,
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(5)::after {
+  content: "" !important;
+  position: absolute !important;
+  inset-inline-start: 0 !important;
+  inset-block: 0 !important;
+  display: block !important;
+  inline-size: 1px !important;
+  background: var(--fg-line) !important;
+  pointer-events: none !important;
+}
+
+/* a cell: index line, number, word (a link where the figure has a shelf) */
+:root[data-scenes] #design#design#design#design #figures .fg-cell {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: var(--fg-gap) !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: var(--fg-pad-y) var(--fg-pad-x) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  text-align: start !important;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the first figure of a row starts on the board's edge, the last ends on it */
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(1) > .fg-cell,
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(3) > .fg-cell {
+  padding-inline-start: 0 !important;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(2) > .fg-cell,
+:root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(5) > .fg-cell {
+  padding-inline-end: 0 !important;
+}
+
+/* the index line: the figure's number, and the arrow of a link at its end */
+:root[data-scenes] #design#design#design#design #figures .fg-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-block-size: 14px !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-idx {
+  color: inherit !important;
+}
+:root[data-scenes] #design#design#design#design #figures .fg-go {
+  display: block !important;
+  flex: none !important;
+  inline-size: 13px !important;
+  block-size: 13px !important;
+  margin: 0 !important;
+  margin-inline-start: auto !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.6 !important;
+  stroke-linecap: square !important;
+  overflow: visible !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-go {
+  transform: scaleX(-1);
+}
+
+/* the number: Fraunces 300, Latin in every language; the drums take its size. It reads
+   left to right in every language ("1,000+", as in the catalogue and the biography's strip)
+   and stands flush on the cell's start edge */
+:root[data-scenes] #design#design#design#design #figures .fg-num {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  block-size: 1.18em !important;
+  /* the drums' window is taller than the figures: draw the index and the word in a little */
+  margin: -.07em 0 -.09em !important;
+  padding: 0 !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: var(--fg-size) !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  letter-spacing: -.01em !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  color: var(--ink) !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-num {
+  justify-content: flex-end !important;
+}
+/* the drums' window: a soft top and bottom, cut before the next figure's crown can show
+   under a number at rest (the shared sheet's softer edge let it ghost at this size) */
+:root[data-scenes] #design#design#design#design #figures .fg-num .sx-odo-wheel {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #fff 15%, #fff 80.5%, transparent 95%) !important;
+  mask-image: linear-gradient(to bottom, transparent 0, #fff 15%, #fff 80.5%, transparent 95%) !important;
+}
+/* without the drums the text sits where the drums' figures stand */
+:root[data-scenes] #design#design#design#design #figures .fg-num:not(.sx-odo-on) {
+  padding-block-start: .06em !important;
+}
+/* the "+": small and quiet, as in the catalogue */
+:root[data-scenes] #design#design#design#design #figures .fg-plus,
+:root[data-scenes] #design#design#design#design #figures .fg-num .sx-odo-plus {
+  display: block !important;
+  flex: none !important;
+  margin-inline-start: .06em !important;
+  font-size: .56em !important;
+  line-height: 1 !important;
+  color: color-mix(in srgb, var(--ink) 48%, transparent) !important;
+}
+
+/* the word */
+:root[data-scenes] #design#design#design#design #figures .fg-lab {
+  display: block !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-size: var(--fg-lab-size, 11.5px) !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: var(--ink) !important;
+}
+
+/* Sorani and Arabic: joined letters are never slanted; the title's second voice is a quieter
+   ink instead of the Latin italic (as on the other home cards) */
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .sx-title {
+  line-height: 1.3 !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .sx-title em {
+  font-style: normal !important;
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+
+/* Sorani and Arabic: their own face, joined letters, no capitals */
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-lab {
+  font-family: 'Noto Kufi Arabic', 'Manrope', sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1.55 !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-item {
+  --fg-lab-size: 15px;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-item:nth-child(1),
+:root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-item:nth-child(2) {
+  --fg-lab-size: 16px;
+}
+
+/* a link's figure answers the pointer and the keyboard alike: its index and arrow come to ink
+   (and a landed number rolls again on hover, from the renderer) */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #design#design#design#design #figures a.fg-cell .fg-idx,
+  :root[data-scenes] #design#design#design#design #figures a.fg-cell .fg-go {
+    transition: color .3s ease, translate .3s ease;
+  }
+  :root[data-scenes] #design#design#design#design #figures a.fg-cell:hover .fg-idx,
+  :root[data-scenes] #design#design#design#design #figures a.fg-cell:hover .fg-go {
+    color: var(--ink) !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures a.fg-cell:hover .fg-go {
+    translate: 2px -2px;
+  }
+  :root[data-scenes][dir="rtl"] #design#design#design#design #figures a.fg-cell:hover .fg-go {
+    translate: -2px -2px;
+  }
+}
+:root[data-scenes] #design#design#design#design #figures a.fg-cell:focus-visible {
+  outline: 1px solid var(--ink) !important;
+  outline-offset: -1px !important;
+}
+:root[data-scenes] #design#design#design#design #figures a.fg-cell:focus-visible .fg-idx,
+:root[data-scenes] #design#design#design#design #figures a.fg-cell:focus-visible .fg-go {
+  color: var(--ink) !important;
+}
+
+/* ---- phones: 1,000+ across, then two by two (25+ | 20+, 100+ | 2014), as the catalogue ---- */
+@media (max-width: 820px) {
+  /* the go-up button stands a little higher over a phone's stage */
+  :root[data-scenes] #design#design#design#design #figures .fg-stage {
+    --fg-reserve: min(60px, 4cqh);
+  }
+  /* sizes: 390x844 is held by the width; short phones (375x667) by the height. A half cell
+     holds "2014" even while every wheel is open to the widest figure (2.27em) */
+  :root[data-scenes] #design#design#design#design #figures .fg-board {
+    --fg-big: min(35cqw, 20cqh, 170px);
+    --fg-small: min(19.5cqw, 10.4cqh, 96px);
+    --fg-pad-y: clamp(10px, 2.9cqh, 20px);
+    --fg-pad-x: clamp(12px, 4.4cqw, 22px);
+    --fg-gap: clamp(5px, 1.5cqh, 12px);
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures .fg-item,
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(1),
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(2) {
+    --fg-size: var(--fg-small);
+    --fg-lab-size: 11px;
+    grid-column: span 1 !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(1) {
+    --fg-size: var(--fg-big);
+    grid-column: 1 / -1 !important;
+  }
+  :root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-item,
+  :root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-item:nth-child(1),
+  :root[data-scenes][dir="rtl"] #design#design#design#design #figures .fg-item:nth-child(2) {
+    --fg-lab-size: 14px;
+  }
+  /* the hairline at a start side: between the two figures of a row (20+ and 2014) */
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(2)::after,
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(4)::after {
+    content: none !important;
+    display: none !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(3)::after {
+    content: "" !important;
+    position: absolute !important;
+    inset-inline-start: 0 !important;
+    inset-block: 0 !important;
+    display: block !important;
+    inline-size: 1px !important;
+    background: var(--fg-line) !important;
+    pointer-events: none !important;
+  }
+  /* 1,000+ spans the board; in each pair the first starts on the board's edge, the second
+     ends on it */
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(1) > .fg-cell {
+    padding-inline: 0 !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(2) > .fg-cell,
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(4) > .fg-cell {
+    padding-inline-start: 0 !important;
+    padding-inline-end: var(--fg-pad-x) !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(3) > .fg-cell,
+  :root[data-scenes] #design#design#design#design #figures .fg-item:nth-child(5) > .fg-cell {
+    padding-inline-start: var(--fg-pad-x) !important;
+    padding-inline-end: 0 !important;
+  }
+  :root[data-scenes] #design#design#design#design #figures .fg-top {
+    font-size: 10.5px !important;
+  }
+}

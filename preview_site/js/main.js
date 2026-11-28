@@ -232,8 +232,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = d['meta.title.' + room];
     if (t) document.title = t;
   };
+  /* Home (#design, '/') is the front door, named Home under the rail mark; the
+     rail's 01 is the Design Room (#portfolio, '/design'). */
   const roomLabelKeys = {
-    design: 'nav.design',
+    design: 'a11y.home',
+    portfolio: 'nav.design',
     panjamor: 'nav.panjamor',
     blog: 'nav.blog',
     work: 'nav.work',
@@ -243,7 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
     behance: 'nav.behance'
   };
   const roomLabelFallbacks = {
-    design: 'Design',
+    design: 'Home',
+    portfolio: 'Design',
     panjamor: 'Panjamor',
     blog: 'The Journal',
     work: 'Selected Work',
@@ -347,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- ROUTER (room switcher + deep-links) ---------- */
   const rooms = document.querySelectorAll('.room');
   const routeLinks = document.querySelectorAll('[data-route]');
-  const validRooms = ['design','blog','bio','contact','behance'];
+  const validRooms = ['design','portfolio','blog','bio','contact','behance'];
   let restoringHistory = false;
 
   // Real anchors keep their authored destination (home versus /design) while
@@ -373,18 +377,19 @@ document.addEventListener('DOMContentLoaded', () => {
   let triggerReveals = () => {};
   let moveUnderline  = () => {};
 
-  // Each room — and each Design tab — is its own shareable URL (real path),
+  // Each room — and each Design Room tab — is its own shareable URL (real path),
   // optionally language-prefixed so a shared link carries its own cover:
-  //   /design · /design/logo · /blog · /ku/blog · /ar/design/logo · /fr/bio
+  //   / (home) · /design (the Design Room) · /design/logo · /blog · /ku/blog · /ar/design/logo
+  // The Design Room is the room 'portfolio' (#portfolio); its address stays /design.
   // Legacy hash links (#blog) are still understood on first load.
   const parseRoute = () => {
     let raw = location.pathname.replace(/^\/+|\/+$/g, '');
     if (!raw && location.hash) raw = location.hash.replace(/^#/, '');
     let seg = raw.split('/');
     const lang = URL_LANGS.includes(seg[0]) ? seg.shift() : 'en';
-    return { lang, room: seg[0], tab: seg[1] };
+    return { lang, room: seg[0] === 'design' ? 'portfolio' : seg[0], tab: seg[1] };
   };
-  const syncURL = (push) => {
+  const syncURL = (push, leavingY) => {
     /* Initial localized hydration may briefly paint the English fallback while
        its dictionary downloads. Preserve the requested /lang route until the
        router and the requested dictionary are both ready. */
@@ -392,8 +397,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const room = document.body.dataset.room || 'design';
     const prefix = (currentLang && currentLang !== 'en') ? '/' + currentLang : '';
     let path;
-    if (room === 'design') {
-      path = (currentFilter && currentFilter !== 'all') ? prefix + '/design/' + currentFilter : (prefix || '/');
+    if (room === 'portfolio') {
+      path = prefix + '/design' + ((currentFilter && currentFilter !== 'all') ? '/' + currentFilter : '');
+    } else if (room === 'design') {
+      path = prefix || '/';
     } else {
       path = prefix + '/' + room;
     }
@@ -402,8 +409,16 @@ document.addEventListener('DOMContentLoaded', () => {
       || (room === 'behance' && /\/behance\/[^/]+/.test(location.pathname)))) return;
     if ((location.pathname.replace(/\/+$/, '') || '/') === path) return;
     try {
-      if (push) history.pushState(null, '', path);
-      else      history.replaceState(null, '', path);
+      if (push) {
+        /* The entry being left keeps the place its reader had reached (showRoom
+           has already started the new room at its hero), so Back returns there. */
+        const state = history.state && typeof history.state === 'object' ? history.state : {};
+        const y = Number.isFinite(leavingY) ? leavingY : (window.scrollY || 0);
+        history.replaceState(Object.assign({}, state, { bqY: Math.round(y) }), '', location.href);
+        history.pushState(null, '', path);
+      } else {
+        history.replaceState(history.state, '', path);
+      }
     } catch(e){}
   };
 
@@ -428,6 +443,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.rail-link, .mobile-link, .mm-link').forEach(l => {
       l.classList.toggle('is-active', l.dataset.route === id);
     });
+    const leavingY = window.scrollY || 0;
     window.scrollTo({ top: 0, behavior: 'auto' });
     document.getElementById(id)?.querySelectorAll('.paper-scroll').forEach((scroller) => {
       scroller.scrollTop = 0;
@@ -440,7 +456,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setRoomChrome(id);
     document.querySelectorAll('.reveal').forEach(el => el.classList.remove('is-in'));
     requestAnimationFrame(() => triggerReveals());
-    syncURL(push);
+    syncURL(push, leavingY);
     setDocTitle();
     if (window.__bqPanels && window.__bqPanels.menu) window.__bqPanels.menu({ restoreScroll: false });
     else {
@@ -517,31 +533,99 @@ document.addEventListener('DOMContentLoaded', () => {
   window.__bqGoRoom = showRoomAfterTransitionCurtain;
   window.__bqShowRoomWithCurtain = showRoomAfterTransitionCurtain;
 
-  /* Scroll-spy on the home / design page — the address bar reflects the section in view:
-       hero (top)            → base   ( / or /<lang> )
-       "Design Room" + works → /design   ( /design/<tab> when a tab is active )
-       closing note → footer → base again (simple link)
-     Each becomes a real shareable link (with its own cover). Other rooms keep their URL.
-     Works for every language and section. */
-  let __urlResetT;
-  const __absTop = (el) => el.getBoundingClientRect().top + window.scrollY;
-  /* floating "let's work together" CTA — visible while browsing the Design room,
-     hidden at the hero and once you reach the closing "A short note" section */
+  /* Layers that belong to the room being left: an open post, case study or Behance project. */
+  const closeRoomLayers = () => {
+    if (window.__bqCloseReader) window.__bqCloseReader();       // leaving via the rail closes an open post
+    if (window.__bqCloseWorkCase) window.__bqCloseWorkCase();   // leaving via the rail closes an open case study
+    if (window.__bqCloseBehance) window.__bqCloseBehance();     // and an open Behance project
+  };
+
+  /* The Design Room from anywhere — the rail and menu 01, the hero's "View the work",
+     a scene's discipline link, an archive row, an evidence figure, Latest:
+       no tab          → the room at its hero, unfiltered (/design);
+       'all' or a tab  → the gallery card with that filter (/design, /design/<tab>).
+     The room swaps first. The gallery is reached two frames after the room's
+     bq:route, once its deck has measured: a hidden room's paper offsets are stale. */
+  let galleryLandFrame = 0;
+  const landOnGallery = () => {
+    cancelAnimationFrame(galleryLandFrame);
+    galleryLandFrame = 0;
+    const land = () => {
+      galleryLandFrame = requestAnimationFrame(() => {
+        galleryLandFrame = requestAnimationFrame(() => {
+          galleryLandFrame = 0;
+          if (document.body.dataset.room !== 'portfolio') return;
+          if (window.__bqResetWorkReel) window.__bqResetWorkReel();
+          else scrollToGridTop('auto');
+        });
+      });
+    };
+    if (document.body.dataset.room === 'portfolio') land();
+    else document.addEventListener('bq:route', (event) => {
+      if (event.detail && event.detail.room === 'portfolio') land();
+    }, { once: true });
+  };
+  const openPortfolio = (tab, { push = true } = {}) => {
+    const buttons = Array.from(document.querySelectorAll('.tab[data-filter]'));
+    const want = tab && tab !== 'all' && buttons.some((button) => button.dataset.filter === tab) ? tab : 'all';
+    const button = buttons.find((item) => item.dataset.filter === want);
+    if (button && (currentFilter !== want || !button.classList.contains('is-active'))) setActiveTab(button);
+    if (tab) landOnGallery();
+    if (document.body.dataset.room !== 'portfolio' || !tab) {
+      closeRoomLayers();
+      showRoomAfterTransitionCurtain('portfolio', push);
+    } else {
+      syncURL(push);
+    }
+  };
+  window.__bqOpenPortfolio = openPortfolio;
+
+  /* Each history entry remembers how far down its room the reader had come, so Back
+     and Forward return there (showRoom starts every room at its hero). One quiet
+     write after the scroll settles, never while the menu holds the page. The
+     address itself is never rewritten while a room is read: '/' stays home and
+     '/design' stays the Design Room. */
+  let rememberTimer = 0;
+  const rememberScroll = () => {
+    rememberTimer = 0;
+    if (!routerReady || restoringHistory) return;
+    if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) return;
+    const state = history.state && typeof history.state === 'object' ? history.state : {};
+    const y = Math.round(window.scrollY || 0);
+    if (state.bqY === y) return;
+    try { history.replaceState(Object.assign({}, state, { bqY: y }), '', location.href); } catch (e) {}
+  };
+  let historyScrollFrame = 0;
+  const restoreHistoryScroll = (y) => {
+    cancelAnimationFrame(historyScrollFrame);
+    let tries = 0;
+    const apply = () => {
+      historyScrollFrame = 0;
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const top = Math.min(y, max);
+      if (Math.abs(window.scrollY - top) > 0.75) window.scrollTo({ top, left: 0, behavior: 'auto' });
+      // A deck still measuring (the viewport scheduler can defer it) may grow the room.
+      if (++tries < 3 && max < y) historyScrollFrame = requestAnimationFrame(apply);
+    };
+    // After bq:route the room's decks measure on the next frame; settle after them.
+    historyScrollFrame = requestAnimationFrame(() => { historyScrollFrame = requestAnimationFrame(apply); });
+  };
+
+  /* floating "let's work together" CTA — shown while the Design Room's cards are
+     read (once its second card rises), hidden on the room's hero and once the
+     footer, which carries its own invitation, comes up. Cached paper offsets and
+     an observer only: no layout read per scroll frame. */
   const designCta = document.getElementById('designCta');
+  let ctaFooterNear = false;
   const toggleCta = () => {
     if (!designCta) return;
-    if (isCompact()) { designCta.classList.remove('is-shown'); return; }
-    if (document.body.dataset.room !== 'design') { designCta.classList.remove('is-shown'); return; }
-    const work = document.querySelector('.section.work');     // the "01 — Design Room" section
-    const note = document.querySelector('.practice-note');
-    // The paper right after the portfolio ends the Design Room.
-    const afterWork = document.querySelector('.sites-sheet') || document.querySelector('.service-showcase');
-    const y = window.scrollY;
-    // only once the viewer actually reaches the Design Room — not during the hero/Panjamor
-    const inDesign = work ? (y + window.innerHeight * 0.5) >= __absTop(work) : y > window.innerHeight * 0.55;
-    const ctaEnd = afterWork || note;
-    const beforeEnd = !ctaEnd || (__absTop(ctaEnd) - y) > window.innerHeight * 0.65;
-    designCta.classList.toggle('is-shown', inDesign && beforeEnd);
+    let show = false;
+    if (!isCompact() && document.body.dataset.room === 'portfolio' && !ctaFooterNear) {
+      const second = document.querySelector('#portfolio > .paper-sheet ~ .paper-sheet > .paper-scroll');
+      const start = Number(second && second.dataset.paperStart);
+      show = Number.isFinite(start) && (window.scrollY + window.innerHeight * 0.5) >= start;
+    }
+    designCta.classList.toggle('is-shown', show);
   };
   window.__bqToggleCta = toggleCta;
   let ctaFrame = 0;
@@ -552,33 +636,35 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleCta();
     });
   };
+  const ctaFooter = document.querySelector('.footer.footer-v249');
+  if (designCta && ctaFooter && typeof IntersectionObserver === 'function') {
+    new IntersectionObserver((entries) => {
+      ctaFooterNear = entries.some((entry) => entry.isIntersecting);
+      queueCta();
+    }, { rootMargin: '0px 0px -35% 0px' }).observe(ctaFooter);
+  }
   window.addEventListener('scroll', () => {
     queueCta();
-    if (document.body.dataset.room !== 'design') return;
-    if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) return;
-    clearTimeout(__urlResetT);
-    __urlResetT = setTimeout(() => {
-      if (document.body.dataset.room !== 'design') return;
-      if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) return;
-      const prefix = (currentLang && currentLang !== 'en') ? '/' + currentLang : '';
-      const base = prefix || '/';
-      const work = document.querySelector('.section.work');       // "01 — Design Room" + grid
-      const note = document.querySelector('.practice-note'); // "A short note" → back to simple
-      const postWork = document.querySelector('.sites-sheet') || document.querySelector('.service-showcase') || note;
-      const y = window.scrollY + window.innerHeight * 0.38;       // a touch below the fold
-      let path = base;
-      if (postWork && y >= __absTop(postWork)) {
-        path = base;                                              // below portfolio → plain home link
-      } else if (work && y >= __absTop(work)) {
-        path = prefix + '/design' + (currentFilter && currentFilter !== 'all' ? '/' + currentFilter : '');
-      }
-      const cur  = (location.pathname.replace(/\/+$/, '') || '/');
-      const want = (path.replace(/\/+$/, '') || '/');
-      if (cur !== want) { try { history.replaceState(null, '', path); } catch (e) {} }
-    }, 180);
+    clearTimeout(rememberTimer);
+    rememberTimer = setTimeout(rememberScroll, 220);
   }, { passive: true });
   window.addEventListener('resize', queueCta, { passive: true });
 
+  /* Links a scene builds later (a discipline, an archive row …) are routed alike:
+     [data-route="portfolio"][data-route-tab] opens the Design Room on that filter. */
+  const boundRouteLinks = new WeakSet(Array.from(routeLinks));
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target && e.target.closest ? e.target.closest('a[data-route]') : null;
+    if (!a || boundRouteLinks.has(a) || !validRooms.includes(a.dataset.route)) return;
+    e.preventDefault();
+    if (a.dataset.route === 'portfolio') {
+      openPortfolio(a.dataset.routeTab, { push: true });
+      return;
+    }
+    closeRoomLayers();
+    showRoomAfterTransitionCurtain(a.dataset.route, true);
+  });
   routeLinks.forEach(a => {
     a.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -586,6 +672,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!route) return;
       // allow language buttons to keep their own behavior — they don't have data-route
       e.preventDefault();
+      if (route === 'portfolio') {
+        openPortfolio(a.dataset.routeTab, { push: true });
+        return;
+      }
       if (window.__bqCloseReader) window.__bqCloseReader();   // leaving via the rail closes an open post
       if (window.__bqCloseWorkCase) window.__bqCloseWorkCase();   // leaving via the rail closes an open case study
       if (window.__bqCloseBehance) window.__bqCloseBehance();   // and an open Behance project
@@ -597,20 +687,24 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('popstate', () => {
     const { lang, room, tab } = parseRoute();
     restoringHistory = true;
+    clearTimeout(rememberTimer);
     /* A pending non-English dictionary paints English temporarily. History
        restoring English must still invalidate that outstanding request even
        when currentLang already reflects the English fallback. */
     if (currentLang !== lang || window.__bqDesiredLang !== lang) window.applyLang(lang);
-    const normalizedRoom = room === 'pencemor' ? 'panjamor' : room;
-    const r = validRooms.includes(normalizedRoom) ? normalizedRoom : 'design';
-    if (document.body.dataset.room !== r) showRoom(r, false);
-    if (r === 'design') {
+    const r = validRooms.includes(room) ? room : 'design';
+    const roomChanged = document.body.dataset.room !== r;
+    if (roomChanged) showRoom(r, false);
+    if (r === 'portfolio') {
       const want = tab || 'all';
       if (currentFilter !== want) {
-        const t = document.querySelector(`.tab[data-filter="${want}"]`);
+        const t = Array.from(document.querySelectorAll('.tab[data-filter]')).find((button) => button.dataset.filter === want);
         if (t) activateTab(t, false);
       }
     }
+    /* Back and Forward return to the place this entry's reader had reached. */
+    const y = Number(history.state && history.state.bqY);
+    if (roomChanged && Number.isFinite(y) && y > 0) restoreHistoryScroll(y);
     /* applyLang/showRoom both normally synchronize history; release the guard
        only after every synchronous route callback has completed. */
     queueMicrotask(() => { restoringHistory = false; });
@@ -1321,7 +1415,7 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Re-render the grid showing exactly `n` cards (used by show-less/collapse). */
   const renderUpTo = (n) => {
     if (!gridEl) return;
-    const workTrack = document.querySelector('#design.paper-stack > .section.work.paper-sheet');
+    const workTrack = document.querySelector('#portfolio.paper-stack > .section.work.paper-sheet');
     if (workTrack) delete workTrack.dataset.overflowFloor;
     buildColumns(colCountForWidth());
     const matching = matchingCards();
@@ -1645,7 +1739,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   const clearWorkOverflowFloor = () => {
-    const workTrack = document.querySelector('#design.paper-stack > .section.work.paper-sheet');
+    const workTrack = document.querySelector('#portfolio.paper-stack > .section.work.paper-sheet');
     if (workTrack) delete workTrack.dataset.overflowFloor;
   };
 
@@ -1685,7 +1779,9 @@ document.addEventListener('DOMContentLoaded', () => {
      taps "Load more" to reveal the next batch. No auto-infinite-scroll — the works
      never all load at once, and nothing swaps under the reader as they scroll. */
 
-  window.__bqResetToHomeHero = () => {
+  /* Home top: the home room at scrollY 0, its first card at rest (the home has
+     no hero any more). */
+  window.__bqResetToHomeTop = () => {
     try { window.__bqCloseReader && window.__bqCloseReader(); } catch (e) {}
     try { window.__bqCloseWorkCase && window.__bqCloseWorkCase(); } catch (e) {}
     try { window.__bqCloseBehance && window.__bqCloseBehance(); } catch (e) {}
@@ -1699,15 +1795,17 @@ document.addEventListener('DOMContentLoaded', () => {
     window.__bqGoDocumentTop('auto');
     if (window.__bqOnScroll) window.__bqOnScroll();
   };
+  /* The former name, for an enhancement bundle a browser may still hold. */
+  window.__bqResetToHomeHero = window.__bqResetToHomeTop;
 
-  /* An hour with no movement, in any room or layer, returns to the home page
-     and its hero (owner, 2026-11-23: thirty seconds cut visitors off mid-look). */
-  (function homeHeroIdle() {
+  /* An hour with no movement, in any room or layer, returns to the top of the
+     home page (owner, 2026-11-23: thirty seconds cut visitors off mid-look). */
+  (function homeTopIdle() {
     const IDLE_MS = 60 * 60 * 1000;
     let idleTimer = 0;
     let lastArm = 0;
     const homePath = () => ((currentLang && currentLang !== 'en') ? '/' + currentLang : '/');
-    const atHomeHero = () => {
+    const atHomeTop = () => {
       if ((document.body.dataset.room || 'design') !== 'design') return false;
       if ((window.scrollY || document.documentElement.scrollTop || 0) > 4) return false;
       const path = (location.pathname.replace(/\/+$/, '') || '/');
@@ -1734,12 +1832,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const returnHome = () => {
       idleTimer = 0;
-      if (atHomeHero()) { armIdle(); return; }
+      if (atHomeTop()) { armIdle(); return; }
       try { document.getElementById('dashClose')?.click(); } catch (e) {}
       ['chat', 'latest', 'lang', 'social'].forEach((key) => {
         try { window.__bqPanels?.[key]?.(); } catch (e) {}
       });
-      window.__bqResetToHomeHero();
+      window.__bqResetToHomeTop();
       armIdle();
     };
     const onPointerMove = (event) => {
@@ -1846,27 +1944,30 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.reveal:not(.is-in)').forEach(el => io.observe(el));
   };
 
-  // initial route — restore room AND the Design tab from the URL path/hash
+  // initial route — restore the room AND, in the Design Room, its tab from the URL path/hash
   const { room: startRoomRaw, tab: startTab } = parseRoute();
   const normalizedStartRoom = startRoomRaw;
   const startRoom = validRooms.includes(normalizedStartRoom) ? normalizedStartRoom : 'design';
   showRoom(startRoom);
-  if (startRoom === 'design' && startTab) {
-    const t0 = document.querySelector(`.tab[data-filter="${startTab}"]`);
+  if (startRoom === 'portfolio' && startTab) {
+    const t0 = Array.from(tabs).find((button) => button.dataset.filter === startTab);
     if (t0) activateTab(t0);
   }
-  if (normalizedStartRoom === 'design') {
+  /* /design opens the Design Room at its hero; /design/<tab> lands on the gallery card. */
+  if (normalizedStartRoom === 'portfolio' && startTab) {
     // Wait for the full sheet before resolving a deep link. A fixed 80 ms
     // timer can run while the critical-CSS gate still hides the gallery.
+    // The room's deck measures its papers (and the scene cards above the
+    // gallery their reading distance) in the frame after this event: land after.
     let restored = false;
     const restorePortfolio = () => {
       if (restored || document.documentElement.classList.contains('bq-css-pending')) return;
       restored = true;
-      requestAnimationFrame(() => {
-        if (document.body.dataset.room !== 'design') return;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (document.body.dataset.room !== 'portfolio') return;
         if (window.__bqResetWorkReel) window.__bqResetWorkReel();
         else scrollToGridTop('auto');
-      });
+      }));
     };
     window.addEventListener('bq:css-ready', restorePortfolio, { once: true });
     window.addEventListener('load', restorePortfolio, { once: true });
@@ -2582,6 +2683,114 @@ document.addEventListener('DOMContentLoaded', () => {
 document.getElementById('heroPortrait')?.classList.add('is-in');
 
 /* =========================================================
+   SCENES — time inside a pinned card.
+   window.__bqScenes is the registry the scene chunks call and
+   the loader that brings them in, one chunk per room. The
+   paper deck below (createScene, bindStack) owns the scene
+   distance, its progress and every render: no scroll listener
+   of its own, no frame loop, no layout read while scrolling.
+   ========================================================= */
+(function sceneEngine() {
+  if (window.__bqScenes) return;
+  const html = document.documentElement;
+  const factories = new Map();
+  const scripts = new Map();
+  /* Chunks are classic scripts appended in order. They carry the page's
+     nonce (strict-dynamic admits them anyway). */
+  const nonce = document.currentScript?.nonce
+    || document.querySelector('script[nonce]')?.nonce || '';
+  const roomCards = (roomId) => {
+    const room = roomId ? document.getElementById(roomId) : null;
+    return room ? [...room.querySelectorAll(':scope > .paper-sheet[data-scene]')] : [];
+  };
+  /* Each URL once, exactly as written in index.html (the build adds ?v=). */
+  const attach = (src) => {
+    if (!src) return Promise.resolve(true);
+    if (!scripts.has(src)) {
+      scripts.set(src, new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.async = false;
+        if (nonce) script.nonce = nonce;
+        script.addEventListener('load', () => resolve(true), { once: true });
+        script.addEventListener('error', () => resolve(false), { once: true });
+        (document.head || document.body).appendChild(script);
+      }));
+    }
+    return scripts.get(src);
+  };
+  const api = {
+    version: 1,
+    define(name, factory) {
+      if (typeof name !== 'string' || !name || typeof factory !== 'function' || factories.has(name)) return;
+      factories.set(name, factory);
+      document.querySelectorAll('[data-scene]').forEach((sheet) => {
+        if (sheet.dataset.scene === name) sheet.__bqSceneCard?.adopt(factory);
+      });
+    },
+    get: (name) => factories.get(name),
+    info(sheet) {
+      const state = sheet?.__bqScene;
+      return state
+        ? { name: state.name, start: state.start, length: state.length, hold: state.hold, p: state.p }
+        : null;
+    },
+    cards: roomCards,
+    load(roomId) {
+      const common = document.querySelector('main[data-scene-common]')?.getAttribute('data-scene-common') || '';
+      const room = roomId ? document.getElementById(roomId) : null;
+      const host = room?.hasAttribute('data-scene-src') ? room : room?.querySelector('[data-scene-src]');
+      const own = host?.getAttribute('data-scene-src') || '';
+      return Promise.all([attach(common), attach(own === common ? '' : own)])
+        .then((loaded) => loaded.every(Boolean));
+    },
+    wake(sheet) {
+      sheet?.__bqSceneCard?.wake();
+    },
+  };
+  window.__bqScenes = api;
+
+  /* The first room loads once the stylesheet gate has opened and the opening
+     has lifted (the deck renders no scene while html.film-splashing). After
+     that, every room the router opens loads its own chunk. */
+  let open = false;
+  const activeRoom = () => document.querySelector('.room:not(.is-hidden)')?.id || html.dataset.room || 'design';
+  const begin = () => {
+    if (open) return;
+    open = true;
+    const room = activeRoom();
+    api.load(room);
+    /* The full first render waited for the opening; ask for it now. */
+    roomCards(room).forEach((sheet) => api.wake(sheet));
+  };
+  const afterOpening = () => {
+    if (!html.classList.contains('film-splashing') || typeof MutationObserver !== 'function') {
+      begin();
+      return;
+    }
+    const watch = new MutationObserver(() => {
+      if (html.classList.contains('film-splashing')) return;
+      watch.disconnect();
+      begin();
+    });
+    watch.observe(html, { attributes: true, attributeFilter: ['class'] });
+  };
+  if (html.classList.contains('bq-css-ready')) afterOpening();
+  else window.addEventListener('bq:css-ready', afterOpening, { once: true });
+  document.addEventListener('bq:route', (event) => {
+    if (open) api.load(event?.detail?.room || activeRoom());
+  });
+  /* Dark mode turns the frame over through tokens, with no event of its own.
+     Renderers read their colours in measure(), so a theme change measures
+     every bound scene again, once, for the whole page. */
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(() => {
+      document.querySelectorAll('[data-scene]').forEach((sheet) => sheet.__bqSceneCard?.restyle());
+    }).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+})();
+
+/* =========================================================
    FEATURED PAPER STACK — fixed rounded frames; content scrolls
    inside .paper-scroll. Same system on home + other rooms.
    ========================================================= */
@@ -2593,8 +2802,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   let shellFontsReady = !document.fonts?.load;
   let shellFontsStarted = false;
   let shellRevision = 0;
+  /* The visible room's first paper: a room's hero, or the home's first card
+     (it has no hero), whose frame is in the markup either way. */
   const initialHeroFontLoads = () => {
-    const hero = document.querySelector('.room:not(.is-hidden) > .hero, .room:not(.is-hidden) > .room-hero');
+    const hero = document.querySelector('.room:not(.is-hidden) > .paper-sheet:first-child');
     if (!hero) return [];
     const fonts = new Map();
     const walker = document.createTreeWalker(hero, NodeFilter.SHOW_TEXT);
@@ -2679,8 +2890,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   const PAPER_FIT_STEPS = 7;
   /* A room chapter cannot always fit a small window at a readable size, so it
      stops here and the rest reads on the page track: 5px labels and full-size
-     fields helped nobody. Home papers keep shrinking instead (owner: only the
-     portfolio scrolls), so their copy holds its own floor in polish.css. */
+     fields helped nobody. Home papers keep shrinking instead (they never read
+     inside), so their copy holds its own floor in polish.css. A scene card
+     (data-scene) fits by the same floors: its extra scroll is scene time, not
+     reading, and one whose content still overflows at its floor gives up its
+     scene and reads on the page track like any other chapter. */
   const PAPER_READING_MIN = 0.82;
   const readingPaper = (sheet) => sheet.classList.contains?.('section')
     && ['blog', 'bio', 'contact', 'behance'].includes(sheet.closest?.('.room')?.id);
@@ -2919,6 +3133,305 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   /* Start fading/blurring a touch earlier so the hand-off feels soft */
   const fadeFrom = (raw) => ease(clamp01((raw - 0.02) / 0.58));
 
+  /* ---- Scene cards (window.__bqScenes) ----
+     A card with data-scene stays pinned for its own time: L card heights
+     (data-scene-length), then a short hold H (data-scene-hold: 0.12, or 0 on
+     a deck's first card: a room's hero, the home's first card). That distance takes the place a reading
+     paper's overflow would take, so the pin, the cover and its veil,
+     data-paper-start, keyboard focus and the reading-position restore all
+     stay the deck's own. Progress is arithmetic on the anchors the deck's
+     frame has already read; a renderer writes only its own actors, and only
+     when its card's state changed. "seq" takes its time from the services
+     sequence track instead of adding a distance. */
+  const SCENE_HOLD = 0.12;
+  const SCENE_SMOOTH_MS = 90;
+  const SCENE_SPEED_MS = 80;
+  const sceneNumber = (value, fallback, max) => {
+    const number = parseFloat(value);
+    return Number.isFinite(number) ? Math.min(max, Math.max(0, number)) : fallback;
+  };
+  let sceneMedia = null;
+  const sceneQueries = () => sceneMedia || (sceneMedia = {
+    fine: window.matchMedia('(hover: hover) and (pointer: fine)'),
+    phone: window.matchMedia('(max-width: 820px)'),
+    reduced: window.matchMedia('(prefers-reduced-motion: reduce)'),
+  });
+
+  const createScene = (sheet, scroller, deck) => {
+    const html = document.documentElement;
+    const name = sheet.dataset.scene || '';
+    /* The public state other scripts read (film's guards); kept current. */
+    const state = { name, start: 0, length: 0, hold: 0, p: 0, active: false };
+    let renderer = null;
+    let failed = false;
+    let mode = '';
+    let driven = false;
+    let cardW = 0;
+    let cardH = 0;
+    let fit = 1;
+    let geom = null;
+    let stamp = '';
+    let ps = 0;
+    let v = 0;
+    let lastP = null;
+    let lastNow = 0;
+    let near = false;
+    let marked = false;
+    let full = false;
+    let woken = false;
+    let more = false;
+
+    const report = (error) => {
+      window.console?.error?.(`Scene "${name}" stopped; its card keeps the resting layout.`, error);
+    };
+    /* A renderer that throws is dropped, never the deck frame it runs in. */
+    const invoke = (method, arg) => {
+      const fn = renderer?.[method];
+      if (typeof fn !== 'function') return undefined;
+      try {
+        return fn.call(renderer, arg);
+      } catch (error) {
+        const broken = renderer;
+        renderer = null;
+        failed = true;
+        report(error);
+        try { broken.reset?.(); } catch (_) { /* reported above */ }
+        try { broken.destroy?.(); } catch (_) { /* reported above */ }
+        return undefined;
+      }
+    };
+    /* The carrier's class changes only on a transition (the stage walk and
+       film's guards watch it). */
+    const mark = (active) => {
+      state.active = active;
+      if (active === marked) return;
+      marked = active;
+      sheet.classList.toggle('is-scene-active', active);
+    };
+    const settle = () => {
+      stamp = '';
+      more = false;
+      near = false;
+      lastP = null;
+      lastNow = 0;
+      v = 0;
+      mark(false);
+    };
+
+    const card = {
+      name,
+      /* measure, read pass: the frozen card, never the viewport */
+      read() {
+        cardH = sheet.clientHeight || scroller.clientHeight || 0;
+        cardW = scroller.clientWidth || sheet.clientWidth || 0;
+        fit = parseFloat(sheet.style.getPropertyValue('--bq-paper-fit')) || 1;
+      },
+      /* measure, write pass: this card's scene distance in px (0 = none) */
+      allocate(contentOverflow, sequence) {
+        const length = String(sheet.dataset.sceneLength || '').trim();
+        if (length === 'seq') {
+          mode = sequence ? 'seq' : 'off';
+          state.length = sequence ? sequence.range : 0;
+          state.hold = 0;
+          return 0;
+        }
+        if (contentOverflow > 0 && cardH > 0 && sheet.hasAttribute('data-scene-read')) {
+          /* A long paper that reads on the page track (the Behance grid): its
+             time is the reading itself, so it adds no distance of its own. */
+          mode = 'read';
+          state.length = Math.round(contentOverflow);
+          state.hold = 0;
+          return 0;
+        }
+        if (contentOverflow > 0 || !(cardH > 0)) {
+          mode = 'off';
+          state.length = 0;
+          state.hold = 0;
+          return 0;
+        }
+        mode = 'scene';
+        state.length = Math.round(cardH * sceneNumber(length, 1, 6));
+        state.hold = Math.round(cardH * sceneNumber(sheet.dataset.sceneHold, deck.first ? 0 : SCENE_HOLD, 2));
+        return state.length + state.hold;
+      },
+      /* after the deck has written its anchors */
+      measured() {
+        geom = {
+          cardW, cardH, fit,
+          rtl: html.dir === 'rtl',
+          phone: sceneQueries().phone.matches,
+          dpr: Math.min(2, Number(window.devicePixelRatio) || 1),
+        };
+        if (mode !== 'scene' && mode !== 'seq' && mode !== 'read') {
+          /* Its content no longer fits: it reads like any paper, at rest. */
+          if (driven) invoke('reset');
+          driven = false;
+          settle();
+          return;
+        }
+        driven = true;
+        invoke('measure', geom);
+        full = true;
+      },
+      adopt(factory) {
+        if (renderer || failed) return;
+        let made = null;
+        try {
+          made = factory(sheet, ctx);
+        } catch (error) {
+          failed = true;
+          report(error);
+          return;
+        }
+        if (!made || typeof made.render !== 'function') return;
+        renderer = made;
+        full = true;
+        /* Arriving after the deck's measure: measure it now and draw it on the
+           next frame. Before that, the deck's first measure does both. */
+        if (!geom) return;
+        if (driven) invoke('measure', geom);
+        deck.queue();
+      },
+      wake() {
+        woken = true;
+        deck.queue();
+      },
+      /* the theme turned the frame over: renderers read their tokens in
+         measure(), so measure and draw again (no deck refit is needed) */
+      restyle() {
+        // A hidden room's scenes were reset; its next measure does this.
+        if (!geom || !renderer || (mode !== 'scene' && mode !== 'seq' && mode !== 'read')) return;
+        invoke('measure', geom);
+        full = true;
+        deck.queue();
+      },
+      /* the room was hidden: back to the CSS rest state, and no frame until the
+         deck has measured the room again */
+      reset() {
+        invoke('reset');
+        mode = '';
+        woken = false;
+        settle();
+      },
+      /* Where keyboard focus inside the card lands: start + scene distance x
+         focusProgress. Without an answer it lands on the card's resting look:
+         1, or 0 on a deck's first card (it rests at p = 0, so the first Tab
+         of a visit never moves the page). A card already showing that
+         point, pinned and not yet covered, stays where it is. */
+      target(el) {
+        if (mode !== 'scene') return NaN;
+        const anchor = Number(scroller.dataset.paperStart);
+        if (!Number.isFinite(anchor)) return NaN;
+        const asked = Number(invoke('focusProgress', el));
+        const at = Number.isFinite(asked) ? clamp01(asked) : (deck.first ? 0 : 1);
+        const start = deck.first ? 0 : Math.max(0, anchor);
+        const distance = state.length + state.hold;
+        const offset = window.scrollY - start;
+        if (offset >= state.length * at - 0.5 && offset <= distance + 0.5) return window.scrollY;
+        return Math.round(start + distance * at);
+      },
+      /* one deck frame; true asks for another */
+      frame(input) {
+        if (mode !== 'scene' && mode !== 'seq' && mode !== 'read') return false;
+        const own = input.metrics[deck.index];
+        if (!own || !Number.isFinite(own.naturalTop)) return false;
+        const { y, pin, vh } = input;
+        const top = own.naturalTop;
+        /* A deck's first card starts its time at the top of the page. */
+        const start = deck.first ? 0 : Math.max(0, top - pin + y);
+        const p = state.length > 0 ? clamp01((y - start) / state.length) : (y >= start ? 1 : 0);
+        const next = input.metrics[deck.index + 1];
+        const nextTop = next ? Math.max(pin, next.naturalTop)
+          : input.terminal ? (input.lastExited ? pin : input.terminalTop) : null;
+        const covered = nextTop !== null && nextTop <= pin + 0.75;
+        const active = !covered && (deck.first || top <= pin + 0.5);
+        /* Rendered from one card height before it pins until it is covered. */
+        const inside = !covered && (deck.first || top - pin <= cardH);
+        state.start = start;
+        state.p = p;
+        mark(active);
+        const leaving = near && !inside;
+        near = inside;
+        const due = full || woken;
+        full = false;
+        woken = false;
+        if (!renderer) return false;
+        if (!inside && !leaving && !due) {
+          ps = p;
+          v = 0;
+          lastP = null;
+          lastNow = 0;
+          more = false;
+          return false;
+        }
+        const gap = lastNow ? input.now - lastNow : 0;
+        const dt = gap > 0 && gap <= 100 ? gap : 16.7;
+        lastNow = input.now;
+        if (!inside || lastP === null) {
+          ps = p;
+          v = 0;
+        } else {
+          /* Smoothing is the engine's own and settles; touch keeps the finger's p. */
+          ps = input.fine ? ps + (p - ps) * (1 - Math.exp(-dt / SCENE_SMOOTH_MS)) : p;
+          if (Math.abs(p - ps) < 0.0002) ps = p;
+          v += ((p - lastP) * 1000 / dt - v) * (1 - Math.exp(-dt / SCENE_SPEED_MS));
+          if (p === lastP && Math.abs(v) < 0.002) v = 0;
+        }
+        lastP = inside ? p : null;
+        const enter = deck.first ? 1 : coverProgress(Math.max(pin, top), pin, vh);
+        const exit = nextTop === null ? 0 : coverProgress(nextTop, pin, vh);
+        /* Render on a change, on request (wake, a renderer still moving), after
+           a measure, and once on the way out of the window (active: false). */
+        const key = `${p.toFixed(4)} ${ps.toFixed(4)} ${v.toFixed(3)} ${enter.toFixed(4)} ${exit.toFixed(4)} ${active ? 1 : 0}`;
+        if (due || leaving || more || key !== stamp) {
+          stamp = key;
+          more = invoke('render', { p, ps, v, enter, exit, active, dt, now: input.now }) === true && inside;
+        }
+        return inside && (more || ps !== p || v !== 0);
+      },
+    };
+
+    const ctx = {
+      paper: scroller,
+      stage: scroller.querySelector('[data-scene-stage]'),
+      room: deck.room,
+      lang: () => html.dataset.lang || 'en',
+      rtl: () => html.dir === 'rtl',
+      t: (id, fallback) => (window.BQ_DICT || {})[id] || fallback,
+      get fine() { return sceneQueries().fine.matches; },
+      phone: () => sceneQueries().phone.matches,
+      reduced: () => sceneQueries().reduced.matches,
+      wake: () => card.wake(),
+      onLanguage(fn) {
+        if (typeof fn !== 'function') return () => {};
+        const listener = (event) => {
+          try { fn(event?.detail?.lang || ctx.lang()); } catch (error) { report(error); }
+        };
+        document.addEventListener('bq:language', listener);
+        return () => document.removeEventListener('bq:language', listener);
+      },
+      get works() { return window.__bqWorks; },
+      get film() { return window.__bqFilm; },
+    };
+
+    sheet.__bqScene = state;
+    sheet.__bqSceneCard = card;
+    const factory = window.__bqScenes?.get?.(name);
+    if (factory) card.adopt(factory);
+    return card;
+  };
+
+  /* One pass over a deck's scene cards, inside the deck's own frame and after
+     all of its reads. Nothing renders while the opening still owns the page. */
+  const driveScenes = (cards, input) => {
+    if (document.documentElement.classList.contains('film-splashing')) return false;
+    input.now = performance.now();
+    input.fine = sceneQueries().fine.matches;
+    let more = false;
+    cards.forEach((card) => { if (card.frame(input)) more = true; });
+    return more;
+  };
+
   /* Four services share one paper. A native document track gives each its
      own reading interval before the next paper arrives; no wheel or touch
      event is intercepted. Any genuinely overflowing copy is read in every
@@ -3011,6 +3524,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       : 0;
     const innerMax = liveOverflow > 1 ? Math.ceil(liveOverflow) : 0;
     if (!Number.isFinite(sheetStart)) return false;
+    /* Inside a scene card, focus lands where its renderer shows the element
+       (focusProgress): start + scene distance x progress, not a pixel edge. */
+    const sceneTop = target === sheet || target === scroller ? NaN : sheet?.__bqSceneCard?.target(target);
+    if (Number.isFinite(sceneTop)) {
+      if (Math.abs(sceneTop - window.scrollY) > 0.75) {
+        const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, sceneTop), behavior: still ? 'auto' : behavior });
+      }
+      return true;
+    }
     const serviceStep = Number(scroller.dataset.paperSequenceStep) || 0;
     const servicePanel = serviceStep > 0 ? target.closest('.service-panel') : null;
     const chapterOffset = servicePanel ? Number(servicePanel.dataset.serviceStep) * serviceStep : 0;
@@ -3075,7 +3598,15 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       });
       return;
     }
-    if (!target.closest('.paper-scroll.is-window-driven')) return;
+    const paper = target.closest('.paper-scroll.is-window-driven, .paper-scroll.is-scene-driven');
+    if (!paper) return;
+    // A scene moves the page for keyboard focus only: a click or a tap already
+    // targets what is on screen, wherever the scene stands.
+    if (paper.classList.contains('is-scene-driven')) {
+      let keyboard = true;
+      try { keyboard = target.matches(':focus-visible'); } catch (_) { /* older engines */ }
+      if (!keyboard) return;
+    }
     requestAnimationFrame(() => {
       window.__bqScrollPaperTarget?.(target, { behavior: 'auto', block: 'nearest' });
     });
@@ -3083,9 +3614,18 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
 
   const bindStack = (root, sheets, { requireActive, terminalSheet = null } = {}) => {
     if (!root || sheets.length < 1) return;
-    sheets.forEach((sheet) => {
+    /* Scene cards of this deck (data-scene): never the portfolio track, which
+       has its own reel, and never the footer, which stays independent. */
+    const sceneCards = [];
+    sheets.forEach((sheet, index) => {
       const scroller = sheet.querySelector(':scope > .paper-scroll');
       if (scroller) setupServiceSequence(sheet, scroller);
+      if (scroller && sheet.hasAttribute?.('data-scene')
+        && !sheet.classList.contains('work') && !sheet.classList.contains('paper-sheet--footer')) {
+        sceneCards.push(createScene(sheet, scroller, {
+          room: root.id || '', index, first: index === 0, queue: () => queue(),
+        }));
+      }
     });
     paperStacks.push({ root, sheets, requireActive });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -3094,7 +3634,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let hasMeasured = false;
     let measuredShellRevision = -1;
     let suppressNextPreserve = false;
-    if (root.id === 'design') {
+    /* The gallery's reel restores its own reading place; the deck that holds it
+       (the Design Room) must not restore it a second time. */
+    if (root.id === 'portfolio') {
       window.__bqSuppressNextPaperPreserve = () => { suppressNextPreserve = true; };
     }
 
@@ -3137,6 +3679,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         sheet.classList.remove('is-paper-gone');
         sheet.inert = false;
       });
+      /* Scenes drop their inline state with the room. */
+      sceneCards.forEach((card) => card.reset());
     };
 
     const render = () => {
@@ -3159,6 +3703,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         const sheetStart = Number(scroller?.dataset.paperStart);
         const overflow = Number(scroller?.dataset.paperOverflow) || 0;
         if (!scroller || !allowsInnerScroll(sheet) || overflow <= 0 || !Number.isFinite(sheetStart)) return null;
+        // A scene card's distance is scene time; its paper never scrolls inside.
+        if (scroller.classList?.contains?.('is-scene-driven')) return null;
         const sequence = serviceSequences.get(sheet);
         const position = sequence
           ? serviceSequencePosition(window.scrollY - sheetStart, sequence.step, sequence.panels.length, sequence.overflow)
@@ -3181,6 +3727,12 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const lastSheet = sheets[sheets.length - 1];
       const terminalTop = terminalSheet ? Math.max(pin, terminalSheet.getBoundingClientRect().top) : null;
       const lastExited = terminalSheet ? lastSheet.getBoundingClientRect().bottom <= pin + 0.75 : false;
+
+      /* Scene cards take their time from the anchors read above: no layout
+         read, and a renderer runs only when its card's state changed. */
+      if (sceneCards.length && driveScenes(sceneCards, {
+        y: window.scrollY, pin, vh, metrics, terminalTop, lastExited, terminal: Boolean(terminalSheet),
+      })) queue();
 
       /* Every long paper follows one native document scroll. All geometry
          above is read before scroll offsets and coverage change the frame. */
@@ -3260,8 +3812,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const atEnd = overflow > 0 && inner >= overflow - 1;
       const handoff = Math.max(0, y - (current.start + overflow));
       const sequence = serviceSequences.get(current.sheet);
-      const phase = sequence ? inner / sequence.step : null;
-      return { ...current, inner, atEnd, handoff, phase };
+      /* A scene card keeps its place in scene time, not in pixels: a refit
+         that changes the card's height scales its distance with it. */
+      const scene = !sequence && overflow > 0 && current.scroller.classList.contains('is-scene-driven');
+      const phase = sequence ? inner / sequence.step : scene ? inner / overflow : null;
+      return { ...current, inner, atEnd, handoff, phase, scene };
     };
 
     const measure = () => {
@@ -3318,6 +3873,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         entry.naturalOverflow = allowInner
           ? Math.max(0, scroller.scrollHeight - scroller.clientHeight)
           : 0;
+        // A scene card's own size, read in the same layout as its overflow.
+        sheet.__bqSceneCard?.read();
         sheet.classList.remove('is-paper-measuring');
       });
       terminalSheet?.classList.remove('is-paper-measuring');
@@ -3335,7 +3892,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         const contentOverflow = naturalOverflow > 12 ? Math.ceil(naturalOverflow) : 0;
         const sequence = serviceSequences.get(sheet);
         if (sequence) sequence.measure(contentOverflow);
-        const overflow = sequence ? sequence.range : contentOverflow;
+        /* A scene card holds for its scene time instead (window.__bqScenes);
+           one whose content still overflows after fitting reads instead. */
+        const sceneDistance = sheet.__bqSceneCard?.allocate(contentOverflow, sequence) || 0;
+        const overflow = sequence ? sequence.range : sceneDistance || contentOverflow;
         const hasNaturalOverflow = contentOverflow > 0;
         entry.overflow = overflow;
         entry.contentOverflow = contentOverflow;
@@ -3352,8 +3912,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         } else {
           sheet.style.setProperty('--bq-flow-extra', `${overflow}px`);
         }
-        scroller.classList.toggle('is-window-driven', allowInner && overflow > 0);
-        scroller.classList.toggle('is-paper-scrollable', allowInner && overflow > 0);
+        scroller.classList.toggle('is-window-driven', allowInner && overflow > 0 && !sceneDistance);
+        scroller.classList.toggle('is-paper-scrollable', allowInner && overflow > 0 && !sceneDistance);
+        scroller.classList.toggle('is-scene-driven', sceneDistance > 0);
         sheet.classList.toggle('has-paper-natural-overflow', hasNaturalOverflow);
         scroller.dataset.paperOverflow = String(overflow);
         scroller.dataset.paperNaturalOverflow = String(hasNaturalOverflow ? Math.ceil(naturalOverflow) : 0);
@@ -3449,6 +4010,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           const sequence = serviceSequences.get(readingState.sheet);
           const newInner = sequence && readingState.phase !== null
             ? Math.min(newOverflow, readingState.phase * sequence.step)
+            : readingState.scene
+            ? readingState.phase * newOverflow
             : readingState.atEnd
             ? newOverflow
             : Math.min(readingState.inner, newOverflow);
@@ -3460,11 +4023,14 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         }
       }
       suppressNextPreserve = false;
+      /* Scene renderers measure their own stages now, and every scene card of
+         this room is drawn once with its true state on the next frame. */
+      sceneCards.forEach((card) => card.measured());
       queue();
       /* The portfolio card's pin is the deck's own end. Refresh it after this
-         deck has its final paper heights, or the card unpins when the next
-         sheet arrives and the portfolio shape rises under it. */
-      if (root.id === 'design') window.__bqSyncWorkPin?.();
+         deck has its final paper heights (the scene cards above it included),
+         or the card unpins early and the gallery's origin goes stale. */
+      if (root.id === 'portfolio') window.__bqSyncWorkPin?.();
     };
 
     const queueMeasure = () => {
@@ -3500,9 +4066,14 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       ? new MutationObserver((records) => {
           // Gesture prints never change the paper's layout. Fitting the whole
           // deck for every print/counter tick also disturbed the gallery pin.
+          // Scene actors (.paper-decor) are drawn by renderers and take no part
+          // in the paper's flow either, whether they arrive or change inside.
+          const decor = (node) => node?.nodeType === 1 && Boolean(node.classList?.contains('paper-decor'));
           records = records.filter((record) => {
             const target = record.target?.nodeType === 1 ? record.target : record.target?.parentElement;
-            return !target?.closest?.('.hero-work-trail,.hero-work-discover,.hero-work-folio,.hero-work-mark');
+            if (target?.closest?.('.hero-work-trail,.hero-work-discover,.hero-work-folio,.hero-work-mark,.paper-decor')) return false;
+            const nodes = [...(record.addedNodes || []), ...(record.removedNodes || [])];
+            return !(nodes.length && nodes.every(decor));
           });
           if (!records.length) return;
           records.forEach((record) => {
@@ -3511,6 +4082,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
                 node.nodeType === 1
                 && node.parentElement?.classList.contains('paper-scroll')
                 && !node.classList.contains('paper-reading-spacer')
+                && !node.classList.contains('paper-decor')
               ) {
                 resizeObserver.observe(node);
               }
@@ -3524,7 +4096,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const scroller = sheet.querySelector(':scope > .paper-scroll');
       scroller?.addEventListener('scroll', () => {
         const sequence = serviceSequences.get(sheet);
-        updatePaperMeter(sheet, scroller, sequence ? sequence.overflow : Number(scroller.dataset.paperOverflow) || 0);
+        // A scene card's distance is scene time, never a reading meter.
+        const reading = scroller.classList.contains('is-scene-driven') ? 0 : Number(scroller.dataset.paperOverflow) || 0;
+        updatePaperMeter(sheet, scroller, sequence ? sequence.overflow : reading);
       }, { passive: true });
       if (scroller && resizeObserver) {
         // The gallery card stays viewport-sized while its outer track grows.
@@ -3533,7 +4107,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         if (sheet.classList.contains('work')) resizeObserver.observe(sheet);
         resizeObserver.observe(scroller);
         [...scroller.children]
-          .filter((child) => !child.classList.contains('paper-reading-spacer'))
+          .filter((child) => !child.classList.contains('paper-reading-spacer') && !child.classList.contains('paper-decor'))
           .forEach((child) => resizeObserver.observe(child));
         mutationObserver?.observe(scroller, { childList: true, subtree: true });
       }
@@ -3542,43 +4116,35 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     queueMeasure();
   };
 
-  /* ---- Home deck ---- */
+  /* ---- Home deck ----
+     The home has no hero: its first card (From pencil to Illustrator) is the
+     deck's first paper, so its scene holds nothing and starts at the top of
+     the page (deck.first). Every card names itself (data-paper). */
   const design = document.getElementById('design');
   if (design) {
     design.classList.add('paper-stack');
 
-    const hero = design.querySelector(':scope > .hero');
     const footer = document.querySelector('.footer.footer-v249');
     const sections = [...design.querySelectorAll(':scope > .section')];
 
     document.querySelectorAll('.hero-flow-spacer').forEach((node) => node.remove());
 
-    if (hero && sections.length) {
-      hero.classList.remove('is-hero-pinned', 'is-hero-covered');
-      hero.classList.add('paper-sheet');
-      hero.dataset.paper = 'hero';
-      hero.dataset.paperFit = '';
-      hero.style.setProperty('--bq-paper-z', '1');
-      wrapPaperScroll(hero);
-
-      const paperNames = [
-        ['statement', 'statement'], ['recent-work', 'recent'], ['work', 'work'], ['sites-sheet', 'sites'],
-        ['behance-teaser', 'behance'], ['service-showcase', 'practice'],
-        ['practice-note', 'note'], ['logos-section', 'clients'], ['latest-blog', 'blog']
-      ];
+    if (sections.length) {
       sections.forEach((sheet, i) => {
         sheet.classList.add('paper-sheet');
-        sheet.dataset.paper = sheet.dataset.paper || paperNames.find(([className]) => sheet.classList.contains(className))?.[1] || `sheet-${i + 1}`;
+        sheet.dataset.paper = sheet.dataset.paper || `sheet-${i + 1}`;
         sheet.style.setProperty('--bq-paper-z', String((i + 2) * 10));
         if (sheet.classList.contains('work')) {
           delete sheet.dataset.paperScroll;
           delete sheet.dataset.paperFit;
         } else {
           sheet.dataset.paperScroll = 'inner';
-          /* Short home papers fit; services retain a native reading track
-             only when their compact content exceeds the frame. */
+          /* Home papers are drawn to fit their card; one whose copy still
+             overflows at its floor reads on the native page track. */
           sheet.dataset.paperFit = '';
         }
+        /* The first card brings its frame in the markup (the cold-start
+           paper); every other card is wrapped here. */
         wrapPaperScroll(sheet);
       });
 
@@ -3591,14 +4157,15 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         wrapPaperScroll(footer);
       }
 
-      bindStack(design, [hero, ...sections, footer].filter(Boolean), { requireActive: true });
+      bindStack(design, [...sections, footer].filter(Boolean), { requireActive: true });
     }
   }
 
-  /* ---- Blog / Bio / Contact — the same paper deck as the main room ---- */
+  /* ---- The Design Room / Journal / Designer / Let's talk / Behance — the same
+     paper deck as the main room ---- */
   const sharedFooter = document.querySelector('.footer.footer-v249');
   if (sharedFooter) sharedFooter.dataset.paperFit = '';
-  ['blog', 'bio', 'contact', 'behance'].forEach((id) => {
+  ['portfolio', 'blog', 'bio', 'contact', 'behance'].forEach((id) => {
     const room = document.getElementById(id);
     if (!room) return;
     room.classList.add('paper-stack', 'room-paper');
@@ -3610,14 +4177,21 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     sheets.forEach((sheet, index) => {
       sheet.classList.add('paper-sheet');
       sheet.classList.remove('room-sheet--one');
-      sheet.dataset.paper = `${id}-${index + 1}`;
+      // A scene card keeps the name its markup gives it (data-paper="flight").
+      sheet.dataset.paper = sheet.dataset.paper || `${id}-${index + 1}`;
       sheet.style.setProperty('--bq-paper-z', String((index + 1) * 10));
 
-      /* Room chapters, like the home papers, are drawn to fit their card
-         (fitPaper) instead of reading inside it; the inner reading track is
-         only the fallback below the smallest legible size. The hero never
-         becomes a nested scroller. */
-      if (sheet.classList.contains('section')) {
+      /* The gallery owns its tall track (portfolioMagicScroll below): like at
+         home, it is neither fitted nor read through the deck's inner track. */
+      if (sheet.classList.contains('work')) {
+        delete sheet.dataset.paperScroll;
+        delete sheet.dataset.paperFit;
+        delete sheet.dataset.paperFitGroup;
+      } else if (sheet.classList.contains('section')) {
+        /* Room chapters, like the home papers, are drawn to fit their card
+           (fitPaper) instead of reading inside it; the inner reading track is
+           only the fallback below the smallest legible size. The hero never
+           becomes a nested scroller. */
         sheet.dataset.paperFit = '';
         // Measurement adds reading distance only for genuine overflow after
         // fitting. Even a tiny window must keep every tool/certificate reachable.
@@ -3712,7 +4286,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   }());
 
   (function portfolioMagicScroll() {
-    const track = document.querySelector('#design.paper-stack > .section.work.paper-sheet');
+    const track = document.querySelector('#portfolio.paper-stack > .section.work.paper-sheet');
     const card = track?.querySelector(':scope > .paper-scroll');
     if (!card) return;
     const phoneEntry = window.matchMedia('(max-width: 820px)');
@@ -3740,27 +4314,26 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     }
     const headEl = card.querySelector(':scope > .work-head');
     const tabsWrap = headEl && headEl.querySelector('.tabs-wrap');
-    /* MOBILE: the section-head ("Design Room / A small catalogue…") sits in the
-       head ABOVE the tabs, and the head flows at the card top (owner: put the
-       buttons UNDER that heading). DESKTOP: the tabs are a side rail, so the
-       section-head stays at the top of the scrolling reel instead. */
+    /* At every width the section-head ("Design Room / A small catalogue…") sits
+       in the head ABOVE the tabs, and the head flows at the card top (owner: put
+       the buttons UNDER that heading; the portfolio is its own room now, so its
+       tabs belong at the top, not in a side rail). On scroll the heading slides
+       away and only the tabs stay pinned (see measure / drive). */
     const placeChrome = () => {
       const sh = card.querySelector('.section-head');
       if (!headEl || !tabsWrap) return;
-      const mobile = window.matchMedia('(max-width: 1024px)').matches;
-      card.classList.toggle('work-head-flow', mobile);
-      if (mobile) {
-        if (sh && (sh.parentElement !== headEl || sh.nextElementSibling !== tabsWrap)) {
-          headEl.insertBefore(sh, tabsWrap);
-        }
-      } else if (sh && sh.parentElement === headEl) {
-        reel.insertBefore(sh, reel.firstChild);
+      card.classList.add('work-head-flow');
+      if (sh && (sh.parentElement !== headEl || sh.nextElementSibling !== tabsWrap)) {
+        headEl.insertBefore(sh, tabsWrap);
       }
     };
+    placeChrome();   /* no layout read: the first paint already has the tabs on top */
     let overflow = 0;
     let cardH = 0;
     let pinStay = 0;        /* extra track past the hand-off, so the card unpins with the deck */
-    let collapseDist = 0;   /* how far the head slides up before the tabs pin (mobile) */
+    let pinTravel = 0;      /* how far the sticky card can travel down its track */
+    let lastCard = false;   /* the room's last card: the shared footer follows, nothing covers it */
+    let collapseDist = 0;   /* how far the head slides up before the tabs pin */
     const nextSheet = () => {
       const n = track.nextElementSibling;
       return (n && n.classList && n.classList.contains('paper-sheet')) ? n : null;
@@ -3793,7 +4366,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         paintedY = paintedHeadY = null;
         holdY = null;
       }
-      /* Mobile: the head holds the section-head heading + the tabs. On scroll the
+      /* The head holds the section-head heading + the tabs. On scroll the
          head slides up by collapseDist so the HEADING scrolls away and ONLY the
          tabs stay pinned at the top (owner). The reel starts below the full head.
          Tab switches freeze this so the heading cannot drop back into view. */
@@ -3828,16 +4401,20 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          pushed out by the bottom of its own track, so a track that ended at the
          hold let the portfolio shape rise the moment "What I do" reached the
          pin — every other sheet stays put until the deck itself ends. */
-      const baseTrack = cardH * 2 + overflow;
+      /* As the room's last card (the Design Room ends with the gallery) the reel
+         scrolls through `overflow` and the card then leaves with the room: the
+         shared footer comes up behind it, and no next sheet needs a hold. */
+      const next = nextSheet();
+      lastCard = !next;
+      const baseTrack = lastCard ? cardH + overflow : cardH * 2 + overflow;
       /* Read the deck before writing the track. Resetting the track to the
          base length first pulls every later sheet up — the next measure then
          sees a short deck and deletes the extension, so the card rises again.
          An extension that is already applied ends at the deck, and the
          following margin cancels it, so this distance stays the same. */
-      const next = nextSheet();
       const deck = track.parentElement;
       let stay = 0;
-      if (deck && typeof deck.getBoundingClientRect === 'function') {
+      if (!lastCard && deck && typeof deck.getBoundingClientRect === 'function') {
         const padBottom = parseFloat(getComputedStyle(deck).paddingBottom) || 0;
         const deckContentBottom = deck.getBoundingClientRect().bottom + window.scrollY - padBottom;
         const currentTrack = track.getBoundingClientRect().height;
@@ -3845,6 +4422,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         stay = Math.max(0, Math.round(deckContentBottom + missing - trackOrigin - baseTrack));
       }
       pinStay = stay;
+      pinTravel = baseTrack + stay - cardH;
       track.style.setProperty('--work-track-h', (baseTrack + stay) + 'px');
       /* Overlap the next sheet by the hold plus the extra pin length, in fixed
          px (not the dvh CSS margin, which drifts as the mobile address bar
@@ -3879,14 +4457,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
        is unchanged; remembered so the write happens only on a real transition. */
     let coveredNow = null;
     const applyCovered = (cardTop, g) => {
-      const covered = cardTop < g - 1;
+      /* The last card is never covered: it leaves upward in plain sight while the
+         footer arrives, so it stays painted the whole way. */
+      const covered = !lastCard && cardTop < g - 1;
       if (covered === coveredNow) return;
       coveredNow = covered;
       card.style.visibility = covered ? 'hidden' : 'visible';
     };
     const rememberReading = (local) => {
       const span = overflow + cardH;
-      const active = document.body.dataset.room === 'design'
+      const active = document.body.dataset.room === 'portfolio'
         && span > 0
         && local >= -1
         && local <= span + 1;
@@ -3922,7 +4502,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
       scrollPending = false;
-      if (document.body.dataset.room !== 'design') return;
+      if (document.body.dataset.room !== 'portfolio') return;
       if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) return;
 
       /* ---- reads ---- */
@@ -3932,7 +4512,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       // needed after another scroll module has written its own transforms.
       // Menu motion is excluded above; closure remeasures the real origin.
       const trackTop = trackOrigin - window.scrollY;
-      const cardTop = Math.min(Math.max(g, trackTop), trackTop + cardH + overflow + pinStay);
+      const cardTop = Math.min(Math.max(g, trackTop), trackTop + pinTravel);
       const local = g - trackTop;
       let entryClip = 0;
       if (phoneEntry.matches) {
@@ -4007,7 +4587,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         if (scrollPending && !raf) raf = requestAnimationFrame(drive);
         return;
       }
-      if (document.body.dataset.room !== 'design'
+      if (document.body.dataset.room !== 'portfolio'
         || document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) {
         // A cancelled scroll frame would have discarded movement while the
         // gallery was inactive. Do the same here so reopening does not treat
@@ -4039,7 +4619,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const saved = pendingAppendOffset !== null
         ? { phase: 'reel', offset: pendingAppendOffset }
         : workReadingState.active
-        && document.body.dataset.room === 'design'
+        && document.body.dataset.room === 'portfolio'
         && liveLocal >= -tolerance
         && liveLocal <= oldSpan + tolerance
         ? { ...workReadingState }
@@ -4069,9 +4649,21 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
        restoring a scroll offset, keeps the pin extension on the deck's final
        height instead of the height from the first gallery frame. */
     window.__bqSyncWorkPin = () => {
-      if (document.body.dataset.room !== 'design') return;
+      if (document.body.dataset.room !== 'portfolio') return;
       if (track.dataset.holdTrack === '1') return;
+      const origin = trackOrigin;
+      const saved = workReadingState.active ? { ...workReadingState } : null;
       measure();
+      /* The scene cards above the gallery buy their reading distance in this
+         deck measure, so the gallery can move down the page under a reader who
+         is inside it. Keep the same images under the eye, as remeasure() does. */
+      if (saved && Math.abs(trackOrigin - origin) > 0.75) {
+        const local = saved.phase === 'hold'
+          ? overflow + (cardH * saved.progress)
+          : Math.min(overflow, Math.max(0, Number.isFinite(saved.offset) ? saved.offset : overflow * saved.progress));
+        const targetY = Math.max(0, trackOrigin - gutter() + local);
+        if (Math.abs(targetY - window.scrollY) > 0.75) window.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
+      }
       drive();
     };
     /* Sending the reel home. remeasure() restores the saved reading position
@@ -4190,8 +4782,11 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
   /* A sticky sheet still intersects the viewport after the next paper has
      covered it; the deck marks that state on the sheet itself. */
   const covered = () => Boolean(sheet && (sheet.inert || sheet.classList.contains('is-paper-gone')));
+  /* While its scene card is pinned, the scroll chooses the entry instead
+     (the class changes only on a transition, and the observer below hears it). */
   const mayWalk = () => inView && count() > 1 && !covered()
-    && !pointerHeld && !focusHeld && !hold && !document.hidden;
+    && !pointerHeld && !focusHeld && !hold && !document.hidden
+    && !sheet?.classList.contains('is-scene-active');
 
   const stop = () => {
     if (!run) return;
@@ -4564,7 +5159,14 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
       ? Math.min(Math.max(top / cachedMax, 0), 1)
       : deck;
     // Keep the control through small scroll corrections near its threshold.
-    const shown = shownNow ? top > 40 : top > 160;
+    let shown = shownNow ? top > 40 : top > 160;
+    /* The home's cards are full-screen scenes down to the dock: there the control would sit
+       on their works, so it waits for the home's last card (arithmetic on the deck's own
+       anchors, no layout read). */
+    if (shown && (document.body.dataset.room || 'design') === 'design') {
+      const lastStart = Number(progressSheets[progressSheets.length - 1]?.dataset.paperStart);
+      if (Number.isFinite(lastStart) && top < lastStart) shown = false;
+    }
     if (shown !== shownNow) {
       shownNow = shown;
       control.classList.toggle('is-shown', shown);

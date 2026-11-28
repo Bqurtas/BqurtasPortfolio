@@ -8,8 +8,10 @@ import { LANGUAGES, localizedCopySource } from '../scripts/generate-localized-co
 test('edge translations equal the current fully loaded browser dictionaries', async () => {
   const generated = await readFile(new URL('../functions/_localized-copy.js', import.meta.url), 'utf8');
   assert.equal(generated, await localizedCopySource(), 'run npm run build after changing translation text or markup');
-  assert.equal(LOCALIZED_COPY.en['name.first'], 'Barakat');
-  assert.equal(LOCALIZED_COPY.en['name.last'], 'Qurtas');
+  // The first card names him in Latin in every language (his logo's name), and its own line
+  // says what he is: that line is the first translated text of the page.
+  assert.equal(LOCALIZED_COPY.en['sx.ai.role'], 'Graphic designer, Hewlêr');
+  assert.notEqual(LOCALIZED_COPY.ku['sx.ai.role'], LOCALIZED_COPY.en['sx.ai.role']);
 });
 
 test('all seven localized routes translate existing content and retain authored inline markup', async (t) => {
@@ -55,7 +57,7 @@ test('all seven localized routes translate existing content and retain authored 
       assert.equal(response.headers.get('content-language'), bcp47[lang]);
       const textHandler = registrations.get('[data-i18n]');
       assert.ok(textHandler, 'localized body text must be rendered before browser JavaScript');
-      for (const key of ['hero.lede', 'hero.place', 'svc.title', 'svc.identity.desc', 'bio.lede', 'bp.p1', 'contact.title', 'f.loc', 'rh.behance.sub', 'd.bh.title']) {
+      for (const key of ['sx.ai.role', 'sx.ai.cue', 'sx.ai.step1', 'sx.flight.title', 'rh.portfolio.sub', 'bio.lede', 'bp.p1', 'contact.title', 'f.loc', 'rh.behance.sub', 'sx.split.posters.line']) {
         const element = elementFor('data-i18n', key);
         textHandler.element(element);
         assert.ok(LOCALIZED_COPY[lang][key], `${lang}.${key} should have authored text`);

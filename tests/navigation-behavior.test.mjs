@@ -70,12 +70,12 @@ test('inline boot code does not duplicate the core go-up click or schedule later
 });
 
 test('initial gallery navigation waits for full CSS and runs once', () => {
-  const source = main.slice(main.indexOf("  if (normalizedStartRoom === 'design') {"), main.indexOf('  routerReady = true;'));
+  const source = main.slice(main.indexOf("  if (normalizedStartRoom === 'portfolio' && startTab) {"), main.indexOf('  routerReady = true;'));
   let pending = true, resets = 0;
   const listeners = {};
   vm.runInNewContext(source, {
-    normalizedStartRoom: 'design',
-    document: { body: { dataset: { room: 'design' } }, documentElement: { classList: { contains: () => pending } } },
+    normalizedStartRoom: 'portfolio', startTab: 'logo',
+    document: { body: { dataset: { room: 'portfolio' } }, documentElement: { classList: { contains: () => pending } } },
     window: {
       addEventListener: (type, callback) => { listeners[type] = callback; },
       __bqResetWorkReel: () => { resets++; },
@@ -88,6 +88,22 @@ test('initial gallery navigation waits for full CSS and runs once', () => {
   listeners['bq:css-ready']();
   listeners.load();
   assert.equal(resets, 1);
+});
+
+test('a bare /design opens the Design Room at its hero, without landing on the gallery', () => {
+  const source = main.slice(main.indexOf("  if (normalizedStartRoom === 'portfolio' && startTab) {"), main.indexOf('  routerReady = true;'));
+  const listeners = {};
+  vm.runInNewContext(source, {
+    normalizedStartRoom: 'portfolio', startTab: undefined,
+    document: { body: { dataset: { room: 'portfolio' } }, documentElement: { classList: { contains: () => false } } },
+    window: {
+      addEventListener: (type, callback) => { listeners[type] = callback; },
+      __bqResetWorkReel: () => assert.fail('only /design/<tab> lands on the gallery card'),
+    },
+    requestAnimationFrame: callback => callback(), setTimeout: () => assert.fail('no landing timer for the room hero'),
+    scrollToGridTop: () => assert.fail('the room hero stays at the top'),
+  });
+  assert.deepEqual(Object.keys(listeners), []);
 });
 
 function loadResumePolicy(path, storedAway = '1000') {
@@ -173,7 +189,7 @@ function loadHomeIdle({ room = 'bio', path = '/bio', hidden = false, scrollY = 0
     setTimeout(callback, delay) { const id = ++nextTimer; timers.set(id, { at: now + delay, callback }); return id; },
     clearTimeout(id) { timers.delete(id); },
     __bqPanels: { chat() { closed.push('chat'); } },
-    __bqResetToHomeHero() {
+    __bqResetToHomeTop() {
       resets += 1;
       document.body.dataset.room = 'design';
       location.pathname = '/';
@@ -181,7 +197,7 @@ function loadHomeIdle({ room = 'bio', path = '/bio', hidden = false, scrollY = 0
       chatOpen = false;
     },
   };
-  const start = main.indexOf('  (function homeHeroIdle()');
+  const start = main.indexOf('  (function homeTopIdle()');
   const end = main.indexOf('  /* ---------- COUNT UP', start);
   assert.ok(start >= 0 && end > start);
   vm.runInNewContext(main.slice(start, end), {
@@ -205,7 +221,7 @@ function loadHomeIdle({ room = 'bio', path = '/bio', hidden = false, scrollY = 0
   };
 }
 
-test('an hour without movement returns any room or scrolled page to the home hero', () => {
+test('an hour without movement returns any room or scrolled page to the top of home', () => {
   const away = loadHomeIdle();
   away.advance(30_000);
   assert.equal(away.resets, 0, 'thirty seconds of looking no longer sends a visitor away');
@@ -216,7 +232,7 @@ test('an hour without movement returns any room or scrolled page to the home her
   assert.equal(away.location.pathname, '/');
   assert.equal(away.closed.includes('chat'), true);
   away.advance(HOUR);
-  assert.equal(away.resets, 1, 'the home hero does not reset itself again');
+  assert.equal(away.resets, 1, 'the top of home does not reset itself again');
 
   const moving = loadHomeIdle({ room: 'contact', path: '/contact' });
   moving.advance(40 * 60_000);
@@ -226,7 +242,7 @@ test('an hour without movement returns any room or scrolled page to the home her
   moving.advance(20 * 60_000);
   assert.equal(moving.resets, 1);
 
-  const scrolled = loadHomeIdle({ room: 'design', path: '/design', scrollY: 900 });
+  const scrolled = loadHomeIdle({ room: 'design', path: '/', scrollY: 900 });
   scrolled.advance(HOUR);
   assert.equal(scrolled.resets, 1);
   assert.equal(scrolled.location.pathname, '/');

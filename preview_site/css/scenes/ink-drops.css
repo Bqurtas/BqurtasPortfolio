@@ -1,0 +1,27 @@
+/* Scene: ink-drops (N) — the contact room's hero, "Let's talk." (js/scenes/ink-drops.js).
+   One canvas over the whole paper, made by the renderer as the paper's first child: it lies
+   above the film's ink field (the paper's ::before, z 0, painted first) and under the
+   room's type (.room-hero-inner, z 1), so a drop that crosses a letter becomes one ink with
+   it. It never takes the pointer (the renderer listens on the paper). Without the renderer,
+   at p = 0 and after reset() it is empty: today's hero. Its own zoom stays 1 so it covers
+   the paper exactly whatever the paper fit; the renderer measures the title on screen. */
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > [data-scene="ink-drops"] > .paper-scroll > .sx-ink {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  max-block-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  zoom: 1 !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}

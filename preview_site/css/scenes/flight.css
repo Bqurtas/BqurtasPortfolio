@@ -1,0 +1,267 @@
+/* Scene: flight (catalogue C; the new card #flight; js/scenes/flight.js).
+   A paper card: the head (eyebrow, a hairline that fills with the flight, the years; under
+   them the title in the shared scale of its neighbours), a field where the works fly in
+   depth, and at the end his name in Liana with the way into the Design Room. The field
+   spans the paper's whole width (the renderer measures the paper's side padding into
+   --sx-flight-l / --sx-flight-r), so a work leaves through the paper's own rounded edge; it
+   fades out under the head and above the dock instead of being cut. The renderer writes
+   transform and opacity on the works, the hairline's scale, the name's text node and the
+   call to action's opacity; nothing here animates. Resting state (no renderer, and p = 1):
+   the name written and the call to action, no work in the air. */
+
+/* ---- head: eyebrow · hairline · years on one line, the title under it ---------------- */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-head {
+  display: grid !important;
+  grid-template-columns: auto minmax(24px, 1fr) auto !important;
+  grid-template-areas: "eye rule years" "title title title" !important;
+  align-items: center !important;
+  column-gap: clamp(14px, 1.8vw, 26px) !important;
+  row-gap: 14px !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* the legacy fit rule caps a fitted paper's children at 1280px: the head line runs to the
+   paper's end padding, as it starts at its start padding */
+:root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #flight.paper-sheet > .paper-scroll > .sx-flight-head {
+  max-inline-size: none !important;
+}
+
+/* The title, in the shared .sx-title scale (its neighbours #shelves and #pages carry it). */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-title {
+  grid-area: title !important;
+  position: static !important;
+  justify-self: start !important;
+  max-width: 16em !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: clamp(28px, 3.75vw, 54px) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.06 !important;
+  letter-spacing: -.026em !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  text-wrap: balance;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-title em {
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+}
+
+/* Sorani and Arabic: joined letters, room for them, and the title's second voice in a
+   quieter ink instead of the Latin italic (as on the other home cards) */
+:root[data-scenes][dir="rtl"] #design#design#design#design #flight .sx-flight-title {
+  line-height: 1.3 !important;
+  letter-spacing: 0 !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design#design #flight .sx-flight-title em {
+  font-style: normal !important;
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-head > .sx-eyebrow {
+  grid-area: eye !important;
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-rule {
+  grid-area: rule !important;
+  position: relative !important;
+  display: block !important;
+  min-width: 24px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--ink) 12%, transparent) !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-rule-fill {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  background: var(--ink) !important;
+  transform-origin: left center !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design#design #flight .sx-flight-rule-fill {
+  transform-origin: right center !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-years {
+  grid-area: years !important;
+  direction: ltr !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* ---- stage: the works in depth ------------------------------------------------------ */
+/* The stage lets the field out to the paper's sides; the field does the clipping. */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-stage {
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+/* The field: the stage's height, the paper's whole width (its side padding measured by the
+   renderer); a work leaves through the paper's own edge at the sides and dissolves under
+   the head and above the dock's reserve at the top and the foot. */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-world {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: calc(-1 * var(--sx-flight-l, 0px)) !important;
+  right: calc(-1 * var(--sx-flight-r, 0px)) !important;
+  z-index: 1 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: clip !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+/* every work hangs from the field's centre (the renderer adds its place in depth) */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-work {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  display: block !important;
+  width: 120px;
+  height: 150px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  overflow: hidden !important;
+  opacity: 0;
+  transform-origin: 0 0 !important;
+  pointer-events: none !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-work > img {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+  -webkit-user-drag: none;
+  user-select: none !important;
+}
+
+/* A book cover's file is a mock-up on a transparent ground (a margin, a baked shadow,
+   rounded corners, a lit spine): only its printed face flies. The 320 x 500 files: the
+   window 20..291.5 x 8..454.5 that #shelves uses (the anchor carries that face's
+   proportion, 271.5 / 446.5). */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-work.is-mock > img {
+  position: absolute !important;
+  left: -7.366% !important;
+  top: -1.792% !important;
+  width: 117.864% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: fill !important;
+  border-radius: 0 !important;
+}
+
+/* BookCover1/3/5/7 (320 x 478): the window 32..288 x 23..412 (256 x 389) */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-work.is-mock-b > img {
+  left: -12.5% !important;
+  top: -5.913% !important;
+  width: 125% !important;
+}
+
+/* A work in the air is a link on desktop; on touch the flight never takes the finger. */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #design#design#design#design #flight .sx-flight-work.is-on {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+}
+
+/* ---- the end: his name, then the way in --------------------------------------------- */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-end {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(16px, 3.2vh, 34px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+}
+
+/* One line in Liana, ink on paper, exactly as simple as the hero's. The ghost holds the
+   whole name's place; the typed copy grows inside it from the left, so every letter lands
+   where it belongs and nothing re-centres while the name is written. */
+:root[data-scenes] #design#design#design#design #flight .sx-flight-name {
+  position: relative !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 .2em !important;
+  direction: ltr !important;
+  text-align: left !important;
+  white-space: nowrap !important;
+  font-size: var(--sx-flight-name, clamp(40px, 8.4vw, 112px)) !important;
+  line-height: 1.32 !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-name,
+:root[data-scenes] #design#design#design#design #flight .sx-flight-name * {
+  font-family: 'Liana', 'Fraunces', serif !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-ghost {
+  display: inline !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-typed {
+  position: absolute !important;
+  top: 0 !important;
+  left: .2em !important;
+  display: none !important;
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-stage.is-live .sx-flight-ghost {
+  color: transparent !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-stage.is-live .sx-flight-typed {
+  display: block !important;
+}
+
+:root[data-scenes] #design#design#design#design #flight .sx-flight-cta {
+  pointer-events: auto;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design#design #flight .sx-flight-cta i {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design#design #flight .sx-flight-head {
+    gap: 12px !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #flight .sx-flight-end {
+    gap: 18px !important;
+  }
+}

@@ -125,15 +125,16 @@
     window.addEventListener('focus', setAppVhSoon);
     window.addEventListener('load', setAppVhSoon);
 
-    /* ---- Return to the hero after a long pause in this document ----
+    /* ---- Return to the home's top after a long pause in this document ----
        Fresh loads keep their requested route. A restored or backgrounded tab
-       returns to the home hero only after the five-minute away timer. */
+       returns to the top of the home page only after the away timer. */
     if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
     const bqToTop  = () => { try { window.scrollTo(0, 0); } catch (e) {} };
     const bqToHero = () => {
       setAppVhSoon();
       try {
-        if (window.__bqResetToHomeHero) { window.__bqResetToHomeHero(); return; }
+        const resetHome = window.__bqResetToHomeTop || window.__bqResetToHomeHero;
+        if (resetHome) { resetHome(); return; }
         else if (window.__bqShowRoom) window.__bqShowRoom('design');
       } catch (e) {}
       bqToTop();
@@ -280,9 +281,12 @@
 
     const rcLang = () => document.documentElement.dataset.lang || 'en';
     const trFor  = (route) => (window.ROOMCARD_I18N && window.ROOMCARD_I18N[rcLang()] && window.ROOMCARD_I18N[rcLang()][route]) || null;
+    /* The rail's 01 opens the Design Room (route 'portfolio'); its card, name and
+       translations keep the key 'design' they were written under. */
+    const CARD_KEY = { portfolio: 'design' };
     let hideT;
     const show = (link) => {
-      const route = link.dataset.route;
+      const route = CARD_KEY[link.dataset.route] || link.dataset.route;
       const r = ROOMS[route];
       if (!r) return;
       clearTimeout(hideT);
@@ -306,12 +310,6 @@
     card.addEventListener('mouseenter', () => clearTimeout(hideT));
     card.addEventListener('mouseleave', hide);
   })();
-
-  /* Pencemor "View the work" → jump to the gallery */
-  $('#pencemorViewWork')?.addEventListener('click', () => {
-    const head = document.querySelector('#design .section.work .section-head') || document.getElementById('grid');
-    scrollTarget(head, { behavior: 'smooth', block: 'start' });
-  });
 
   /* =======================================================
      3a · PROFILE CARD — hover the Bq logo
@@ -377,6 +375,7 @@
     };
 
     const goToSection = (tab) => {
+      if (typeof window.__bqOpenPortfolio === 'function') { window.__bqOpenPortfolio(tab); return; }
       const t = document.querySelector(`.tab[data-filter="${tab}"]`);
       if (!t) return;
       t.click();
@@ -3455,6 +3454,7 @@
         // smooth in-app open (preventDefault).
         a.href = blogBase() + '/' + (p.slug || slugify(p.title));
         a.className = 'index-row' + (i === 0 ? ' is-active' : '');
+        if (q.img) a.dataset.cover = q.img;
         a.innerHTML =
           `<span class="mono index-row-num">${esc(p.num)} / ${esc(String(FP.length).padStart(2,'0'))}</span>
            <span class="index-row-title">${esc(q.title)}</span>
@@ -3965,7 +3965,9 @@
     else if (window.__bqShowRoom) window.__bqShowRoom(route);
   };
   let cancelDestination = () => {};
-  const afterRoom = (route, fn) => {
+  /* `open` replaces the plain room switch (the Design Room's own opener). Already in
+     the room, such an opener fires no bq:route, so the destination follows at once. */
+  const afterRoom = (route, fn, open) => {
     cancelDestination();
     let frame = 0, timeout = 0;
     const cancel = () => {
@@ -3982,19 +3984,29 @@
       });
     };
     cancelDestination = cancel;
+    if (open && document.body.dataset.room === route) { open(); arrived(); return; }
     document.addEventListener('bq:route', arrived, { once: true });
     timeout = setTimeout(cancel, 5000);
-    goRoom(route);
+    if (open) open(); else goRoom(route);
   };
+  /* A work's category is a tab of the Design Room's gallery: the router opens the room
+     on that filter and lands on the gallery card (one history entry); without it the
+     room opens and its tab is chosen here. */
   const goTab = (cat, onReady) => {
-    afterRoom('design', () => {
+    const tab = String(cat || 'all');
+    if (typeof window.__bqOpenPortfolio === 'function') {
+      afterRoom('portfolio', () => onReady?.(), () => window.__bqOpenPortfolio(tab));
+      return;
+    }
+    afterRoom('portfolio', () => {
       const tabs = Array.from(document.querySelectorAll('.tab[data-filter]'));
-      const tb = tabs.find(tab => tab.dataset.filter === String(cat || ''))
-        || tabs.find(tab => tab.dataset.filter === 'all');
+      const tb = tabs.find(item => item.dataset.filter === tab)
+        || tabs.find(item => item.dataset.filter === 'all');
       if (!tb) return;
       tb.click();
       const target = document.querySelector('.section.work');
-      if (target && !window.__bqScrollPaperTarget?.(target, { behavior: 'auto', block: 'start' })) {
+      if (window.__bqResetWorkReel) window.__bqResetWorkReel();
+      else if (target && !window.__bqScrollPaperTarget?.(target, { behavior: 'auto', block: 'start' })) {
         target.scrollIntoView({ behavior: 'auto', block: 'start' });
       }
       onReady?.();
@@ -4049,7 +4061,7 @@
         const item = image ? findImageWork(image, link) : null;
         if (item) goWork(item);
         else if (link) goTab(link);
-        else goRoom('design');
+        else goTab('all');
       } else {
         const id = b.getAttribute('data-id');
         afterRoom('blog', () => { if (window.__bqOpenPostSlug) window.__bqOpenPostSlug(id); });

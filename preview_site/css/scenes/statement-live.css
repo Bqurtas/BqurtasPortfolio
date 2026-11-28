@@ -1,0 +1,228 @@
+/* Scene: statement-live (catalogue A, LIVING TYPE, with its books) — the home's #statement card.
+   The site's sentence alone on the paper, very large and centred: Fraunces 300 in the Latin
+   languages, Noto Kufi 400 in Sorani and Arabic. The stage is a size container, so the type
+   is sized from the card (and the scene only ever makes it smaller, through --sx-sl-k, when a
+   language would not fit). Once the scene is live it sets the same sentence again as letters
+   (.sx-sl-type, aria-hidden; whole words in Sorani and Arabic so their letters stay joined)
+   and writes the weight of each one; the heading stays for screen readers only. While the
+   scene reads the sentence its line breaks are locked (.sx-set, <br class="sx-sl-br">), so a
+   heavier letter or an opening book widens its own line instead of re-wrapping the sentence.
+   The books: three real covers set between the words (.sx-sl-book, each glued to the word it
+   stands before in .sx-sl-g). A book is as tall as the type's letters reach, from just under
+   the descenders to just over the ascenders, and as wide as its cover; it opens with the
+   scene's --sx-sl-o (0 closed: the plain sentence; 1 open: a cover and a word space), and its
+   leaves swing on the spine with transforms the scene writes. Flat: no frame, no shadow.
+   Rest state (no renderer): the heading itself, whole, at its resting weight, no books. */
+
+:root[data-scenes] #design#design#design #statement .sx-sl-stage {
+  container-type: size !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+:root[data-scenes] #design#design#design #statement :is(.sx-sl-line, .sx-sl-type) {
+  grid-area: 1 / 1 !important;
+  box-sizing: border-box !important;
+  inline-size: auto !important;
+  max-inline-size: 88cqw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: calc(min(7.4cqw, 13cqh) * var(--sx-sl-k, 1)) !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  font-synthesis: none !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.02em !important;
+  text-align: center !important;
+  text-transform: none !important;
+  text-wrap: balance;
+  color: var(--ink) !important;
+}
+
+/* the letters, and the book with its word, keep the sentence's face (the site sets its UI
+   face on every element) */
+:root[data-scenes] #design#design#design #statement .sx-sl-type :is(.sx-sl-w, .sx-sl-u, .sx-sl-g, .sx-sl-book) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-style: inherit !important;
+  font-weight: inherit !important;
+  font-synthesis: none !important;
+  letter-spacing: inherit !important;
+}
+
+/* a word never breaks inside itself, nor leaves its book at a line's end */
+:root[data-scenes] #design#design#design #statement .sx-sl-type :is(.sx-sl-w, .sx-sl-g) {
+  white-space: nowrap !important;
+}
+
+/* rest: the heading; live: the letters, and the heading for screen readers only */
+:root[data-scenes] #design#design#design #statement .sx-sl-type {
+  display: none !important;
+}
+
+:root[data-scenes] #design#design#design #statement .sx-sl-stage.is-live .sx-sl-type {
+  display: block !important;
+}
+
+:root[data-scenes] #design#design#design #statement .sx-sl-stage.is-live .sx-sl-line {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  max-inline-size: none !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* locked: the resting breaks hold, the line may widen past the measure */
+:root[data-scenes] #design#design#design #statement .sx-sl-type.sx-set {
+  max-inline-size: none !important;
+  white-space: nowrap !important;
+  text-wrap: nowrap;
+}
+
+/* while the scene re-reads the resting setting, its breaks step aside and the words fill the
+   measure greedily; the scene then sets the lines itself (as few, and as even, as it can) */
+:root[data-scenes] #design#design#design #statement .sx-sl-type.sx-measuring:not(.sx-set) br.sx-sl-br {
+  display: none !important;
+}
+
+:root[data-scenes] #design#design#design #statement .sx-sl-type.sx-measuring:not(.sx-set) {
+  text-wrap: wrap;
+}
+
+/* ---- the books ------------------------------------------------------------------------- */
+
+/* Fraunces: letters reach from -.245em (descenders) to .73em (ascenders); the cover takes
+   -.26em to .76em. --sx-sl-bg is a word space (the scene measures the face's own). */
+:root[data-scenes] #design#design#design #statement .sx-sl-type {
+  --sx-sl-bh: 1.02em;
+  --sx-sl-bd: .26em;
+  --sx-sl-bg: .16em;
+}
+
+/* the place in the line: as wide as the cover once open, with a word space on either side.
+   Closed, it stands in the middle of the one space between its two words (its margins add up
+   to nothing), so the sentence is set exactly as plain text; opening, both spaces grow. Its
+   margin box stays inside the line, so an open book never moves the lines apart. */
+:root[data-scenes] #design#design#design #statement .sx-sl-type .sx-sl-book {
+  position: relative !important;
+  display: inline-block !important;
+  box-sizing: content-box !important;
+  vertical-align: baseline !important;
+  inline-size: calc(var(--sx-sl-bh) * 277 / 447 * var(--sx-sl-o, 0)) !important;
+  block-size: var(--sx-sl-bh) !important;
+  margin-block: 0 calc(var(--sx-sl-bd) * -1) !important;
+  margin-inline: calc(var(--sx-sl-bg) * (var(--sx-sl-o, 0) - 1) / 2) calc(var(--sx-sl-bg) * (var(--sx-sl-o, 0) + 1) / 2) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: clip !important;
+  line-height: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* while the resting setting is read, every book stands open */
+:root[data-scenes] #design#design#design #statement .sx-sl-type.sx-measuring .sx-sl-book {
+  inline-size: calc(var(--sx-sl-bh) * 277 / 447) !important;
+  margin-inline: 0 var(--sx-sl-bg) !important;
+}
+
+/* a leaf: one cover, hinged on the side the line reads from */
+:root[data-scenes] #design#design#design #statement .sx-sl-type .sx-sl-leaf {
+  position: absolute !important;
+  inset-block-start: 0 !important;
+  inset-inline-start: 0 !important;
+  display: block !important;
+  inline-size: calc(var(--sx-sl-bh) * 277 / 447) !important;
+  block-size: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--ink) 6%, transparent) !important;
+  transform-origin: 0 50% !important;
+  backface-visibility: hidden;
+  transition: none !important;
+  visibility: hidden;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design #statement .sx-sl-type .sx-sl-leaf {
+  transform-origin: 100% 50% !important;
+}
+
+/* the cover alone: the files are 320 x 500 mock-ups; their cover is the 277 x 447 at 15, 8
+   (clear of the mock-up's baked spine light on the left and page edge on the right) */
+:root[data-scenes] #design#design#design #statement .sx-sl-type .sx-sl-cover {
+  position: absolute !important;
+  left: -5.415% !important;
+  top: -1.79% !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  inline-size: 115.523% !important;
+  block-size: auto !important;
+  max-inline-size: none !important;
+  max-block-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transition: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none;
+  opacity: 0;
+}
+
+/* Sorani and Arabic: Noto Kufi, whole words, open leading, no tracking */
+:root[data-scenes][dir="rtl"] #design#design#design #statement :is(.sx-sl-line, .sx-sl-type) {
+  font-family: 'Noto Kufi Arabic', 'Fraunces', serif !important;
+  font-size: calc(min(5.6cqw, 10cqh) * var(--sx-sl-k, 1)) !important;
+  font-weight: 400 !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Noto Kufi: letters reach from -.32em to .76em; its open leading leaves the cover room to
+   stand a little taller than the letters, as the old statement's did: -.36em to .88em */
+:root[data-scenes][dir="rtl"] #design#design#design #statement .sx-sl-type {
+  --sx-sl-bh: 1.24em;
+  --sx-sl-bd: .36em;
+  --sx-sl-bg: .3em;
+}
+
+/* Phones: the measure leaves room for the crest (heavier letters widen their locked line), and
+   the sentence's seven or eight lines end on more than one word (balance stops at six). A book
+   stands taller than the type here (1.5em, from -.45em to 1.05em), so a cover reads as a cover
+   and not as a chip; the Latin leading opens to 1.3 so every line, with a book or without,
+   keeps the same pitch and a cover never meets the descenders of the line above (they reach
+   down to 1.055em over its baseline). Its margin box starts .1em under its top, inside the line. */
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design #statement :is(.sx-sl-line, .sx-sl-type) {
+    max-inline-size: 92cqw !important;
+    font-size: calc(min(12.6cqw, 7cqh) * var(--sx-sl-k, 1)) !important;
+    line-height: 1.3 !important;
+    text-wrap: pretty;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #statement :is(.sx-sl-line, .sx-sl-type) {
+    font-size: calc(min(10.2cqw, 5.4cqh) * var(--sx-sl-k, 1)) !important;
+    line-height: 1.68 !important;
+  }
+
+  :root[data-scenes] #design#design#design #statement .sx-sl-type,
+  :root[data-scenes][dir="rtl"] #design#design#design #statement .sx-sl-type {
+    --sx-sl-bh: 1.5em;
+    --sx-sl-bd: .45em;
+  }
+
+  :root[data-scenes] #design#design#design #statement .sx-sl-type .sx-sl-book {
+    margin-block: -.1em calc(var(--sx-sl-bd) * -1) !important;
+  }
+}

@@ -1,0 +1,173 @@
+/* Scene: sign (I) — "Sign your letter", the new card #signLetter after the pitch form
+   (js/scenes/sign.js). A quiet pad on the paper: a faint ink tint, a signing line with its ×
+   and a caption, and the canvas the hand writes on. Drawing happens inside the pad only:
+   touch-action: none is set on the pad and nowhere else, so a finger anywhere else on the
+   card scrolls the page. The renderer draws the line in with the card's time (transform on
+   the rule, opacity on the × and the caption); without it, everything below is the
+   complete pad. No frame, ring or shadow; the pad tint is the page's ink at 4.5 %
+   (sign.js uses the same figure to mix its ink tones). */
+
+/* The stage keeps its own height (pad + foot) instead of the shared stage's shrink-and-clip:
+   on a short window the deck then sees the card's true size and fits it, rather than the
+   foot ("Clear") being cut off unseen. */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-stage {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: clamp(12px, 1.8vh, 18px) !important;
+  overflow: visible !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-pad {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  inline-size: 100% !important;
+  max-inline-size: 880px !important;
+  block-size: clamp(170px, 36vh, 330px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--ink) 4.5%, transparent) !important;
+  color: var(--ink) !important;
+  touch-action: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-ink {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* the signing line, its × and its caption, as on a printed form */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-rule {
+  position: absolute !important;
+  inset-inline: 9% !important;
+  top: 68% !important;
+  display: block !important;
+  block-size: 1px !important;
+  background: color-mix(in srgb, var(--ink) 24%, transparent) !important;
+  transform-origin: left center;
+  pointer-events: none !important;
+}
+
+:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-rule {
+  transform-origin: right center;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-x {
+  position: absolute !important;
+  inset-inline-start: 9% !important;
+  top: auto !important;
+  bottom: calc(32% + 6px) !important;
+  margin: 0 !important;
+  font-family: 'Fraunces', serif !important;
+  font-size: 30px !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: 1 !important;
+  color: color-mix(in srgb, var(--ink) 38%, transparent) !important;
+  pointer-events: none !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-hint {
+  position: absolute !important;
+  inset-inline-end: 9% !important;
+  top: calc(68% + 12px) !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  color: color-mix(in srgb, var(--ink) 46%, transparent) !important;
+  pointer-events: none !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-pad.is-signed .sx-sign-hint {
+  visibility: hidden !important;
+}
+
+/* under the pad: what happens to the ink, and how to begin again */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-foot {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px 20px !important;
+  flex-wrap: wrap !important;
+  inline-size: 100% !important;
+  max-inline-size: 880px !important;
+  margin: 0 !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-clear {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-block-size: 32px !important;
+  margin: 0 !important;
+  padding: 4px 0 3px !important;
+  border: 0 !important;
+  border-block-end: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--ink) !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-clear:disabled {
+  color: color-mix(in srgb, var(--ink) 34%, transparent) !important;
+  cursor: default !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-clear:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 4px !important;
+}
+
+/* Sorani and Arabic keep their letters joined */
+:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact > #signLetter :is(.sx-sign-hint, .sx-sign-clear) {
+  letter-spacing: 0 !important;
+}
+
+/* a fine pointer writes with a fine cursor */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-pad {
+    cursor: crosshair !important;
+  }
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-pad {
+    block-size: clamp(150px, 26svh, 210px) !important;
+    border-radius: 14px !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-x {
+    font-size: 24px !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact > #signLetter .sx-sign-hint {
+    font-size: 10px !important;
+  }
+}

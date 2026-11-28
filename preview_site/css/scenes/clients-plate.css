@@ -1,0 +1,179 @@
+/* Scene: clients-plate (H, the torch) — the home card #clients (js/scenes/clients-plate.js).
+   The site's head (eyebrow + "Places & people I've worked alongside.") over one plate of the
+   sixteen client marks: two rows of eight on a 3:1 plate (phones: four rows of four on a
+   plate as tall as the card allows), sized from the stage so it always fits the card. The
+   script lays the dark over the marks on .cp-cover and opens it where the light falls.
+   Rest state (no renderer, and p = 1): the cover is empty, the plate fully lit.
+   The dark is its own colour (--cp-dark), dark in both themes: --ink on a light card, a
+   near-black on a dark one. The lit surface is white under the marks' own files; in dark
+   mode it is a lifted black, clearly lighter than the dark, under the marks' dark-ink
+   variants. */
+
+/* the head: one line on a desktop card, like its neighbours */
+:root[data-scenes] #design#design#design#design #clients .sx-head {
+  max-width: none !important;
+}
+:root[data-scenes] #design#design#design#design #clients .sx-head .sx-title {
+  max-width: 24em !important;
+  text-wrap: balance;
+}
+
+/* the stage: the room left under the head, measured by the plate */
+:root[data-scenes] #design#design#design#design #clients .cp-stage {
+  container-type: size !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+}
+
+/* the plate: no frame, no shadow, a surface */
+:root[data-scenes] #design#design#design#design #clients .cp-plate {
+  --cp-dark: var(--ink);
+  position: relative !important;
+  isolation: isolate;
+  display: block !important;
+  /* a short stage keeps 50 px of air above and below the plate, so the back-to-top ring in
+     the card's corner never touches it */
+  inline-size: min(100cqw, calc(300cqh - 300px), 1240px) !important;
+  max-inline-size: none !important;
+  aspect-ratio: 3 / 1 !important;
+  block-size: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: clip !important;
+  border: 0 !important;
+  border-radius: clamp(14px, 1.7cqw, 24px) !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-plate {
+  --cp-dark: #0a0a0a;
+  background: color-mix(in srgb, var(--ink) 13%, transparent) !important;
+}
+
+/* the marks: two rows of eight square cells, filling the plate */
+:root[data-scenes] #design#design#design#design #clients .cp-marks {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  align-content: center !important;
+  row-gap: 3% !important;
+  column-gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 3.2% !important;
+  list-style: none !important;
+}
+:root[data-scenes] #design#design#design#design #clients .cp-mark {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  aspect-ratio: 1 / 1 !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+:root[data-scenes] #design#design#design#design #clients .cp-mark img {
+  display: block !important;
+  inline-size: 82% !important;
+  block-size: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  pointer-events: none !important;
+  -webkit-user-drag: none;
+}
+
+/* the dark, drawn by the script; empty at rest */
+:root[data-scenes] #design#design#design#design #clients .cp-cover {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+
+/* "Move the light": desktop only, light on the dark (the script fades it out by p .8) */
+:root[data-scenes] #design#design#design#design #clients .cp-hint {
+  position: absolute !important;
+  inset-block-end: clamp(12px, 5%, 26px) !important;
+  inset-inline: 0 !important;
+  z-index: 2 !important;
+  display: none !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .2em !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, #fff 52%, transparent) !important;
+  opacity: 0;
+  pointer-events: none !important;
+}
+:root[data-scenes] #design#design#design#design #clients .cp-hint > span {
+  font-family: inherit !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #clients .cp-hint {
+  font-family: 'Noto Kufi Arabic', 'JetBrains Mono', sans-serif !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #design#design#design#design #clients .cp-hint {
+    display: block !important;
+  }
+}
+
+/* marks drawn in dark ink take their lifted variant on the dark plate */
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo3.webp"] { content: url("/assets/clients/WorkLogo3-dark.webp"); }
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo6.webp"] { content: url("/assets/clients/WorkLogo6-dark.webp"); }
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo8.webp"] { content: url("/assets/clients/WorkLogo8-dark.webp"); }
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo12.webp"] { content: url("/assets/clients/WorkLogo12-dark.webp"); }
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo14.webp"] { content: url("/assets/clients/WorkLogo14-dark.webp"); }
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo15.webp"] { content: url("/assets/clients/WorkLogo15-dark.webp"); }
+:root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-mark img[data-cp-file="WorkLogo16.webp"] { content: url("/assets/clients/WorkLogo16-dark.webp"); }
+
+/* ---- phones: four rows of four, the plate as tall as the card lets it be, the corner of
+   the back-to-top ring left free ---- */
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design#design #clients .cp-stage {
+    padding: 0 0 52px !important;
+  }
+  :root[data-scenes] #design#design#design#design #clients .cp-plate {
+    inline-size: min(100cqw, 100cqh, 520px) !important;
+    block-size: min(100cqh, calc(min(100cqw, 100cqh, 520px) * 1.42)) !important;
+    aspect-ratio: auto !important;
+    border-radius: 16px !important;
+  }
+  :root[data-scenes] #design#design#design#design #clients .cp-marks {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    align-content: space-evenly !important;
+    row-gap: 0 !important;
+    padding: 0 4% !important;
+  }
+  :root[data-scenes] #design#design#design#design #clients .cp-mark img {
+    inline-size: 88% !important;
+  }
+}

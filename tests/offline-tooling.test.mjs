@@ -34,8 +34,12 @@ test('built code references are content-addressed and structural validation pass
   assert.match(html, /css\/experience\.min\.css\?v=[a-f0-9]{12}/);
   assert.match(html, /css\/polish\.min\.css\?v=[a-f0-9]{12}/);
   assert.match(html, /site\.webmanifest\?v=[a-f0-9]{12}/);
+  // His sketch is a card's lazy picture now (the X-ray, the note), not a first-screen hero:
+  // it is content-addressed like every asset, and nothing preloads or precaches it.
   const heroHash = contentHash(await readFile(new URL('assets/hero-sketch.webp', siteRoot)));
   assert.ok(html.includes(`assets/hero-sketch.webp?v=${heroHash}`));
+  assert.doesNotMatch(html, /rel="preload"[^>]*hero-sketch\.webp/);
+  assert.doesNotMatch(sw, /hero-sketch\.webp/);
   assert.match(notFound, /css\/fonts\.css\?v=[a-f0-9]{12}/);
   assert.equal(sw.match(/const SW_VERSION = '([^']+)'/)[1], serviceWorkerVersion(sw, html));
 });

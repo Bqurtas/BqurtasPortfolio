@@ -1,0 +1,55 @@
+/* Dock — the living interface (catalogue D), additive.
+   Two marks of our own, written by js/scenes/dock.js through CSSOM (transform, opacity);
+   nothing here touches a dock or menu element, and nothing animates in CSS, so Reduce
+   Motion keeps the glide. Both rest invisible: the script shows them on a desktop with
+   a fine pointer only. Flat: no shadow, no glow, no ring. */
+
+/* The pill: a short ink line two pixels under the hovered control, inside the glass.
+   It is the dock's own ink, and follows the dock's footer swap (polish.css turns the
+   icons to paper over the footer, in both themes), so it keeps the colour of the
+   icons it sits under. */
+:root[data-scenes] .rail .sx-dock-pill {
+  position: absolute;
+  left: -6px;
+  top: -1px;
+  z-index: 2;
+  display: block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(.55, .55);
+  transform-origin: 50% 50%;
+}
+
+:root[data-scenes] body.footer-under-dock .rail .sx-dock-pill {
+  background: var(--bq-paper-sheet);
+}
+
+/* The dot: hangs in the menu panel's margin before the hovered room, at the middle of
+   the name's first line, in the curtain's own paper colour (--menu-paper, both themes). */
+:root[data-scenes] #mobileMenu .mm-left .sx-menu-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  z-index: 2;
+  display: block;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--menu-paper, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0) scale(.55, .55);
+  transform-origin: 50% 50%;
+}

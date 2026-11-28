@@ -1,0 +1,29 @@
+/* Scene: tilt (common chunk). The items keep their own look; the scene writes their
+   arrival (transform, opacity) and, on a desktop pointer, the lean of the item under it
+   with a soft white light crossing it. The light is clipped to the face (the item, or
+   the part named by data-tilt-face); a face that had no position of its own is given
+   one (.sx-tilt-pos) so the light can sit inside it. No frame, ring or shadow. */
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="tilt"] .sx-tilt-face {
+  overflow: hidden !important;
+  isolation: isolate;
+  transform-origin: 50% 50%;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="tilt"] .sx-tilt-face.sx-tilt-pos {
+  position: relative !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-scene="tilt"] .sx-tilt-light {
+  position: absolute !important;
+  left: -60% !important;
+  top: -60% !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: 220% !important;
+  height: 220% !important;
+  margin: 0 !important;
+  opacity: 0;
+  pointer-events: none !important;
+  background: linear-gradient(112deg, transparent 40%, color-mix(in srgb, #fff 8%, transparent) 45.5%, color-mix(in srgb, #fff 30%, transparent) 50%, color-mix(in srgb, #fff 8%, transparent) 54.5%, transparent 60%) !important;
+}

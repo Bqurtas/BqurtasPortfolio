@@ -1,0 +1,186 @@
+/* Scene: xray (catalogue B) — the home's #xray card.
+   One square holds the portrait at full card: the painting (<img>, assets/hero-sketch.webp)
+   laid on the line-art square exactly as the line art was drawn over it, and above it the
+   scene's canvas (the line art in ink on paper, with the lens holes cut out). The square
+   floats in the middle of the card under the centred head, the whole bust, its face on the
+   card's centre line (smaller and balanced, as the owner asked on 2026-11-28). It lives in the paper's full bleed (.sx-bleed), behind the
+   head, so it is never fitted, scrolled or clipped by the stage.
+   Rest state (no renderer yet): no canvas, so the painting shows whole, the p = 1 look. */
+
+:root[data-scenes] #design#design#design #xray .sx-xr-bleed {
+  container-type: size !important;
+}
+
+:root[data-scenes] #design#design#design #xray .sx-xr-fig {
+  /* smaller and balanced (owner, 2026-11-28): the whole bust floats in the middle of the card,
+     its face (57.1 % across the square) on the centre line; the painting fades out at its foot */
+  --sx-xr-s: min(62cqh, 46cqw);
+  position: absolute !important;
+  inset: auto !important;
+  top: calc(50cqh - var(--sx-xr-s) * .44) !important;
+  left: calc(50cqw - var(--sx-xr-s) * .571) !important;
+  display: block !important;
+  inline-size: var(--sx-xr-s) !important;
+  block-size: var(--sx-xr-s) !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  overflow: clip !important;
+  color: var(--ink) !important;
+  pointer-events: none !important;
+  /* the bust ends softly, the line art as the painting does */
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+}
+
+/* the painting, registered on the line art (the face's eyes, nose and mouth):
+   side 96.4 %, at 4.69 % / 1.25 % of the line-art square; physical, in every direction */
+:root[data-scenes] #design#design#design #xray .sx-xr-paint {
+  position: absolute !important;
+  left: 4.69% !important;
+  top: 1.25% !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  width: 96.4% !important;
+  height: 96.4% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  object-fit: contain !important;
+  user-select: none !important;
+  -webkit-user-drag: none;
+  /* its white sits on the paper's own white (#f3f3f3), as in example B */
+  filter: brightness(.953);
+}
+
+:root[data-scenes][data-theme="dark"] #design#design#design #xray .sx-xr-paint {
+  filter: none;
+}
+
+/* Dark: the painting's ragged brush edge and its white shirt would stand on the dark paper
+   like a cut-out sticker. Once the scene runs, it lays a softened copy of the painting in the
+   <img>'s place (.sx-xr-soft: the rim melts over a few pixels, the whole bust stays) and
+   hides the <img>. Until then (the rest state) the <img> melts into the paper from 62 % of an
+   ellipse round the bust (52 % x 56 % at 56.5 % / 43 % of the figure, in the painting's own
+   box). Only the painting: the line art keeps its whole outline at p = 0. */
+:root[data-scenes][data-theme="dark"] #design#design#design #xray .sx-xr-fig:not(.is-soft) .sx-xr-paint {
+  -webkit-mask-image: radial-gradient(ellipse 53.9% 58.1% at 53.7% 43.3%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 53.9% 58.1% at 53.7% 43.3%, #000 62%, transparent 100%);
+}
+
+:root[data-scenes][data-theme="dark"] #design#design#design #xray .sx-xr-fig.is-soft .sx-xr-paint {
+  visibility: hidden !important;
+}
+
+/* the softened painting (dark only), exactly where the <img> lies */
+:root[data-scenes] #design#design#design #xray .sx-xr-soft {
+  position: absolute !important;
+  left: 4.69% !important;
+  top: 1.25% !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: none !important;
+  width: 96.4% !important;
+  height: 96.4% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+
+:root[data-scenes][data-theme="dark"] #design#design#design #xray .sx-xr-fig.is-soft .sx-xr-soft {
+  display: block !important;
+}
+
+/* the line art and its holes (js/scenes/xray.js) */
+:root[data-scenes] #design#design#design #xray .sx-xr-ink {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+
+/* balanced (owner, 2026-11-28): the head stands centred over the portrait, in every direction */
+html body #design#design#design#design#design#design#design.paper-stack > #xray.paper-sheet > .paper-scroll > .sx-head {
+  align-self: center !important;
+  align-items: center !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+
+:root[data-scenes] #design#design#design #xray .sx-head .sx-title {
+  text-align: center !important;
+}
+
+/* the stage holds only the quiet hint, centred under the bust at its foot (desktop) */
+:root[data-scenes] #design#design#design #xray .sx-xr-stage {
+  pointer-events: none !important;
+}
+
+:root[data-scenes] #design#design#design #xray .sx-xr-hint {
+  position: absolute !important;
+  inset-block: auto 0 !important;
+  inset-inline: 0 !important;
+  display: none !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+/* Sorani and Arabic: joined letters are never slanted; the title's second voice is a
+   quieter ink instead of the Latin italic */
+:root[data-scenes][dir="rtl"] #design#design#design #xray .sx-title {
+  line-height: 1.3 !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design #xray .sx-title em {
+  font-style: normal !important;
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+
+/* Sorani and Arabic keep their own script: no capitals, no tracking */
+:root[data-scenes][dir="rtl"] #design#design#design #xray .sx-xr-hint {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #design#design#design #xray .sx-xr-hint {
+    display: block !important;
+  }
+}
+
+/* phones: the face in the middle; the square at 84 % of the card's width, so the bust
+   (53.6 % of the square lies left of the face, 38.9 % right of it) keeps its whole left
+   shoulder on the paper with air beside it */
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design #xray .sx-xr-fig {
+    --sx-xr-s: min(84cqw, 52cqh);
+    top: calc(50cqh - var(--sx-xr-s) * .42) !important;
+  }
+
+  :root[data-scenes] #design#design#design #xray .sx-xr-hint {
+    display: none !important;
+  }
+}

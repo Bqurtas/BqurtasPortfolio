@@ -1,0 +1,206 @@
+/* Scene: books-rows (catalogue G, the momentum strip, doubled) — the home card #shelves
+   (js/scenes/books-rows.js). Two rows of real book covers fill the card under its head and
+   run off both of its edges: the field reaches out of the stage by the paper's side padding
+   (--sx-rows-l / --sx-rows-r, measured by the renderer; --sx-rows-pad until then), and the
+   card's edge cuts a cover at both ends of each row (--sx-rows-cut = 35 % of a cover's width,
+   in the row's own height: the row is a size container).
+   The renderer moves the first row toward the start side and the second toward the end side
+   with the scroll, and leans each into the scroll's speed; nothing here animates.
+   The covers are cropped to the printed cover alone: their files are 320 x 500 mock-ups, and
+   the window 20..291.5 x 8..454.5 (271.5 x 446.5) leaves out the margin, the baked shadow,
+   the rounded corners, the spine's highlight and its soft glow on the left (x 9..~24), the
+   light band of the page edge on the right (x 292..300) and the bevel line on top (y 7):
+   measured on all 26 files, so a dark cover ends crisply on dark paper (flat, no frame).
+   Every file in the rows shares that mock-up (BookCover1/3/5/7 and 94-99 do not).
+   The second row's covers are written in the order the scroll brings them (its first cover
+   stands at the end side at p = 0), and its track lays them out reversed: keyboard focus then
+   walks both rows forward with the scroll.
+   Rest state without the renderer (and p = 0): both rows standing, the first from its first
+   cover at the start side, the second from its first cover at the end side. Once the scene
+   has measured, it sets how far each first cover runs past its edge (--sx-rows-a for the
+   first row, --sx-rows-b for the second, in px) so the rows rest half a cover apart, like
+   bricks, with every edge cutting its cover clearly; until then both use --sx-rows-cut. */
+
+:root[data-scenes] #design#design#design #shelves {
+  --sx-rows-pad: clamp(20px, 4vw, 72px);
+  --sx-rows-gap: clamp(12px, 2.3vh, 22px);
+}
+
+/* ---- head: eyebrow and title at the start, the way to every cover at the end -------------- */
+:root[data-scenes] #design#design#design#design #shelves .sx-rows-head {
+  max-width: none !important;
+}
+
+/* the legacy fit rule caps a fitted paper's children at 1280px: the head spans the paper's
+   whole content width, so the call to action ends where the title's line starts mirrored */
+html body #design#design#design#design#design#design#design.paper-stack > #shelves.paper-sheet > .paper-scroll > .sx-rows-head {
+  max-inline-size: none !important;
+}
+
+:root[data-scenes] #design#design#design#design #shelves .sx-rows-head .sx-title {
+  max-width: none !important;
+  text-wrap: balance;
+}
+
+@media (min-width: 821px) {
+  :root[data-scenes] #design#design#design#design #shelves .sx-rows-head {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: end !important;
+    gap: 14px 32px !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #shelves .sx-rows-head .sx-eyebrow {
+    grid-column: 1 / -1 !important;
+    justify-self: start !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #shelves .sx-rows-head .sx-title {
+    grid-column: 1 !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #shelves .sx-rows-head .sx-cta {
+    grid-column: 2 !important;
+    justify-self: end !important;
+    margin-block-end: 7px !important;
+  }
+}
+
+/* Sorani and Arabic: joined letters are never slanted; the title's second voice is a quieter
+   ink instead of the Latin italic (as on the other home cards) */
+:root[data-scenes][dir="rtl"] #design#design#design#design #shelves .sx-rows-head .sx-title {
+  line-height: 1.3 !important;
+}
+
+:root[data-scenes][dir="rtl"] #design#design#design#design #shelves .sx-rows-head .sx-title em {
+  font-style: normal !important;
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+
+/* the arrow points the way the page reads */
+:root[data-scenes][dir="rtl"] #design#design#design #shelves .sx-cta .fa-arrow-right {
+  transform: scaleX(-1) !important;
+}
+
+/* ---- stage: lets the field out to the paper's edges; the field does the clipping ----------- */
+:root[data-scenes] #design#design#design#design #shelves .sx-rows-stage {
+  min-height: 300px !important;
+  overflow: visible !important;
+}
+
+:root[data-scenes] #design#design#design #shelves .sx-rows-field {
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: calc(-1 * var(--sx-rows-l, var(--sx-rows-pad))) !important;
+  right: calc(-1 * var(--sx-rows-r, var(--sx-rows-pad))) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: calc(1.6 * var(--sx-rows-gap)) 0 !important;  /* two shelves, not one wall */
+  margin: 0 !important;
+  padding: 5px 0 !important;
+  overflow: clip !important;
+}
+
+/* one shelf: a size container, so its covers' cut is a share of its own height */
+:root[data-scenes] #design#design#design #shelves .sx-rows-row {
+  position: relative !important;
+  display: block !important;
+  min-inline-size: 0 !important;
+  min-block-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  container-type: size;
+}
+
+/* the first row hangs from the start edge (its first cover --sx-rows-a past it); were it
+   ever shorter than the card, its covers would spread to reach both edges */
+:root[data-scenes] #design#design#design #shelves .sx-rows-track {
+  --sx-rows-cut: 21.28cqh;  /* 0.35 x a cover's width: 0.35 x 271.5 / 446.5 of its height */
+  position: absolute !important;
+  inset-block: 0 !important;
+  inset-inline: calc(-1 * var(--sx-rows-a, var(--sx-rows-cut))) auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: var(--sx-rows-gap) !important;
+  inline-size: max-content !important;
+  min-inline-size: calc(100% + 2 * var(--sx-rows-cut)) !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform-origin: 50% 50% !important;
+  will-change: transform;
+}
+
+/* the second row hangs from the end edge (its first cover --sx-rows-b past it); its first
+   cover (in the markup) stands there, so the order of its links is the order the scroll
+   reveals them */
+:root[data-scenes] #design#design#design #shelves .sx-rows-row--b .sx-rows-track {
+  inset-inline: auto calc(-1 * var(--sx-rows-b, var(--sx-rows-cut))) !important;
+  flex-direction: row-reverse !important;
+}
+
+/* a cover: the printed face only, 271.5 x 446.5 of its 320 x 500 file */
+:root[data-scenes] #design#design#design #shelves .sx-rows-cover {
+  position: relative !important;
+  display: block !important;
+  flex: none !important;
+  block-size: 100% !important;
+  inline-size: auto !important;
+  aspect-ratio: 543 / 893 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--ink) 5%, transparent) !important;
+  text-decoration: none !important;
+}
+
+/* the file placed so the window above fills the cover: left -20 / 271.5, top -8 / 446.5 (of
+   the cover's height), width 320 / 271.5 (the height follows the file's 320 x 500) */
+:root[data-scenes] #design#design#design #shelves .sx-rows-cover > img {
+  position: absolute !important;
+  left: -7.366% !important;
+  top: -1.792% !important;
+  right: auto !important;
+  bottom: auto !important;
+  display: block !important;
+  inline-size: 117.864% !important;
+  block-size: auto !important;
+  max-inline-size: none !important;
+  max-block-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  user-select: none !important;
+  -webkit-user-drag: none;
+}
+
+:root[data-scenes] #design#design#design #shelves .sx-rows-cover:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---- phones: head in one column; nine covers a row keep the pace of the finger ------------- */
+/* (each row keeps the first nine covers the scroll brings: the second row's links are
+   written in that order too) */
+@media (max-width: 820px) {
+  :root[data-scenes] #design#design#design #shelves {
+    --sx-rows-pad: 20px;
+    --sx-rows-gap: 12px;
+  }
+
+  :root[data-scenes] #design#design#design#design #shelves .sx-rows-stage {
+    min-height: 320px !important;
+  }
+
+  :root[data-scenes] #design#design#design #shelves .sx-rows-cover:nth-child(n + 10) {
+    display: none !important;
+  }
+}

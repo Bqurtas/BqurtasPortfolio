@@ -1,0 +1,16 @@
+/* Reveal — the shared "items arrive in order with p" renderer (js/scenes/reveal.js).
+   The renderer writes opacity and translate inline on items still on their way and
+   clears them when they have arrived, so the resting card here is simply every item
+   in place. Inside a reveal card the scene is the only entrance: the legacy
+   IntersectionObserver reveal (.reveal / .is-in in style.css: fade, 24-26px rise, blur)
+   would otherwise hide items at rest and replay its own animation over the scroll, so
+   it rests visible here, without transition. Not !important, so the renderer's inline
+   values still win, and fitPaper's measuring reset still cancels them. */
+
+:root[data-scenes] [data-scene="reveal"] .reveal,
+:root[data-scenes] [data-scene="reveal"] .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: none;
+}

@@ -143,10 +143,10 @@ test('Latest waits for the actual route, selects its tab and opens an exact work
   const works = Array.from({ length: 65 }, (_, index) => makeWork('official', index + 1));
   const page = fixture(works);
   page.api.goWork(works[60]);
-  assert.deepEqual(page.navigations, [{ route: 'design', push: true }]);
+  assert.deepEqual(page.navigations, [{ route: 'portfolio', push: true }]);
   page.frame();
   assert.equal(page.opened.length, 0, 'an animation frame before arrival is insufficient');
-  page.arrive('design');
+  page.arrive('portfolio');
   assert.equal(page.opened.length, 0, 'wait until route focus and modal cleanup have completed');
   page.frame();
   assert.deepEqual(page.selectedTabs, ['official']);
@@ -164,11 +164,11 @@ test('merged category destinations use collection plus index and keep the correc
   const invoice = makeWork('invoices', 1, { cat: 'stationery' });
   const video = makeWork('video', 3);
   const page = fixture([business, invoice, video]);
-  page.api.goWork(invoice); page.arrive('design'); page.frame();
+  page.api.goWork(invoice); page.arrive('portfolio'); page.frame();
   assert.deepEqual(page.selectedTabs, ['stationery']);
   assert.equal(page.opened[0].index, 1);
   assert.equal(page.opened[0].pool[1].full, invoice.url);
-  page.api.goWork(video); page.arrive('design'); page.frame();
+  page.api.goWork(video); page.arrive('portfolio'); page.frame();
   assert.equal(page.opened[1].pool[0].type, 'video');
   assert.equal(page.opened[1].pool[0].full, video.url);
 });
@@ -177,11 +177,11 @@ test('a newer Latest destination cancels the old route callback and scheduled op
   const first = makeWork('logo', 29), second = makeWork('official', 75);
   const page = fixture([first, second]);
   page.api.goWork(first);
-  page.arrive('design');
+  page.arrive('portfolio');
   assert.equal(page.pendingFrames, 1);
   page.api.goWork(second);
   assert.equal(page.pendingFrames, 0, 'the previous modal cannot reopen on the next frame');
-  page.arrive('design'); page.frame();
+  page.arrive('portfolio'); page.frame();
   assert.equal(page.opened.length, 1);
   assert.equal(page.opened[0].pool[page.opened[0].index].full, second.url);
 });
@@ -190,10 +190,10 @@ test('leaving for another room cancels Latest without later reopening a hidden w
   const item = makeWork('logo', 29), page = fixture([item]);
   page.api.goWork(item);
   page.arrive('contact'); page.frame();
-  page.arrive('design'); page.frame();
+  page.arrive('portfolio'); page.frame();
   assert.equal(page.opened.length, 0);
   assert.equal(page.pendingListeners, 0);
-  page.api.goWork(item); page.arrive('design');
+  page.api.goWork(item); page.arrive('portfolio');
   page.document.body.dataset.room = 'bio'; page.frame();
   assert.equal(page.opened.length, 0, 'also cancel if the destination changes before its animation frame');
 });
@@ -203,7 +203,7 @@ test('an uncompleted route expires without guessing a timer-based opening', () =
   page.api.goWork(item); page.expire(); page.frame();
   assert.equal(page.opened.length, 0);
   assert.equal(page.pendingListeners, 0);
-  page.arrive('design'); page.frame();
+  page.arrive('portfolio'); page.frame();
   assert.equal(page.opened.length, 0);
 });
 
@@ -234,7 +234,7 @@ test('a pinned preview of an existing work opens that work instead of only its c
     querySelector: () => ({ getAttribute: () => preview }),
     addEventListener: (_, callback) => { click = callback; },
   }];
-  page.api.render(); click(); page.arrive('design'); page.frame();
+  page.api.render(); click(); page.arrive('portfolio'); page.frame();
   assert.deepEqual(page.selectedTabs, ['logo']);
   assert.equal(page.opened[0].pool[page.opened[0].index].full, item.url);
 });
@@ -242,6 +242,35 @@ test('a pinned preview of an existing work opens that work instead of only its c
 test('missing lightbox support falls back to the exact work URL', () => {
   const item = makeWork('logo', 29), page = fixture([item]);
   delete page.window.__bqOpenLightboxPool;
-  page.api.goWork(item); page.arrive('design'); page.frame();
+  page.api.goWork(item); page.arrive('portfolio'); page.frame();
   assert.deepEqual(page.assigned, ['/design/logo/29']);
+});
+
+test('with the router opener, Latest opens the Design Room on the tab of the work in one step', () => {
+  const works = Array.from({ length: 12 }, (_, index) => makeWork('official', index + 1));
+  const page = fixture(works);
+  const opens = [];
+  page.window.__bqOpenPortfolio = tab => opens.push(tab);
+  page.api.goWork(works[7]);
+  assert.deepEqual(opens, ['official'], 'the filter is chosen with the room, so history gets one entry');
+  assert.deepEqual(page.navigations, [], 'no separate room switch');
+  assert.deepEqual(page.selectedTabs, [], 'no tab click after arrival');
+  page.frame();
+  assert.equal(page.opened.length, 0, 'the work opens only once the room has arrived');
+  page.arrive('portfolio'); page.frame();
+  assert.equal(page.opened[0].index, 7);
+  assert.equal(page.opened[0].pool[7].full, works[7].url);
+  assert.equal(page.pendingListeners, 0);
+});
+
+test('already in the Design Room, Latest re-filters it and opens the work on the next frame', () => {
+  const item = makeWork('logo', 29), page = fixture([item]);
+  const opens = [];
+  page.window.__bqOpenPortfolio = tab => opens.push(tab);
+  page.document.body.dataset.room = 'portfolio';
+  page.api.goWork(item);
+  assert.deepEqual(opens, ['logo']);
+  assert.equal(page.pendingListeners, 0, 'an in-room filter fires no route event to wait for');
+  page.frame();
+  assert.equal(page.opened[0].pool[page.opened[0].index].full, item.url);
 });

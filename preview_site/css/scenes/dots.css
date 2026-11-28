@@ -1,0 +1,21 @@
+/* Scene: dots (W) — the Design Room's hero: a sea of dots on the paper above the cut.
+   The canvas covers only the paper part of the room hero (the top 61.8 %, where the
+   film's ink field begins), lies under the title (.room-hero-inner is z 1) and never
+   takes the pointer: js/scenes/dots.js listens on the hero's paper instead. Without the
+   renderer the canvas is empty and the hero is today's hero (its p = 0 look). */
+
+:root[data-scenes] #portfolio#portfolio#portfolio#portfolio > [data-scene="dots"] > .paper-scroll > .sx-dots-sea {
+  position: absolute !important;
+  inset: 0 auto auto 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 61.8% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}

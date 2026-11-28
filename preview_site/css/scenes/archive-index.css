@@ -1,0 +1,292 @@
+/* Scene: archive-index (U + bars) — "The archive, by discipline." (#archiveChart) in the
+   Design Room. The card keeps its film head (label, title, the one honest total in words)
+   and its foot (the big total, the way into /archive/); between them the stage holds one
+   row per discipline: its name, a bar as long as its share of the largest, its count.
+   The rows share the height left between head and foot (never taller than 48px each).
+   Rest state without the renderer: the static rows, names and counts, no bars (a bar
+   needs its length from the catalogue). Live (.is-live): the bars, filled with p. */
+
+:root[data-scenes] #portfolio#portfolio#portfolio.paper-stack > #archiveChart#archiveChart.paper-sheet > .paper-scroll {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-mid {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  min-block-size: 0 !important;
+  inline-size: 100% !important;
+  margin: 0 !important;
+  padding: 0 clamp(0px, 2vw, 24px) !important;
+}
+
+/* the film's wall of work is not built here any more */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-wall {
+  display: none !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-head {
+  flex: none !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-foot {
+  flex: none !important;
+  margin-block: clamp(14px, 2.6vh, 32px) 0 !important;
+}
+
+/* ---------- the stage: the rows, centred in the height between head and foot ---------- */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
+  position: relative !important;
+  z-index: 1 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-block-size: 0 !important;
+  margin: clamp(14px, 2.8vh, 34px) 0 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows {
+  display: grid !important;
+  grid-auto-rows: minmax(0, 1fr) !important;
+  align-content: stretch !important;
+  inline-size: min(100%, 760px) !important;
+  block-size: 100% !important;
+  max-block-size: calc(11 * 48px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  border-block-start: 1px solid color-mix(in srgb, var(--ink) 9%, transparent) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-row {
+  position: relative !important;
+  display: block !important;
+  min-block-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 9%, transparent) !important;
+  list-style: none !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-row::marker {
+  content: none !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-link {
+  display: block !important;
+  block-size: 100% !important;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border-radius: 6px !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-link:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 2px !important;
+}
+
+/* one line: name · bar · count */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-line {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: minmax(6.6em, 10.5em) minmax(0, 1fr) 3.4em !important;
+  align-items: center !important;
+  column-gap: clamp(12px, 1.6vw, 24px) !important;
+  block-size: 100% !important;
+  min-block-size: 24px !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
+  display: block !important;
+  min-inline-size: 0 !important;
+  overflow: hidden !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: clamp(15px, 2.35vh, 22px) !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.012em !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+  color: var(--ink) !important;
+  opacity: calc(.34 + .66 * var(--sx-ai-in, 1)) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-track {
+  position: relative !important;
+  display: block !important;
+  block-size: clamp(5px, .8vh, 8px) !important;
+  border-radius: 99px !important;
+  background: color-mix(in srgb, var(--ink) 7%, transparent) !important;
+  overflow: hidden !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-fill {
+  position: absolute !important;
+  inset-block: 0 !important;
+  inset-inline-start: 0 !important;
+  display: block !important;
+  inline-size: calc(var(--sx-ai-v, 1) * 100%) !important;
+  border-radius: 99px !important;
+  background: var(--ink) !important;
+  transform-origin: 0 50% !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-fill {
+  transform-origin: 100% 50% !important;
+}
+
+/* without the renderer the rows carry no bar: its length comes from the catalogue */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows:not(.is-live) .sx-ai-track {
+  visibility: hidden !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-count {
+  display: block !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  text-align: end !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: .04em !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
+  opacity: calc(.34 + .66 * var(--sx-ai-in, 1)) !important;
+}
+
+/* the active row: its count in full ink; on a desktop pointer the others step back, an
+   arrow comes in and the name makes room for it (hover niceties only) */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-row.is-on .sx-ai-count {
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-arrow {
+  position: absolute !important;
+  inset-inline-start: 0 !important;
+  top: 50% !important;
+  margin-top: -.5em !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  color: var(--ink) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-arrow {
+  transform: scaleX(-1) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows.is-hover .sx-ai-row.is-on .sx-ai-arrow {
+  opacity: 1 !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows.is-hover .sx-ai-row.is-on .sx-ai-name {
+  transform: translateX(22px) !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows.is-hover .sx-ai-row.is-on .sx-ai-name {
+  transform: translateX(-22px) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows.is-hover .sx-ai-row:not(.is-on) {
+  opacity: .3 !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-row {
+    transition: opacity .45s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
+    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-arrow {
+    transition: opacity .3s ease;
+  }
+}
+
+/* ---------- the floating preview ---------- */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-float {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 4 !important;
+  inline-size: 0 !important;
+  block-size: 0 !important;
+  margin: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  will-change: transform;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-float.is-shown {
+  visibility: visible !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-pic {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  display: block !important;
+  max-inline-size: none !important;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 6px !important;
+  opacity: 0;
+  user-select: none !important;
+  -webkit-user-drag: none;
+}
+
+/* Sorani and Arabic keep their letters joined */
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
+  letter-spacing: 0 !important;
+}
+
+/* phones: the list keeps the start side, the preview rides in the space beside it;
+   a row is its name and count over its bar */
+@media (max-width: 820px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
+    justify-content: flex-start !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows {
+    inline-size: 64% !important;
+    max-block-size: calc(11 * 46px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-line {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: auto auto !important;
+    align-content: center !important;
+    column-gap: 10px !important;
+    row-gap: 6px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
+    grid-area: 1 / 1 !important;
+    font-size: 15px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-count {
+    grid-area: 1 / 2 !important;
+    font-size: 11.5px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-track {
+    grid-area: 2 / 1 / 3 / 3 !important;
+    block-size: 4px !important;
+  }
+}

@@ -135,7 +135,7 @@ test('the measured paper shell announces readiness once, after DOM setup and its
 });
 
 test('direct room routes release only after their requested shell is measured', () => {
-  for (const route of ['design', 'blog', 'bio', 'contact']) {
+  for (const route of ['portfolio', 'blog', 'bio', 'contact']) {
     const page = startup(route);
     page.stylesheetReady();
     page.domReady();
@@ -205,12 +205,25 @@ function divBody(source, opening) {
   assert.fail('hero markup must have a balanced closing element');
 }
 
-test('every room hero has a complete paper frame before any deferred script runs', () => {
-  for (const id of ['design', 'blog', 'bio', 'contact', 'behance']) {
+test('the home opens on its first card, whose paper frame is in the markup before any deferred script runs', () => {
+  const open = html.match(/<section\b([^>]*\bid="design"[^>]*)>\s*(?:<!--[\s\S]*?-->\s*)?(<section\b[^>]*>)/);
+  assert.ok(open, 'the home room starts with its first card');
+  assert.match(open[1], /class="[^"]*\bpaper-stack\b/);
+  assert.doesNotMatch(open[1], /\bis-hidden\b/, 'home is the initial room');
+  assert.match(open[2], /class="[^"]*\bpaper-sheet\b/);
+  assert.match(open[2], /\bdata-paper-fit\b/);
+  const after = html.slice(open.index + open[0].length);
+  assert.match(after, /^\s*<div class="paper-scroll">/, 'the first card paints its rounded inner surface without waiting for main.js');
+  assert.match(after.slice(0, 600), /<h1\b/, 'the page title stays inside the first card');
+  assert.doesNotMatch(html, /id="heroPortrait"/, 'the old home hero is gone');
+});
+
+test('every other room hero has a complete paper frame before any deferred script runs', () => {
+  for (const id of ['portfolio', 'blog', 'bio', 'contact', 'behance']) {
     const room = html.match(new RegExp(`<section\\b([^>]*\\bid="${id}"[^>]*)>([\\s\\S]*?)<\\/section>`));
     assert.ok(room, id);
     assert.match(room[1], /class="[^"]*\bpaper-stack\b/, `${id} has its sticky containing block before JavaScript`);
-    assert.equal(/\bis-hidden\b/.test(room[1]), id !== 'design', 'static frames must preserve initial room selection');
+    assert.match(room[1], /\bis-hidden\b/, 'static frames must preserve initial room selection');
     const hero = room[2].match(/<div\b[^>]*class="(?:hero hero-editorial|room-hero)\b[^"]*"[^>]*>/);
     assert.ok(hero, id);
     assert.match(hero[0], /\bpaper-sheet\b/);
@@ -220,7 +233,7 @@ test('every room hero has a complete paper frame before any deferred script runs
     assert.ok(wrapper, `${id} paints its rounded inner surface without waiting for main.js`);
     const frame = divBody(contents, wrapper);
     assert.match(frame.body, /<h1\b/, 'the readable title stays inside the frame');
-    assert.match(frame.body, id === 'design' ? /id="heroPortrait"/ : /class="room-hero-return"/);
+    assert.match(frame.body, /class="room-hero-return"/);
     assert.equal(contents.slice(frame.end).trim(), '', 'all hero content is in one frame, with no stray sibling');
     assert.equal((contents.match(/class="paper-scroll"/g) || []).length, 1);
     assert.doesNotMatch(contents, /class="section\b/, 'the incoming paper must remain a sibling of the hero');
@@ -257,8 +270,12 @@ test('the initial phone frame and failure fallback do not depend on external cor
   assert.match(critical, /--bq-stack-sheet-h:calc\(max\(100svh,var\(--bq-frame-height,100dvh\)\)/);
   assert.match(polish, /--bq-stack-sheet-h:\s*calc\(max\(100svh,\s*var\(--bq-frame-height,\s*100dvh\)\)/,
     'the final cascade retains the same first-paint lower bound as the critical frame');
-  assert.match(critical, /html:root,html:root\.bq-compact,html body :is\(#design,#blog,#bio,#contact,#behance\)\.paper-stack\{--bq-stack-top:/,
+  assert.match(critical, /html:root,html:root\.bq-compact,html body :is\(#design,#blog,#bio,#contact,#behance,#portfolio\)\.paper-stack\{--bq-stack-top:/,
     'the early frame must override both local room and compact-root legacy heights if polish arrives late');
+  for (const room of ['design', 'portfolio', 'blog', 'bio', 'contact', 'behance']) {
+    assert.match(critical, new RegExp(`html\\.bq-css-error\\[data-room="${room}"\\] #${room}[,{]`),
+      `a failed stylesheet still shows the routed room (${room})`);
+  }
   assert.match(critical, /:is\(\.hero,\.room-hero\)\.paper-sheet\{position:sticky!important/);
   assert.match(critical, /\.bq-deck-edge\{display:block!important;position:fixed;[^}]*height:var\(--bq-stack-sheet-h\)/);
   assert.match(critical, /:not\(\[data-bq-shell-ready="1"\]\)[^{]+\.paper-scroll\{overflow-y:auto!important/,

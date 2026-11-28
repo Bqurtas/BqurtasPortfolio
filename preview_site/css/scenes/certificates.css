@@ -1,0 +1,104 @@
+/* certificates — the Designer room's certificates card (js/scenes/certificates.js), plus the
+   two small things the Designer room's other cards gain through the shared renderers
+   (_attic/scenes-src/bio-patches): the honours rows as buttons that open their certificate,
+   and the recognition card's figures for the odometer.
+
+   The scans themselves need no rule here: the renderer writes opacity and translate on each
+   .cert-img-wrap still on its way and clears them once it has arrived, so the resting card
+   (no renderer, and p = 1) is the grid exactly as the room draws it. Once the works catalogue
+   is in, each tile is a link (a.cert-item.sx-cert) around the same scan; the room's
+   .cert-item rules lay it out exactly like the button it replaces. */
+
+/* ---- honours rows as buttons --------------------------------------------------------
+   A button keeps the room's .index-row look: only what a button changes from the link it
+   replaces is set back here, at no specificity, so every rule of the room still wins
+   wherever it speaks. */
+:where(:root[data-scenes] #bio #honorsIndex button.index-row) {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: 100%;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  line-height: inherit;
+  text-transform: inherit;
+  text-indent: 0;
+  text-align: start;
+  color: inherit;
+}
+
+/* a row with its certificate opens the scan */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #bio #honorsIndex .index-row[data-cert] {
+    cursor: zoom-in;
+  }
+}
+
+/* ---- recognition: the figures behind "Evidence, not adjectives" ----------------------
+   Numbers in Fraunces (.sx-latin keeps them Latin in ku/ar), a mono label under each, on a
+   hairline under the chapter's lede. The odometer (common chunk) rolls them with p; at rest
+   they read as written. */
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-figs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  gap: 16px 30px !important;
+  margin: clamp(16px, 2.6svh, 26px) 0 0 !important;
+  padding: clamp(12px, 1.8svh, 18px) 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent) !important;
+  list-style: none !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-num {
+  display: block !important;
+  margin: 0 !important;
+  font-size: clamp(30px, 2.7vw, 40px) !important;
+  font-style: normal !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  letter-spacing: -.02em !important;
+  white-space: nowrap !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-label {
+  display: block !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace;
+  font-size: 10.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, var(--ink) 58%, transparent) !important;
+}
+
+:root[data-scenes][dir="rtl"] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-label {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+@media (max-width: 820px) {
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-figs {
+    gap: 12px 24px !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-num {
+    font-size: 28px !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-label {
+    font-size: 9.5px !important;
+  }
+}

@@ -1,0 +1,314 @@
+/* Scene: ink-talk (N, ink drops) — the home card #talk (js/scenes/ink-talk.js).
+   The whole card is one layer (.it-scene, a full-paper .sx-bleed): its own paper, the ink
+   (.it-pool at rest, the canvas .it-ink when the scene draws), then the words. The words are
+   white with difference blending, so they read as ink on the paper and as paper in the ink;
+   the layer is an isolated group with an opaque paper of its own, so the blend never reaches
+   past the card. The cut (--it-cut, a share of the card's height) is where the ink rests,
+   just under the title: "Let's talk." above it on the paper, the e-mail and "Start a
+   conversation" below it in the ink.
+   Rest state (no renderer, and p = 1): the ink level at the cut.
+   Dark mode turns the frame over through the tokens: dark paper, light ink. */
+
+:root[data-scenes] #design#design#design#design #talk .it-scene {
+  --it-cut: .6;
+  --it-pt: clamp(22px, 4.2vh, 42px);
+  --it-px: clamp(20px, 4.4vw, 64px);
+  --it-gap: clamp(18px, 3.4vh, 34px);
+  /* the dock's reserve, as the site's papers keep it */
+  --it-pb: max(76px, calc(var(--bq-dock-top, 92px) + 20px - var(--bq-deck-gutter, 10px)));
+  container-type: size !important;
+  isolation: isolate !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--bq-paper-sheet) !important;
+  color: var(--ink) !important;
+  pointer-events: auto !important;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The legacy fit rule caps every direct child of a fitted home paper at 1280px and centres
+   it (polish.css, six ids, !important). This layer is the whole card, edge to edge, on any
+   screen: seven ids keep it so. */
+:root[data-scenes] #design#design#design#design#design#design#design #talk > .paper-scroll > .it-scene {
+  inset: 0 !important;
+  inline-size: auto !important;
+  max-inline-size: none !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+}
+
+/* No rim round the ink: the paper's 1 px border ring (experience.css, 7 % ink over the
+   paper) drew a paper-coloured hairline round the ink wherever it reached the card's sides
+   and foot (a dark one in dark mode). This card has no border, so the layer above reaches
+   the paper's own rounded edge, at every level of the ink; and the paper under the layer
+   carries the two tones of the rest cut, so the rounded corners' soft edge pixels never
+   show a paper-coloured arc round the resting ink (film.css does the same for the heroes). */
+:root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #talk.paper-sheet > .paper-scroll {
+  border-width: 0 !important;
+  background: linear-gradient(to bottom, var(--bq-paper-sheet) 0, var(--bq-paper-sheet) 60%, var(--ink) 60%, var(--ink) 100%) !important;
+}
+
+/* the ink at rest: from the cut to the card's foot (the scene hides it and draws its own) */
+:root[data-scenes] #design#design#design#design #talk .it-pool {
+  position: absolute !important;
+  inset: calc(var(--it-cut) * 100%) 0 0 0 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--ink) !important;
+  pointer-events: none !important;
+}
+:root[data-scenes] #design#design#design#design #talk .it-scene.is-live .it-pool {
+  visibility: hidden !important;
+}
+
+:root[data-scenes] #design#design#design#design #talk .it-ink {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  max-block-size: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+
+/* above the cut: the room's number and the title, standing on it */
+:root[data-scenes] #design#design#design#design #talk .it-upper {
+  position: absolute !important;
+  inset: 0 0 calc((1 - var(--it-cut)) * 100%) 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: safe flex-end !important;
+  gap: clamp(12px, 2.4cqh, 24px) !important;
+  margin: 0 !important;
+  padding: var(--it-pt) var(--it-px) var(--it-gap) !important;
+  text-align: center !important;
+  pointer-events: none !important;
+}
+
+/* below the cut: the address and the way in, inside the ink */
+:root[data-scenes] #design#design#design#design #talk .it-lower {
+  position: absolute !important;
+  inset: calc(var(--it-cut) * 100%) 0 0 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: clamp(14px, 2.6cqh, 26px) !important;
+  margin: 0 !important;
+  padding: calc(var(--it-gap) * 1.5) var(--it-px) var(--it-pb) !important;
+  text-align: center !important;
+  pointer-events: none !important;
+}
+
+/* the words: white, difference — ink on the paper, paper in the ink */
+:root[data-scenes] #design#design#design#design #talk .it-kick {
+  justify-content: center !important;
+  color: color-mix(in srgb, #fff 62%, transparent) !important;
+  mix-blend-mode: difference !important;
+}
+
+:root[data-scenes] #design#design#design#design #talk .it-title {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-inline-size: 100% !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: clamp(56px, min(15.5cqw, 23cqh), 248px) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: .92 !important;
+  letter-spacing: -.035em !important;
+  text-align: center !important;
+  text-transform: none !important;
+  color: #fff !important;
+  mix-blend-mode: difference !important;
+  text-wrap: balance;
+}
+:root[data-scenes] #design#design#design#design #talk .it-title em {
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  color: inherit !important;
+}
+
+:root[data-scenes] #design#design#design#design #talk .it-mail {
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 0 .06em !important;
+  font-size: clamp(20px, min(2.4cqw, 3.8cqh), 34px) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.005em !important;
+  color: #fff !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: .2em !important;
+  mix-blend-mode: difference !important;
+  pointer-events: auto !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+:root[data-scenes] #design#design#design#design #talk .it-go {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .9em !important;
+  min-block-size: 40px !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  color: #fff !important;
+  mix-blend-mode: difference !important;
+  pointer-events: auto !important;
+}
+:root[data-scenes] #design#design#design#design #talk .it-go > span {
+  padding-block-end: .5em !important;
+  border-block-end: 1px solid currentColor !important;
+}
+:root[data-scenes] #design#design#design#design #talk .it-go > i {
+  font-size: 1.05em !important;
+  line-height: 1 !important;
+  margin-block-end: .5em !important;
+}
+:root[data-scenes] #design#design#design#design #talk :is(.it-mail, .it-go):focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 6px !important;
+  border-radius: 4px !important;
+}
+
+/* "Click to drop ink": desktop, once the scene draws */
+:root[data-scenes] #design#design#design#design #talk .it-hint {
+  position: absolute !important;
+  inset-block-start: var(--it-pt) !important;
+  inset-inline-end: var(--it-px) !important;
+  display: none !important;
+  margin: 0 !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .2em !important;
+  text-transform: uppercase !important;
+  color: color-mix(in srgb, #fff 50%, transparent) !important;
+  mix-blend-mode: difference !important;
+  pointer-events: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #design#design#design#design #talk .it-scene.is-live .it-hint {
+    display: block !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-mail {
+    transition: text-decoration-thickness .2s ease, text-underline-offset .25s ease;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-mail:hover {
+    text-decoration-thickness: 2px !important;
+    text-underline-offset: .26em !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-go > i {
+    transition: translate .35s cubic-bezier(.16, 1, .3, 1);
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-go:hover > i {
+    translate: 4px 0;
+  }
+  :root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-go:hover > i {
+    translate: -4px 0;
+  }
+}
+
+/* Sorani and Arabic: Noto Kufi takes the Arabic letters; joined letters, room for them,
+   and the accent in weight (Kufi has no italic) */
+:root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title {
+  font-size: clamp(40px, min(10cqw, 15cqh), 156px) !important;
+  line-height: 1.32 !important;
+  letter-spacing: 0 !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title em {
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+/* Arabic: the whole title is the accent («لنتحدث.»), so it keeps the light voice of the
+   other languages instead of turning into a solid slab */
+:root[data-scenes][data-lang="ar"] #design#design#design#design #talk .it-title em {
+  font-weight: 400 !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #talk :is(.it-go, .it-hint, .it-kick) {
+  letter-spacing: 0 !important;
+}
+:root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-go > i {
+  scale: -1 1;
+}
+
+/* ---- phones ---- */
+/* The title fills the phone's width as huge type: the cut rises to the card's middle, and
+   each language takes the largest size its longest line allows on a 320 px phone (content
+   = the card less 40 px; widths measured with HarfBuzz on the site's own font files). */
+@media (max-width: 820px) {
+  :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #talk.paper-sheet > .paper-scroll {
+    background: linear-gradient(to bottom, var(--bq-paper-sheet) 0, var(--bq-paper-sheet) 50%, var(--ink) 50%, var(--ink) 100%) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-scene {
+    --it-cut: .5;
+    --it-pt: 18px;
+    --it-px: 20px;
+    --it-gap: 18px;
+  }
+  /* tr: "Konuşalım." (4.76em), one line */
+  :root[data-scenes] #design#design#design#design #talk .it-title {
+    font-size: clamp(40px, min(18cqw, 11cqh), 96px) !important;
+  }
+  /* en "Let’s / talk." (1.91em), sv "Låt oss / prata." (2.93em), kmr "Em / biaxivin."
+     (3.6em): two lines, the accent on the second */
+  :root[data-scenes]:is([data-lang="en"], [data-lang="sv"], [data-lang="kmr"]) #design#design#design#design #talk .it-title em::before {
+    content: "\A";
+    white-space: pre;
+  }
+  :root[data-scenes][data-lang="en"] #design#design#design#design #talk .it-title {
+    font-size: clamp(48px, min(30cqw, 14.5cqh), 150px) !important;
+  }
+  :root[data-scenes][data-lang="sv"] #design#design#design#design #talk .it-title {
+    font-size: clamp(44px, min(27cqw, 14.5cqh), 136px) !important;
+  }
+  :root[data-scenes][data-lang="kmr"] #design#design#design#design #talk .it-title {
+    font-size: clamp(40px, min(23cqw, 13cqh), 118px) !important;
+  }
+  /* fr "Parlons." (3.45em), one line */
+  :root[data-scenes][data-lang="fr"] #design#design#design#design #talk .it-title {
+    font-size: clamp(40px, min(24cqw, 13cqh), 122px) !important;
+  }
+  /* ku "با قسە / بکەین." (two balanced lines of ≈ 3.25em in Kufi), ar "لنتحدث." (3.57em) */
+  :root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title {
+    font-size: clamp(32px, min(21cqw, 10.5cqh), 104px) !important;
+  }
+  :root[data-scenes][data-lang="ar"] #design#design#design#design #talk .it-title {
+    font-size: clamp(32px, min(22cqw, 11cqh), 108px) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-lower {
+    padding-block-start: calc(var(--it-gap) * 2) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-mail {
+    font-size: clamp(18px, 6.2cqw, 30px) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-go {
+    font-size: 11px !important;
+  }
+}

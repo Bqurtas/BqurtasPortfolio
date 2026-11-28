@@ -1,0 +1,93 @@
+/* odometer (L, shared) — the drums the renderer builds inside any [data-odo-to].
+   The number keeps the type its card gives it; the drums only add the roll, so every
+   part inherits the number's font, size and tracking (a room id and !important keep
+   generic legacy "… span" rules from reaching them). Resting state without the
+   renderer: the element's own text, untouched. */
+
+/* the number as written, for screen readers only once the drums stand in for it */
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to].sx-odo-on > .sx-odo-sr {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] > .sx-odo {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  vertical-align: baseline !important;
+}
+
+/* one wheel: as wide as its own figure (the strut), a window 1.12em tall with soft top
+   and bottom edges; the side bleed lets a wider figure roll past a narrow one */
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-wheel {
+  position: relative !important;
+  display: block !important;
+  flex: none !important;
+  box-sizing: content-box !important;
+  block-size: 1.12em !important;
+  margin: 0 -.14em !important;
+  padding: .06em .14em 0 !important;
+  overflow: hidden !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #fff 18%, #fff 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #fff 18%, #fff 82%, transparent 100%);
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-strut {
+  display: block !important;
+  block-size: 1em !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: 1 !important;
+  visibility: hidden !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-face {
+  position: absolute !important;
+  inset-inline: 0 !important;
+  top: .06em !important;
+  display: block !important;
+  block-size: 1em !important;
+  margin: 0 !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-sep {
+  display: block !important;
+  flex: none !important;
+  block-size: 1.12em !important;
+  padding-top: .06em !important;
+  font-size: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: 1 !important;
+}
+
+:root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-plus {
+  display: block !important;
+  flex: none !important;
+  margin-inline-start: .06em !important;
+  padding-top: .06em !important;
+  font-size: .56em !important;
+  letter-spacing: inherit !important;
+  line-height: 1 !important;
+}

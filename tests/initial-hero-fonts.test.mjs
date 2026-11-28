@@ -32,7 +32,7 @@ function fixture({ route = 'home', texts = [], load = () => Promise.resolve(), s
     document: {
       documentElement: { dataset: { initialRoute: route } },
       querySelector(selector) {
-        assert.equal(selector, '.room:not(.is-hidden) > .hero, .room:not(.is-hidden) > .room-hero');
+        assert.equal(selector, '.room:not(.is-hidden) > .paper-sheet:first-child');
         return hero ? heroElement : null;
       },
       createTreeWalker(element, filter) {

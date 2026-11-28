@@ -1,0 +1,304 @@
+/* =========================================================
+   Scene: timeline (example T) — the Designer room's experience
+   card (bio chunk). A ruler of years runs under a fixed needle,
+   2014 → 2026, with the scroll: the years swell as they near the
+   needle (a lens), and one canvas draws the months, the practice
+   since 2014, both roles to scale and the four milestones
+   (2014 practice, 2019 Protocol Media, 2021 Media Affairs, 2026
+   the medal — the same marks as the home evidence rule). The
+   entry of that year in the list above comes to full ink and its
+   rule fills; the others wait at a third of their ink. From
+   p .88 the whole record comes back to full ink: the resting card.
+   Markup (patch): .sx-tl[data-scene-stage] holding the years
+   (.sx-tl-yr) and the role labels (.sx-tl-role[data-tl-from]
+   [data-tl-to]); each li.tl-item carries data-year and
+   data-year-end ('YYYY-MM' or 'now').
+   Resting state (CSS, no renderer): a quiet ruler 2014 — 2026
+   under the list, every entry in full ink.
+   ========================================================= */
+(function sceneTimeline() {
+  'use strict';
+  const S = window.__bqScenes;
+  if (!S || S.get('timeline')) return;
+
+  const FIRST = 2014;
+  const MILES = [0, 5, 7, 12];   // years after 2014 that carry a milestone
+  const RUN = 0.88;              // p at which the needle reaches the last year
+  const DIM = 0.66;              // the share of ink an entry gives up while its year is elsewhere
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const smooth = (t) => t * t * (3 - 2 * t);
+
+  /* 'YYYY-MM' (or 'YYYY') -> years after 2014 at the start, or the end, of that month */
+  function yearsOf(value, end, now) {
+    const s = String(value || '').trim().toLowerCase();
+    if (s === 'now' || s === 'present') return now;
+    const m = /^(\d{4})(?:-(\d{1,2}))?$/.exec(s);
+    if (!m) return NaN;
+    const month = m[2] ? clamp(parseInt(m[2], 10), 1, 12) : (end ? 12 : 1);
+    return (parseInt(m[1], 10) - FIRST) + (month - (end ? 0 : 1)) / 12;
+  }
+
+  /* computed colours arrive as rgb(), rgba() or color(srgb r g b) */
+  function channels(value) {
+    const s = String(value || '');
+    const nums = (s.match(/-?\d*\.?\d+/g) || []).map(Number);
+    if (/^color\(srgb/i.test(s) && nums.length >= 3) return nums.slice(0, 3).map((n) => Math.round(clamp(n, 0, 1) * 255));
+    if (nums.length >= 3) return nums.slice(0, 3).map((n) => Math.round(clamp(n, 0, 255)));
+    return [15, 15, 15];
+  }
+
+  S.define('timeline', function timeline(sheet, ctx) {
+    const rail = ctx.stage || sheet.querySelector('.sx-tl');
+    const row = rail ? rail.querySelector('.sx-tl-years') : null;
+    const ruler = rail ? rail.querySelector('.sx-tl-ruler') : null;
+    if (!rail || !row || !ruler) return null;
+
+    const today = new Date();
+    const NOW = clamp((today.getFullYear() - FIRST) + today.getMonth() / 12, 12, 60);
+    const LAST = Math.max(12, Math.floor(NOW));   // the rail ends at 2026, or at this year
+
+    /* the years: the markup's own, then any year the calendar has added since */
+    const made = [];
+    const spans = Array.from(row.querySelectorAll('.sx-tl-yr'));
+    const years = [];
+    for (let i = 0; i <= LAST; i += 1) {
+      let el = spans[i];
+      if (!el) {
+        el = document.createElement('span');
+        el.className = 'sx-tl-yr sx-latin paper-decor' + (MILES.indexOf(i) >= 0 ? ' is-mile' : '');
+        el.textContent = String(FIRST + i);
+        row.appendChild(el);
+        made.push(el);
+      }
+      years.push({ el, i });
+    }
+
+    const roles = Array.from(ruler.querySelectorAll('.sx-tl-role')).map((el) => ({
+      el,
+      a: yearsOf(el.getAttribute('data-tl-from'), false, NOW),
+      b: yearsOf(el.getAttribute('data-tl-to'), true, NOW),
+      w: 0
+    })).filter((r) => Number.isFinite(r.a) && Number.isFinite(r.b) && r.b > r.a);
+
+    /* the entries of the list, each with an ink rule of its own over its hairline */
+    const entries = Array.from(sheet.querySelectorAll('.tl-item[data-year]')).map((li) => {
+      const a = yearsOf(li.getAttribute('data-year'), false, NOW);
+      const b = yearsOf(li.getAttribute('data-year-end') || li.getAttribute('data-year'), true, NOW);
+      if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+      const mark = document.createElement('span');
+      mark.className = 'sx-tl-mark paper-decor';
+      mark.setAttribute('aria-hidden', 'true');
+      li.appendChild(mark);
+      made.push(mark);
+      return { li, card: li.querySelector('.tl-card') || li, mark, a, b: Math.max(a, b) };
+    }).filter(Boolean);
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'sx-tl-canvas paper-decor';
+    canvas.setAttribute('aria-hidden', 'true');
+    ruler.insertBefore(canvas, ruler.firstChild);
+    made.push(canvas);
+    const pen = canvas.getContext ? canvas.getContext('2d') : null;
+
+    /* change-detected writes on our own actors and the entries' cards */
+    const memo = new Map();
+    const box = (el) => {
+      let m = memo.get(el);
+      if (!m) { m = {}; memo.set(el, m); }
+      return m;
+    };
+    const put = (el, prop, value) => {
+      const m = box(el);
+      if (m[prop] === value) return;
+      m[prop] = value;
+      if (value === '') el.style.removeProperty(prop);
+      else el.style.setProperty(prop, value);
+    };
+    const flag = (el, cls, on) => {
+      const m = box(el);
+      const v = on ? 1 : 0;
+      if (m['.' + cls] === v) return;
+      m['.' + cls] = v;
+      el.classList.toggle(cls, on);
+    };
+
+    let geo = null;
+    let live = false;
+    let lastPos = NaN;
+
+    function measure(g) {
+      geo = null;
+      memo.clear();
+      lastPos = NaN;
+      const W = rail.clientWidth;
+      const H = ruler.clientHeight;
+      if (!(W > 0 && H > 0)) return;
+      const phone = Boolean(g && g.phone);
+      const dpr = clamp(Number(g && g.dpr) || 1, 1, 2);
+      const k = phone ? 0.8 : 1;
+      const rgb = channels(getComputedStyle(rail).color);
+      geo = {
+        W,
+        H,
+        dpr,
+        k,
+        S: clamp(W * (phone ? 0.3 : 0.2), 96, 300),
+        barY: phone ? 27 : 34,
+        needle: Math.round(28 * k),
+        ink: (a) => 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'
+      };
+      const cw = Math.round(W * dpr);
+      const ch = Math.round(H * dpr);
+      if (canvas.width !== cw) canvas.width = cw;
+      if (canvas.height !== ch) canvas.height = ch;
+      roles.forEach((r) => { r.w = r.el.offsetWidth || 0; });
+    }
+
+    function drawRuler(pos) {
+      if (!pen) return;
+      const { W, H, dpr, S: step, k } = geo;
+      const cx = W / 2;
+      const base = 6;
+      const X = (t) => cx + (t - pos) * step;
+      pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pen.clearRect(0, 0, W, H);
+      /* the practice, from 2014 to now */
+      const xa = Math.max(-2, X(0));
+      const xb = Math.min(W + 2, X(NOW));
+      if (xb > xa) {
+        pen.fillStyle = geo.ink(0.22);
+        pen.fillRect(xa, base, xb - xa, 1);
+      }
+      /* months, quarters and years, taller near the needle */
+      const wd = Math.max(1, Math.round(dpr));
+      const m0 = Math.max(0, Math.floor((pos - cx / step) * 12) - 1);
+      const m1 = Math.min(Math.round(NOW * 12), Math.ceil((pos + cx / step) * 12) + 1);
+      for (let m = m0; m <= m1; m += 1) {
+        const t = m / 12;
+        const mo = m % 12;
+        const near = Math.exp(-Math.pow((t - pos) / 0.4, 2));
+        pen.fillStyle = mo === 0 ? geo.ink(1) : geo.ink((0.22 + 0.5 * near).toFixed(3));
+        const h = (mo === 0 ? 14 : mo % 3 === 0 ? 8 : 4) * k * (1 + 1.2 * near);
+        pen.fillRect(Math.round(X(t) * dpr - wd / 2) / dpr, base, wd / dpr, h);
+      }
+      /* each role to scale */
+      pen.fillStyle = geo.ink(1);
+      roles.forEach((r) => {
+        const ra = X(r.a);
+        const rb = X(r.b);
+        if (rb < -40 || ra > W + 40) return;
+        pen.fillRect(ra, geo.barY, rb - ra, 3);
+      });
+      /* the milestones, a little larger as the needle reaches them */
+      MILES.forEach((i) => {
+        const x = X(i);
+        if (x < -12 || x > W + 12) return;
+        const near = Math.exp(-Math.pow((i - pos) / 0.35, 2));
+        pen.beginPath();
+        pen.arc(x, base + 0.5, (3.5 + 2.5 * near) * k, 0, Math.PI * 2);
+        pen.fill();
+      });
+      /* the needle */
+      pen.fillRect(Math.round(cx) - 1, 0, 2, geo.needle);
+    }
+
+    function place(pos) {
+      const cx = geo.W / 2;
+      years.forEach(({ el, i }) => {
+        const d = i - pos;
+        const x = cx + d * geo.S;
+        if (x < -geo.S * 1.6 || x > geo.W + geo.S * 1.6) {
+          put(el, 'visibility', 'hidden');
+          return;
+        }
+        const g = Math.exp(-Math.pow(d / 0.42, 2));
+        put(el, 'visibility', 'visible');
+        put(el, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) translateX(-50%) scale(' + (0.24 + 0.76 * g).toFixed(4) + ')');
+        put(el, 'opacity', (0.3 + 0.7 * Math.sqrt(g)).toFixed(3));
+      });
+      roles.forEach((r) => {
+        const ra = cx + (r.a - pos) * geo.S;
+        const rb = cx + (r.b - pos) * geo.S;
+        const off = rb < -40 || ra > geo.W + 40;
+        put(r.el, 'opacity', off ? '0' : '1');
+        flag(r.el, 'is-on', pos >= r.a - 0.02 && pos <= r.b + 0.02);
+        if (off) return;
+        /* the name rides along its bar and stays readable while the bar's start is off the rail */
+        let tx = Math.max(ra, 6);
+        if (tx + r.w > rb) tx = Math.max(ra, rb - r.w);
+        put(r.el, 'transform', 'translateX(' + tx.toFixed(1) + 'px)');
+      });
+      drawRuler(pos);
+    }
+
+    function light(pos, dim) {
+      entries.forEach((e) => {
+        let lit = 1;
+        if (pos < e.a || pos > e.b) {
+          const d = pos < e.a ? e.a - pos : pos - e.b;
+          lit = Math.exp(-Math.pow(d / 0.35, 2));
+        }
+        const o = 1 - DIM * dim * (1 - lit);
+        put(e.card, 'opacity', o > 0.999 ? '' : o.toFixed(3));
+        put(e.mark, 'transform', 'scaleX(' + (lit * dim).toFixed(3) + ')');
+      });
+    }
+
+    function goLive(on) {
+      if (live === on) return;
+      live = on;
+      rail.classList.toggle('is-live', on);
+    }
+
+    function reset() {
+      goLive(false);
+      memo.clear();
+      lastPos = NaN;
+      years.forEach(({ el }) => ['transform', 'opacity', 'visibility'].forEach((prop) => el.style.removeProperty(prop)));
+      roles.forEach((r) => {
+        r.el.style.removeProperty('transform');
+        r.el.style.removeProperty('opacity');
+        r.el.classList.remove('is-on');
+      });
+      entries.forEach((e) => {
+        e.card.style.removeProperty('opacity');
+        e.mark.style.removeProperty('transform');
+      });
+    }
+
+    return {
+      measure,
+      render(state) {
+        if (!geo || !state) return false;
+        const p = clamp(Number(Number.isFinite(state.ps) ? state.ps : state.p) || 0, 0, 1);
+        const pos = clamp(p / RUN, 0, 1) * LAST;
+        /* the record comes back together at the end; while the card rises, nothing dims yet */
+        const whole = smooth(clamp((p - RUN) / (1 - RUN), 0, 1));
+        const dim = clamp(Number(state.enter) || 0, 0, 1) * (1 - whole);
+        goLive(true);
+        if (pos !== lastPos) {
+          lastPos = pos;
+          place(pos);
+        }
+        light(pos, dim);
+        return false;
+      },
+      reset,
+      /* keyboard focus inside an entry lands where the needle stands in that role */
+      focusProgress(el) {
+        for (let i = 0; i < entries.length; i += 1) {
+          const e = entries[i];
+          if (e.li === el || e.li.contains(el)) {
+            const mid = (e.a + Math.min(e.b, LAST)) / 2;
+            return clamp((mid / LAST) * RUN, 0, 1);
+          }
+        }
+        return 1;
+      },
+      destroy() {
+        reset();
+        made.forEach((el) => { if (el.parentNode) el.parentNode.removeChild(el); });
+      }
+    };
+  });
+})();

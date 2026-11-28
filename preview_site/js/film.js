@@ -4,8 +4,8 @@
    brand's official written-by-hand clip writes the name in the ink field. Headings
    rise from their masks, the Design Room's twelve icons pop, the archive is counted
    from the gallery manifest, and the footer can play the name as music — only when
-   tapped. The parts that follow this core (the opening, the evidence sheet, the rooms
-   menu, the room switch) each live in their own closure and use window.__bqFilm.
+   tapped. The parts that follow this core (the evidence sheet, the rooms menu, the
+   room switch) each live in their own closure and use window.__bqFilm.
    Strict CSP: no inline style attributes; custom properties go through CSSOM. */
 (() => {
   'use strict';
@@ -525,8 +525,14 @@
     if (!heroCtl || !heroCtl.strokes || still()) return;
     redrawTimer = setTimeout(redraw, REDRAW_MS);
   }
+  /* A hero that carries a scroll scene (the engine marks its carrier .is-scene-active and
+     keeps sheet.__bqScene) is mid-scene once the reader has moved it on: the portrait is
+     being worked by the scroll, so the timed redraw waits for it to come back to rest. */
+  const heroInScene = () => !!(hero && hero.classList.contains('is-scene-active')
+    && hero.__bqScene && hero.__bqScene.p > 0);
   function redraw() {
     scheduleRedraw();
+    if (heroInScene()) return;
     if (!heroCtl || heroCtl.busy || doc.hidden || !heroInView || still() || sheetCovered(hero)) return;
     heroCtl.busy = true;
     portraitBox.classList.add('film-erase');
@@ -542,7 +548,7 @@
   }
 
   /* (2. The ink curtains that used to cover an arriving sheet are gone: every card now lands
-     directly on the one before it. The "window" opening lives in the splash and the room switch.) */
+     directly on the one before it. The "window" opening lives in the room switch.) */
 
   /* ════════════════ 3. MASK-RISE — headings rise word by word ════════════════ */
   const LATIN = /^[\u0000-ɏ‘’\s.,!?’'&-]+$/;
@@ -596,7 +602,7 @@
     if (still()) return;
     /* only the evidence sheet's heading rises (owner, 2026-11-22: "the numbers, the text and
        the line must move"); the other sheets stay as they are */
-    const heads = doc.querySelectorAll('#evidence .section-title');
+    const heads = doc.querySelectorAll('#evidence:not([data-scene]) .section-title');
     heads.forEach((el) => {
       if (el.closest('.film-hero')) return;
       if (el.closest('.recent-heading')) el.dataset.filmUnfold = '';
@@ -619,10 +625,10 @@
   ];
   const groupLabel = (key) => {
     if (key === 'general') {
-      const t = doc.querySelector('.rail-link[data-route="design"] .rail-tip-text');
+      const t = doc.querySelector('.rail-link[data-route="portfolio"] .rail-tip-text');
       return (t && t.textContent.trim()) || 'Design';
     }
-    const t = doc.querySelector(`#design .tab[data-filter="${key}"] .tab-label`);
+    const t = doc.querySelector(`#portfolio .tab[data-filter="${key}"] .tab-label`);
     return (t && t.textContent.trim()) || key;
   };
   const thumbOf = (item) => (item.poster ? item.poster.replace(/^\//, '') : `assets/thumbs/${item.path}`);
@@ -651,7 +657,9 @@
 
   async function buildArchive() {
     const section = doc.getElementById('archiveChart');
-    if (!section) return;
+    /* a scroll scene draws this card from the works catalogue (js/scenes/archive-index.js):
+       no bars, no wall and no arrival from the film then */
+    if (!section || section.hasAttribute('data-scene')) return;
     const barsEl = section.querySelector('[data-film-bars]');
     const wall = section.querySelector('[data-film-wall]');
     const els = { sum: section.querySelector('[data-film-sum]'), total: section.querySelector('[data-film-total]') };
@@ -757,7 +765,10 @@
 
   async function buildFolio() {
     const section = doc.getElementById('recent-work');
-    const holder = section && section.querySelector('.recent-folio');
+    /* a scroll scene deals this card's plates itself (js/scenes/recent.js): no folio and
+       no 2.6 s step from the film then */
+    if (!section || section.hasAttribute('data-scene')) return;
+    const holder = section.querySelector('.recent-folio');
     if (!holder) return;
     let manifest = null, behance = null;
     try {
@@ -768,7 +779,7 @@
       ]);
     } catch { return; }
     const tabLabel = (tab) => {
-      const t = doc.querySelector(`#design .tab[data-filter="${tab}"] .tab-label`);
+      const t = doc.querySelector(`#portfolio .tab[data-filter="${tab}"] .tab-label`);
       return (t && t.textContent.trim()) || tab;
     };
     const caseLabel = () => {
@@ -951,20 +962,16 @@
         { threshold: [0, 0.45] }).observe(stage);
     } else inView = true;
 
-    /* a card opened: it grows to fill the screen, then the portfolio opens on its tab */
+    /* a card opened: it grows to fill the screen, then the Design Room opens on its tab */
     const land = (item) => {
       if (item.route) {
         const a = doc.querySelector(`.rail-link[data-route="${item.route}"]`) || doc.querySelector(`a[data-route="${item.route}"]`);
         if (a) a.click(); else location.href = `/${item.route}`;
         return;
       }
-      const tab = doc.querySelector(`#design .tab[data-filter="${item.tab}"]`);
-      if (tab) tab.click();
-      const work = doc.querySelector('#design > .section.work');
-      if (work) {
-        const top = work.getBoundingClientRect().top + window.scrollY;
-        try { window.scrollTo({ top, behavior: 'instant' }); } catch { window.scrollTo(0, top); }
-      }
+      const tab = item.tab || 'all';
+      if (typeof window.__bqOpenPortfolio === 'function') window.__bqOpenPortfolio(tab);
+      else location.href = tab === 'all' ? '/design' : `/design/${tab}`;
     };
     stage.addEventListener('click', (e) => {
       const card = e.target.closest('.film-card');
@@ -1211,194 +1218,12 @@
     }
   };
 
-  /* The opening (film-parts/splash) starts the hero as it opens; without an opening the
-     hero starts at once. The opening starts on sight, so its own clock is the failsafe;
-     this one only covers an opening part that never ran at all. */
-  if (root.classList.contains('film-splashing')) setTimeout(() => { if (!window.__bqFilmSplash) beginHero(); }, 4200);
-  else beginHero();
+  /* There is no opening any more: the homepage opens straight on its first card, so
+     nothing here waits for one. (A page without the old hero has nothing to start.) */
+  beginHero();
   buildArchive();
   buildFolio();
   nameOutro();
-})();
-
-/* ═════ part: splash ═════ */
-/* film part — 0. THE OPENING (#filmSplash, html.film-splashing)
-   The handwritten name alone, on the theme's own paper; then the window opens on the hero's cut.
-   It starts on sight: the clip and its write map load while the page is still behind the
-   startup gate, out of sight or prerendering, and the first stroke lands on the first frame
-   a visitor can see (owner, 2026-11-23: on phones it ran mostly unseen and felt like nothing).
-   The name is always written — by the brand's clip, or, where the clip cannot play, by the
-   same strokes from assets/film/logo-draw.bin — never a finished still wiped in. */
-(() => {
-  'use strict';
-  const F = window.__bqFilm;
-  if (!F) return;
-  const { doc, root, raf2 } = F;
-  const el = doc.getElementById('filmSplash');
-  if (!el || !root.classList.contains('film-splashing')) {
-    root.classList.remove('film-splashing');
-    if (el) el.remove();
-    F.beginHero();
-    return;
-  }
-  /* On a very slow network this script can arrive after the CSS failsafe has already
-     hidden a visible opening: retire it at once, rather than bring it back over a page
-     the visitor is already reading. (Behind the startup gate the body itself is hidden,
-     so only a lifted gate can mean the failsafe.) */
-  if (!root.classList.contains('bq-css-pending') && doc.visibilityState === 'visible'
-      && typeof getComputedStyle === 'function' && getComputedStyle(el).visibility === 'hidden') {
-    root.classList.remove('film-splashing');
-    el.remove();
-    F.beginHero();
-    return;
-  }
-  window.__bqFilmSplash = true;
-  /* the window opens onto the hero's paper and its field, never onto a sheet inked black */
-  if (F.hero) F.hero.classList.add('film-behind-opening');
-
-  /* The clip writes 0.1–3.0 s. Large screens play it at 2×; phones a little slower and with
-     a longer rest on the finished name, so a small screen sees it being written. */
-  const phone = typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
-  const RATE = phone ? 1.5 : 2, WRITTEN = 3, HOLD = phone ? 0.55 : 0.15;
-
-  /* the shutters part exactly on the hero's own cut line */
-  const seam = () => {
-    const hero = F.hero;
-    if (!hero) return;
-    const r = hero.getBoundingClientRect();
-    const cut = parseFloat(getComputedStyle(root).getPropertyValue('--film-cut')) || 61.8;
-    if (r.height > 0) el.style.setProperty('--film-splash-cut', `${Math.round(r.top + r.height * cut / 100)}px`);
-  };
-  seam();
-  addEventListener('resize', seam);
-
-  let opened = false, started = false, finished = false, cap = 0, writer = '';
-  const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') open(); };
-  const onHidden = () => { if (doc.hidden && started && !opened) open(); };
-  const open = () => {
-    if (opened) return;
-    opened = true;
-    writer = '';
-    clearTimeout(cap);
-    seam();
-    el.classList.add('is-open');
-    raf2(() => F.beginHero());                // the hero starts drawing once the shutters are moving
-    removeEventListener('resize', seam);
-    removeEventListener('keydown', onKey);
-    doc.removeEventListener('visibilitychange', onHidden);
-    setTimeout(() => { root.classList.remove('film-splashing'); el.remove(); }, 760);
-  };
-  /* the name is whole: rest on it a moment, then open */
-  const written = () => {
-    if (finished || opened) return;
-    finished = true;
-    setTimeout(open, HOLD * 1000);
-  };
-
-  const holder = el.querySelector('.film-splash-name');
-  if (!holder) { open(); return; }
-  const W = 900, H = 200;
-  const canvas = doc.createElement('canvas');
-  canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext('2d');
-  /* The clip is white on Ink #141414. Each frame is keyed: its brightness becomes the
-     alpha of the theme's own ink, so the name sits on the shutters with no box around
-     it and needs no blend mode (unreliable on video in Safari). The tone is read on
-     every frame, so it always follows the shutters. */
-  const scratch = doc.createElement('canvas');
-  scratch.width = W; scratch.height = H;
-  const sx = scratch.getContext('2d', { willReadFrequently: true });
-  const tone = () => (root.dataset.theme === 'dark' ? 243 : 22);   // the site's own white (#f3f3f3) and black (#161616)
-  const paint = (src) => {
-    try {
-      sx.drawImage(src, 0, 0, W, H);
-      ctx.putImageData(F.keyFrame(sx.getImageData(0, 0, W, H), tone()), 0, 0);
-    } catch (e) { /* the frame is not decoded yet */ }
-  };
-  const v = doc.createElement('video');
-  v.muted = true; v.playsInline = true; v.preload = 'auto';
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-  v.disablePictureInPicture = true;
-  holder.append(canvas, v);
-  /* both writers load now, behind the gate; nothing plays and no clock runs yet */
-  v.src = holder.dataset.src || '';
-  try { v.load(); } catch (e) { /* the clip will be loaded by play() */ }
-  const map = F.loadDrawMap(holder.dataset.draw);
-  map.catch(() => {});
-
-  /* writer 1: the clip, keyed frame by frame where the browser can tell (requestVideoFrameCallback) */
-  let frame = 0, chain = false;
-  const clipTime = (meta) => (meta && typeof meta.mediaTime === 'number' ? meta.mediaTime : v.currentTime);
-  const draw = (now, meta) => {
-    if (writer !== 'clip') { chain = false; return; }
-    paint(v);
-    if (clipTime(meta) >= WRITTEN || v.ended) { chain = false; written(); return; }
-    if (v.paused) { chain = false; return; }
-    if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(draw);
-    else frame = requestAnimationFrame(draw);
-  };
-  v.addEventListener('playing', () => { if (writer !== 'clip' || chain) return; chain = true; cancelAnimationFrame(frame); draw(); });
-  v.addEventListener('ended', () => { if (writer === 'clip') { paint(v); written(); } });
-
-  /* writer 2: the same strokes from the map, continuing from the clip's own time */
-  const byMap = (from) => {
-    if (opened || writer === 'map') return;
-    writer = 'map';
-    try { v.pause(); } catch (e) { /* already stopped */ }
-    cancelAnimationFrame(frame);
-    map.then((data) => {
-      if (opened || writer !== 'map') return;
-      const write = F.namePainter(data, ctx);
-      const begin = performance.now() - (from / RATE) * 1000;
-      const step = () => {
-        if (opened || writer !== 'map') return;
-        const c = (performance.now() - begin) / 1000 * RATE;
-        write(Math.min(1, c / WRITTEN), tone());
-        if (c >= WRITTEN) { written(); return; }
-        requestAnimationFrame(step);
-      };
-      step();
-    }, () => { if (writer === 'map') open(); });   // neither writer can run: open at once, with no name
-  };
-
-  /* the clock starts on sight: the gate has lifted, the page is visible and not prerendering */
-  const shown = () => !root.classList.contains('bq-css-pending')
-    && doc.visibilityState === 'visible' && !doc.prerendering;
-  const start = () => {
-    if (started || opened || !shown()) return;
-    started = true;
-    writer = 'clip';
-    v.defaultPlaybackRate = RATE;
-    v.playbackRate = RATE;
-    try { v.currentTime = 0; } catch (e) { /* not seekable yet */ }
-    const p = v.play();
-    if (p && typeof p.catch === 'function') p.catch(() => byMap(0));
-    /* The clip must be writing 600 ms after sight and keep moving. If it stalls, the map
-       writes on from the clip's own time, so the window never opens on half a name. */
-    let lastT = -1;
-    const watch = () => {
-      if (writer !== 'clip' || opened || finished) return;
-      const t = v.currentTime || 0;
-      /* the first look keeps the old readiness test: a clip still buffering hands over at once */
-      if (v.paused || t < 0.02 || t <= lastT || (lastT < 0 && v.readyState < 3)) { byMap(Math.min(WRITTEN, t)); return; }
-      lastT = t;
-      setTimeout(watch, 300);
-    };
-    setTimeout(watch, 600);
-    cap = setTimeout(open, (WRITTEN / RATE + HOLD + 1.6) * 1000);   // never longer than a written name
-    el.addEventListener('pointerdown', open, { once: true });
-    addEventListener('keydown', onKey);
-    doc.addEventListener('visibilitychange', onHidden);
-  };
-  const onSight = () => {
-    if (started || !shown()) return;
-    el.classList.add('is-seen');            // the CSS failsafe counts again from this frame (film.css)
-    raf2(start);
-  };
-  addEventListener('bq:css-ready', onSight);
-  doc.addEventListener('visibilitychange', onSight);
-  doc.addEventListener('prerenderingchange', onSight);
-  onSight();
 })();
 
 /* ═════ part: evidence ═════ */
@@ -1478,33 +1303,19 @@
     }
   };
 
-  /* a figure opens its place: a portfolio tab, the portfolio itself, or the clients sheet */
+  /* a figure opens its place: the designs, logos and books open the Design Room on their tab
+     (router links, data-route="portfolio" data-route-tab); the clients figure goes to the
+     clients sheet further down this page */
   const jump = (el) => {
     if (!el) return false;
     if (typeof window.__bqScrollPaperTarget === 'function') window.__bqScrollPaperTarget(el);
     else el.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
     return true;
   };
-  sec.querySelectorAll('[data-ev-go]').forEach((a) => {
-    const key = a.dataset.evGo;
-    const tab = key === 'logos' ? 'logo' : key === 'books' ? 'book' : null;
-    if (tab) {
-      const sync = () => { const l = lang(); a.href = `${l && l !== 'en' ? `/${l}` : ''}/design/${tab}`; };
-      sync();
-      doc.addEventListener('bq:language', sync);
-    }
+  sec.querySelectorAll('[data-ev-go="clients"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (tab) {
-        const btn = doc.querySelector(`#design .tab[data-filter="${tab}"]`);
-        const sheet = doc.getElementById('design-work');
-        if (!btn || !sheet) return;              // let the link navigate
-        e.preventDefault();
-        btn.click();
-        jump(sheet);
-      } else if (jump(doc.getElementById(key === 'clients' ? 'clients' : 'design-work'))) {
-        e.preventDefault();
-      }
+      if (jump(doc.getElementById('clients'))) e.preventDefault();
     });
   });
 
@@ -1519,7 +1330,14 @@
   mark();
 
   /* the figures arrive once: the numbers roll, the work rises, the line draws and the
-     years follow it; then the sheet is settled, so a later re-measure cannot replay it */
+     years follow it; then the sheet is settled, so a later re-measure cannot replay it.
+     A card that carries a scroll scene (js/scenes/evidence.js) has no entrance: it stands
+     settled at once, its real works in place, and its renderer moves it with the scroll. */
+  if (sec.hasAttribute('data-scene')) {
+    sec.classList.add('is-in', 'is-settled');
+    works();
+    return;
+  }
   onceVisible(sec, () => {
     works().finally(() => raf2(() => {
       sec.classList.add('is-in');
@@ -1615,11 +1433,12 @@
   'use strict';
   const F = window.__bqFilm;
   if (!F) return;
-  const track = F.doc.querySelector('#design > .section.work');
+  const track = F.doc.querySelector('#portfolio > .section.work');
   if (!track) return;
   let frame = 0, under = false;
   const check = () => {
     frame = 0;
+    if (F.doc.body.dataset.room !== 'portfolio') return;   // a hidden room is never measured
     const card = track.querySelector(':scope > .paper-scroll');
     if (!card) return;
     /* the pinned card's travel along its tall track = how far the reel has moved */
@@ -1656,9 +1475,9 @@
     stage.setAttribute('aria-hidden', 'true');
     const comp = (room) => { const c = el('div', 'film-mc'); c.dataset.room = room; stage.append(c); return c; };
 
-    /* 1 · Design — a hand of three works from different disciplines */
+    /* 1 · The Design Room — a hand of three works from different disciplines */
     const hand = [pic(), pic(), pic()];
-    comp('design').append(...hand);
+    comp('portfolio').append(...hand);
     F.getManifest().then((m) => {
       const first = new Map();
       for (const it of (Array.isArray(m.images) ? m.images : [])) {
@@ -1819,41 +1638,3 @@
     trigger.insertBefore(works, trigger.querySelector('.service-toggle'));
   });
 })();
-
-/* ═════ part: work-jump ═════ */
-/* film part — the hero's "View the work" goes straight to the portfolio (owner, 2026-11-22) */
-(() => {
-  'use strict';
-  const doc = document;
-  doc.querySelectorAll('[data-work-jump]').forEach((a) => a.addEventListener('click', (e) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const work = doc.getElementById('design-work');
-    if (!work) return;
-    e.preventDefault();
-    /* land exactly where the portfolio pins (its head "Design Room — A small catalogue of
-       printed & pixel things." at the top), then settle the last pixels if a sheet above
-       changed its height on the way */
-    const sheet = work.closest('.paper-sheet') || work;
-    /* every landed sheet rests on the deck's top gutter — where the hero rests now */
-    const hero = a.closest('.paper-sheet');
-    const rest = hero ? Math.max(0, Math.round(hero.getBoundingClientRect().top)) : 10;
-    const pin = () => rest;
-    const go = (behavior) => {
-      const top = Math.max(0, Math.round(window.scrollY + sheet.getBoundingClientRect().top - pin()));
-      window.__bqPaperBypassUntil = performance.now() + (behavior === 'smooth' ? 1400 : 200);
-      try { window.scrollTo({ top, behavior }); } catch { window.scrollTo(0, top); }
-    };
-    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    go(reduce ? 'auto' : 'smooth');
-    let settled = false;
-    const settle = () => {
-      if (settled) return;
-      settled = true;
-      const d = sheet.getBoundingClientRect().top - pin();
-      if (d > 1 && d < window.innerHeight) go('auto');
-    };
-    if ('onscrollend' in window) window.addEventListener('scrollend', settle, { once: true });
-    setTimeout(settle, 1800);
-  }));
-})();
-

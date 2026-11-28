@@ -1,0 +1,133 @@
+/* Scene: journal-rows — the Journal's reading list (.blog-index-sheet), js/scenes/journal-rows.js.
+   The renderer writes, on the rows enhance.js builds, one custom property (--sx-jr-on: how
+   fully a row is being read) and, on the preview's cover, a clip-path (the scroll-mapped mask).
+   Each falls back to the list as it is, so without the renderer, at rest and after reset() the
+   card reads exactly as today. Its own nodes: a cover in a row's number column on a phone
+   (.sx-jr-thumb) and the waiting page (.sx-jr-wait: hairline rules, "Try again"). */
+
+/* the row being read is in full ink, the others step back */
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > :is(.index-row-num, .index-row-title, .index-row-tag) {
+  opacity: calc(.42 + .58 * var(--sx-jr-on, 1)) !important;
+}
+
+/* a phone: the row's cover opens in its number column, cut by the renderer's mask */
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > .sx-jr-thumb {
+  position: absolute !important;
+  inset-inline-start: 0 !important;
+  top: 50% !important;
+  z-index: 1 !important;
+  display: block !important;
+  inline-size: 42px !important;
+  block-size: 54px !important;
+  margin: -27px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--ink) 6%, transparent) !important;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none !important;
+}
+
+:root[data-scenes][dir="rtl"] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > .sx-jr-thumb {
+  clip-path: inset(0 0 0 100%);
+}
+
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > .sx-jr-thumb > img {
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* the waiting page: before the notes arrive, when there are none, or after an error. A box the
+   size of the paper clips it, so a page placed for an older layout never reads as overflow. */
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] > .paper-scroll > .sx-jr-clip {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  zoom: 1 !important;
+  pointer-events: none !important;
+}
+
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-clip > .sx-jr-wait {
+  position: absolute !important;
+  right: auto;
+  bottom: auto;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-clip > .sx-jr-wait[hidden],
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > [hidden] {
+  display: none !important;
+}
+
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > .sx-jr-rule {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: block !important;
+  block-size: 1px !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--ink) 14%, transparent) !important;
+  transform-origin: left center;
+}
+
+:root[data-scenes][dir="rtl"] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > .sx-jr-rule {
+  transform-origin: right center;
+}
+
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > .sx-jr-retry {
+  position: absolute !important;
+  inset-inline-start: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .7em !important;
+  min-block-size: 32px !important;
+  margin: 0 !important;
+  padding: 4px 0 3px !important;
+  border: 0 !important;
+  border-block-end: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--ink) !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', monospace !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > .sx-jr-retry:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 4px !important;
+}
+
+:root[data-scenes][dir="rtl"] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > .sx-jr-retry {
+  letter-spacing: 0 !important;
+}
+
+/* ---- The Behance room (same chunk) ----------------------------------------------------
+   Owner's flat rule: no frame around a cover. The grid's covers (and the viewer's "More
+   projects", which reuses the card) lose their 1 px hairline ring; the faint ground under a
+   cover that has not loaded yet stays. */
+:root[data-scenes] body #behance#behance#behance#behance#behance#behance .bh-card-cover,
+:root[data-scenes] body #bhViewer#bhViewer .bh-card-cover {
+  border: 0 !important;
+}

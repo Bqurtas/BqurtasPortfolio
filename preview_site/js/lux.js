@@ -87,15 +87,18 @@
       '<span class="lux-transition-line"></span>';
     document.body.appendChild(curtain);
 
+    /* Home (#design) is the un-numbered front door and carries his name; the
+       numbered rooms start with the Design Room (#portfolio). */
     var roomNumbers = {
-      design: '01 / 05',
+      portfolio: '01 / 05',
       blog: '02 / 05',
       bio: '03 / 05',
       contact: '04 / 05',
       behance: '05 / 05'
     };
     var roomFallbacks = {
-      design: 'Design',
+      design: 'Barakat Qurtas',
+      portfolio: 'Design',
       blog: 'The Journal',
       bio: 'The Designer',
       contact: "Let's talk.",
@@ -109,8 +112,8 @@
       var roomName = translated ? translated.textContent.trim() : roomFallbacks[route];
       var nameNode = curtain.querySelector('.lux-transition-room');
       var noNode = curtain.querySelector('.lux-transition-no');
-      if (nameNode) nameNode.textContent = roomName || roomFallbacks.design;
-      if (noNode) noNode.textContent = roomNumbers[route] || roomNumbers.design;
+      if (nameNode) nameNode.textContent = roomName || roomFallbacks[route] || roomFallbacks.design;
+      if (noNode) noNode.textContent = roomNumbers[route] || '';
       busy = true;
       curtain.classList.remove('is-leaving');
       curtain.classList.add('is-active');             // sweep up to cover (room swaps underneath)

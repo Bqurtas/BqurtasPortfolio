@@ -1,5 +1,50 @@
 import { buildRecentPublications, selectRecentPublications, RECENT_COLLECTIONS } from './recent-publications.js';
 
+/* The recent catalogue: the gallery manifest and the Behance projects, read once
+   per page and shared. works.js (every scene's works) reuses the promise in
+   window.__bqRecentCatalogue, and each new set of editions is announced as
+   bq:recent-publications. It loads on every page, whether or not a sheet shows it
+   (the home's recent-work sheet has left; its viewer below runs only where it is). */
+const getJSON = async path => {
+  const response = await fetch(path,{credentials:'same-origin',signal:AbortSignal.timeout(10000)});
+  if (!response.ok) throw new Error('Catalogue unavailable');
+  return response.json();
+};
+const catalogueReaders = new Set();
+let cataloguePromise = null;
+const loadRecentCatalogue = () => {
+  if (cataloguePromise) return cataloguePromise;
+  const galleryScript = document.querySelector('script[src*="gallery.v420.min.js"]');
+  const version = galleryScript ? new URL(galleryScript.src).searchParams.get('v') : '';
+  const manifestURL = '/assets/gallery-manifest.json' + (version ? '?v=' + encodeURIComponent(version) : '');
+  const behanceURL = document.getElementById('behance')?.dataset.behanceSrc || '/assets/behance/projects.json';
+  const announce = (manifest, catalogue, fresh) => {
+    const editions = buildRecentPublications(manifest,catalogue);
+    catalogueReaders.forEach(reader => reader.editions?.(editions, fresh));
+    window.dispatchEvent(new CustomEvent('bq:recent-publications',{detail:{editions}}));
+    return editions;
+  };
+  cataloguePromise = Promise.allSettled([getJSON(manifestURL),getJSON(behanceURL)]).then(results => {
+    const manifest = results[0].status === 'fulfilled' ? results[0].value : {images:[],videos:[]};
+    const behance = results[1].status === 'fulfilled' ? results[1].value : {projects:[]};
+    if (results.every(result => result.status === 'rejected')) throw new Error('Catalogues unavailable');
+    const editions = announce(manifest, behance, false);
+    // Fresh RSS covers join immediately, as they do in the Behance room.
+    // Local full case studies win over the temporary cover-only record.
+    getJSON('/api/behance-feed').then(fresh => {
+      if (!Array.isArray(fresh?.projects) || !fresh.projects.length) return;
+      announce(manifest, {...behance,projects:[...(behance.projects || []),...fresh.projects.map(project=>({...project,live:true}))]}, true);
+    }).catch(()=>{});
+    return {manifest,behance,editions};
+  }).catch(() => {
+    cataloguePromise = null;
+    catalogueReaders.forEach(reader => reader.failed?.());
+    return {manifest:{images:[],videos:[]},behance:{projects:[]},editions:[]};
+  });
+  window.__bqRecentCatalogue = cataloguePromise;
+  return cataloguePromise;
+};
+
 /* One open folio, backed by the same catalogue as the portfolio and Behance.
    Publication batches retain every member; the preview is deliberately bounded. */
 const section = document.getElementById('recent-work');
@@ -285,45 +330,21 @@ if (section) {
     shown = new Set(first.map(item => item.id));
     if (!shown.has(selected)) { selected = first[0]?.id || ''; memberIndex = 0; }
   };
-  const getJSON = async path => {
-    const response = await fetch(path,{credentials:'same-origin',signal:AbortSignal.timeout(10000)});
-    if (!response.ok) throw new Error('Catalogue unavailable');
-    return response.json();
-  };
-  let cataloguePromise;
+  // The folio reads the shared catalogue: every new set of editions, and a failure.
+  catalogueReaders.add({
+    editions(next, fresh) {
+      const oldSelected = selected, oldMember = memberIndex;
+      editions = next;
+      loadState = 'ready'; initialSelection(); render(); walk?.restart();
+      $('.recent-folio').setAttribute('aria-busy','false');
+      if (fresh && editions.some(edition=>edition.id === oldSelected)) { selected=oldSelected; memberIndex=oldMember; shown.add(selected); render(); }
+    },
+    failed() { loadState='error'; render(); $('.recent-folio').setAttribute('aria-busy','false'); }
+  });
   const load = () => {
     if (cataloguePromise) return cataloguePromise;
     loadState = 'loading'; renderIndex();
-    const galleryScript = document.querySelector('script[src*="gallery.v420.min.js"]');
-    const version = galleryScript ? new URL(galleryScript.src).searchParams.get('v') : '';
-    const manifestURL = '/assets/gallery-manifest.json' + (version ? '?v=' + encodeURIComponent(version) : '');
-    const behanceURL = document.getElementById('behance')?.dataset.behanceSrc || '/assets/behance/projects.json';
-    cataloguePromise = Promise.allSettled([getJSON(manifestURL),getJSON(behanceURL)]).then(results => {
-      const manifest = results[0].status === 'fulfilled' ? results[0].value : {images:[],videos:[]};
-      const behance = results[1].status === 'fulfilled' ? results[1].value : {projects:[]};
-      if (results.every(result => result.status === 'rejected')) throw new Error('Catalogues unavailable');
-      const accept = catalogue => {
-        editions = buildRecentPublications(manifest,catalogue);
-        loadState = 'ready'; initialSelection(); render(); walk?.restart();
-        $('.recent-folio').setAttribute('aria-busy','false');
-        window.dispatchEvent(new CustomEvent('bq:recent-publications',{detail:{editions}}));
-      };
-      accept(behance);
-      // Fresh RSS covers join immediately, as they do in the Behance room.
-      // Local full case studies win over the temporary cover-only record.
-      getJSON('/api/behance-feed').then(fresh => {
-        if (!Array.isArray(fresh?.projects) || !fresh.projects.length) return;
-        const oldSelected = selected, oldMember = memberIndex;
-        accept({...behance,projects:[...(behance.projects || []),...fresh.projects.map(project=>({...project,live:true}))]});
-        if (editions.some(edition=>edition.id === oldSelected)) { selected=oldSelected; memberIndex=oldMember; shown.add(selected); render(); }
-      }).catch(()=>{});
-      return {manifest,behance,editions};
-    }).catch(() => {
-      loadState='error'; cataloguePromise=null; render(); $('.recent-folio').setAttribute('aria-busy','false');
-      return {manifest:{images:[],videos:[]},behance:{projects:[]},editions:[]};
-    });
-    window.__bqRecentCatalogue = cataloguePromise;
-    return cataloguePromise;
+    return loadRecentCatalogue();
   };
   // After a choice made by hand the show waits before it walks on by itself.
   const settle = event => { if (event?.pointerType === 'mouse' || event?.detail === 0) walk?.restart(); else walk?.holdFor(9000); };
@@ -361,8 +382,9 @@ if (section) {
     if (event.target.closest('[data-recent-retry]')) { load(); return; }
     const portfolio=event.target.closest('[data-recent-portfolio]');
     if (portfolio && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-      const target=document.querySelector('.section.work');
-      if (target && window.__bqScrollPaperTarget) { event.preventDefault(); window.__bqScrollPaperTarget(target,{behavior:'smooth',block:'start'}); }
+      // The complete portfolio is a room of its own: the Design Room opens at its hero.
+      if (window.__bqOpenPortfolio) { event.preventDefault(); window.__bqOpenPortfolio(); }
+      else if (window.__bqGoRoom) { event.preventDefault(); window.__bqGoRoom('portfolio',true); }
       return;
     }
     const open=event.target.closest('[data-recent-open]');
@@ -445,11 +467,16 @@ if (section) {
   if (typeof ResizeObserver === 'function') new ResizeObserver(followWidth).observe(shell);
   updateStaticCopy(); load();
 }
+// With or without the folio, the page has its recent catalogue.
+loadRecentCatalogue();
 
 /* The statement: one sentence set large, with books sitting in the line in
-   three places, one just before the word for them. Each turns to another cover
-   as the reading scrolls on, and every few seconds while the page rests. It
-   shares this module only for the catalogue the recent-work sheet has fetched. */
+   three places, one just before the word for them. This module writes the
+   sentence in the visitor's language and keeps the shuffled covers; the scene
+   (js/scenes/statement.js) reads it with the scroll: the words fill, the books
+   open and turn, and a wave of weight crosses the letters. Until the scene
+   arrives the sentence rests whole, its books open. It shares this module only
+   for the catalogue the recent-work sheet has fetched. */
 const statement = document.querySelector('[data-statement]');
 if (statement) {
   const LINES = {
@@ -463,107 +490,40 @@ if (statement) {
   };
   // Three places in the line; in every language the second gap (1) comes just
   // before the word for books, and the last sits by "the page".
-  const BOOK_GAPS = [0,1,3], SCROLL_STEPS = 7, IDLE_START = 1400, IDLE_EVERY = 2600;
+  const BOOK_GAPS = [0,1,3];
   const safe = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const sheet = statement.closest('.statement');
-  let bookList = [], cursor = 0, shown = [], busy = [], inView = false, idleTimer = 0, idleNext = 0, lastStep = -1;
-  let tokens = [], painted = -1, frame = 0;
+  // Latin lines are set letter by letter, so each letter can carry its own
+  // weight; Sorani and Arabic keep every word whole, so their letters stay joined.
+  const JOINED = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+  const letters = word => JOINED.test(word) ? safe(word) : Array.from(word, ch => `<span class="sx-l">${safe(ch)}</span>`).join('');
+  let bookList = [], shown = [], drawn = 0;
   const chips = () => [...statement.querySelectorAll('.statement-book')];
   const draw = () => {
     const lang = document.documentElement.dataset.lang || document.documentElement.lang || 'en';
+    // The covers on show stay through a redraw (a change of language).
+    chips().forEach((chip, place) => {
+      const src = chip.querySelector('img.is-front')?.getAttribute('src');
+      if (src) shown[place] = src;
+    });
     const parts = (LINES[lang] || LINES.en).split('{}');
     statement.setAttribute('aria-label',parts.map(part => part.trim()).join(' ').replace(/\s+([,;.])/g,'$1'));
     statement.innerHTML = parts.map((part, index) => {
-      const words = part.trim().split(/\s+/).filter(Boolean).map(word => `<span class="statement-word" data-token>${safe(word)}</span>`).join(' ');
+      const words = part.trim().split(/\s+/).filter(Boolean).map(word => `<span class="statement-word" data-token>${letters(word)}</span>`).join(' ');
       const place = BOOK_GAPS.indexOf(index), src = shown[place];
       const cover = place > -1 && index < parts.length - 1 && bookList.length
         ? ` <span class="statement-pic statement-book" data-token aria-hidden="true"><img alt="" decoding="async"${src ? ` src="${safe(src)}" class="is-front"` : ''}><img alt="" decoding="async"></span> `
         : ' ';
       return words + cover;
     }).join('');
-    tokens = [...statement.querySelectorAll('[data-token]')];
-    painted = -1;
-    paint();
+    drawn += 1;
+    statement.dispatchEvent(new CustomEvent('bq:statement',{detail:{drawn}}));
   };
-  // One place turns to the next cover in the shuffled list, once it is decoded,
-  // so no blank frame ever shows.
-  const turn = place => {
-    const chip = chips()[place];
-    if (!chip || busy[place] || !bookList.length) return;
-    const src = bookList[cursor++ % bookList.length];
-    const probe = new Image();
-    probe.decoding = 'async';
-    probe.src = src;
-    busy[place] = true;
-    (probe.decode ? probe.decode() : Promise.resolve()).then(() => {
-      const live = chips()[place];
-      if (!live) return;
-      const [one, two] = live.children, back = one.classList.contains('is-front') ? two : one;
-      back.src = src;
-      one.classList.toggle('is-front',back === one);
-      two.classList.toggle('is-front',back === two);
-      shown[place] = src;
-    },() => {}).then(() => { busy[place] = false; });
-  };
-  // While the page rests, the places take turns, one every few seconds.
-  const idleStop = () => { window.clearTimeout(idleTimer); idleTimer = 0; };
-  const idleTurn = () => {
-    idleTimer = 0;
-    if (!inView || document.hidden || !bookList.length) return;
-    turn(idleNext++ % BOOK_GAPS.length);
-    idleTimer = window.setTimeout(idleTurn,IDLE_EVERY);
-  };
-  const idleArm = () => { idleStop(); if (inView && !document.hidden) idleTimer = window.setTimeout(idleTurn,IDLE_START); };
-  // Reading progress: the last part of the sheet's rise, then the stretch of
-  // scroll it holds the page alone before the next sheet starts to arrive.
-  const progress = () => {
-    if (!sheet) return 1;
-    const view = window.innerHeight || 1, top = sheet.getBoundingClientRect().top;
-    const rise = Math.min(1,Math.max(0,1 - (top - 20) / (view * .45)));
-    const next = sheet.nextElementSibling;
-    const hold = parseFloat(getComputedStyle(sheet).marginBottom) || 0;
-    if (!next || hold < 40) return rise;
-    const held = Math.min(1,Math.max(0,1 - (next.getBoundingClientRect().top - view) / hold));
-    return rise * .22 + held * .78;
-  };
-  const paint = () => {
-    frame = 0;
-    if (!tokens.length) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const value = reduce ? 1 : progress();
-    if (Math.abs(value - painted) < .002) return;
-    painted = value;
-    // The fill runs a little past the last word, so the line is whole before
-    // the next sheet appears.
-    const reach = value * (tokens.length + 1.5);
-    tokens.forEach((token, index) => {
-      const lit = Math.min(1,Math.max(0,reach - index));
-      // Each book opens in the line as the reading reaches it.
-      if (token.classList.contains('statement-pic')) token.classList.toggle('is-open',lit > .15);
-      else token.style.opacity = (.14 + lit * .86).toFixed(3);
-    });
-    // Scrolling on turns the open books to other covers, one after another.
-    const step = Math.floor(value * SCROLL_STEPS);
-    if (lastStep > -1 && step !== lastStep) {
-      chips().forEach((chip, place) => {
-        if (chip.classList.contains('is-open')) window.setTimeout(() => turn(place),place * 140);
-      });
-    }
-    lastStep = step;
-  };
-  const queue = () => { if (!frame) frame = requestAnimationFrame(paint); idleArm(); };
-  if (sheet && typeof IntersectionObserver === 'function') {
-    new IntersectionObserver(entries => {
-      inView = entries.some(entry => entry.isIntersecting);
-      if (inView) idleArm(); else idleStop();
-    },{threshold:.2}).observe(sheet);
-  } else inView = true;
-  document.addEventListener('visibilitychange',() => { if (document.hidden) idleStop(); else idleArm(); });
-  statement.classList.add('is-live');
+  // The scene turns the covers; it takes the next ones from this list. A redraw
+  // changes the sentence (its language, its books), so the deck refits for it;
+  // the scene's own line locks change nothing the deck measures.
+  statement.__bqStatement = { books: () => bookList.slice(), drawn: () => drawn };
   draw();
   document.addEventListener('bq:language',draw);
-  window.addEventListener('scroll',queue,{passive:true});
-  window.addEventListener('resize',queue,{passive:true});
   (window.__bqRecentCatalogue || Promise.resolve(null)).then(result => {
     const records = (result?.manifest?.images || []).filter(record => record && /^Book\/[^/\\]+\.(?:webp|png|jpe?g|avif)$/i.test(record.path || ''));
     // Every book cover, in a new order on each visit.
@@ -571,8 +531,6 @@ if (statement) {
     for (let i = bookList.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bookList[i],bookList[j]] = [bookList[j],bookList[i]]; }
     if (!bookList.length) return;
     shown = BOOK_GAPS.map((gap, place) => bookList[place % bookList.length]);
-    cursor = BOOK_GAPS.length;
     draw();
-    idleArm();
   });
 }

@@ -104,3 +104,35 @@ test('mixed decorative and authored mutations retain observation of real direct 
   assert.equal(f.measurements, 1);
   assert.deepEqual(f.observed, [authored], 'New authored content keeps its resize observation; breathing spacers do not');
 });
+
+test('scene actors (.paper-decor) arriving, leaving or changing inside never refit the deck', () => {
+  const f = fixture();
+  const paper = element('paper-scroll');
+  const stage = element('sx-stage', paper);
+  const actor = element('paper-decor sx-plate', stage);
+  const layer = element('paper-decor sx-bleed', paper);
+  const inner = element('sx-plate-art', actor);
+  const text = parentElement => ({ nodeType: 3, parentElement });
+  f.deliver([
+    mutation(stage, [actor]),
+    mutation(paper, [layer]),
+    mutation(actor, [inner]),
+    mutation(inner, [text(inner)], [text(null)]),
+    mutation(stage, [], [element('paper-decor')]),
+  ]);
+  assert.equal(f.measurements, 0, 'a renderer builds and replaces its own actors without fitting every paper again');
+  assert.deepEqual(f.observed, [], 'actors are never resize targets');
+});
+
+test('authored content beside a scene actor is still measured and observed', () => {
+  const f = fixture();
+  const paper = element('paper-scroll');
+  const actor = element('paper-decor', paper);
+  const authored = element('sx-head', paper);
+  const stage = element('sx-stage', paper);
+  f.deliver([mutation(paper, [actor, authored])]);
+  assert.equal(f.measurements, 1, 'a delivery that adds real content still fits the deck once');
+  assert.deepEqual(f.observed, [authored], 'the new direct child is observed, its decorative sibling is not');
+  f.deliver([mutation(stage, [{ nodeType: 3, parentElement: stage }])]);
+  assert.equal(f.measurements, 2, 'text written outside an actor is authored content');
+});

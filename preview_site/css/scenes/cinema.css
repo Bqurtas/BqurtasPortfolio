@@ -1,0 +1,305 @@
+/* Scene: cinema (R) — the Design Room's films (#films).
+   A screen inside the paper (16:9 on desktop, as tall as the stage allows; the full width on
+   phones) where four scenes are stacked: three film stills that cover it and one book cover
+   standing on paper. Under the screen, the timecode, a hairline and the scene number; beside
+   it (under it on phones) the cut and the work's name. The renderer writes visibility,
+   clip-path, transform and opacity, so those properties carry no !important here.
+   Rest state (no renderer): the last scene on the screen, the timecode at one minute. */
+
+/* desktop: the stage is a size container; the screen takes the largest 16:9 box that leaves
+   the caption its column, and everything else is placed from that box */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-stage {
+  container-type: size !important;
+  --sx-cine-cap: clamp(170px, 21cqw, 290px);
+  --sx-cine-gap: clamp(18px, 2.4cqw, 32px);
+  --sx-cine-hud: 34px;
+  --sx-cine-w: min(100cqw - var(--sx-cine-cap) - var(--sx-cine-gap), (100cqh - var(--sx-cine-hud)) * 16 / 9);
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-screen {
+  position: absolute !important;
+  inset-block-start: 0 !important;
+  inset-inline-start: 0 !important;
+  inline-size: var(--sx-cine-w) !important;
+  block-size: calc(var(--sx-cine-w) * 9 / 16) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: clamp(10px, 1.1vw, 16px) !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: color-mix(in srgb, var(--ink) 7%, transparent) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  visibility: hidden;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-stage:not(.is-live) .sx-cine-scene:last-child {
+  visibility: visible;
+}
+
+/* a film scene: the still covers the screen */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene.is-film .sx-cine-link {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene.is-film .sx-cine-link > img {
+  display: block !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover !important;
+  object-position: 50% 50%;
+  transform-origin: 50% 50% !important;
+}
+
+/* where each still keeps its subject when the screen crops it */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene:nth-child(1) .sx-cine-link > img { object-position: 30% 48%; }
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene:nth-child(2) .sx-cine-link > img { object-position: 47% 44%; }
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene:nth-child(4) .sx-cine-link > img { object-position: 64% 50%; }
+
+/* the print scene: the book cover stands on paper, the mock-up's margin and shadow cropped */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene.is-print {
+  display: grid !important;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important;
+  place-items: center !important;
+  background: var(--bq-paper-sheet) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene.is-print .sx-cine-link {
+  position: relative !important;
+  display: block !important;
+  block-size: 86% !important;
+  inline-size: auto !important;
+  aspect-ratio: 575 / 864 !important;
+  overflow: hidden !important;
+  border-radius: 2px !important;
+  transform-origin: 50% 60% !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene.is-print .sx-cine-link > img {
+  position: absolute !important;
+  left: -3.304% !important;
+  top: -1.62% !important;
+  inline-size: 107.304% !important;
+  block-size: auto !important;
+  max-inline-size: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* only the scene on top takes the pointer; every scene stays focusable */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-link {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  pointer-events: none;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-stage:not(.is-live) .sx-cine-scene:last-child .sx-cine-link,
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-scene.is-current .sx-cine-link {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-link > img {
+  -webkit-user-drag: none !important;
+  user-select: none !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-link:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: -4px !important;
+}
+
+/* under the screen: timecode, hairline, scene number */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-hud {
+  position: absolute !important;
+  inset-block-start: calc(var(--sx-cine-w) * 9 / 16 + 14px) !important;
+  inset-inline-start: 0 !important;
+  inline-size: var(--sx-cine-w) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films :is(.sx-cine-tc, .sx-cine-idx) {
+  flex: none !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-tc,
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-idx b {
+  font-weight: 500 !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-bar {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  min-inline-size: 24px !important;
+  block-size: 1px !important;
+  background: color-mix(in srgb, var(--ink) 14%, transparent) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-bar i {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  background: var(--ink) !important;
+  transform-origin: 0 50% !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #films .sx-cine-bar i {
+  transform-origin: 100% 50% !important;
+}
+
+/* beside the screen: the cut, then the work's name, set at the screen's lower edge */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-cap {
+  position: absolute !important;
+  inset-inline-start: calc(var(--sx-cine-w) + var(--sx-cine-gap)) !important;
+  inset-inline-end: 0 !important;
+  inset-block-end: calc(100cqh - var(--sx-cine-w) * 9 / 16) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-cut {
+  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-title {
+  margin: 0 !important;
+  padding: .06em 0 .14em !important;
+  overflow: hidden !important;
+  max-inline-size: 100% !important;
+  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-size: clamp(26px, 3.1cqw, 44px) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.022em !important;
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-line {
+  display: block !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #films .sx-cine-title {
+  font-family: 'Noto Kufi Arabic', serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.3 !important;
+}
+
+/* the way to every film */
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-all {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .6em !important;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-all i {
+  font-size: .95em !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #films .sx-cine-all i {
+  transform: scaleX(-1);
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-all:focus-visible {
+  outline: 2px solid var(--ink) !important;
+  outline-offset: 4px !important;
+  border-radius: 2px !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #films :is(.sx-cine-cut, .sx-cine-all) {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-all:hover span {
+    text-decoration: underline !important;
+    text-decoration-thickness: 1px !important;
+    text-underline-offset: 4px !important;
+  }
+}
+
+/* phones: screen, then the timecode row, then the caption, one under the other */
+@media (max-width: 820px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-stage {
+    container-type: normal !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-screen {
+    position: relative !important;
+    inset: auto !important;
+    flex: 1 1 auto !important;
+    inline-size: 100% !important;
+    block-size: auto !important;
+    min-block-size: 0 !important;
+    border-radius: 12px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-hud {
+    position: relative !important;
+    inset: auto !important;
+    flex: none !important;
+    inline-size: 100% !important;
+    gap: 12px !important;
+  }
+
+  /* the cut over the name, the way to every film beside it */
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-cap {
+    position: relative !important;
+    inset: auto !important;
+    flex: none !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: baseline !important;
+    gap: 4px 16px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-cut {
+    grid-column: 1 / -1 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-title {
+    font-size: 24px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-all {
+    margin: 0 !important;
+  }
+}

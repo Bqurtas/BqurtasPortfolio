@@ -118,6 +118,8 @@ function retiredRedirectPath(pathname) {
   const prefix = LANG_PREFIX[lang] || '';
   const first = seg[0] || '';
   if (first === 'work') return prefix + '/design';
+  /* The Design Room lives at /design; /portfolio is only a way in. */
+  if (seg.length === 1 && first === 'portfolio') return prefix + '/design';
   if (seg.length === 1 && ['panjamor', 'pencemor', 'brandboard'].includes(first)) return prefix + '/contact';
   if (seg.length === 2 && first === 'design' && ['business', 'invoices'].includes(seg[1])) {
     return prefix + '/design/stationery';
@@ -727,9 +729,12 @@ export async function onRequest(context) {
        Behance profile was. The meta was already rewritten per route here; the
        body was not. Now it is, so the HTML a crawler is handed shows the
        content that route is about. The bootstrap script sets the same room from
-       the path, so nothing changes for a visitor. */
-    const openRoom = ROOMS.includes(activeRoom) ? activeRoom : 'design';
-    const ALL_ROOMS = ['design'].concat(ROOMS);
+       the path, so nothing changes for a visitor.
+       Home ('/') is the room #design; /design and /design/<tab> are the Design
+       Room, #portfolio (its gallery and archive live there). */
+    const openRoom = ROOMS.includes(activeRoom) ? activeRoom
+      : (r.key === 'design' || TABS.includes(r.key)) ? 'portfolio' : 'design';
+    const ALL_ROOMS = ['design', 'portfolio'].concat(ROOMS);
     for (const room of ALL_ROOMS) {
       rewriter.on('#' + room + '.room', room === openRoom
         ? { element(el) {

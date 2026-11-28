@@ -83,7 +83,8 @@ function fixture({ clampMenuScroll = true, menuTransition = {}, sheetTransition 
   ids.bio.querySelector = selector => selector === '.room-hero-title, h1, h2' ? ids.bioHeading : null;
   const body = element('body'); body.dataset.room = 'design';
   const root = element('html'); root.scrollTop = 0;
-  const location = { pathname: '/ku/design' };
+  const location = { pathname: '/ku/design', get href() { return this.pathname; } };
+  const history = { state: null, replaceState(state, _title, path) { this.state = state; location.pathname = path; historyChanges.push(path); } };
   const window = {
     ...events(), scrollY: 5239, innerHeight, innerWidth, setTimeout: schedule, clearTimeout: cancel,
     matchMedia: () => ({ get matches() { return paperRects !== null && window.innerWidth <= 820; } }), __bqPlayRoomCurtain: () => true,
@@ -121,21 +122,21 @@ function fixture({ clampMenuScroll = true, menuTransition = {}, sheetTransition 
         : { transitionProperty: 'transform', transitionDuration: stageDuration, transitionDelay: '0s' };
     },
     window, document, location, rooms: ['design', 'bio', 'blog', 'contact'].map(id => ids[id]), routeLinks: [bioLink],
-    routerReady: true, currentLang: 'ku', currentFilter: 'all', isCompact: () => true,
+    routerReady: true, restoringHistory: false, currentLang: 'ku', currentFilter: 'all', isCompact: () => true,
     setRoomChrome() {}, triggerReveals() {}, setDocTitle() {},
     syncURL() { location.pathname = '/ku/' + body.dataset.room; },
-    history: { replaceState(_state, _title, path) { location.pathname = path; historyChanges.push(path); } },
+    history,
     requestAnimationFrame: callback => schedule(callback, 16), cancelAnimationFrame: cancel,
     setTimeout: schedule, clearTimeout: cancel,
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options?.detail; } },
   };
   vm.runInNewContext(section('  const showRoom = ', '\n  /* The skip link'), context);
-  vm.runInNewContext(section('  let roomTransitionTimer = ', '\n  /* Scroll-spy'), context);
-  vm.runInNewContext(section('  let __urlResetT;', '\n  routeLinks.forEach(a => {'), context);
+  vm.runInNewContext(section('  let roomTransitionTimer = ', '\n  /* Each history entry remembers'), context);
+  vm.runInNewContext(section('  let rememberTimer = 0;', '\n  routeLinks.forEach(a => {'), context);
   vm.runInNewContext(section('  routeLinks.forEach(a => {', '\n  // Browser back/forward'), context);
   vm.runInNewContext(section('  /* ---------- MOBILE MENU', '\n  window.__bqGoDocumentTop = '), context);
   return {
-    window, document, ids, bioLink, body, location, closed, historyChanges, advance,
+    window, document, ids, bioLink, body, location, history, closed, historyChanges, advance,
     open() {
       ids.menuToggle.fire('click');
       advance(16);
@@ -263,20 +264,21 @@ test('modified menu links keep native navigation without closing the current men
   assert.equal(page.closed.length, 0);
 });
 
-test('scrollspy ignores the menu lock and queued pre-menu callbacks, then resumes after dismissal', () => {
+test('reading never rewrites the address; the entry keeps its place, never while the menu holds the page', () => {
   const page = fixture();
-  page.window.fire('scroll'); // queue a URL update before opening the menu
+  page.body.dataset.room = 'portfolio';
+  page.window.fire('scroll'); // queue a place before opening the menu
   page.open();
-  page.advance(200);
+  page.advance(400);
   assert.equal(page.location.pathname, '/ku/design');
-  assert.deepEqual(page.historyChanges, []);
+  assert.deepEqual(page.historyChanges, [], 'the menu lock writes nothing, not even a queued place');
   page.ids.mobileMenuClose.fire('click');
-  page.window.fire('scroll');
   page.advance(1230);
-  assert.equal(page.location.pathname, '/ku/design');
   page.window.scrollTo({ top: 9000 });
-  page.advance(180);
-  assert.equal(page.location.pathname, '/ku');
+  page.advance(260);
+  assert.equal(page.location.pathname, '/ku/design', 'the Design Room keeps /design while it is read');
+  assert.equal(page.history.state.bqY, 9000, 'Back returns to the place the reader had reached');
+  assert.ok(page.historyChanges.every(path => path === '/ku/design'), 'only the entry state changes, never the URL');
 });
 
 
