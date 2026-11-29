@@ -4342,6 +4342,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let holdY = null;
     let pendingAppendOffset = null;
     let paintedY = null, paintedHeadY = null;
+    let headTitle = null, paintedTitleOpacity = null;
     let paintedEntryClip = null;
     let contentScale = 1;
     let trackOrigin = 0;
@@ -4384,7 +4385,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       if (Number(track.dataset.overflowFloor) > 0) {
         /* keep collapseDist / --work-head-h as last measured */
       } else if (card.classList.contains('work-head-flow') && headEl && tabsWrap) {
-        collapseDist = Math.max(0, (tabsWrap.offsetTop - 6) * contentScale);
+        /* the pinned buttons keep a clear margin under the card's top edge */
+        collapseDist = Math.max(0, (tabsWrap.offsetTop - 16) * contentScale);
+        const title = headEl.querySelector(':scope > .section-head');
+        headTitle = title ? { el: title, top: title.offsetTop * contentScale, h: title.offsetHeight * contentScale } : null;
         card.style.setProperty('--work-head-h', headEl.offsetHeight + 'px');
       } else {
         collapseDist = 0;
@@ -4575,6 +4579,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       if (headY !== null && headEl && headY !== paintedHeadY) {
         headEl.style.transform = 'translate3d(0,' + headY + 'px,0)' + (contentScale === 1 ? '' : ` scale(${contentScale})`);
         paintedHeadY = headY;
+      }
+      /* the heading fades as it slides away, so the card's top edge never cuts it */
+      if (headTitle && headY !== null) {
+        const slid = -headY;
+        const start = Math.max(0, headTitle.top - 20);
+        const opacity = Math.round((1 - Math.min(1, Math.max(0, (slid - start) / (headTitle.h * 0.6 + 20)))) * 100) / 100;
+        if (opacity !== paintedTitleOpacity) {
+          headTitle.el.style.opacity = opacity === 1 ? '' : String(opacity);
+          paintedTitleOpacity = opacity;
+        }
       }
       applyCovered(cardTop, g);
       rememberReading(local);
