@@ -10,47 +10,52 @@
    on a soft spring that leans into its own speed, cross-fading from one work to the
    next (U):
    - desktop, fine pointer over the list: the row under the pointer, and the picture
-     follows the pointer; while the row is held its works keep turning over. A hand
-     that stays still while the page scrolls gives the light back to the scroll (half a
-     row of scroll later), until it moves again;
+     follows the pointer; while the pointer rests on a row its picture turns over to the
+     discipline's next work every 0.9-1.2 s, with the same cross-fade, and stops when the
+     pointer leaves (the owner, 2026-11-29). A hand that stays still while the page
+     scrolls gives the light back to the scroll (half a row of scroll later), until it
+     moves again;
    - otherwise (phones always, desktop at rest): p walks the rows, one after another,
      over p 0 -> .88 (two works per row as the scroll passes it); on desktop the picture
      docks in the open space of the row (inside the list: the first row's picture hangs
      from it, the last row's stands on it), on a phone it hangs from the row at the end
      side;
-   - keyboard focus on a row shows its picture beside its name.
+   - keyboard focus on a row shows its next work beside its name, once for each focus.
    From p .88 the list rests whole: every row in ink, no picture (the resting card).
+   New works on every visit (the owner, 2026-11-29): as the card comes near, each row is
+   dealt the two works its walk shows from its discipline's pool, works this device has
+   not been shown first, so nothing comes round again until the pool is used up
+   (works.fresh, one pool per discipline; the book row draws this card's own covers,
+   works.deal); the rest of the pool follows them, in a new order, for the pointer.
    Nothing here is a CSS transition: the row light, the drums, the spring and the fades
-   are written by this renderer, so Reduce Motion keeps them (only the time-based turning
-   over of a held row stops). */
+   are written by this renderer, so Reduce Motion keeps them, and keeps the turning over
+   of a held row too: a cross-fade the pointer itself asks for, gone when it leaves. */
 (function scenePictureList() {
   'use strict';
   const S = window.__bqScenes;
   if (!S || S.get('picture-list')) return;
 
   const WALK = 0.88;          /* p by which the walk has passed every row */
-  const PER_ROW = 2;          /* works a row shows while p walks it */
-  const CYCLE = 980;          /* ms a work stays while the pointer holds its row (U) */
+  const PER_ROW = 2;          /* works a row shows while p walks it: the two dealt fresh */
+  const HOLD = 16;            /* works a held row turns over before it comes round again */
+  const BOOK_HOLD = 6;        /* covers the book row draws once a hand or the keyboard comes (the
+                                 home's other cards leave about six of the deck's 82 unshown) */
+  const CYCLE = 900;          /* ms a work stays while the pointer rests on its row (U): */
+  const CYCLE_SPREAD = 300;   /*   0.9-1.2 s, a little different each time */
+  const AHEAD = 3;            /* pictures made ahead of the one on show while a row is held */
   const IN = 620, OUT = 520, IN_FAST = 340, OUT_FAST = 260, OUT_DELAY = 80;
   const ON_MS = 130;          /* ms: a row's light */
   const DIM_MS = 170;         /* ms: the others stepping back */
   const SPIN = 800;           /* ms: a drum's turn, and SPIN_STEP more for each next digit (U) */
   const SPIN_STEP = 240;
   const DIGITS = 3;
-  /* the catalogue's own picks (U), then a few more; numbers are each collection's index.
-     The home never features the Presidency (owner, 2026-11-28): no Official row, and no
-     pick that carries the President's portrait or the Presidency's mark (events 5, the
-     Munich Security Conference banner; films 21, 26 and 4 are replaced; social 19, a post
-     with the President's portrait, gave its place to social 18 on 2026-11-29). */
-  const PICKS = {
-    book: [82, 26, 60, 33, 77, 44, 95, 16],
-    posters: [14, 11, 18, 1, 12, 16, 6, 3],
-    social: [12, 9, 13, 2, 10, 4, 15, 18],
-    logo: [10, 6, 12, 18, 2, 27, 20, 15],
-    events: [12, 7, 11, 8, 2, 15, 13, 14],
-    image: [56, 15, 39, 16, 131, 22, 57, 128],
-    video: [17, 6, 30, 23, 18, 9, 20, 8]
-  };
+  /* Each discipline's pool is the works the home may show (works.pool, looked at one by
+     one on 2026-11-29: no Official row, no portrait of the President, no Presidency, Region
+     or party mark, no flag or martyrs' memorial, no state visit or meeting). A row with no
+     pool shows no picture: a discipline is only shown once its works have been looked at. */
+  /* The book row's covers are dealt (works.deal, from a deck already looked at); these
+     stand in only where the helper cannot deal. */
+  const BOOK_SAFE = '13 16 19 26 33 41 44 77';
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const outCubic = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
@@ -73,6 +78,25 @@
   function fill(template, values) {
     return String(template).replace(/\{(\w+)\}/g, (m, key) => (key in values ? String(values[key]) : m));
   }
+  /* '1-4 6 9-11' -> [1, 2, 3, 4, 6, 9, 10, 11] */
+  function numbers(spec) {
+    const out = [];
+    String(spec || '').trim().split(/\s+/).forEach((part) => {
+      const m = /^(\d+)(?:-(\d+))?$/.exec(part);
+      if (!m) return;
+      for (let n = Number(m[1]), last = Number(m[2] || m[1]); n <= last; n += 1) out.push(n);
+    });
+    return out;
+  }
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = list[i];
+      list[i] = list[j];
+      list[j] = t;
+    }
+    return list;
+  }
 
   S.define('picture-list', function pictureList(sheet, ctx) {
     const stage = (ctx && ctx.stage) || sheet.querySelector('[data-scene-stage]');
@@ -93,7 +117,6 @@
     const works = (ctx && ctx.works) || window.__bqWorks || null;
     const t = (key, fallback) => (ctx && typeof ctx.t === 'function' ? ctx.t(key, fallback) : fallback);
     const fine = () => !!(ctx && ctx.fine);
-    const reduced = () => !!(ctx && typeof ctx.reduced === 'function' && ctx.reduced());
     const wake = () => { if (ctx && typeof ctx.wake === 'function') ctx.wake(); };
 
     const memo = new WeakMap();
@@ -125,21 +148,26 @@
         txt: a.querySelector('.sx-pl-txt'),
         countEl,
         n: parseInt((countEl && countEl.textContent) || '0', 10) || 0,
-        on: 0, wheels: null, picks: null, imgs: [], hidden: false,
+        on: 0, wheels: null, hidden: false,
+        /* this visit's works (dealt as the card comes near), their pictures as they are
+           made, and the one the row showed last */
+        seq: null, imgs: [], at: -1, grown: false,
         top: 0, bottom: 0, cy: 0, nameEnd: 0
       };
     });
     if (!rows.length) return { render() { return false; } };
     let shown = rows.slice();
     let built = false;
+    let dealt = false, dealTimer = 0;
 
     /* the picture's spring (U) and what it shows */
     const P = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, r: 0, s: 0, vs: 0, ts: 0 };
     const ptr = { x: 0, y: 0 };
     let current = null;        /* { img, row, j, w, h, work } on top */
+    let wanted = null;         /* the picture asked for last: one still on its way waits for it */
     let fading = [];           /* { img, from, to, t0, dur, scale } */
     let zTop = 0;
-    let shownRow = null, litRow = null, walkJ = -1;
+    let shownRow = null, shownMode = '', litRow = null, walkJ = -1;
     let cycleTimer = 0, cycleDue = false;
     let hoverRow = null, focusRow = null, pointerOn = false;
     /* the scroll takes the light back from a hand that stays still: p when the pointer
@@ -228,19 +256,83 @@
       built = true;
       relabel();
       /* The drums take the static count's place at the same width, so the geometry of the
-         last measure() stays true: nothing is read here. The pictures the walk shows (two
-         per row, thumbnails of a few KB, fetched as the card comes near) are made now, so
-         a render never inserts one. */
-      shown.forEach((row) => { for (let j = 0; j < PER_ROW; j++) imageOf(row, j); });
+         last measure() stays true: nothing is read here. The works are dealt, and the
+         walk's pictures made, once the card comes near (dealRows). */
       wake();
     }
-    /* a row the hand holds turns over all its works: make them when the hand arrives (an
-       event, never a render) */
-    function prime(row) {
-      if (!row || row.primed) return;
-      row.primed = true;
-      const n = picksOf(row).length;
-      for (let j = 0; j < n; j++) imageOf(row, j);
+
+    /* ---------- this visit's works: dealt as the card comes near ---------- */
+    /* a discipline's pool, as owner works of its own tab */
+    function poolOf(tab) {
+      let found = [];
+      try { found = typeof works.pool === 'function' ? works.pool(tab) || [] : []; } catch (error) { found = []; }
+      return found.filter((w) => w && w.tab === tab && w.w > 0 && w.h > 0);
+    }
+    /* the book row: this card's own covers for the visit, n of them (the first ones stay
+       the same when it asks for more) */
+    function coversOf(n) {
+      const safe = numbers(BOOK_SAFE).map((index) => ({ coll: 'book', index }));
+      let refs = safe.slice(0, n);
+      let found = [];
+      try {
+        if (typeof works.deal === 'function') refs = works.deal(sheet, refs) || refs;
+        else if (typeof works.fresh === 'function') refs = (works.fresh('index:book', safe, safe.length) || refs).slice(0, n);
+        found = works.pick(refs) || [];
+      } catch (error) { found = []; }
+      return found.filter((w) => w && w.coll === 'book' && w.w > 0 && w.h > 0).slice(0, n);
+    }
+    /* a row's works for the visit: the two its walk shows, new to this device first
+       (works.fresh remembers them), then the rest of its pool in a new order for the
+       pointer; the same answer for the whole visit */
+    function seqFor(row) {
+      if (row.tab === 'book') return coversOf(PER_ROW);
+      const pool = poolOf(row.tab);
+      let hand = [];
+      if (typeof works.fresh === 'function') {
+        try { hand = works.fresh('index:' + row.tab, pool, PER_ROW) || []; } catch (error) { hand = []; }
+        hand = hand.filter((w) => pool.indexOf(w) >= 0);
+      }
+      if (!hand.length) hand = shuffle(pool.slice()).slice(0, PER_ROW);
+      return hand.concat(shuffle(pool.filter((w) => hand.indexOf(w) < 0))).slice(0, HOLD);
+    }
+    /* Once, as the card comes near (asked for by render, run from a timer) or as a hand or
+       the keyboard reaches the list: a visit that never reaches the card spends none of
+       its works. The walk's pictures (two per row, thumbnails of a few KB) are made now,
+       so a render never inserts one. */
+    function dealRows() {
+      clearTimeout(dealTimer);
+      dealTimer = 0;
+      if (dealt || !built || !works) return;
+      dealt = true;
+      shown.forEach((row) => {
+        if (!row.seq) row.seq = seqFor(row);
+        for (let j = 0; j < PER_ROW; j++) imageOf(row, j);
+      });
+      wake();
+    }
+    /* the book row draws more covers once a hand or the keyboard comes to it */
+    function grow(row) {
+      if (!row || row.grown || row.tab !== 'book' || !row.seq) return;
+      row.grown = true;
+      const seq = row.seq.slice();
+      coversOf(BOOK_HOLD).forEach((w) => { if (seq.indexOf(w) < 0) seq.push(w); });
+      row.seq = seq.slice(0, BOOK_HOLD);
+    }
+    /* a held row's next pictures are made ahead of it (an event, never a render) */
+    function ahead(row, from, count) {
+      const n = row && row.seq ? row.seq.length : 0;
+      for (let k = 0; k < Math.min(n, count); k++) imageOf(row, (Math.max(0, from) + k) % n);
+    }
+    /* the work a row shows when it comes back (the one it showed last), and the next */
+    function cursorOf(row) {
+      const n = row.seq ? row.seq.length : 0;
+      return row.at >= 0 && row.at < n ? row.at : 0;
+    }
+    function nextOf(row) {
+      const n = row.seq ? row.seq.length : 0;
+      if (!n) return 0;
+      const at = current && current.row === row ? current.j : row.at;
+      return (Math.max(-1, at) + 1) % n;
     }
 
     /* ---------- geometry (stage px), read in measure and on pointerenter ---------- */
@@ -296,31 +388,11 @@
     }
 
     /* ---------- the floating picture: a damped spring that leans into its speed (U) ---------- */
-    function picksOf(row) {
-      if (row.picks) return row.picks;
-      let list2 = [];
-      const own = PICKS[row.tab];
-      if (own && works && typeof works.pick === 'function') {
-        let refs = own.map((index) => ({ coll: row.tab, index }));
-        /* the book row's covers are this card's own for the visit (works.deal) */
-        if (typeof works.deal === 'function') refs = works.deal(sheet, refs);
-        list2 = works.pick(refs);
-      }
-      if (list2.length < 4 && works && typeof works.byTab === 'function') {
-        /* a discipline without picks of its own: works spread evenly through it */
-        const all = works.byTab(row.tab);
-        const count = Math.min(8, all.length);
-        for (let j = 0; j < count; j++) {
-          const w = all[Math.floor(j * all.length / count)];
-          if (w && list2.indexOf(w) < 0) list2.push(w);
-        }
-      }
-      row.picks = list2;
-      return list2;
-    }
+    /* a work's picture, made on an event (dealRows, the hand, the keyboard, the held row's
+       timer); a render only ever finds it (row.imgs[j]) */
     function imageOf(row, j) {
       if (row.imgs[j]) return row.imgs[j];
-      const work = picksOf(row)[j];
+      const work = row.seq ? row.seq[j] : null;
       if (!work || !works || typeof works.thumb !== 'function') return null;
       const img = make('img', 'sx-pl-pic');
       img.alt = '';
@@ -357,11 +429,13 @@
     }
 
     function present(row, j, fast) {
-      const img = imageOf(row, j);
+      const img = row.imgs[j];
       if (!img) return;
+      wanted = img;
       if (!loaded(img)) {
+        /* it shows once decoded, unless another picture was asked for since */
         const go = () => {
-          if (shownRow === row && loaded(img) && (!current || current.img !== img)) { present(row, j, fast); wake(); }
+          if (wanted === img && shownRow === row && loaded(img) && (!current || current.img !== img)) { present(row, j, fast); wake(); }
         };
         if (typeof img.decode === 'function') img.decode().then(go, () => {});
         else img.addEventListener('load', go, { once: true });
@@ -380,6 +454,7 @@
         fading.push({ img: prev, from: Number(prev.__op) || 0, to: 0, t0: t0 + (fast ? 0 : OUT_DELAY), dur: fast ? OUT_FAST : OUT, scale: 1 });
       }
       current = { img, row, j, w: f.w, h: f.h, work: img.__work };
+      row.at = j;
       if (capNode && works && typeof works.title === 'function') {
         const v = works.title(img.__work);
         if (capNode.data !== v) capNode.data = v;
@@ -411,21 +486,20 @@
       }));
       fading = [];
       current = null;
+      wanted = null;
       if (capNode) capNode.data = '';
     }
-    /* while the pointer holds a row, its works turn over (never under Reduce Motion) */
-    function schedule() {
+    /* while the pointer rests on a row, its works turn over, one every 0.9-1.2 s; the
+       timer makes the picture after next (an event), the render shows the next. Reduce
+       Motion keeps it: the pointer asks for each change, and leaving ends it. */
+    function schedule(row) {
       clearTimeout(cycleTimer);
-      if (reduced()) return;
-      cycleTimer = setTimeout(() => { cycleDue = true; wake(); }, CYCLE);
-    }
-    function advance(row) {
-      const n = row.imgs.length;
-      const at = current && current.row === row ? current.j : 0;
-      for (let step = 1; step < n; step++) {
-        const j = (at + step) % n;
-        if (loaded(row.imgs[j])) { present(row, j, false); return; }
-      }
+      cycleTimer = setTimeout(() => {
+        cycleTimer = 0;
+        if (row && shownRow === row) ahead(row, nextOf(row), AHEAD);
+        cycleDue = true;
+        wake();
+      }, CYCLE + Math.random() * CYCLE_SPREAD);
     }
 
     /* ---------- pointer and keyboard ---------- */
@@ -461,7 +535,12 @@
       if (e.clientX !== lastCX || e.clientY !== lastCY) psAtMove = lastPs;
       lastCX = e.clientX;
       lastCY = e.clientY;
-      prime(hoverRow);
+      if (hoverRow) {
+        /* the row's own work and the next few, made as the hand arrives */
+        if (!dealt) dealRows();
+        grow(hoverRow);
+        ahead(hoverRow, cursorOf(hoverRow), AHEAD + 1);
+      }
       wake();
     }
     function onLeave(e) {
@@ -475,6 +554,12 @@
       let keyboard = false;
       try { keyboard = !!row && e.target.matches(':focus-visible'); } catch (error) { keyboard = !!row; }
       focusRow = keyboard ? row : null;
+      if (focusRow && built) {
+        /* its own work and the next one: each focus shows the next, once */
+        if (!dealt) dealRows();
+        grow(focusRow);
+        ahead(focusRow, cursorOf(focusRow), 2);
+      }
       wake();
     }
     function onFocusOut(e) {
@@ -545,24 +630,43 @@
       let moving = stepRows(row, dt);
       if (stepWheels(at)) moving = true;
 
+      /* the card is coming near (or is here): its works are dealt on a timer, outside
+         this render, and the next frame shows them */
+      if (!dealt && built && !dealTimer && (on || p > 0 || Number(s.enter) > 0)) dealTimer = setTimeout(dealRows, 0);
+
       /* the picture: on show while the card is pinned (or for the pointer and the keyboard) */
-      const show = !!row && built && (mode !== 'walk' || on);
+      const show = !!row && built && dealt && (mode !== 'walk' || on);
       if (show) {
-        const j = mode === 'walk' ? Math.min(PER_ROW - 1, Math.floor(sub * PER_ROW)) : 0;
-        if (row !== shownRow) {
+        const last = row.seq ? row.seq.length - 1 : 0;
+        const j = mode === 'walk' ? Math.max(0, Math.min(PER_ROW - 1, last, Math.floor(sub * PER_ROW))) : 0;
+        if (row !== shownRow || mode !== shownMode) {
           shownRow = row;
+          shownMode = mode;
           cycleDue = false;
           clearTimeout(cycleTimer);
+          cycleTimer = 0;
           walkJ = mode === 'walk' ? j : -1;
-          present(row, mode === 'walk' ? j : 0, !!current);
-          if (mode === 'hover') schedule();
+          if (mode === 'walk') present(row, j, !!current);
+          else if (mode === 'hover') {
+            /* the hand arrives: the row keeps the work it shows, or shows the one it showed
+               last, then turns over */
+            if (!current || current.row !== row) present(row, cursorOf(row), !!current);
+            schedule(row);
+          } else {
+            /* the keyboard: the row's next work, once; while it is still on its way over
+               another row's picture, the row shows the one it showed last, so the picture
+               is never another row's */
+            const next = nextOf(row);
+            if (current && current.row !== row && !loaded(row.imgs[next])) present(row, cursorOf(row), true);
+            present(row, next, !!current);
+          }
         } else if (mode === 'walk' && j !== walkJ) {
           walkJ = j;
           present(row, j, true);
         } else if (mode === 'hover' && cycleDue) {
           cycleDue = false;
-          advance(row);
-          schedule();
+          present(row, nextOf(row), false);
+          schedule(row);
         } else if (mode !== 'hover' && cycleTimer) {
           clearTimeout(cycleTimer);
           cycleTimer = 0;
@@ -596,6 +700,7 @@
         P.ts = 0;
         if (shownRow) {
           shownRow = null;
+          shownMode = '';
           walkJ = -1;
           clearTimeout(cycleTimer);
           cycleTimer = 0;
@@ -635,7 +740,10 @@
       clearTimeout(cycleTimer);
       cycleTimer = 0;
       cycleDue = false;
-      hoverRow = null; focusRow = null; pointerOn = false; shownRow = null; litRow = null; walkJ = -1;
+      /* a deal still waiting is dropped: the works stay unspent until the card comes near */
+      clearTimeout(dealTimer);
+      dealTimer = 0;
+      hoverRow = null; focusRow = null; pointerOn = false; shownRow = null; shownMode = ''; litRow = null; walkJ = -1;
       psAtMove = NaN; lastCX = NaN; lastCY = NaN;
       P.s = 0; P.ts = 0; P.vs = 0; P.vx = 0; P.vy = 0; P.r = 0;
       float.classList.remove('is-shown');

@@ -1,6 +1,6 @@
 /* Scene: book-flip (catalogue P, the page flip) — the home card #pages.
    A big open book in the middle of the card. Its pages are his real book covers, two to a
-   spread, and its eight leaves turn one by one with the scroll (ps, the engine's smoothed
+   spread, and its nine leaves turn one by one with the scroll (ps, the engine's smoothed
    progress), the way a Kurdish book turns, in every language: the left page lifts and lies
    down on the right.
      p 0 → .05    the book lies open on its title spread: the title page "100+ Books" on the
@@ -8,8 +8,8 @@
      p .05 → .92  the leaves turn in turn, each a chain of twelve hinged strips that curls
                   with its free edge leading (the curl follows the scroll's direction) and
                   catches a little light; between two turns the spread rests (a leaf turns in
-                  .053 of the scene and the spread then rests .064: with the card's length of
-                  2.4 card heights, at 1440 x 900 about 110 and 134 px of scroll). A leaf
+                  .047 of the scene and the spread then rests .057: with the card's length of
+                  2.7 card heights, at 1440 x 900 about 110 and 134 px of scroll). A leaf
                   crosses upright quickly (smootherstep), so a scroll that stops at random
                   mostly finds the book lying open;
      p .92 → 1    the last spread lies open: the last cover on the right, the end page (an
@@ -22,6 +22,9 @@
    mouse, while the card is pinned, the page under the pointer lifts a little at its edge,
    more toward the outer edge (a peek, never a drag).
 
+   The covers are new on every visit (owner, 2026-11-29): the card is dealt (data-deal="book",
+   works.js), so each page turns into a cover of the visit's deck before this renderer adopts
+   it, those this device has not been shown first, none twice on the home.
    Every page is the card's own link (a.sx-flip-face[data-work="book/<n>"]): once the catalogue
    is in, it becomes the catalogue's anchor (a plain click opens the lightbox on the book's
    covers, a modified click the work page). Only real, canonical works: a page the catalogue

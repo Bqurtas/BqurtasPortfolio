@@ -435,9 +435,9 @@
      attribute (BOOK_LISTS), becomes its own cover in place. A scene that keeps its covers
      in a list of its own asks deal(card, list). A card may name the covers it draws from
      (data-deal-from="book/n …", all in the deck; it is dealt first). A card without
-     data-deal (#pages, whose spreads are designed pairs) keeps its covers, and they leave
-     its room's deck. Without JavaScript, or without the catalogue, every card keeps its
-     markup.
+     data-deal keeps its covers, and they leave its room's deck (the home's #pages is dealt
+     too since 2026-11-30: its spreads are new on every visit). Without JavaScript, or
+     without the catalogue, every card keeps its markup.
      BOOK_DECK: every cover on the standard 320 x 500 mock-up (the cover at 9..308 x 7..455,
      the one file every card's crop is cut for: BookCover1/3/5/7 are 320 x 478, 94-99 sit a
      few pixels off), less 8 and 9 (the Barzan region, the Barzanis), 11 (a fighter raising
@@ -514,6 +514,52 @@
     remember(pool, hand, reset);
     freshHands.set(pool, hand);
     return hand.slice(0, count);
+  }
+
+  /* ---- the works the home may show, discipline by discipline ----------
+     Every work of these tabs, looked at one by one on 2026-11-29, less any official or
+     political piece: the home never features the Presidency, the government, a party or
+     an election (owner, 2026-11-28): no portrait of the President, no Presidency, Region
+     or party mark, no flag or martyrs' memorial, no state visit or meeting. Left out:
+     posters  5 and 13 (Kurdistan conferences under the flag), 12 and 18 (party
+              anniversaries), 16 (the referendum), 17 (a workshop with officials' portraits);
+     social   10 (Kurdistan's "golden decade"), 19 (the President's portrait);
+     logo     1 (the owner's own signature), 2 (constitutional governance), 4 (the youth
+              council in the flag's colours), 28 (the Kurdish question conference), and the
+              grey ticker copies (tickerlogo 1-8);
+     events   all but 4, 7 and 12: the Munich Security Conference and Presidency banners,
+              party emblems, the Barzani and Anfal remembrances, the Peshmerga, the Kurdish
+              question conferences (3, 6), a book printed by the President (8) and a party
+              office's book talk (14);
+     image    the memorial and its flags (8, 11, 19, 22), the President (32), state
+              meetings, visits, galas and press (30, 45-54, 58-65, 67-75, 77-93),
+              conference portraits (96, 98-102), historical portraits and archives (127, 136,
+              137, 143, 144, 146), and two frames that read as black (106, 110);
+     video    all but 6, 8, 23 and 30: Presidency and government films, the President (17
+              too, seen from behind), flags, election films (7, 14, 27), political books (18,
+              20), and an empty frame (12).
+     Book covers come from BOOK_DECK (deal). A tab with no list here gives nothing. */
+  const SAFE = {
+    posters: '1-4 6-11 14',
+    social: '1-9 11-18',
+    logo: '3 5-27 29',
+    events: '4 7 12',
+    image: '1-7 9 10 12-18 20 21 23-29 31 33-44 55-57 66 76 94 95 97 103-105 107-109 111-126 128-135 138-142 145 147',
+    video: '6 8 23 30'
+  };
+  /* a discipline's works the home may show, as owner works of that tab, in their order */
+  function pool(tab) {
+    const t = String(tab || '').toLowerCase();
+    const out = [];
+    words(SAFE[t]).forEach((part) => {
+      const m = /^(\d+)(?:-(\d+))?$/.exec(part);
+      if (!m) return;
+      for (let n = Number(m[1]), last = Number(m[2] || m[1]); n <= last; n += 1) {
+        const work = byKey.get(t + '/' + n);
+        if (work && work.tab === t && work.w > 0 && work.h > 0 && out.indexOf(work) < 0) out.push(work);
+      }
+    });
+    return out;
   }
 
   function shuffled() {
@@ -688,7 +734,9 @@
     /* a dealt card's own list: its book entries become the card's covers for this visit */
     deal,
     /* n works from a pool, none this device has seen until the pool is used up */
-    fresh
+    fresh,
+    /* a discipline's works the home may show (no official or political piece) */
+    pool
   });
   window.__bqWorks = api;
 })();

@@ -361,3 +361,51 @@ test('the manifest is shared: no second request while one is in flight, existing
   assert.equal(attempts, 2);
   assert.equal(flaky.works.all().length, owners.length);
 });
+
+test('the home draws only the works it may show, and a new visit shows unseen ones first', async () => {
+  const store = new Map();
+  const localStorage = {
+    getItem: (key) => (store.has(key) ? store.get(key) : null),
+    setItem: (key, value) => { store.set(key, String(value)); },
+  };
+  const visit = async () => {
+    const p = page();
+    p.context.localStorage = localStorage;
+    return p.works.ready();
+  };
+  const works = await visit();
+  const nums = (tab) => [...works.pool(tab)].map((work) => {
+    assert.equal(work.tab, tab, `${work.coll}/${work.index} belongs to ${tab}`);
+    assert.equal(work.coll, tab);
+    return work.index;
+  });
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  // no official tab, and covers come only from the reviewed deck (deal), never a pool
+  assert.equal(works.pool('official').length, 0);
+  assert.equal(works.pool('book').length, 0);
+  // the pieces the owner never wants on the home (official, political, party, Presidency)
+  const never = {
+    posters: [5, 12, 13, 16, 17, 18],
+    social: [10, 19],
+    logo: [1, 2, 4, 28],
+    image: [8, 11, 19, 22, 30, 32, 106, 110, 127, 136, 137, 143, 144, 146, ...range(45, 54), ...range(58, 65),
+      ...range(67, 75), ...range(77, 93), 96, ...range(98, 102)],
+  };
+  for (const [tab, banned] of Object.entries(never)) {
+    const got = nums(tab);
+    assert.ok(got.length > 0, `${tab} has works to show`);
+    assert.deepEqual(got.filter((n) => banned.includes(n)), [], `${tab} leaves its official pieces out`);
+  }
+  assert.ok(nums('events').every((n) => [4, 7, 12].includes(n)), 'events: only 4, 7 and 12');
+  assert.ok(nums('video').every((n) => [6, 8, 23, 30].includes(n)), 'films: only 6, 8, 23 and 30');
+
+  // one visit: the same hand every time it is asked; the next visit: none of it again
+  const pool = [...works.pool('logo')];
+  const first = [...works.fresh('test:logo', pool, 8)].map((work) => work.key);
+  assert.equal(first.length, 8);
+  assert.deepEqual([...works.fresh('test:logo', pool, 8)].map((work) => work.key), first);
+  const again = await visit();
+  const second = [...again.fresh('test:logo', [...again.pool('logo')], 8)].map((work) => work.key);
+  assert.equal(second.length, 8);
+  assert.deepEqual(second.filter((key) => first.includes(key)), [], 'a new visit shows works not shown before');
+});

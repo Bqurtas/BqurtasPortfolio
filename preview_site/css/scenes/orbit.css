@@ -221,6 +221,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* a service's works lie one over another, in its picture's box (the renderer cross-fades
+   them with the scroll); those not on show step out of the pointer's way */
+:root[data-scenes] #design#design#design#design #orbit .sx-orb-sat > .sx-orb-link {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+:root[data-scenes] #design#design#design#design #orbit .sx-orb-link.is-off {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 :root[data-scenes] #design#design#design#design #orbit .sx-orb-link:focus-visible {
   outline: 1px solid var(--ink) !important;
   outline-offset: 5px !important;

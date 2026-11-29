@@ -1,7 +1,7 @@
 /* Scene: flight (catalogue example C "Depth"; the new card #flight; home chunk)
-   A paper card that flies through the archive. Thirty-six real works hang in depth on a
-   spiral around the line of sight (posters, book covers, social posts, logos and two
-   events, dealt out so no two neighbours share a discipline; no official or political
+   A paper card that flies through the archive. Forty-four real works, new on every visit,
+   hang in depth on a spiral around the line of sight (posters, book covers, social posts
+   and logos, dealt out so no two neighbours share a discipline; no official or political
    piece: the owner's request of 2026-11-28), and the scroll moves the camera through them:
      p 0 → .68    the flight: each work comes out of the paper, grows, and passes the eye,
                   sweeping out through the paper's own edge (the field spans the paper's
@@ -26,26 +26,40 @@
   if (!S || S.get('flight')) return;
 
   const NAME = 'Barakat Qurtas';
-  /* {coll, index} of real works, owners only (no byte-duplicates), regular sizes only,
-     chosen by eye for colour and type; dealt so the disciplines alternate along the flight.
-     The home features no Presidency, official or party piece (owner, 2026-11-28): the
-     official tab, the Presidency letterhead and the party-emblem events and posters
-     (events 1/5/11, posters 12/18) gave their places to posters, social posts, a book and
-     a logo, and events 14 is the book talk of "Stations of My Life". */
-  const PICKS = [
-    ['posters', 1], ['book', 13], ['posters', 3], ['social', 7], ['book', 26], ['logo', 12],
-    ['posters', 4], ['social', 1], ['book', 19], ['social', 16], ['posters', 6], ['social', 2],
-    ['book', 16], ['social', 4], ['logo', 16], ['posters', 14], ['book', 77], ['events', 12],
-    ['posters', 8], ['social', 9], ['posters', 9], ['book', 41], ['logo', 6], ['social', 3],
-    ['book', 84], ['posters', 11], ['book', 97], ['social', 12], ['logo', 27], ['book', 95],
-    ['logo', 26], ['posters', 2], ['social', 11], ['events', 14], ['social', 17], ['posters', 7]
-  ];
-  const COUNT = PICKS.length;
-  /* When a pick is missing, the same disciplines top the flight up, in turn: never the
-     official or events tabs (both are mostly state and party work), never a piece below. */
-  const TABS = ['posters', 'book', 'social', 'logo'];
-  const AVOID = ['posters/5', 'posters/12', 'posters/13', 'posters/16', 'posters/17', 'posters/18',
-    'social/10', 'social/19', 'logo/1', 'logo/2', 'logo/4', 'logo/28'];
+  /* Forty-four works, new on every visit (owner, 2026-11-29: "more works, and new ones on
+     every visit, none again until all have been seen"). Each place in the flight belongs to
+     a discipline, spread so no two neighbours share one (MIX, dealt by ORDER); its work is
+     drawn for the visit from the discipline's pool of works the home may show (works.pool:
+     no official, political or party piece), those this device has not been shown first
+     (works.fresh, one pool per discipline), and the book places take this card's own covers
+     (works.deal). Events gave their places to the others: of the three the home may show
+     only one is not a wide banner, so it would have come round on every visit. */
+  const MIX = { book: 14, logo: 11, social: 11, posters: 8 };
+  const COUNT = Object.keys(MIX).reduce((sum, tab) => sum + MIX[tab], 0);
+  /* the book places' stand-ins, all in the deck, until the deal turns them into covers */
+  const BOOKS = [13, 26, 19, 16, 77, 41, 84, 33, 44, 24, 36, 50, 66, 88];
+  /* The disciplines along the flight: a smooth weighted round, so each comes back at its
+     own even pace and no two neighbours are the same. */
+  const ORDER = (() => {
+    const tabs = Object.keys(MIX);
+    const acc = tabs.map(() => 0);
+    const out = [];
+    for (let k = 0; k < COUNT; k++) {
+      let best = -1;
+      tabs.forEach((tab, i) => {
+        acc[i] += MIX[tab];
+        if (best < 0 || acc[i] > acc[best] || (acc[i] === acc[best] && out[out.length - 1] === tabs[best])) best = i;
+      });
+      if (out.length && tabs[best] === out[out.length - 1]) {
+        let next = -1;
+        tabs.forEach((tab, i) => { if (i !== best && (next < 0 || acc[i] > acc[next])) next = i; });
+        if (next >= 0) best = next;
+      }
+      acc[best] -= COUNT;
+      out.push(tabs[best]);
+    }
+    return out;
+  })();
   /* Files whose thumbnail is not the usual 320 px print (works map: odd sizes). */
   const ODD = ['LogoDesign/Logo29.webp', 'Other/Other34.webp', 'Other/Other40.webp', 'Flex/Flex4.webp', 'Flex/Flex10.webp'];
   /* Every book cover file is a mock-up on a transparent ground (a margin, a baked shadow,
@@ -116,32 +130,43 @@
     const mockup = (work) => (work.folder !== 'Book' ? '' : MOCK_B.indexOf(work.file) < 0 ? 'a' : 'b');
 
     const choose = (works) => {
-      let list = [];
-      let refs = PICKS.map(([coll, index]) => ({ coll, index }));
-      /* the book entries become this card's own covers for the visit (works.deal) */
-      if (typeof works.deal === 'function') refs = works.deal(sheet, refs);
-      try { list = works.pick(refs) || []; } catch (e) { list = []; }
-      list = list.filter(regular);
-      if (list.length < COUNT && typeof works.byTab === 'function') {
-        const seen = new Set(list);
-        const fit = (work) => regular(work) && !seen.has(work) && work.coll !== 'tickerlogo'
-          && AVOID.indexOf(work.coll + '/' + work.index) < 0;
-        const pools = TABS.map((tab) => {
-          try { return (works.byTab(tab) || []).filter(fit); } catch (e) { return []; }
-        });
-        for (let round = 0; list.length < COUNT && round < 40; round++) {
-          let added = false;
-          pools.forEach((pool) => {
-            if (list.length >= COUNT || !pool.length) return;
-            const work = pool.shift();
-            if (seen.has(work)) return;
-            seen.add(work);
-            list.push(work);
-            added = true;
-          });
-          if (!added) break;
+      const own = (tab) => {
+        let list = [];
+        try { list = typeof works.pool === 'function' ? works.pool(tab) || [] : []; } catch (e) { list = []; }
+        return list.filter((work) => regular(work) && work.coll === tab);
+      };
+      /* each discipline's works for this visit: new to this device first */
+      const hands = {};
+      Object.keys(MIX).forEach((tab) => {
+        if (tab === 'book') return;
+        const pool = own(tab);
+        let hand = [];
+        if (typeof works.fresh === 'function') {
+          try { hand = (works.fresh('flight:' + tab, pool, MIX[tab]) || []).filter((work) => pool.indexOf(work) >= 0); } catch (e) { hand = []; }
         }
+        if (!hand.length) hand = pool.slice().sort(() => Math.random() - 0.5).slice(0, MIX[tab]);
+        hands[tab] = hand;
+      });
+      /* the book places: this card's own covers for the visit (works.deal) */
+      let books = BOOKS.slice(0, MIX.book).map((index) => ({ coll: 'book', index }));
+      if (typeof works.deal === 'function') {
+        try { books = works.deal(sheet, books) || books; } catch (e) { /* the stand-ins */ }
       }
+      try { books = (works.pick(books) || []).filter(regular); } catch (e) { books = []; }
+      hands.book = books;
+      const list = [];
+      const used = new Set();
+      ORDER.forEach((tab) => {
+        const hand = hands[tab] || [];
+        while (hand.length) {
+          const work = hand.shift();
+          if (work && !used.has(work)) {
+            used.add(work);
+            list.push(work);
+            return;
+          }
+        }
+      });
       return list.slice(0, COUNT);
     };
 

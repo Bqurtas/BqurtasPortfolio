@@ -110,29 +110,122 @@
     const panels = panelEls.slice(0, COUNT).map((el, i) => ({ el, i, o: i === COUNT - 1 ? 1 : 0 }));
 
     /* ---------- the pictures become the works' own links ---------- */
+    /* Each service shows three of its works, new on every visit (owner, 2026-11-29: "more
+       works, and new ones on every visit, none again until all have been seen"): while its
+       quarter passes in front, its picture turns over to the next with the scroll (a third
+       of the quarter each, a short cross-fade); a service already passed shows its last,
+       one still to come its first, so the resting card (p = 1) shows each service's last.
+       They are drawn from the works the home may show (works.pool: no official or
+       political piece), those this device has not been shown first (works.fresh, a pool
+       per service), in the proportion of the service's picture: square marks, a book's
+       page for editorial (two of this card's own covers, works.deal, and a poster or a
+       post), a photograph's for photo & film (photographs and films). The website stays
+       one. */
+    const PER = 3;
+    const FADE_MS = 120;                             // the cross-fade's time constant
     let adopted = false;
     function adopt() {
       const ready = works && typeof works.pick === 'function' && typeof works.anchor === 'function'
         && typeof works.counts === 'function' && (works.counts().all | 0) > 0;
       if (!ready || adopted) return;
       adopted = true;
+      const shape = (lo, hi) => (work) => !!work && work.w > 0 && work.h > 0 && work.w / work.h >= lo && work.w / work.h <= hi;
+      const poolOf = (tab, keep) => {
+        let list = [];
+        try { list = typeof works.pool === 'function' ? works.pool(tab) || [] : []; } catch (e) { list = []; }
+        return list.filter(keep);
+      };
+      const drawn = (key, pool, n) => {
+        let hand = [];
+        if (typeof works.fresh === 'function') {
+          try { hand = (works.fresh(key, pool, n) || []).filter((w) => pool.indexOf(w) >= 0); } catch (e) { hand = []; }
+        }
+        return hand.length ? hand : pool.slice(0, n);
+      };
+      /* a service's works for the visit, from the work its markup names */
+      function stackOf(work, ref) {
+        if (work.tab === 'logo') return drawn('orbit:identity', poolOf('logo', shape(0.9, 1.1)), PER);
+        if (work.tab === 'image') {
+          return drawn('orbit:photo', poolOf('image', shape(0.6, 0.8)).concat(poolOf('video', shape(0.5, 0.85))), PER);
+        }
+        if (work.tab === 'book') {
+          let books = [ref, { coll: 'book', index: 33 }];
+          if (typeof works.deal === 'function') {
+            try { books = works.deal(sheet, books) || books; } catch (e) { /* the markup's own */ }
+          }
+          books = works.pick(books).filter((w) => w && w.coll === 'book');
+          const other = drawn('orbit:editorial', poolOf('posters', shape(0.6, 0.8)).concat(poolOf('social', shape(0.6, 0.8))), 1);
+          return books.slice(0, 1).concat(other, books.slice(1, 2)).filter(Boolean);
+        }
+        return [];
+      }
       const found = [];
       sats.forEach((s) => {
         const link = s.el.querySelector('a.sx-orb-link[data-work]');
         const ref = link ? parseRef(link.getAttribute('data-work')) : null;
         const work = ref ? works.pick([ref])[0] : null;
-        if (link && work) found.push({ link, work });
+        if (!link || !work) return;
+        let list = [];
+        try { list = stackOf(work, ref); } catch (e) { list = []; }
+        if (!list.length) list = [work];
+        found.push({ s, link, list });
       });
-      const pool = found.map((f) => f.work);
-      found.forEach((f, i) => {
-        /* the work's own picture: its alt text follows the language (data-work) */
-        const img = typeof works.img === 'function' ? works.img(f.work) : f.link.querySelector('img');
-        const a = works.anchor(f.work, pool, i, img || document.createElement('span'));
-        if (!a || a === f.link) return;
-        f.link.classList.forEach((cls) => a.classList.add(cls));
-        a.classList.add('paper-decor');
-        f.link.replaceWith(a);
+      const pool = [];
+      found.forEach((f) => f.list.forEach((w) => { if (pool.indexOf(w) < 0) pool.push(w); }));
+      found.forEach((f) => {
+        const anchors = [];
+        f.list.forEach((work) => {
+          /* the work's own picture: its alt text follows the language (data-work) */
+          const img = typeof works.img === 'function' ? works.img(work) : null;
+          const a = works.anchor(work, pool, pool.indexOf(work), img || document.createElement('span'));
+          if (!a) return;
+          f.link.classList.forEach((cls) => a.classList.add(cls));
+          a.classList.add('paper-decor');
+          anchors.push(a);
+        });
+        if (!anchors.length) return;
+        f.link.replaceWith.apply(f.link, anchors);
+        f.s.stack = anchors.map((a, k) => ({ a, o: k === anchors.length - 1 ? 1 : 0 }));
+        f.s.at = -1;
+        turnTo(f.s, anchors.length - 1);
+        f.s.stack.forEach((it) => flag(it.a, 'is-off', it.o === 0));
       });
+    }
+    /* the work on show takes the keyboard and the pointer; the others step out of both */
+    function turnTo(s, at) {
+      if (!s.stack || s.at === at) return;
+      s.at = at;
+      s.stack.forEach((it, k) => {
+        if (k === at) {
+          it.a.removeAttribute('tabindex');
+          it.a.removeAttribute('aria-hidden');
+        } else {
+          it.a.setAttribute('tabindex', '-1');
+          it.a.setAttribute('aria-hidden', 'true');
+        }
+      });
+    }
+    /* each service's work for this p, and the cross-fade toward it */
+    function paintStacks(ps, ch, dt, snap) {
+      let moving = false;
+      const q = clamp(ps * COUNT - ch, 0, 0.999);
+      const k = snap ? 1 : 1 - Math.exp(-dt / FADE_MS);
+      sats.forEach((s) => {
+        if (!s.stack || s.stack.length < 2) return;
+        const n = s.stack.length;
+        turnTo(s, s.i < ch ? n - 1 : s.i > ch ? 0 : Math.min(n - 1, Math.floor(q * n)));
+        s.stack.forEach((it, j) => {
+          const goal = j === s.at ? 1 : 0;
+          if (it.o !== goal) {
+            it.o += (goal - it.o) * k;
+            if (Math.abs(goal - it.o) < 0.01) it.o = goal;
+            if (it.o !== goal) moving = true;
+          }
+          put(it.a, 'opacity', it.o.toFixed(3));
+          flag(it.a, 'is-off', it.o === 0 && goal === 0);
+        });
+      });
+      return moving;
     }
 
     /* the website's name follows the language (it is a proper name in most of them) */
@@ -497,6 +590,7 @@
         moving = moving || theta !== target || omega !== 0 || tau !== tauGoal || roll !== rollGoal;
       }
       paint();
+      if (paintStacks(ps, ch, dt, !on)) moving = true;
       if (paintPanels(dt, !on)) moving = true;
       paintMeter(ps);
       return on && moving;
@@ -522,6 +616,15 @@
         drop(s.el, '--sx-orb-no-o');
         drop(s.el, '--sx-orb-word-o');
         flag(s.el, 'is-front', false);
+        /* each service rests on its last work, as at p = 1 */
+        if (s.stack) {
+          turnTo(s, s.stack.length - 1);
+          s.stack.forEach((it, k) => {
+            it.o = k === s.at ? 1 : 0;
+            drop(it.a, 'opacity');
+            flag(it.a, 'is-off', it.o === 0);
+          });
+        }
       });
       panels.forEach((pn) => {
         pn.o = pn.i === COUNT - 1 ? 1 : 0;

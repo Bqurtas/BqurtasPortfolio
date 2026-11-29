@@ -12,7 +12,7 @@
    The covers are cropped to the flat artwork: their files are 320 x 500 mock-ups whose bevel,
    hinge groove, margin and baked shadow stay outside (x 17-291, y 9-454: 274 x 445).
    Rest state without the renderer: the last spread open (the end page on the left, the last
-   cover on the right), the folio at 09 / 09, as the scene leaves it at p = 1. */
+   cover on the right), the folio at 10 / 10, as the scene leaves it at p = 1. */
 
 /* ---- head: eyebrow and title at the start; on a desk the way to every book cover ends the
    title's line (as on #shelves), on a phone it stands under the book instead ------------- */
@@ -538,9 +538,9 @@
   border-radius: 0 2px 2px 0;
 }
 
-/* at rest every leaf lies on the right (eight leaves) */
+/* at rest every leaf lies on the right (nine leaves) */
 :root[data-scenes] #design#design#design #pages .sx-flip-stage:not(.is-live) .sx-flip-edge--r {
-  width: calc(var(--sx-flip-edge-base) + var(--sx-flip-edge-step) * 8);
+  width: calc(var(--sx-flip-edge-base) + var(--sx-flip-edge-step) * 9);
 }
 
 /* the fold between the two pages */

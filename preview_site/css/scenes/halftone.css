@@ -1,34 +1,52 @@
 /* Scene: halftone (catalogue F, HALFTONE) — the home's #note card.
    Desktop: the words on the start side as one block (eyebrow, title, the note and its link),
-   centred in the card's height; the portrait on the end side, a square of dots centred in
-   the space above the dock's reserve, a little smaller than that space, its foot fading
-   into the paper (as the owner had the same painting in #xray: "it need not be big;
-   balanced and beautiful"). Phone: the head, then the portrait in what the words leave
+   centred in the card's height; the portrait on the end side, a square of dots about as
+   tall as that block (owner, 2026-11-29: "smaller, and balanced with the text"; before, it
+   filled the space and stood half again as tall as the words). It stands in the same box
+   the words are centred in (the paper's padding and the dock's reserve), top to top with
+   the words, its foot fading into the paper (as the owner had the same painting in #xray:
+   "it need not be big; balanced and beautiful"). Phone and tablet up to 820 px wide: the
+   head, then the portrait in what the words leave, about three quarters of the column wide
    (never smaller than a third of the card), then the note and its link.
    The dots are one canvas over the figure (js/scenes/halftone.js), in the page's ink on a
    transparent ground. Rest state (no renderer yet, or a portrait that cannot be read): the
    portrait itself, in black and white, where the dots will stand, with the same soft foot. */
 
 /* the stage: a size container for the square; on a desktop it takes the paper's end side,
-   from the top to the dock's reserve (the paper's own reserve expression), out of the
-   column of words */
+   out of the column of words, and the same height the words are centred in: the paper's
+   top padding down to the dock's reserve (the paper's own expressions, modern-framer.css
+   and polish.css). The paper zooms its children by its fit, so both are divided by it and
+   land on the paper's own lines at any fit. */
 :root[data-scenes] #design#design#design #note .sx-ht-stage {
   container-type: size !important;
   position: absolute !important;
-  inset-block: 0 max(76px, calc(var(--bq-dock-top, 92px) + 20px - var(--bq-deck-gutter, 10px))) !important;
+  inset-block: calc(clamp(28px, 4vw, 52px) / var(--bq-paper-fit, 1)) calc(max(76px, calc(var(--bq-dock-top, 92px) + 20px - var(--bq-deck-gutter, 10px))) / var(--bq-paper-fit, 1)) !important;
   inset-inline: 44% 0 !important;
   z-index: 1 !important;
 }
 
+/* a short window: the paper's top padding is smaller there (polish.css, max-height 640px) */
+@media (min-width: 821px) and (max-height: 640px) {
+  :root[data-scenes] #design#design#design #note .sx-ht-stage {
+    inset-block-start: calc(clamp(14px, 4svh, 26px) / var(--bq-paper-fit, 1)) !important;
+  }
+}
+
 :root[data-scenes] #design#design#design #note .sx-ht-fig {
-  --sx-ht-s: min(80cqw, 90cqh);
+  /* about as tall as the block of words: 400 to 480 px with the window (34vw), grown or
+     shrunk with the paper's fit as the words are, never more than four fifths of the
+     stage either way */
+  --sx-ht-s: min(80cqw, 80cqh, clamp(400px, 34vw, 480px));
   position: absolute !important;
-  inset: 0 !important;
+  /* centred across; down, the square's centre a twentieth of its side under the words'
+     centre line, so the bust (its foot fades out in the paper) stands top to top and foot
+     to foot with the words; never past the stage's foot */
+  inset: min(calc(100cqh - var(--sx-ht-s)), calc(50cqh - var(--sx-ht-s) * .45)) 0 auto !important;
   display: block !important;
   inline-size: var(--sx-ht-s) !important;
   block-size: var(--sx-ht-s) !important;
   max-inline-size: none !important;
-  margin: auto !important;
+  margin: 0 auto !important;
   padding: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -144,8 +162,10 @@
     min-block-size: 34% !important;
   }
 
+  /* about three quarters of the column, 290 px at most (grown with the paper's fit on an
+     upright tablet, as its words are), and never taller than the space the words leave */
   :root[data-scenes] #design#design#design #note .sx-ht-fig {
-    --sx-ht-s: min(100cqw, 100cqh);
+    --sx-ht-s: min(78cqw, 100cqh, 290px);
   }
 
   :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #note.paper-sheet > .paper-scroll > :is(.sx-ht-head, .sx-ht-copy) {
