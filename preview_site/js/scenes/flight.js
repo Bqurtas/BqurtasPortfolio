@@ -117,7 +117,10 @@
 
     const choose = (works) => {
       let list = [];
-      try { list = works.pick(PICKS.map(([coll, index]) => ({ coll, index }))) || []; } catch (e) { list = []; }
+      let refs = PICKS.map(([coll, index]) => ({ coll, index }));
+      /* the book entries become this card's own covers for the visit (works.deal) */
+      if (typeof works.deal === 'function') refs = works.deal(sheet, refs);
+      try { list = works.pick(refs) || []; } catch (e) { list = []; }
       list = list.filter(regular);
       if (list.length < COUNT && typeof works.byTab === 'function') {
         const seen = new Set(list);

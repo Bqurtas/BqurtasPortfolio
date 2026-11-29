@@ -217,9 +217,11 @@
     function picksOf(row) {
       if (row.picks) return row.picks;
       const list2 = works && typeof works.byTab === 'function' ? works.byTab(row.tab) : [];
-      const out = [];
+      let out = [];
       const count = Math.min(PICKS, list2.length);
       for (let j = 0; j < count; j++) out.push(list2[Math.floor(j * list2.length / count)]);
+      /* the book row's covers are this card's own for the visit (works.deal) */
+      if (works && typeof works.deal === 'function') out = works.deal(sheet, out);
       row.picks = out;
       return out;
     }

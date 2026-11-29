@@ -174,7 +174,11 @@
     for (const tab of TABS) tally[tab] = 0;
     for (const work of works) { tally[work.tab] += 1; tally.all += 1; }
     loaded = works.length > 0;
-    if (loaded) relabel();
+    if (loaded) {
+      /* the cards' book covers are dealt before any scene adopts its links */
+      try { dealMarkup(); } catch (error) { /* a card not dealt keeps its markup */ }
+      relabel();
+    }
   }
 
   /* ---- the shared manifest ----------------------------------------- */
@@ -420,6 +424,161 @@
     return a;
   }
 
+  /* ---- book covers: a new hand on every visit ------------------------ */
+  /* The owner (2026-11-29): different book covers in every card, and a different set on
+     every visit, dealt from the whole shelf. One shuffle of BOOK_DECK per page; every card
+     marked data-deal="book" draws its own covers from it, the next ones its room does not
+     show yet, so no cover stands in two cards of one room (the home, or the Design Room).
+     The draw carries on from room to room, so the Design Room opens mostly on covers the
+     home did not show. A dealt card's markup turns as the catalogue arrives, before any
+     scene adopts its links: each a[data-work^="book/"] in it, and each book of a list
+     attribute (BOOK_LISTS), becomes its own cover in place. A scene that keeps its covers
+     in a list of its own asks deal(card, list). A card may name the covers it draws from
+     (data-deal-from="book/n …", all in the deck; it is dealt first). A card without
+     data-deal (#pages, whose spreads are designed pairs) keeps its covers, and they leave
+     its room's deck. Without JavaScript, or without the catalogue, every card keeps its
+     markup.
+     BOOK_DECK: every cover on the standard 320 x 500 mock-up (the cover at 9..308 x 7..455,
+     the one file every card's crop is cut for: BookCover1/3/5/7 are 320 x 478, 94-99 sit a
+     few pixels off), less 8 and 9 (the Barzan region, the Barzanis), 11 (a fighter raising
+     a flag), 60 (the hammer and sickle), 27 (the same portrait and title as 83) and 92-93
+     (exam guides; 93 prints a phone number). */
+  const BOOK_DECK = '2 4 6 10 12-26 28-59 61-91';
+  const BOOK_LISTS = ['data-sl-covers'];
+  let deck = null;            // this visit's order of the deck
+  let cursor = 0;             // where the next draw starts in it, across the rooms
+  let marked = false;         // the dealt cards' markup has turned
+  const hands = new Map();    // card -> its covers, the same for the whole visit
+  const shownIn = new Map();  // room -> every cover its cards show
+
+  const isBook = (work) => !!work && work.coll === 'book';
+  const closest = (el, selector) => (el && typeof el.closest === 'function' ? el.closest(selector) : null);
+  const words = (value) => String(value || '').trim().split(/\s+/).filter(Boolean);
+  const choice = (card) => (card && typeof card.getAttribute === 'function' ? card.getAttribute('data-deal-from') || '' : '');
+
+  function shuffled() {
+    if (deck) return deck;
+    deck = [];
+    words(BOOK_DECK).forEach((part) => {
+      const m = /^(\d+)(?:-(\d+))?$/.exec(part);
+      if (!m) return;
+      for (let n = Number(m[1]), last = Number(m[2] || m[1]); n <= last; n += 1) {
+        const work = byKey.get('book/' + n);
+        if (isBook(work) && work.type === 'image' && deck.indexOf(work) < 0) deck.push(work);
+      }
+    });
+    for (let i = deck.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = deck[i];
+      deck[i] = deck[j];
+      deck[j] = t;
+    }
+    return deck;
+  }
+
+  /* every cover a room's cards show; from the start, those its kept cards name */
+  function shown(room) {
+    let seen = shownIn.get(room);
+    if (seen) return seen;
+    seen = new Set();
+    shownIn.set(room, seen);
+    if (room && typeof room.querySelectorAll === 'function') {
+      room.querySelectorAll('[data-scene]:not([data-deal]) [data-work^="book/"]').forEach((el) => {
+        const work = resolve(el.getAttribute('data-work'));
+        if (isBook(work)) seen.add(work);
+      });
+    }
+    return seen;
+  }
+
+  /* n covers for a card: those it holds, then the next ones in the deck (of its own choice,
+     if it names one) its room does not show yet; only once the room shows them all does a
+     cover come round again, and never twice in one card */
+  function draw(card, n) {
+    let hand = hands.get(card);
+    if (!hand) {
+      hand = [];
+      hands.set(card, hand);
+    }
+    const order = shuffled();
+    if (hand.length >= n || !order.length) return hand.slice(0, n);
+    const seen = shown(closest(card, '.room') || card);
+    const only = new Set(words(choice(card)).map((ref) => resolve(ref)).filter(isBook));
+    const start = cursor;
+    for (let pass = 0; pass < 2 && hand.length < n; pass += 1) {
+      for (let k = 0; k < order.length && hand.length < n; k += 1) {
+        const at = (start + k) % order.length;
+        const work = order[at];
+        if ((only.size && !only.has(work)) || hand.indexOf(work) >= 0 || (pass === 0 && seen.has(work))) continue;
+        hand.push(work);
+        seen.add(work);
+        cursor = (at + 1) % order.length;
+      }
+    }
+    return hand.slice(0, n);
+  }
+
+  /* a link turned to another cover: its URL, its ref, its picture and the picture's name
+     (every cover in the deck is a 617 x 964 file with a 320 x 500 thumbnail: width and
+     height stay as written) */
+  function turn(a, work) {
+    a.setAttribute('href', link(work));
+    a.setAttribute('data-work', work.key);
+    const img = typeof a.querySelector === 'function' ? a.querySelector('img') : null;
+    if (!img) return;
+    img.removeAttribute('srcset');
+    img.removeAttribute('sizes');
+    img.setAttribute('src', thumb(work));
+    if (img.getAttribute('data-work') !== null) img.setAttribute('data-work', work.key);
+    if (img.getAttribute('alt')) img.setAttribute('alt', alt(work));
+  }
+
+  /* the dealt cards' markup, once, as the catalogue arrives (in build, before relabel) */
+  function dealMarkup() {
+    if (marked || typeof doc.querySelectorAll !== 'function') return;
+    marked = true;
+    const cards = Array.prototype.slice.call(doc.querySelectorAll('[data-scene][data-deal="book"]'));
+    cards.sort((a, b) => (choice(b) ? 1 : 0) - (choice(a) ? 1 : 0));
+    cards.forEach((card) => {
+      if (typeof card.querySelectorAll !== 'function') return;
+      const links = Array.prototype.filter.call(card.querySelectorAll('a[data-work^="book/"]'),
+        (a) => isBook(resolve(a.getAttribute('data-work'))));
+      const lists = [];
+      BOOK_LISTS.forEach((name) => {
+        card.querySelectorAll('[' + name + ']').forEach((el) => lists.push({ el, name, refs: words(el.getAttribute(name)) }));
+      });
+      const want = lists.reduce((sum, l) => sum + l.refs.filter((ref) => isBook(resolve(ref))).length, links.length);
+      const hand = draw(card, want);
+      let k = 0;
+      links.forEach((a) => {
+        if (hand[k]) turn(a, hand[k]);
+        k += 1;
+      });
+      lists.forEach((l) => {
+        l.el.setAttribute(l.name, l.refs.map((ref) => {
+          if (!isBook(resolve(ref))) return ref;
+          const work = hand[k];
+          k += 1;
+          return work ? work.key : ref;
+        }).join(' '));
+      });
+    });
+  }
+
+  /* A scene's own list (refs or Works): in a dealt card each book becomes the card's next
+     cover for this visit; anything else, and the whole list of a card that keeps its
+     covers, stays as it is. */
+  function deal(el, list) {
+    const items = Array.isArray(list) ? list.slice() : [];
+    const card = closest(el, '[data-scene]');
+    if (!loaded || !card || card.getAttribute('data-deal') !== 'book') return items;
+    const at = [];
+    items.forEach((x, i) => { if (isBook(resolve(x))) at.push(i); });
+    const hand = draw(card, at.length);
+    at.forEach((i, k) => { if (hand[k]) items[i] = hand[k]; });
+    return items;
+  }
+
   /* ---- language switch: alt text, link names and discipline URLs ---- */
   function relabel() {
     if (!doc.querySelectorAll) return;
@@ -462,7 +621,9 @@
     /* additions: the owner Work of a reference, its localized title, a tab's name */
     get: resolve,
     title,
-    label
+    label,
+    /* a dealt card's own list: its book entries become the card's covers for this visit */
+    deal
   });
   window.__bqWorks = api;
 })();

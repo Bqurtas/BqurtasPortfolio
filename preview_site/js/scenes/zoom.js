@@ -1,6 +1,6 @@
 /* Scene: zoom (Z, the infinite zoom) — the Design Room's gateway (#gateway).
-   Eight real works from eight disciplines, each one sitting small in the centre of the
-   one before; the last holds the first again. p 0 -> 1 (2.0 card heights): the zoom
+   Ten real works from eight disciplines, each one sitting small in the centre of the
+   one before; the last holds the first again. p 0 -> 1 (2.5 card heights): the zoom
    flies into the centre of the work at rest until the next one fills the frame, with a
    short rest on every work. The work being left stays vivid while it grows, then
    dissolves into the paper just before the landing; the head steps back while the

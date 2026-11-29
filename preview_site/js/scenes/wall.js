@@ -112,7 +112,9 @@
     }
     function adopt() {
       if (!works || typeof works.all !== 'function') return;
-      const list = wallList(works.all(), COUNT);
+      let list = wallList(works.all(), COUNT);
+      /* the wall's covers are this card's own for the visit (works.deal) */
+      if (typeof works.deal === 'function') list = works.deal(sheet, list);
       if (!list.length) return;
       /* the markup's tiles, by work */
       const have = new Map();

@@ -3,7 +3,7 @@
    falls. The second is stacked the other way round, so the same discipline meets the
    centre line in both columns at once, and the centre names it (posters -> book covers
    -> social media), the name turning over on a hairline. Works are at full size on the
-   centre line and settle back a little towards the edges. p 0 -> 1 (1.4 card heights);
+   centre line and settle back a little towards the edges. p 0 -> 1 (1.75 card heights);
    one column on a narrow phone, the name beside it.
 
    The works are the card's own links (a.sx-split-tile[data-work="coll/index"]): a plain
