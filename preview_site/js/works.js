@@ -456,6 +456,66 @@
   const words = (value) => String(value || '').trim().split(/\s+/).filter(Boolean);
   const choice = (card) => (card && typeof card.getAttribute === 'function' ? card.getAttribute('data-deal-from') || '' : '');
 
+  /* ---- what this device has already been shown -----------------------
+     The owner (2026-11-29): on every visit new works, and none shown again until the
+     pool is used up; then a new round. One small record per pool in localStorage (a
+     private window or blocked storage simply shows a fresh shuffle every time). */
+  const SEEN_STORE = 'bq_seen_v1';
+  let seenMemo = null;
+  function seenAll() {
+    if (seenMemo) return seenMemo;
+    seenMemo = {};
+    try {
+      const value = JSON.parse(window.localStorage.getItem(SEEN_STORE) || '{}');
+      if (value && typeof value === 'object') seenMemo = value;
+    } catch (error) { /* no storage: every visit is a first visit */ }
+    return seenMemo;
+  }
+  function seenSet(pool) {
+    const list = seenAll()[pool];
+    return new Set(Array.isArray(list) ? list : []);
+  }
+  function remember(pool, list, reset) {
+    const store = seenAll();
+    const prev = !reset && Array.isArray(store[pool]) ? store[pool] : [];
+    const next = prev.slice();
+    (list || []).forEach((work) => { if (work && work.key && next.indexOf(work.key) < 0) next.push(work.key); });
+    store[pool] = next.slice(-800);
+    try { window.localStorage.setItem(SEEN_STORE, JSON.stringify(store)); } catch (error) { /* storage full or blocked */ }
+  }
+  function shuffleList(list) {
+    for (let i = list.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = list[i];
+      list[i] = list[j];
+      list[j] = t;
+    }
+    return list;
+  }
+  /* n works from a pool (refs or Works) for one place on the page: those this device has
+     not been shown yet come first; once all are shown a new round begins. The same
+     answer for the whole visit. */
+  const freshHands = new Map();
+  function fresh(pool, list, n) {
+    const count = Math.max(0, Number(n) || 0);
+    if (freshHands.has(pool)) return freshHands.get(pool).slice(0, count);
+    const items = [];
+    (Array.isArray(list) ? list : []).forEach((x) => {
+      const work = resolve(x);
+      if (work && items.indexOf(work) < 0) items.push(work);
+    });
+    const seen = seenSet(pool);
+    let hand = shuffleList(items.filter((work) => !seen.has(work.key))).slice(0, count);
+    let reset = false;
+    if (hand.length < count) {
+      reset = true;
+      hand = hand.concat(shuffleList(items.filter((work) => hand.indexOf(work) < 0)).slice(0, count - hand.length));
+    }
+    remember(pool, hand, reset);
+    freshHands.set(pool, hand);
+    return hand.slice(0, count);
+  }
+
   function shuffled() {
     if (deck) return deck;
     deck = [];
@@ -467,12 +527,14 @@
         if (isBook(work) && work.type === 'image' && deck.indexOf(work) < 0) deck.push(work);
       }
     });
-    for (let i = deck.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const t = deck[i];
-      deck[i] = deck[j];
-      deck[j] = t;
+    /* covers this device has not been shown yet come first; a used-up deck starts again */
+    let seen = seenSet('books');
+    if (deck.length && deck.every((work) => seen.has(work.key))) {
+      seen = new Set();
+      remember('books', [], true);
     }
+    deck = shuffleList(deck.filter((work) => !seen.has(work.key)))
+      .concat(shuffleList(deck.filter((work) => seen.has(work.key))));
     return deck;
   }
 
@@ -515,6 +577,7 @@
         cursor = (at + 1) % order.length;
       }
     }
+    remember('books', hand);
     return hand.slice(0, n);
   }
 
@@ -623,7 +686,9 @@
     title,
     label,
     /* a dealt card's own list: its book entries become the card's covers for this visit */
-    deal
+    deal,
+    /* n works from a pool, none this device has seen until the pool is used up */
+    fresh
   });
   window.__bqWorks = api;
 })();
