@@ -2918,6 +2918,26 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     'bio-honors-sheet', 'bio-press-sheet', 'bio-world-sheet', 'bio-connect-sheet', 'bio-docs-sheet',
   ].some(name => sheet.classList.contains(name));
   const lastPaperFit = new WeakMap();
+  /* A split measuring pass (bindStack) works through its papers below the fold
+     in tasks of about this length, each its own task in the queue. */
+  const PAPER_SPLIT_BUDGET_MS = 4;
+  const paperTasks = [];
+  let paperTaskChannel = null;
+  const postPaperTask = (job) => {
+    if (typeof MessageChannel !== 'function') {
+      setTimeout(job, 0);
+      return;
+    }
+    if (!paperTaskChannel) {
+      paperTaskChannel = new MessageChannel();
+      paperTaskChannel.port1.onmessage = () => {
+        const next = paperTasks.shift();
+        if (next) next();
+      };
+    }
+    paperTasks.push(job);
+    paperTaskChannel.port2.postMessage(0);
+  };
   /* Section content follows the viewport's height even while it comfortably
      fits, and grows with a large window. The home hero and the footer retain
      their intrinsic fitting; their type and artwork are sized by the stylesheet. */
@@ -3834,6 +3854,107 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       return { ...current, inner, atEnd, handoff, phase, scene };
     };
 
+    /* A pass the page starts on its own after the reveal (an observer, the
+       load, a font) fits the paper on screen in its frame, as it always did,
+       and each paper below the fold in a short task of its own; the deck's
+       distances and anchors follow in one more task. Every paper is fitted
+       exactly as in a single pass, one at a time: papers do not share a
+       layout, and a paper below the fold is never painted between its
+       measuring class going on and coming off. A pass the visitor starts
+       (a room, a language, the menu, the window) stays one task. */
+    let measureNow = false;
+    let splitPass = null;
+    let splitAgain = false;
+    const measureNext = () => {
+      measureNow = true;
+      queueMeasure();
+    };
+    /* One paper of a split pass: the single pass's own steps for it, in the
+       same order. It keeps what it read (__bqPaperFitted) for the closing
+       single pass, which then fits only the papers nobody fitted yet. */
+    const fitEntry = (sheet) => {
+      const scroller = sheet.querySelector(':scope > .paper-scroll');
+      if (!scroller) return;
+      const allowInner = allowsInnerScroll(sheet);
+      const readingSpacer = allowInner
+        ? scroller.querySelector(':scope > .paper-reading-spacer')
+        : null;
+      if (readingSpacer) readingSpacer.style.setProperty('display', 'none', 'important');
+      fitPaper(sheet, scroller);
+      const naturalOverflow = allowInner
+        ? Math.max(0, scroller.scrollHeight - scroller.clientHeight)
+        : 0;
+      sheet.__bqSceneCard?.read();
+      sheet.classList.remove('is-paper-measuring');
+      if (readingSpacer) readingSpacer.style.removeProperty('display');
+      sheet.__bqPaperFitted = { naturalOverflow };
+    };
+    const fitTerminal = () => {
+      const terminalScroller = terminalSheet?.querySelector(':scope > .paper-scroll');
+      if (terminalScroller) fitPaper(terminalSheet, terminalScroller);
+      terminalSheet.classList.remove('is-paper-measuring');
+      terminalSheet.__bqPaperFitted = {};
+    };
+    const dropSplit = () => {
+      splitPass = null;
+      splitAgain = false;
+      sheets.forEach((sheet) => { sheet.__bqPaperFitted = null; });
+      if (terminalSheet) terminalSheet.__bqPaperFitted = null;
+    };
+    /* On screen: not covered by the next paper and inside the window. */
+    const onScreen = (sheet, vh) => {
+      if (sheet.classList.contains('is-paper-gone')) return false;
+      const rect = sheet.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < vh && rect.width > 0 && rect.height > 0;
+    };
+    const measureSplit = () => {
+      if (sheets.some((sheet) => sheet.dataset.paperFitGroup
+        && sheet.hasAttribute('data-paper-fit') && !readingPaper(sheet))) return false;
+      const vh = Math.max(window.innerHeight || 0, 1);
+      const later = [];
+      const papers = terminalSheet ? [...sheets, terminalSheet] : sheets;
+      const near = papers.map((sheet) => onScreen(sheet, vh));
+      papers.forEach((sheet, index) => {
+        const fit = sheet === terminalSheet ? fitTerminal : () => fitEntry(sheet);
+        if (near[index]) fit();
+        else later.push(fit);
+      });
+      if (!later.length) {
+        runPass();
+        return true;
+      }
+      const pass = {};
+      splitPass = pass;
+      const step = () => {
+        if (splitPass !== pass) return;
+        if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')
+          || inactive() || window.__bqViewportLayout?.defer(queueMeasure)) {
+          dropSplit();
+          queueMeasure();
+          return;
+        }
+        try {
+          if (later.length) {
+            const started = performance.now();
+            do later.shift()();
+            while (later.length && performance.now() - started < PAPER_SPLIT_BUDGET_MS);
+            postPaperTask(step);
+            return;
+          }
+          const again = splitAgain;
+          splitPass = null;
+          splitAgain = false;
+          runPass();
+          if (again) queueMeasure();
+        } catch (error) {
+          if (splitPass === pass) dropSplit();
+          throw error;
+        }
+      };
+      postPaperTask(step);
+      return true;
+    };
+
     const measure = () => {
       measureFrame = 0;
       if (window.__bqViewportLayout?.defer(queueMeasure)) return;
@@ -3848,7 +3969,21 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         window.dispatchEvent(new CustomEvent('bq:shell-prepare'));
         if (window.__bqViewportLayout?.defer(queueMeasure)) return;
       }
+      const now = measureNow;
+      measureNow = false;
+      if (splitPass) {
+        if (!now) {
+          splitAgain = true;
+          return;
+        }
+        // The visitor's own pass replaces the one in flight, whole.
+        dropSplit();
+      }
+      if (!now && hasMeasured && window.__bqShellReady && measureSplit()) return;
+      runPass();
+    };
 
+    function runPass() {
       const readingState = captureReadingState();
       const pin = refreshPin();
       /* The final card of a stack has no sibling below it, so it cannot buy its
@@ -3878,13 +4013,22 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       /* Fitting is independent of reading ownership: the heroes and shared
          footer also have a viewport-sized frame, but never own inner scroll.
          A secondary room has that footer outside its root, so measure its
-         terminal frame along with the active room's papers. */
-      measurements.forEach(({ sheet, scroller }) => fitPaper(sheet, scroller));
+         terminal frame along with the active room's papers. A paper a split
+         pass has fitted already keeps that fit and the overflow it read. */
+      measurements.forEach(({ sheet, scroller }) => {
+        if (!sheet.__bqPaperFitted) fitPaper(sheet, scroller);
+      });
       const terminalScroller = terminalSheet?.querySelector(':scope > .paper-scroll');
-      if (terminalScroller) fitPaper(terminalSheet, terminalScroller);
+      if (terminalScroller && !terminalSheet.__bqPaperFitted) fitPaper(terminalSheet, terminalScroller);
       fitGroups(measurements);
       measurements.forEach((entry) => {
         const { sheet, scroller, allowInner } = entry;
+        const fitted = sheet.__bqPaperFitted;
+        if (fitted) {
+          entry.naturalOverflow = fitted.naturalOverflow;
+          sheet.__bqPaperFitted = null;
+          return;
+        }
         entry.naturalOverflow = allowInner
           ? Math.max(0, scroller.scrollHeight - scroller.clientHeight)
           : 0;
@@ -3892,6 +4036,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         sheet.__bqSceneCard?.read();
         sheet.classList.remove('is-paper-measuring');
       });
+      if (terminalSheet) terminalSheet.__bqPaperFitted = null;
       terminalSheet?.classList.remove('is-paper-measuring');
       measurements.forEach(({ readingSpacer }) => {
         if (readingSpacer) readingSpacer.style.removeProperty('display');
@@ -4046,7 +4191,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          deck has its final paper heights (the scene cards above it included),
          or the card unpins early and the gallery's origin goes stale. */
       if (root.id === 'portfolio') window.__bqSyncWorkPin?.();
-    };
+    }
 
     const queueMeasure = () => {
       if (window.__bqViewportLayout?.defer(queueMeasure)) return;
@@ -4054,13 +4199,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     };
 
     window.addEventListener('scroll', queue, { passive: true });
-    if (window.__bqViewportLayout) window.__bqViewportLayout.subscribe(queueMeasure);
+    if (window.__bqViewportLayout) window.__bqViewportLayout.subscribe(measureNext);
     else {
-      window.addEventListener('resize', queueMeasure, { passive: true });
-      window.visualViewport?.addEventListener('resize', queueMeasure, { passive: true });
+      window.addEventListener('resize', measureNext, { passive: true });
+      window.visualViewport?.addEventListener('resize', measureNext, { passive: true });
     }
-    window.addEventListener('orientationchange', queueMeasure, { passive: true });
-    window.addEventListener('pageshow', queueMeasure);
+    window.addEventListener('orientationchange', measureNext, { passive: true });
+    window.addEventListener('pageshow', (event) => {
+      if (event?.persisted) measureNext();
+      else queueMeasure();
+    });
     window.addEventListener('load', queueMeasure, { once: true });
     window.addEventListener('bq:css-ready', queueMeasure);
     window.addEventListener('bq:shell-fonts-ready', queueMeasure);
@@ -4069,10 +4217,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     reduced.addEventListener?.('change', queue);
     document.addEventListener('bq:route', () => {
       suppressNextPreserve = true;
-      queueMeasure();
+      measureNext();
     });
-    document.addEventListener('bq:language', queueMeasure);
-    document.addEventListener('bq:menu-closed', queueMeasure);
+    document.addEventListener('bq:language', measureNext);
+    document.addEventListener('bq:menu-closed', measureNext);
 
     const resizeObserver = typeof ResizeObserver === 'function'
       ? new ResizeObserver(queueMeasure)
