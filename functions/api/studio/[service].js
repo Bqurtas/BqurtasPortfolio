@@ -111,7 +111,7 @@ function validPayload(service, body) {
 
   if (service === 'set-token') {
     return typeof body.new_token === 'string'
-      && body.new_token.trim().length >= 4
+      && body.new_token.trim().length >= 12
       && body.new_token.trim().length <= 256;
   }
 

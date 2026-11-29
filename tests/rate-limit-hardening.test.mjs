@@ -168,3 +168,13 @@ test('the public chat stops calling the model once the shared daily budget is sp
   assert.equal(response.status, 503);
   assert.equal(calls, 0);
 });
+
+test('a rotated editor password must be at least twelve characters', async () => {
+  const { rotateEditToken } = await import('../functions/api/_session.js');
+  const writes = [];
+  const DB = { prepare(sql) { return { bind(...v) { writes.push([sql, v]); return this; }, async run() { return { meta: { changes: 1 } }; } }; } };
+  const env = { DB, SESSION_SECRET: SECRET };
+  assert.equal(await rotateEditToken(env, 'short-pass1'), false);
+  assert.equal(writes.length, 0, 'nothing is stored for a short password');
+  assert.equal(await rotateEditToken(env, 'a-long-enough-pass'), true);
+});

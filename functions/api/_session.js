@@ -204,7 +204,8 @@ export async function editorAuthorization(request, env) {
 export async function rotateEditToken(env, replacement) {
   if (!env || !env.DB || !sessionConfigured(env)) return false;
   const token = String(replacement || '');
-  if (token.length < 4 || token.length > 256) return false;
+  // The editor password is the last factor behind a session: never a short guessable word.
+  if (token.length < 12 || token.length > 256) return false;
   try {
     await ensureEditTokenStore(env.DB);
     const digest = await keyedDigest(signingSecret(env), `studio-edit-token|${token}`);
