@@ -4343,6 +4343,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let pendingAppendOffset = null;
     let paintedY = null, paintedHeadY = null;
     let headTitle = null, paintedTitleOpacity = null;
+    let paintedPinned = null;
     let paintedEntryClip = null;
     let contentScale = 1;
     let trackOrigin = 0;
@@ -4591,6 +4592,14 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         }
       }
       applyCovered(cardTop, g);
+      /* Pinned, the gallery covers every card before it. Those cards have moved up behind it
+         and showed through the gap above its top edge (owner: "an extra screen behind"), so
+         they rest hidden while it is pinned and come back the moment it leaves the pin. */
+      const pinned = local >= 0;
+      if (pinned !== paintedPinned) {
+        track.parentElement?.classList.toggle('bq-gallery-pinned', pinned);
+        paintedPinned = pinned;
+      }
       rememberReading(local);
     };
     const onScroll = () => {

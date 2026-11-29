@@ -238,3 +238,10 @@
   }
 }
 
+/* ── while the gallery is pinned it covers every card before it; those cards rest hidden so
+   nothing of them shows in the gap above its top edge (main.js: .bq-gallery-pinned) ── */
+html body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.bq-gallery-pinned > :is(.paper-sheet:not(.work), .paper-reading-track) {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
