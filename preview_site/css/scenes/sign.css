@@ -171,3 +171,15 @@
     font-size: 10px !important;
   }
 }
+
+/* A wide window (owner, 2026-11-30: "balanced"): the card has no second column, so its words
+   and the pad stand as one column in the middle of the paper, the title over the pad's own
+   left edge, instead of hugging the start side with the end half of the card empty. */
+@media (min-width: 821px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact#contact > #signLetter#signLetter#signLetter > .paper-scroll > :is(.sx-head, .sx-sign-stage) {
+    inline-size: 100% !important;
+    max-inline-size: 880px !important;
+    margin-inline: auto !important;
+    align-self: center !important;
+  }
+}
