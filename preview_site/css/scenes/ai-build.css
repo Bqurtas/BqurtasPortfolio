@@ -31,7 +31,7 @@
   --sx-ai-soft: color-mix(in srgb, var(--bq-paper-sheet) 60%, var(--ink));
   --sx-ai-head: color-mix(in srgb, var(--bq-paper-sheet) 95%, var(--ink));
   --sx-ai-hi: var(--bq-paper-sheet);
-  --sx-ai-label: color-mix(in srgb, var(--ink) 52%, transparent);
+  --sx-ai-label: color-mix(in srgb, var(--ink) 60%, transparent);
   --sx-ai-tools-w: 44px;
   --sx-ai-panel-w: clamp(170px, 22%, 250px);
   --sx-ai-bar-h: 30px;
@@ -197,7 +197,7 @@
   line-height: 1.4 !important;
   letter-spacing: .26em !important;
   text-transform: uppercase !important;
-  color: color-mix(in srgb, var(--ink) 58%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* mono labels: the step caption (under the name) and the scroll cue (at the foot) */

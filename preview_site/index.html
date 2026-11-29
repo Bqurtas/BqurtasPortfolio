@@ -12,7 +12,7 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=7cb9ae62e5ae" />
   <link rel="preload" as="style" href="css/fonts.css?v=6bd89c103953" />
   <link rel="preload" as="style" href="css/experience.min.css?v=2b103bf37f04" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=a451e5b33446" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=4fc9d443bda2" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
@@ -1000,13 +1000,13 @@
   <link rel="stylesheet" href="css/fonts.css?v=6bd89c103953">
   <link rel="stylesheet" href="css/experience.min.css?v=2b103bf37f04">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=a451e5b33446">
+  <link rel="stylesheet" href="css/polish.min.css?v=4fc9d443bda2">
   <link rel="stylesheet" href="css/recent-work.min.css?v=814eb3293248">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=58401fe50a17">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=dcd43e9035e4">
+  <link rel="stylesheet" href="css/scenes.min.css?v=39aea7c881b8">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -1321,7 +1321,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=7e1801d1d1e9">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=d99a66f80236">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -3325,7 +3325,7 @@
   </section>
 
   <!-- ===== SECRET STUDIO DASHBOARD ===== -->
-  <div class="dash" id="dash" aria-hidden="true">
+  <div class="dash" id="dash" aria-hidden="true" inert>
     <div class="dash-panel" role="dialog" aria-label="Studio dashboard">
       <!-- Login gate -->
       <div class="dash-gate" id="dashGate">
@@ -3409,7 +3409,7 @@
   </div>
 
   <!-- ===== BLOG POST READER ===== -->
-  <div class="reader" id="reader" aria-hidden="true">
+  <div class="reader" id="reader" aria-hidden="true" inert>
     <article class="reader-panel" role="article">
       <div class="reader-bar">
         <button class="reader-back" id="readerBack" aria-label="Back" data-i18n-aria="rd.back"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="rd.back">Back</span></button>
@@ -3564,7 +3564,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=351050985d70';
+        s.src = 'js/enhance.v420.min.js?v=2193e16655f6';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3730,7 +3730,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=de80e1b83be3', { updateViaCache: 'none' })
+            .register('/sw.js?v=577ac16af75b', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

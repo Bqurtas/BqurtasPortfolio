@@ -163,7 +163,7 @@
   font-weight: 500 !important;
   line-height: 1.4 !important;
   letter-spacing: .16em !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 :root[data-scenes] #design#design#design #signoff .sg-what {
   display: block !important;
@@ -192,10 +192,10 @@
   border-radius: 2px !important;
 }
 :root[data-scenes] #design#design#design #signoff .sg-step.is-ahead {
-  color: color-mix(in srgb, var(--ink) 30%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 :root[data-scenes] #design#design#design #signoff .sg-step.is-ahead .sg-year {
-  color: color-mix(in srgb, var(--ink) 26%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* Phones: the rail stands beside the four labels, top to bottom: the line runs from the

@@ -100,7 +100,7 @@
   color: var(--ink) !important;
   transform-origin: 50% 100%;
   transform: translateX(-50%) scale(.243);
-  opacity: .34;
+  opacity: .48;
   visibility: hidden;
 }
 
@@ -125,7 +125,7 @@
 
 :root[data-scenes] #design#design#design#design #years .sx-yr-stage:not(.is-live) .sx-yr-y:nth-child(11) {
   left: calc(50% - 2 * var(--sx-yr-step));
-  opacity: .3;
+  opacity: .48;
   visibility: visible;
 }
 
@@ -186,7 +186,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   transform: translateX(calc(1px - 100%));
 }
 
@@ -257,7 +257,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   opacity: 0;
 }
 
@@ -349,7 +349,7 @@
   text-transform: uppercase !important;
   direction: ltr !important;
   text-align: left !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #design#design#design#design #years .sx-yr-k time {
@@ -483,7 +483,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #design#design#design#design #years .sx-yr-idle-y {
@@ -539,7 +539,7 @@
   font-weight: 500 !important;
   line-height: 1 !important;
   letter-spacing: .12em !important;
-  color: color-mix(in srgb, var(--ink) 40%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   background: transparent !important;
 }
 

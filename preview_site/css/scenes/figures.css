@@ -170,7 +170,7 @@
   line-height: 1.25 !important;
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 :root[data-scenes] #design#design#design#design #figures .fg-idx {
   color: inherit !important;

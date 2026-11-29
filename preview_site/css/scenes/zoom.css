@@ -104,7 +104,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #gateway .sx-zoom-count,

@@ -110,7 +110,7 @@
   font-weight: 500 !important;
   line-height: 1 !important;
   letter-spacing: .16em !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   direction: ltr !important;
 }
 
@@ -337,7 +337,7 @@
   line-height: 1.5 !important;
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #design#design#design#design #index .sx-pl-sum > span:not(.sx-pl-total) {

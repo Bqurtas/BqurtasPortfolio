@@ -273,7 +273,7 @@
     card.innerHTML = `
       <div class="rail-card-body">
         <span class="mono rail-card-tag" id="rcTag"></span>
-        <h4 class="rail-card-title" id="rcTitle"></h4>
+        <h4 class="rail-card-title" id="rcTitle" role="presentation"></h4>
         <p class="rail-card-desc" id="rcDesc"></p>
       </div>
       <i class="fa-solid rail-card-icon" id="rcIcon" aria-hidden="true"></i>`;
@@ -1395,6 +1395,7 @@
       const setup = $('#dashSetup'); if (setup) setup.hidden = true;
       $('#dashLoginForm').hidden = false;
       dash.classList.add('is-open');
+      dash.inert = false;
       dash.setAttribute('aria-hidden', 'false');
       hint.setAttribute('role', 'status');
       localizeChrome();
@@ -1435,6 +1436,7 @@
       const key = $('#dashKey'); if (key) key.value = '';
       dash.classList.remove('is-open');
       dash.setAttribute('aria-hidden', 'true');
+      dash.inert = true;
     };
 
     /* triggers: URL hash #studio, or Ctrl/Cmd+Shift+B, or 5 quick clicks on rail logo */
@@ -3584,7 +3586,7 @@
       if (rd.cName && !rd.cName.value) { const pn = profile().name; if (pn) rd.cName.value = pn; }   // prefill from the saved profile
       loadEngagement(p);
       renderMore(p);
-      reader.classList.add('is-open'); reader.setAttribute('aria-hidden', 'false');
+      reader.inert = false; reader.classList.add('is-open'); reader.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       if (rd.scroll && !hydratingArticle) rd.scroll.scrollTop = 0;
       if (rd.top) rd.top.classList.remove('is-shown');
@@ -3609,7 +3611,7 @@
     const closeReaderDom = () => {
       pendingSlug = null;
       delete reader.dataset.serverPost;
-      reader.classList.remove('is-open'); reader.setAttribute('aria-hidden', 'true'); document.body.style.overflow = '';
+      reader.classList.remove('is-open'); reader.setAttribute('aria-hidden', 'true'); reader.inert = true; document.body.style.overflow = '';
     };
     const closeReader = () => {   // the × exits straight to the blog list
       closeReaderDom();

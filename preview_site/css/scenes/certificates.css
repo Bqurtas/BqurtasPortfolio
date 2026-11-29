@@ -81,7 +81,7 @@
   line-height: 1.35 !important;
   letter-spacing: .14em !important;
   text-transform: uppercase !important;
-  color: color-mix(in srgb, var(--ink) 58%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes][dir="rtl"] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-label {

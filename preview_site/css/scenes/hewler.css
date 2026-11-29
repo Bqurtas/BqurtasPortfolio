@@ -62,7 +62,7 @@
   letter-spacing: .18em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* Sorani and Arabic read from the right: the word and its coordinates start there */

@@ -55,6 +55,7 @@ export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '',
     classes.add('is-open');
     el.setAttribute('class', [...classes].join(' '));
     el.setAttribute('aria-hidden', 'false');
+    el.removeAttribute('inert');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'rdTitle');

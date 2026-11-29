@@ -60,7 +60,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-sep :is(b, span) {
@@ -194,7 +194,7 @@
   font-weight: 500 !important;
   line-height: 14px !important;
   letter-spacing: .16em !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* the name: the discipline's own link */
