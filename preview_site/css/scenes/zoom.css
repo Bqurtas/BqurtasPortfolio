@@ -66,9 +66,12 @@
   cursor: pointer !important;
 }
 
+/* Live, the canvas paints the works and these images are invisible stand-ins. They keep
+   the rest state's object-fit: stretched to the link's box (fill) an unseen picture still
+   counted as "an image shown at the wrong aspect ratio" in Lighthouse's Best Practices. */
 :root[data-scenes] #portfolio#portfolio#portfolio #gateway .sx-zoom-stage.is-live .sx-zoom-link > img {
   opacity: 0 !important;
-  object-fit: fill !important;
+  object-fit: contain !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #gateway .sx-zoom-link:focus-visible {
