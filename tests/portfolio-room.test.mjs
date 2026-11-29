@@ -88,24 +88,27 @@ test('/portfolio is only a way into /design', async () => {
   }
 });
 
-test('the head script routes /design to the Design Room before style calculation, and never starts an opening', () => {
+test('the head script routes /design to the Design Room before style calculation; only the homepage starts the opening', () => {
   const script = html.match(/<script>\s*\(function \(\) \{\s*var root = document\.documentElement;\s*var langs[\s\S]*?<\/script>/)[0]
     .replace(/^<script>|<\/script>$/g, '');
-  const run = (pathname) => {
+  const run = (pathname, { splashOff = false, reduced = false } = {}) => {
     const classes = new Set();
     const root = { dataset: {}, style: {}, hasAttribute: (name) => name === 'data-film', classList: { add: (...names) => names.forEach((name) => classes.add(name)), toggle() {} } };
     vm.runInNewContext(script, {
       document: { documentElement: root, querySelector: () => null },
       location: { pathname }, history: { replaceState() {} },
-      localStorage: { removeItem() {}, getItem: () => null }, sessionStorage: { getItem: () => null },
-      window: { matchMedia: () => ({ matches: false, addEventListener() {} }) },
+      localStorage: { removeItem() {}, getItem: (key) => (splashOff && key === 'bq_splash' ? 'off' : null) }, sessionStorage: { getItem: () => null },
+      window: { matchMedia: (query) => ({ matches: reduced && /prefers-reduced-motion/.test(query), addEventListener() {} }) },
     });
     return { room: root.dataset.room, initial: root.dataset.initialRoute, lang: root.dataset.lang, splash: classes.has('film-splashing'), direct: classes.has('bq-direct-route') };
   };
   assert.deepEqual(run('/design'), { room: 'portfolio', initial: 'portfolio', lang: 'en', splash: false, direct: true });
   assert.deepEqual(run('/ku/design/logo'), { room: 'portfolio', initial: 'portfolio', lang: 'ku', splash: false, direct: true });
-  assert.deepEqual(run('/'), { room: 'design', initial: 'home', lang: 'en', splash: false, direct: false });
+  assert.deepEqual(run('/'), { room: 'design', initial: 'home', lang: 'en', splash: true, direct: false });
+  assert.deepEqual(run('/ku'), { room: 'design', initial: 'home', lang: 'ku', splash: true, direct: false });
   assert.deepEqual(run('/ar/bio'), { room: 'bio', initial: 'bio', lang: 'ar', splash: false, direct: true });
+  assert.equal(run('/', { splashOff: true }).splash, false, 'the dashboard can switch the opening off');
+  assert.equal(run('/', { reduced: true }).splash, false, 'never with reduced motion');
 });
 
 test('the router maps /design to the Design Room and writes its addresses back', () => {

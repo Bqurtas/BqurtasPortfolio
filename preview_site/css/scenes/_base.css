@@ -158,6 +158,17 @@ html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, 
   margin-inline: 0 !important;
 }
 
+/* A bleed layer is the whole paper, edge to edge, on any screen. The same legacy rule caps
+   every direct child of a fitted paper (1160 px in the Design Room, 1280 px at home), so on
+   any window wider than that the Design Room's zoom was cut along its right side: the works
+   it flies through never filled their card. */
+html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .paper-sheet[data-scene] > .paper-scroll > .sx-bleed {
+  max-width: none !important;
+  max-inline-size: none !important;
+  min-inline-size: 0 !important;
+  margin-inline: 0 !important;
+}
+
 /* A room hero's line sits on the ink field under the cut: an accent inside it keeps the line's
    own colour (the Design Room's "printed" would otherwise be ink on ink). */
 html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .room-hero .room-hero-sub em {

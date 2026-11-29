@@ -1218,12 +1218,178 @@
     }
   };
 
-  /* There is no opening any more: the homepage opens straight on its first card, so
-     nothing here waits for one. (A page without the old hero has nothing to start.) */
+  /* The opening (part: splash, below) lifts itself and nothing here waits for it: the
+     home opens on its first card, and a page without the old hero has nothing to start. */
   beginHero();
   buildArchive();
   buildFolio();
   nameOutro();
+})();
+
+/* ═════ part: splash ═════ */
+/* film part — 0. THE OPENING (#filmSplash, html.film-splashing)
+   The handwritten name alone, on the theme's own paper; then the window opens on the brand's
+   cut and the home's first card is behind it (owner, 2026-11-29: the opening belongs here,
+   with his own handwritten logo).
+   It starts on sight: the clip and its write map load while the page is still behind the
+   startup gate, out of sight or prerendering, and the first stroke lands on the first frame
+   a visitor can see (owner, 2026-11-23: on phones it ran mostly unseen and felt like nothing).
+   The name is always written — by the brand's clip, or, where the clip cannot play, by the
+   same strokes from assets/film/logo-draw.bin — never a finished still wiped in. */
+(() => {
+  'use strict';
+  const F = window.__bqFilm;
+  if (!F) return;
+  const { doc, root, raf2 } = F;
+  const el = doc.getElementById('filmSplash');
+  if (!el || !root.classList.contains('film-splashing')) {
+    root.classList.remove('film-splashing');
+    if (el) el.remove();
+    return;
+  }
+  /* On a very slow network this script can arrive after the CSS failsafe has already
+     hidden a visible opening: retire it at once, rather than bring it back over a page
+     the visitor is already reading. (Behind the startup gate the body itself is hidden,
+     so only a lifted gate can mean the failsafe.) */
+  if (!root.classList.contains('bq-css-pending') && doc.visibilityState === 'visible'
+      && typeof getComputedStyle === 'function' && getComputedStyle(el).visibility === 'hidden') {
+    root.classList.remove('film-splashing');
+    el.remove();
+    return;
+  }
+  window.__bqFilmSplash = true;
+
+  /* The clip writes 0.1–3.0 s. Large screens play it at 2×; phones a little slower and with
+     a longer rest on the finished name, so a small screen sees it being written. */
+  const phone = typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
+  const RATE = phone ? 1.5 : 2, WRITTEN = 3, HOLD = phone ? 0.55 : 0.15;
+
+  /* The shutters part on the brand's cut (--film-cut in css/film.css): the home's first
+     card has no cut of its own to read, so there is no line to measure here. */
+  let opened = false, started = false, finished = false, cap = 0, writer = '';
+  const onKey = (e) => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') open(); };
+  const onHidden = () => { if (doc.hidden && started && !opened) open(); };
+  const open = () => {
+    if (opened) return;
+    opened = true;
+    writer = '';
+    clearTimeout(cap);
+    el.classList.add('is-open');
+    removeEventListener('keydown', onKey);
+    doc.removeEventListener('visibilitychange', onHidden);
+    setTimeout(() => { root.classList.remove('film-splashing'); el.remove(); }, 760);
+  };
+  /* the name is whole: rest on it a moment, then open */
+  const written = () => {
+    if (finished || opened) return;
+    finished = true;
+    setTimeout(open, HOLD * 1000);
+  };
+
+  const holder = el.querySelector('.film-splash-name');
+  if (!holder) { open(); return; }
+  const W = 900, H = 200;
+  const canvas = doc.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  /* The clip is white on Ink #141414. Each frame is keyed: its brightness becomes the
+     alpha of the theme's own ink, so the name sits on the shutters with no box around
+     it and needs no blend mode (unreliable on video in Safari). The tone is read on
+     every frame, so it always follows the shutters. */
+  const scratch = doc.createElement('canvas');
+  scratch.width = W; scratch.height = H;
+  const sx = scratch.getContext('2d', { willReadFrequently: true });
+  const tone = () => (root.dataset.theme === 'dark' ? 243 : 22);   // the site's own white (#f3f3f3) and black (#161616)
+  const paint = (src) => {
+    try {
+      sx.drawImage(src, 0, 0, W, H);
+      ctx.putImageData(F.keyFrame(sx.getImageData(0, 0, W, H), tone()), 0, 0);
+    } catch (e) { /* the frame is not decoded yet */ }
+  };
+  const v = doc.createElement('video');
+  v.muted = true; v.playsInline = true; v.preload = 'auto';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+  v.disablePictureInPicture = true;
+  holder.append(canvas, v);
+  /* both writers load now, behind the gate; nothing plays and no clock runs yet */
+  v.src = holder.dataset.src || '';
+  try { v.load(); } catch (e) { /* the clip will be loaded by play() */ }
+  const map = F.loadDrawMap(holder.dataset.draw);
+  map.catch(() => {});
+
+  /* writer 1: the clip, keyed frame by frame where the browser can tell (requestVideoFrameCallback) */
+  let frame = 0, chain = false;
+  const clipTime = (meta) => (meta && typeof meta.mediaTime === 'number' ? meta.mediaTime : v.currentTime);
+  const draw = (now, meta) => {
+    if (writer !== 'clip') { chain = false; return; }
+    paint(v);
+    if (clipTime(meta) >= WRITTEN || v.ended) { chain = false; written(); return; }
+    if (v.paused) { chain = false; return; }
+    if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(draw);
+    else frame = requestAnimationFrame(draw);
+  };
+  v.addEventListener('playing', () => { if (writer !== 'clip' || chain) return; chain = true; cancelAnimationFrame(frame); draw(); });
+  v.addEventListener('ended', () => { if (writer === 'clip') { paint(v); written(); } });
+
+  /* writer 2: the same strokes from the map, continuing from the clip's own time */
+  const byMap = (from) => {
+    if (opened || writer === 'map') return;
+    writer = 'map';
+    try { v.pause(); } catch (e) { /* already stopped */ }
+    cancelAnimationFrame(frame);
+    map.then((data) => {
+      if (opened || writer !== 'map') return;
+      const write = F.namePainter(data, ctx);
+      const begin = performance.now() - (from / RATE) * 1000;
+      const step = () => {
+        if (opened || writer !== 'map') return;
+        const c = (performance.now() - begin) / 1000 * RATE;
+        write(Math.min(1, c / WRITTEN), tone());
+        if (c >= WRITTEN) { written(); return; }
+        requestAnimationFrame(step);
+      };
+      step();
+    }, () => { if (writer === 'map') open(); });   // neither writer can run: open at once, with no name
+  };
+
+  /* the clock starts on sight: the gate has lifted, the page is visible and not prerendering */
+  const shown = () => !root.classList.contains('bq-css-pending')
+    && doc.visibilityState === 'visible' && !doc.prerendering;
+  const start = () => {
+    if (started || opened || !shown()) return;
+    started = true;
+    writer = 'clip';
+    v.defaultPlaybackRate = RATE;
+    v.playbackRate = RATE;
+    try { v.currentTime = 0; } catch (e) { /* not seekable yet */ }
+    const p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(() => byMap(0));
+    /* The clip must be writing 600 ms after sight and keep moving. If it stalls, the map
+       writes on from the clip's own time, so the window never opens on half a name. */
+    let lastT = -1;
+    const watch = () => {
+      if (writer !== 'clip' || opened || finished) return;
+      const t = v.currentTime || 0;
+      /* the first look keeps the old readiness test: a clip still buffering hands over at once */
+      if (v.paused || t < 0.02 || t <= lastT || (lastT < 0 && v.readyState < 3)) { byMap(Math.min(WRITTEN, t)); return; }
+      lastT = t;
+      setTimeout(watch, 300);
+    };
+    setTimeout(watch, 600);
+    cap = setTimeout(open, (WRITTEN / RATE + HOLD + 1.6) * 1000);   // never longer than a written name
+    el.addEventListener('pointerdown', open, { once: true });
+    addEventListener('keydown', onKey);
+    doc.addEventListener('visibilitychange', onHidden);
+  };
+  const onSight = () => {
+    if (started || !shown()) return;
+    el.classList.add('is-seen');            // the CSS failsafe counts again from this frame (film.css)
+    raf2(start);
+  };
+  addEventListener('bq:css-ready', onSight);
+  doc.addEventListener('visibilitychange', onSight);
+  doc.addEventListener('prerenderingchange', onSight);
+  onSight();
 })();
 
 /* ═════ part: evidence ═════ */

@@ -276,8 +276,34 @@
   inset-inline: calc(var(--sx-gap) * -1) 0 !important;
 }
 
+/* Beside one column the name has half the stage, so it takes two lines: its accent turns
+   onto the second ("Social / media", "Couvertures / de livres") and the type follows the
+   width it really has. On one line every longer name ended in an ellipsis. */
+:root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-mid {
+  container-type: inline-size !important;
+}
+
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--w {
-  font-size: clamp(22px, 7vw, 30px) !important;
+  block-size: 2.4em !important;
+  font-size: clamp(19px, 16cqi, 30px) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-name {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  block-size: 2.4em !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-name em {
+  display: block !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-name {
+  block-size: 2.9268em !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one :is(.sx-split-above, .sx-split-below) {

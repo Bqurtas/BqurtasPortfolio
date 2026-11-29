@@ -688,8 +688,16 @@
         var appleBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
         if (appleBar) appleBar.setAttribute('content', theme === 'dark' ? 'black-translucent' : 'default');
       } catch (e) {}
-      /* No opening: the homepage opens straight on its first card, From pencil to
-         Illustrator, and html.film-splashing is never set. */
+      try {
+        /* The opening: his name written by hand, alone, then the page opens like a
+           window on its first card. With every load of the homepage, never with
+           reduced motion, and never when the dashboard has switched it off. */
+        if (root.hasAttribute('data-film') && !route
+            && localStorage.getItem('bq_splash') !== 'off'
+            && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          root.classList.add('film-splashing');
+        }
+      } catch (e) {}
       try {
         var compactMq = window.matchMedia('(max-width: 1024px)');
         var syncCompact = function () {
@@ -981,10 +989,10 @@
   <link rel="stylesheet" href="css/polish.min.css?v=a451e5b33446">
   <link rel="stylesheet" href="css/recent-work.min.css?v=814eb3293248">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=99b3b461e4dc">
+  <link rel="stylesheet" href="css/film.min.css?v=454ff8d54085">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=15aa9fb2880f">
+  <link rel="stylesheet" href="css/scenes.min.css?v=5225843e3adf">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -994,6 +1002,13 @@
 <body>
 
   <a class="skip-link" href="#top" data-skip-link data-i18n="a11y.skip">Skip to content</a>
+
+  <!-- The opening (css/film.css, js/film.js): his name written by hand, alone; then the
+       page opens like a window. Shown only while html.film-splashing. -->
+  <div class="film-splash" id="filmSplash" aria-hidden="true">
+    <b></b><b></b>
+    <span class="film-splash-name" data-src="assets/film/logo-write.mp4?v=d04c2b1266c2" data-draw="assets/film/logo-draw.bin?v=cd97c5522e50"></span>
+  </div>
 
   <!-- Grain overlay -->
   <div class="grain" aria-hidden="true"></div>
@@ -3496,10 +3511,10 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=94f044a667de"></script>
+  <script defer src="js/main.v420.min.js?v=b321dec393a0"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=e90eb8436782"></script>
+  <script defer src="js/film.min.js?v=0d525f250e76"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3685,7 +3700,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=6b5c8957bcf2', { updateViaCache: 'none' })
+            .register('/sw.js?v=23f77fa1c3a4', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

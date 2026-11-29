@@ -3,12 +3,13 @@
    top, not at the side — visible, clear, neat, balanced and beautiful.
    main.js keeps the head in flow everywhere (.work-head-flow): the room's heading on top,
    the tabs under it; on scroll the heading slides away and the tabs stay pinned while
-   the gallery passes UNDER them, on the sheet's own paper, so every name stays legible.
+   the gallery passes UNDER them. There is no band behind them: the buttons are glass, and
+   their names step back while the work passes beneath (film.css, .film-work-under).
    · laptops: one row of twelve, a disc with its name under it; the discs are evenly
      spaced and the first and last sit flush with the gallery's edges.
    · tablets: two rows of six with their names; phones: two rows of six discs (the names
      stay off there, as approved on 2026-11-21).
-   · flat: tinted discs, the open one in ink, no ring and no shadow.
+   · glass: see-through paper discs with a soft blur, the open one in ink, no ring and no shadow.
    · film.css reaches five ids on these elements; these rules use six. */
 
 /* ── every width ── */
@@ -22,15 +23,26 @@
 }
 :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
   --pf-cols: 6;
-  --pf-disc-fill: color-mix(in srgb, var(--ink) 7%, var(--bq-paper-sheet, #f3f3f3));
-  --pf-disc-hover: color-mix(in srgb, var(--ink) 13%, var(--bq-paper-sheet, #f3f3f3));
+  /* glass: milky see-through paper with a faint ink tint, so a button reads as a round disc
+     on the bare paper and as frosted glass over the work passing under it */
+  --pf-disc-fill: linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)), color-mix(in srgb, var(--bq-paper-sheet, #f3f3f3) 48%, transparent);
+  --pf-disc-hover: linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent), color-mix(in srgb, var(--ink) 12%, transparent)), color-mix(in srgb, var(--bq-paper-sheet, #f3f3f3) 64%, transparent);
   --pf-label-ink: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet, #f3f3f3));
   bottom: auto !important;
   width: 100% !important;
   align-items: stretch !important;
   padding-left: var(--pf-pad) !important;
   padding-right: var(--pf-pad) !important;
-  background: var(--bq-paper-sheet, #f3f3f3) !important;
+  /* no band behind the tabs (owner, 2026-11-29: "remove the background behind the tabs, let
+     them be simple, transparent and glass, as they were"): the work passes under the buttons
+     themselves, and only the buttons take the pointer */
+  background: transparent !important;
+  pointer-events: none !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head :is(.tabs-wrap, .tabs) {
+  pointer-events: none !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab {
   pointer-events: auto !important;
 }
 
@@ -55,6 +67,8 @@
 /* the disc: a flat tint of ink on the paper; the open tab is ink with a paper icon */
 :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab > i {
   background: var(--pf-disc-fill) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
+  backdrop-filter: blur(12px) saturate(1.4) !important;
   box-shadow: none !important;
   color: var(--ink) !important;
 }
@@ -76,13 +90,12 @@
   outline-offset: 3px !important;
 }
 
-/* the names: legible grey on paper, ink when pointed at or open. They no longer step back
-   while the gallery scrolls (film.css), because the work now passes under the paper. */
+/* the names: legible grey on paper, ink when pointed at or open. They step back while the
+   work passes under the buttons (film.css, .film-work-under) and return at the top. */
 :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
 :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label {
-  opacity: 1 !important;
   color: var(--pf-label-ink) !important;
-  transition: color .25s ease !important;
+  transition: color .25s ease, opacity .25s ease !important;
 }
 :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover .tab-label {
   color: var(--ink) !important;
@@ -99,15 +112,19 @@
   }
   :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head {
     --pf-cols: 12;
-    --wk-disc: clamp(42px, 3.15vw, 54px);
-    --wk-icon: clamp(15px, 1.1vw, 19px);
-    --wk-label: clamp(10.5px, .78vw, 12.5px);
-    gap: clamp(12px, 1.3vw, 22px) !important;
-    padding: clamp(22px, 2.3vw, 36px) var(--pf-pad) 16px !important;
+    /* --pf-grow (main.js, the gallery's own measure) is the factor every other card's content
+       grows by above a 1440 x 900 window. The gallery is not a fitted paper, so its heading,
+       discs and names take the factor here: on a large screen they were the one small thing
+       in a room of large cards. 1 on any window up to 1440 x 900. */
+    --wk-disc: calc(clamp(42px, 3.15vw, 54px) * var(--pf-grow, 1));
+    --wk-icon: calc(clamp(15px, 1.1vw, 19px) * var(--pf-grow, 1));
+    --wk-label: calc(clamp(10.5px, .78vw, 12.5px) * var(--pf-grow, 1));
+    gap: calc(clamp(12px, 1.3vw, 22px) * var(--pf-grow, 1)) !important;
+    padding: calc(clamp(22px, 2.3vw, 36px) * var(--pf-grow, 1)) var(--pf-pad) calc(16px * var(--pf-grow, 1)) !important;
   }
   /* the heading reads on one line above the row when there is room */
   :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head > .section-head .section-title {
-    font-size: clamp(36px, 4.4vw, 56px) !important;
+    font-size: calc(clamp(36px, 4.4vw, 56px) * var(--pf-grow, 1)) !important;
     line-height: 1.06 !important;
     max-width: none !important;
     margin: 4px 0 0 !important;
@@ -116,7 +133,14 @@
     padding-top: 10px !important;
   }
   :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab {
-    gap: 9px !important;
+    gap: calc(9px * var(--pf-grow, 1)) !important;
+  }
+  /* the room's eyebrow and the "All Work" line under the tabs follow the same factor */
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head > .section-head .section-num {
+    zoom: var(--pf-grow, 1);
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-vp > .work-reel > .tab-header {
+    zoom: var(--pf-grow, 1);
   }
 }
 

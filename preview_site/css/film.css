@@ -2277,6 +2277,69 @@
 /* ── 9. THE FIVE ROOMS — the menu stays the site's own simple curtain (css/experience.css):
    one plain strip with the five room names. The film adds nothing here. ── */
 
+/* ═════ splash ═════ */
+/* ── 0. THE OPENING — his name written by hand, alone, on the theme's own paper
+   (light: ink on Paper; dark: paper on Ink); then the page opens like a window on the
+   brand's cut. Present only while html.film-splashing (set in the head, so the page
+   never flashes first); it removes itself even if the script never runs. ── */
+.film-splash { display: none; }
+:root.film-splashing .film-splash {
+  --fs-bg: #f3f3f3;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+  animation: film-splash-failsafe .01s linear 6.5s forwards;
+}
+:root.film-splashing[data-theme="dark"] .film-splash { --fs-bg: #161616; }
+:root.film-splashing body { overflow: hidden; }
+/* the two shutters meet on the brand's cut, the line every room hero is cut on */
+.film-splash > b {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--fs-bg);
+  transition: transform .68s cubic-bezier(.76, 0, .24, 1);
+  will-change: transform;
+}
+.film-splash > b:nth-child(1) { inset-block: 0 auto; block-size: var(--film-splash-cut, var(--film-cut, 61.8%)); }
+.film-splash > b:nth-child(2) { inset-block: var(--film-splash-cut, var(--film-cut, 61.8%)) 0; }
+.film-splash.is-open > b:nth-child(1) { transform: translateY(-101%); }
+.film-splash.is-open > b:nth-child(2) { transform: translateY(101%); }
+/* the name: the official written clip, keyed frame by frame onto a canvas in the theme's
+   own ink (js/film.js, part splash) — ink on Paper in light, paper on Ink in dark */
+.film-splash-name {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  inline-size: min(74vw, 640px);
+  aspect-ratio: 900 / 200;
+  transform: translate(-50%, -50%);
+  direction: ltr;
+  transition: opacity .28s ease;
+}
+:root[dir="rtl"] .film-splash-name { transform: translate(50%, -50%); }
+/* a large screen keeps the name in proportion to its window */
+@media (min-width: 1600px) and (min-height: 900px) { .film-splash-name { inline-size: min(40vw, 1100px); } }
+/* on phones the name fills the width, so the writing is felt (owner, 2026-11-23) */
+@media (max-width: 760px) { .film-splash-name { inline-size: 92vw; } }
+.film-splash-name > canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+.film-splash-name > video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; pointer-events: none; }
+.film-splash.is-open .film-splash-name { opacity: 0; }
+@keyframes film-splash-failsafe { to { visibility: hidden; pointer-events: none; } }
+/* the failsafe counts again from the first frame the opening can be seen (.is-seen, js/film.js),
+   so an opening that waited in a background tab is never hidden before anyone has seen it.
+   Without the script .is-seen never comes and the 6.5 s above still frees the page. */
+:root.film-splashing .film-splash.is-seen { animation-name: film-splash-failsafe-seen; }
+@keyframes film-splash-failsafe-seen { to { visibility: hidden; pointer-events: none; } }
+@media print { .film-splash { display: none !important; } }
+
 /* ═════ rooms ═════ */
 /* ── 11. THE ROOMS — every room opens on the same sheet and the same cut as the
    homepage: the title on paper, and under the cut an ink field carrying the

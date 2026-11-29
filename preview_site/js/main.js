@@ -4346,6 +4346,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let contentScale = 1;
     let trackOrigin = 0;
     let workReadingState = { active: false };
+    let paintedGrow = null;
     const portfolioEntryClip = (top, pin, height) => Math.max(0, Math.min(height, top - pin));
     const measure = () => {
       readGutter();
@@ -4355,6 +4356,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           track.style.setProperty('--work-track-h', track.dataset.trackHLock);
         }
         return;
+      }
+      /* Above a 1440 x 900 window every fitted paper's content grows with the window
+         (viewportContentScale). The gallery is not a fitted paper, so its heading and
+         tabs take the same factor through one property on the card (portfolio-tabs.css);
+         written before the head is read below, and only when the window changes. */
+      const grow = window.innerWidth >= 1025 ? (Number(window.__bqViewportGrow) || 1) : 1;
+      if (grow !== paintedGrow) {
+        paintedGrow = grow;
+        if (grow === 1) card.style.removeProperty('--pf-grow');
+        else card.style.setProperty('--pf-grow', String(grow));
       }
       cardH = card.clientHeight;
       // Content, route and viewport changes refresh the document origin.
@@ -5162,8 +5173,10 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     let shown = shownNow ? top > 40 : top > 160;
     /* The home's cards are full-screen scenes down to the dock: there the control would sit
        on their works, so it waits for the home's last card (arithmetic on the deck's own
-       anchors, no layout read). */
-    if (shown && (document.body.dataset.room || 'design') === 'design') {
+       anchors, no layout read). The Design Room is built the same way: on its scene cards
+       the control lay on their captions and links ("All posters", "Drag the line", the
+       wall's count), so there it waits for the gallery, the long card it is useful on. */
+    if (shown && ['design', 'portfolio'].includes(document.body.dataset.room || 'design')) {
       const lastStart = Number(progressSheets[progressSheets.length - 1]?.dataset.paperStart);
       if (Number.isFinite(lastStart) && top < lastStart) shown = false;
     }
