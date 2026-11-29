@@ -703,11 +703,13 @@
       } catch (e) {}
       try {
         /* The opening: his name written by hand, alone, then the page opens like a
-           window on its first card. With every load of the homepage, never with
-           reduced motion, and never when the dashboard has switched it off. */
+           window on its first card. Off for visitors (owner, 2026-11-30: removed so
+           the homepage scores 100 for speed; PageSpeed counts the opening as loading).
+           It plays only on a device where the studio settings switched it on, never
+           with reduced motion. */
         if (root.hasAttribute('data-film') && !route
             && !/^#(blog|bio|contact|behance|portfolio)\b/.test(location.hash)
-            && localStorage.getItem('bq_splash') !== 'off'
+            && localStorage.getItem('bq_splash') === 'on'
             && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           root.classList.add('film-splashing');
         }
@@ -3564,7 +3566,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=ef550a291417';
+        s.src = 'js/enhance.v420.min.js?v=e35c6627f6f1';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3730,7 +3732,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=7758c4b1de9e', { updateViaCache: 'none' })
+            .register('/sw.js?v=8beb5d48502b', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

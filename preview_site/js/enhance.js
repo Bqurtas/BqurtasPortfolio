@@ -1948,7 +1948,7 @@
       view.innerHTML = `
         <div class="dash-set">
           <label class="dash-row"><span>${DT('sSplash')}</span>
-            <input type="checkbox" id="setSplash" ${localStorage.getItem('bq_splash') === 'off' ? '' : 'checked'}></label>
+            <input type="checkbox" id="setSplash" ${localStorage.getItem('bq_splash') === 'on' ? 'checked' : ''}></label>
           <label class="dash-row"><span>${DT('sTheme')}</span>
             <select id="setTheme"><option value="light">${DT('sLight')}</option><option value="dark">${DT('sDark')}</option></select></label>
           <button class="dash-btn" id="setReset"><i class="fa-solid fa-rotate"></i> ${DT('sReset')}</button>

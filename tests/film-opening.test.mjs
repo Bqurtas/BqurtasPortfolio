@@ -138,9 +138,9 @@ test('the opening never shows a finished still; its markup, its paper and its pl
   assert.doesNotMatch(splashPart, /beginHero|F\.hero/);
 });
 
-test('light visits never start dark, and the homepage alone starts the opening', () => {
+test('light visits never start dark, and the opening plays only where the studio switched it on', () => {
   assert.match(html, /<meta name="color-scheme" content="light" \/>/);
-  assert.match(html, /if \(root\.hasAttribute\('data-film'\) && !route\s+&& !\/\^#\(blog\|bio\|contact\|behance\|portfolio\)\\b\/\.test\(location\.hash\)\s+&& localStorage\.getItem\('bq_splash'\) !== 'off'\s+&& !window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) \{\s+root\.classList\.add\('film-splashing'\);/);
+  assert.match(html, /if \(root\.hasAttribute\('data-film'\) && !route\s+&& !\/\^#\(blog\|bio\|contact\|behance\|portfolio\)\\b\/\.test\(location\.hash\)\s+&& localStorage\.getItem\('bq_splash'\) === 'on'\s+&& !window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) \{\s+root\.classList\.add\('film-splashing'\);/);
   // the page never waits on film.js: main.js lifts an opening nobody claimed, or one whose failsafe ran out
   assert.match(main, /document\.addEventListener\('DOMContentLoaded', \(\) => \{\s+if \(!window\.__bqFilmSplash\) liftOpening\(\);/);
   assert.match(main, /event\.animationName === 'film-splash-failsafe-seen' \|\| !window\.__bqFilmSplash\) liftOpening\(\)/);
