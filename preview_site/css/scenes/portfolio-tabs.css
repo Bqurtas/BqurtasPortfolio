@@ -245,3 +245,41 @@ html body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio
   opacity: 0 !important;
 }
 
+/* ── computers: the rail is back (owner, 2026-11-29: "the tab buttons back to the side, as before"),
+   made of the same glass buttons as the phone: see-through paper, a soft blur, no ring, no
+   shadow; the open one in ink. Its name shows beside it on hover or keyboard focus. ── */
+@media (min-width: 1025px) {
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab {
+    background: linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent), color-mix(in srgb, var(--ink) 7%, transparent)), color-mix(in srgb, var(--bq-paper-sheet, #f3f3f3) 48%, transparent) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.4) !important;
+    backdrop-filter: blur(12px) saturate(1.4) !important;
+    box-shadow: none !important;
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab:hover {
+    background: linear-gradient(color-mix(in srgb, var(--ink) 12%, transparent), color-mix(in srgb, var(--ink) 12%, transparent)), color-mix(in srgb, var(--bq-paper-sheet, #f3f3f3) 64%, transparent) !important;
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab.is-active {
+    background: var(--ink) !important;
+    color: var(--bq-paper-sheet, #f3f3f3) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-vp {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 64px), transparent calc(100% - 4px));
+    mask-image: linear-gradient(to bottom, transparent 0, #000 20px, #000 calc(100% - 64px), transparent calc(100% - 4px));
+  }
+}
+
+/* the glass blur rests while the page moves (main.js .bq-scrolling); at rest it is as authored */
+html.bq-scrolling body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head :is(.tab, .tab > i) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ── the name of the open tab ("All Work", "Logos" …) reads larger (owner, 2026-11-29) ── */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-title {
+  font-size: clamp(28px, 1.7vw + 15px, 46px) !important;
+  line-height: 1.08 !important;
+}
+

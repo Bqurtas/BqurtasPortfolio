@@ -2775,6 +2775,21 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     });
     watch.observe(html, { attributes: true, attributeFilter: ['class'] });
   };
+  /* The opening is film.js's; it claims it (window.__bqFilmSplash) or lifts it at once.
+     Every deferred script has run, or failed to load or parse, by DOMContentLoaded, so an
+     opening nobody claimed is lifted here; and one whose own failsafe has run out (it was
+     seen, then stalled) is lifted too. Either way the page and its scenes are never held. */
+  const liftOpening = () => {
+    if (!html.classList.contains('film-splashing')) return;
+    html.classList.remove('film-splashing');
+    document.getElementById('filmSplash')?.remove();
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.__bqFilmSplash) liftOpening();
+  }, { once: true });
+  document.getElementById('filmSplash')?.addEventListener('animationend', (event) => {
+    if (event.animationName === 'film-splash-failsafe-seen' || !window.__bqFilmSplash) liftOpening();
+  });
   if (html.classList.contains('bq-css-ready')) afterOpening();
   else window.addEventListener('bq:css-ready', afterOpening, { once: true });
   document.addEventListener('bq:route', (event) => {
@@ -4319,12 +4334,22 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
        the buttons UNDER that heading; the portfolio is its own room now, so its
        tabs belong at the top, not in a side rail). On scroll the heading slides
        away and only the tabs stay pinned (see measure / drive). */
+    /* Computers: the tabs are a rail of glass buttons down the side again (owner,
+       2026-11-29: "bring the tab buttons back to the side, as before") and the heading
+       opens the reel. Tablets and phones keep the heading above two rows of buttons. */
+    const railQuery = window.matchMedia('(max-width: 1024px)');
     const placeChrome = () => {
       const sh = card.querySelector('.section-head');
       if (!headEl || !tabsWrap) return;
-      card.classList.add('work-head-flow');
-      if (sh && (sh.parentElement !== headEl || sh.nextElementSibling !== tabsWrap)) {
-        headEl.insertBefore(sh, tabsWrap);
+      const flow = railQuery.matches;
+      card.classList.toggle('work-head-flow', flow);
+      if (flow) {
+        if (sh && (sh.parentElement !== headEl || sh.nextElementSibling !== tabsWrap)) {
+          headEl.insertBefore(sh, tabsWrap);
+        }
+      } else if (sh && sh.parentElement === headEl) {
+        sh.style.opacity = '';
+        reel.insertBefore(sh, reel.firstChild);
       }
     };
     placeChrome();   /* no layout read: the first paint already has the tabs on top */
@@ -4393,6 +4418,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         card.style.setProperty('--work-head-h', headEl.offsetHeight + 'px');
       } else {
         collapseDist = 0;
+        if (headTitle) { headTitle.el.style.opacity = ''; headTitle = null; paintedTitleOpacity = null; }
+        if (headEl) headEl.style.transform = '';
+        paintedHeadY = null;
         card.style.removeProperty('--work-head-h');
         if (headEl) {
           const headX = (card.clientWidth || 0) * (1 - contentScale) / 2;

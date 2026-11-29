@@ -8,6 +8,7 @@ const site = new URL('../preview_site/', import.meta.url);
 const film = await readFile(new URL('js/film.js', site), 'utf8');
 const css = await readFile(new URL('css/film.css', site), 'utf8');
 const html = await readFile(new URL('index.html', site), 'utf8');
+const main = await readFile(new URL('js/main.js', site), 'utf8');
 const splashPart = film.slice(film.indexOf('/* ═════ part: splash ═════ */'), film.indexOf('/* ═════ part: evidence ═════ */'));
 
 /* A stand-in page for the opening: a class list, events, a clip whose play() we
@@ -139,7 +140,13 @@ test('the opening never shows a finished still; its markup, its paper and its pl
 
 test('light visits never start dark, and the homepage alone starts the opening', () => {
   assert.match(html, /<meta name="color-scheme" content="light" \/>/);
-  assert.match(html, /if \(root\.hasAttribute\('data-film'\) && !route\s+&& localStorage\.getItem\('bq_splash'\) !== 'off'\s+&& !window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) \{\s+root\.classList\.add\('film-splashing'\);/);
+  assert.match(html, /if \(root\.hasAttribute\('data-film'\) && !route\s+&& !\/\^#\(blog\|bio\|contact\|behance\|portfolio\)\\b\/\.test\(location\.hash\)\s+&& localStorage\.getItem\('bq_splash'\) !== 'off'\s+&& !window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches\) \{\s+root\.classList\.add\('film-splashing'\);/);
+  // the page never waits on film.js: main.js lifts an opening nobody claimed, or one whose failsafe ran out
+  assert.match(main, /document\.addEventListener\('DOMContentLoaded', \(\) => \{\s+if \(!window\.__bqFilmSplash\) liftOpening\(\);/);
+  assert.match(main, /event\.animationName === 'film-splash-failsafe-seen' \|\| !window\.__bqFilmSplash\) liftOpening\(\)/);
+  // the name is centred in every language: a physical inset, no right-to-left flip
+  assert.match(css, /\.film-splash-name \{\s+position: absolute;\s+left: 50%;/);
+  assert.doesNotMatch(css, /\[dir="rtl"\] \.film-splash-name/);
   assert.match(css, /:root\.film-splashing body \{ overflow: hidden; \}/);
 });
 

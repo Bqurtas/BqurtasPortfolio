@@ -2281,7 +2281,8 @@
 /* ── 0. THE OPENING — his name written by hand, alone, on the theme's own paper
    (light: ink on Paper; dark: paper on Ink); then the page opens like a window on the
    brand's cut. Present only while html.film-splashing (set in the head, so the page
-   never flashes first); it removes itself even if the script never runs. ── */
+   never flashes first). Its CSS failsafe hides it, and main.js lifts the class itself
+   if film.js never claims the opening. The name is left-to-right in every language. ── */
 .film-splash { display: none; }
 :root.film-splashing .film-splash {
   --fs-bg: #f3f3f3;
@@ -2311,7 +2312,7 @@
    own ink (js/film.js, part splash) — ink on Paper in light, paper on Ink in dark */
 .film-splash-name {
   position: absolute;
-  inset-inline-start: 50%;
+  left: 50%;
   inset-block-start: 50%;
   inline-size: min(74vw, 640px);
   aspect-ratio: 900 / 200;
@@ -2319,7 +2320,6 @@
   direction: ltr;
   transition: opacity .28s ease;
 }
-:root[dir="rtl"] .film-splash-name { transform: translate(50%, -50%); }
 /* a large screen keeps the name in proportion to its window */
 @media (min-width: 1600px) and (min-height: 900px) { .film-splash-name { inline-size: min(40vw, 1100px); } }
 /* on phones the name fills the width, so the writing is felt (owner, 2026-11-23) */
@@ -2335,7 +2335,7 @@
 @keyframes film-splash-failsafe { to { visibility: hidden; pointer-events: none; } }
 /* the failsafe counts again from the first frame the opening can be seen (.is-seen, js/film.js),
    so an opening that waited in a background tab is never hidden before anyone has seen it.
-   Without the script .is-seen never comes and the 6.5 s above still frees the page. */
+   Without the script, main.js lifts the opening at DOMContentLoaded. */
 :root.film-splashing .film-splash.is-seen { animation-name: film-splash-failsafe-seen; }
 @keyframes film-splash-failsafe-seen { to { visibility: hidden; pointer-events: none; } }
 @media print { .film-splash { display: none !important; } }

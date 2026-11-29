@@ -693,6 +693,7 @@
            window on its first card. With every load of the homepage, never with
            reduced motion, and never when the dashboard has switched it off. */
         if (root.hasAttribute('data-film') && !route
+            && !/^#(blog|bio|contact|behance|portfolio)\b/.test(location.hash)
             && localStorage.getItem('bq_splash') !== 'off'
             && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           root.classList.add('film-splashing');
@@ -989,10 +990,10 @@
   <link rel="stylesheet" href="css/polish.min.css?v=a451e5b33446">
   <link rel="stylesheet" href="css/recent-work.min.css?v=814eb3293248">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=454ff8d54085">
+  <link rel="stylesheet" href="css/film.min.css?v=58401fe50a17">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=38a01723b1d9">
+  <link rel="stylesheet" href="css/scenes.min.css?v=6b461cda433a">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -3511,7 +3512,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=3fd964c2bef9"></script>
+  <script defer src="js/main.v420.min.js?v=5782c693ee81"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=0d525f250e76"></script>
@@ -3700,7 +3701,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=da3208592faa', { updateViaCache: 'none' })
+            .register('/sw.js?v=183b4d2d7dcc', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
