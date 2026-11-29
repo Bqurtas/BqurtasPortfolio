@@ -98,7 +98,9 @@
     font-size: 28px !important;
   }
 
+  /* the chapter is drawn smaller to fit a phone (its paper fit, about .82): the labels
+     keep 9.5 px on screen, never under 9 */
   :root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-label {
-    font-size: 9.5px !important;
+    font-size: max(9.5px, calc(9.5px / var(--bq-paper-fit, 1))) !important;
   }
 }

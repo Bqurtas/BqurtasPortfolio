@@ -233,7 +233,9 @@
       scrolledNow = on;
       document.body.classList.toggle('is-scrolled', on);
     };
-    setScrolled();
+    /* scrollY is a layout read: the first one waits for the first frame's own
+       layout instead of forcing one in the middle of the start-up scripts */
+    requestAnimationFrame(function () { setTimeout(setScrolled, 0); });
     addEventListener('scroll', setScrolled, { passive: true });
 
     if (fine && !reduce) {

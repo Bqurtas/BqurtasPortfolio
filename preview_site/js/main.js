@@ -3010,38 +3010,86 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     const fits = serviceReading
       ? () => scroller.scrollWidth - scroller.clientWidth <= 2
       : () => paperFits(scroller);
+    /* how much of the content the frame holds at the size just measured (read in
+       the same layout as fits(), so it costs no reflow of its own) */
+    const overflowRatio = serviceReading
+      ? () => scroller.clientWidth / Math.max(1, scroller.scrollWidth)
+      : () => Math.min(scroller.clientHeight / Math.max(1, scroller.scrollHeight),
+        scroller.clientWidth / Math.max(1, scroller.scrollWidth));
     const fitStep = (ceiling - floor) / (2 ** PAPER_FIT_STEPS);
     const previousAnswer = lastPaperFit.get(sheet);
     const previous = previousAnswer?.fit;
     let fit = ceiling;
     let confirmed = false;
+    let over = false;
     if (previousAnswer?.ceiling === ceiling && previous >= floor && previous < ceiling) {
-      apply(previous + fitStep);
-      if (!fits()) {
+      if (previousAnswer.over) {
+        /* Last time it did not fit even at the floor (it reads on the page track). While
+           it still does not, the floor is still the answer, since no larger size could
+           fit: one layout instead of four. */
         apply(previous);
-        confirmed = fits();
-        if (confirmed) fit = previous;
+        if (!fits()) {
+          confirmed = true;
+          over = true;
+          fit = previous;
+        }
+      } else {
+        apply(previous + fitStep);
+        if (!fits()) {
+          apply(previous);
+          confirmed = fits();
+          if (confirmed) fit = previous;
+        }
       }
     }
     if (!confirmed) {
       apply(fit);
       if (!fits()) {
-        let low = floor;
-        let high = ceiling;
-        apply(low);
-        if (fits()) {
-          for (let step = 0; step < PAPER_FIT_STEPS; step += 1) {
-            const mid = (low + high) / 2;
-            apply(mid);
-            if (fits()) low = mid;
-            else high = mid;
+        /* The answer is the largest step k of the grid floor + k * fitStep (k = 0 to
+           2^STEPS) that fits, the same step a bisection from the floor lands on. It is
+           found from the overflow at the ceiling instead: the copy is about as much
+           too tall as the size is too large, and it rewraps a little wider as it
+           shrinks, so the size in that proportion fits or nearly does. A gallop from
+           there and a bisection of the last gap find the same step in about half the
+           layouts (each one a forced reflow of the paper). */
+        const top = 2 ** PAPER_FIT_STEPS;
+        const at = (k) => floor + k * fitStep;
+        let lowK = -1;          // the largest step known to fit
+        let highK = top;        // the smallest step known not to fit
+        if (fitStep > 0) {
+          const ratio = overflowRatio();
+          let k = Math.floor((fit * ratio - floor) / fitStep);
+          k = Math.max(0, Math.min(highK - 1, Number.isFinite(k) ? k : 0));
+          apply(at(k));
+          if (fits()) {
+            lowK = k;
+            for (let jump = 1; lowK + jump < highK; jump *= 2) {
+              apply(at(lowK + jump));
+              if (fits()) lowK += jump;
+              else { highK = lowK + jump; break; }
+            }
+          } else {
+            highK = k;
+            for (let jump = 1; highK > 0; jump *= 2) {
+              const next = Math.max(0, highK - jump);
+              apply(at(next));
+              if (fits()) { lowK = next; break; }
+              highK = next;
+            }
+          }
+          while (lowK >= 0 && highK - lowK > 1) {
+            const mid = (lowK + highK) >> 1;
+            apply(at(mid));
+            if (fits()) lowK = mid;
+            else highK = mid;
           }
         }
-        fit = low;
+        fit = lowK >= 0 ? at(lowK) : floor;
+        over = lowK < 0;
         apply(fit);
       }
     }
-    lastPaperFit.set(sheet, { fit, ceiling });
+    lastPaperFit.set(sheet, { fit, ceiling, over });
     // The caller reads the final overflow before lifting is-paper-measuring.
     sheet.classList.toggle('is-paper-fitted', fit < 1);
   };
