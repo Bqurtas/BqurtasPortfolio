@@ -116,8 +116,8 @@
        grows by above a 1440 x 900 window. The gallery is not a fitted paper, so its heading,
        discs and names take the factor here: on a large screen they were the one small thing
        in a room of large cards. 1 on any window up to 1440 x 900. */
-    --wk-disc: calc(clamp(42px, 3.15vw, 54px) * var(--pf-grow, 1));
-    --wk-icon: calc(clamp(15px, 1.1vw, 19px) * var(--pf-grow, 1));
+    --wk-disc: calc(clamp(48px, 3.5vw, 58px) * var(--pf-grow, 1));
+    --wk-icon: calc(clamp(16px, 1.15vw, 20px) * var(--pf-grow, 1));
     --wk-label: calc(clamp(10.5px, .78vw, 12.5px) * var(--pf-grow, 1));
     gap: calc(clamp(12px, 1.3vw, 22px) * var(--pf-grow, 1)) !important;
     padding: calc(clamp(22px, 2.3vw, 36px) * var(--pf-grow, 1)) var(--pf-pad) calc(16px * var(--pf-grow, 1)) !important;
@@ -160,3 +160,43 @@
   font-size: 13px !important;
   line-height: 1.5 !important;
 }
+
+/* ── computer = phone (owner, 2026-11-29: "computer and phone the same; what is on the phone
+   is nice"): round glass buttons only, at every width. The names stay in each button for
+   screen readers and show as a small note under the button on hover (mouse) or keyboard
+   focus; on touch nothing sticks after a tap. ── */
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label,
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:is(:hover, :focus, :focus-visible, :active, .is-active) .tab-label {
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  left: 50% !important;
+  z-index: 3 !important;
+  display: block !important;
+  width: max-content !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  background: var(--ink) !important;
+  color: var(--bq-paper-sheet, #f3f3f3) !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  transform: translateX(-50%) !important;
+  opacity: 0 !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  transition: opacity .18s ease !important;
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:focus-visible .tab-label {
+  opacity: 1 !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:hover .tab-label {
+    opacity: 1 !important;
+  }
+}
+:root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab {
+  gap: 0 !important;
+}
+
