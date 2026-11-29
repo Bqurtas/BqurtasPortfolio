@@ -40,11 +40,12 @@
   /* the catalogue's own picks (U), then a few more; numbers are each collection's index.
      The home never features the Presidency (owner, 2026-11-28): no Official row, and no
      pick that carries the President's portrait or the Presidency's mark (events 5, the
-     Munich Security Conference banner; films 21, 26 and 4 are replaced). */
+     Munich Security Conference banner; films 21, 26 and 4 are replaced; social 19, a post
+     with the President's portrait, gave its place to social 18 on 2026-11-29). */
   const PICKS = {
     book: [82, 26, 60, 33, 77, 44, 95, 16],
     posters: [14, 11, 18, 1, 12, 16, 6, 3],
-    social: [12, 9, 13, 2, 10, 4, 15, 19],
+    social: [12, 9, 13, 2, 10, 4, 15, 18],
     logo: [10, 6, 12, 18, 2, 27, 20, 15],
     events: [12, 7, 11, 8, 2, 15, 13, 14],
     image: [56, 15, 39, 16, 131, 22, 57, 128],
@@ -300,7 +301,10 @@
       let list2 = [];
       const own = PICKS[row.tab];
       if (own && works && typeof works.pick === 'function') {
-        list2 = works.pick(own.map((index) => ({ coll: row.tab, index })));
+        let refs = own.map((index) => ({ coll: row.tab, index }));
+        /* the book row's covers are this card's own for the visit (works.deal) */
+        if (typeof works.deal === 'function') refs = works.deal(sheet, refs);
+        list2 = works.pick(refs);
       }
       if (list2.length < 4 && works && typeof works.byTab === 'function') {
         /* a discipline without picks of its own: works spread evenly through it */

@@ -1,5 +1,5 @@
 /* Scene: posters-liquid (J, liquid) — the Design Room's posters (#posters).
-   Four real posters, one frame. p 0 -> 1 (1.4 card heights): each poster rests, then the
+   Six real posters, one frame. p 0 -> 1 (1.75 card heights): each poster rests, then the
    next one pours in from a point on it, behind a travelling ring of water that bends the
    picture and shades its slopes in black and white only, and settles flat before the
    next rest. The pour is a function of p alone, so scrolling back un-pours it exactly.
@@ -29,7 +29,7 @@
   const RADIUS = 4;            /* the poster's corner, css px (as in the CSS) */
   /* where each pour starts, in poster units (one per hand-over, then repeating): the map on
      the conference poster, the lamp on the generator poster, the heart on the social one */
-  const ORIGINS = [[0.6, 0.48], [0.86, 0.6], [0.24, 0.38], [0.5, 0.46]];
+  const ORIGINS = [[0.6, 0.48], [0.86, 0.6], [0.24, 0.38], [0.49, 0.5], [0.8, 0.63], [0.5, 0.46]];
   const TAU = Math.PI * 2;
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

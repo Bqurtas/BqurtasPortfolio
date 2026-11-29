@@ -1,6 +1,6 @@
 /* Scene: before-after (Y, before / after) — the Design Room's process (#process).
    Four real works, each shown twice in one place: a pencil study on the start side of a
-   plain 1px ink line, the finished work on the other. p 0 -> 1 (1.4 card heights): a work
+   plain 1px ink line, the finished work on the other. p 0 -> 1 (1.75 card heights): a work
    arrives as its pencil study, the line sweeps across it and the colour comes in behind
    it, the finished work rests, then the next study fades in where it stood. On a fine
    pointer the line can be dragged across the current work to compare; the next bit of
