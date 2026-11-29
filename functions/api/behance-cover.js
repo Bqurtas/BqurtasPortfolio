@@ -6,6 +6,7 @@
 import { COVER_FILE, readBehanceFeed } from './_behance-feed.js';
 
 const SIZES = new Set(['404', '808']);
+const RASTER = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
 const missing = () => new Response('Not found', {
   status: 404,
   headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
@@ -29,14 +30,17 @@ export async function onRequestGet({ request }) {
     headers: { 'User-Agent': 'bqurtas.com (+https://bqurtas.com)' },
     cf: { cacheTtl: 86400, cacheEverything: true },
   }).catch(() => null);
-  const type = upstream?.headers.get('Content-Type') || '';
-  if (!upstream || !upstream.ok || !type.startsWith('image/')) return missing();
+  /* Only raster pictures pass, typed by this site rather than by the upstream:
+     an SVG (or anything else) answered for a cover is never served from here. */
+  const type = String(upstream?.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (!upstream || !upstream.ok || !RASTER.has(type)) return missing();
   return new Response(upstream.body, {
     status: 200,
     headers: {
       'Content-Type': type,
       'Cache-Control': 'public, max-age=86400',
       'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'none'; sandbox",
       'X-Robots-Tag': 'noindex',
     },
   });

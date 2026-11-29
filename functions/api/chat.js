@@ -1,14 +1,7 @@
 /* Public studio chat: bounded conversation context and Cloudflare Workers AI.
    Unlike the private assistant, this endpoint never accesses editor data or
    performs actions. The page keeps its saved answers when AI is unavailable. */
-import {
-  inputErrorResponse,
-  isSameOrigin,
-  json,
-  rateKey,
-  readJson,
-  takeRateLimit
-} from './_session.js';
+import { inputErrorResponse, isSameOrigin, json, rateKey, readJson, takeRateLimit, takeDailyBudget } from './_session.js';
 import { workersAIConfigured, runWorkersText } from './_workers-ai.js';
 
 const LANGUAGES = Object.freeze({
@@ -124,6 +117,8 @@ function cleanReply(text) {
   return `${excerpt}…`;
 }
 
+const PUBLIC_CHAT_DAILY = 1500;
+
 export async function onRequestPost({ request, env }) {
   if (!isSameOrigin(request)) return json({ ok: false, error: 'forbidden-origin' }, 403);
   if (!workersAIConfigured(env)) return json({ ok: false, error: 'chat-unavailable' }, 503);
@@ -137,6 +132,10 @@ export async function onRequestPost({ request, env }) {
   const slot = await takeRateLimit(env, key, { limit: 12, windowMs: 15 * 60 * 1000, durable: true });
   if (slot.unavailable) return json({ ok: false, error: 'chat-unavailable' }, 503);
   if (!slot.ok) return json({ ok: false, error: 'rate-limited', retryAfter: slot.retryAfter }, 429, { 'Retry-After': String(slot.retryAfter) });
+  /* Every model call costs. Many addresses together get one daily budget, kept
+     in D1 where the site has it; when it is spent the page falls back to its
+     saved answers, as on any outage. */
+  if (env.DB && !(await takeDailyBudget(env, 'public-chat', PUBLIC_CHAT_DAILY)).ok) return json({ ok: false, error: 'chat-unavailable' }, 503);
 
   try {
     const text = cleanReply(await runWorkersText(env, {

@@ -305,6 +305,10 @@ async function readVideoBase64(request) {
     reader.releaseLock();
   }
   if (!length || length % 4 !== 0) throw invalid();
+  /* The chunks are spliced raw into the JSON sent to GitHub. Base64 never holds
+     a quote or a backslash, so either byte anywhere means the body is not the
+     film it claims to be (and could close the string). A native scan per chunk. */
+  if (chunks.some((chunk) => chunk.indexOf(0x22) !== -1 || chunk.indexOf(0x5c) !== -1)) throw invalid();
   const decoder = new TextDecoder();
   const first = decoder.decode(chunks[0]), last = chunks.length > 1 ? decoder.decode(chunks.at(-1)) : first;
   if (!(chunks.length > 1 ? BASE64_BODY.test(first) : true) || !BASE64_END.test(last)) throw invalid();

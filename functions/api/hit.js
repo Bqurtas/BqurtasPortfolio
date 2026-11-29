@@ -2,16 +2,7 @@
    No raw IP or user agent is stored. A keyed, stable pseudonymous identifier
    supports meaningful unique counts inside the same bounded retention window. */
 
-import {
-  clientAddress,
-  isSameOrigin,
-  keyedDigest,
-  noContent,
-  rateKey,
-  readRequestBytes,
-  sessionConfigured,
-  takeRateLimit
-} from './_session.js';
+import { clientAddress, isSameOrigin, keyedDigest, noContent, rateKey, readRequestBytes, sessionConfigured, takeRateLimit, takeDailyBudget } from './_session.js';
 import { ensureAnalyticsStore } from './_analytics.js';
 import { COLLECTIONS, TABS } from '../_gallery-catalog.js';
 import { MEDIA_ARCHIVE_ROUTES } from '../_media-archive-routes.js';
@@ -57,6 +48,8 @@ async function readBeacon(request) {
   }
 }
 
+const HIT_DAILY = 20_000;
+
 export async function onRequestPost({ request, env }) {
   const done = () => noContent();
   if (!env.DB || !isSameOrigin(request)) return done();
@@ -85,6 +78,8 @@ export async function onRequestPost({ request, env }) {
     const source = await rateKey(request, env, 'hit', analyticsSalt);
     const slot = await takeRateLimit(env, `hit:${source}`, { limit: 30, windowMs: 60_000, durable: true });
     if (!slot.ok) return done();
+    // Forged beacons from many addresses stop at a daily ceiling far above real traffic.
+    if (!(await takeDailyBudget(env, 'hit', HIT_DAILY)).ok) return done();
     const visitor = (await keyedDigest(analyticsSalt, `visitor|${ip}|${userAgent}`)).slice(0, 32);
 
     const countryValue = String((request.cf && request.cf.country) || request.headers.get('CF-IPCountry') || '').toUpperCase();
