@@ -70,13 +70,13 @@
   }
 
   /* one box-blur pass of radius r along rows or columns, the ends held (a running sum over
-     the window [i - r, i + r]) */
-  function boxPass(src, dst, w, h, r, vertical) {
-    const len = vertical ? h : w, lines = vertical ? w : h;
+     the window [i - r, i + r]); lines [from, to) of it, each line on its own */
+  function boxPass(src, dst, w, h, r, vertical, from, to) {
+    const len = vertical ? h : w;
     const step = vertical ? w : 1, lineStep = vertical ? 1 : w;
     const norm = 1 / (2 * r + 1);
     const at = (base, j) => src[base + (j < 0 ? 0 : j >= len ? len - 1 : j) * step];
-    for (let l = 0; l < lines; l++) {
+    for (let l = from; l < to; l++) {
       const base = l * lineStep;
       let acc = 0;
       for (let j = -r - 1; j <= r - 1; j++) acc += at(base, j);
@@ -91,8 +91,13 @@
   for (let i = 0; i <= 1024; i++) GRAPHITE[i] = Math.round(38 + Math.pow(i / 1024, 2.2) * 217);
 
   /* The pencil study of a picture's crop, as ImageData: graphite on white, the picture's
-     own transparency kept. Throws if the pixels cannot be read. */
-  function pencil(pic, crop) {
+     own transparency kept. Throws if the pixels cannot be read. The work is a run of
+     stages over rows and lines, done a few at a time inside each idle period (work(deadline)
+     returns the study once the last stage is done, null before), so the page never waits
+     on it; every pixel is the same as when it ran in one go. */
+  const SLICE_MS = 8;   /* at most this long per idle period */
+  const SLICE_LINES = 8;   /* rows or lines between clock checks */
+  function pencilWork(pic, crop) {
     const iw = pic.naturalWidth || pic.width, ih = pic.naturalHeight || pic.height;
     const sx = crop[0] * iw, sy = crop[1] * ih, sw = crop[2] * iw, sh = crop[3] * ih;
     const k = Math.min(1, MAX_SIDE / Math.max(sw, sh));
@@ -108,27 +113,53 @@
     const px = data.data;
     const n = w * h;
     const lum = new Float32Array(n), a = new Float32Array(n), b = new Float32Array(n);
-    for (let i = 0, j = 0; i < n; i++, j += 4) {
-      const al = px[j + 3] / 255;
-      /* the picture over white, as a hand would see it on the sheet */
-      const y = (0.2126 * px[j] + 0.7152 * px[j + 1] + 0.0722 * px[j + 2]) / 255;
-      lum[i] = y * al + (1 - al);
-      a[i] = 1 - lum[i];
-    }
     /* three box passes each way: a soft gaussian of the negative */
     const sigma = Math.max(1.5, w / 220);
     const r = Math.max(1, Math.round((Math.sqrt(4 * sigma * sigma + 1) - 1) / 2));
-    for (let pass = 0; pass < 3; pass++) {
-      boxPass(a, b, w, h, r, false);
-      boxPass(b, a, w, h, r, true);
-    }
-    /* colour dodge: the luminance over its blurred negative leaves the edges in graphite */
-    for (let i = 0, j = 0; i < n; i++, j += 4) {
-      let s = lum[i] / Math.max(0.001, 1 - a[i]);
-      s = s >= 1 ? 1 : s <= 0 ? 0 : s;
-      px[j] = px[j + 1] = px[j + 2] = GRAPHITE[(s * 1024) | 0];
-    }
-    return data;
+    /* stage 0: luminance rows; 1-6: the box passes (rows, then columns, three times);
+       7: dodge rows; 8: done */
+    let stage = 0, at = 0;
+    const chunk = () => {
+      if (stage === 0 || stage === 7) {
+        const end = Math.min(h, at + SLICE_LINES);
+        const i1 = end * w;
+        if (stage === 0) {
+          for (let i = at * w, j = i * 4; i < i1; i++, j += 4) {
+            const al = px[j + 3] / 255;
+            /* the picture over white, as a hand would see it on the sheet */
+            const y = (0.2126 * px[j] + 0.7152 * px[j + 1] + 0.0722 * px[j + 2]) / 255;
+            lum[i] = y * al + (1 - al);
+            a[i] = 1 - lum[i];
+          }
+        } else {
+          /* colour dodge: the luminance over its blurred negative leaves the edges in graphite */
+          for (let i = at * w, j = i * 4; i < i1; i++, j += 4) {
+            let s = lum[i] / Math.max(0.001, 1 - a[i]);
+            s = s >= 1 ? 1 : s <= 0 ? 0 : s;
+            px[j] = px[j + 1] = px[j + 2] = GRAPHITE[(s * 1024) | 0];
+          }
+        }
+        at = end;
+        if (at >= h) { stage += 1; at = 0; }
+        return;
+      }
+      const vertical = (stage - 1) % 2 === 1;
+      const lines = vertical ? w : h;
+      const end = Math.min(lines, at + SLICE_LINES);
+      if (vertical) boxPass(b, a, w, h, r, true, at, end);
+      else boxPass(a, b, w, h, r, false, at, end);
+      at = end;
+      if (at >= lines) { stage += 1; at = 0; }
+    };
+    return function work(deadline) {
+      const left = deadline && typeof deadline.timeRemaining === 'function' ? deadline.timeRemaining() : SLICE_MS;
+      const until = performance.now() + Math.min(SLICE_MS, Math.max(0, left));
+      do {
+        chunk();
+        if (stage === 8) return data;
+      } while (performance.now() < until);
+      return null;
+    };
   }
 
   S.define('before-after', function beforeAfter(sheet, ctx) {
@@ -229,34 +260,43 @@
     /* draw a pair's study from a decoded picture, unless a sharper one is already there */
     const queue = [];
     let busy = false;
+    let running = null;   /* { job, work }: the study being drawn, one idle period at a time */
     function study(f, pic, level) {
       if (f.level === 'full' || (f.level === 'thumb' && level === 'thumb')) return;
       queue.push({ f, pic, level });
       pump();
     }
     function pump() {
-      if (busy || !queue.length) return;
+      if (busy || (!queue.length && !running)) return;
       busy = true;
-      idle(() => {
-        const job = queue.shift();
+      idle((deadline) => {
         busy = false;
-        if (job && job.f.canvas && job.f.level !== 'full') {
-          try {
-            const data = pencil(job.pic, job.f.crop);
-            const c = job.f.canvas;
-            if (c.width !== data.width || c.height !== data.height) {
-              c.width = data.width;
-              c.height = data.height;
-            }
-            const g = c.getContext('2d');
-            if (g) {
-              g.putImageData(data, 0, 0);
-              job.f.level = job.level;
-              if (ctx && ctx.wake) ctx.wake();
-            }
-          } catch (error) {
-            /* pixels refused: this pair keeps its finished work only */
+        try {
+          if (!running) {
+            const job = queue.shift();
+            if (job && job.f.canvas && job.f.level !== 'full') running = { job, work: pencilWork(job.pic, job.f.crop) };
           }
+          if (running) {
+            const data = running.work(deadline);
+            if (data) {
+              const job = running.job;
+              running = null;
+              const c = job.f.canvas;
+              if (c.width !== data.width || c.height !== data.height) {
+                c.width = data.width;
+                c.height = data.height;
+              }
+              const g = c.getContext('2d');
+              if (g) {
+                g.putImageData(data, 0, 0);
+                job.f.level = job.level;
+                if (ctx && ctx.wake) ctx.wake();
+              }
+            }
+          }
+        } catch (error) {
+          /* pixels refused: this pair keeps its finished work only */
+          running = null;
         }
         pump();
       });
