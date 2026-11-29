@@ -119,7 +119,7 @@
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
   color: var(--ink) !important;
-  opacity: calc(.34 + .66 * var(--sx-ai-in, 1)) !important;
+  opacity: calc(.6 + .4 * var(--sx-ai-in, 1)) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-track {
@@ -163,7 +163,7 @@
   font-variant-numeric: tabular-nums !important;
   white-space: nowrap !important;
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
-  opacity: calc(.34 + .66 * var(--sx-ai-in, 1)) !important;
+  opacity: calc(.6 + .4 * var(--sx-ai-in, 1)) !important;
 }
 
 /* the active row: its count in full ink; on a desktop pointer the others step back, an

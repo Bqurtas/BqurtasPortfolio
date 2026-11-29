@@ -48,7 +48,7 @@
   line-height: 1 !important;
   letter-spacing: 0 !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 46%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-yr.is-mile {
@@ -114,7 +114,7 @@
   letter-spacing: .14em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* at rest each name stands where its role begins on the 2014 — 2026 rule */

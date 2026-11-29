@@ -79,7 +79,7 @@
   font-weight: 300 !important;
   font-style: normal !important;
   line-height: 1 !important;
-  color: color-mix(in srgb, var(--ink) 38%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 48%, transparent) !important;
   pointer-events: none !important;
 }
 
@@ -95,7 +95,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 46%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   pointer-events: none !important;
 }
 

@@ -13,6 +13,7 @@
    ========================================================= */
 
 import { SITE, loadCatalog, mediaType } from '../_gallery-catalog.js';
+import { HSTS } from '../_security-headers.js';
 
 const RAW_BASE = 'https://raw.githubusercontent.com/Bqurtas/BqurtasPortfolio/main/';
 const FORWARDED = ['Range', 'If-Range', 'If-None-Match', 'If-Modified-Since'];
@@ -23,7 +24,7 @@ const UPSTREAM_TIMEOUT_MS = 15_000;
 
 const baseHeaders = () => ({
   'X-Content-Type-Options': 'nosniff',
-  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+  'Strict-Transport-Security': HSTS,
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Access-Control-Allow-Origin': SITE
 });

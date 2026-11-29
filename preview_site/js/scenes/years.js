@@ -442,7 +442,7 @@
         const g = Math.exp(-Math.pow(d / 0.42, 2));
         put(el, 'visibility', 'visible');
         put(el, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) translateX(-50%) scale(' + (0.24 + 0.76 * g).toFixed(4) + ')');
-        put(el, 'opacity', (0.3 + 0.7 * Math.sqrt(g)).toFixed(3));
+        put(el, 'opacity', (0.48 + 0.52 * Math.sqrt(g)).toFixed(3));
       });
       /* each role's name rides along its bar (T) and stays readable while the bar's start is
          off the ruler, held at the card's own margin, in line with the title. Once the bar's

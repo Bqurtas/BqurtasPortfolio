@@ -252,7 +252,7 @@
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
   white-space: nowrap !important;
-  color: color-mix(in srgb, var(--ink) 58%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* the imprint is words: in Sorani and Arabic it is set in their own face */
@@ -432,7 +432,7 @@
   font-size: .34em !important;
   font-weight: 400 !important;
   letter-spacing: .02em !important;
-  color: color-mix(in srgb, var(--ink) 48%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 @media (min-width: 821px) {

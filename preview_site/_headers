@@ -6,10 +6,11 @@
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), accelerometer=(), gyroscope=(), interest-cohort=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Permissions-Policy: accelerometer=(), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), serial=(), usb=(), xr-spatial-tracking=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Permitted-Cross-Domain-Policies: none
-  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Opener-Policy: same-origin
+  Origin-Agent-Cluster: ?1
   # Cloudflare Pages serves assets with a wildcard "Access-Control-Allow-Origin: *"
   # by default. The site is fully self-contained (all fetches are same-origin, which
   # don't need CORS), so pin the header to our own origin — no wildcard, nothing for
@@ -32,12 +33,14 @@
 # pins the homepage too.
 /
   Access-Control-Allow-Origin: https://bqurtas.com
+  Cross-Origin-Resource-Policy: same-origin
   Cache-Control: no-store, max-age=0
   CDN-Cache-Control: no-store
   Cloudflare-CDN-Cache-Control: no-store
 
 /index.html
   Access-Control-Allow-Origin: https://bqurtas.com
+  Cross-Origin-Resource-Policy: same-origin
   Cache-Control: no-store, max-age=0
   CDN-Cache-Control: no-store
   Cloudflare-CDN-Cache-Control: no-store

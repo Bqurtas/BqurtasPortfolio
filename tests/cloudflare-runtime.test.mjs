@@ -173,7 +173,10 @@ test('analytics shares one private IP quota across rotating user agents without 
   const rows = env.DB.sqlite.prepare('SELECT vid FROM hits').all();
   assert.equal(rows.length, 30, 'changing the user agent must not reset the address quota');
   assert.equal(new Set(rows.map(row => row.vid)).size, 30, 'visitor identity remains separate from the address limiter');
-  const limits = env.DB.sqlite.prepare('SELECT k,n FROM api_rate').all();
+  // The shared daily ceiling counts the same accepted beacons and names nobody.
+  const budget = env.DB.sqlite.prepare("SELECT k,n FROM api_rate WHERE k LIKE 'budget:%'").all();
+  assert.deepEqual(budget.map(row => [row.k, row.n]), [['budget:hit', 30]]);
+  const limits = env.DB.sqlite.prepare("SELECT k,n FROM api_rate WHERE k NOT LIKE 'budget:%'").all();
   assert.equal(limits.length, 1);
   assert.equal(limits[0].n, 30);
   const derived = await keyedDigest(SESSION_SECRET, 'bqurtas:analytics-key:v1');

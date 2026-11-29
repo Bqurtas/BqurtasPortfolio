@@ -263,7 +263,7 @@
   line-height: 1 !important;
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   opacity: var(--sx-orb-no-o, 1);
   pointer-events: none !important;
 }
@@ -333,7 +333,7 @@
   line-height: 1 !important;
   letter-spacing: .16em !important;
   font-variant-numeric: tabular-nums !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* the meter's number is the count's own face (the site would hand a bare span to Kufi) */
@@ -476,7 +476,7 @@
   flex: 0 0 1.2em !important;
   font-size: 12px !important;
   text-align: center !important;
-  color: color-mix(in srgb, var(--ink) 48%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 /* Sorani and Arabic: no italic to borrow, letters joined, a taller line, and the Latin

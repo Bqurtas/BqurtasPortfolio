@@ -185,7 +185,7 @@
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-cut {
-  color: color-mix(in srgb, var(--ink) 56%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #films .sx-cine-title {

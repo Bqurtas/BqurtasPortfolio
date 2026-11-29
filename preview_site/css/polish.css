@@ -7218,7 +7218,9 @@ html body #bio#bio#bio#bio#bio .bio-chapter-index {
   border: 0 !important;
   border-radius: 0 !important;
   background: none !important;
-  color: var(--room-soft) !important;
+  /* 80% ink: the chapter heading settles in from .76 opacity (motion.js), and the
+     number must still read at 4.5:1 at that moment */
+  color: color-mix(in srgb, var(--ink) 80%, transparent) !important;
 }
 html body #bio#bio#bio#bio#bio .bio-block-title,
 html body #bio#bio#bio#bio#bio.paper-stack > .bio-kit-sheet .bio-chapter-heading > .bio-block-title,

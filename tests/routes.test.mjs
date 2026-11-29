@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { onRequest } from '../functions/[[route]].js';
 import { onRequestPost as onTwoFactorPost } from '../functions/api/2fa.js';
 import { behanceCatalogue, shortDescription } from '../functions/_behance-catalog.js';
+import { HSTS } from '../functions/_security-headers.js';
 
 const runRoute = (path, accept = 'text/html') => onRequest({
   request: new Request(`https://bqurtas.com${path}`, { headers: { Accept: accept } }),
@@ -31,7 +32,7 @@ test('unknown document routes are real noindex 404 responses', async () => {
   assert.equal(response.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.match(response.headers.get('cache-control') || '', /no-store/);
   assert.equal(response.headers.get('cloudflare-cdn-cache-control'), 'no-store');
-  assert.equal(response.headers.get('strict-transport-security'), 'max-age=31536000; includeSubDomains; preload');
+  assert.equal(response.headers.get('strict-transport-security'), HSTS);
 });
 
 test('blog IDs are finite positive decimal strings without number coercion', async () => {
@@ -155,8 +156,8 @@ test('autodiscover cancels oversized streams without trusting Content-Length', a
 test('autodiscover enforces its byte boundary while preserving valid mail discovery', async () => {
   const email = '<EMailAddress>studio@bqurtas.com</EMailAddress>';
   for (const [body, expected] of [
-    [email.padEnd(16_384, ' '), 200],
-    [email + 'ە'.repeat(9_000), 413]
+    [email.padEnd(4_096, ' '), 200],
+    [email + 'ە'.repeat(2_100), 413]
   ]) {
     const response = await onRequest({
       request: new Request('https://bqurtas.com/autodiscover/autodiscover.xml', {

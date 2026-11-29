@@ -20,6 +20,7 @@ import {
 
 const PIN_LIMIT = { limit: 8, windowMs: 15 * 60 * 1000, durable: true };
 const VERIFY_LIMIT = { limit: 8, windowMs: 15 * 60 * 1000, durable: true };
+const VERIFY_ALL_LIMIT = { limit: 20, windowMs: 15 * 60 * 1000, durable: true };
 
 function rateResponse(slot) {
   if (slot.unavailable) return json({ ok: false, error: 'rate-limit-unavailable' }, 503);
@@ -123,8 +124,11 @@ export async function onRequestPost({ request, env }) {
   if (!['send', 'verify'].includes(body.action)) return json({ ok: false, error: 'bad-action' }, 400);
   if (typeof body.pin !== 'string' || body.pin.length > 128) return json({ ok: false, error: 'bad-pin' }, 401);
 
+  /* Both login budgets live in D1 only. A Rate Limiting binding has one fixed
+     limit and period of its own and would silently replace these. */
+  const limits = { DB: env.DB };
   const pinBucket = await rateKey(request, env, 'twofa-pin');
-  const pinSlot = await takeRateLimit(env, pinBucket, PIN_LIMIT);
+  const pinSlot = await takeRateLimit(limits, pinBucket, PIN_LIMIT);
   if (!pinSlot.ok) return rateResponse(pinSlot);
   if (!(await secretEqual(body.pin, dashboardPin))) return json({ ok: false, error: 'bad-pin' }, 401);
   await clearRateLimit(env, pinBucket);
@@ -140,8 +144,12 @@ export async function onRequestPost({ request, env }) {
   if (body.action === 'verify') {
     if (!/^\d{6}$/.test(String(body.code || ''))) return json({ ok: false, error: 'wrong-code' }, 401);
     const verifyBucket = await rateKey(request, env, 'twofa-verify');
-    const verifySlot = await takeRateLimit(env, verifyBucket, VERIFY_LIMIT);
+    const verifySlot = await takeRateLimit(limits, verifyBucket, VERIFY_LIMIT);
     if (!verifySlot.ok) return rateResponse(verifySlot);
+    /* Codes are also counted across all addresses together. Only a caller who
+       already has the PIN reaches this line, so a stranger cannot spend it. */
+    const allSlot = await takeRateLimit(limits, 'twofa-verify:all', VERIFY_ALL_LIMIT);
+    if (!allSlot.ok) return rateResponse(allSlot);
 
     // Retired delivered-code challenges cannot mint sessions. Existing signed
     // sessions and the owner's authenticator secret remain unchanged.
@@ -166,6 +174,7 @@ export async function onRequestPost({ request, env }) {
 
     if (!valid) return json({ ok: false, error: 'wrong-code' }, 401);
     await clearRateLimit(env, verifyBucket);
+    await clearRateLimit(env, 'twofa-verify:all');
     const cookie = await issueSession(env);
     if (!cookie) return json({ ok: false, error: 'session-not-configured' }, 503);
     return json({ ok: true }, 200, { 'Set-Cookie': cookie });

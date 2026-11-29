@@ -227,6 +227,10 @@ export function noStoreHeaders(extra = {}) {
     Expires: '0',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
+    /* Data, not a page: another site may not load it as a resource, and if a
+       browser were ever made to render it, it runs nothing and frames nothing. */
+    'Cross-Origin-Resource-Policy': 'same-origin',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; sandbox",
     ...extra
   };
 }
@@ -326,10 +330,31 @@ export function clientAddress(request) {
     .split(',')[0].trim().slice(0, 64);
 }
 
+/* The address a rate limit counts. An IPv4 address is one client. An IPv6
+   client normally holds a whole /64 (one home, one phone, one server), and
+   anyone can rotate through its 2^64 addresses, so every limit counts the /64:
+   otherwise each new address would bring a fresh budget of PIN, code and
+   password guesses. Visitor identity in analytics keeps using clientAddress. */
+export function rateAddress(request) {
+  const ip = clientAddress(request);
+  if (!ip.includes(':')) return ip;
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  if (mapped) return mapped[1];
+  const bare = ip.split('%')[0].toLowerCase();
+  const halves = bare.split('::');
+  if (halves.length > 2) return bare;
+  const head = halves[0] ? halves[0].split(':') : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const fill = halves.length === 2 ? Array(Math.max(0, 8 - head.length - tail.length)).fill('0') : [];
+  const groups = [...head, ...fill, ...tail].slice(0, 4);
+  if (groups.length < 4 || !groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return bare;
+  return `${groups.map((group) => group.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
 export async function rateKey(request, env, scope, secretOverride) {
   const secret = String(secretOverride || signingSecret(env));
   if (!secret) return '';
-  const ip = clientAddress(request);
+  const ip = rateAddress(request);
   const fallback = String(request.headers.get('User-Agent') || 'unknown').slice(0, 256);
   /* Do not mix UA into an available IP key: an attacker must not be able to
      reset a PIN limit simply by rotating User-Agent strings. */
@@ -400,6 +425,18 @@ export async function takeRateLimit(env, key, { limit, windowMs, durable = true 
 
   if (durable) return { ok: false, unavailable: true, retryAfter: 0 };
   return memoryRate(key, now, limit, windowMs);
+}
+
+/* One budget shared by every visitor of an anonymous, costly endpoint (the
+   AI chat, the forms, the analytics beacon), counted in D1 alone. Per-address
+   limits stop one client; this caps what many addresses together can spend
+   or write in a day. Once spent it writes nothing more until the day is over. */
+export async function takeDailyBudget(env, scope, limit) {
+  return takeRateLimit({ DB: env && env.DB }, `budget:${scope}`, {
+    limit,
+    windowMs: 24 * 60 * 60 * 1000,
+    durable: true
+  });
 }
 
 export async function clearRateLimit(env, key) {

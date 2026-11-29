@@ -22,6 +22,7 @@ import { LOCALIZED_COPY } from './_localized-copy.js';
 import { rewritePageSchema } from './_page-schema.js';
 import { articleContent, rewriteArticleContent } from './_article-content.js';
 import { BEHANCE_SEGMENT, loadBehanceCatalogue, shortDescription } from './_behance-catalog.js';
+import { PERMISSIONS_POLICY, HSTS } from './_security-headers.js';
 
 const SITE = 'https://bqurtas.com';
 const LANGS = ['ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];                 // en = no prefix
@@ -73,8 +74,17 @@ const HOME_KEYWORDS = {
 };
 
 
+/* Leading and trailing slashes off, in one linear pass. The regex form
+   /^\/+|\/+$/g retries the trailing match at every slash of a long run. */
+function trimSlashes(path) {
+  let start = 0, end = path.length;
+  while (start < end && path.charCodeAt(start) === 47) start++;
+  while (end > start && path.charCodeAt(end - 1) === 47) end--;
+  return path.slice(start, end);
+}
+
 function resolve(pathname) {
-  let seg = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  let seg = trimSlashes(pathname).split('/');
   let lang = 'en';
   if (LANGS.includes(seg[0])) { lang = seg[0]; seg = seg.slice(1); }
   const first = seg[0] || '';
@@ -112,7 +122,7 @@ function routePath(r) {
 }
 
 function retiredRedirectPath(pathname) {
-  let seg = pathname.replace(/^\/+|\/+$/g, '').split('/');
+  let seg = trimSlashes(pathname).split('/');
   let lang = 'en';
   if (LANGS.includes(seg[0])) { lang = seg[0]; seg = seg.slice(1); }
   const prefix = LANG_PREFIX[lang] || '';
@@ -134,14 +144,18 @@ function isPassthroughPath(pathname, request) {
   return !acceptsHtml && /\.[a-z0-9]{2,10}$/i.test(pathname);
 }
 
+/* One set of document headers for every HTML page the Function writes
+   (functions/_security-headers.js explains each value). */
 const documentSecurityHeaders = () => ({
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), accelerometer=(), gyroscope=(), interest-cohort=()',
-  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+  'Permissions-Policy': PERMISSIONS_POLICY,
+  'Strict-Transport-Security': HSTS,
   'X-Permitted-Cross-Domain-Policies': 'none',
-  'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'Origin-Agent-Cluster': '?1'
 });
 
 const noStoreDocumentHeaders = (extra = {}) => new Headers({
@@ -396,8 +410,11 @@ async function serveAutodiscover(request) {
   let login = 'hello@bqurtas.com';
   if (request.method === 'POST') {
     try {
-      const body = new TextDecoder().decode(await readRequestBytes(request, 16_384));
-      const m = body.match(/<EMailAddress>\s*([^<]+)\s*<\/EMailAddress>/i);
+      /* An Outlook request is a few hundred bytes. One bounded capture, no
+         overlapping quantifiers: the old \s*([^<]+)\s* backtracked cubically
+         and a few KB of spaces could hold the Worker for minutes. */
+      const body = new TextDecoder().decode(await readRequestBytes(request, 4_096));
+      const m = /<EMailAddress>([^<]{1,320})<\/EMailAddress>/i.exec(body);
       if (m && /@bqurtas\.com$/i.test(m[1].trim())) login = m[1].trim();
     } catch (error) {
       if (error?.status === 413) return new Response(null, { status: 413, headers: mailXmlHeaders('text/plain; charset=utf-8') });
@@ -685,6 +702,9 @@ export async function onRequest(context) {
     const rewriter = new HTMLRewriter()
       .on('script',                           addNonce)
       .on('style',                            addNonce)
+      // A script preload is a script fetch: under 'strict-dynamic' it needs the nonce too.
+      .on('link[rel="preload"][as="script"]', addNonce)
+      .on('link[rel="modulepreload"]',        addNonce)
       .on('html',                             setLangAttr(r.lang))
       .on('title',                            setText(meta.t))
       .on('meta[name="description"]',         setContent(meta.d))
@@ -785,6 +805,8 @@ export async function onRequest(context) {
       return withFresh(new HTMLRewriter()
         .on('script', addNonce)
         .on('style', addNonce)
+        .on('link[rel="preload"][as="script"]', addNonce)
+        .on('link[rel="modulepreload"]', addNonce)
         .transform(shell));
     } catch (_) { return next(); }
   }
