@@ -2356,6 +2356,20 @@
   --room-cut-own: clamp(38%, calc(100% - var(--room-ink) / var(--bq-paper-fit, 1)), 61.8%);
   --room-reserve-own: calc(var(--room-reserve) / var(--bq-paper-fit, 1));
 }
+/* a phone's line runs to three rows and some rooms add a link under it */
+@media (max-width: 480px) {
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 152px); }
+}
+/* The menu bar's room is a real box in the last row: when the rows above it need more than
+   the field holds, it is pushed past the sheet's foot, the paper fit sees that and draws the
+   hero a little smaller, so the last line still ends above the bar. */
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-inner::after {
+  content: "";
+  grid-area: 6 / 1 / 7 / 3;
+  block-size: var(--room-reserve-own, 0px);
+  inline-size: 1px;
+  pointer-events: none;
+}
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll::before {
   content: "";
   position: absolute;
