@@ -11,7 +11,7 @@
        Their stylesheet links stay below in the original cascade order. -->
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=3369b9885cfa" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=4ba635bc46a1" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=52ede6bc9097" />
   <link rel="preload" as="style" href="css/polish.min.css?v=3612a81be567" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
@@ -915,9 +915,10 @@
          (.paper-sheet, .paper-scroll) in the markup like a room hero's, so
          the first paint is that card's paper, never a blank or black screen. */
       html body #design.paper-stack > .section.paper-sheet:first-child{position:sticky!important;top:var(--bq-stack-top)!important;height:var(--bq-stack-sheet-h)!important;min-height:0!important;max-height:var(--bq-stack-sheet-h)!important;overflow:hidden!important;border-radius:var(--bq-deck-radius,22px)!important;background-color:var(--bq-paper-sheet,#f3f3f3)!important}
-      /* The lower rim must already exist when a visitor swipes during load.
-         It shares the numeric viewport height used by the static heroes. */
-      html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge{display:block!important;position:fixed;top:var(--bq-stack-top,10px);inset-inline:var(--bq-deck-gutter,10px);bottom:auto;height:var(--bq-stack-sheet-h);border-radius:var(--bq-deck-radius,22px);background:transparent;clip-path:inset(calc(100% - var(--bq-deck-radius,22px)) -240px -240px);z-index:100;pointer-events:none}
+      /* The frame (all four gutters, its inner edge 1px inside the paper's) must
+         already exist when a visitor swipes during load. It shares the numeric
+         viewport height used by the static heroes. */
+      html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge{display:block!important;position:fixed;top:calc(var(--bq-stack-top,10px) + 1px);inset-inline:calc(var(--bq-deck-gutter,10px) + 1px);bottom:auto;height:calc(var(--bq-stack-sheet-h) - 2px);border-radius:max(0px,calc(var(--bq-deck-radius,22px) - 1px));background:transparent;z-index:100;pointer-events:none}
       @layer bq-flat{html body > .bq-deck-edge{box-shadow:0 0 0 240px var(--bq-paper-underlay,#0a0a0a)!important}}
       /* A failed/late core must not trap long translated first-paper copy. The
          measured shell retires this native fallback as soon as it is ready. */
@@ -1004,7 +1005,7 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
-  <link rel="stylesheet" href="css/experience.min.css?v=4ba635bc46a1">
+  <link rel="stylesheet" href="css/experience.min.css?v=52ede6bc9097">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
   <link rel="stylesheet" href="css/polish.min.css?v=3612a81be567">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
@@ -3831,7 +3832,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8378caa0dad9', { updateViaCache: 'none' })
+            .register('/sw.js?v=1fc645d4a7fd', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

@@ -277,7 +277,10 @@ test('the initial phone frame and failure fallback do not depend on external cor
       `a failed stylesheet still shows the routed room (${room})`);
   }
   assert.match(critical, /:is\(\.hero,\.room-hero\)\.paper-sheet\{position:sticky!important/);
-  assert.match(critical, /\.bq-deck-edge\{display:block!important;position:fixed;[^}]*height:var\(--bq-stack-sheet-h\)/);
+  assert.match(critical, /\.bq-deck-edge\{display:block!important;position:fixed;[^}]*height:calc\(var\(--bq-stack-sheet-h\) - 2px\)/,
+    'the frame shares the paper height, its inner edge 1px inside the paper');
+  assert.doesNotMatch(critical, /\.bq-deck-edge\{[^}]*clip-path/,
+    'the frame covers every gutter: a card that slid up behind the stack never shows in the top gap');
   assert.match(critical, /:not\(\[data-bq-shell-ready="1"\]\)[^{]+\.paper-scroll\{overflow-y:auto!important/,
     'long translated hero copy remains reachable if the measurement bundle fails, and normal setup retires that fallback');
   assert.ok(html.indexOf('id="bqCriticalGuards"') < html.indexOf('id="bqFullCss"'));

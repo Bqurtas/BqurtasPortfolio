@@ -5758,22 +5758,28 @@ html body #design#design#design#design > .section.practice-note .bio-teaser-port
 
 
 /* The next paper rises through the same rounded lower edge as the pinned one.
-   This fixed, unblurred corner cover paints only the existing bottom gutter;
-   it never scales a sheet, changes scrolling, or covers the navigation. */
+   This fixed, unblurred cover paints the gutter all round the paper (the frame);
+   it never scales a sheet, changes scrolling, or covers the navigation (every
+   fixed control sits above z-index 100).
+   Owner, 2026-12-01: a grey line showed above "Let's talk" and a light hairline at
+   its lower corners. Covering only the bottom gutter, the frame let a card that had
+   slid up behind the stack (Years) show in the top gutter, and its inner edge lay
+   exactly on the paper's: the papers behind came through the antialiased rounded
+   corners. The frame now covers every side and its inner edge sits 1px inside the
+   paper's, so only the front paper's own edge is ever seen. */
 html body > .bq-deck-edge { display: none !important; }
 html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge {
   display: block !important;
   position: fixed;
-  top: var(--bq-stack-top, 10px);
-  inset-inline: var(--bq-deck-gutter, 10px);
+  top: calc(var(--bq-stack-top, 10px) + 1px);
+  inset-inline: calc(var(--bq-deck-gutter, 10px) + 1px);
   bottom: auto;
   /* Safari's fixed containing block can be taller than 100dvh while its
      toolbar retracts. Anchor the mask to the PAPER height, not fixed inset:0,
      so the next sheet never peeks below the rim during that first swipe. */
-  height: var(--bq-stack-sheet-h);
-  border-radius: var(--bq-deck-radius, 22px);
+  height: calc(var(--bq-stack-sheet-h) - 2px);
+  border-radius: max(0px, calc(var(--bq-deck-radius, 22px) - 1px));
   background: transparent;
-  clip-path: inset(calc(100% - var(--bq-deck-radius, 22px)) -240px -240px);
   z-index: 100;
   pointer-events: none;
 }
