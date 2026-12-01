@@ -2351,24 +2351,23 @@
      be too shallow and the line ended under the bar, so there the cut rises, never above
      38 %. The "-own" values are the same lengths inside the fitted content (its zoom). */
   --room-reserve: max(76px, calc(var(--bq-dock-top, 92px) + 20px - var(--bq-deck-gutter, 10px)));
-  --room-ink: calc(var(--room-reserve) + 118px);
+  --room-ink: calc(var(--room-reserve) + 132px);
   --room-cut: clamp(38%, calc(100% - var(--room-ink)), 61.8%);
   --room-cut-own: clamp(38%, calc(100% - var(--room-ink) / var(--bq-paper-fit, 1)), 61.8%);
   --room-reserve-own: calc(var(--room-reserve) / var(--bq-paper-fit, 1));
 }
-/* a phone's line runs to three rows and some rooms add a link under it */
+/* a room with a link under its line needs one row more; a phone's line runs to three or
+   four rows. (An empty last row keeps the bar's room; a real box there added a row gap
+   and made every hero smaller at ordinary sizes, so the budgets below do the work.) */
+:root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 174px); }
 @media (max-width: 480px) {
-  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 152px); }
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 176px); }
+  :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 190px); }
 }
-/* The menu bar's room is a real box in the last row: when the rows above it need more than
-   the field holds, it is pushed past the sheet's foot, the paper fit sees that and draws the
-   hero a little smaller, so the last line still ends above the bar. */
-:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-inner::after {
-  content: "";
-  grid-area: 6 / 1 / 7 / 3;
-  block-size: var(--room-reserve-own, 0px);
-  inline-size: 1px;
-  pointer-events: none;
+/* the narrowest phones wrap the line once more */
+@media (max-width: 360px) {
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 200px); }
+  :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 214px); }
 }
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll::before {
   content: "";
@@ -2393,8 +2392,7 @@
   z-index: 1 !important;
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
-  /* the last row is the menu bar's room: nothing is placed in it, and when the rows above
-     need more than the field holds it is pushed past the sheet, which the paper fit sees */
+  /* the last row is the menu bar's room: nothing is placed in it */
   grid-template-rows: var(--room-cut-own, 61.8%) auto auto auto minmax(0, 1fr) var(--room-reserve-own, 0px) !important;
   align-items: start !important;
   justify-items: start !important;
