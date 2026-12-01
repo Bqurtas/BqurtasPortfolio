@@ -852,9 +852,16 @@
       }
       raf = requestAnimationFrame(frame);
     }
+    /* away from the page's top the name stays whole: re-written on its timer it was missing
+       or half drawn while the card played and while the next card rose over it */
+    const away = () => (window.scrollY || window.pageYOffset || 0) > 40;
     function next() {
       timer = 0;
       if (!running) return;
+      if (away() && phase === 'hold') {
+        timer = setTimeout(next, RECHECK_MS);
+        return;
+      }
       if (covered()) {
         rest();
         timer = setTimeout(wake, RECHECK_MS);
@@ -926,6 +933,15 @@
       sync();
     }
     document.addEventListener('visibilitychange', sync);
+    window.addEventListener('scroll', () => {
+      if (!running || !data || !away()) return;
+      if (phase === 'write' || phase === 'fade' || phase === 'gap') {
+        cancel();
+        whole();
+        phase = 'hold';
+        timer = setTimeout(next, RECHECK_MS);
+      }
+    }, { passive: true });
     /* a new theme or a new size: the resting name is drawn again in the new ink */
     const redraw = () => {
       if (phase === 'hold' && data) { readInk(); compose(); }

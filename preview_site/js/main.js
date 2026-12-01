@@ -3331,6 +3331,13 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
 
   /* Start fading/blurring a touch earlier so the hand-off feels soft */
   const fadeFrom = (raw) => ease(clamp01((raw - 0.02) / 0.58));
+  /* The veil shades the covered paper from the first pixels of a rise (ease-out): eased in
+     slowly, the first third of every rise had no visible edge and the covered card's shapes
+     looked cut by nothing. */
+  const veilFrom = (raw) => {
+    const t = clamp01((raw - 0.01) / 0.55);
+    return 1 - (1 - t) * (1 - t);
+  };
 
   /* ---- Scene cards (window.__bqScenes) ----
      A card with data-scene stays pinned for its own time: L card heights
@@ -3981,7 +3988,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
            It is a tone tied to the scroll position, not a movement, so it
            stays on under Reduce Motion. The footer is not a sheet, so the
            last card keeps its paper as the footer comes into view. */
-        const veil = toned ? fadeFrom(raw).toFixed(4) : '0';
+        const veil = toned ? veilFrom(raw).toFixed(4) : '0';
 
         /* Nothing below changes the pixels unless one of these did, so a
            settled sheet costs a WeakMap lookup and no style invalidation. */

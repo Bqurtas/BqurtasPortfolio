@@ -29,10 +29,12 @@
   const WINDOWS = [[0.03, 0.38], [0.12, 0.47], [0.21, 0.56], [0.3, 0.65], [0.39, 0.74]];
 
   /* The governor, in faces of a figure's fastest wheel. */
-  const PEAK = 28;      // faces a second at most (0.47 a frame at 60 Hz)
-  const CREEP = 18;     // the least a figure on its way turns (forward) until it brakes to land
-  const ACCEL = 90;     // faces a second², speeding up or turning round
-  const BRAKE = 45;     // faces a second², the soft stop on a number (or on zero)
+  /* quick enough that every figure has landed before the next card covers the board at a
+     normal pace (at 28 faces a second the wheels were still spinning, digits cut in half) */
+  const PEAK = 44;      // faces a second at most (0.73 a frame at 60 Hz)
+  const CREEP = 24;     // the least a figure on its way turns (forward) until it brakes to land
+  const ACCEL = 140;    // faces a second², speeding up or turning round
+  const BRAKE = 70;     // faces a second², the soft stop on a number (or on zero)
   const CATCH = 6;      // a second: how hard a figure catches up with a scroll ahead of it
   const PAUSE = 0.12;   // seconds at zero in a hover roll (the catalogue's breath)
   const FLOOR = 10;     // faces counted for a whole run of progress at least, so the start, the

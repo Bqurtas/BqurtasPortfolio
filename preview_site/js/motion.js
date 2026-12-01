@@ -93,7 +93,7 @@
     };
     var revealItems = Array.from(document.querySelectorAll(
       '[data-motion], #contact .qc-card, #contact .pitch-wrap, ' +
-      '.bio-doc-btn, .footer-stage-copy, .footer-main-v249 > *, .practice-note .software-head, ' +
+      '.bio-doc-btn, .practice-note .software-head, ' +
       '.pj-room-mark, .studio-card, .studio-step, .studio-proof-item, .pj-cta-section'
     ));
     revealItems.forEach(function (el, index) {
