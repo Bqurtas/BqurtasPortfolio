@@ -12,7 +12,7 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=62f019849d9c" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
   <link rel="preload" as="style" href="css/experience.min.css?v=273171c0b271" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=ae58aa810d33" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=45a88dd3406c" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
@@ -1006,7 +1006,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
   <link rel="stylesheet" href="css/experience.min.css?v=273171c0b271">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=ae58aa810d33">
+  <link rel="stylesheet" href="css/polish.min.css?v=45a88dd3406c">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=a1cc5ce6e48a">
@@ -3738,7 +3738,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=9495e9461571', { updateViaCache: 'none' })
+            .register('/sw.js?v=ce8e4057e49f', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
