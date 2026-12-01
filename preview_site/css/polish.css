@@ -8289,7 +8289,7 @@ html body .subscribe-title {
    ========================================================================== */
 @layer bq-whole-words {
   .room-hero-title, .section-title, .bio-block-title, .bq-chapter-title, .sx-title, .tool-name,
-  .index-row-title, .blog-card-title, .subscribe-title, .footer-cta-title,
+  .tool-ic--txt, .index-row-title, .blog-card-title, .subscribe-title, .footer-cta-title,
   .service-name, .mm-link-text, .bio-card h4, .tl-card h4, .cert-item h4,
   .pitch-head h3, .bq-chapter-title :is(em, span, strong, b, i),
   .room-hero-title :is(em, span, strong, b, i), .section-title :is(em, span, strong, b, i),
