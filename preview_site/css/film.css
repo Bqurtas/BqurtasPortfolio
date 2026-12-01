@@ -2813,6 +2813,11 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
 :root[data-film][data-theme="dark"] body .sites-sheet .site-phone {
   border-color: color-mix(in srgb, var(--bg) 14%, transparent) !important;
 }
+/* a narrow window's bar keeps the address and the arrow only: the word 'Visit' ran into
+   the address on 320-360 px phones (VISITER, BESÖK) */
+@media (max-width: 420px), (orientation: landscape) and (max-height: 560px) and (max-width: 720px) {
+  :root[data-film] body .sites-sheet .site-bar-end > span { display: none !important; }
+}
 /* small screens: the address keeps some air inside the window's bar */
 @media (max-width: 480px), (orientation: landscape) and (max-height: 560px) {
   :root[data-film] body .sites-sheet .site-url { padding-block: 1px !important; line-height: 1.5 !important; }

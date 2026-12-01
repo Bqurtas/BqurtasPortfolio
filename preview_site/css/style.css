@@ -3008,7 +3008,8 @@ html body .sites-stage .site-num {
    the screen's bar, so the row names only the kind of site. */
 @container sites-index (max-width: 278px) {
   .site-host { display: none; }
-  .site-kind::after { content: none; }
+  /* as specific as the separator rule above, or a lone '·' hung after the kind */
+  .site-kind:not(:last-child)::after { content: none; }
 }
 .site-live {
   position: relative;

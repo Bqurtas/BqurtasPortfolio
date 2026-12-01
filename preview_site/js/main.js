@@ -3049,7 +3049,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       let widest = 0;
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-        const words = /\S+/g;
+        /* a run the browser cannot break (non-breaking spaces join a phone number) is one word */
+        const words = /[^ \t\n\r\f]+/g;
         for (let word = words.exec(node.nodeValue); word; word = words.exec(node.nodeValue)) {
           range.setStart(node, word.index);
           range.setEnd(node, word.index + word[0].length);

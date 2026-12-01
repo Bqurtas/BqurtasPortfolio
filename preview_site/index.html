@@ -18,7 +18,7 @@
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=14885592294b" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=278e3dce9393" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -924,9 +924,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=ee9b1490b5f5" data-href="css/style.v417.min.css?v=ee9b1490b5f5" fetchpriority="high" id="bqFullCss">
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=7fafe78b5628" data-href="css/style.v417.min.css?v=7fafe78b5628" fetchpriority="high" id="bqFullCss">
   <link rel="stylesheet" href="css/modern-framer.min.css?v=62f019849d9c">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=ee9b1490b5f5"></noscript>
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=7fafe78b5628"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -1009,7 +1009,7 @@
   <link rel="stylesheet" href="css/polish.min.css?v=a2d670b3f709">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=27c7c663204e">
+  <link rel="stylesheet" href="css/film.min.css?v=9b3d276b6d4b">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
   <link rel="stylesheet" href="css/scenes.min.css?v=7de17e356628">
@@ -3139,7 +3139,7 @@
             <i class="fa-brands fa-whatsapp"></i>
             <div>
               <span class="mono">— <span data-i18n="qc.call">Call Direct</span></span>
-              <p>+964 751 788 49 85</p>
+              <p>+964&nbsp;751&nbsp;788&nbsp;49&nbsp;85</p>
             </div>
           </a>
           <a class="qc-card" href="https://www.google.com/search?q=Barakat+Qurtas" target="_blank" rel="noopener" aria-label="Barakat Qurtas">
@@ -3638,7 +3638,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=14885592294b"></script>
+  <script defer src="js/main.v420.min.js?v=278e3dce9393"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=fe34363d3486"></script>
@@ -3831,7 +3831,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=7c3babc9731b', { updateViaCache: 'none' })
+            .register('/sw.js?v=a201c291a4e0', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
