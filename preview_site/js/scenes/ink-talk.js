@@ -354,7 +354,11 @@
       }
     };
     let rb = 20, gBits = 1900, gLive = 1900, rest = 0, start = 0;
-    let dropX = [], dropG = [];
+    let dropX = [], dropG = [], dropV = [];
+    /* where the drops leave from: under the title's foot (owner, 2026-12-01: falling from the
+       card's top edge, a drop hung there as a lone black shape whenever the scroll paused) */
+    let dropY0 = 0;
+    const GROW = 0.14;           // of a drop's fall: it forms under the letters, then falls
     let rect = null, stale = true;
 
     /* ---------- the scroll's ink: a replayable simulation ---------- */
@@ -408,6 +412,13 @@
     };
     /* a drop and its tail: the tail hangs above it and lags further the faster it falls */
     const moveDrop = (d, h, g, surfaceAt, onImpact) => {
+      /* a scroll drop forms under the letters before it is whole */
+      if (d.grow && !d.inside && d.age < d.grow) {
+        d.age += h;
+        const f = Math.min(1, d.age / d.grow);
+        d.r = d.r0 * (0.4 + 0.6 * f);
+        d.tr = d.tr0 * (0.4 + 0.6 * f);
+      }
       if (!d.inside) d.vy += g * h;
       else { const k = Math.exp(-h * 7); d.vx *= k; d.vy *= k; d.r -= d.r0 * h / 0.32; }
       d.x += d.vx * h;
@@ -444,9 +455,11 @@
       while (sim.spawned < DROPS.length && sim.step >= Math.round(DROPS[sim.spawned].p * STEPS)) {
         const i = sim.spawned++;
         const r0 = rb * DROPS[i].r;
+        const y0 = dropY0 + r0 * 0.9;
         sim.drops.push({
-          i, x: dropX[i], y: -r0 * 2.2, vx: 0, vy: 0, r: r0, r0, inside: false,
-          tx: dropX[i], ty: -r0 * 2.2 - r0 * 0.5, tvx: 0, tvy: 0, tr: r0 * 0.56, tr0: r0 * 0.56, tin: false
+          i, x: dropX[i], y: y0, vx: 0, vy: dropV[i] || 0, r: r0 * 0.4, r0, inside: false,
+          tx: dropX[i], ty: y0 - r0 * 0.5, tvx: 0, tvy: dropV[i] || 0, tr: r0 * 0.22, tr0: r0 * 0.56, tin: false,
+          grow: FALL * SECONDS * GROW, age: 0
         });
       }
       for (let k = sim.drops.length - 1; k >= 0; k--) {
@@ -745,11 +758,14 @@
 
       /* the title: where its letters stand */
       let x0 = w * 0.25, x1 = w * 0.75;
+      dropY0 = rest * 0.5;
       if (title) {
         const tr = title.getBoundingClientRect();
         if (tr.width && tr.height) {
           x0 = (tr.left - box.left) / k;
           x1 = (tr.right - box.left) / k;
+          const foot = (tr.bottom - box.top) / k;
+          if (Number.isFinite(foot) && foot > 0) dropY0 = Math.min(foot, rest - rb);
           try {
             const range = document.createRange();
             range.selectNodeContents(title);
@@ -768,13 +784,17 @@
       const lineX1 = clamp(Math.max(x0, x1), lineX0 + 1, w - rb * 1.5);
       const rtl = (geom && geom.rtl) || (ctx && ctx.rtl && ctx.rtl());
       dropX = DROPS.map((d) => (rtl ? lineX1 - d.at * (lineX1 - lineX0) : lineX0 + d.at * (lineX1 - lineX0)));
-      /* every drop takes the same share of p to fall, however far it falls */
+      /* every drop takes the same share of p to fall, however far it falls; it leaves the
+         title's foot already moving (a third of its mean speed), so it never hangs there */
       const T = FALL * SECONDS;
+      dropV = [];
       dropG = DROPS.map((d, i) => {
         const r0 = rb * d.r;
         const surfaceY = start - rise() * i;
-        const dist = Math.max(40, surfaceY + r0 * 2.2 + r0 * 0.4);
-        return 2 * dist / (T * T);
+        const dist = Math.max(40, surfaceY - (dropY0 + r0 * 0.9) + r0 * 0.4);
+        const v0 = (dist / T) / 3;
+        dropV[i] = v0;
+        return 2 * (dist - v0 * T) / (T * T);
       });
 
       chain.forEach((b, i) => { b.r = rb * (1 - 0.058 * i); });
