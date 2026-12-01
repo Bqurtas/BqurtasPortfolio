@@ -8,6 +8,18 @@
   'use strict';
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  /* The two sizes this bundle needs while it starts are read here, before it
+     writes anything. Read after the rooms below have added their cards and set
+     --app-vh, either one made the browser recalculate the style of the whole
+     page in the middle of this script, work the next frame does anyway.
+     Nothing between here and their use moves or resizes these elements. */
+  const startLayout = (() => {
+    const field = $('#chatText'), readerScroll = $('#rdScroll');
+    return {
+      chatWidth: field ? field.clientWidth : 0,
+      readerTop: readerScroll ? Math.max(0, readerScroll.scrollTop || 0) : 0
+    };
+  })();
   const CDN = (window.BQ_GALLERY && window.BQ_GALLERY.MEDIA_BASE) || '';
   const scrollTarget = (target, options = {}) => {
     if (!target) return;
@@ -937,17 +949,22 @@
     /* rebuild quick chips in the new language, or when the lazy knowledge
        base arrives after the first opening of the panel. */
     let placeholderProbe = null;
+    const PROBE_BASE = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;';
+    const addPlaceholderProbe = () => {
+      if (!placeholderProbe) {
+        placeholderProbe = document.createElement('div');
+        placeholderProbe.setAttribute('aria-hidden', 'true');
+        placeholderProbe.style.cssText = PROBE_BASE;
+        document.body.appendChild(placeholderProbe);
+      }
+      return placeholderProbe;
+    };
     const placeholderHeight = (style) => {
       const text = input.placeholder || '';
       const width = input.clientWidth;
       if (!text || width < 2) return 0;
-      if (!placeholderProbe) {
-        placeholderProbe = document.createElement('div');
-        placeholderProbe.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(placeholderProbe);
-      }
-      const probe = placeholderProbe;
-      probe.style.cssText = 'position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;';
+      const probe = addPlaceholderProbe();
+      probe.style.cssText = PROBE_BASE;
       probe.style.width = `${width}px`;
       probe.style.fontFamily = style.fontFamily;
       probe.style.fontSize = style.fontSize;
@@ -988,7 +1005,7 @@
     input.addEventListener('input', fitChatField);
     if (typeof ResizeObserver === 'function') {
       let frame = 0;
-      let lastWidth = input.clientWidth;
+      let lastWidth = startLayout.chatWidth;
       new ResizeObserver(() => {
         const width = input.clientWidth;
         if (width === lastWidth) return;
@@ -997,8 +1014,22 @@
         frame = requestAnimationFrame(fitChatField);
       }).observe(input);
     }
-    document.fonts?.ready.then(() => fitChatField());
-    fitChatField();
+    /* While this bundle starts, the closed panel's field is fitted just after
+       the next frame, once the page's layout is up to date: fitted here, it
+       recalculated the style of the whole page inside this task. The probe
+       joins the body now, in its usual place after the cards above. A field
+       with no width yet (the page's styles are still arriving) is fitted by
+       the observer above as soon as it has one, when it first got its probe
+       before as well. Fonts already in when the bundle starts add nothing to
+       that; fonts that arrive later fit it at once, as before. Opening the
+       panel fits it in its first frame, as before. */
+    let starting = true;
+    document.fonts?.ready.then(() => { if (!starting) fitChatField(); });
+    if (input.tagName === 'TEXTAREA' && startLayout.chatWidth >= 2) {
+      if (!input.value && input.placeholder) addPlaceholderProbe();
+      requestAnimationFrame(() => setTimeout(fitChatField, 0));
+    }
+    Promise.resolve().then(() => { starting = false; });
     input.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
       event.preventDefault();
@@ -3627,13 +3658,15 @@
       if (!rd.top || !rd.scroll) return;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       let frame = 0;
-      const update = () => {
-        frame = 0;
-        const position = Math.max(0, rd.scroll.scrollTop || 0);
+      const show = (position) => {
         const shown = rd.top.classList.contains('is-shown') ? position > 40 : position > 160;
         rd.top.classList.toggle('is-shown', shown);
         rd.top.setAttribute('aria-hidden', String(!shown));
         rd.top.tabIndex = shown ? 0 : -1;
+      };
+      const update = () => {
+        frame = 0;
+        show(Math.max(0, rd.scroll.scrollTop || 0));
       };
       const queue = () => { if (!frame) frame = requestAnimationFrame(update); };
       rd.top.addEventListener('click', () => {
@@ -3644,7 +3677,7 @@
       rd.scroll.addEventListener('touchmove', queue, { passive:true });
       window.addEventListener('pageshow', queue);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) queue(); });
-      update();
+      show(startLayout.readerTop);   // the reader's position, read before this bundle's first write
     })();
     rd.like?.addEventListener('click', () => {
       const p = curPostObj; if (!p) return;

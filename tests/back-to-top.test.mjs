@@ -24,7 +24,7 @@ function fixture({ reduced = false, reader = false, initial = 0 } = {}) {
     scrollTo(options) { scrolls.push(options); this.scrollY = options.top; this.fire('scroll'); }
   };
   return { control, scroller, window, document, scrolls, queue,
-    context:{ window, document, rd:{ top:control, scroll:scroller }, requestAnimationFrame:callback => { queue.set(++next, callback); return next; } },
+    context:{ window, document, rd:{ top:control, scroll:scroller }, startLayout:{ readerTop:initial }, requestAnimationFrame:callback => { queue.set(++next, callback); return next; } },
     flush() { const pending = [...queue.values()]; queue.clear(); pending.forEach(callback => callback()); assert.equal(queue.size, 0); },
     scroll(value) { if (reader) { scroller.scrollTop = value; scroller.fire('scroll'); } else { window.scrollY = value; window.fire('scroll'); } this.flush(); },
     click() { let prevented = false; control.fire('click', { button:0, preventDefault() { prevented = true; } }); this.flush(); return prevented; }

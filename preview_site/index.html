@@ -3566,7 +3566,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=ef550a291417';
+        s.src = 'js/enhance.v420.min.js?v=f947de7aa266';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3732,7 +3732,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8b1b7ffdbb27', { updateViaCache: 'none' })
+            .register('/sw.js?v=a8c802eaa1d2', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
