@@ -24,6 +24,7 @@ import { articleContent, rewriteArticleContent } from './_article-content.js';
 import { BEHANCE_SEGMENT, loadBehanceCatalogue, shortDescription } from './_behance-catalog.js';
 import { PERMISSIONS_POLICY, HSTS } from './_security-headers.js';
 import { KUFI_FACES } from './_font-faces.js';
+import { guardAssetVersion } from './_asset-guard.js';
 
 /* The face that holds every Sorani and Arabic letter. The shell preloads only
    the Latin face; pages in those two languages preload this one as well, or
@@ -547,7 +548,11 @@ export async function onRequest(context) {
   }
   const r = resolve(url.pathname);
   if (!r) {
-    if (isPassthroughPath(url.pathname, request)) return next();
+    if (isPassthroughPath(url.pathname, request)) {
+      /* a versioned file this release does not carry is served, never cached (_asset-guard.js) */
+      const guarded = await guardAssetVersion(url, next);
+      return guarded || next();
+    }
     return serveNotFound(request, url, env);
   }
   if (!env || !env.ASSETS) return next();
