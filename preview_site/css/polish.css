@@ -2369,8 +2369,10 @@ html body #design#design#design.paper-stack > .section.practice-note .bio-teaser
    ROOMS — Biography, Contact and the Journal speak the home sheets' language.
    ========================================================================== */
 html body :is(#bio#bio#bio#bio, #contact#contact#contact#contact, #blog#blog#blog#blog, #behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio) {
-  --rm-mute: color-mix(in srgb, var(--ink) 58%, transparent);
-  --rm-faint: color-mix(in srgb, var(--ink) 42%, transparent);
+  /* both read at 4.5:1 or more on the paper, in both themes (PageSpeed accessibility, owner
+     2026-12-01: "every score 100"); were 58% and 42% */
+  --rm-mute: color-mix(in srgb, var(--ink) 62%, transparent);
+  --rm-faint: color-mix(in srgb, var(--ink) 60%, transparent);
   --rm-line: color-mix(in srgb, var(--ink) 11%, transparent);
   --rm-wash: color-mix(in srgb, var(--ink) 4.5%, transparent);
   --rm-serif: 'Fraunces', 'Noto Kufi Arabic', serif;
@@ -8382,4 +8384,20 @@ html body .footer.footer.footer.footer-v249.paper-sheet > .paper-scroll.paper-sc
 html body .footer.footer-v249.paper-sheet[data-paper-fit] .footer-stage .footer-kicker,
 html body .footer.footer-v249.paper-sheet[data-paper-fit] .footer-stage .film-name {
   zoom: max(1, calc(.95 / var(--bq-paper-fit, 1)));
+}
+
+
+/* ═════ contrast floor (owner, 2026-12-01: "every score 100") ═════
+   Text that rests on a card at load reads at 4.5:1 or more. The spotlight dims (the websites
+   rows, the honours rows) start only once the deck is two cards away (main.js .is-deck-near),
+   so the dims are unchanged while a card is read, and nothing changes in sight. */
+html body #design#design#design#design#design#design #sites#sites:not(.is-deck-near) .site-row {
+  opacity: 1 !important;
+}
+html body #design#design#design#design#design#design #sites#sites .sites-head .section-num,
+html body #design#design#design#design#design#design #sites#sites .site-bar-end {
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+html body #bio#bio#bio#bio#bio .paper-sheet:not(.is-deck-near) .index-layout--honors .index-row {
+  opacity: 1;
 }

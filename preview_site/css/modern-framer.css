@@ -4114,7 +4114,7 @@ body:has(> #cookieCard.is-shown) #design > .hero .hero-corner--bl {
   align-items: center;
   gap: 8px;
   margin-bottom: 14px !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 62%, transparent) !important;   /* 4.5:1 on the paper (was 52%) */
   letter-spacing: .14em !important;
 }
 
@@ -14745,7 +14745,7 @@ body.menu-open .mobilebar {
   display: inline-flex !important;
   align-items: center !important;
   margin-bottom: 12px !important;
-  color: color-mix(in srgb, var(--ink) 48%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 62%, transparent) !important;   /* 4.5:1 on the paper (was 48%) */
 }
 
 .room.paper-stack > .section.paper-sheet .section-title {
@@ -15402,7 +15402,7 @@ html .room.paper-stack > .paper-sheet.room-sheet--one .section-num {
   margin: 0 0 10px !important;
   font-size: 11px !important;
   letter-spacing: .14em !important;
-  color: color-mix(in srgb, var(--ink) 52%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 62%, transparent) !important;   /* 4.5:1 on the paper (was 52%) */
 }
 
 html .room.paper-stack > .paper-sheet.room-sheet--one .room-hero-title {

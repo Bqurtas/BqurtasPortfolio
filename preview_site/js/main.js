@@ -3878,12 +3878,32 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
        was first warmed (the wall's tiles) are fetched at the next hand-over. */
     const warmed = new WeakSet();
     let warmedFrom = -1;
+    /* The papers this far ahead are marked .is-deck-near, for good: a card's spotlight dims
+       (the honours rows, the websites rows, the timeline's far years) start there, two cards
+       before it can be seen, so nothing changes in sight. Until then its text rests at full
+       ink, and a page that has just loaded reads at full contrast all the way down. */
+    /* Picture warming waits for the page's load and a quiet second, or the first scroll:
+       fetched with the page, the next cards' pictures competed with its scripts. */
+    let warmOpen = typeof document === 'undefined' || document.readyState === 'complete';
+    let warmWanted = -1;
+    const openWarm = () => {
+      if (warmOpen) return;
+      warmOpen = true;
+      if (warmWanted >= 0) { warmedFrom = -1; warmAhead(warmWanted); }
+    };
+    if (!warmOpen && typeof window.addEventListener === 'function') {
+      window.addEventListener('load', () => window.setTimeout(openWarm, 1000), { once: true });
+      window.addEventListener('scroll', openWarm, { once: true, passive: true });
+    }
     const warmAhead = (from) => {
       if (from === warmedFrom) return;   // called every frame: work only when a new paper is reached
       warmedFrom = from;
+      warmWanted = from;
       const last = Math.min(sheets.length - 1, from + 2);
       for (let i = Math.max(0, from); i <= last; i += 1) {
         const sheet = sheets[i];
+        sheet?.classList?.add?.('is-deck-near');
+        if (!warmOpen) continue;
         if (!sheet || typeof sheet.querySelectorAll !== 'function'
           || sheet.classList?.contains?.('work')) continue;
         const max = Math.max(48, Number(sheet.dataset?.warmMax) || 0);

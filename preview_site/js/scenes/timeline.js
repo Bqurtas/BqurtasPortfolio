@@ -214,7 +214,10 @@
         const g = Math.exp(-Math.pow(d / 0.42, 2));
         put(el, 'visibility', 'visible');
         put(el, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) translateX(-50%) scale(' + (0.24 + 0.76 * g).toFixed(4) + ')');
-        put(el, 'opacity', (0.3 + 0.7 * Math.sqrt(g)).toFixed(3));
+        /* the far years fade only once the deck is near this card (main.js .is-deck-near);
+           before, the ruler rests at full ink */
+        const near = !sheet.classList || sheet.classList.contains('is-deck-near');
+        put(el, 'opacity', near ? (0.3 + 0.7 * Math.sqrt(g)).toFixed(3) : '1');
       });
       roles.forEach((r) => {
         const ra = cx + (r.a - pos) * geo.S;
