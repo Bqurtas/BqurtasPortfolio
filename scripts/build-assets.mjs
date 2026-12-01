@@ -182,7 +182,10 @@ async function compileJavaScript() {
       ecma: 2020,
       compress: { passes: 2 },
       mangle: true,
-      format: { comments: false }
+      // The intent-loaded bundle runs its room set-ups as soon as it arrives.
+      // Bracketed IIFEs are compiled with the streamed script, off the main
+      // thread, instead of one by one when each is first called.
+      format: { comments: false, wrap_iife: input === 'js/enhance.js' }
     });
     if (!result.code) throw new Error(`Terser produced no output for ${input}`);
     if (await writeIfChanged(path.join(siteRoot, output), `${result.code}\n`)) {
