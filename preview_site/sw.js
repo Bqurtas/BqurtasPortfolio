@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = 'e7f935eaaccb'; // generated from this worker and the app shell
+const SW_VERSION = '78140dfc11e5'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -141,7 +141,14 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         } catch (error) {
-          return (await cachedEntry(DOC_FALLBACK)) || Response.error();
+          const offline = await cachedEntry(DOC_FALLBACK);
+          if (!offline) return Response.error();
+          /* The precached /index.html arrives through the host's redirect to /,
+             and a redirected response may not answer a navigation: hand over
+             its body as a response of its own. */
+          return offline.redirected
+            ? new Response(offline.body, { status: offline.status, statusText: offline.statusText, headers: offline.headers })
+            : offline;
         }
       })()
     );

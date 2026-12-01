@@ -90,11 +90,19 @@ async function loadServiceWorker({
   cachePutFails = false,
   cacheReadFails = false,
   cachedAssetUrl = '',
-  basicNetworkResponse = false
+  basicNetworkResponse = false,
+  redirectedShell = false
 } = {}) {
   const handlers = {};
   const added = [];
-  const offlinePage = new Response('offline shell');
+  const offlinePage = new Response('offline shell', { headers: { 'Content-Type': 'text/html' } });
+  /* Pages answers /index.html with a redirect to /, so the precached copy is a
+     followed redirect (Response.redirected is true and survives clone()). */
+  const shell = () => {
+    const copy = offlinePage.clone();
+    if (redirectedShell) Object.defineProperty(copy, 'redirected', { value: true });
+    return copy;
+  };
   let skipped = false;
   let fetchCount = 0;
   let putCount = 0;
@@ -109,7 +117,7 @@ async function loadServiceWorker({
       matchCount += 1;
       if (cacheReadFails) throw new Error('simulated cache read failure');
       const key = typeof request === 'string' ? request : request.url;
-      if (key === '/index.html') return offlinePage.clone();
+      if (key === '/index.html') return shell();
       return key === cachedAssetUrl ? new Response('cached asset') : undefined;
     },
     async put() {
@@ -185,6 +193,23 @@ test('service worker never intercepts API requests and serves first-install offl
     waitUntil() {}
   });
   const response = await responsePromise;
+  assert.equal(await response.text(), 'offline shell');
+});
+
+test('an offline navigation never gets the redirected copy of the shell', async () => {
+  // A redirected response may not answer a navigation (its redirect mode is manual):
+  // the worker hands over the same body as a response of its own.
+  const worker = await loadServiceWorker({ offline: true, redirectedShell: true });
+  let responsePromise;
+  worker.handlers.fetch({
+    request: { method: 'GET', url: 'https://bqurtas.com/ku/bio', headers: new Headers({ Accept: 'text/html' }), mode: 'navigate' },
+    respondWith(value) { responsePromise = value; },
+    waitUntil() {}
+  });
+  const response = await responsePromise;
+  assert.equal(response.redirected, false);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('Content-Type') || '', /text\/html/);
   assert.equal(await response.text(), 'offline shell');
 });
 
