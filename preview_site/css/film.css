@@ -2361,13 +2361,13 @@
    and made every hero smaller at ordinary sizes, so the budgets below do the work.) */
 :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 174px); }
 @media (max-width: 480px) {
-  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 176px); }
-  :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 190px); }
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 204px); }
+  :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 218px); }
 }
-/* the narrowest phones wrap the line once more */
+/* the narrowest phones wrap the line once more (Swedish, Kurmanji and French lines are the longest) */
 @media (max-width: 360px) {
-  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 200px); }
-  :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 214px); }
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 216px); }
+  :root[data-film] body :is(#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet { --room-ink: calc(var(--room-reserve) + 230px); }
 }
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll::before {
   content: "";
