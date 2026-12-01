@@ -3018,7 +3018,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
      already counts the smaller title and nothing is written when every word
      fits. Names that stand side by side (the tools, the menu's rooms) take the
      smallest size among them, so one long name does not look like a mistake. */
-  const WHOLE_WORDS = '.room-hero-title, .section-title, .bio-block-title, .bq-chapter-title, .sx-title, .tool-name, .index-row-title, .blog-card-title, .subscribe-title, .footer-cta-title, .service-name, .mm-link-text, .bio-card h4, .tl-card h4, .cert-item h4, .pitch-head h3';
+  const WHOLE_WORDS = '.room-hero-title, .section-title, .bio-block-title, .bq-chapter-title, .sx-title, .tool-name, .index-row-title, .blog-card-title, .subscribe-title, .footer-cta-title, .service-name, .mm-link-text, .bio-card h4, .tl-card h4, .cert-item h4, .pitch-head h3, .qc-card p';
   const WHOLE_WORD_SETS = [['.tool-name', '.tools-grid'], ['.mm-link-text', '.mm-nav']];
   const WHOLE_WORD_FLOOR = 9.5;   // px: a small label is not drawn under this size to fit
   const wholeWordZoom = new WeakMap();
@@ -5159,7 +5159,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
    thin line drawn across the selected row. Pointing at or
    focusing the stage holds it.
    ========================================================= */
-window.__bqStageWalk = function stageWalk({ stage, count, current, select, line, dwell = 6000 }) {
+window.__bqStageWalk = function stageWalk({ stage, count, current, select, line, dwell = 6000, followsScroll = false }) {
   if (!stage) return null;
   const sheet = stage.closest('.paper-sheet, .section');
   let run = null;
@@ -5175,7 +5175,11 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
      (the class changes only on a transition, and the observer below hears it). */
   const mayWalk = () => inView && count() > 1 && !covered()
     && !pointerHeld && !focusHeld && !hold && !document.hidden
-    && !sheet?.classList.contains('is-scene-active');
+    && !sheet?.classList.contains('is-scene-active')
+    /* a stage whose scene follows the scroll (the websites) lets the scroll choose
+       even while its card is still rising; the timer walks it only when the card
+       reads without a scene */
+    && !(followsScroll && sheet?.__bqScene?.length > 0);
 
   const stop = () => {
     if (!run) return;
@@ -5272,6 +5276,7 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
         current: () => state.current,
         select: (index) => state.select(index),
         line: (index) => state.items[index]?.querySelector('.site-progress'),
+        followsScroll: true,
       });
     }
 

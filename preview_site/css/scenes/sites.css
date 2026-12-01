@@ -1,0 +1,62 @@
+/* Scene: sites (the existing card #sites; js/scenes/sites.js).
+   The browser window shows 780 of each 900 px tall screenshot and the phone 780 of 844, so
+   each site can scroll slowly inside its frame; the renderer moves the screenshots with
+   transform (the next site rises over the last) and writes a row's presence into
+   --sx-site-o. The scroll drives everything here: no transition, no swing, no stacking by
+   state. The device frames stay only as thin as a device needs. Resting state (no
+   renderer): the selected site at the top of its page, as the markup has it. */
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-view {
+  aspect-ratio: 1440 / 780 !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-window .site-shot {
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1440 / 900 !important;
+  object-fit: cover !important;
+  object-position: 50% 0 !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-phone {
+  aspect-ratio: 390 / 780 !important;
+  border-width: clamp(1.5px, .16vw, 2.5px) !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-phone .site-shot {
+  inset: 0 0 auto 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 390 / 844 !important;
+}
+
+/* A later site always lies over an earlier one, whichever is selected. */
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-shot {
+  z-index: auto !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-window {
+  border-color: color-mix(in srgb, var(--bg) 12%, transparent) !important;
+}
+
+/* Rows and notes follow the scroll, not a timer. */
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-row {
+  opacity: var(--sx-site-o, .4) !important;
+  transition: none !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-item.is-active .site-row {
+  opacity: var(--sx-site-o, 1) !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-note {
+  transform: none !important;
+  transition: none !important;
+}
+
+:root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-progress {
+  transition: none !important;
+}

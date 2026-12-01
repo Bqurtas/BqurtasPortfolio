@@ -56,7 +56,7 @@ export const sceneScriptBundles = [
   ['js/scene-common.min.js', ['js/works.js', ...sceneSources(['dock', 'loupe', 'reveal', 'living-type', 'odometer', 'tilt'])]],
   /* The home, in its cards' order: From pencil to Illustrator first. */
   ['js/scene-home.min.js', sceneSources([
-    'ai-build', 'xray', 'statement-live', 'books-rows', 'flight', 'book-flip', 'orbit', 'picture-list',
+    'ai-build', 'xray', 'statement-live', 'books-rows', 'flight', 'book-flip', 'orbit', 'sites', 'picture-list',
     'years', 'figures', 'clients-plate', 'halftone', 'ink-talk', 'signature'
   ])],
   ['js/scene-portfolio.min.js', sceneSources([

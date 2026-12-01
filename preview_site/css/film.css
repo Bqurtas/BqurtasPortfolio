@@ -2781,6 +2781,50 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-note { max-inline-size: 46em !important; }
 }
 
+/* ═════ sites-sideways ═════ */
+/* A phone held sideways (owner, 2026-12-01: the websites card is back on the home). Stacked
+   under the screen, the three names ran into each other and the card was drawn at half
+   size; as on wide screens, the heading, the names and the note take the leading column and
+   the screen with its phone the other. The stage only lends its parts to the card's grid
+   (its colours still pass down to them). */
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 1024px) {
+  :root[data-film] body #design#design#design#design .sites-sheet .sheet-mid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important;
+    grid-template-rows: auto auto 1fr !important;
+    grid-template-areas: "head screen" "index screen" "notes screen" !important;
+    align-items: start !important;
+    align-content: center !important;
+    column-gap: clamp(20px, 4vw, 44px) !important;
+    row-gap: clamp(8px, 2.6vh, 14px) !important;
+  }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-head { grid-area: head !important; margin: 0 !important; min-inline-size: 0 !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-head-row { margin-block-end: clamp(6px, 2vh, 10px) !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-title { max-inline-size: none !important; font-size: clamp(19px, 6.4vh, 28px) !important; line-height: 1.08 !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-stage { display: contents !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-screen {
+    grid-area: screen !important;
+    align-self: center !important;
+    justify-self: stretch !important;
+    inline-size: auto !important;
+    max-inline-size: none !important;
+    margin: 0 !important;
+    margin-inline-end: clamp(10px, 2.4%, 22px) !important;
+  }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-index { grid-area: index !important; flex-direction: column !important; gap: 0 !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-item { flex: none !important; border-top: 1px solid var(--site-line) !important; border-bottom: 0 !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-row { padding: clamp(5px, 1.8vh, 8px) 0 clamp(4px, 1.4vh, 6px) !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-name { font-size: clamp(15px, 4.6vh, 19px) !important; white-space: nowrap !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-id { display: flex !important; flex-direction: column !important; align-items: flex-start !important; min-inline-size: 0 !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-meta { margin-top: 2px !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-notes { grid-area: notes !important; padding: clamp(5px, 1.8vh, 8px) 0 0 !important; border-top: 1px solid var(--site-line) !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-note { font-size: clamp(12px, 3.6vh, 14px) !important; line-height: 1.45 !important; }
+}
+/* the shortest of them: the names stand alone (each site's address is in the window's bar) */
+@media (orientation: landscape) and (max-height: 400px) and (max-width: 1024px) {
+  :root[data-film] body #design#design#design#design .sites-sheet .site-meta { display: none !important; }
+}
+
 /* ═════ steady ═════ */
 /* Steady while scrolling (owner, 2026-11-22): nothing on a sheet moves because the page is
    being scrolled. The archive's bars and numbers stand complete (its wall of work keeps its

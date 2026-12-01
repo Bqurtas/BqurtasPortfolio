@@ -8296,7 +8296,7 @@ html body .subscribe-title {
   .bio-block-title :is(em, span, strong, b, i), .sx-title :is(em, span, strong, b, i),
   .index-row-title :is(em, span, strong, b, i), .blog-card-title :is(em, span, strong, b, i),
   .footer-cta-title :is(em, span, strong, b, i),
-  #grid .card-caption .card-title, .qc-card .mono, .qc-card .mono span {
+  #grid .card-caption .card-title, .qc-card .mono, .qc-card .mono span, .qc-card p {
     overflow-wrap: normal !important;
     word-break: normal !important;
     hyphens: manual !important;
