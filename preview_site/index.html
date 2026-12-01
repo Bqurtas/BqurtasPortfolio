@@ -856,7 +856,13 @@
       schedule();
       document.addEventListener('DOMContentLoaded', function () {
         if (probe && document.body) document.body.appendChild(probe);
-        refresh();
+        // Read again in the next frame, not inside this event. The site's own
+        // DOM-ready work runs right after it and changes the page before its
+        // first read, so a read here laid the whole page out once for nothing.
+        // The frame still has the value before it paints, and shell preparation
+        // (below) still reads it fresh before fitting.
+        refreshProbe = true;
+        schedule();
       }, { once: true });
       // Refresh before fitting, never as a side effect of revealing an
       // already-measured shell: that left its contents one frame behind.
@@ -3732,7 +3738,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8b1b7ffdbb27', { updateViaCache: 'none' })
+            .register('/sw.js?v=25892f50016f', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

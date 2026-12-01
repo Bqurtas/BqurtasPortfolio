@@ -17,12 +17,29 @@ function target() {
   };
 }
 
+// A phone browser lays the page out before it answers these reads (innerWidth and
+// innerHeight under a viewport meta, visualViewport.width/height): count them.
+function forcesLayout(object, keys, layout) {
+  const values = {};
+  for (const key of keys) {
+    values[key] = object[key];
+    Object.defineProperty(object, key, {
+      configurable: true, enumerable: true,
+      get() { layout.reads++; return values[key]; },
+      set(value) { values[key] = value; },
+    });
+  }
+  return values;
+}
+
 function fixture({ width = 390, height = 700, smallHeight = height, visualViewport = true, resizeObserver = true } = {}) {
   const frames = new Map(), changes = [], writes = [], properties = new Map();
   const cssViewport = { height: smallHeight, reads: 0 };
+  const layout = { reads: 0 };
   const observers = [];
   let id = 0;
   const view = visualViewport ? { ...target(), width, height, scale: 1 } : undefined;
+  if (view) forcesLayout(view, ['width', 'height'], layout);
   const query = target();
   const window = {
     ...target(), innerWidth: width, innerHeight: height, visualViewport: view,
@@ -32,10 +49,12 @@ function fixture({ width = 390, height = 700, smallHeight = height, visualViewpo
       this.fire(event.type);
     },
   };
-  Object.defineProperty(query, 'matches', { get: () => window.innerWidth <= 820 });
+  const windowSize = forcesLayout(window, ['innerWidth', 'innerHeight'], layout);
+  // Evaluating a media query needs no layout.
+  Object.defineProperty(query, 'matches', { get: () => windowSize.innerWidth <= 820 });
   const probe = {
     style: {}, setAttribute() {},
-    getBoundingClientRect() { cssViewport.reads++; return { height: cssViewport.height }; },
+    getBoundingClientRect() { cssViewport.reads++; layout.reads++; return { height: cssViewport.height }; },
   };
   const body = { appendChild: node => assert.equal(node, probe) };
   const document = {
@@ -63,7 +82,7 @@ function fixture({ width = 390, height = 700, smallHeight = height, visualViewpo
     } : undefined,
   });
   return {
-    window, document, view, query, frames, changes, writes, properties, cssViewport, probe,
+    window, document, view, query, frames, changes, writes, properties, cssViewport, layout, probe,
     domReady() { document.readyState = 'interactive'; document.fire('DOMContentLoaded'); },
     resizeSmallViewport(height) {
       cssViewport.height = height;
@@ -108,7 +127,13 @@ test('DOM and shell preparation refresh a late viewport before fitting and revea
   const page = fixture({ height: 500 });
   page.paint(); page.paint();
   page.view.height = page.cssViewport.height = 750;
+  const reads = page.layout.reads;
   page.domReady();
+  // The site's own DOM-ready work changes the page and lays it out right after this
+  // event, so a read inside it laid the whole page out once more for nothing.
+  assert.equal(page.layout.reads, reads, 'DOM readiness itself forces no layout');
+  assert.equal(page.frames.size, 1, 'DOM readiness reconciles in the next frame');
+  page.paint();
   assert.equal(page.properties.get('--bq-frame-height'), '750px', 'DOM readiness needs no resize event');
   page.view.height = page.cssViewport.height = 780;
   page.window.fire('bq:shell-prepare');
@@ -119,6 +144,31 @@ test('DOM and shell preparation refresh a late viewport before fitting and revea
   page.window.fire('bq:shell-prepare');
   assert.equal(page.properties.get('--bq-frame-height'), '800px', 'a pending second fit can refresh again');
   assert.equal(page.frames.size, 0, 'readiness does not start ongoing polling');
+});
+
+test('a fit that runs before the DOM-ready frame read still measures the late viewport first', () => {
+  const page = fixture({ height: 500 });
+  page.paint(); page.paint();
+  page.view.height = page.cssViewport.height = 750;
+  page.domReady();
+  // The deck's first fit can be queued ahead of the DOM-ready read in that frame.
+  page.window.fire('bq:shell-prepare');
+  assert.equal(page.properties.get('--bq-frame-height'), '750px');
+  assert.deepEqual(page.changes.map(change => change.css), ['500px', '750px']);
+  page.paint();
+  assert.equal(page.changes.length, 2, 'the DOM-ready read then finds nothing new');
+  assert.equal(page.frames.size, 0);
+});
+
+test('DOM readiness before the first frame shares the startup reconciliation', () => {
+  const page = fixture({ height: 500 });
+  page.view.height = page.cssViewport.height = 750;
+  page.domReady();
+  assert.equal(page.frames.size, 1, 'no second frame is requested');
+  page.paint();
+  assert.equal(page.properties.get('--bq-frame-height'), '750px');
+  page.paint();
+  assert.equal(page.frames.size, 0, 'startup sampling still stops after two animation frames');
 });
 
 test('the stable CSS bound rejects anomalous shrink but follows a genuine viewport reduction', () => {
