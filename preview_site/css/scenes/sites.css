@@ -20,6 +20,9 @@
 }
 
 :root[data-scenes] #design#design#design#design#design #sites[data-scene] .site-phone {
+  /* the ratio is the screen's own (its frame is drawn outside it), so a waiting
+     shot parked at 780/844 of its height sits exactly below the screen */
+  box-sizing: content-box !important;
   aspect-ratio: 390 / 780 !important;
   border-width: clamp(1.5px, .16vw, 2.5px) !important;
 }

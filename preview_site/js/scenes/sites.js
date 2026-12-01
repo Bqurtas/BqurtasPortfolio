@@ -18,6 +18,7 @@
 
   const RISE = 0.1;                 // the hand-over from one site to the next, in p
   const LAG = 0.025;                // the phone follows the window this much later
+  const HOLD = 0.3;                 // each page rests at its top for this part of its own time
   const DIM = 0.4;                  // a row that is not the current site (film.css)
   const GLIDE_MS = 150;             // a pointed-at site eases in and back out
   /* The window shows 780 of each 900 px tall screenshot (css/scenes/sites.css), the phone
@@ -53,6 +54,9 @@
     const step = drift + RISE;
     const riseOf = (k, q) => (k <= 0 ? 1 : k >= n ? 0 : smooth(clamp01((q - (k * step - RISE)) / RISE)));
     const driftOf = (k, q) => clamp01((q - k * step) / drift);
+    /* the page inside the screens rests at its top first (the first thing seen of a
+       site is its head), then scrolls slowly for the rest of the site's time */
+    const pageDriftOf = (k, q) => clamp01((q - k * step - HOLD * drift) / (drift * (1 - HOLD)));
     const indexOf = (q) => {
       let index = 0;
       for (let k = 1; k < n; k++) if (q >= k * step - RISE / 2) index = k;
@@ -129,8 +133,17 @@
       listeners.push([el, type, fn]);
     };
     rows.forEach((row, index) => {
-      on(row, 'pointerenter', (event) => { if (event.pointerType === 'mouse') choose(index, false); });
-      on(row, 'focus', () => choose(index, true));
+      /* only real movement over a row chooses it: when the page scrolls under a resting
+         cursor the browser re-enters rows by itself, and that must not stop the walk */
+      on(row, 'pointermove', (event) => {
+        if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) choose(index, false);
+      });
+      /* keyboard focus holds the site; the focus a mouse click leaves behaves like pointing */
+      on(row, 'focus', () => {
+        let visible = true;
+        try { visible = row.matches(':focus-visible'); } catch (error) { visible = true; }
+        choose(index, visible);
+      });
       /* indexStages turns a first tap on a row into a selection (it cancels the click);
          this listener runs after it and follows that choice */
       on(row, 'click', (event) => { if (event.defaultPrevented) choose(index, true); });
@@ -141,7 +154,7 @@
     const place = (shots, k, at, sizes) => {
       const shot = shots[k];
       if (!shot) return;
-      const y = (1 - riseOf(k, at)) * sizes.below - driftOf(k, at) * sizes.travel;
+      const y = (1 - riseOf(k, at)) * sizes.below - pageDriftOf(k, at) * sizes.travel;
       put(shot, 'opacity', '1');
       put(shot, 'transform', 'translate3d(0, ' + y.toFixed(3) + '%, 0)');
     };
@@ -152,7 +165,7 @@
         const ps = clamp01(Number(Number.isFinite(s.ps) ? s.ps : s.p) || 0);
         const dt = Number.isFinite(s.dt) && s.dt > 0 ? Math.min(s.dt, 64) : 16.7;
         lastPs = ps;
-        if (manual >= 0 && held && indexOf(ps) !== heldStep) {
+        if (manual >= 0 && indexOf(ps) !== heldStep) {
           manual = -1;
           held = false;
           gliding = true;
@@ -160,6 +173,7 @@
 
         /* the shown position follows the scroll, or glides to a chosen site and back */
         const target = manual >= 0 ? manual * step : ps;
+        if (gliding && Math.abs(target - q) > step) q = target - Math.sign(target - q) * RISE;
         if (gliding) {
           q += (target - q) * (1 - Math.exp(-dt / GLIDE_MS));
           if (Math.abs(target - q) < 0.0008) {
@@ -174,9 +188,9 @@
 
         for (let k = 0; k < n; k++) {
           place(wins, k, q, WIN);
-          place(phones, k, Math.max(0, q - LAG), PHONE);
-          /* a row is as present as its site is in the window */
-          const weight = riseOf(k, q) * (1 - riseOf(k + 1, q));
+          place(phones, k, manual >= 0 ? q : Math.max(0, q - LAG), PHONE);
+          /* a row is as present as its site is in the window; a chosen site at once */
+          const weight = manual >= 0 ? (k === manual ? 1 : 0) : riseOf(k, q) * (1 - riseOf(k + 1, q));
           put(rows[k], '--sx-site-o', (DIM + (1 - DIM) * weight).toFixed(3));
           /* the notes hand over without overlapping: one leaves, then the next comes */
           const note = clamp01(weight * 2 - 1);

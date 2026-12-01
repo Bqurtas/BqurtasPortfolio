@@ -2781,6 +2781,44 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-note { max-inline-size: 46em !important; }
 }
 
+/* ═════ sites-polish ═════ */
+/* The card's details after a full check at every size (2026-12-01). */
+/* Between phone and wide desktop (900-1024 px windows, an iPad Pro held upright) the
+   names and their addresses ran into each other in a row of thirds with the note squeezed
+   into a fourth column: here too the note goes under the names, and the address stays in
+   the window's bar alone, as on wide screens. */
+@media (min-width: 761px) and (orientation: landscape), (min-width: 921px) {
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-stage {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    grid-template-areas: "screen" "index" "notes" !important;
+  }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-host { display: none !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-kind::after { content: none !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-notes { border-top: 0 !important; padding: 0 !important; }
+  /* the leaning phone hangs below the window: the names keep the same air under it */
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-screen { margin-block-end: clamp(12px, 2.2vh, 22px) !important; }
+}
+/* the eyebrow and the counter share one line */
+:root[data-film] body #design#design#design#design .sites-sheet .sites-head-row { align-items: baseline !important; }
+/* a note never ends on one lonely word */
+:root[data-film] body #design#design#design#design .sites-sheet .site-note { text-wrap: pretty; }
+/* the phone leans on the window's right in every language: the pages it shows are
+   left-to-right, and on the left it covered Kosan's mark */
+:root[data-film][dir="rtl"] body .sites-sheet .site-phone {
+  inset-inline-end: auto !important;
+  inset-inline-start: clamp(-22px, -2.4%, -10px) !important;
+}
+/* dark mode: the phone's edge is a hairline like the window's, not a light ring */
+:root[data-film][data-theme="dark"] body .sites-sheet .site-phone {
+  border-color: color-mix(in srgb, var(--bg) 14%, transparent) !important;
+}
+/* small screens: the address keeps some air inside the window's bar */
+@media (max-width: 480px), (orientation: landscape) and (max-height: 560px) {
+  :root[data-film] body .sites-sheet .site-url { padding-block: 1px !important; line-height: 1.5 !important; }
+  :root[data-film] body .sites-sheet .site-bar { gap: 8px !important; }
+}
+
 /* ═════ sites-sideways ═════ */
 /* A phone held sideways (owner, 2026-12-01: the websites card is back on the home). Stacked
    under the screen, the three names ran into each other and the card was drawn at half
@@ -2811,7 +2849,8 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
     margin: 0 !important;
     margin-inline-end: clamp(10px, 2.4%, 22px) !important;
   }
-  :root[data-film] body #design#design#design#design .sites-sheet .sites-index { grid-area: index !important; flex-direction: column !important; gap: 0 !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .sites-index { grid-area: index !important; flex-direction: column !important; gap: 0 !important; margin-block-start: clamp(2px, 1.4vh, 8px) !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-progress { inset-block: auto -1px !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-item { flex: none !important; border-top: 1px solid var(--site-line) !important; border-bottom: 0 !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-row { padding: clamp(5px, 1.8vh, 8px) 0 clamp(4px, 1.4vh, 6px) !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-name { font-size: clamp(15px, 4.6vh, 19px) !important; white-space: nowrap !important; }
