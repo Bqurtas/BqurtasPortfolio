@@ -199,12 +199,22 @@
       if (!sh) return;
       stepPx = sh.step;
       const spreadX = W * 0.5, spreadY = Math.max(H, wordH * 2) * 0.9;
+      /* the cloud is soft around the word and stays inside the layer by reflection: clamped,
+         the points that fell outside piled onto the edges and drew a dotted frame */
+      const soft = () => Math.random() + Math.random() - 1;
+      const inside = (v, lo, hi) => {
+        if (!(hi > lo)) return lo;
+        const span = hi - lo;
+        let x = (((v - lo) % (2 * span)) + 2 * span) % (2 * span);
+        if (x > span) x = 2 * span - x;
+        return lo + x;
+      };
       for (let i = 0; i < n; i++) {
         const hx = sh.pts[2 * i], hy = sh.pts[2 * i + 1];
         HX[i] = hx;
         HY[i] = hy;
-        CX[i] = clamp(hx + (Math.random() - 0.5) * spreadX, 2, W - 2);
-        CY[i] = clamp(hy + (Math.random() - 0.5) * spreadY, 2, H - 2);
+        CX[i] = inside(hx + soft() * spreadX * 0.5, 2, W - 2);
+        CY[i] = inside(hy + soft() * spreadY * 0.5, 2, H - 2);
         const read = rtl ? 1 - hx / W : hx / W;
         DL[i] = GATHER_FROM + GATHER_READ * read + 0.08 * Math.random();
         CU[i] = (Math.random() - 0.5) * 0.5;

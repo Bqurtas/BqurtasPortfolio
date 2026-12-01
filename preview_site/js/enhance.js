@@ -3512,6 +3512,15 @@
         list.appendChild(a);
       });
       if (slice[0]) preview(slice[0]);
+      /* the list's scroll time follows its rows: a fixed card length held one note still for a
+         whole screen of scroll (owner, 2026-12-01: an even pace) */
+      const indexSheet = list.closest ? list.closest('.blog-index-sheet') : null;
+      if (indexSheet) {
+        const rows = slice.length;
+        const length = rows > 1 ? Math.min(1.6, 0.35 * (rows - 1)) : 0.3;
+        if (indexSheet.dataset.sceneLength !== String(length)) indexSheet.dataset.sceneLength = String(length);
+        if (indexSheet.dataset.sceneHold !== '0.15') indexSheet.dataset.sceneHold = '0.15';
+      }
       const pager = $('#blogPager');
       if (pager) pager.hidden = FP.length === 0;
       renderPager();

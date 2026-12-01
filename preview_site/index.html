@@ -1319,7 +1319,7 @@
   <!-- The visible site becomes the moving editorial card while the menu opens. -->
   <div class="bq-page-stage" id="bqPageStage">
   <!-- ===== MAIN ===== -->
-  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=9083a9550f09">
+  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=6551600aa977">
 
     <!-- ============================================================
          HOME — the front door (/): the story in cards, "From pencil to Illustrator"
@@ -3092,7 +3092,7 @@
     <!-- ============================================================
          ROOM 04 — CONTACT
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="contact" data-room="contact" data-scene-src="js/scene-contact.min.js?v=be53d3e0dae7">
+    <section class="room paper-stack room-paper is-hidden" id="contact" data-room="contact" data-scene-src="js/scene-contact.min.js?v=d8d39889ad4b">
       <div class="room-hero paper-sheet" data-paper="contact-1" data-paper-fit data-scene="ink-drops" data-scene-length="1.1" data-scene-hold="0.25">
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3661,7 +3661,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=1d7cf7a41e64';
+        s.src = 'js/enhance.v420.min.js?v=fade7ef1a0a2';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3831,7 +3831,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=5bbee63a43d6', { updateViaCache: 'none' })
+            .register('/sw.js?v=9d450335befc', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

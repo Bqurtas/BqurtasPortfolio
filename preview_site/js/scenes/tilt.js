@@ -30,6 +30,11 @@
     const fine = () => { try { return Boolean(ctx.fine); } catch (e) { return false; } };
     const known = new WeakMap();
     let items = [], last = null, tPrev = 0;
+    /* A grid that reads on the page track (data-scene-read: the Behance grid) deals each item
+       from its own place, as it comes up from the paper's foot. Dealt by its order in the
+       list over the whole reading, a phone's first covers stood half faded and tilted in the
+       middle of the screen for 450-550 px of scroll (owner, 2026-12-01). */
+    let readTops = null, readH = 0;
     let ptr = null, hov = null, hovRect = null, hovW = 0, hovH = 0;
 
     const record = (el) => {
@@ -95,6 +100,8 @@
       tPrev = now;
       const ps = clamp(typeof s.ps === 'number' ? s.ps : s.p || 0, 0, 1);
       const q = clamp(ps / DEAL_END, 0, 1);
+      const readLen = readTops && readTops.length === n ? Number(sheet.__bqScene?.length) || 0 : 0;
+      const readY = readLen > 0 ? ps * readLen : 0;
       const live = Boolean(ptr && hov && hovRect && s.active && fine());
       const steps = Math.max(1, Math.ceil(dt / 0.006)), h = dt / steps;
       const follow = 1 - Math.exp(-dt * 18);
@@ -103,7 +110,9 @@
         const r = items[i];
         // the deal
         const start = n > 1 ? (i / (n - 1)) * (1 - DEAL_SPAN) : 0;
-        const t = clamp((q - start) / DEAL_SPAN, 0, 1);
+        const t = readLen > 0
+          ? clamp((readY + readH - readTops[i] - 0.1 * readH) / (0.3 * readH), 0, 1)
+          : clamp((q - start) / DEAL_SPAN, 0, 1);
         const e = easeOut(t);
         const deal = t >= 1 ? '' : 'translate3d(0,' + ((1 - e) * 26).toFixed(1) + 'px,0) rotate(' + ((1 - e) * (i % 2 ? 1.6 : -1.6)).toFixed(2) + 'deg) scale(' + (0.95 + 0.05 * e).toFixed(4) + ')';
         const op = t >= 1 ? '' : smooth(clamp(t / 0.6, 0, 1)).toFixed(3);
@@ -153,6 +162,15 @@
     return {
       measure() {
         scan();
+        readTops = null;
+        const paper = ctx.paper;
+        if (paper && sheet.hasAttribute('data-scene-read') && items.length
+          && paper.scrollHeight - paper.clientHeight > 2) {
+          const top = paper.getBoundingClientRect().top;
+          const scrolled = paper.scrollTop || 0;
+          readH = paper.clientHeight || 1;
+          readTops = items.map((r) => r.el.getBoundingClientRect().top - top + scrolled);
+        }
         if (last) paint(last);
       },
       render(s) {
