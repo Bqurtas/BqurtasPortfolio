@@ -3352,6 +3352,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   /* the finished composition rests about a quarter card before the next paper covers it
      (0.12 was about one wheel step: finished scenes were barely seen) */
   const SCENE_HOLD = 0.25;
+  /* A finger moves the page much further per gesture than a wheel notch (one ordinary swipe
+     played a whole short scene in 0.4 s): on touch screens every scene plays over a quarter
+     more scroll and its finished composition rests a little longer. */
+  const SCENE_TOUCH_STRETCH = 1.25;
+  const SCENE_HOLD_TOUCH = 0.32;
   const SCENE_SMOOTH_MS = 90;
   const SCENE_SPEED_MS = 80;
   const sceneNumber = (value, fallback, max) => {
@@ -3363,6 +3368,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     fine: window.matchMedia('(hover: hover) and (pointer: fine)'),
     phone: window.matchMedia('(max-width: 820px)'),
     reduced: window.matchMedia('(prefers-reduced-motion: reduce)'),
+    coarse: window.matchMedia('(pointer: coarse)'),
   });
 
   const createScene = (sheet, scroller, deck) => {
@@ -3458,8 +3464,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           return 0;
         }
         mode = 'scene';
-        state.length = Math.round(cardH * sceneNumber(length, 1, 6));
-        state.hold = Math.round(cardH * sceneNumber(sheet.dataset.sceneHold, deck.first ? 0 : SCENE_HOLD, 2));
+        const media = sceneQueries();
+        const touch = Boolean(media.coarse?.matches) && !media.fine.matches;
+        state.length = Math.round(cardH * sceneNumber(length, 1, 6) * (touch ? SCENE_TOUCH_STRETCH : 1));
+        state.hold = Math.round(cardH * sceneNumber(sheet.dataset.sceneHold, deck.first ? 0 : (touch ? SCENE_HOLD_TOUCH : SCENE_HOLD), 2));
         return state.length + state.hold;
       },
       /* after the deck has written its anchors */
@@ -3820,6 +3828,15 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     });
   });
 
+  /* The viewport's height for the frame callbacks, refreshed on resize: read every frame
+     after the decks' writes, window.innerHeight could force a layout on phones. */
+  let frameVh = 0;
+  const viewportHeight = () => frameVh || (frameVh = Math.max(window.innerHeight || 0, 1));
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    ['resize', 'orientationchange', 'pageshow'].forEach((type) => window.addEventListener(type, () => { frameVh = 0; }, { passive: true }));
+    window.visualViewport?.addEventListener?.('resize', () => { frameVh = 0; }, { passive: true });
+  }
+
   const bindStack = (root, sheets, { requireActive, terminalSheet = null } = {}) => {
     if (!root || sheets.length < 1) return;
     /* Scene cards of this deck (data-scene): never the portfolio track, which
@@ -3925,7 +3942,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       /* Rendering again, so the next exit owes another reset. */
       visualsReset = false;
 
-      const vh = Math.max(window.innerHeight || 0, 1);
+      const vh = viewportHeight();
       const pin = readPin();
       const motionOff = reduced.matches;
 

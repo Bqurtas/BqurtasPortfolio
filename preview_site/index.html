@@ -18,7 +18,7 @@
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=d61312e881bc" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=14885592294b" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -3638,7 +3638,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=d61312e881bc"></script>
+  <script defer src="js/main.v420.min.js?v=14885592294b"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=fe34363d3486"></script>
@@ -3692,12 +3692,15 @@
       document.addEventListener('bq:route', function (e) {
         if (e.detail && e.detail.room === 'behance') loadBehance();
       });
+      /* A finger landing may be the start of a scroll: loading a bundle then froze the scenes
+         mid-scroll on phones. Touch warms on a tap's pointerup (a scroll ends in pointercancel). */
       function warmBehance(e) {
+        if (e.type === 'pointerover' && e.pointerType && e.pointerType !== 'mouse') return;
         if (!behanceLoading && e.target && e.target.closest && e.target.closest('[data-route="behance"]')) loadBehance();
       }
       document.addEventListener('pointerover', warmBehance, { capture: true, passive: true });
       document.addEventListener('focusin', warmBehance, true);
-      document.addEventListener('touchstart', warmBehance, { capture: true, passive: true });
+      document.addEventListener('pointerup', warmBehance, { capture: true, passive: true });
       var direct = route();
       if (direct === 'behance') loadBehance();
       if (direct !== 'home' && direct !== 'design') loadEnhance();
@@ -3739,11 +3742,12 @@
       ].join(',');
       var blockSelector = '#railLatest, #railLatestM, #railChat, #railChatM';
       function warmEnhance(e) {
+        if (e.type === 'pointerover' && e.pointerType && e.pointerType !== 'mouse') return;
         if (!loaded && e.target && e.target.closest && e.target.closest(warmSelector)) loadEnhance();
       }
       document.addEventListener('pointerover', warmEnhance, { capture: true, passive: true });
       document.addEventListener('focusin', warmEnhance, true);
-      document.addEventListener('touchstart', warmEnhance, { capture: true, passive: true });
+      document.addEventListener('pointerup', warmEnhance, { capture: true, passive: true });
       document.addEventListener('click', function (e) {
         var b = e.target && e.target.closest && e.target.closest(blockSelector);
         if (!b || loaded) return;
@@ -3827,7 +3831,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=9ec8990cb59c', { updateViaCache: 'none' })
+            .register('/sw.js?v=7c3babc9731b', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
