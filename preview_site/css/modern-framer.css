@@ -14745,7 +14745,7 @@ body.menu-open .mobilebar {
   display: inline-flex !important;
   align-items: center !important;
   margin-bottom: 12px !important;
-  color: color-mix(in srgb, var(--ink) 62%, transparent) !important;   /* 4.5:1 on the paper (was 48%) */
+  color: color-mix(in srgb, var(--ink) 62%, #0000) !important;   /* 4.5:1 on the paper (was 48%) */
 }
 
 .room.paper-stack > .section.paper-sheet .section-title {

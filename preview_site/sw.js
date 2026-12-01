@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = '1fc645d4a7fd'; // generated from this worker and the app shell
+const SW_VERSION = '8d0b74f2ddbc'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -36,11 +36,11 @@ async function cachedEntry(request) {
    remain network-first, so this copy is only an offline fallback. */
 const PRECACHE_ASSETS = [
   '/index.html',
-  '/css/modern-framer.min.css?v=3369b9885cfa',
+  '/css/modern-framer.min.css?v=c2b7666a36f3',
   '/css/style.v417.min.css?v=7fafe78b5628',
   '/css/fonts.css?v=54e3af0be96e',
-  '/css/experience.min.css?v=52ede6bc9097',
-  '/js/main.v420.min.js?v=892067c66617',
+  '/css/experience.min.css?v=b09defe98cfc',
+  '/js/main.v420.min.js?v=37ab1e547713',
   '/js/gallery.v420.min.js?v=6650d0580a06',
   '/js/i18n.v420.min.js?v=952549517822',
   '/js/motion.084cc1ecb6b2.min.js?v=084cc1ecb6b2',

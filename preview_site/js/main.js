@@ -4823,7 +4823,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
               } catch (error) { /* a picture the browser will not change is left to it */ }
             });
           });
-        }, { root: vp, rootMargin: '2000px 0px' });   /* a phone fling moves ~2,600 px a second */
+        }, { root: vp, rootMargin: '2000px 0px 2000px 0px' });   /* a phone fling moves ~2,600 px a second */
       }
       reel.querySelectorAll('img[loading="lazy"]').forEach((img) => {
         reelWarm.observe(img.closest('.card-art, .card') || img);

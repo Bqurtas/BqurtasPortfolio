@@ -9,16 +9,16 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=3369b9885cfa" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=c2b7666a36f3" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=52ede6bc9097" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=b09defe98cfc" />
   <link rel="preload" as="style" href="css/polish.min.css?v=3612a81be567" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=892067c66617" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=37ab1e547713" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -918,7 +918,7 @@
       /* The frame (all four gutters, its inner edge 1px inside the paper's) must
          already exist when a visitor swipes during load. It shares the numeric
          viewport height used by the static heroes. */
-      html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge{display:block!important;position:fixed;top:calc(var(--bq-stack-top,10px) + 1px);inset-inline:calc(var(--bq-deck-gutter,10px) + 1px);bottom:auto;height:calc(var(--bq-stack-sheet-h) - 2px);border-radius:max(0px,calc(var(--bq-deck-radius,22px) - 1px));background:transparent;z-index:100;pointer-events:none}
+      html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge{display:block!important;position:fixed;top:calc(var(--bq-stack-top,10px) + 1px);inset-inline:calc(var(--bq-deck-gutter,10px) + 1px);bottom:auto;height:calc(var(--bq-stack-sheet-h) - 2px);border-radius:max(0px,calc(var(--bq-deck-radius,22px) - 1px));background:transparent;z-index:101;pointer-events:none}
       @layer bq-flat{html body > .bq-deck-edge{box-shadow:0 0 0 240px var(--bq-paper-underlay,#0a0a0a)!important}}
       /* A failed/late core must not trap long translated first-paper copy. The
          measured shell retires this native fallback as soon as it is ready. */
@@ -926,7 +926,7 @@
     }
   </style>
   <link rel="preload" as="style" href="css/style.v417.min.css?v=7fafe78b5628" data-href="css/style.v417.min.css?v=7fafe78b5628" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=3369b9885cfa">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=c2b7666a36f3">
   <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=7fafe78b5628"></noscript>
   <script>
     (function () {
@@ -1005,7 +1005,7 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
-  <link rel="stylesheet" href="css/experience.min.css?v=52ede6bc9097">
+  <link rel="stylesheet" href="css/experience.min.css?v=b09defe98cfc">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
   <link rel="stylesheet" href="css/polish.min.css?v=3612a81be567">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
@@ -3639,7 +3639,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=892067c66617"></script>
+  <script defer src="js/main.v420.min.js?v=37ab1e547713"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=342397e27bb3"></script>
@@ -3832,7 +3832,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=1fc645d4a7fd', { updateViaCache: 'none' })
+            .register('/sw.js?v=8d0b74f2ddbc', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

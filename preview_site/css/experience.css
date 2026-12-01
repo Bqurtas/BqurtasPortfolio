@@ -5780,7 +5780,7 @@ html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge
   height: calc(var(--bq-stack-sheet-h) - 2px);
   border-radius: max(0px, calc(var(--bq-deck-radius, 22px) - 1px));
   background: transparent;
-  z-index: 100;
+  z-index: 101;   /* above the page (z 1), under every fixed control (the lowest is 450) */
   pointer-events: none;
 }
 
