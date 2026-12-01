@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = '32c5cf70af16'; // generated from this worker and the app shell
+const SW_VERSION = 'f1764a7110ab'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -36,10 +36,10 @@ async function cachedEntry(request) {
    remain network-first, so this copy is only an offline fallback. */
 const PRECACHE_ASSETS = [
   '/index.html',
-  '/css/modern-framer.min.css?v=7cb9ae62e5ae',
-  '/css/style.v417.min.css?v=2044b8347bf6',
+  '/css/modern-framer.min.css?v=25a25bc44888',
+  '/css/style.v417.min.css?v=0cda98f3b6f9',
   '/css/fonts.css?v=6bd89c103953',
-  '/css/experience.min.css?v=2b103bf37f04',
+  '/css/experience.min.css?v=390cfa80363d',
   '/js/main.v420.min.js?v=ba228dbcbd6a',
   '/js/gallery.v420.min.js?v=6650d0580a06',
   '/js/i18n.v420.min.js?v=4f8196423e4e',
@@ -48,7 +48,7 @@ const PRECACHE_ASSETS = [
   '/js/recent-work.min.js?v=af0ee3748474',
   '/js/recent-publications.js?v=bf2ad4155a3c',
   '/js/hero-work-trail.min.js?v=21fa4cf951ac',
-  '/css/recent-work.min.css?v=814eb3293248',
+  '/css/recent-work.min.css?v=0a55228e94a1',
   '/css/hero-work-trail.min.css?v=38c2abc32a53',
   '/site.webmanifest?v=f301868b35e4',
   '/favicon.ico',

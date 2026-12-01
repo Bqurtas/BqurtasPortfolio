@@ -13,6 +13,7 @@ import { generateFontAssets } from './fingerprint-font-assets.mjs';
 import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mjs';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
+import { pruneDeadCss, siteNames } from './css-prune.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteRoot = path.join(projectRoot, 'preview_site');
@@ -194,6 +195,16 @@ async function compileJavaScript() {
   }
 }
 
+/* Every minified stylesheet passes through here on its way out. Selectors that
+   need a class or an id nothing on the site can carry are left out
+   (scripts/css-prune.mjs); the names are read once per build, from the git
+   checkout that holds `root`, after the scripts above have been generated. */
+const stylesheetNames = new Map();
+function finishStylesheet(css, root = siteRoot) {
+  if (!stylesheetNames.has(root)) stylesheetNames.set(root, siteNames(root));
+  return pruneDeadCss(css, { names: stylesheetNames.get(root) });
+}
+
 async function compileStylesheets() {
   for (const [input, output] of cssBundles) {
     const source = await readFile(path.join(siteRoot, input), 'utf8');
@@ -201,7 +212,7 @@ async function compileStylesheets() {
        so minification cannot subtly change the existing visual design. */
     const result = minifyCss(source, { restructure: false });
     if (!result.css) throw new Error(`csso produced no output for ${input}`);
-    if (await writeIfChanged(path.join(siteRoot, output), `${result.css}\n`)) {
+    if (await writeIfChanged(path.join(siteRoot, output), `${finishStylesheet(result.css)}\n`)) {
       console.log(`${input} -> ${output}`);
     }
   }
@@ -255,7 +266,7 @@ export async function bundleSceneStyles(root = siteRoot) {
   ];
   const sources = await readPresentSources(ordered.map((name) => `${folder}/${name}`), root);
   if (!sources.length) return '';
-  return minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '';
+  return finishStylesheet(minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '', root);
 }
 
 async function compileScenes() {
