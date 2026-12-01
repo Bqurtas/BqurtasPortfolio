@@ -61,8 +61,8 @@ function events() {
 }
 
 /* One room ('contact') of five cards, 800px tall on an 820px window, pinned at
-   10px with a 10px gap: hero 0 + 400 · alpha 1210 + 800/96 · plain 2916 ·
-   beta 3726 + 1600/160 (in a reading-track sibling) · last 6296. */
+   10px with a 10px gap: hero 0 + 400 · alpha 1210 + 800/200 · plain 3020 ·
+   beta 3830 + 1600/160 (in a reading-track sibling) · last 6400. */
 const standardCards = [
   { id: 'hero', kind: 'room-hero', scene: 'lead', length: '0.5' },
   { id: 'alpha', kind: 'section', scene: 'alpha', length: '1' },
@@ -303,18 +303,18 @@ test('scene cards take their distance where reading would, and keep every deck a
   const { page } = boundDeck();
   const { byId } = page;
   assert.equal(byId.hero.scroller.dataset.paperOverflow, '400', 'the hero holds L only: its hold defaults to 0');
-  assert.equal(byId.alpha.scroller.dataset.paperOverflow, '896', 'L 800 plus the default hold, 0.12 x 800');
-  assert.equal(byId.alpha.style.props['--bq-flow-extra'], '896px');
+  assert.equal(byId.alpha.scroller.dataset.paperOverflow, '1000', 'L 800 plus the default hold, 0.25 x 800');
+  assert.equal(byId.alpha.style.props['--bq-flow-extra'], '1000px');
   assert.equal(byId.beta.nextElementSibling?.className, 'paper-reading-track', 'the card before the last keeps its time in a sibling');
   assert.equal(byId.beta.nextElementSibling.style.props.height, '1760px');
-  assert.deepEqual(page.sheets.map((sheet) => sheet.scroller.dataset.paperStart), ['0', '1210', '2916', '3726', '6296']);
+  assert.deepEqual(page.sheets.map((sheet) => sheet.scroller.dataset.paperStart), ['0', '1210', '3020', '3830', '6400']);
   for (const id of ['hero', 'alpha', 'beta']) {
     assert.equal(byId[id].scroller.classList.contains('is-scene-driven'), true);
     assert.equal(byId[id].scroller.classList.contains('is-window-driven'), false, 'a scene card never scrolls inside');
     assert.equal(byId[id].scroller.attrs.role, undefined, 'scene time is not a reading region');
   }
   assert.equal(byId.plain.scroller.classList.contains('is-scene-driven'), false);
-  assert.deepEqual({ ...page.scenes.info(byId.beta) }, { name: 'beta', start: 3726, length: 1600, hold: 160, p: 0 });
+  assert.deepEqual({ ...page.scenes.info(byId.beta) }, { name: 'beta', start: 3830, length: 1600, hold: 160, p: 0 });
   assert.equal(page.scenes.info(byId.hero).start, 0, 'the hero’s time starts at the top of the page');
   assert.equal(page.scenes.info(byId.plain), null);
   assert.deepEqual(Array.from(page.scenes.cards('contact'), (sheet) => sheet.id), ['hero', 'alpha', 'beta']);
@@ -418,25 +418,25 @@ test('an unchanged position writes nothing and draws nothing', () => {
 test('a card is drawn from one card height before it pins until it is covered, then once more inactive', () => {
   const { page, count, last } = boundDeck();
   page.lock();
-  page.scroll(2925);
+  page.scroll(3029);
   page.flush();
   assert.equal(count('beta'), 1, 'one pixel short of its window');
-  page.scroll(2926);
+  page.scroll(3030);
   page.flush();
   assert.deepEqual({ p: last('beta').p, active: last('beta').active, enter: last('beta').enter }, { p: 0, active: false, enter: 0 });
-  page.scroll(3726 + 800);
+  page.scroll(3830 + 800);
   page.flush();
   assert.deepEqual({ p: last('beta').p, active: last('beta').active, enter: last('beta').enter }, { p: 0.5, active: true, enter: 1 });
-  page.scroll(3726 + 1760 + 410);
+  page.scroll(3830 + 1760 + 410);
   page.flush();
   assert.equal(last('beta').p, 1, 'the hold keeps p at 1');
   assert.equal(last('beta').exit, 0.5, 'the next card is half way over it');
-  page.scroll(6300);
+  page.scroll(6404);
   page.flush();
   assert.deepEqual({ active: last('beta').active, exit: last('beta').exit }, { active: false, exit: 1 }, 'the last call says it is covered');
   assert.equal(page.byId.beta.classList.contains('is-scene-active'), false);
   const drawn = count('beta');
-  page.scroll(7000);
+  page.scroll(7104);
   page.flush();
   assert.equal(count('beta'), drawn, 'nothing more once covered');
 });
@@ -625,14 +625,14 @@ test('a card whose content overflows after fitting reads instead of playing its 
 
 test('a refit keeps the reader at the same fraction of scene time', () => {
   const { page } = boundDeck();
-  page.scroll(1210 + 224);
+  page.scroll(1210 + 250);
   page.flush();
   page.permitScroll();
   page.resize(600);
   page.flush();
   assert.equal(page.byId.alpha.scroller.dataset.paperStart, '910');
-  assert.equal(page.byId.alpha.scroller.dataset.paperOverflow, '672');
-  assert.deepEqual(page.scrollCalls.map((call) => call.top), [910 + 0.25 * 672], 'a quarter of the scene stays a quarter');
+  assert.equal(page.byId.alpha.scroller.dataset.paperOverflow, '750');
+  assert.deepEqual(page.scrollCalls.map((call) => call.top), [910 + 0.25 * 750], 'a quarter of the scene stays a quarter');
 });
 
 test('keyboard focus inside a scene lands at its focus progress; pointer focus never moves the page', () => {
@@ -659,7 +659,7 @@ test('keyboard focus inside a scene lands at its focus progress; pointer focus n
   assert.deepEqual(page.scrollCalls, [], 'a click already targets what is on screen');
   link.keyboard = true;
   focus();
-  assert.deepEqual(page.scrollCalls.map(({ top, behavior }) => ({ top, behavior })), [{ top: 3726 + 1760 * 0.5, behavior: 'auto' }],
+  assert.deepEqual(page.scrollCalls.map(({ top, behavior }) => ({ top, behavior })), [{ top: 3830 + 1760 * 0.5, behavior: 'auto' }],
     'start + scene distance x focusProgress');
   focus();
   assert.equal(page.scrollCalls.length, 1, 'a card already showing that point stays where it is');
@@ -677,9 +677,9 @@ test('without a focus progress, focus lands on the resting look: the hero at p =
   assert.equal(page.win.__bqScrollPaperTarget(inside(page.byId.hero), { behavior: 'auto' }), true);
   assert.deepEqual(page.scrollCalls, [], 'the first Tab of a visit never moves the page');
   page.win.__bqScrollPaperTarget(inside(page.byId.alpha), { behavior: 'auto' });
-  assert.deepEqual(page.scrollCalls.map((call) => call.top), [1210 + 896]);
+  assert.deepEqual(page.scrollCalls.map((call) => call.top), [1210 + 1000]);
   page.win.__bqScrollPaperTarget(page.byId.beta, { behavior: 'auto' });
-  assert.equal(page.scrollCalls.at(-1).top, 3726, 'the card itself is brought to where its scene begins');
+  assert.equal(page.scrollCalls.at(-1).top, 3830, 'the card itself is brought to where its scene begins');
 });
 
 test('services keep their sequence track: "seq" reads its time from it and adds no distance', () => {

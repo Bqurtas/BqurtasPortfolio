@@ -3342,7 +3342,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
      frame has already read; a renderer writes only its own actors, and only
      when its card's state changed. "seq" takes its time from the services
      sequence track instead of adding a distance. */
-  const SCENE_HOLD = 0.12;
+  /* the finished composition rests about a quarter card before the next paper covers it
+     (0.12 was about one wheel step: finished scenes were barely seen) */
+  const SCENE_HOLD = 0.25;
   const SCENE_SMOOTH_MS = 90;
   const SCENE_SPEED_MS = 80;
   const sceneNumber = (value, fallback, max) => {
@@ -3840,6 +3842,30 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     }
 
     const inactive = () => requireActive && root.classList.contains('is-hidden');
+
+    /* The pictures of the paper being read and of the next two are fetched and decoded
+       ahead: every picture was lazy, and inside a moving scene the browser counted it as
+       far away, so a card could rise with a blank or soft picture that filled in late.
+       The gallery's reel keeps its own loading; a paper warms at most 48 pictures. */
+    const warmed = new WeakSet();
+    const warmAhead = (from) => {
+      const last = Math.min(sheets.length - 1, from + 2);
+      for (let i = Math.max(0, from); i <= last; i += 1) {
+        const sheet = sheets[i];
+        if (!sheet || typeof sheet.querySelectorAll !== 'function' || warmed.has(sheet)
+          || sheet.classList?.contains?.('work')) continue;
+        warmed.add(sheet);
+        let count = 0;
+        sheet.querySelectorAll('img').forEach((img) => {
+          if (count >= 48) return;
+          count += 1;
+          try {
+            if (img.loading === 'lazy') img.loading = 'eager';
+            if (typeof img.decode === 'function') img.decode().catch(() => {});
+          } catch (error) { /* a picture that cannot decode yet is left to the browser */ }
+        });
+      }
+    };
     /* The sticky inset only moves when the deck is re-measured, but this ran
        on every rendered frame — and getComputedStyle forces a style recalc. */
     let cachedPin = null;
@@ -3923,6 +3949,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
             : sheet.getBoundingClientRect().top,
         };
       });
+      let reached = 0;
+      for (let i = 0; i < metrics.length; i += 1) if (metrics[i].naturalTop <= pin + 1) reached = i;
+      warmAhead(reached);
       const lastSheet = sheets[sheets.length - 1];
       const terminalTop = terminalSheet ? Math.max(pin, terminalSheet.getBoundingClientRect().top) : null;
       const lastExited = terminalSheet ? lastSheet.getBoundingClientRect().bottom <= pin + 0.75 : false;
@@ -5444,10 +5473,19 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     return line;
   };
 
+  /* The footer's place is read in the scroll event, before the decks write their frame:
+     read inside this frame callback, after their writes, it forced a style and layout pass
+     on every frame of every scroll. */
+  let measuredTop = null;
+  const measure = () => {
+    try { measuredTop = footer.getBoundingClientRect().top; } catch (error) { measuredTop = null; }
+  };
+
   const render = () => {
     frame = 0;
     const vh = Math.max(window.innerHeight || 0, 1);
-    const top = footer.getBoundingClientRect().top;
+    const top = measuredTop ?? footer.getBoundingClientRect().top;
+    measuredTop = null;
     const start = vh * 1.08;
     const end = vh * .48;
     const raw = Math.min(1, Math.max(0, (start - top) / Math.max(start - end, 1)));
@@ -5459,7 +5497,8 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
        of the page, every scroll frame while the footer arrived (about 24 ms a frame on
        a fast Mac). If the colour scene ever returns, write them on its own elements. */
     const arriving = raw > .001, entered = raw > .72;
-    const edge = dockCoverLine();
+    /* the bar can only be over the footer once the footer is on screen */
+    const edge = top < vh ? dockCoverLine() : null;
     const underDock = edge == null ? false : (lastUnder ? top < edge + 28 : top <= edge);
     if (arriving !== lastArriving) body.classList.toggle('footer-arriving', lastArriving = arriving);
     if (entered !== lastEntered) body.classList.toggle('footer-entered', lastEntered = entered);
@@ -5469,8 +5508,12 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
   const queue = () => {
     if (!frame) frame = requestAnimationFrame(render);
   };
+  const onScroll = () => {
+    measure();
+    queue();
+  };
 
-  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', queue, { passive: true });
   window.addEventListener('orientationchange', queue, { passive: true });
   window.addEventListener('pageshow', queue);

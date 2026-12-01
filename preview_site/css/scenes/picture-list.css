@@ -400,3 +400,13 @@
     display: none !important;
   }
 }
+
+/* The lit row and the dimmed list are drawn from two values the renderer writes every frame
+   of the walk. As inherited values they restyled every element of the rows, the counters'
+   drums included (557 elements, a stutter on phones); not inherited, only the parts that
+   draw with them take them over. Browsers without @property keep the inherited behaviour. */
+@property --sx-pl-on { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --sx-pl-dim { syntax: '<number>'; inherits: false; initial-value: 0; }
+:root[data-scenes] #design#design#design#design #index .sx-pl-item { --sx-pl-dim: inherit; }
+:root[data-scenes] #design#design#design#design #index :is(.sx-pl-row, .sx-pl-name, .sx-pl-arrow, .sx-pl-txt, .sx-pl-ku, .sx-pl-count),
+:root[data-scenes] #design#design#design#design #index .sx-pl-row::after { --sx-pl-on: inherit; }

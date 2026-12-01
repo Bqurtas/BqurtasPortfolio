@@ -617,7 +617,8 @@
           book.n = n;
           queueLoad();
         }
-        put(book.el, '--sx-sl-o', o > 0 ? o.toFixed(4) : '');
+        /* to the hundredth: each change re-lays the line, so it changes only when it shows */
+        put(book.el, '--sx-sl-o', o > 0 ? o.toFixed(2) : '');
         book.slots.forEach((slot) => {
           if (slot === front) showLeaf(slot, o * (1 - turn), '2', frontOk);
           else if (slot === next && turn > 0) showLeaf(slot, o, '1', nextOk);
@@ -668,7 +669,8 @@
           }
         }
         if (u.s !== 0) raised = true;
-        const w = Math.round(ww + (u.hi - ww) * clamp(u.s, 0, 1));
+        /* in steps of 25: every letter re-shaped each frame made the card stutter on phones */
+        const w = clamp(Math.round((ww + (u.hi - ww) * clamp(u.s, 0, 1)) / 25) * 25, Math.min(u.lo, u.hi), Math.max(u.lo, u.hi));
         if (w !== u.w) {
           u.w = w;
           u.el.style.fontVariationSettings = w === u.lo ? '' : '"wght" ' + w;

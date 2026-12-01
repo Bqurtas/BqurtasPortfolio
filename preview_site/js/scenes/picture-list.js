@@ -596,6 +596,7 @@
       return moving;
     }
 
+    let springTime = 0;           /* ms owed to the spring: it steps at 60 Hz whatever the screen's rate */
     function render(state) {
       const s = state || {};
       if (!SW || !shown.length) return false;
@@ -712,8 +713,10 @@
         /* not on show: no picture left in the air */
         P.s = 0; P.vs = 0; P.vx = 0; P.vy = 0; P.r = 0;
       } else {
-        /* the spring, in 60 Hz steps (U) */
-        const steps = clamp(Math.round(dt / 16.67), 1, 4);
+        /* the spring, in 60 Hz steps (U), counted in time: on a 120 Hz screen it ran twice as fast */
+        springTime = Math.min(springTime + dt, 16.67 * 4);
+        const steps = Math.floor(springTime / 16.67);
+        springTime -= steps * 16.67;
         for (let n = 0; n < steps; n++) {
           P.vx = (P.vx + (P.tx - P.x) * 0.085) * 0.75;
           P.vy = (P.vy + (P.ty - P.y) * 0.085) * 0.75;
