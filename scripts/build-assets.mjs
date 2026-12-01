@@ -14,6 +14,7 @@ import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mj
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
 import { pruneDeadCss, siteNames } from './css-prune.mjs';
+import { bucketSelectors } from './css-selector-buckets.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteRoot = path.join(projectRoot, 'preview_site');
@@ -195,14 +196,18 @@ async function compileJavaScript() {
   }
 }
 
-/* Every minified stylesheet passes through here on its way out. Selectors that
-   need a class or an id nothing on the site can carry are left out
-   (scripts/css-prune.mjs); the names are read once per build, from the git
-   checkout that holds `root`, after the scripts above have been generated. */
+/* Every minified stylesheet passes through here on its way out. First the
+   selectors that need a class or an id nothing on the site can carry are left
+   out (scripts/css-prune.mjs; the names are read once per build, from the git
+   checkout that holds `root`, after the scripts above have been generated).
+   Then the rules Chrome could not file under an id, class, attribute or tag
+   are split so that it can (scripts/css-selector-buckets.mjs). Each pass keeps
+   the cascade exactly; the hand-written stylesheets, with their comments, are
+   never changed. */
 const stylesheetNames = new Map();
-function finishStylesheet(css, root = siteRoot) {
+export function finishStylesheet(css, root = siteRoot) {
   if (!stylesheetNames.has(root)) stylesheetNames.set(root, siteNames(root));
-  return pruneDeadCss(css, { names: stylesheetNames.get(root) });
+  return bucketSelectors(pruneDeadCss(css, { names: stylesheetNames.get(root) }));
 }
 
 async function compileStylesheets() {
