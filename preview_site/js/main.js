@@ -915,6 +915,8 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenu.classList.add('is-ready');
         document.body.classList.add('menu-revealed');
         try { menuCloseBtn?.focus({ preventScroll: true }); } catch (e) { menuCloseBtn?.focus(); }
+        // A room's name wider than the curtain's column gets smaller; it never breaks.
+        window.__bqKeepWordsWhole?.(mobileMenu);
       });
       armMenuIdle();
     } else {
@@ -3007,8 +3009,87 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     accordion.style.setProperty('--bq-accordion-h', getComputedStyle(accordion).height);
   };
 
+  /* No word is cut in the middle (owner, 2026-12-01: "a word that does not fit
+     must get smaller, not drop two letters onto the next line"). polish.css
+     (WHOLE WORDS) keeps the words of these titles, names and labels whole;
+     where one word alone is wider than its line, the element is drawn smaller
+     until the word fits, the way a paper is fitted to its frame. It runs at the
+     start of a paper's fit, in the layout that fit reads anyway, so the fit
+     already counts the smaller title and nothing is written when every word
+     fits. Names that stand side by side (the tools, the menu's rooms) take the
+     smallest size among them, so one long name does not look like a mistake. */
+  const WHOLE_WORDS = '.room-hero-title, .section-title, .bio-block-title, .bq-chapter-title, .sx-title, .tool-name, .index-row-title, .blog-card-title, .subscribe-title, .footer-cta-title, .service-name, .mm-link-text, .bio-card h4, .tl-card h4, .cert-item h4, .pitch-head h3';
+  const WHOLE_WORD_SETS = [['.tool-name', '.tools-grid'], ['.mm-link-text', '.mm-nav']];
+  const WHOLE_WORD_FLOOR = 9.5;   // px: a small label is not drawn under this size to fit
+  const wholeWordZoom = new WeakMap();
+  const keepWordsWhole = (root) => {
+    if (!root || !root.querySelectorAll) return;
+    const all = root.querySelectorAll(WHOLE_WORDS);
+    if (!all.length) return;
+    /* back to full size where an earlier pass had made a title smaller: a wider
+       window, another language or a loaded font may hold the word now */
+    all.forEach((el) => {
+      if (!wholeWordZoom.has(el)) return;
+      el.style.zoom = '';
+      wholeWordZoom.delete(el);
+    });
+    const wide = [];
+    all.forEach((el) => { if (el.clientWidth > 0 && el.scrollWidth - el.clientWidth > 1) wide.push(el); });
+    if (!wide.length) return;
+    const range = document.createRange();
+    const jobs = new Map();
+    wide.forEach((el) => {
+      const style = getComputedStyle(el);
+      if (/nowrap|^pre$/.test(style.whiteSpace)) return;   // one line by design
+      const box = el.getBoundingClientRect();
+      if (box.width < 1 || el.offsetWidth < 1) return;
+      const drawn = box.width / el.offsetWidth;            // the zoom between layout and screen
+      const room = (el.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0)) * drawn;
+      if (room <= 0) return;
+      let widest = 0;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const words = /\S+/g;
+        for (let word = words.exec(node.nodeValue); word; word = words.exec(node.nodeValue)) {
+          range.setStart(node, word.index);
+          range.setEnd(node, word.index + word[0].length);
+          const width = range.getBoundingClientRect().width;
+          if (width > widest) widest = width;
+        }
+      }
+      if (widest <= room + .5) return;
+      const size = (parseFloat(style.fontSize) || 16) * drawn;
+      const ratio = Math.max(room / widest * .985, Math.min(1, WHOLE_WORD_FLOOR / size));
+      if (ratio < 1) jobs.set(el, { ratio, own: parseFloat(style.zoom) || 1 });
+    });
+    if (!jobs.size) return;
+    /* one size for names that stand together */
+    WHOLE_WORD_SETS.forEach(([name, group]) => {
+      const sets = new Map();
+      jobs.forEach((job, el) => {
+        if (!el.matches(name)) return;
+        const home = el.closest(group);
+        if (home) sets.set(home, Math.min(sets.get(home) ?? 1, job.ratio));
+      });
+      sets.forEach((ratio, home) => {
+        home.querySelectorAll(name).forEach((el) => {
+          const job = jobs.get(el);
+          if (job) job.ratio = ratio;
+          else jobs.set(el, { ratio, own: parseFloat(getComputedStyle(el).zoom) || 1 });
+        });
+      });
+    });
+    jobs.forEach(({ ratio, own }, el) => {
+      const zoom = Math.round(own * ratio * 1000) / 1000;
+      el.style.zoom = String(zoom);
+      wholeWordZoom.set(el, zoom);
+    });
+  };
+  // the menu curtain is not a fitted paper: it asks for the same care when it opens
+  if (typeof window !== 'undefined') window.__bqKeepWordsWhole = keepWordsWhole;
+
   const fitPaper = (sheet, scroller) => {
-    if (!sheet.hasAttribute('data-paper-fit')) return;
+    if (!sheet.hasAttribute('data-paper-fit')) { keepWordsWhole(sheet); return; }
     const apply = (fit) => {
       sheet.style.setProperty('--bq-paper-fit', fit === 1 ? '1' : fit.toFixed(4));
       reserveTallestPanel(scroller);
@@ -3016,6 +3097,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     /* Entrance motion parks copy a few pixels low with transforms, which the
        browser counts as scrollable overflow; measure the settled layout. */
     sheet.classList.add('is-paper-measuring');
+    keepWordsWhole(sheet);
     /* The bisection always lands on the largest step within this viewport's
        ceiling that fits. Most re-measures (a font arriving, an observer echo) change
        nothing, so first confirm the previous answer: if it still fits and the

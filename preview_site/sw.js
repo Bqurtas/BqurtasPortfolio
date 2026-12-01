@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = 'f114a3ec6341'; // generated from this worker and the app shell
+const SW_VERSION = 'ed586f3f838f'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -40,7 +40,7 @@ const PRECACHE_ASSETS = [
   '/css/style.v417.min.css?v=e201e8b42733',
   '/css/fonts.css?v=54e3af0be96e',
   '/css/experience.min.css?v=273171c0b271',
-  '/js/main.v420.min.js?v=3c6a21e50272',
+  '/js/main.v420.min.js?v=4f27df4e4807',
   '/js/gallery.v420.min.js?v=6650d0580a06',
   '/js/i18n.v420.min.js?v=4f8196423e4e',
   '/js/motion.2eaf73495d36.min.js?v=2eaf73495d36',

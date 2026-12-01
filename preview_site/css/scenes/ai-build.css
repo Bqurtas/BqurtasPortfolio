@@ -494,9 +494,11 @@
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-prop > .sx-mono {
   color: var(--sx-ai-soft);
   font-size: 10px;
-  /* a narrow panel ends the value with an ellipsis instead of cutting a glyph */
+  /* a narrow panel ends the value with an ellipsis instead of cutting a glyph;
+     clipped across only, so no letter loses its top or foot */
   min-width: 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   text-overflow: ellipsis;
 }
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-prop > :first-child {

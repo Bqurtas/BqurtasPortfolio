@@ -12,17 +12,17 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=62f019849d9c" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
   <link rel="preload" as="style" href="css/experience.min.css?v=273171c0b271" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=4061d9fb2908" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=180fc8080c16" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=4f8196423e4e" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=3c6a21e50272" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=4f27df4e4807" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
-  <link rel="preload" as="script" href="js/film.min.js?v=0d525f250e76" />
+  <link rel="preload" as="script" href="js/film.min.js?v=fe34363d3486" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=c0f681df43c7" />
   <link rel="preload" as="script" href="js/motion.2eaf73495d36.min.js?v=2eaf73495d36" />
@@ -1006,13 +1006,13 @@
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
   <link rel="stylesheet" href="css/experience.min.css?v=273171c0b271">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=4061d9fb2908">
+  <link rel="stylesheet" href="css/polish.min.css?v=180fc8080c16">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=ca72d17ea6e0">
+  <link rel="stylesheet" href="css/film.min.css?v=1053d465d528">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=8c762d003722">
+  <link rel="stylesheet" href="css/scenes.min.css?v=8ae195a52cde">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -3549,10 +3549,10 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=3c6a21e50272"></script>
+  <script defer src="js/main.v420.min.js?v=4f27df4e4807"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=0d525f250e76"></script>
+  <script defer src="js/film.min.js?v=fe34363d3486"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3738,7 +3738,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=f114a3ec6341', { updateViaCache: 'none' })
+            .register('/sw.js?v=ed586f3f838f', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

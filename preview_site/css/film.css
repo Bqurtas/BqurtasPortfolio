@@ -2345,23 +2345,43 @@
    homepage: the title on paper, and under the cut an ink field carrying the
    room's number, its line and a large folio numeral. ─────────────────────── */
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll { position: relative !important; }
+:root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet {
+  /* The cut stands on the golden step while the ink field under it can hold the room's
+     number, its line and the room the menu bar needs. On a short window the field would
+     be too shallow and the line ended under the bar, so there the cut rises, never above
+     38 %. The "-own" values are the same lengths inside the fitted content (its zoom). */
+  --room-reserve: max(76px, calc(var(--bq-dock-top, 92px) + 20px - var(--bq-deck-gutter, 10px)));
+  --room-ink: calc(var(--room-reserve) + 118px);
+  --room-cut: clamp(38%, calc(100% - var(--room-ink)), 61.8%);
+  --room-cut-own: clamp(38%, calc(100% - var(--room-ink) / var(--bq-paper-fit, 1)), 61.8%);
+  --room-reserve-own: calc(var(--room-reserve) / var(--bq-paper-fit, 1));
+}
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll::before {
   content: "";
   position: absolute;
-  inset: 61.8% 0 0 0;
+  inset: var(--room-cut, 61.8%) 0 0 0;
   z-index: 0;
   background: var(--film-field);   /* the page's own tone, as on the home hero */
   transform-origin: 50% 100%;
   animation: film-room-cut .8s var(--film-ease-curtain) both;
 }
 @keyframes film-room-cut { from { transform: scaleY(1.62); } to { transform: none; } }
+/* On a short window the ink field is shallow: the large folio numeral would stand under
+   the menu bar, so it steps aside there (it is ornament; the room's number stays). */
+@media (max-height: 560px) {
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-ghost.room-hero-ghost {
+    display: none !important;
+  }
+}
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-inner {
   position: absolute !important;
   inset: 0 !important;
   z-index: 1 !important;
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) auto !important;
-  grid-template-rows: 61.8% auto auto auto minmax(0, 1fr) !important;
+  /* the last row is the menu bar's room: nothing is placed in it, and when the rows above
+     need more than the field holds it is pushed past the sheet, which the paper fit sees */
+  grid-template-rows: var(--room-cut-own, 61.8%) auto auto auto minmax(0, 1fr) var(--room-reserve-own, 0px) !important;
   align-items: start !important;
   justify-items: start !important;
   column-gap: clamp(16px, 4vw, 64px) !important;
@@ -2439,7 +2459,7 @@
 /* no stroke around the ink field: the sheet behind the scroller's 1 px border ring carries
    the same two tones as the cut (paper above, ink below), to the edge of the rounded card */
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet {
-  background: linear-gradient(to bottom, var(--film-card) 0, var(--film-card) 61.8%, var(--film-field) 61.8%, var(--film-field) 100%) !important;
+  background: linear-gradient(to bottom, var(--film-card) 0, var(--film-card) var(--room-cut, 61.8%), var(--film-field) var(--room-cut, 61.8%), var(--film-field) 100%) !important;
 }
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet > .paper-scroll { border-color: transparent !important; background-color: transparent !important; }
 /* …and the sheet is the rounded card on all four corners */

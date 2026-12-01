@@ -1544,6 +1544,12 @@
     if (!sheet) return null;
     const r = sheet.getBoundingClientRect();
     if (!(r.height > 0)) return null;
+    if (room !== 'design') {
+      /* a room's cut rises on a short window (film.css, --room-cut): read where its ink field starts */
+      const paper = sheet.querySelector(':scope > .paper-scroll');
+      const field = paper ? parseFloat(getComputedStyle(paper, '::before').top) : NaN;
+      if (Number.isFinite(field) && field > r.height * .2 && field < r.height) return Math.round(paper.getBoundingClientRect().top + field);
+    }
     const pct = room === 'design' ? (parseFloat(getComputedStyle(root).getPropertyValue('--film-cut')) || 61.8) : 61.8;
     return Math.round(r.top + r.height * pct / 100);
   };

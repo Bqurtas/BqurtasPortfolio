@@ -10,7 +10,7 @@
   z-index: 0 !important;
   display: block !important;
   inline-size: 100% !important;
-  block-size: 61.8% !important;
+  block-size: var(--room-cut-own, 61.8%) !important;   /* the paper above the room's cut (film.css) */
   max-inline-size: none !important;
   margin: 0 !important;
   padding: 0 !important;
