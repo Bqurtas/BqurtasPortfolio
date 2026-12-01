@@ -37,8 +37,10 @@
   const S = window.__bqScenes;
   if (!S || S.get('books-rows')) return;
 
-  const LEAN = 0.22;            /* degrees of lean per px of page scroll per frame (as G) */
-  const LEAN_MAX = 12;          /* never more than this (G: 14, on one row twice as tall) */
+  /* A breath of lean, not a shear: at ordinary speeds the covers leaned 5-10° and read as
+     broken shapes (owner, 2026-12-01). */
+  const LEAN = 0.08;            /* degrees of lean per px of page scroll per frame */
+  const LEAN_MAX = 3.5;         /* never more than this */
   const CUT = 0.35;             /* the cut before the scene measures (css --sx-rows-cut), and the one shelve() leans to */
   const DRIFT = 0.6;            /* of that cut: how far a row moves while the card arrives, and leaves */
   const PICTURE = 320 / 271.5;  /* a picture's width over its cover's (css: the crop window 20..291.5) */

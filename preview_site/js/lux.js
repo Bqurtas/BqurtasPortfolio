@@ -58,6 +58,8 @@
                '.room-features', '.room-hero-inner', '.bio-block', '.pencemor-hero-inner',
                '.feature-card', '.tab-header'].join(',');
     document.querySelectorAll(sel).forEach(function (el) {
+      /* the websites card is drawn by the scroll: a timed fade mid-rise read as a blur */
+      if (el.closest('#sites')) return;
       el.classList.add('lux-reveal');
       revealObs.observe(el);
     });

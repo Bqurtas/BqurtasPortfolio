@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = '86b048f22e9a'; // generated from this worker and the app shell
+const SW_VERSION = '9a62c9eb08a4'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -39,12 +39,12 @@ const PRECACHE_ASSETS = [
   '/css/modern-framer.min.css?v=62f019849d9c',
   '/css/style.v417.min.css?v=ee9b1490b5f5',
   '/css/fonts.css?v=54e3af0be96e',
-  '/css/experience.min.css?v=273171c0b271',
+  '/css/experience.min.css?v=9852a4138179',
   '/js/main.v420.min.js?v=5398de62158d',
   '/js/gallery.v420.min.js?v=6650d0580a06',
   '/js/i18n.v420.min.js?v=952549517822',
-  '/js/motion.2eaf73495d36.min.js?v=2eaf73495d36',
-  '/js/lux.min.js?v=c0f681df43c7',
+  '/js/motion.2e86df98f2b5.min.js?v=2e86df98f2b5',
+  '/js/lux.min.js?v=3e9d1ddffebc',
   '/js/recent-work.min.js?v=af0ee3748474',
   '/js/recent-publications.js?v=bf2ad4155a3c',
   '/js/hero-work-trail.min.js?v=21fa4cf951ac',

@@ -5733,12 +5733,14 @@ html body {
   --bq-dock-top: calc(var(--bq-dock-lift) + var(--bq-dock-shown-h) * var(--bq-viewport-scale, 1) * var(--bq-dock-grow, 1));
 }
 
+/* Set on the dock itself: on <body> this inherited value restyled the whole page at every
+   scroll start and direction change (18-26 ms, a visible stutter on phones). */
 @media (min-width: 1025px) {
-  html body.nav-compact:not(.menu-open) { --bq-dock-shrink: .9; }
+  html body.nav-compact:not(.menu-open) :is(.rail, .mobilebar) { --bq-dock-shrink: .9; }
 }
 
 @media (max-width: 1024px) {
-  html body.nav-compact:not(.menu-open) { --bq-dock-shrink: .92; }
+  html body.nav-compact:not(.menu-open) :is(.rail, .mobilebar) { --bq-dock-shrink: .92; }
 }
 
 @media (max-width: 820px) {

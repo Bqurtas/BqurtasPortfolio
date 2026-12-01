@@ -12,8 +12,8 @@
   const S = window.__bqScenes;
   if (!S || S.get('books-strip')) return;
 
-  const LEAN = 0.22;     /* degrees of lean per px of scroll per frame (as G) */
-  const LEAN_MAX = 8;    /* never more than this */
+  const LEAN = 0.08;     /* degrees of lean per px of scroll per frame: a breath, not a shear */
+  const LEAN_MAX = 3.5;  /* never more than this */
   const GHOST = 0.35;    /* the outlined words move this share of the strip's travel, the other way */
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

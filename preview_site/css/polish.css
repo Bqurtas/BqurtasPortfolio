@@ -6207,6 +6207,27 @@ html body #design#design#design .latest-blog .journal-front {
    every sheet of every room, which draws the incoming sheet's rounded edge
    without a shadow. --bq-veil is written by bindStack (main.js).
    ========================================================================== */
+/* The deck writes --bq-out, --bq-fade and --bq-veil on the paper being covered, every frame
+   of a hand-over. As ordinary (inherited) custom properties each write restyled the whole
+   card underneath, 200-600 elements a frame on a phone, which is what made hand-overs
+   stutter. Registered as not inherited, a write restyles the paper itself; the few parts
+   below it that read them (its veil, the scroller and the content that recedes) take them
+   over explicitly. Browsers without @property keep the old, inherited behaviour. */
+@property --bq-out { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --bq-fade { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --bq-veil { syntax: '<number>'; inherits: false; initial-value: 0; }
+.paper-sheet::before,
+.paper-sheet::after,
+.paper-sheet > .paper-scroll,
+.paper-sheet > .paper-scroll::before,
+.paper-sheet > .paper-scroll::after,
+.paper-sheet > .paper-scroll > :is(.hero-inner, .sheet-mid, .service-showcase-layout, .room-hero-inner, .room-sheet-flow),
+.hero::after {
+  --bq-out: inherit;
+  --bq-fade: inherit;
+  --bq-veil: inherit;
+}
+
 html body {
   --bq-veil-tone: #0a0a0a;
   --bq-veil-depth: .2;
