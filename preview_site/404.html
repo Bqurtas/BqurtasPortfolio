@@ -43,12 +43,15 @@
       body { align-items: flex-start; min-width: 0; padding: 12px 8px; overflow-y: auto; }
       .wrap { width: 100%; min-width: 0; }
       .mark { margin-bottom: 10px; font-size: 22px; }
-      .eyebrow { margin-bottom: 7px; font-size: 8px; }
+      .eyebrow { margin-bottom: 7px; font-size: 10px; }
       .num { font-size: clamp(54px, 36vw, 90px); }
       h1 { margin: 9px 0 5px; font-size: clamp(16px, 9vw, 22px); }
       p { margin-bottom: 10px; font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
-      a { max-width: 100%; padding: 9px 12px; gap: 6px; font-size: 8px; letter-spacing: .08em; white-space: normal; }
+      a { max-width: 100%; padding: 9px 12px; gap: 6px; font-size: 11px; letter-spacing: .08em; white-space: normal; }
     }
+    /* Large screens: the page grows with the window, like every room. */
+    @media (min-width: 1920px) and (min-height: 1000px) { .wrap { zoom: 1.25; } }
+    @media (min-width: 2400px) and (min-height: 1300px) { .wrap { zoom: 1.5; } }
   </style>
 </head>
 <body>

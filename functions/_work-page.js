@@ -131,7 +131,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:
 .mono{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 .skip{position:absolute;left:12px;top:-60px;z-index:9;padding:10px 16px;border-radius:999px;background:var(--paper);color:var(--ink)}
 .skip:focus{top:12px}
-.bed{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:clamp(10px,1.6vw,18px);padding:clamp(10px,1.6vw,18px);max-width:1520px;margin:0 auto}
+.bed{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:clamp(10px,1.6vw,18px);padding:clamp(10px,1.6vw,18px);max-width:1520px;margin:0 auto}@media (min-width:1920px) and (min-height:1000px){.bed{max-width:none;zoom:1.2;min-height:calc(100vh / 1.2);min-height:calc(100dvh / 1.2)}}@media (min-width:2400px) and (min-height:1300px){.bed{zoom:1.45;min-height:calc(100vh / 1.45);min-height:calc(100dvh / 1.45)}}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:6px clamp(6px,1.4vw,14px);color:var(--bed-ink)}
 .brand{display:flex;flex-direction:column;gap:2px;line-height:1.2}
 .brand b{font-size:17px;font-weight:600;letter-spacing:-.01em}
@@ -147,7 +147,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:
 .crumbs [aria-current]{color:var(--ink)}
 .work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4.4vw,72px);align-items:start;margin-top:clamp(18px,3vw,40px)}
 .plate{margin:0;min-width:0}
-.plate-frame{background:var(--plate);border-radius:20px;padding:clamp(10px,2.2vw,28px);box-shadow:0 1px 2px rgba(0,0,0,.05),0 30px 70px -36px rgba(0,0,0,.42)}
+.plate-frame{background:var(--plate);border-radius:20px;padding:clamp(10px,2.2vw,28px)}
 .plate img,.plate video{display:block;width:100%;height:auto;max-height:min(78vh,1180px);object-fit:contain;border-radius:6px;background:var(--plate)}
 .plate video{background:#000}
 .plate img,.plate video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}

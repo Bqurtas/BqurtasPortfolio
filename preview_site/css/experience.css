@@ -5694,18 +5694,18 @@ html:root[data-theme][data-theme][dir="rtl"] body.menu-closing .bq-page-stage {
   html[dir="rtl"] body.menu-open:not(.menu-closing) .rail.rail {
     transform:
       translate(var(--bq-rail-push-x), calc(.2 * (var(--bq-dock-inset, 38px) - 50vh)))
-      translateX(-50%) scale(calc(var(--bq-viewport-scale, 1) * .8)) !important;
+      translateX(-50%) scale(calc(var(--bq-viewport-scale, 1) * var(--bq-dock-grow, 1) * .8)) !important;
   }
   html body.nav-compact.menu-open:not(.menu-closing) .rail.rail,
   html[dir="rtl"] body.nav-compact.menu-open:not(.menu-closing) .rail.rail {
     transform:
       translate(var(--bq-rail-push-x), calc(.2 * (var(--bq-dock-inset, 38px) - 50vh)))
-      translateX(-50%) scale(calc(var(--bq-viewport-scale, 1) * .9 * .8)) !important;
+      translateX(-50%) scale(calc(var(--bq-viewport-scale, 1) * var(--bq-dock-grow, 1) * .9 * .8)) !important;
   }
 
   html body.nav-compact.menu-closing .rail.rail,
   html[dir="rtl"] body.nav-compact.menu-closing .rail.rail {
-    transform: translateX(-50%) scale(calc(var(--bq-viewport-scale, 1) * .9)) !important;
+    transform: translateX(-50%) scale(calc(var(--bq-viewport-scale, 1) * var(--bq-dock-grow, 1) * .9)) !important;
   }
 }
 @media (min-width: 1025px) and (prefers-reduced-motion: reduce) {
@@ -5730,7 +5730,7 @@ html body {
   --bq-dock-lift: var(--bq-dock-inset, 30px);
   --bq-dock-shown-h: var(--bq-dock-bar-h, 50px);
   --bq-dock-shrink: 1;
-  --bq-dock-top: calc(var(--bq-dock-lift) + var(--bq-dock-shown-h) * var(--bq-viewport-scale, 1));
+  --bq-dock-top: calc(var(--bq-dock-lift) + var(--bq-dock-shown-h) * var(--bq-viewport-scale, 1) * var(--bq-dock-grow, 1));
 }
 
 @media (min-width: 1025px) {

@@ -612,8 +612,9 @@
 
 /* ---- phones and upright tablets: the year as wide as the card allows, the signature under
    the words, the cover still beside them (so the 2026 card is no taller than the others),
-   the card at a reading measure ------------------------------------------------------------- */
-@media (max-width: 820px) {
+   the card at a reading measure. Upright windows only: a phone on its side keeps the wide
+   layout, which its short stage can hold ------------------------------------------------- */
+@media (max-width: 820px) and (orientation: portrait) {
   :root[data-scenes] #design#design#design#design #years .sx-yr-stage {
     --sx-yr-bl: calc(16px / var(--bq-paper-fit, 1));
     --sx-yr-fmax: min(calc((100cqw + var(--sx-yr-bl) + var(--sx-yr-br)) * .26), 190px);

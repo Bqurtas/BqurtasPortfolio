@@ -304,8 +304,16 @@
   color: var(--ink) !important;
 }
 
-/* ---- phones: 1,000+ across, then two by two (25+ | 20+, 100+ | 2014), as the catalogue ---- */
-@media (max-width: 820px) {
+/* ---- phones: 1,000+ across, then two by two (25+ | 20+, 100+ | 2014), as the catalogue ----
+   Upright windows only: a short landscape window (a phone on its side) keeps the two-row
+   board below, which its short stage can hold; the tall board lost its last row there. */
+@media (max-width: 820px) and (orientation: landscape) {
+  :root[data-scenes] #design#design#design#design #figures .fg-board {
+    --fg-big: min(15.2cqw, 26cqh, 226px);
+    --fg-mid: min(10.5cqw, 18cqh, 150px);
+  }
+}
+@media (max-width: 820px) and (orientation: portrait) {
   /* the go-up button stands a little higher over a phone's stage */
   :root[data-scenes] #design#design#design#design #figures .fg-stage {
     --fg-reserve: min(60px, 4cqh);

@@ -87,12 +87,21 @@
   (document.body || document.documentElement).appendChild(probe);
   const update = () => {
     const height = probe.getBoundingClientRect().height || window.innerHeight || 720;
-    const scale = Math.min(1, Math.max(.5, height / 720));
+    /* Short windows (a phone on its side, a laptop with a small browser) draw
+       the menu bar and the gallery smaller, but never under the rooms' reading
+       floor (.82): below it their labels fell to 5-7 px. */
+    const scale = Math.min(1, Math.max(.82, height / 720));
     /* Above a 1440x900 window the sheets' content grows with it instead of
        sitting small in a large card. The smaller side decides, so a very wide
        or very tall window keeps the composition's proportions. Sizes are read
-       before browser zoom, or growth would cancel a visitor's Cmd/Ctrl +. */
-    const browserZoom = window.innerWidth > 0 && window.outerWidth > 0 ? window.outerWidth / window.innerWidth : 1;
+       before browser zoom, or growth would cancel a visitor's Cmd/Ctrl +.
+       Browser zoom shows as outer/inner width; a side panel, vertical tabs or
+       a device preview widen that ratio too, but then the outer height no
+       longer matches the zoomed inner height plus a toolbar, so it is not
+       taken for zoom. */
+    const zoomRatio = window.innerWidth > 0 && window.outerWidth > 0 ? window.outerWidth / window.innerWidth : 1;
+    const toolbar = (window.outerHeight || 0) - height * zoomRatio;
+    const browserZoom = window.outerHeight > 0 && toolbar >= -2 && toolbar <= 220 ? zoomRatio : 1;
     const wide = (window.innerWidth || 1440) * browserZoom, tall = height * browserZoom;
     /* An upright tablet uses the phone composition (up to 820px wide) on a
        sheet far taller and wider than a phone's. Left at phone size, every
@@ -107,8 +116,15 @@
       ? Math.min(1.6, wide / 430, tall / 780)
       : tall > wide * 1.1 ? Math.min(1.5, tall / (wide * .9)) : 1;
     const grow = Math.round(Math.min(2.4, Math.max(1, upright, Math.min(wide / 1440, tall / 900))) * 100) / 100;
-    if (window.__bqViewportScale === scale && (window.__bqViewportGrow || 1) === grow) return;
+    /* The computer's menu bar grows with the cards on a large window, a little
+       less than they do, so it stays a bar and never a banner. */
+    const dockGrow = (window.innerWidth || 0) >= 1025 ? Math.min(1.3, grow) : 1;
+    if (window.__bqViewportScale === scale && (window.__bqViewportGrow || 1) === grow && (window.__bqDockGrow || 1) === dockGrow) return;
     window.__bqViewportGrow = grow;
+    if ((window.__bqDockGrow || 1) !== dockGrow) {
+      window.__bqDockGrow = dockGrow;
+      document.documentElement.style.setProperty('--bq-dock-grow', String(dockGrow));
+    }
     if (window.__bqViewportScale !== scale) {
       window.__bqViewportScale = scale;
       document.documentElement.style.setProperty('--bq-viewport-scale', String(scale));

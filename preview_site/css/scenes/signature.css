@@ -25,7 +25,8 @@
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  justify-content: center !important;
+  /* safe: content taller than the stage overflows downward, so his name is never cut */
+  justify-content: safe center !important;
   gap: clamp(32px, 6.4vh, 64px) !important;
   padding: 0 !important;
 }
@@ -201,8 +202,10 @@
 /* Phones: the rail stands beside the four labels, top to bottom: the line runs from the
    first label's middle to the last one's, the year rides its head down, and each mark sits
    at the middle of its label's row (four equal rows). The script still writes only --sg-u.
-   In Sorani and Arabic the rail stands on the right, the labels read from the right. */
-@media (max-width: 820px) {
+   In Sorani and Arabic the rail stands on the right, the labels read from the right.
+   Upright windows only: a phone on its side keeps the one-line timeline, which fits its
+   short stage (the four rows cut his name and the 2026 row there). */
+@media (max-width: 820px) and (orientation: portrait) {
   :root[data-scenes] #design#design#design #signoff .sg-stage {
     gap: clamp(24px, 4.4vh, 40px) !important;
   }
