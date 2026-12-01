@@ -13,6 +13,8 @@ import { generateFontAssets } from './fingerprint-font-assets.mjs';
 import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mjs';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
+import { pruneDeadCss, siteNames } from './css-prune.mjs';
+import { bucketSelectors } from './css-selector-buckets.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteRoot = path.join(projectRoot, 'preview_site');
@@ -182,13 +184,30 @@ async function compileJavaScript() {
       ecma: 2020,
       compress: { passes: 2 },
       mangle: true,
-      format: { comments: false }
+      // The intent-loaded bundle runs its room set-ups as soon as it arrives.
+      // Bracketed IIFEs are compiled with the streamed script, off the main
+      // thread, instead of one by one when each is first called.
+      format: { comments: false, wrap_iife: input === 'js/enhance.js' }
     });
     if (!result.code) throw new Error(`Terser produced no output for ${input}`);
     if (await writeIfChanged(path.join(siteRoot, output), `${result.code}\n`)) {
       console.log(`${input} -> ${output}`);
     }
   }
+}
+
+/* Every minified stylesheet passes through here on its way out. First the
+   selectors that need a class or an id nothing on the site can carry are left
+   out (scripts/css-prune.mjs; the names are read once per build, from the git
+   checkout that holds `root`, after the scripts above have been generated).
+   Then the rules Chrome could not file under an id, class, attribute or tag
+   are split so that it can (scripts/css-selector-buckets.mjs). Each pass keeps
+   the cascade exactly; the hand-written stylesheets, with their comments, are
+   never changed. */
+const stylesheetNames = new Map();
+export function finishStylesheet(css, root = siteRoot) {
+  if (!stylesheetNames.has(root)) stylesheetNames.set(root, siteNames(root));
+  return bucketSelectors(pruneDeadCss(css, { names: stylesheetNames.get(root) }));
 }
 
 async function compileStylesheets() {
@@ -198,7 +217,7 @@ async function compileStylesheets() {
        so minification cannot subtly change the existing visual design. */
     const result = minifyCss(source, { restructure: false });
     if (!result.css) throw new Error(`csso produced no output for ${input}`);
-    if (await writeIfChanged(path.join(siteRoot, output), `${result.css}\n`)) {
+    if (await writeIfChanged(path.join(siteRoot, output), `${finishStylesheet(result.css)}\n`)) {
       console.log(`${input} -> ${output}`);
     }
   }
@@ -252,7 +271,7 @@ export async function bundleSceneStyles(root = siteRoot) {
   ];
   const sources = await readPresentSources(ordered.map((name) => `${folder}/${name}`), root);
   if (!sources.length) return '';
-  return minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '';
+  return finishStylesheet(minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '', root);
 }
 
 async function compileScenes() {

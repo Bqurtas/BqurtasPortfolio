@@ -9,23 +9,23 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=4edf31fea0ea" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=62f019849d9c" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=90f796f93435" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=5c9b5ba91dfa" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=273171c0b271" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=5f612b39d392" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=4f8196423e4e" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=12373873d463" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=3c6a21e50272" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
   <link rel="preload" as="script" href="js/film.min.js?v=0d525f250e76" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=c0f681df43c7" />
-  <link rel="preload" as="script" href="js/motion.67b15c8e88cd.min.js?v=67b15c8e88cd" />
+  <link rel="preload" as="script" href="js/motion.2eaf73495d36.min.js?v=2eaf73495d36" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fbfbfa" />
   <meta name="color-scheme" content="light" />
@@ -856,7 +856,13 @@
       schedule();
       document.addEventListener('DOMContentLoaded', function () {
         if (probe && document.body) document.body.appendChild(probe);
-        refresh();
+        // Read again in the next frame, not inside this event. The site's own
+        // DOM-ready work runs right after it and changes the page before its
+        // first read, so a read here laid the whole page out once for nothing.
+        // The frame still has the value before it paints, and shell preparation
+        // (below) still reads it fresh before fitting.
+        refreshProbe = true;
+        schedule();
       }, { once: true });
       // Refresh before fitting, never as a side effect of revealing an
       // already-measured shell: that left its contents one frame behind.
@@ -918,9 +924,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=d8908fdef178" data-href="css/style.v417.min.css?v=d8908fdef178" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=4edf31fea0ea">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=d8908fdef178"></noscript>
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=e201e8b42733" data-href="css/style.v417.min.css?v=e201e8b42733" fetchpriority="high" id="bqFullCss">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=62f019849d9c">
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=e201e8b42733"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -998,15 +1004,15 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
-  <link rel="stylesheet" href="css/experience.min.css?v=90f796f93435">
+  <link rel="stylesheet" href="css/experience.min.css?v=273171c0b271">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=5c9b5ba91dfa">
-  <link rel="stylesheet" href="css/recent-work.min.css?v=814eb3293248">
+  <link rel="stylesheet" href="css/polish.min.css?v=5f612b39d392">
+  <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=58401fe50a17">
+  <link rel="stylesheet" href="css/film.min.css?v=ca72d17ea6e0">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=b1946bfa06a9">
+  <link rel="stylesheet" href="css/scenes.min.css?v=8c762d003722">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -3543,7 +3549,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=12373873d463"></script>
+  <script defer src="js/main.v420.min.js?v=3c6a21e50272"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=0d525f250e76"></script>
@@ -3566,7 +3572,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=f34d12618e65';
+        s.src = 'js/enhance.v420.min.js?v=1d7cf7a41e64';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3658,7 +3664,7 @@
     }());
   </script>
   <script defer src="js/lux.min.js?v=c0f681df43c7"></script>
-  <script defer src="js/motion.67b15c8e88cd.min.js?v=67b15c8e88cd"></script>
+  <script defer src="js/motion.2eaf73495d36.min.js?v=2eaf73495d36"></script>
   <!-- The chatbot knowledge base is loaded only when a visitor shows intent. -->
   <script>
     (function () {
@@ -3732,7 +3738,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8a75ab85ac11', { updateViaCache: 'none' })
+            .register('/sw.js?v=bba07083c6ac', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

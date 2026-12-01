@@ -2891,6 +2891,17 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   window.addEventListener('bq:frame-resize', () => {
     if (!window.__bqShellReady) shellRevision += 1;
   });
+  /* Before DOMContentLoaded and still behind the stylesheet gate: nothing of
+     the page is drawn yet. A core bundle that runs after DOMContentLoaded (its
+     listener never fires) is not held: the navigation entry says it is past. */
+  const documentStillParsing = () => {
+    if (shellDomReady || !document.documentElement.classList.contains('bq-css-pending')) return false;
+    try {
+      const navigation = performance.getEntriesByType?.('navigation')?.[0];
+      if (navigation) return !(navigation.domContentLoadedEventStart > 0);
+    } catch (_) { /* no navigation timing: measure as before */ }
+    return false;
+  };
   const signalPaperShellReady = (measuredRevision) => {
     const html = document.documentElement;
     if (html.dataset.bqShellReady === '1') return;
@@ -4028,6 +4039,13 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
 
     const measure = () => {
       measureFrame = 0;
+      /* Until DOMContentLoaded the page is still parsing behind its stylesheet
+         gate (html.bq-css-pending draws nothing), the router has not chosen the
+         room yet, and the first shell the visitor sees is fitted after the
+         shell fonts, which only start loading then. A pass here measured a deck
+         the route often hid a moment later (the home's, under /bio), and every
+         paper again after it. DOMContentLoaded queues the first real pass. */
+      if (documentStillParsing()) return;
       if (window.__bqViewportLayout?.defer(queueMeasure)) return;
       if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) return;
       if (inactive()) {
@@ -4092,6 +4110,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const terminalScroller = terminalSheet?.querySelector(':scope > .paper-scroll');
       if (terminalScroller && !terminalSheet.__bqPaperFitted) fitPaper(terminalSheet, terminalScroller);
       fitGroups(measurements);
+      /* Every paper is read while all of them are still measured at rest, and
+         only then do their measuring classes come off. Lifting each paper's
+         class before reading the next one forced a style and layout pass for
+         every paper in turn; a paper's own frame is its sheet's fixed size, so
+         the values read are the same. */
       measurements.forEach((entry) => {
         const { sheet, scroller, allowInner } = entry;
         const fitted = sheet.__bqPaperFitted;
@@ -4100,12 +4123,15 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           sheet.__bqPaperFitted = null;
           return;
         }
+        entry.lift = true;
         entry.naturalOverflow = allowInner
           ? Math.max(0, scroller.scrollHeight - scroller.clientHeight)
           : 0;
         // A scene card's own size, read in the same layout as its overflow.
         sheet.__bqSceneCard?.read();
-        sheet.classList.remove('is-paper-measuring');
+      });
+      measurements.forEach(({ sheet, lift }) => {
+        if (lift) sheet.classList.remove('is-paper-measuring');
       });
       if (terminalSheet) terminalSheet.__bqPaperFitted = null;
       terminalSheet?.classList.remove('is-paper-measuring');
