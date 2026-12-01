@@ -594,7 +594,29 @@
     window.addEventListener('bq:gallery-built', queue);
     window.addEventListener('bq:gallery-dimensions', queue);
     document.addEventListener('bq:language', queue);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+    /* The paint follows the fonts that load during start-up. While a font is
+       loading, document.fonts.ready is that load's pending promise and asking
+       for it costs nothing. Once every font has loaded, asking for it makes
+       Chromium restyle and lay out the whole page on the spot, only to see
+       whether that layout starts another font: among the start-up scripts
+       that was a full forced layout, repeated moments later by the
+       DOMContentLoaded handlers in the same task. So with every font loaded,
+       the question waits for the end of those handlers: a font their layouts
+       started is still loading then (no load can finish inside the task) and
+       the paint follows it; with none, there was nothing to follow, as
+       before. `in` tests the property without reading it, so the test itself
+       cannot force that layout. */
+    var fonts = document.fonts;
+    if (fonts && 'ready' in fonts) {
+      var startup = fonts.status === 'loaded' && document.readyState === 'interactive'
+        && window.performance && performance.getEntriesByType
+        ? performance.getEntriesByType('navigation')[0] : null;
+      if (startup && !startup.domContentLoadedEventStart) {
+        document.addEventListener('DOMContentLoaded', function () {
+          if (fonts.status === 'loading') fonts.ready.then(queue);
+        }, { once: true });
+      } else fonts.ready.then(queue);
+    }
     reduced.addEventListener('change', preference);
     pointer.addEventListener('change', function () { stop(); queue(); });
     addEventListener('storage', function (event) {
