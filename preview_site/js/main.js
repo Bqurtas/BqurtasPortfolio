@@ -975,8 +975,15 @@ document.addEventListener('DOMContentLoaded', () => {
   railMenuBtn?.addEventListener('click', (event) => setMenu(!mobileMenu?.classList.contains('is-open'), event.currentTarget));
   menuCloseBtn?.addEventListener('click', () => setMenu(false));
   mobileMenu?.addEventListener('click', (e) => { if (e.target === mobileMenu) setMenu(false); });
+  /* "Quiet" means unused: someone tabbing through the rooms, scrolling the
+     list or reading it with a screen reader is using the curtain, and it must
+     not close under them and throw their focus back to the bar. */
+  ['focusin', 'wheel', 'touchmove'].forEach((type) => mobileMenu?.addEventListener(type, () => {
+    if (mobileMenu.classList.contains('is-open')) armMenuIdle();
+  }, { passive: true }));
   document.addEventListener('keydown', (e) => {
     if (!mobileMenu?.classList.contains('is-open')) return;
+    armMenuIdle();
     if (e.key === 'Escape') {
       e.preventDefault();
       setMenu(false);

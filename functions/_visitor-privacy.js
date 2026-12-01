@@ -71,7 +71,12 @@ export const VISITOR_PRIVACY_JS = `
     card.classList.add('is-shown'); card.setAttribute('aria-hidden','false');
     if (manual) { returnFocus = document.activeElement; card.querySelector('button').focus(); }
     // The initial notice hides without changing consent. Reopened settings stay available.
-    else dismissTimer = setTimeout(hide, 15000);
+    // Not while someone is on it: a keyboard or screen-reader user inside the card, or a
+    // pointer resting on it, is still deciding; it waits another quiet fifteen seconds.
+    else dismissTimer = setTimeout(function quiet() {
+      if (card.contains(document.activeElement) || card.matches(':hover')) dismissTimer = setTimeout(quiet, 15000);
+      else hide();
+    }, 15000);
   }
   function hide() {
     clearTimeout(dismissTimer);

@@ -426,9 +426,9 @@ html body #mobileMenu :is(a, button):focus-visible {
 }
 
 /* ---- Arabic / Kurdish faces ---------------------------------------------- */
-:root[lang="ku"] #mobileMenu .mm-link .mm-link-text,
+:root[lang="ckb"] #mobileMenu .mm-link .mm-link-text,
 :root[lang="ar"] #mobileMenu .mm-link .mm-link-text,
-:root[lang="ku"] #mobileMenu .mm-logo-name,
+:root[lang="ckb"] #mobileMenu .mm-logo-name,
 :root[lang="ar"] #mobileMenu .mm-logo-name {
   font-family: "Noto Kufi Arabic", "Manrope", sans-serif !important;
   font-style: normal !important;

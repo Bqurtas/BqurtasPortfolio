@@ -798,6 +798,8 @@
         body.scrollTop = body.scrollHeight;
         persist();
         setPending(false);
+        // The answer has only just appeared: give it its own quiet time to be read.
+        if (panel.classList.contains('is-open')) armIdle();
       };
       const saved = safeChatHTML(reply(msg));
       try {
@@ -902,7 +904,11 @@
       panel.setAttribute('aria-hidden', 'true');
       lastTrigger = null;
     };
-    panel.addEventListener('pointerdown', () => { if (panel.classList.contains('is-open')) armIdle(); }, { passive: true });
+    /* Typing, tabbing, scrolling the conversation or reading it with a screen
+       reader is use, like a press: the panel must not close under it. */
+    ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchmove', 'input'].forEach((type) => panel.addEventListener(type, () => {
+      if (panel.classList.contains('is-open')) armIdle();
+    }, { passive: true }));
     window.__bqPanels = window.__bqPanels || {};
     window.__bqPanels.chat = close;
     triggers.forEach(t => t.addEventListener('click', () => panel.classList.contains('is-open') ? close() : open(t)));
@@ -3956,7 +3962,9 @@
     backdrop && backdrop.classList.remove('is-open');
     lastTrigger = null;
   };
-  panel.addEventListener('pointerdown', () => { if (panel.classList.contains('is-open')) armIdle(); }, { passive: true });
+  ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchmove'].forEach((type) => panel.addEventListener(type, () => {
+    if (panel.classList.contains('is-open')) armIdle();
+  }, { passive: true }));
   window.__bqPanels = window.__bqPanels || {};
   window.__bqPanels.latest = close;
   const toggle = (event) => (panel.classList.contains('is-open') ? close() : open(event?.currentTarget));

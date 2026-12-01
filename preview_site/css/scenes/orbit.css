@@ -88,7 +88,7 @@
   margin: 0 !important;
   padding: 0 .12em !important;
   transform: translate(-50%, -50%);
-  font-family: 'Liana', 'Fraunces', serif !important;
+  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
   font-size: var(--sx-orb-name) !important;
   font-style: normal !important;
   font-weight: 400 !important;

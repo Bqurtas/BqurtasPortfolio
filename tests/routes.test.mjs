@@ -462,12 +462,13 @@ test('a canonical Behance project page carries its own title, description, cover
   assert.equal(webpage['@type'], 'ItemPage');
   assert.equal(webpage.mainEntity['@id'], canon + '#work');
 
-  // Without an about paragraph the room description stands in, in the page's language.
+  // Without an about paragraph the description is the project's name and then the room's
+  // sentence in the page's language, so no two project pages share one description.
   const ku = await behanceRoute('/ku/behance/243902845-photography');
   assert.equal(ku.status, 200);
   assert.equal(ku.headers.get('content-language'), 'ckb');
   assert.equal(page.apply('title').content, 'PHOTOGRAPHY — بەرەکات قورتاس');
-  assert.match(page.apply('meta[name="description"]').attrs.content, /^هەموو پڕۆژەکانی Behance/);
+  assert.match(page.apply('meta[name="description"]').attrs.content, /^PHOTOGRAPHY — هەموو پڕۆژەکانی Behance/);
   assert.equal(JSON.parse(page.apply('head').appended.match(/<script[^>]*>([\s\S]*)<\/script>/)[1]).author.name, 'بەرەکات قورتاس');
 
   const room = await behanceRoute('/fr/behance');

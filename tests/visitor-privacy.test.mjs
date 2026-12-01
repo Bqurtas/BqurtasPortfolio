@@ -17,8 +17,8 @@ function fixture({ saved, privateBrowser=false, blockedStorage=false } = {}) {
   const storage = new Map([['bq_cookie_ok','1']]); if (saved) storage.set('bq_analytics_consent',saved);
   const choiceButtons = ['denied','allowed'].map(value=>({...events(),dataset:{privacyChoice:value},focus(){},disabled:false}));
   const browserNote={hidden:true}; const labels=Array.from({length:6},(_,i)=>({dataset:{privacyCopy:String(i)},textContent:''}));
-  const classes=new Set();
-  const card={...events(),hidden:true,inert:true,classList:{add:v=>classes.add(v),remove:v=>classes.delete(v)},setAttribute(k,v){this[k]=v;},
+  const classes=new Set(); const presence={focus:false,hover:false};
+  const card={...events(),hidden:true,inert:true,contains:()=>presence.focus,matches:s=>s===':hover'&&presence.hover,classList:{add:v=>classes.add(v),remove:v=>classes.delete(v)},setAttribute(k,v){this[k]=v;},
     querySelectorAll:s=>s==='[data-privacy-copy]'?labels:choiceButtons,
     querySelector:s=>s.includes('allowed')?choiceButtons[1]:s==='.privacy-browser'?browserNote:choiceButtons[0]};
   const opener={textContent:'',isConnected:true,focus(){this.focused=true;}};
@@ -29,7 +29,7 @@ function fixture({ saved, privateBrowser=false, blockedStorage=false } = {}) {
   const context={window,document,navigator:{globalPrivacyControl:privateBrowser},localStorage:{getItem:k=>{if(blockedStorage)throw Error();return storage.get(k);},setItem:(k,v)=>{if(blockedStorage)throw Error();storage.set(k,v);}},CustomEvent:class {constructor(type,options){this.type=type;this.detail=options.detail;}},
     setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,at:now+ms});return id;},clearTimeout:id=>timers.delete(id)};
   vm.runInNewContext(VISITOR_PRIVACY_JS,context);
-  return {window,document,card,storage,choiceButtons,opener,labels,browserNote,advance};
+  return {window,document,card,storage,choiceButtons,opener,labels,browserNote,advance,presence};
 }
 test('the initial notice hides after 15 seconds without granting consent; reopened settings remain available',()=>{
   const page=fixture();
@@ -40,6 +40,17 @@ test('the initial notice hides after 15 seconds without granting consent; reopen
   page.window.__bqPrivacy.show(); page.advance(30000); assert.equal(page.card.hidden,false);
   const early=fixture(); early.advance(5000); early.window.__bqPrivacy.show(); early.advance(30000);
   assert.equal(early.card.hidden,false,'opening preferences cancels the original timer');
+});
+test('the initial notice waits while keyboard focus or the pointer is on it, then hides after a quiet 15 seconds',()=>{
+  const focused=fixture(); focused.presence.focus=true;
+  focused.advance(15000); assert.equal(focused.card.hidden,false,'focus inside the card keeps it');
+  focused.advance(15000); assert.equal(focused.card.hidden,false);
+  focused.presence.focus=false; focused.advance(14999); assert.equal(focused.card.hidden,false);
+  focused.advance(1); assert.equal(focused.card.hidden,true);
+  assert.equal(focused.window.__bqPrivacy.choice(),null,'waiting is not permission');
+  const hovered=fixture(); hovered.presence.hover=true;
+  hovered.advance(15000); assert.equal(hovered.card.hidden,false,'a pointer resting on the card keeps it');
+  hovered.presence.hover=false; hovered.advance(15000); assert.equal(hovered.card.hidden,true);
 });
 test('the legacy notice is not permission; both choices persist and preferences can be reopened',()=>{
   const page=fixture(); assert.equal(page.card.hidden,false); assert.equal(page.window.__bqPrivacy.choice(),null);

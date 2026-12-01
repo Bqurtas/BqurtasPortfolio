@@ -93,7 +93,7 @@
 }
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-label {
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   line-height: 1.5 !important;
@@ -130,7 +130,7 @@ html body .sx-latin * {
 
 html body .sx-liana,
 html body .sx-liana * {
-  font-family: 'Liana', 'Fraunces', serif !important;
+  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -139,7 +139,7 @@ html body .sx-liana * {
 
 html body .sx-mono,
 html body .sx-mono * {
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
 }
 
 /* The legacy fit rule centres every direct child of a fitted paper with six repeated ids

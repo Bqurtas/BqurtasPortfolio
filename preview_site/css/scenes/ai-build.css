@@ -138,7 +138,7 @@
   margin: 0 auto !important;
   padding: 0 !important;
   overflow: visible !important;
-  font-family: 'Liana', 'Fraunces', serif !important;
+  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
   font-size: calc(var(--sx-ai-name-w) * .15) !important;
   font-style: normal !important;
   font-weight: 400 !important;

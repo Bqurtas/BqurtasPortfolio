@@ -23,6 +23,14 @@ import { rewritePageSchema } from './_page-schema.js';
 import { articleContent, rewriteArticleContent } from './_article-content.js';
 import { BEHANCE_SEGMENT, loadBehanceCatalogue, shortDescription } from './_behance-catalog.js';
 import { PERMISSIONS_POLICY, HSTS } from './_security-headers.js';
+import { KUFI_FACES } from './_font-faces.js';
+
+/* The face that holds every Sorani and Arabic letter. The shell preloads only
+   the Latin face; pages in those two languages preload this one as well, or
+   their first text waits for the stylesheets to ask for it. Read from the
+   generated faces, so a renamed font file can never leave this stale. */
+const ARABIC_FACE = (KUFI_FACES.match(/url\((\/font-assets\/[^)]*noto-kufi-arabic[^)]*\.woff2)\)/) || [])[1] || '';
+const ARABIC_SCRIPT = new Set(['ku', 'ar']);
 
 const SITE = 'https://bqurtas.com';
 const LANGS = ['ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];                 // en = no prefix
@@ -546,6 +554,7 @@ export async function onRequest(context) {
 
   let meta, img, imgType = 'image/jpeg';
   let imgSize = null;    // set when the share image is not the shell's 1200×630 cover
+  let imgSizeUnknown = false;   // a journal cover: its own size, not recorded with the post
   let publishedPost = null;
   let postJsonLd = '';   // per-page schema: BlogPosting for blog posts, CreativeWork for Behance projects
   if (r.key === 'blogpost') {
@@ -570,9 +579,11 @@ export async function onRequest(context) {
       const article = articleContent(post, r.lang, LOCALIZED_COPY[r.lang]);
       const blogD = (OG[r.lang] && OG[r.lang].blog && OG[r.lang].blog.d) || OG.en.blog.d;
       const headline = article.title.trim() || 'Journal';
-      meta = { t: headline + ' — Barakat Qurtas',
+      /* His name in the page's own script, as on every other page of that language. */
+      meta = { t: headline + ' — ' + (AUTHOR_NAME[r.lang] || AUTHOR_NAME.en),
                d: article.subtitle.trim() || blogD };
       img = article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=5';
+      imgSizeUnknown = Boolean(article.cover);
       imgType = /\.png(\?|$)/i.test(img) ? 'image/png' : /\.webp(\?|$)/i.test(img) ? 'image/webp' : 'image/jpeg';
       // Machine-readable BlogPosting so AI engines + Google attribute every post
       // to Barakat — author named in the page's own language, linked to #person.
@@ -619,8 +630,13 @@ export async function onRequest(context) {
     const roomMeta = (OG[r.lang] && OG[r.lang].behance) || OG.en.behance;
     /* Two project titles already open with the owner's name. */
     const named = /Barakat Qurtas/i.test(project.title) || project.title.includes(author);
-    meta = { t: named ? project.title : project.title + ' — ' + author,
-             d: shortDescription(project.about[0] || '') || roomMeta.d };
+    /* A project named like a Design tab ("Social Media") says where it is; a project
+       without its own paragraph still opens its description with its own name, so
+       no two project pages share one title or one description. */
+    const baseTitle = named ? project.title : project.title + ' — ' + author;
+    const sameAsRoom = Object.values(OG[r.lang] || OG.en).some((entry) => entry && entry.t === baseTitle);
+    meta = { t: sameAsRoom ? project.title + ' · Behance — ' + author : baseTitle,
+             d: shortDescription(project.about[0] || '') || shortDescription(project.title + ' — ' + roomMeta.d) };
     if (project.cover) {
       img = SITE + project.cover.src;
       imgType = project.cover.type;
@@ -699,6 +715,13 @@ export async function onRequest(context) {
     // fetch — so pin it here too. The HTML shell is same-origin only; no wildcard.
     headers.set('Access-Control-Allow-Origin', 'https://bqurtas.com');
     headers.set('Content-Language', BCP47[r.lang] || r.lang);
+    /* Pages copies the shell's preloads into a Link header (and Early Hints)
+       exactly as written: relative. The document resolves them through
+       <base href="/">, a header does not, so under /ku/bio or /design/logo
+       every one of them asked for a file that does not exist. */
+    const link = headers.get('Link');
+    if (link) headers.set('Link', link.replace(/<(?![a-z][a-z0-9+.-]*:|\/)/gi, '</'));
+    if (ARABIC_FACE && ARABIC_SCRIPT.has(r.lang)) headers.append('Link', '<' + ARABIC_FACE + '>; rel=preload; as=font; type="font/woff2"; crossorigin');
     return new Response(request.method === 'HEAD' ? null : res.body, { status: res.status, statusText: res.statusText, headers });
   };
   const addNonce = { element(el) { el.setAttribute('nonce', nonce); } };
@@ -737,11 +760,20 @@ export async function onRequest(context) {
       .on('head', { element(el) {
         if (postJsonLd) el.append(postJsonLd.replace('<script ', '<script nonce="' + nonce + '" '), { html: true });
       } });
+    if (ARABIC_FACE && ARABIC_SCRIPT.has(r.lang)) {
+      rewriter.on('link[rel="preload"][as="font"][href*="noto-kufi-latin"]', { element(el) {
+        el.after('<link rel="preload" href="' + ARABIC_FACE + '" as="font" type="font/woff2" crossorigin>', { html: true });
+      } });
+    }
     // The shell declares its own 1200×630 cover; a project cover has its own size.
     if (imgSize) {
       rewriter
         .on('meta[property="og:image:width"]',  setContent(String(imgSize.w)))
         .on('meta[property="og:image:height"]', setContent(String(imgSize.h)));
+    } else if (imgSizeUnknown) {
+      // Better no size than the shell's 1200×630 on a cover of another shape.
+      const drop = { element(el) { el.remove(); } };
+      rewriter.on('meta[property="og:image:width"]', drop).on('meta[property="og:image:height"]', drop);
     }
     /* Each room's hero title is a real h1 in the markup now, so the ARIA
        heading role this used to stamp on the active one is no longer needed. */

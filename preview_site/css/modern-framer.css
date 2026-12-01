@@ -13481,7 +13481,7 @@ html body #mobileMenu .mm-logo-name {
   letter-spacing: 0 !important;
 }
 
-:root[lang="ku"] #mobileMenu .mm-logo-name,
+:root[lang="ckb"] #mobileMenu .mm-logo-name,
 :root[lang="ar"] #mobileMenu .mm-logo-name {
   font-family: 'Noto Kufi Arabic', serif !important;
 }
@@ -14817,7 +14817,7 @@ body.menu-open .mobilebar {
 .room.paper-stack .bio-phil-sign {
   display: inline-block !important;
   margin-top: 8px !important;
-  font-family: Liana, Fraunces, serif !important;
+  font-family: Liana, Fraunces, 'Noto Kufi Arabic', serif !important;
   font-size: clamp(28px, 3vw, 40px) !important;
   color: var(--ink) !important;
 }

@@ -221,7 +221,7 @@
 
 :root[data-scenes] #design#design#design#design #flight .sx-flight-name,
 :root[data-scenes] #design#design#design#design #flight .sx-flight-name * {
-  font-family: 'Liana', 'Fraunces', serif !important;
+  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;

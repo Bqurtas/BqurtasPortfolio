@@ -47,7 +47,7 @@ ${GENERATED}
 <meta name="description" content="${escape(description)}"><meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
 <link rel="canonical" href="${SITE}${route}"><link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website"><meta property="og:title" content="${escape(title)} — Barakat Qurtas"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${SITE}${route}">
-${image ? `<meta property="og:image" content="${escape(image)}">` : ''}
+${image ? `<meta property="og:image" content="${escape(image)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${escape(image)}">` : '<meta name="twitter:card" content="summary">'}
 <script src="/js/appearance.js?v=${createHash('sha256').update(APPEARANCE_JS).digest('hex').slice(0,12)}"></script><style>${STYLE(fontFaces)}</style>${motionScript ? `<script defer src="/${motionScript.path}"></script>` : ''}</head><body id="page-top"><a class="skip" href="#content">Skip to content</a><div class="shell">
 <header class="top"><a class="brand" href="/">Barakat Qurtas<span class="brand-mark" aria-hidden="true">®</span></a><nav aria-label="Main navigation"><a href="/design">Portfolio</a><a href="/archive/" aria-current="page">Archive</a><a href="/contact">Contact <span aria-hidden="true">↗</span></a>${THEME_BUTTON}</nav></header>
 <main id="content">${content}</main>

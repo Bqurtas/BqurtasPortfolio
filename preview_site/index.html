@@ -9,16 +9,16 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=7cb9ae62e5ae" />
-  <link rel="preload" as="style" href="css/fonts.css?v=6bd89c103953" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=2b103bf37f04" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=4fc9d443bda2" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=4edf31fea0ea" />
+  <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=90f796f93435" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=5c9b5ba91dfa" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=4f8196423e4e" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=e07874e51353" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=12373873d463" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -31,7 +31,7 @@
   <meta name="color-scheme" content="light" />
 
   <!-- Optional Cloudflare and Umami pageviews require current visitor consent. -->
-  <script defer src="js/analytics.js?v=ff8a0b4f706e"></script>
+  <script defer src="js/analytics.js?v=13a30aa33c0a"></script>
 
   <!-- Meta (Facebook) Pixel removed 2026-06-14 — it was configured (in Facebook
        Events Manager) to forward visitor data to an unrecognised third-party
@@ -918,9 +918,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=2044b8347bf6" data-href="css/style.v417.min.css?v=2044b8347bf6" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=7cb9ae62e5ae">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=2044b8347bf6"></noscript>
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=d8908fdef178" data-href="css/style.v417.min.css?v=d8908fdef178" fetchpriority="high" id="bqFullCss">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=4edf31fea0ea">
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=d8908fdef178"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -997,16 +997,16 @@
       window.__bqApplyFullCss = apply;
     }());
   </script>
-  <link rel="stylesheet" href="css/fonts.css?v=6bd89c103953">
-  <link rel="stylesheet" href="css/experience.min.css?v=2b103bf37f04">
+  <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
+  <link rel="stylesheet" href="css/experience.min.css?v=90f796f93435">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=4fc9d443bda2">
+  <link rel="stylesheet" href="css/polish.min.css?v=5c9b5ba91dfa">
   <link rel="stylesheet" href="css/recent-work.min.css?v=814eb3293248">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=58401fe50a17">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=e8077a9acd31">
+  <link rel="stylesheet" href="css/scenes.min.css?v=b1946bfa06a9">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -1201,13 +1201,13 @@
     <div class="mobilebar-pop-wrap">
       <button type="button" class="mobilebar-btn" id="langPopBtn" aria-haspopup="menu" aria-controls="langPop" aria-expanded="false" aria-label="EN — Language"><span id="langCurrentCodeM">EN</span></button>
       <div class="mobilebar-pop mobilebar-pop--lang" id="langPop" role="menu" aria-hidden="true" inert>
-        <button type="button" class="mobile-lang" data-lang="en" role="menuitem" aria-label="EN">EN</button>
-        <button type="button" class="mobile-lang" data-lang="ku" role="menuitem" aria-label="KU">KU</button>
-        <button type="button" class="mobile-lang" data-lang="kmr" role="menuitem" aria-label="KMR">KMR</button>
-        <button type="button" class="mobile-lang" data-lang="ar" role="menuitem" aria-label="AR">AR</button>
-        <button type="button" class="mobile-lang" data-lang="fr" role="menuitem" aria-label="FR">FR</button>
-        <button type="button" class="mobile-lang" data-lang="tr" role="menuitem" aria-label="TR">TR</button>
-        <button type="button" class="mobile-lang" data-lang="sv" role="menuitem" aria-label="SV">SV</button>
+        <button type="button" class="mobile-lang" data-lang="en" role="menuitem">EN<span class="bq-visually-hidden" data-i18n="lang.en">English</span></button>
+        <button type="button" class="mobile-lang" data-lang="ku" role="menuitem">KU<span class="bq-visually-hidden" data-i18n="lang.ku">Sorani Kurdish</span></button>
+        <button type="button" class="mobile-lang" data-lang="kmr" role="menuitem">KMR<span class="bq-visually-hidden" data-i18n="lang.kmr">Kurmanji Kurdish</span></button>
+        <button type="button" class="mobile-lang" data-lang="ar" role="menuitem">AR<span class="bq-visually-hidden" data-i18n="lang.ar">Arabic</span></button>
+        <button type="button" class="mobile-lang" data-lang="fr" role="menuitem">FR<span class="bq-visually-hidden" data-i18n="lang.fr">French</span></button>
+        <button type="button" class="mobile-lang" data-lang="tr" role="menuitem">TR<span class="bq-visually-hidden" data-i18n="lang.tr">Turkish</span></button>
+        <button type="button" class="mobile-lang" data-lang="sv" role="menuitem">SV<span class="bq-visually-hidden" data-i18n="lang.sv">Swedish</span></button>
       </div>
     </div>
 
@@ -3543,7 +3543,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=e07874e51353"></script>
+  <script defer src="js/main.v420.min.js?v=12373873d463"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=0d525f250e76"></script>
@@ -3566,7 +3566,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=ef550a291417';
+        s.src = 'js/enhance.v420.min.js?v=f34d12618e65';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3732,7 +3732,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=c2dea28bcc73', { updateViaCache: 'none' })
+            .register('/sw.js?v=8a75ab85ac11', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

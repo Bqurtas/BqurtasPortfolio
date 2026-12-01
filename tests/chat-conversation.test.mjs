@@ -18,12 +18,13 @@ function fixture(messages = []) {
   const submit = { disabled: false }, chips = [{ disabled: false }, { disabled: false }];
   const attributes = new Map(), status = { textContent: '' };
   const typing = { innerHTML: '', isTyping: true, classList: { remove() { typing.isTyping = false; } } };
-  let resolveFetch, payload, saves = 0;
+  let resolveFetch, payload, saves = 0, armed = 0;
   const context = {
     body, AbortSignal,
+    armIdle: () => { armed++; },
     form: { setAttribute: (name, value) => attributes.set(name, value), querySelector: () => submit },
     quick: { querySelectorAll: () => chips },
-    panel: { querySelector: () => status },
+    panel: { querySelector: () => status, classList: { contains: name => name === 'is-open' } },
     document: { documentElement: { dataset: { lang: 'en' }, lang: 'en' } },
     typing: () => typing,
     persist: () => { saves++; },
@@ -37,7 +38,7 @@ function fixture(messages = []) {
   vm.runInNewContext(application + '\nthis.api = { recentTurns, plainChatHTML, setPending, botReply };', context);
   return {
     ...context.api, submit, chips, attributes, status, typing, body,
-    get payload() { return payload; }, get saves() { return saves; },
+    get payload() { return payload; }, get saves() { return saves; }, get armed() { return armed; },
     respond(data, ok = true) { resolveFetch({ ok, json: async () => data }); },
   };
 }
@@ -93,6 +94,7 @@ test('the chat request stays within the server character budget and unlocks cont
   assert.match(page.typing.innerHTML, /<strong>a brief<\/strong>/);
   assert.equal(page.body.scrollTop, page.body.scrollHeight);
   assert.equal(page.saves, 1);
+  assert.equal(page.armed, 1, 'the quiet fifteen seconds start again once the answer is on screen');
 });
 
 test('a failed AI request unlocks chat and clearly identifies saved guidance', async () => {

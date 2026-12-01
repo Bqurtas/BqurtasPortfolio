@@ -400,12 +400,10 @@ html body .footer.footer-v249 .footer-live-dot {
 /* ============================================================================
    KURDISH / RTL — Naskh needs air the Latin face does not.
    ========================================================================== */
-html[lang="ku"] body,
 html[data-lang="ku"] body {
   line-height: 1.75;
 }
 
-html[lang="ku"] body #design > .hero .hero-lede,
 html[data-lang="ku"] body #design > .hero .hero-lede,
 html[lang="ar"] body #design > .hero .hero-lede,
 html[data-lang="ar"] body #design > .hero .hero-lede {
@@ -413,12 +411,10 @@ html[data-lang="ar"] body #design > .hero .hero-lede {
   max-width: 40rem !important;
 }
 
-html[lang="ku"] body .hero-sign,
 html[data-lang="ku"] body .hero-sign {
   line-height: 1.18 !important;
 }
 
-html[lang="ku"] body .dropcap,
 html[data-lang="ku"] body .dropcap,
 html[dir="rtl"] body .dropcap {
   line-height: 1 !important;
@@ -4290,7 +4286,7 @@ html body #design#design#design .hero-editorial .hero-sign {
   max-inline-size: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'Liana', 'Fraunces', serif !important;
+  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
   font-size: clamp(48px, 6.4vw, 84px) !important;
   font-weight: 400 !important;
   font-style: normal !important;
@@ -8263,4 +8259,11 @@ html:root[data-theme] body[data-room='design'] .footer.footer-v249.paper-sheet {
   html body #design#design#design#design#design .logos-section .logos-grid--clients { grid-template-columns: repeat(8, minmax(0, 1fr)) !important; margin-block-start: 0 !important; }
   html body #design#design#design#design#design .logos-section .logos-grid--clients .logo-mark--client { aspect-ratio: 1 !important; padding: 6px !important; }
   html body #design#design#design#design#design .logos-section .logos-title { font-size: clamp(22px, 2.5vw, 28px) !important; }
+}
+
+/* A heading's last line does not hold a single word (the three found at phone width). */
+html body #postersTitle,
+html body #bio .bio-card > h4,
+html body .subscribe-title {
+  text-wrap: pretty;
 }
