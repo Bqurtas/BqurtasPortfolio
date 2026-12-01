@@ -24,9 +24,11 @@
   if (!S || S.get('figures')) return;
 
   /* The stretch of p each figure is set off over, in the board's order: they overlap, so one
-     is still turning while the next sets off; the last stretch ends at p = .74, so the
-     finished board rests for the last quarter of the card and its hold. */
-  const WINDOWS = [[0.03, 0.38], [0.12, 0.47], [0.21, 0.56], [0.3, 0.65], [0.39, 0.74]];
+     is still turning while the next sets off; the last stretch ends at p = .58, so every drum
+     has landed by p ~ .85 at a brisk wheel and the finished board rests whole through the
+     card's end, its hold and the next card's rise (2026-12-01: at .74 the last drums were
+     still turning, half digits, under the rising Clients card). */
+  const WINDOWS = [[0.02, 0.3], [0.09, 0.37], [0.16, 0.44], [0.23, 0.51], [0.3, 0.58]];
 
   /* The governor, in faces of a figure's fastest wheel. */
   /* quick enough that every figure has landed before the next card covers the board at a
@@ -82,7 +84,7 @@
       adv: ADV[digits[k]],
       start: n > 1 ? k * 0.05 : 0,
       end: n > 1 ? 0.6 + 0.4 * (k / (n - 1)) : 1,
-      travel: digits[k] + 10 * Math.min(3, 1 + k),
+      travel: digits[k] + 10 * Math.min(1, k),
       w: '',
     }));
   }

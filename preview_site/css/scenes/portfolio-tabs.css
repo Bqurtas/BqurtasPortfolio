@@ -239,8 +239,10 @@
 }
 
 /* ── while the gallery is pinned it covers every card before it; those cards rest hidden so
-   nothing of them shows in the gap above its top edge (main.js: .bq-gallery-pinned) ── */
-html body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.bq-gallery-pinned > :is(.paper-sheet:not(.work), .paper-reading-track) {
+   nothing of them shows in the gap above its top edge (main.js: .bq-gallery-pinned). The card
+   right before it fills the same frame behind it and stays painted: hidden too, a busy frame
+   on the way back up left the screen black after the gallery slid away (2026-12-01) ── */
+html body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.bq-gallery-pinned > :is(.paper-sheet:not(.work):not(.bq-before-gallery), .paper-reading-track) {
   visibility: hidden !important;
   opacity: 0 !important;
 }
@@ -271,11 +273,9 @@ html body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio
   }
 }
 
-/* the glass blur rests while the page moves (main.js .bq-scrolling); at rest it is as authored */
-html.bq-scrolling body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll > .work-head :is(.tab, .tab > i) {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
+/* the glass blur rests while the page moves: main.js scrollState() pauses it inline on .tab and
+   .tab > i. Keyed here on html.bq-scrolling, every icon on the page (every <i>) was re-styled at
+   each scroll start and stop (the Design Room study, 2026-12-01). */
 
 /* ── the name of the open tab ("All Work", "Logos" …) reads larger (owner, 2026-11-29) ── */
 :root[data-scenes] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-title {

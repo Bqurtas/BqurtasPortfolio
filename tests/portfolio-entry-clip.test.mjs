@@ -28,10 +28,10 @@ const entryEnd = main.indexOf('      let y = ', entryStart);
 assert.ok(entryStart > 0 && entryEnd > entryStart);
 const entry = main.slice(entryStart, entryEnd);
 function frame({ cardHeight = 680, viewportHeight = 700, cachedTop = 210, actualTop = cachedTop,
-  local = 10 - cachedTop, previousClip = 0, phone = true } = {}) {
+  local = 10 - cachedTop, previousClip = 0, phone = true, ios = true } = {}) {
   let reads = 0;
   const value = vm.runInNewContext(`${helper}\n${entry}\nentryClip;`, {
-    Math, phoneEntry: { matches: phone }, g: 10, cardH: cardHeight, cardTop: cachedTop,
+    Math, entryClipped: ios, phoneEntry: { matches: phone }, g: 10, cardH: cardHeight, cardTop: cachedTop,
     local, paintedEntryClip: previousClip,
     window: { innerHeight: 700, __bqPaperViewport: { height: viewportHeight } },
     card: { getBoundingClientRect() { reads++; return { top: actualTop }; } },
@@ -57,13 +57,22 @@ test('a gallery already pinned through toolbar motion adds no rectangle reads', 
   assert.deepEqual(frame({ phone: false }), { value: 0, reads: 0 });
 });
 
+test('only iPhone browsers, which paint below the viewport they report, clip the entering card', () => {
+  /* written from the main thread while the compositor moves the card, the clip fell behind a
+     fling elsewhere and cut the card short; other browsers paint nothing below the frame */
+  assert.deepEqual(frame({ ios: false }), { value: 0, reads: 0 });
+  assert.deepEqual(frame({ ios: false, viewportHeight: 800, actualTop: 310 }), { value: 0, reads: 0 });
+  assert.match(main, /const entryClipped = \(\(\) => \{[\s\S]{0,160}-webkit-touch-callout/);
+  assert.match(main, /if \(entryClipped\) card\.classList\.add\('bq-entry-clipped'\)/);
+});
+
 test('a viewport-only clip update leaves native-scroll preservation state untouched', () => {
   const start = main.indexOf('    const onEntryFrameResize = () => {');
   const end = main.indexOf('    const remeasure = () => {', start);
   assert.ok(start > 0 && end > start);
   let queued = 0;
   const context = {
-    phoneEntry: { matches: true }, raf: 0, workMeasureFrame: 0, scrollPending: false,
+    entryClipped: true, phoneEntry: { matches: true }, raf: 0, workMeasureFrame: 0, scrollPending: false,
     drive() {}, requestAnimationFrame() { queued++; return queued; },
   };
   const resize = vm.runInNewContext(`${main.slice(start, end)}\nonEntryFrameResize;`, context);

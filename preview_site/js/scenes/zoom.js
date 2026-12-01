@@ -20,7 +20,7 @@
 
   const RATIO = 5.6;    /* each work is 1/5.6 of its own size inside the one before */
   const UPSCALE = 1.16; /* a work at rest is never drawn larger than 1.16 x its own file */
-  const DWELL = 0.26;   /* share of each step where the zoom rests on a work */
+  const DWELL = 0.4;    /* share of each step where the zoom rests on a work (.26 rested less than one wheel notch) */
   const DEPTH = 5;      /* works drawn at once; the next ones are smaller than a pixel */
   const HEAD_DIP = 0.9; /* how far the head steps back while the picture moves */
   const LABELS = {
@@ -52,13 +52,42 @@
     el.appendChild(node);
     return node;
   }
+  /* Drawn into the canvas, a picture element was decoded again on the main thread at frame
+     commits (444 ms of a desktop zoom, 915 ms on a throttled phone, the Design Room study of
+     2026-12-01): a bitmap is decoded once, off the main thread, and stays decoded. Its longest
+     side is capped (1600 px on a touch screen, 2400 on a computer) so ten of them stay light;
+     a browser without bitmaps, or one that ignores the size asked for, keeps the picture. */
+  const COARSE = (() => { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } })();
+  const BITMAP_MAX = COARSE ? 1600 : 2400;
+  function asBitmap(im) {
+    if (typeof window.createImageBitmap !== 'function') return Promise.resolve(im);
+    const w = im.naturalWidth, h = im.naturalHeight;
+    const k = Math.min(1, BITMAP_MAX / Math.max(w, h));
+    const tw = Math.max(1, Math.round(w * k)), th = Math.max(1, Math.round(h * k));
+    let made;
+    try {
+      made = k < 1
+        ? window.createImageBitmap(im, { resizeWidth: tw, resizeHeight: th, resizeQuality: 'high' })
+        : window.createImageBitmap(im);
+    } catch (e) { return Promise.resolve(im); }
+    return Promise.resolve(made).then((bmp) => {
+      if (!bmp || !bmp.width || bmp.width > tw + 1 || bmp.height > th + 1) {
+        try { if (bmp && bmp.close) bmp.close(); } catch (e) { /* nothing held */ }
+        return im;
+      }
+      return bmp;
+    }, () => im);
+  }
   function loadImage(src) {
     return new Promise((resolve) => {
       if (!src) { resolve(null); return; }
       const im = new Image();
       im.decoding = 'async';
       im.onload = () => {
-        const done = () => resolve(im.naturalWidth ? im : null);
+        const done = () => {
+          if (!im.naturalWidth) { resolve(null); return; }
+          asBitmap(im).then(resolve, () => resolve(im));
+        };
         if (typeof im.decode === 'function') im.decode().then(done, done); else done();
       };
       im.onerror = () => resolve(null);
@@ -166,7 +195,17 @@
       fullAsked = true;
       items.forEach((f) => {
         if (!f.work || typeof works.full !== 'function' || f.work.type === 'video') return;
-        loadImage(works.full(f.work)).then((im) => { if (im) { f.full = im; painted = NaN; if (ctx && ctx.wake) ctx.wake(); } });
+        loadImage(works.full(f.work)).then((im) => {
+          if (!im) return;
+          /* the thumbnail's bitmap is not drawn again once the original is in: let it go */
+          if (f.thumb && f.thumb !== im && typeof f.thumb.close === 'function') {
+            try { f.thumb.close(); } catch (e) { /* already gone */ }
+            f.thumb = null;
+          }
+          f.full = im;
+          painted = NaN;
+          if (ctx && ctx.wake) ctx.wake();
+        });
       });
     }
 
@@ -236,7 +275,7 @@
     function blit(pic, crop, x, y, w, h) {
       const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(W, x + w), y1 = Math.min(H, y + h);
       if (x1 <= x0 || y1 <= y0) return;
-      const nw = pic.naturalWidth, nh = pic.naturalHeight;
+      const nw = pic.naturalWidth || pic.width, nh = pic.naturalHeight || pic.height;
       const sx0 = crop[0] * nw, sy0 = crop[1] * nh, sw = crop[2] * nw, sh = crop[3] * nh;
       const kx = sw / w, ky = sh / h;
       g.drawImage(pic, sx0 + (x0 - x) * kx, sy0 + (y0 - y) * ky, (x1 - x0) * kx, (y1 - y0) * ky, x0, y0, x1 - x0, y1 - y0);

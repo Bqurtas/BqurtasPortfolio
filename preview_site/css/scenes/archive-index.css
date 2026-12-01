@@ -162,6 +162,8 @@
   letter-spacing: .04em !important;
   font-variant-numeric: tabular-nums !important;
   white-space: nowrap !important;
+  /* room for three digits from the start: counting up from 0 grew the box and moved the row */
+  min-inline-size: 3.4ch !important;
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
   opacity: calc(.6 + .4 * var(--sx-ai-in, 1)) !important;
 }

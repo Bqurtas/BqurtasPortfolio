@@ -2237,7 +2237,9 @@ html body #portfolio #grid .card .card-art::after {
   transition: opacity .24s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  html.bq-reactive-motion:not(.bq-scrolling) body #portfolio #grid .bq-motion-surface .card-art::after { opacity: 1; }
+  /* motion.js clears .bq-motion-surface on every scroll and sets none while the page moves, so
+     no scroll condition is needed here: one on html re-styled all 560 card arts per scroll */
+  html.bq-reactive-motion body #portfolio #grid .bq-motion-surface .card-art::after { opacity: 1; }
 }
 @media (hover: hover) and (pointer: fine) and (min-width: 900px) {
   html.bq-reactive-motion.bq-cursor-on :is(.cursor-dot, .cursor-ring) { display: block; }
@@ -4420,6 +4422,14 @@ html[dir='rtl'] body #design#design#design .hero-editorial .hero-kicker { letter
 }
 @media (max-width: 820px) and (max-height: 620px) {
   html body #design#design#design .hero-editorial .hero-portrait { width: min(48vw, 28svh) !important; }
+}
+
+/* The gallery's entry clip is written on its card from a scroll frame (main.js, iPhones only):
+   registered and not inherited, a write restyles that one element, not its ~400 descendants. */
+@property --work-entry-clip {
+  syntax: '<length-percentage>';
+  inherits: false;
+  initial-value: 100%;
 }
 
 /* The homepage sheets reach the same frame the menu sits on. Other rooms were

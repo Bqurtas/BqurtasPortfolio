@@ -28,7 +28,10 @@
   const SHARE = 0.36;             /* each row fills over this share of it, starting in turn */
   const PICKS = 6;                /* pictures per discipline in the preview */
   const CYCLE = 980;              /* ms a picture stays while a row is held */
-  const IN = 620, OUT = 520, IN_FAST = 340, OUT_FAST = 260, OUT_DELAY = 80;
+  /* the scroll walk changes rows every ~50 px on a phone: quick fades, so at most the picture
+     going and the one coming are seen (340/260 left three or four see-through pictures riding
+     beside the list, the Design Room study, 2026-12-01) */
+  const IN = 620, OUT = 520, IN_FAST = 220, OUT_FAST = 160, OUT_DELAY = 80;
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth01 = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
@@ -277,6 +280,16 @@
       fading.push({ img, from, to: 1, t0, dur: quick ? 0 : fast ? IN_FAST : IN, scale: from > 0.5 ? 1 : 1.07 });
       if (current) {
         const prev = current.img;
+        /* only the picture going and the one coming: any older one still fading goes at once */
+        fading = fading.filter((f) => {
+          if (f.to === 0 && f.img !== prev && f.img !== img) {
+            f.img.__op = 0;
+            put(f.img, 'opacity', '0');
+            put(f.img, 'transform', 'none');
+            return false;
+          }
+          return true;
+        });
         fading = fading.filter((f) => f.img !== prev);
         fading.push({ img: prev, from: Number(prev.__op) || 0, to: 0, t0: t0 + (fast || quick ? 0 : OUT_DELAY), dur: quick ? 0 : fast ? OUT_FAST : OUT, scale: 1 });
       }
@@ -369,6 +382,8 @@
 
     /* ---------- render ---------- */
     let lastP = -1;
+    let springAcc = 0;
+    let primed = false;
     function render(state) {
       const s = state || {};
       if (!built) return false;
@@ -376,6 +391,15 @@
       const active = s.active !== false;
       const dt = clamp(Number(s.dt) || 16.7, 1, 64);
       const t0 = now();
+      /* each row's first picture is fetched and decoded as the card comes up, so the preview
+         never opens on an empty pale frame */
+      if (!primed && (s.active || (Number(s.enter) || 0) > 0)) {
+        primed = true;
+        rows.forEach((r) => {
+          const im = imageOf(r, 0);
+          if (im && typeof im.decode === 'function') im.decode().catch(() => {});
+        });
+      }
 
       /* the rows fill and roll in turn; the total rolls with them */
       if (p !== lastP) {
@@ -440,8 +464,11 @@
         if (shownRow) { shownRow = null; clearTimeout(cycleTimer); cycleDue = false; }
       }
 
-      /* the spring, in 60 Hz steps */
-      const steps = clamp(Math.round(dt / 16.67), 1, 4);
+      /* the spring, in 60 Hz steps: time is gathered, so a 120 Hz screen runs it at the same
+         pace (one step per frame ran it twice as fast there) */
+      springAcc = Math.min(springAcc + dt, 4 * 16.67);
+      let steps = 0;
+      while (springAcc >= 16.66 && steps < 4) { springAcc -= 16.67; steps += 1; }
       for (let n = 0; n < steps; n++) {
         P.vx = (P.vx + (P.tx - P.x) * 0.085) * 0.75;
         P.vy = (P.vy + (P.ty - P.y) * 0.085) * 0.75;

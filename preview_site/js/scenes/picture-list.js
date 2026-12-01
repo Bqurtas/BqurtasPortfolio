@@ -43,7 +43,7 @@
   const CYCLE = 900;          /* ms a work stays while the pointer rests on its row (U): */
   const CYCLE_SPREAD = 300;   /*   0.9-1.2 s, a little different each time */
   const AHEAD = 3;            /* pictures made ahead of the one on show while a row is held */
-  const IN = 620, OUT = 520, IN_FAST = 340, OUT_FAST = 260, OUT_DELAY = 80;
+  const IN = 620, OUT = 520, IN_FAST = 220, OUT_FAST = 160, OUT_DELAY = 80;
   const ON_MS = 130;          /* ms: a row's light */
   const DIM_MS = 170;         /* ms: the others stepping back */
   const SPIN = 800;           /* ms: a drum's turn, and SPIN_STEP more for each next digit (U) */
@@ -450,6 +450,11 @@
       fading.push({ img, from, to: 1, t0, dur: fast ? IN_FAST : IN, scale: from > 0.5 ? 1 : 1.07 });
       if (current) {
         const prev = current.img;
+        /* only the picture going and the one coming: any older one still fading goes at once */
+        fading = fading.filter((x) => {
+          if (x.to === 0 && x.img !== prev && x.img !== img) { x.img.__op = 0; put(x.img, 'opacity', '0'); put(x.img, 'transform', 'none'); return false; }
+          return true;
+        });
         fading = fading.filter((x) => x.img !== prev);
         fading.push({ img: prev, from: Number(prev.__op) || 0, to: 0, t0: t0 + (fast ? 0 : OUT_DELAY), dur: fast ? OUT_FAST : OUT, scale: 1 });
       }

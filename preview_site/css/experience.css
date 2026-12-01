@@ -3029,20 +3029,10 @@ html[dir="rtl"] body #design#design.paper-stack .service-detail-inner li {
    it is dropped for the duration and restored the instant scrolling stops.
    The design at rest is untouched.
    ========================================================= */
-/* Written at the same id weight as the rules that set the blur
-   (`#design#design.paper-stack .work-head .tab`), or it never wins. */
-html.bq-scrolling #portfolio#portfolio.paper-stack .work-head .tab,
-html.bq-scrolling #portfolio#portfolio.paper-stack .tabs .tab,
-html.bq-scrolling #portfolio#portfolio.paper-stack .paper-scroll .tab,
-html.bq-scrolling #portfolio#portfolio .tab,
-html.bq-scrolling body .tabs.tabs .tab,
-html.bq-scrolling body .hero-cta.hero-cta,
-html.bq-scrolling body .rail.rail,
-html.bq-scrolling body .mobilebar.mobilebar,
-html.bq-scrolling body .design-cta.design-cta {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
+/* main.js scrollState() writes the pause inline on the blurred chips (.tab, .tab > i,
+   .hero-cta, .design-cta …), which outranks every authored blur; the dock keeps its frost
+   (polish.css). A rule here keyed on html.bq-scrolling re-styled every chip, icon and dock on
+   each scroll start and stop, for nothing the inline pause did not already do (2026-12-01). */
 
 /* =========================================================
    The portfolio viewport must not be a scroll container.

@@ -121,19 +121,42 @@
       stations.push(at[m.i]);
     });
     stations.push(1);
-    return { xs, ys, len, total, at, stations };
+    /* each step's share of the sweep: an even step from mark to mark, and a long one (the
+       light crossing from the end of a row to the start of the next, or on to the centre) as
+       many steps as its length holds mark gaps, at most four. With one step for the crossing
+       the light whipped across the whole plate inside one wheel notch (2026-12-01). */
+    const gaps = [];
+    for (let j = 1; j < stations.length - 2; j++) gaps.push(stations[j + 1] - stations[j]);
+    const sorted = gaps.slice().sort((a, b) => a - b);
+    const typical = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    const cum = [0];
+    for (let j = 1; j < stations.length - 1; j++) {
+      const gap = stations[j + 1] - stations[j];
+      const share = typical > 0 ? Math.min(4, Math.max(1, gap / typical)) : 1;
+      cum.push(cum[cum.length - 1] + share);
+    }
+    return { xs, ys, len, total, at, stations, cum };
   }
 
   /* p's share of the sweep (0..1) -> where the light is on its way: from the first mark to
      the centre, an even step from mark to mark, eased so it settles a little on each */
   function sweepAt(path, u) {
     const st = path.stations;
+    const cum = path.cum;
     const last = st.length - 1;
-    const x = 1 + clamp01(u) * (last - 1);
-    const j = Math.min(last - 1, Math.floor(x));
-    const f = x - j;
+    if (!cum || cum.length !== last || !(cum[last - 1] > 0)) {
+      const x = 1 + clamp01(u) * (last - 1);
+      const j = Math.min(last - 1, Math.floor(x));
+      const f = x - j;
+      const e = f + LINGER * (f * f * (3 - 2 * f) - f);
+      return st[j] + (st[j + 1] - st[j]) * e;
+    }
+    const x = clamp01(u) * cum[last - 1];
+    let k = 0;
+    while (k < last - 2 && cum[k + 1] <= x) k++;
+    const f = clamp01((x - cum[k]) / ((cum[k + 1] - cum[k]) || 1));
     const e = f + LINGER * (f * f * (3 - 2 * f) - f);
-    return st[j] + (st[j + 1] - st[j]) * e;
+    return st[k + 1] + (st[k + 2] - st[k + 1]) * e;
   }
 
   function pointAt(path, s) {

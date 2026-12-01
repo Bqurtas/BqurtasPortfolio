@@ -3872,22 +3872,30 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     /* The pictures of the paper being read and of the next two are fetched and decoded
        ahead: every picture was lazy, and inside a moving scene the browser counted it as
        far away, so a card could rise with a blank or soft picture that filled in late.
-       The gallery's reel keeps its own loading; a paper warms at most 48 pictures. */
+       The gallery's reel keeps its own loading. A paper fetches at most 48 pictures (a card
+       may ask for more with data-warm-max: the wall shows a hundred at once) and decodes the
+       first 48. Pictures are remembered one by one, so those a scene builds after its card
+       was first warmed (the wall's tiles) are fetched at the next hand-over. */
     const warmed = new WeakSet();
+    let warmedFrom = -1;
     const warmAhead = (from) => {
+      if (from === warmedFrom) return;   // called every frame: work only when a new paper is reached
+      warmedFrom = from;
       const last = Math.min(sheets.length - 1, from + 2);
       for (let i = Math.max(0, from); i <= last; i += 1) {
         const sheet = sheets[i];
-        if (!sheet || typeof sheet.querySelectorAll !== 'function' || warmed.has(sheet)
+        if (!sheet || typeof sheet.querySelectorAll !== 'function'
           || sheet.classList?.contains?.('work')) continue;
-        warmed.add(sheet);
+        const max = Math.max(48, Number(sheet.dataset?.warmMax) || 0);
         let count = 0;
         sheet.querySelectorAll('img').forEach((img) => {
-          if (count >= 48) return;
+          if (count >= max) return;
           count += 1;
+          if (warmed.has(img)) return;
+          warmed.add(img);
           try {
             if (img.loading === 'lazy') img.loading = 'eager';
-            if (typeof img.decode === 'function') img.decode().catch(() => {});
+            if (count <= 48 && typeof img.decode === 'function') img.decode().catch(() => {});
           } catch (error) { /* a picture that cannot decode yet is left to the browser */ }
         });
       }
@@ -4627,7 +4635,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
      ======================================================= */
   (function scrollState() {
     const root = document.documentElement;
-    const SELECTOR = '.tab, .hero-cta, .rail, .mobilebar, .design-cta, .tab-card, .load-more-btn, .cookie-card';
+    const SELECTOR = '.tab, .tab > i, .hero-cta, .rail, .mobilebar, .design-cta, .tab-card, .load-more-btn, .cookie-card';
     /* Applied inline rather than through a class: the authored blur is set at
        two-id specificity in several places, and an inline !important is the
        one thing that reliably outranks all of them without starting a
@@ -4687,7 +4695,21 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     const card = track?.querySelector(':scope > .paper-scroll');
     if (!card) return;
     const phoneEntry = window.matchMedia('(max-width: 820px)');
-    card.classList.add('bq-entry-clipped');
+    /* Only iPhone browsers paint the page below the viewport they report, under their
+       toolbars, so only there is the incoming gallery clipped to the paper frame. Written from
+       the main thread while the compositor moves the card, the clip fell behind a fling and
+       cut the card short: it rose as a floating strip with the wall still showing under it
+       (the Design Room study, 2026-12-01). Other browsers paint nothing below the frame. */
+    const entryClipped = (() => {
+      try { return Boolean(window.CSS?.supports?.('-webkit-touch-callout', 'none')); } catch (error) { return false; }
+    })();
+    if (entryClipped) card.classList.add('bq-entry-clipped');
+    /* The card the gallery rises over stays painted under it: it fills the same frame behind
+       the opaque gallery. Hidden with the others, a busy frame on the way back up left it
+       hidden after the gallery had slid away, and the phone showed a black screen. */
+    let beforeGallery = track.previousElementSibling;
+    while (beforeGallery && !beforeGallery.classList?.contains('paper-sheet')) beforeGallery = beforeGallery.previousElementSibling;
+    beforeGallery?.classList.add('bq-before-gallery');
     let vp = card.querySelector(':scope > .work-vp');
     let reel = vp && vp.querySelector(':scope > .work-reel');
     if (!vp) {
@@ -4751,12 +4773,42 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let paintedY = null, paintedHeadY = null;
     let headTitle = null, paintedTitleOpacity = null;
     let paintedPinned = null;
+    let paintedUnder = null;
     let paintedEntryClip = null;
     let contentScale = 1;
     let trackOrigin = 0;
     let workReadingState = { active: false };
     let paintedGrow = null;
     const portfolioEntryClip = (top, pin, height) => Math.max(0, Math.min(height, top - pin));
+    /* The reel moves inside a clipped frame, where the browser's own lazy loading starts a
+       picture only once it is already in sight: every swipe through the gallery landed on grey
+       cards. From four card heights before the gallery arrives, a picture is fetched as soon as
+       it comes within 2000 px of the frame (the Design Room study, 2026-12-01). */
+    /* Each card's art box is watched, not its picture: the art skips its own rendering while
+       off screen (content-visibility), and a picture inside reports no place at all. */
+    let reelWarm = null;
+    const warmReel = () => {
+      if (typeof IntersectionObserver !== 'function' || !vp || !reel) return;
+      if (!reelWarm) {
+        reelWarm = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            reelWarm.unobserve(entry.target);
+            const box = entry.target;
+            const pics = box.tagName === 'IMG' ? [box] : box.querySelectorAll('img');
+            pics.forEach((img) => {
+              try {
+                if (img.loading === 'lazy') img.loading = 'eager';
+                if (typeof img.decode === 'function') img.decode().catch(() => {});
+              } catch (error) { /* a picture the browser will not change is left to it */ }
+            });
+          });
+        }, { root: vp, rootMargin: '2000px 0px' });   /* a phone fling moves ~2,600 px a second */
+      }
+      reel.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+        reelWarm.observe(img.closest('.card-art, .card') || img);
+      });
+    };
     const measure = () => {
       readGutter();
       /* Tab switches hold geometry so an empty-grid frame cannot snap the reel. */
@@ -4856,6 +4908,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          track, so the page does not grow and the next sheet still arrives as
          the reel finishes. */
       if (next) next.style.setProperty('margin-top', (-(cardH + stay)) + 'px', 'important');
+      /* "Load more" and tab switches bring new cards: the watcher takes them too */
+      if (reelWarm) warmReel();
     };
     /* getComputedStyle is a style-recalc barrier; this was being called several
        times per scroll event for a value that only changes on resize. Cached,
@@ -4924,9 +4978,15 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     /* One frame = read everything, then write everything. Interleaving them is
        what made this scroll stutter: each read that followed a write forced a
        synchronous relayout, several times per scroll event. */
+    /* The page position as the scroll event gave it, this frame. Read again in drive(), after
+       the decks had written their styles, it forced a style and layout pass every frame
+       (the Design Room study, 2026-12-01). Any other caller reads it fresh. */
+    let eventScrollY = null;
     const drive = () => {
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
+      const fromEvent = scrollPending && eventScrollY !== null ? eventScrollY : null;
+      eventScrollY = null;
       scrollPending = false;
       if (document.body.dataset.room !== 'portfolio') return;
       if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) return;
@@ -4937,11 +4997,12 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       // Its bounds are known from measure(), so no rectangle/style read is
       // needed after another scroll module has written its own transforms.
       // Menu motion is excluded above; closure remeasures the real origin.
-      const trackTop = trackOrigin - window.scrollY;
+      const trackTop = trackOrigin - (fromEvent !== null ? fromEvent : window.scrollY);
       const cardTop = Math.min(Math.max(g, trackTop), trackTop + pinTravel);
       const local = g - trackTop;
+      if (!reelWarm && cardH > 0 && trackTop - g < cardH * 4) warmReel();
       let entryClip = 0;
-      if (phoneEntry.matches) {
+      if (entryClipped && phoneEntry.matches) {
         const liveHeight = Math.max(1, (window.__bqPaperViewport?.height || window.innerHeight) - (g * 2));
         const entering = local < Math.max(0, liveHeight - cardH) || paintedEntryClip > 0;
         // Toolbar motion changes the hero's flow height before the deferred
@@ -4976,7 +5037,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const headY = collapseDist ? -Math.min(y, collapseDist) : null;
 
       /* ---- writes ---- */
-      if (entryClip !== paintedEntryClip) {
+      if (entryClipped && entryClip !== paintedEntryClip) {
         card.style.setProperty('--work-entry-clip', `${entryClip}px`);
         paintedEntryClip = entryClip;
       }
@@ -5010,16 +5071,24 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         track.parentElement?.classList.toggle('bq-gallery-pinned', pinned);
         paintedPinned = pinned;
       }
+      /* once the reel has slid under the buttons their names step back (film.css): the
+         pinned card's travel along its tall track is how far the reel has moved */
+      const under = cardTop - trackTop > 12;
+      if (under !== paintedUnder) {
+        track.classList.toggle('film-work-under', under);
+        paintedUnder = under;
+      }
       rememberReading(local);
     };
     const onScroll = () => {
+      eventScrollY = window.scrollY;
       scrollPending = true;
       if (!raf && !workMeasureFrame) raf = requestAnimationFrame(drive);
     };
     const onEntryFrameResize = () => {
       // Refresh the clipping immediately, without treating a toolbar resize
       // as native scrolling or waiting for the full deck's 120ms refit gate.
-      if (phoneEntry.matches && !raf && !workMeasureFrame) raf = requestAnimationFrame(drive);
+      if (entryClipped && phoneEntry.matches && !raf && !workMeasureFrame) raf = requestAnimationFrame(drive);
     };
     const remeasure = () => {
       if (window.__bqViewportLayout?.defer(queueRemeasure)) {
@@ -5503,15 +5572,23 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
      read inside this frame callback, after their writes, it forced a style and layout pass
      on every frame of every scroll. */
   let measuredTop = null;
+  let measuredEdge;   /* the bar's line, read with the footer (undefined: not read this frame) */
   const measure = () => {
     try { measuredTop = footer.getBoundingClientRect().top; } catch (error) { measuredTop = null; }
+    /* the bar is measured here too, and only while the footer is on screen: read in the
+       frame, after the decks' writes, it forced a style and layout pass on every frame of
+       a footer's arrival (the Design Room study, 2026-12-01) */
+    measuredEdge = measuredTop !== null && measuredTop < (window.innerHeight || 0) ? dockCoverLine() : null;
   };
 
   const render = () => {
     frame = 0;
     const vh = Math.max(window.innerHeight || 0, 1);
+    const fresh = measuredTop !== null && measuredEdge !== undefined;
     const top = measuredTop ?? footer.getBoundingClientRect().top;
+    const edgeRead = fresh ? measuredEdge : undefined;
     measuredTop = null;
+    measuredEdge = undefined;
     const start = vh * 1.08;
     const end = vh * .48;
     const raw = Math.min(1, Math.max(0, (start - top) / Math.max(start - end, 1)));
@@ -5524,7 +5601,7 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
        a fast Mac). If the colour scene ever returns, write them on its own elements. */
     const arriving = raw > .001, entered = raw > .72;
     /* the bar can only be over the footer once the footer is on screen */
-    const edge = top < vh ? dockCoverLine() : null;
+    const edge = top < vh ? (edgeRead !== undefined ? edgeRead : dockCoverLine()) : null;
     const underDock = edge == null ? false : (lastUnder ? top < edge + 28 : top <= edge);
     if (arriving !== lastArriving) body.classList.toggle('footer-arriving', lastArriving = arriving);
     if (entered !== lastEntered) body.classList.toggle('footer-entered', lastEntered = entered);

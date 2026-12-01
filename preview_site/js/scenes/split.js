@@ -141,7 +141,10 @@
       T = Math.max(0, reels[0].offsetHeight - H);
       b1 = pad + (G[0] || 0);
       b2 = b1 + (G[1] || 0);
-      w = Math.min(H * 0.16, 150);
+      /* the labels roll over this much scroll on either side of a hand-over; on a phone the
+         names stand on two lines, and a long roll left two names cut through their middle in
+         the window for ~200 px of scroll (the Design Room study, 2026-12-01) */
+      w = one ? Math.min(H * 0.09, 84) : Math.min(H * 0.16, 150);
       const widths = tiles.map((t) => {
         t.y = t.el.offsetTop + t.el.offsetHeight / 2;
         /* a cropped book draws its file a little wider than the tile */

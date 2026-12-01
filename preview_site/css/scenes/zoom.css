@@ -150,7 +150,8 @@
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #gateway .sx-zoom-mag {
-  min-inline-size: 9ch !important;
+  /* wide enough for "×5,416,169": a narrower box grew with the number and moved the bar */
+  min-inline-size: 12ch !important;
   text-align: end !important;
   color: var(--ink) !important;
 }

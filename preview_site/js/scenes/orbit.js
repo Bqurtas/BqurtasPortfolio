@@ -33,8 +33,8 @@
   const POP = 0.18;                                // the front picture is this much larger
   const LIFT = 0.06;                               // and the one under a fine pointer this much
   const NAME_EM = 6.53;                            // "Barakat Qurtas" in Liana is 6.53 em wide (Liana.ttf advances)
-  const PANEL_IN = 130;                            // ms: the caption's time constants, in and out
-  const PANEL_OUT = 55;
+  const PANEL_IN = 80;                            // ms: the caption's time constants, in and out
+  const PANEL_OUT = 40;
   const LIGHT_MS = 90;                             // ms: a pointer's lift
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -427,7 +427,7 @@
         if (snap) pn.o = goal;
         else if (pn.o !== goal) {
           /* the next one waits until the last one has nearly gone: two captions never overlap */
-          if (goal === 1 && others > 0.12) moving = true;
+          if (goal === 1 && others > 0.05) moving = true;
           else {
             const k = 1 - Math.exp(-dt / (goal ? PANEL_IN : PANEL_OUT));
             pn.o += (goal - pn.o) * k;

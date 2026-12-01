@@ -53,11 +53,11 @@
   const N = 12;                    /* 2014 .. 2026 */
   const MILES = [0, 5, 6, 9, 12];  /* years after 2014 that carry a milestone */
   /* p -> years after 2014 at the needle: a rest on every milestone, a glide between */
-  const KEYS = [[0, 0], [0.07, 0], [0.28, 5], [0.37, 5], [0.43, 6], [0.52, 6], [0.66, 9], [0.75, 9], [0.91, 12], [1, 12]];
+  const KEYS = [[0, 0], [0.07, 0], [0.24, 5], [0.37, 5], [0.42, 6], [0.55, 6], [0.67, 9], [0.8, 9], [0.91, 12], [1, 12]];
   const NEAR = 0.5;                /* a milestone's card shows while its year is the largest on the ruler */
   const FLY = 1.2;                 /* p per second above which a milestone passed on the way stays shut */
-  const IN_MS = 460;               /* a card coming in */
-  const OUT_MS = 200;              /* a card going */
+  const IN_MS = 160;               /* a card coming in */
+  const OUT_MS = 100;              /* a card going */
   const WAIT = 0.2;                /* the next card starts once the last is down to this */
   const RISE = 14;                 /* px a card rises as it comes in (T) */
   const RISE_IDLE = 8;

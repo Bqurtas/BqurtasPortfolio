@@ -894,6 +894,10 @@
       /* the plates waiting behind take the front plate's proportions: one even stack */
       if (pos === 0) stage.style.setProperty('--ar-front', c.style.getPropertyValue('--ar') || '1.32');
       c.style.setProperty('--pos', String(Math.min(pos, 4)));
+      /* film.css reads the place from this attribute: a selector keyed on the style attribute
+         made every inline style write anywhere on the page re-style the written element's
+         whole subtree, every frame (the Design Room study, 2026-12-01) */
+      c.dataset.pos = String(Math.min(pos, 4));
       c.classList.toggle('is-deep', pos > 3);
       c.tabIndex = pos === 0 ? 0 : -1;
       c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
@@ -1601,25 +1605,10 @@
 /* ═════ part: work-head ═════ */
 /* film part — the portfolio's tab buttons carry no band; once the gallery has slid under
    them (phones and tablets) the sheet is marked so their labels can step back. */
-(() => {
-  'use strict';
-  const F = window.__bqFilm;
-  if (!F) return;
-  const track = F.doc.querySelector('#portfolio > .section.work');
-  if (!track) return;
-  let frame = 0, under = false;
-  const check = () => {
-    frame = 0;
-    if (F.doc.body.dataset.room !== 'portfolio') return;   // a hidden room is never measured
-    const card = track.querySelector(':scope > .paper-scroll');
-    if (!card) return;
-    /* the pinned card's travel along its tall track = how far the reel has moved */
-    const now = card.getBoundingClientRect().top - track.getBoundingClientRect().top > 12;
-    if (now !== under) { under = now; track.classList.toggle('film-work-under', now); }
-  };
-  addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(check); }, { passive: true });
-  check();
-})();
+/* The mark (.film-work-under) is set by main.js portfolioMagicScroll's drive(), which already
+   knows the card's travel along its track: measured here with two rectangles in every scroll
+   frame, after the decks had written their styles, it forced a style and layout pass of its
+   own each frame (the Design Room study, 2026-12-01). */
 
 /* ═════ part: menu-cards ═════ */
 /* film part — the rooms menu. The curtain stays the site's own simple list; on a pointer

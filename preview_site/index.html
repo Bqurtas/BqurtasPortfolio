@@ -11,18 +11,18 @@
        Their stylesheet links stay below in the original cascade order. -->
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=62f019849d9c" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=9852a4138179" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=a2d670b3f709" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=4ba635bc46a1" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=6d469379041a" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=e8aaef6758ae" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=f83646b455c2" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
-  <link rel="preload" as="script" href="js/film.min.js?v=fe34363d3486" />
+  <link rel="preload" as="script" href="js/film.min.js?v=342397e27bb3" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
   <link rel="preload" as="script" href="js/motion.084cc1ecb6b2.min.js?v=084cc1ecb6b2" />
@@ -1004,15 +1004,15 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
-  <link rel="stylesheet" href="css/experience.min.css?v=9852a4138179">
+  <link rel="stylesheet" href="css/experience.min.css?v=4ba635bc46a1">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=a2d670b3f709">
+  <link rel="stylesheet" href="css/polish.min.css?v=6d469379041a">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=9b3d276b6d4b">
+  <link rel="stylesheet" href="css/film.min.css?v=4d88a4e29be1">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=7de17e356628">
+  <link rel="stylesheet" href="css/scenes.min.css?v=06f94a3cd1ab">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -1327,7 +1327,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=3fe689d88be2">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=c709da35267c">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -1491,7 +1491,7 @@
            link stands at the end side). Without the scene this markup is the rest state: both
            rows standing, the first from its first cover at the start side, the second from its
            first cover at the end side. -->
-      <section class="section sx-card sx-rows" id="shelves" data-paper="shelves" data-scene="books-rows" data-scene-length="1.4" data-deal="book" aria-labelledby="shelvesTitle">
+      <section class="section sx-card sx-rows" id="shelves" data-paper="shelves" data-scene="books-rows" data-scene-length="1.6" data-deal="book" aria-labelledby="shelvesTitle">
         <header class="sx-head sx-rows-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-book" aria-hidden="true"></i><span data-i18n="sx.rows.eyebrow">In print</span></span>
           <h2 class="sx-title" id="shelvesTitle" data-i18n="sx.rows.title">More than a hundred books <em>wear my covers</em>.</h2>
@@ -1569,7 +1569,7 @@
            is always in view: in the head on a desk (as on #shelves), under the book on a phone.
            The folio (.sx-flip-foot) stands beside the book on a desk and under it on a phone.
            Without the scene this markup is the rest state: the last spread open. -->
-      <section class="section sx-card sx-flip" id="pages" data-paper="pages" data-scene="book-flip" data-scene-length="3.2" data-deal="book" aria-labelledby="pagesTitle">
+      <section class="section sx-card sx-flip" id="pages" data-paper="pages" data-scene="book-flip" data-scene-length="3.6" data-deal="book" aria-labelledby="pagesTitle">
         <header class="sx-head sx-flip-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="disc.book">Book Design</span></span>
           <h2 class="sx-title" id="pagesTitle" data-i18n="sx.book-flip.title">A book <em>of books</em>.</h2>
@@ -1724,7 +1724,7 @@
       <!-- Websites — the three live sites he made (owner, 2026-12-01: "put them back"). The scroll
            walks them: each site in turn fills the browser window and the phone, its row and note
            light up (js/scenes/sites.js, css/scenes/sites.css); every row stays a plain link. -->
-      <div class="section sites-sheet" id="sites" data-paper="sites" data-scene="sites" data-scene-length="1.6">
+      <div class="section sites-sheet" id="sites" data-paper="sites" data-scene="sites" data-scene-length="1.4">
         <div class="sheet-mid">
           <header class="section-head sites-head">
             <div class="sites-head-row">
@@ -1852,7 +1852,7 @@
            names the next milestone, and the quiet index of milestone years under the deck marks
            the one reached. Without the scene this markup is the rest state: 2026 at the needle,
            with its card and the portfolio's opening page. -->
-      <section class="section sx-card sx-years" id="years" data-paper="years" data-scene="years" data-scene-length="2.2" aria-labelledby="yearsTitle">
+      <section class="section sx-card sx-years" id="years" data-paper="years" data-scene="years" data-scene-length="2.6" aria-labelledby="yearsTitle">
         <header class="sx-head sx-yr-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span data-i18n="sx.years.eyebrow">Year by year</span></span>
           <h2 class="sx-title" id="yearsTitle" data-i18n="sx.years.title">Twelve years, <em>one line</em>.</h2>
@@ -1923,7 +1923,7 @@
            drums (the shared odometer): the scroll sets them off in turn and they always land whole;
            the lines and words stand still. Designs opens the Design Room, logos and books open their
            own shelf in it. Without the scene this markup is the rest state: the final numbers. -->
-      <section class="section sx-card sx-figures" id="figures" data-paper="figures" data-scene="figures" data-scene-length="1.4" aria-labelledby="figuresTitle">
+      <section class="section sx-card sx-figures" id="figures" data-paper="figures" data-scene="figures" data-scene-length="1.8" aria-labelledby="figuresTitle">
         <header class="sx-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-i18n="sx.figures.eyebrow">In numbers</span></span>
           <h2 class="sx-title" id="figuresTitle" data-i18n="sx.figures.title">Evidence, <em>not adjectives</em>.</h2>
@@ -2084,7 +2084,7 @@
          The portfolio as a room of its own: the room hero, the cards the
          scenes bring, the archive by discipline, and the whole gallery last.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=61c3db96b34c">
+    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=d51699aa2797">
       <div class="room-hero paper-sheet" data-paper="portfolio-1" data-paper-fit data-scene="dots" data-scene-length="0.4" data-scene-hold="0">
         <div class="paper-scroll">
         <canvas class="sx-bleed sx-dots-sea paper-decor" aria-hidden="true"></canvas>
@@ -2107,7 +2107,7 @@
 
       <!-- scenes:portfolio -->
 
-      <section class="section sx-card sx-zoom" id="gateway" data-paper="gateway" data-scene="zoom" data-scene-length="2.5" data-deal="book" aria-labelledby="gatewayTitle">
+      <section class="section sx-card sx-zoom" id="gateway" data-paper="gateway" data-scene="zoom" data-scene-length="3.6" data-deal="book" aria-labelledby="gatewayTitle">
         <canvas class="sx-bleed sx-zoom-canvas paper-decor" aria-hidden="true"></canvas>
         <header class="sx-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i><span data-i18n="sx.zoom.eyebrow">Step inside</span></span>
@@ -2234,7 +2234,7 @@
       <!-- Design Room — book covers on one shelf (scene: books-strip, catalogue G). js/scenes/books-strip.js,
            css/scenes/books-strip.css. Every cover links to its own page (lightbox on a plain click); the call to
            action opens the Book discipline. The files are 320 x 500 mock-ups; the CSS shows the cover alone. -->
-      <section class="section sx-card sx-books" id="books" data-paper="books" data-scene="books-strip" data-scene-length="1.2" data-deal="book" aria-labelledby="booksTitle">
+      <section class="section sx-card sx-books" id="books" data-paper="books" data-scene="books-strip" data-scene-length="1.8" data-deal="book" aria-labelledby="booksTitle">
         <header class="sx-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="sx.books.eyebrow">On the shelf</span></span>
           <h2 class="sx-title" id="booksTitle" data-i18n="sx.books.title">Every book begins with <em>its cover</em>.</h2>
@@ -2263,7 +2263,7 @@
                  css/scenes/posters-liquid.css. Four real posters in one frame; one pours into the next as
                  the card is read. Each poster is its own work link (lightbox on a plain click). Without the
                  scene this markup is the rest state: the last poster in the frame, its link live. -->
-            <section class="section sx-card sx-posters" id="posters" data-paper="posters" data-scene="posters-liquid" data-scene-length="1.75" aria-labelledby="postersTitle">
+            <section class="section sx-card sx-posters" id="posters" data-paper="posters" data-scene="posters-liquid" data-scene-length="2.4" aria-labelledby="postersTitle">
               <header class="sx-head">
                 <span class="sx-eyebrow"><i class="fa-solid fa-image" aria-hidden="true"></i><span data-i18n="tab.posters">Posters</span></span>
                 <h2 class="sx-title" id="postersTitle" data-i18n="sx.posters.title">One poster <em>melts</em> into the next.</h2>
@@ -2333,7 +2333,7 @@
                  with a mouse). The finished work is the link (lightbox on a plain click). data-crop is the
                  part of the file that is the work (x y w h of a W x H file): the mock-up margin and its
                  shadow stay out. Without the scene this markup is the rest state: the last work, finished. -->
-            <section class="section sx-card sx-process" id="process" data-paper="process" data-scene="before-after" data-scene-length="1.75" data-deal="book" data-deal-from="book/13 book/14 book/17 book/21 book/24 book/25 book/26 book/30 book/31 book/32 book/33 book/35 book/41 book/43 book/45 book/59 book/76 book/77 book/78 book/81 book/82 book/84 book/85 book/88 book/91" aria-labelledby="processTitle">
+            <section class="section sx-card sx-process" id="process" data-paper="process" data-scene="before-after" data-scene-length="2.6" data-deal="book" data-deal-from="book/13 book/14 book/17 book/21 book/24 book/25 book/26 book/30 book/31 book/32 book/33 book/35 book/41 book/43 book/45 book/59 book/76 book/77 book/78 book/81 book/82 book/84 book/85 book/88 book/91" aria-labelledby="processTitle">
               <header class="sx-head">
                 <span class="sx-eyebrow"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="sx.process.eyebrow">Process</span></span>
                 <h2 class="sx-title" id="processTitle" data-i18n="sx.process.title">Line first, <em>then colour</em>.</h2>
@@ -2378,7 +2378,7 @@
                  order and the accessibility tree, and the gallery link under the wall is the way in. The
                  renderer builds the whole wall from the catalogue and reuses these tiles, which are the
                  wall's last fifty (the same selection): without the scene they are the rest state. -->
-            <section class="section sx-card sx-wall" id="wall" data-paper="wall" data-scene="wall" data-scene-length="1.2" data-deal="book" aria-labelledby="wallTitle">
+            <section class="section sx-card sx-wall" id="wall" data-paper="wall" data-scene="wall" data-scene-length="1.2" data-deal="book" data-warm-max="160" aria-labelledby="wallTitle">
               <header class="sx-head">
                 <span class="sx-eyebrow"><i class="fa-solid fa-grip" aria-hidden="true"></i><span data-i18n="sx.wall.eyebrow">The wall</span></span>
                 <h2 class="sx-title" id="wallTitle" data-i18n="sx.wall.title">A wall of work, <em>up close</em>.</h2>
@@ -3638,10 +3638,10 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=e8aaef6758ae"></script>
+  <script defer src="js/main.v420.min.js?v=f83646b455c2"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=fe34363d3486"></script>
+  <script defer src="js/film.min.js?v=342397e27bb3"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3831,7 +3831,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=9d450335befc', { updateViaCache: 'none' })
+            .register('/sw.js?v=e5e376de0322', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

@@ -2992,7 +2992,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card::before,
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card::after { content: none !important; display: none !important; }
 /* the waiting plates are flat tints of the plate, stepping back */
-:root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card:not([style*="--pos: 0"]) > * { opacity: 0; transition: opacity .3s ease; }
+:root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card:not([data-pos="0"]) > * { opacity: 0; transition: opacity .3s ease; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card[aria-hidden="true"] > * { opacity: 0 !important; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card[aria-hidden="true"] { background: color-mix(in srgb, var(--pl) calc(100% - var(--pos, 0) * 34%), var(--pl-sheet)) !important; pointer-events: auto; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card.is-deep,
@@ -3144,7 +3144,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-plate-media > img { transition: none !important; animation: none !important; }
 }
 /* two waiting plates are enough: the third and further wait unseen */
-:root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card[style*="--pos: 3"] { opacity: 0 !important; visibility: hidden !important; }
+:root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card[data-pos="3"] { opacity: 0 !important; visibility: hidden !important; }
 
 /* ═════ menu-type ═════ */
 /* The rooms menu speaks in the rooms' own face (owner, 2026-11-22): every name is set like the
