@@ -4180,9 +4180,10 @@ html:root[data-theme] body .footer.footer-v249 .footer-bottom [data-privacy-open
   outline-offset: 3px !important;
 }
 /* The round go-up control stands in the inline-end corner at the page's end. On the
-   smallest phones the footer's last row reached under it; the row keeps clear of it there
-   (inline-end flips by itself in Sorani and Arabic). */
-@media (max-width: 400px) {
+   smallest phones (320-360 px wide) the footer's last row reached under it; the row keeps
+   clear of it there (inline-end flips by itself in Sorani and Arabic). From 375 px up the
+   row already ends before the control, so nothing changes. */
+@media (max-width: 374px) {
   html:root[data-theme] body .footer.footer-v249 .footer-bottom {
     padding-inline-end: 56px !important;
   }
