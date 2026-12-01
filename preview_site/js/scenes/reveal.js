@@ -23,7 +23,7 @@
 
   const RISE = 18;        // px an item travels
   const END = 0.86;       // progress by which every item is in
-  const LEAD = 0.3;       // share of the arrival that happens while the card rises
+  const LEAD = 0.55;      // share of the arrival that happens while the card rises (most of it rides the rise)
   const clamp01 = (n) => Math.min(1, Math.max(0, n));
   const outCubic = (t) => 1 - Math.pow(1 - t, 3);
 

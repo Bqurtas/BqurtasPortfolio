@@ -17,7 +17,7 @@
   if (!S || S.get('bars')) return;
 
   const END = 0.86;    // progress by which every bar is full
-  const LEAD = 0.3;    // share of the filling that happens while the card rises
+  const LEAD = 0.5;    // share of the filling that happens while the card rises
   const SPAN = 0.34;   // the stretch of progress one bar takes to fill
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const outCubic = (t) => 1 - Math.pow(1 - t, 3);

@@ -96,6 +96,8 @@
       '.bio-doc-btn, .practice-note .software-head, ' +
       '.pj-room-mark, .studio-card, .studio-step, .studio-proof-item, .pj-cta-section'
     ));
+    /* never inside a deck card: the scroll draws those, and a timed blur mid-rise read as broken */
+    revealItems = revealItems.filter(function (el) { return !el.closest('.room > .section'); });
     revealItems.forEach(function (el, index) {
       el.classList.add('motion-reveal');
       el.style.setProperty('--motion-delay', Math.min(index % 4, 3) * 80 + 'ms');

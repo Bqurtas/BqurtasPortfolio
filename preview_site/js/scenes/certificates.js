@@ -21,7 +21,7 @@
   if (!S || S.get('certificates')) return;
 
   const END = 0.86;   // progress by which every scan is in
-  const LEAD = 0.25;  // share of the arrival that happens while the card rises
+  const LEAD = 0.55;  // share of the arrival that happens while the card rises
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const outCubic = (t) => 1 - Math.pow(1 - t, 3);
 

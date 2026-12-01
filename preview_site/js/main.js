@@ -1950,7 +1950,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const markReveal = () => {
     /* .card visibility is handled entirely by activateTab pagination — excluded here */
     document.querySelectorAll('.blog-card, .tl-item, .bio-card, .honor, .lang-item, .orgs li, .service, .qc-card, .stat, .studio-card, .studio-step, .studio-proof-item, .pj-cta-section')
-      .forEach(el => el.classList.add('reveal'));
+      /* a deck card is drawn by the scroll: no timed fade inside one */
+      .forEach(el => { if (!el.closest('.room > .section')) el.classList.add('reveal'); });
   };
   markReveal();
 

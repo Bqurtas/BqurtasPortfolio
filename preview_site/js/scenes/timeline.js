@@ -274,7 +274,8 @@
         const pos = clamp(p / RUN, 0, 1) * LAST;
         /* the record comes back together at the end; while the card rises, nothing dims yet */
         const whole = smooth(clamp((p - RUN) / (1 - RUN), 0, 1));
-        const dim = clamp(Number(state.enter) || 0, 0, 1) * (1 - whole);
+        /* the card rises in full ink; the years dim only once it is pinned */
+        const dim = (state.active ? clamp((Number(state.p) || 0) / 0.08, 0, 1) : 0) * (1 - whole);
         goLive(true);
         if (pos !== lastPos) {
           lastPos = pos;

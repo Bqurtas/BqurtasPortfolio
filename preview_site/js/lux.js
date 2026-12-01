@@ -58,8 +58,9 @@
                '.room-features', '.room-hero-inner', '.bio-block', '.pencemor-hero-inner',
                '.feature-card', '.tab-header'].join(',');
     document.querySelectorAll(sel).forEach(function (el) {
-      /* the websites card is drawn by the scroll: a timed fade mid-rise read as a blur */
-      if (el.closest('#sites')) return;
+      /* a deck card is drawn by the scroll: a timed fade that starts mid-rise arrived blurred
+         and late (owner, 2026-12-01). The rooms' first card (its hero) keeps its entrance. */
+      if (el.closest('#sites, .room > .section, .footer-v249')) return;
       el.classList.add('lux-reveal');
       revealObs.observe(el);
     });

@@ -137,7 +137,8 @@
         faces.push({ el: face, t: '', o: '' });
       }
       holder.appendChild(wheel);
-      item.wheels.push({ faces, k, travel: digit + 10 * Math.min(3, 1 + k), painted: NaN });
+      /* at most one extra turn: three whizzed past about 23 digits a wheel notch */
+      item.wheels.push({ faces, k, travel: digit + 10 * Math.min(1, k), painted: NaN });
     });
     if (plus) {
       item.plusEl = make('span', 'sx-odo-plus', '+');
