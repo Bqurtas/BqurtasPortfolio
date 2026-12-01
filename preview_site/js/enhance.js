@@ -3517,9 +3517,11 @@
       const indexSheet = list.closest ? list.closest('.blog-index-sheet') : null;
       if (indexSheet) {
         const rows = slice.length;
-        const length = rows > 1 ? Math.min(1.6, 0.35 * (rows - 1)) : 0.3;
+        /* one note arrives with its card and then rests like every finished card (the site's
+           own rest, no hold of its own: 0.15 was chosen when the site's rest was 0.12) */
+        const length = rows > 1 ? Math.min(1.6, 0.35 * (rows - 1)) : 0.2;
         if (indexSheet.dataset.sceneLength !== String(length)) indexSheet.dataset.sceneLength = String(length);
-        if (indexSheet.dataset.sceneHold !== '0.15') indexSheet.dataset.sceneHold = '0.15';
+        if ('sceneHold' in indexSheet.dataset) delete indexSheet.dataset.sceneHold;
       }
       const pager = $('#blogPager');
       if (pager) pager.hidden = FP.length === 0;

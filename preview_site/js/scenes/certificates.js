@@ -107,22 +107,30 @@
       it.k = key;
     };
 
+    /* Whole cells arrive, a row at a time: with only the scan moving, a phone's fling showed a
+       grid of numbers and captions waiting for their pictures (the rooms study, 2026-12-01). */
     function collect() {
       const tiles = Array.from(grid.querySelectorAll('.cert-item'));
       const next = tiles.map((el) => {
-        const wrap = el.querySelector('.cert-img-wrap') || el;
-        const kept = items.find((it) => it.wrap === wrap);
+        const wrap = el;
+        const kept = items.find((it) => it.wrap === wrap || it.el === el);
         if (kept) {
+          if (kept.wrap !== wrap) release(kept);
           kept.el = el;
+          kept.wrap = wrap;
           return kept;
         }
-        return { el, wrap, k: '' };
+        return { el, wrap, k: '', row: 0 };
       });
       items.forEach((it) => { if (next.indexOf(it) < 0) release(it); });
       items = next;
-      const n = items.length;
-      span = n > 1 ? Math.min(0.5, (3 * END) / (n + 2)) : 0.5;
-      stagger = n > 1 ? (END - span) / (n - 1) : 0;
+      /* the rows as laid out: cells sharing the first cell's top make a row */
+      const firstTop = items.length ? items[0].el.offsetTop : 0;
+      const cols = Math.max(1, items.filter((it) => Math.abs(it.el.offsetTop - firstTop) < 2).length);
+      items.forEach((it, i) => { it.row = Math.floor(i / cols); });
+      const rows = items.length ? items[items.length - 1].row + 1 : 0;
+      span = rows > 1 ? Math.min(0.5, (3 * END) / (rows + 2)) : 0.5;
+      stagger = rows > 1 ? (END - span) / (rows - 1) : 0;
     }
 
     /* gallery.js builds buttons; each becomes the real link to its work page, around the
@@ -175,8 +183,8 @@
         }
         const ps = clamp01(Number(Number.isFinite(state.ps) ? state.ps : p) || 0);
         const q = clamp01(LEAD * clamp01(Number(state.enter) || 0) + (1 - LEAD) * ps);
-        items.forEach((it, i) => {
-          const t = clamp01((q - i * stagger) / span);
+        items.forEach((it) => {
+          const t = clamp01((q - it.row * stagger) / span);
           if (t >= 1) release(it);
           else hold(it, t);
         });
@@ -187,9 +195,9 @@
       },
       /* keyboard focus on a tile lands where its scan has fully arrived */
       focusProgress(el) {
-        const i = items.findIndex((it) => it.el === el || it.el.contains(el));
-        if (i < 0) return 1;
-        const q = Math.min(END, i * stagger + span);
+        const it = items.find((x) => x.el === el || x.el.contains(el));
+        if (!it) return 1;
+        const q = Math.min(END, it.row * stagger + span);
         return clamp01((q - LEAD) / (1 - LEAD));
       },
       destroy() {

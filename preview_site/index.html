@@ -2610,7 +2610,7 @@
         </div>
       </div>
 
-      <div class="section blog-subscribe-sheet" data-scene="reveal" data-scene-length="0.45" data-scene-hold="0.18" data-scene-items=".subscribe-text, .subscribe-form">
+      <div class="section blog-subscribe-sheet" data-scene="reveal" data-scene-length="0.45" data-scene-items=".subscribe-text, .subscribe-form">
         <div class="sheet-mid">
           <div class="subscribe" id="subscribe">
             <div class="subscribe-text">
@@ -2634,7 +2634,7 @@
     <!-- ============================================================
          ROOM 03 — BIOGRAPHY
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=795d22fe91cb">
+    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=aa0d846e9f48">
       <div class="room-hero paper-sheet" data-paper="bio-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3276,7 +3276,7 @@
       <!-- Sign your letter — the last line of the letter: a pad where the visitor signs with a
                  finger, a pen or the mouse; the ink dries and stays on this page (js/scenes/sign.js).
                  Nothing is stored or sent. -->
-            <section class="section sx-card sx-sign" id="signLetter" data-paper="contact-sign" data-scene="sign" data-scene-length="0.3" aria-labelledby="signLetterTitle">
+            <section class="section sx-card sx-sign" id="signLetter" data-paper="contact-sign" data-scene="sign" data-scene-length="0.5" aria-labelledby="signLetterTitle">
               <header class="sx-head">
                 <span class="sx-eyebrow"><i class="fa-solid fa-pen-fancy" aria-hidden="true"></i><span data-i18n="sx.sign.eyebrow">The last line</span></span>
                 <h2 class="sx-title" id="signLetterTitle" data-i18n="sx.sign.title">Sign your <em>letter</em>.</h2>
@@ -3661,7 +3661,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=fade7ef1a0a2';
+        s.src = 'js/enhance.v420.min.js?v=46db86a037af';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3831,7 +3831,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=e5e376de0322', { updateViaCache: 'none' })
+            .register('/sw.js?v=862df8cc9be9', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
