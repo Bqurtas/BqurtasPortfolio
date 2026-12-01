@@ -117,7 +117,10 @@ function cleanReply(text) {
   return `${excerpt}…`;
 }
 
-const PUBLIC_CHAT_DAILY = 1500;
+/* Every model call costs: all addresses together get this many a day, and
+   one address at most PUBLIC_CHAT_PER_ADDRESS_DAILY of them. */
+const PUBLIC_CHAT_DAILY = 400;
+const PUBLIC_CHAT_PER_ADDRESS_DAILY = 40;
 
 export async function onRequestPost({ request, env }) {
   if (!isSameOrigin(request)) return json({ ok: false, error: 'forbidden-origin' }, 403);
@@ -132,6 +135,12 @@ export async function onRequestPost({ request, env }) {
   const slot = await takeRateLimit(env, key, { limit: 12, windowMs: 15 * 60 * 1000, durable: true });
   if (slot.unavailable) return json({ ok: false, error: 'chat-unavailable' }, 503);
   if (!slot.ok) return json({ ok: false, error: 'rate-limited', retryAfter: slot.retryAfter }, 429, { 'Retry-After': String(slot.retryAfter) });
+  if (env.DB) {
+    const day = await takeRateLimit({ DB: env.DB }, await rateKey(request, env, 'public-chat-day'), {
+      limit: PUBLIC_CHAT_PER_ADDRESS_DAILY, windowMs: 24 * 60 * 60 * 1000, durable: true
+    });
+    if (!day.ok) return json({ ok: false, error: 'chat-unavailable' }, day.unavailable ? 503 : 429, day.unavailable ? {} : { 'Retry-After': String(day.retryAfter) });
+  }
   /* Every model call costs. Many addresses together get one daily budget, kept
      in D1 where the site has it; when it is spent the page falls back to its
      saved answers, as on any outage. */

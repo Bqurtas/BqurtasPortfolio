@@ -172,6 +172,9 @@ async function serveNotFound(request, url, env) {
   const headers = noStoreDocumentHeaders({
     'Content-Type': 'text/html; charset=UTF-8',
     'Content-Security-Policy': "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:",
+    /* no-transform: Cloudflare otherwise injects its challenge loader, which
+       this page's CSP blocks, into the page (a console error on every 404). */
+    'Cache-Control': 'no-store, max-age=0, no-transform',
     'X-Robots-Tag': 'noindex, nofollow'
   });
   if (request.method === 'HEAD') return new Response(null, { status: 404, headers });
@@ -188,6 +191,7 @@ function serveUnavailable(request) {
   const headers = noStoreDocumentHeaders({
     'Content-Type': 'text/html; charset=UTF-8',
     'Content-Security-Policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    'Cache-Control': 'no-store, max-age=0, no-transform',
     'Retry-After': '60',
     'X-Robots-Tag': 'noindex, nofollow'
   });
@@ -664,9 +668,12 @@ export async function onRequest(context) {
     "script-src 'nonce-" + nonce + "' 'strict-dynamic' 'self'",
     "style-src 'nonce-" + nonce + "' 'self'",
     "font-src 'self' data:",
-    "img-src 'self' data: blob: https://raw.githubusercontent.com",
-    "media-src 'self' blob: https://raw.githubusercontent.com",
-    "connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://gateway.umami.is/api/send",
+    /* GitHub only as the owner's own repository: the gallery's fallback
+       images and the Studio's work previews. No script fetches GitHub, so it
+       is not a connect-src origin an injected script could post to. */
+    "img-src 'self' data: blob: https://raw.githubusercontent.com/Bqurtas/BqurtasPortfolio/",
+    "media-src 'self' blob: https://raw.githubusercontent.com/Bqurtas/BqurtasPortfolio/",
+    "connect-src 'self' https://gateway.umami.is/api/send",
     "frame-src 'self'",
     "worker-src 'self' blob:"
   ].join('; ');

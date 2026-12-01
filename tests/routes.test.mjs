@@ -183,12 +183,14 @@ test('two-factor authentication fails closed without server secrets', async () =
   assert.deepEqual(await response.json(), { ok: false, error: 'not-configured' });
 });
 
-test('route CSP limits external runtime access to GitHub and the consent-gated Umami collection endpoint', async () => {
+test('route CSP limits external runtime access to the owner\'s GitHub repository and the consent-gated Umami collection endpoint', async () => {
   const source = await readFile(new URL('../functions/[[route]].js', import.meta.url), 'utf8');
-  assert.match(source, /connect-src 'self' https:\/\/api\.github\.com https:\/\/raw\.githubusercontent\.com/);
-  assert.match(source, /img-src 'self' data: blob: https:\/\/raw\.githubusercontent\.com/);
-  assert.match(source, /media-src 'self' blob: https:\/\/raw\.githubusercontent\.com/);
-  assert.match(source, /connect-src 'self' https:\/\/api\.github\.com https:\/\/raw\.githubusercontent\.com https:\/\/gateway\.umami\.is\/api\/send/);
+  assert.match(source, /img-src 'self' data: blob: https:\/\/raw\.githubusercontent\.com\/Bqurtas\/BqurtasPortfolio\/"/);
+  assert.match(source, /media-src 'self' blob: https:\/\/raw\.githubusercontent\.com\/Bqurtas\/BqurtasPortfolio\/"/);
+  assert.match(source, /"connect-src 'self' https:\/\/gateway\.umami\.is\/api\/send"/);
+  assert.doesNotMatch(source, /api\.github\.com/);
+  const gallery = await readFile(new URL('../preview_site/js/gallery.js', import.meta.url), 'utf8');
+  assert.match(gallery, /RAW_BASE: 'https:\/\/raw\.githubusercontent\.com\/Bqurtas\/BqurtasPortfolio\/main'/, 'gallery fallbacks stay inside the allowed repository path');
   assert.doesNotMatch(source, /translate\.googleapis|statically\.io|jsdelivr|weserv|web3forms|cloud\.umami/);
   assert.doesNotMatch(source, /bq_fresh=1/);
 });

@@ -1,5 +1,5 @@
 import { normalizeContact, storeContact } from './_contact.js';
-import { publicMutation } from './_public-cms.js';
+import { publicMutation, spendPublicDaily } from './_public-cms.js';
 import { json } from './_session.js';
 
 export async function onRequestPost({ request, env }) {
@@ -10,6 +10,8 @@ export async function onRequestPost({ request, env }) {
   let contact;
   try { contact = normalizeContact(body); }
   catch { return json({ ok: false, error: 'invalid-contact' }, 400); }
+  const limited = await spendPublicDaily(request, env, 'contact');
+  if (limited) return limited;
   try {
     const stored = await storeContact(env.DB, contact.requestId, contact.payload);
     return stored ? json({ ok: true, status: 'stored' }) : json({ ok: false, error: 'contact-id-conflict' }, 409);

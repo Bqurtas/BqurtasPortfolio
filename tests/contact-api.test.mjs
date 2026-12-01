@@ -106,3 +106,33 @@ test('private inbox pagination is bounded and marking read preserves all enquiry
   assert.equal((await post(inbox, env, { action:'list', before:-1 }, headers)).status, 400);
   assert.equal((await post(inbox, env, { action:'delete', id:27 }, headers)).status, 400);
 });
+
+test('rejected spam does not spend the day: a genuine enquiry still gets through afterwards', async t => {
+  const env = database(t);
+  // 120 honeypot submissions from 20 addresses (6 an hour each, the hourly allowance).
+  for (let net = 1; net <= 20; net++) {
+    for (let i = 0; i < 6; i++) {
+      const status = (await post(contact, env, draft({ website:'https://spam.test' }), { 'CF-Connecting-IP':`198.51.100.${net}` })).status;
+      assert.equal(status, 400);
+    }
+  }
+  const genuine = await post(contact, env, draft(), { 'CF-Connecting-IP':'203.0.113.9' });
+  assert.equal(genuine.status, 200);
+  assert.deepEqual(await genuine.json(), { ok:true, status:'stored' });
+});
+
+test('one address cannot spend the shared daily allowance of the contact form', async t => {
+  const env = database(t);
+  const now = Date.UTC(2026, 11, 1, 9, 0, 0); let clock = now;
+  t.mock.method(Date, 'now', () => clock);
+  let stored = 0, limited = 0;
+  // A valid enquiry every hour for a day from one address: its own daily share stops it.
+  for (let hour = 0; hour < 24; hour++) {
+    clock = now + hour * 3600_000;
+    const status = (await post(contact, env, draft(), { 'CF-Connecting-IP':'198.51.100.77' })).status;
+    if (status === 200) stored += 1; else if (status === 429) limited += 1;
+  }
+  assert.equal(stored, 10); assert.equal(limited, 14);
+  // Another visitor is unaffected.
+  assert.equal((await post(contact, env, draft(), { 'CF-Connecting-IP':'203.0.113.10' })).status, 200);
+});

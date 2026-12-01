@@ -1,6 +1,6 @@
 import { ensureCms, getPublishedPost, validCmsId } from './_cms.js';
 import { json } from './_session.js';
-import { publicMutation } from './_public-cms.js';
+import { publicMutation, spendPublicDaily } from './_public-cms.js';
 const validToken = token => typeof token === 'string' && /^[A-Za-z0-9_-]{8,128}$/.test(token);
 async function engagement(DB, id, token) {
   const count = await DB.prepare('SELECT COUNT(*) AS n FROM cms_likes WHERE post_id=?').bind(id).first();
@@ -30,9 +30,13 @@ export async function onRequestPost({ request, env }) {
       const name = typeof body.name === 'string' ? body.name.trim() : '';
       const content = typeof body.body === 'string' ? body.body.trim() : '';
       if (!name || name.length > 80 || !content || content.length > 4000) return json({ ok: false, error: 'invalid-comment' }, 400);
+      const limited = await spendPublicDaily(request, env, 'engagement-write');
+      if (limited) return limited;
       await env.DB.prepare('INSERT INTO cms_comments(post_id,name,body,created_at) VALUES(?,?,?,?)').bind(id, name, content, new Date().toISOString()).run();
     } else {
       if (!validToken(body.token)) return json({ ok: false, error: 'invalid-token' }, 400);
+      const limited = await spendPublicDaily(request, env, 'engagement-write');
+      if (limited) return limited;
       if (body.action === 'like') await env.DB.prepare('INSERT OR IGNORE INTO cms_likes(post_id,token) VALUES(?,?)').bind(id, body.token).run();
       else await env.DB.prepare('DELETE FROM cms_likes WHERE post_id=? AND token=?').bind(id, body.token).run();
     }

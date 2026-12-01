@@ -48,7 +48,11 @@ async function readBeacon(request) {
   }
 }
 
-const HIT_DAILY = 20_000;
+/* Far above a portfolio's real traffic. Each stored visit writes about five
+   D1 rows (the visit, its indexes and the counters), so this also keeps forged
+   beacons well inside D1's daily write allowance, which the login and form
+   limits share. */
+const HIT_DAILY = 5_000;
 
 export async function onRequestPost({ request, env }) {
   const done = () => noContent();
@@ -76,7 +80,10 @@ export async function onRequestPost({ request, env }) {
     // Limit the source address, independently of visitor identification: a
     // changing User-Agent must not grant another quota or expose the raw IP.
     const source = await rateKey(request, env, 'hit', analyticsSalt);
-    const slot = await takeRateLimit(env, `hit:${source}`, { limit: 30, windowMs: 60_000, durable: true });
+    /* Counted by the Cloudflare rate binding when there is one, else in
+       memory, never in D1: a beacon is low-risk, and a D1 counter paid one
+       write per beacon even after the daily ceiling below was spent. */
+    const slot = await takeRateLimit({ RATE_LIMITER: env.RATE_LIMITER }, `hit:${source}`, { limit: 30, windowMs: 60_000, durable: false });
     if (!slot.ok) return done();
     // Forged beacons from many addresses stop at a daily ceiling far above real traffic.
     if (!(await takeDailyBudget(env, 'hit', HIT_DAILY)).ok) return done();

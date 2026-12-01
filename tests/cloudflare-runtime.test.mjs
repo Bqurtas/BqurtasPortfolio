@@ -160,14 +160,16 @@ test('hit collection rejects unrecognized routes, cross-origin traffic, and exce
     await hit({ env, request: request('/api/hit', { p }) });
   }
   await hit({ env, request: request('/api/hit', { p: '/' }, { Origin: 'https://another.example' }) });
-  for (let i = 0; i < 32; i++) await hit({ env, request: request('/api/hit', { p: '/' }) });
+  // An address of its own: the per-address beacon limit is kept in memory.
+  for (let i = 0; i < 32; i++) await hit({ env, request: request('/api/hit', { p: '/' }, { 'CF-Connecting-IP': '198.51.100.71' }) });
   assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) n FROM hits').get().n, 30);
 });
 
 test('analytics shares one private IP quota across rotating user agents without merging visitor IDs', async (t) => {
   const { env, request } = await context(t);
+  const SOURCE = '198.51.100.72';
   for (let i = 0; i < 32; i++) {
-    const response = await hit({ env, request: request('/api/hit', { p: '/' }, { 'User-Agent': `Mozilla/5.0 Browser/${i}` }) });
+    const response = await hit({ env, request: request('/api/hit', { p: '/' }, { 'CF-Connecting-IP': SOURCE, 'User-Agent': `Mozilla/5.0 Browser/${i}` }) });
     assert.equal(response.status, 204);
   }
   const rows = env.DB.sqlite.prepare('SELECT vid FROM hits').all();
@@ -176,16 +178,25 @@ test('analytics shares one private IP quota across rotating user agents without 
   // The shared daily ceiling counts the same accepted beacons and names nobody.
   const budget = env.DB.sqlite.prepare("SELECT k,n FROM api_rate WHERE k LIKE 'budget:%'").all();
   assert.deepEqual(budget.map(row => [row.k, row.n]), [['budget:hit', 30]]);
+  // The per-address limit writes nothing to D1, so it names nobody there either.
   const limits = env.DB.sqlite.prepare("SELECT k,n FROM api_rate WHERE k NOT LIKE 'budget:%'").all();
-  assert.equal(limits.length, 1);
-  assert.equal(limits[0].n, 30);
+  assert.equal(limits.length, 0, 'beacons spend no D1 write on the per-address limit');
   const derived = await keyedDigest(SESSION_SECRET, 'bqurtas:analytics-key:v1');
-  assert.equal(limits[0].k, `hit:${await keyedDigest(derived, `hit|${IP}`)}`);
-  assert.ok(rows.every(row => !limits[0].k.includes(row.vid)));
-  for (const forbidden of [IP, SESSION_SECRET, derived, 'Mozilla']) assert.ok(!JSON.stringify(limits).includes(forbidden));
+  const stored = JSON.stringify(env.DB.sqlite.prepare('SELECT * FROM api_rate').all());
+  for (const forbidden of [SOURCE, SESSION_SECRET, derived, 'Mozilla']) assert.ok(!stored.includes(forbidden));
 
   await hit({ env, request: request('/api/hit', { p: '/' }, { 'CF-Connecting-IP': '192.0.2.123' }) });
   assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) n FROM hits').get().n, 31, 'a separate source address retains its own quota');
+});
+
+test('beacons stop writing to D1 once the daily ceiling is spent', async (t) => {
+  const { env, request } = await context(t);
+  const { takeDailyBudget } = await import('../functions/api/_session.js');
+  for (let i = 0; i < 5000; i++) await takeDailyBudget(env, 'hit', 5000);
+  const before = env.DB.sqlite.prepare('SELECT COUNT(*) n FROM api_rate').get().n;
+  for (let i = 0; i < 5; i++) await hit({ env, request: request('/api/hit', { p: '/' }, { 'CF-Connecting-IP': `203.0.113.${40 + i}` }) });
+  assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) n FROM api_rate').get().n, before, 'no per-address row is written');
+  assert.equal(env.DB.sqlite.prepare("SELECT name FROM sqlite_master WHERE name='hits'").get(), undefined, 'no visit is stored');
 });
 
 test('analytics uses the same UA-independent private key with the Cloudflare rate binding', async (t) => {
