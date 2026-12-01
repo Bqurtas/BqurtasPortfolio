@@ -2482,7 +2482,7 @@
               <span class="index-ghost" id="blogGhost" aria-hidden="true">01</span>
             </div>
             <div class="index-preview">
-              <article class="index-card index-card--blog" id="blogCard">
+              <div class="index-card index-card--blog" id="blogCard">
                 <div class="blog-card-cover">
                   <img id="bcImg" alt="" />
                   <span class="mono blog-card-tag" id="bcTag"></span>
@@ -2499,7 +2499,7 @@
                   </div>
                   <span class="blog-card-cta mono"><i class="fa-solid fa-arrow-right"></i> <span data-i18n="blog.cta">Click to read the full note</span></span>
                 </div>
-              </article>
+              </div>
             </div>
           </div>
           <nav class="blog-pager" id="blogPager" aria-label="Blog pages" data-i18n-aria="a11y.blogPages">
@@ -3732,7 +3732,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8b1b7ffdbb27', { updateViaCache: 'none' })
+            .register('/sw.js?v=c2dea28bcc73', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
