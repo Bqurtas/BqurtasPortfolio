@@ -13,6 +13,7 @@ import { generateFontAssets } from './fingerprint-font-assets.mjs';
 import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mjs';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
+import { bucketSelectors } from './css-selector-buckets.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteRoot = path.join(projectRoot, 'preview_site');
@@ -191,6 +192,13 @@ async function compileJavaScript() {
   }
 }
 
+/* Every minified CSS bundle passes through here on its way to disk. Each
+   pass keeps the cascade exactly (its own file says how); the hand-written
+   stylesheets, with their comments, are never changed. */
+export function finishStylesheet(css) {
+  return bucketSelectors(css);
+}
+
 async function compileStylesheets() {
   for (const [input, output] of cssBundles) {
     const source = await readFile(path.join(siteRoot, input), 'utf8');
@@ -198,7 +206,7 @@ async function compileStylesheets() {
        so minification cannot subtly change the existing visual design. */
     const result = minifyCss(source, { restructure: false });
     if (!result.css) throw new Error(`csso produced no output for ${input}`);
-    if (await writeIfChanged(path.join(siteRoot, output), `${result.css}\n`)) {
+    if (await writeIfChanged(path.join(siteRoot, output), `${finishStylesheet(result.css)}\n`)) {
       console.log(`${input} -> ${output}`);
     }
   }
@@ -252,7 +260,7 @@ export async function bundleSceneStyles(root = siteRoot) {
   ];
   const sources = await readPresentSources(ordered.map((name) => `${folder}/${name}`), root);
   if (!sources.length) return '';
-  return minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '';
+  return finishStylesheet(minifyCss(sources.map(({ code }) => code).join('\n'), { restructure: false }).css || '');
 }
 
 async function compileScenes() {

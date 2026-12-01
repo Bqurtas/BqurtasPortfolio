@@ -9,10 +9,10 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=7cb9ae62e5ae" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=1b86f3776c66" />
   <link rel="preload" as="style" href="css/fonts.css?v=6bd89c103953" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=2b103bf37f04" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=4fc9d443bda2" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=2757b62366ea" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=5fbd1bdd7976" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
@@ -918,9 +918,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=2044b8347bf6" data-href="css/style.v417.min.css?v=2044b8347bf6" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=7cb9ae62e5ae">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=2044b8347bf6"></noscript>
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=ab702313250d" data-href="css/style.v417.min.css?v=ab702313250d" fetchpriority="high" id="bqFullCss">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=1b86f3776c66">
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=ab702313250d"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -998,15 +998,15 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=6bd89c103953">
-  <link rel="stylesheet" href="css/experience.min.css?v=2b103bf37f04">
+  <link rel="stylesheet" href="css/experience.min.css?v=2757b62366ea">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=4fc9d443bda2">
+  <link rel="stylesheet" href="css/polish.min.css?v=5fbd1bdd7976">
   <link rel="stylesheet" href="css/recent-work.min.css?v=814eb3293248">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=58401fe50a17">
+  <link rel="stylesheet" href="css/film.min.css?v=c7119bc0a29b">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=e8077a9acd31">
+  <link rel="stylesheet" href="css/scenes.min.css?v=38d73463d820">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -3732,7 +3732,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8b1b7ffdbb27', { updateViaCache: 'none' })
+            .register('/sw.js?v=70c3938c1ecb', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
