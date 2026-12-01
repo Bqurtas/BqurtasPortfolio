@@ -16,7 +16,7 @@
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=4f8196423e4e" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
   <link rel="preload" as="script" href="js/main.v420.min.js?v=5398de62158d" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
@@ -1732,7 +1732,7 @@
               <span class="sites-count mono" aria-hidden="true"><b class="paper-decor" data-sites-current>01</b><i></i>03</span>
             </div>
             <div class="sites-head-copy">
-              <h2 class="section-title sites-title" data-i18n="sites.title">The practice now makes <em>websites</em>, too.</h2>
+              <h2 class="section-title sites-title" data-i18n="sites.title">From paper to <em>screen</em>.</h2>
               <p class="section-lede sites-lede" data-i18n="sites.lede">Three live sites, shaped with the same care as the printed work.</p>
             </div>
           </header>
@@ -3609,7 +3609,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=4f8196423e4e"></script>
+  <script defer src="js/i18n.v420.min.js?v=952549517822"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3626,7 +3626,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=930b0fbbf1f1'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=f051e490aa2e'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -3827,7 +3827,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=024f17218019', { updateViaCache: 'none' })
+            .register('/sw.js?v=e7f935eaaccb', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });
