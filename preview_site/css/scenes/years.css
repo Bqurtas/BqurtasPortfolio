@@ -82,7 +82,10 @@
 }
 
 :root[data-scenes] #design#design#design#design #years .sx-yr-y {
-  --sx-yr-f: 119cqh;
+  /* 1.19 of the row's height, and never less than 1.19 of its least height: on a phone on its
+     side (844x390, the paper drawn at half size) the row's cqh came out as 0 and every year
+     numeral vanished */
+  --sx-yr-f: max(119cqh, 76px);
   --sx-yr-step: max(22%, calc(var(--sx-yr-f) * 1.37 + 24px));
   position: absolute !important;
   bottom: 0 !important;
@@ -624,6 +627,10 @@
 
   :root[data-scenes] #design#design#design#design #years .sx-yr-years {
     min-height: 48px !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #years .sx-yr-y {
+    --sx-yr-f: max(119cqh, 57px);
   }
 
   :root[data-scenes] #design#design#design#design #years .sx-yr-card {

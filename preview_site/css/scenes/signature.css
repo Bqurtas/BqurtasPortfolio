@@ -83,12 +83,17 @@
   margin: 0 !important;
   padding: 0 !important;
   direction: ltr !important;
+  /* the year rides the rail by its own width (cqw), see .sg-now */
+  container-type: inline-size;
 }
-/* the year rides the line's head: from the first mark (12.5 %) to the last (87.5 %) */
+/* the year rides the line's head: from the first mark (12.5 %) to the last (87.5 %). It moves
+   by a transform, not by `left`: a left written every frame laid the page out again at every
+   frame of this card (and counted as a layout shift each time) */
 :root[data-scenes] #design#design#design #signoff .sg-now {
   position: absolute !important;
   inset-block-start: 0 !important;
-  left: calc(12.5% + var(--sg-u, 1) * 75% - 2ch) !important;
+  left: calc(12.5% - 2ch) !important;
+  transform: translateX(calc(var(--sg-u, 1) * 75cqw));
   inline-size: 4ch !important;
   margin: 0 !important;
   font-family: 'JetBrains Mono', ui-monospace, monospace !important;
@@ -219,6 +224,9 @@
   :root[data-scenes] #design#design#design #signoff .sg-rail {
     block-size: auto !important;
     min-block-size: 0 !important;
+    /* the grid row gives the rail its height (its children are all absolute), so the year can
+       ride it by cqh */
+    container-type: size;
   }
   :root[data-scenes] #design#design#design #signoff .sg-line {
     left: auto !important;
@@ -241,7 +249,8 @@
   :root[data-scenes] #design#design#design #signoff .sg-tick--2023 { left: auto !important; top: 62.5% !important; }
   :root[data-scenes] #design#design#design #signoff .sg-tick--2026 { left: auto !important; top: 87.5% !important; }
   :root[data-scenes] #design#design#design #signoff .sg-now {
-    inset-block-start: calc(12.5% + var(--sg-u, 1) * 75%) !important;
+    inset-block-start: 12.5% !important;
+    transform: translateY(calc(var(--sg-u, 1) * 75cqh));
     left: auto !important;
     right: 21px !important;
     inline-size: auto !important;

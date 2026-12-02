@@ -123,8 +123,10 @@
     stations.push(1);
     /* each step's share of the sweep: an even step from mark to mark, and a long one (the
        light crossing from the end of a row to the start of the next, or on to the centre) as
-       many steps as its length holds mark gaps, at most four. With one step for the crossing
-       the light whipped across the whole plate inside one wheel notch (2026-12-01). */
+       many steps as its length holds mark gaps, at most eight. With one step for the crossing
+       the light whipped across the whole plate inside one wheel notch (2026-12-01); capped at
+       four, the two-row plate's crossing (about seven gaps long) still ran at twice the pace
+       of the rows (2026-12-02); at eight it keeps the rows' pace on every plate. */
     const gaps = [];
     for (let j = 1; j < stations.length - 2; j++) gaps.push(stations[j + 1] - stations[j]);
     const sorted = gaps.slice().sort((a, b) => a - b);
@@ -132,7 +134,7 @@
     const cum = [0];
     for (let j = 1; j < stations.length - 1; j++) {
       const gap = stations[j + 1] - stations[j];
-      const share = typical > 0 ? Math.min(4, Math.max(1, gap / typical)) : 1;
+      const share = typical > 0 ? Math.min(8, Math.max(1, gap / typical)) : 1;
       cum.push(cum[cum.length - 1] + share);
     }
     return { xs, ys, len, total, at, stations, cum };

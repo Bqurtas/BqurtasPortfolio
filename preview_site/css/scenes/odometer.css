@@ -57,13 +57,18 @@
   visibility: hidden !important;
 }
 
+/* a face is a fixed 1em box on the wheel's middle (the widest figure is .57em), not the
+   wheel's width: while a wheel opens and closes its width changes every frame, and a face that
+   followed it was drawn again each frame, sixty of them at once on the Figures card */
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-face {
   position: absolute !important;
-  inset-inline: 0 !important;
+  left: 50% !important;
+  right: auto !important;
+  inline-size: 1em !important;
   top: .06em !important;
   display: block !important;
   block-size: 1em !important;
-  margin: 0 !important;
+  margin: 0 0 0 -.5em !important;
   font-size: inherit !important;
   letter-spacing: inherit !important;
   line-height: 1 !important;

@@ -7,10 +7,10 @@
    ink on paper, paper in the ink).
 
    p 0          the paper and the words; no ink.
-   p .01 → .62  five drops fall one after another from the top edge,
-                through the letters of "Let's talk." (a drop crossing a
-                letter turns it to paper), and into the ink at the foot
-                of the card. The first lands on the card's bottom edge
+   p .01 → .62  five drops form one after another under the foot of
+                "Let's talk." (growing from 40 %), leave already moving
+                and fall into the ink at the foot of the card (a drop
+                crossing a word turns it to paper). The first lands on the card's bottom edge
                 (p ≈ .17) and the ink appears; each one feeds it, rings
                 out along its surface and throws a small crown, and the
                 ink rises: past "Start a conversation", past the e-mail,
@@ -423,7 +423,11 @@
       else { const k = Math.exp(-h * 7); d.vx *= k; d.vy *= k; d.r -= d.r0 * h / 0.32; }
       d.x += d.vx * h;
       d.y += d.vy * h;
-      const stretch = d.inside ? 0 : Math.min(Math.max(d.vy, 0) * 0.022, d.r0 * 0.95);
+      /* the tail trails a falling drop by its speed, in proportion to the drop's own size, so a
+         scroll drop has the same teardrop on every screen: measured in plain pixels it was a
+         phone's teardrop but a hard round disc on a desktop card (twice the size), which sat
+         on the e-mail line whenever the scroll paused */
+      const stretch = d.inside ? 0 : Math.min(Math.max(d.vy, 0) * 0.022 * (d.grow ? Math.max(1, d.r0 / 20) : 1), d.r0 * 0.95);
       if (!d.tin) {
         d.tvx += (TK * (d.x - d.vx * 0.03 - d.tx) - TC * (d.tvx - d.vx)) * h;
         d.tvy += (TK * (d.y - stretch - d.ty) - TC * (d.tvy - d.vy) + (d.inside ? 0 : g)) * h;
@@ -639,7 +643,7 @@
     };
 
     /* ---------- the canvas and its renderer ---------- */
-    let renderer = null, losses = 0, lossAt = 0, no3d = false, drawn = false, releaseTimer = 0;
+    let renderer = null, losses = 0, lossAt = 0, no3d = false, drawn = false, releaseTimer = 0, warmTask = 0;
     let usedCanvas = false, liveClass = false;
     function onLost(event) {
       if (event.target !== canvas) return;
@@ -691,6 +695,20 @@
         renderer = null;
       }
       drawn = false;
+    };
+    /* The context and its program are made ahead, in an idle moment, while the card rises
+       (or while the next card still hides the ink on the way back), so a scroll frame only
+       draws: made on the scene's first frame they cost a long frame just as the card pinned. */
+    const idle = typeof window.requestIdleCallback === 'function';
+    const unwarm = () => {
+      if (!warmTask) return;
+      if (idle) window.cancelIdleCallback(warmTask); else clearTimeout(warmTask);
+      warmTask = 0;
+    };
+    const warm = () => {
+      if (renderer || warmTask || !view.W) return;
+      const run = () => { warmTask = 0; if (!renderer && view.W) ensure(); };
+      warmTask = idle ? window.requestIdleCallback(run, { timeout: 120 }) : setTimeout(run, 30);
     };
     const blank = () => {
       if (renderer && drawn) renderer.clear();
@@ -826,7 +844,13 @@
         if (releaseTimer) { clearTimeout(releaseTimer); releaseTimer = 0; }
       } else {
         if (hover || chainScale > 0 || live.busy || drift.armed) dropLive();
-        if (renderer && !releaseTimer) releaseTimer = setTimeout(release, RELEASE_MS);
+        if (Number(s.exit) < 0.999 && Number(s.enter) > 0) {
+          if (releaseTimer) { clearTimeout(releaseTimer); releaseTimer = 0; }
+          warm();
+        } else {
+          unwarm();
+          if (renderer && !releaseTimer) releaseTimer = setTimeout(release, RELEASE_MS);
+        }
       }
       lastActive = active;
       setLive(true);
@@ -844,6 +868,11 @@
       if (p <= 0.0005 && !liveInk) {
         lastP = p;
         blank();
+        return false;
+      }
+      if (!renderer && p >= 1 && !liveInk && view.H * (1 - (Number(s.exit) || 0)) <= rest) {
+        lastP = -1;
+        warm();
         return false;
       }
       if (p === lastP && !live.busy && !wasBusy && drawn) return false;
@@ -942,6 +971,7 @@
       measure,
       render,
       reset() {
+        unwarm();
         dropLive();
         sim.step = -1;
         lastP = -1;
@@ -956,6 +986,7 @@
         layer.removeEventListener('pointermove', onMove);
         layer.removeEventListener('pointerleave', onLeave);
         layer.removeEventListener('pointerdown', onDown);
+        unwarm();
         dropLive();
         release();
         canvas.removeEventListener('webglcontextlost', onLost, false);

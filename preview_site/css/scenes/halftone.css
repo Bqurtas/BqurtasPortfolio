@@ -147,10 +147,12 @@
 }
 
 /* desktop: the block of words stands in the middle of the card's height, beside the bust
-   (the stage is out of the flow, so only the words move) */
+   (the stage is out of the flow, so only the words move). "safe": where the words are taller
+   than the card (Sorani on a short landscape window) they start at the top and run on below,
+   where the fit and the page can reach them, instead of losing the eyebrow above the card */
 @media (min-width: 821px) {
   :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #note.paper-sheet > .paper-scroll {
-    justify-content: center !important;
+    justify-content: safe center !important;
   }
 }
 

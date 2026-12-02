@@ -138,7 +138,9 @@
         const t = clamp01((u - wheel.start) / (wheel.end - wheel.start));
         open = t < TURN ? 1 : 1 - smooth((t - TURN) / (1 - TURN));
       }
-      const width = open > 0.0005 && wheel.adv < WIDE ? (wheel.adv + (WIDE - wheel.adv) * open).toFixed(4) + 'em' : '';
+      /* the strut carries the number's tracking (-.01em, figures.css .fg-num), so the open
+         width does too: without it each wheel hopped 1-2 px as it closed on its figure */
+      const width = open > 0.0005 && wheel.adv < WIDE ? (wheel.adv - 0.01 + (WIDE - wheel.adv) * open).toFixed(4) + 'em' : '';
       if (width === wheel.w) return;
       if (width) wheel.el.style.setProperty('width', width);
       else wheel.el.style.removeProperty('width');
@@ -240,6 +242,9 @@
        done in render) */
     function onEnter(event) {
       if (!ctx || !ctx.fine || (event.pointerType && event.pointerType !== 'mouse')) return;
+      /* a scroll slides the board under a still pointer: that is not a hover (the gallery's
+         covers ignore it the same way), or 1,000+ rolled down to zero by itself mid-scroll */
+      if (document.documentElement.classList.contains('bq-scrolling')) return;
       const fig = figs.find((f) => f.cell === event.currentTarget);
       if (!fig || fig.hover !== 0 || fig.f < 0 || fig.f !== fig.end) return;
       fig.hover = 1;
@@ -321,10 +326,20 @@
         const dt = Math.min(0.05, Math.max(0.001, (Number(s.dt) || 16.7) / 1000));
         const p = clamp01(Number(Number.isFinite(s.ps) ? s.ps : s.p) || 0);
         const v = Number.isFinite(s.v) ? s.v : 0;
+        /* the engine's last frame before the card is out of sight (fully covered, or gone
+           below the window): every figure rests where the scroll has it, so the board never
+           waits half turned and comes back still rolling */
+        const hidden = s.active === false && (Number(s.exit) >= 0.999 || !(Number(s.enter) > 0));
         let busy = false;
         figs.forEach((fig) => {
           const u = local(p, fig.win[0], fig.win[1]);
-          advance(fig, u, v / (fig.win[1] - fig.win[0]), dt, now);
+          if (hidden && fig.f >= 0) {
+            fig.f = u > 0 ? fig.end : 0;
+            fig.v = 0;
+            fig.hover = 0;
+          } else {
+            advance(fig, u, v / (fig.win[1] - fig.win[0]), dt, now);
+          }
           paint(fig);
           if (fig.v !== 0 || fig.hover !== 0 || fig.f !== (u > 0 ? fig.end : 0)) busy = true;
         });

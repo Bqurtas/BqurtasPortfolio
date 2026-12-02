@@ -18,14 +18,14 @@
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=37ab1e547713" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=783cc695727a" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
   <link rel="preload" as="script" href="js/film.min.js?v=342397e27bb3" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
-  <link rel="preload" as="script" href="js/motion.084cc1ecb6b2.min.js?v=084cc1ecb6b2" />
+  <link rel="preload" as="script" href="js/motion.f6f3456d449c.min.js?v=f6f3456d449c" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fbfbfa" />
   <meta name="color-scheme" content="light" />
@@ -1013,7 +1013,7 @@
   <link rel="stylesheet" href="css/film.min.css?v=4d88a4e29be1">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=06f94a3cd1ab">
+  <link rel="stylesheet" href="css/scenes.min.css?v=abe50579039d">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e99eb4400ce3"></noscript>
 
@@ -1328,7 +1328,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=c709da35267c">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=959a1de478fb">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -3639,7 +3639,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=37ab1e547713"></script>
+  <script defer src="js/main.v420.min.js?v=783cc695727a"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=342397e27bb3"></script>
@@ -3758,7 +3758,7 @@
     }());
   </script>
   <script defer src="js/lux.min.js?v=2484ce382503"></script>
-  <script defer src="js/motion.084cc1ecb6b2.min.js?v=084cc1ecb6b2"></script>
+  <script defer src="js/motion.f6f3456d449c.min.js?v=f6f3456d449c"></script>
   <!-- The chatbot knowledge base is loaded only when a visitor shows intent. -->
   <script>
     (function () {
@@ -3832,7 +3832,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=8d0b74f2ddbc', { updateViaCache: 'none' })
+            .register('/sw.js?v=4d3f2a4224df', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

@@ -1045,10 +1045,16 @@ document.addEventListener('DOMContentLoaded', () => {
      the browser's rubber-band bounce at either end of a swipe. */
   (function dockScrollState() {
     let lastY = 0, travel = 0, frame = 0, maxY = 0;
+    /* the scroll event's own position: read in the frame callback instead, after a card's
+       scene had written (the figures' drums, the sign-off's year), it laid the page out again
+       in every frame of that card */
+    let eventY = null;
     const position = () => Math.min(maxY, Math.max(0, window.scrollY || 0));
     const update = () => {
       frame = 0;
-      const y = position(), delta = y - lastY;
+      const read = eventY;
+      eventY = null;
+      const y = read !== null ? Math.min(maxY, Math.max(0, read)) : position(), delta = y - lastY;
       lastY = y;
       if (document.body.classList.contains('menu-open') || document.body.classList.contains('menu-closing')) { travel = 0; return; }
       if (y < 28) {
@@ -1074,6 +1080,7 @@ document.addEventListener('DOMContentLoaded', () => {
       update();
     };
     window.addEventListener('scroll', () => {
+      eventY = window.scrollY || 0;
       if (frame) return;
       frame = requestAnimationFrame(update);
     }, { passive: true });
@@ -3592,7 +3599,12 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           /* Smoothing is the engine's own and settles; touch keeps the finger's p. */
           ps = input.fine ? ps + (p - ps) * (1 - Math.exp(-dt / SCENE_SMOOTH_MS)) : p;
           if (Math.abs(p - ps) < 0.0002) ps = p;
-          v += ((p - lastP) * 1000 / dt - v) * (1 - Math.exp(-dt / SCENE_SPEED_MS));
+          /* The speed is measured over the time that really passed: after a slow frame (over
+             100 ms) the whole jump of p was divided by one ordinary frame, so a scene read a
+             visitor at rest as flying past (Years shut its milestone card and changed its
+             "Next" line in view, the books leaned on a spike). */
+          const span = gap > 0 ? Math.min(gap, 250) : dt;
+          v += ((p - lastP) * 1000 / span - v) * (1 - Math.exp(-span / SCENE_SPEED_MS));
           if (p === lastP && Math.abs(v) < 0.002) v = 0;
         }
         lastP = inside ? p : null;
@@ -5593,22 +5605,39 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
      on every frame of every scroll. */
   let measuredTop = null;
   let measuredEdge;   /* the bar's line, read with the footer (undefined: not read this frame) */
+  let measuredVh = 0;
+  let measuredPaper = null;
   const measure = () => {
     try { measuredTop = footer.getBoundingClientRect().top; } catch (error) { measuredTop = null; }
+    /* the window's height with it: read in the frame, after a scene had moved something
+       (the sign-off's year), it laid a phone's page out again in every frame of that card */
+    measuredVh = Math.max(window.innerHeight || 0, 1);
     /* the bar is measured here too, and only while the footer is on screen: read in the
        frame, after the decks' writes, it forced a style and layout pass on every frame of
        a footer's arrival (the Design Room study, 2026-12-01) */
-    measuredEdge = measuredTop !== null && measuredTop < (window.innerHeight || 0) ? dockCoverLine() : null;
+    measuredEdge = measuredTop !== null && measuredTop < measuredVh ? dockCoverLine() : null;
+    measuredPaper = measuredEdge != null ? paperEnd() : null;
+  };
+  /* Where the deck's last paper ends. Between it and the footer lies a band of the bed, the
+     footer's own colour, so the bar takes the footer's look as soon as it leaves the paper:
+     judged by the footer's top it kept the paper's light glass over that dark band for a
+     beat (a grey blob at the bottom of the last card's hand-over). */
+  const paperEnd = () => {
+    const tail = document.querySelector('.room.paper-stack:not(.is-hidden) > .paper-sheet.is-tail-sheet');
+    try { return tail ? tail.getBoundingClientRect().bottom : null; } catch (error) { return null; }
   };
 
   const render = () => {
     frame = 0;
-    const vh = Math.max(window.innerHeight || 0, 1);
+    const vh = measuredVh || Math.max(window.innerHeight || 0, 1);
     const fresh = measuredTop !== null && measuredEdge !== undefined;
     const top = measuredTop ?? footer.getBoundingClientRect().top;
     const edgeRead = fresh ? measuredEdge : undefined;
+    const paperRead = fresh ? measuredPaper : undefined;
     measuredTop = null;
     measuredEdge = undefined;
+    measuredVh = 0;
+    measuredPaper = null;
     const start = vh * 1.08;
     const end = vh * .48;
     const raw = Math.min(1, Math.max(0, (start - top) / Math.max(start - end, 1)));
@@ -5622,7 +5651,9 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     const arriving = raw > .001, entered = raw > .72;
     /* the bar can only be over the footer once the footer is on screen */
     const edge = top < vh ? (edgeRead !== undefined ? edgeRead : dockCoverLine()) : null;
-    const underDock = edge == null ? false : (lastUnder ? top < edge + 28 : top <= edge);
+    const paper = edge == null ? null : paperRead !== undefined ? paperRead : paperEnd();
+    const paperEdge = paper !== null && paper < top ? paper : top;
+    const underDock = edge == null ? false : (lastUnder ? paperEdge < edge + 28 : paperEdge <= edge);
     if (arriving !== lastArriving) body.classList.toggle('footer-arriving', lastArriving = arriving);
     if (entered !== lastEntered) body.classList.toggle('footer-entered', lastEntered = entered);
     if (underDock !== lastUnder) body.classList.toggle('footer-under-dock', lastUnder = underDock);
@@ -5684,11 +5715,17 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
      whatever its track is worth in pixels. Falls back to document scroll for
      any page that is not a deck. */
   let progressSheets = [], progressPin = 10;
+  /* The window's height, read when the window changes, not in the frame: read there,
+     after a scene had moved something (the sign-off card's year rides its rail), it made
+     the browser lay the page out again in the middle of every frame of that card. */
+  let progressVh = 0;
+  const readProgressVh = () => { progressVh = Math.max(window.innerHeight || 0, 1); };
   const measureGalleryProgress = () => {
     const activeDeck = document.getElementById(document.body.dataset.room || 'design');
     const sheets = Array.from(activeDeck?.querySelectorAll(':scope > .paper-sheet') || []);
     progressSheets = sheets.map(sheet => sheet.querySelector(':scope > .paper-scroll'));
     if (sheets[0]) progressPin = parseFloat(getComputedStyle(sheets[0]).top) || 0;
+    readProgressVh();
   };
   measureGalleryProgress();
 
@@ -5701,17 +5738,24 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     let index = 0;
     for (let i = 0; i < starts.length; i++) if (starts[i] <= top + 1) index = i;
     const nextTop = starts[index + 1] + progressPin - top;
+    const vh = progressVh || (readProgressVh(), progressVh);
     const within = index + 1 < starts.length
-      ? Math.min(1, Math.max(0, (window.innerHeight - nextTop) / Math.max(1, window.innerHeight - progressPin - 1)))
+      ? Math.min(1, Math.max(0, (vh - nextTop) / Math.max(1, vh - progressPin - 1)))
       : 1;
     return Math.min(1, Math.max(0, (index + within) / starts.length));
   };
 
   let shownNow = null, lastRingOffset;
+  /* The scroll position as the scroll event had it, before the decks wrote their frame:
+     read again in this frame callback, after a scene had moved something (the figures'
+     drums, the sign-off's year), it laid the page out a second time in that frame. */
+  let eventTop = null;
   const update = () => {
     // A valid zero is authoritative during native restoration / menu unlock;
     // do not revive an old scrollingElement offset while Safari catches up.
-    const top = Math.max(0, Number.isFinite(window.scrollY)
+    const read = eventTop;
+    eventTop = null;
+    const top = Math.max(0, read !== null ? read : Number.isFinite(window.scrollY)
       ? window.scrollY : (document.scrollingElement?.scrollTop || 0));
     if (!cachedMax) readMax();
     const deck = deckProgress(top);
@@ -5745,9 +5789,14 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
   };
   const onResize = () => { readMax(); measureGalleryProgress(); queueUpdate(); };
 
-  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('scroll', () => {
+    eventTop = Number.isFinite(window.scrollY) ? window.scrollY : null;
+    queueUpdate();
+  }, { passive: true });
   window.addEventListener('touchmove', queueUpdate, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
+  /* a phone's toolbars change the window's height without always resizing it */
+  window.visualViewport?.addEventListener?.('resize', () => { readProgressVh(); queueUpdate(); }, { passive: true });
   window.addEventListener('bq:css-ready', onResize);
   window.addEventListener('bq:gallery-built', onResize);
   document.addEventListener('bq:route', onResize);

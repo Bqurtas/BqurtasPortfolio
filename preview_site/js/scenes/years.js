@@ -294,7 +294,9 @@
       let yearW = 0;
       years.forEach(({ el }) => { yearW = Math.max(yearW, el.offsetWidth || 0); });
       const k = clamp(H / RULE, 0.6, 1.2);
-      const scale = clamp((Number(g && g.dpr) || 1) * fit, 1, 2);
+      /* the ruler's hairlines at the screen's own sharpness: the deck's dpr stops at 2, so on a
+         3x phone (or a tablet's grown card) every tick was drawn soft, half again too small */
+      const scale = clamp((Number(window.devicePixelRatio) || Number(g && g.dpr) || 1) * fit, 1, 3);
       const rgb = channels(getComputedStyle(stage).color);
       const tint = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
       const step = Math.max(W * 0.22, yearW * 0.62 + 24);

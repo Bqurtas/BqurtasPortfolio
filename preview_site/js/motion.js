@@ -325,10 +325,13 @@
     /* ---- slow section-title drift gives long pages a soft depth cue ---- */
     var driftCompact = matchMedia('(max-width: 1024px), (hover: none), (pointer: coarse)');
     var compact = driftCompact.matches;
-    if (!reduce && !compact) {
-      var driftItems = Array.from(document.querySelectorAll(
-        '.pj-room-title'
-      ));
+    var driftItems = Array.from(document.querySelectorAll(
+      '.pj-room-title'
+    ));
+    /* No title to drift (the room that had them is gone): no pass at all. With none it still
+       read the window's height in every scroll frame, after the cards had written theirs,
+       which laid the page out again in that frame. */
+    if (!reduce && !compact && driftItems.length) {
       var driftFrame = 0;
       var driftValues = [];
       var driftPainted = [];
@@ -430,6 +433,7 @@
     var x = 0, y = 0, wantedX = 0, wantedY = 0;
     var scene = null, layers = [], surface = null, surfaceRect = null;
     var clientX = 0, clientY = 0, surfaceDirty = false;
+    var eventY = null, paintVh = 0;
     var clamp = function (value, min, max) { return Math.max(min, Math.min(max, value)); };
     var scenes = Array.from(document.querySelectorAll('.room > .hero, .room > .room-hero'));
     /* Reuse the paper deck's measured starts. Only existing heading leaves
@@ -509,7 +513,11 @@
       // One scroll and one height read per frame, both before any write: reading
       // scrollY after a write forces the browser to lay the page out again. The
       // writes below move only transform and opacity, so the values cannot change.
-      var scrollTop = window.scrollY, vh = Math.max(1, innerHeight);
+      // The paper decks write their frame before this one, so the scroll position
+      // comes from the scroll event and the height from the last resize.
+      var scrollTop = eventY !== null ? eventY : window.scrollY;
+      eventY = null;
+      var vh = paintVh || (paintVh = Math.max(1, innerHeight));
       paintChapters(scrollTop, vh);
       var start = scene && scene.scroller && Number(scene.scroller.dataset.paperStart);
       var progress = scene ? clamp((scrollTop - (Number.isFinite(start) ? start : 0)) / vh, 0, 1) : 1;
@@ -584,8 +592,9 @@
     document.addEventListener('pointerdown', function (event) {
       if (event.pointerType !== 'mouse') { wantedX = wantedY = 0; clearSurface(); queue(); }
     }, { passive: true });
-    addEventListener('scroll', function () { clearSurface(); queue(); }, { passive: true });
-    addEventListener('resize', function () { clearSurface(); queue(); }, { passive: true });
+    addEventListener('scroll', function () { eventY = window.scrollY; clearSurface(); queue(); }, { passive: true });
+    addEventListener('resize', function () { paintVh = 0; clearSurface(); queue(); }, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { paintVh = 0; }, { passive: true });
     addEventListener('blur', function () { awake = false; stop(); });
     addEventListener('focus', function () { awake = true; queue(); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else queue(); });
