@@ -11,14 +11,14 @@
        Their stylesheet links stay below in the original cascade order. -->
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=c2b7666a36f3" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=b09defe98cfc" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=e275c116b2cc" />
   <link rel="preload" as="style" href="css/polish.min.css?v=3612a81be567" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=783cc695727a" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=ac5a78fe222f" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -1005,7 +1005,7 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
-  <link rel="stylesheet" href="css/experience.min.css?v=b09defe98cfc">
+  <link rel="stylesheet" href="css/experience.min.css?v=e275c116b2cc">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
   <link rel="stylesheet" href="css/polish.min.css?v=3612a81be567">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
@@ -3639,7 +3639,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=783cc695727a"></script>
+  <script defer src="js/main.v420.min.js?v=ac5a78fe222f"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=342397e27bb3"></script>
@@ -3832,7 +3832,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=4d3f2a4224df', { updateViaCache: 'none' })
+            .register('/sw.js?v=12cbe0f6b2b5', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

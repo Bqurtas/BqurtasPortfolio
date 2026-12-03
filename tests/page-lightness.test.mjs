@@ -55,3 +55,17 @@ test('timed redraws skip a sheet the next paper has covered', () => {
   assert.match(film, /still\(\) \|\| sheetCovered\(hero\)\) return;/, 'the 30-second hero redraw');
   assert.match(film, /if \(inView && !hovered && !doc\.hidden && !sheetCovered\(stage\)\) step\(1\);/, 'the 2.6-second folio step');
 });
+
+test('closed overlays with a backdrop blur are not painted once their fade-out has run', () => {
+  /* At opacity 0 an element with backdrop-filter is still drawn on every frame (2026-12-03:
+     the reader, the lightbox and the studio console were three window-sized blurred layers
+     under every scroll). The delay must match each overlay's own fade, or closing would cut it. */
+  for (const [name, fade] of [['reader', '0.32s'], ['lb-overlay', '0.3s'], ['dash', '0.4s']]) {
+    assert.match(style, new RegExp(`\\.${name} \\{[^}]*transition: opacity ${fade.replace('.', '\\.')} var\\(--ease\\)`), `${name} fades ${fade}`);
+    const short = fade.replace(/^0/, '');
+    assert.ok(experience.includes(`html body .${name}:not(.is-open) { visibility: hidden; transition: opacity ${short} var(--ease), visibility 0s linear ${short}; }`), name);
+  }
+  assert.ok(experience.includes('html body :is(.chat-backdrop, .latest-backdrop):not(.is-open) { visibility: hidden; transition: opacity .32s var(--ease), visibility 0s linear .32s; }'));
+  assert.match(style, /\.latest-backdrop \{[^}]*transition: opacity 0\.32s var\(--ease\)/);
+  assert.match(style, /\.chat-backdrop \{[^}]*transition: opacity 0\.32s var\(--ease\)/);
+});

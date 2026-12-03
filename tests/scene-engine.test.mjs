@@ -519,6 +519,80 @@ test('a hidden room resets each scene once, stays quiet, and is drawn again when
   assert.equal(page.byId.hero.classList.contains('is-scene-active'), true);
 });
 
+test('papers three or more below the one being read are not painted; going up paints ahead; a wavering scroll flips nothing', () => {
+  const { page } = boundDeck();
+  const deep = () => page.sheets.filter((sheet) => sheet.classList.contains('is-paper-deep')).map((sheet) => sheet.id);
+  assert.deepEqual(deep(), [], 'nothing is hidden at the top of the page');
+  page.scroll(3020);
+  page.flush();
+  assert.deepEqual(deep(), [], 'the two papers below the one in view keep their surface');
+  page.scroll(3830);
+  page.flush();
+  assert.deepEqual(deep(), ['hero'], 'three below: hidden');
+  page.scroll(6400);
+  page.flush();
+  assert.deepEqual(deep(), ['hero', 'alpha'], 'a jump down marks every paper it passed');
+  assert.equal(page.byId.beta.classList.contains('is-paper-gone'), true, 'the paper directly below is covered, not hidden');
+  const writes = page.sheetWrites();
+  for (let index = 0; index < 5; index += 1) {
+    page.scroll(6400);
+    page.flush();
+  }
+  assert.equal(page.sheetWrites(), writes, 'a frame that reaches no new paper writes no mark');
+  page.scroll(6500);
+  page.flush();
+  assert.deepEqual(deep(), ['hero', 'alpha']);
+  page.scroll(6480);
+  page.flush();
+  assert.deepEqual(deep(), ['hero'], 'the first frame back up paints the paper the page is heading for');
+  const turned = page.sheetWrites();
+  for (const y of [6500, 6480, 6500, 6470, 6500]) {
+    page.scroll(y);
+    page.flush();
+  }
+  assert.equal(page.sheetWrites(), turned, 'a scroll that wavers on one paper flips no mark');
+  assert.deepEqual(deep(), ['hero'], 'hiding waits for the next paper reached going down');
+  page.clock.now += 400;
+  page.scroll(6500);
+  page.flush();
+  assert.deepEqual(deep(), ['hero', 'alpha'], '... or for the page to rest: a flight up leaves no extra paper painted');
+  page.scroll(3800);
+  page.flush();
+  assert.deepEqual(deep(), [], 'a flight up paints every paper it will meet');
+  page.scroll(3830);
+  page.flush();
+  assert.deepEqual(deep(), ['hero'], 'the next paper reached going down hides again');
+  page.scroll(0);
+  page.flush();
+  assert.deepEqual(deep(), []);
+  page.scroll(6400);
+  page.flush();
+  assert.deepEqual(deep(), ['hero', 'alpha']);
+  page.room.classList.add('is-hidden');
+  page.scroll(6400);
+  page.flush();
+  assert.deepEqual(deep(), [], 'a hidden room drops its marks with its other visuals');
+});
+
+test('the stylesheet hides a deep paper and everything in it, above every other visibility rule', async () => {
+  const css = await readFile(new URL('../preview_site/css/experience.css', import.meta.url), 'utf8');
+  const start = css.indexOf('@layer bq-deck-deep {');
+  assert.ok(start >= 0, 'the rule lives in its own cascade layer, so its !important wins whatever the ids');
+  const block = css.slice(start, css.indexOf('\n}\n', start));
+  for (const target of ['', '::before', '::after', ' *', ' *::before', ' *::after']) {
+    assert.ok(block.includes(`.paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring)${target}`), `covers "${target || 'the paper'}"`);
+  }
+  assert.match(block, /visibility:\s*hidden\s*!important/);
+  /* any layer beats every unlayered !important; the other layers (bq-flat, bq-whole-words) must
+     never declare visibility, or their order against this one would start to matter */
+  for (const file of ['css/experience.css', 'css/polish.css', 'index.html']) {
+    const text = await readFile(new URL(`../preview_site/${file}`, import.meta.url), 'utf8');
+    for (const other of text.matchAll(/@layer\s+(bq-flat|bq-whole-words)\s*\{([\s\S]*?)\n\}/g)) {
+      assert.doesNotMatch(other[2], /visibility\s*:/, `${file}: @layer ${other[1]} leaves visibility alone`);
+    }
+  }
+});
+
 test('nothing renders during the opening; once it lifts the room chunk loads and every card is drawn', async () => {
   const page = fixture({ splashing: true });
   page.flush();

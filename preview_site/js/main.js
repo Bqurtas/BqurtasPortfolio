@@ -3949,6 +3949,54 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
        which is why the portfolio scroll felt heavy there. */
     let coverCache = new WeakMap();
 
+    /* Papers three or more below the one being read are not painted at all (.is-paper-deep).
+       A covered paper keeps its surface, and the actors a scene switched on by hand, so a long
+       deck stacked a dozen card-sized layers under the card in view. On a 2x or 3x screen that
+       outgrows the tile memory a browser gives one page: from the middle of the deck parts of
+       cards were drawn late, in strips, or a state behind. The two papers below the one in
+       view stay painted as before: they are the surfaces a rising or a leaving card moves
+       over, and a paper is back on its surface two full cards of scrolling before it can show.
+       The browser moves the pinned cards ahead of this frame, so on the way up the papers the
+       page will reach within DEEP_LEAD frames at its present pace are painted ahead as well,
+       DEEP_AHEAD at most: a flight to the top never meets the bare bed. Painting again is
+       immediate; hiding again waits for the next paper reached going down, or for the page to
+       rest DEEP_REST ms (left painted after a flight up, they filled the memory again), so a
+       scroll that wavers flips nothing. A mark never changes per frame. */
+    const DEEP_KEEP = 2;
+    const DEEP_LEAD = 24;
+    const DEEP_AHEAD = 2;
+    const DEEP_REST = 300;
+    let deepBelow = 0;
+    let deepReached = 0;
+    let deepY = null;
+    let deepMoved = 0;
+    let deepTimer = 0;
+    const markDeep = (reached, metrics, pin, y) => {
+      const now = performance.now();
+      const rise = deepY === null ? 0 : Math.max(0, deepY - y);
+      if (y !== deepY) deepMoved = now;
+      deepY = y;
+      let ahead = reached;
+      if (rise > 1) {
+        const lead = rise * DEEP_LEAD;
+        const floor = Math.max(0, reached - DEEP_AHEAD);
+        while (ahead > floor && metrics[ahead].naturalTop + lead > pin + 1) ahead -= 1;
+      }
+      const below = Math.max(0, ahead - DEEP_KEEP);
+      const newer = reached > deepReached;
+      deepReached = reached;
+      if (below === deepBelow) return;
+      if (below > deepBelow && !newer && now - deepMoved < DEEP_REST) {
+        clearTimeout(deepTimer);
+        deepTimer = setTimeout(queue, DEEP_REST + 20);
+        return;
+      }
+      const from = Math.min(below, deepBelow);
+      const to = Math.max(below, deepBelow);
+      for (let i = from; i < to; i += 1) sheets[i]?.classList?.toggle?.('is-paper-deep', i < below);
+      deepBelow = below;
+    };
+
     /* Every room runs its own stack, so the three that are hidden at any moment
        were each landing here on every scroll frame and re-zeroing all of their
        sheets — 63 style writes per hidden room, per frame, to set values that
@@ -3967,9 +4015,13 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         sheet.style.setProperty('--bq-fade', '0');
         sheet.style.setProperty('--bq-veil', '0');
         sheet.style.setProperty('--bq-push-y', '0px');
-        sheet.classList.remove('is-paper-gone');
+        sheet.classList.remove('is-paper-gone', 'is-paper-deep');
         sheet.inert = false;
       });
+      deepBelow = 0;
+      deepReached = 0;
+      deepY = null;
+      clearTimeout(deepTimer);
       /* Scenes drop their inline state with the room. */
       sceneCards.forEach((card) => card.reset());
     };
@@ -4068,6 +4120,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       for (let i = 0; i < sheets.length - 1; i += 1) {
         applyCoverage(sheets[i], Math.max(pin, metrics[i + 1].naturalTop), sheets[i + 1].parentElement === root);
       }
+      markDeep(reached, metrics, pin, window.scrollY);
 
       if (terminalSheet) {
         /* The shared footer is outside secondary room roots, but it is still

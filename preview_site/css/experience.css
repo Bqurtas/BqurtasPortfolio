@@ -2199,6 +2199,34 @@ html body #portfolio#portfolio.paper-stack > .paper-sheet.is-paper-gone > .paper
   visibility: hidden !important;
 }
 
+/* A closed overlay is not painted once its fade-out has run. At opacity 0 an element with a
+   backdrop blur is still drawn by the browser on every frame: the reader, the lightbox and the
+   studio console were each a window-sized blurred layer under every scroll, and on phones the
+   chat's and the Latest panel's backdrops two more. Opening shows them at once, so their
+   fade-in is unchanged; closing keeps them for the length of their fade. */
+html body .reader:not(.is-open) { visibility: hidden; transition: opacity .32s var(--ease), visibility 0s linear .32s; }
+html body .lb-overlay:not(.is-open) { visibility: hidden; transition: opacity .3s var(--ease), visibility 0s linear .3s; }
+html body .dash:not(.is-open) { visibility: hidden; transition: opacity .4s var(--ease), visibility 0s linear .4s; }
+html body :is(.chat-backdrop, .latest-backdrop):not(.is-open) { visibility: hidden; transition: opacity .32s var(--ease), visibility 0s linear .32s; }
+
+/* A paper three or more below the one being read is not painted at all (main.js markDeep).
+   Every covered paper kept its surface, its veil and the actors a scene had switched on by
+   hand, so a long deck stacked a dozen card-sized layers under the card in view. On a 2x or
+   3x screen that is more tile memory than a browser gives one page: from the middle of the
+   deck parts of cards were drawn late, in strips, or a state behind. The two papers below
+   the one in view keep their surface, as above. In a layer, so it wins over every
+   "visible !important" of the cascade whatever its ids, and over a scene's inline value. */
+@layer bq-deck-deep {
+  .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring),
+  .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring)::before,
+  .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring)::after,
+  .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring) *,
+  .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring) *::before,
+  .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring) *::after {
+    visibility: hidden !important;
+  }
+}
+
 html body #design#design.paper-stack > .paper-sheet.has-paper-natural-overflow:not(.work) > .paper-scroll.is-window-driven,
 html body #design#design.paper-stack > .paper-sheet.has-paper-natural-overflow:not(.work) > .paper-scroll.is-window-driven > .sheet-mid,
 html body .room.room.paper-stack:not(#design) > .section.paper-sheet.has-paper-natural-overflow > .paper-scroll.is-window-driven,
