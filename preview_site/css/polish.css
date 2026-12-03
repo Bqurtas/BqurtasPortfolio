@@ -8401,3 +8401,10 @@ html body #design#design#design#design#design#design #sites#sites .site-bar-end 
 html body #bio#bio#bio#bio#bio .paper-sheet:not(.is-deck-near) .index-layout--honors .index-row {
   opacity: 1;
 }
+
+/* Tools & Software card — larger, balanced type on phone and computer. */
+html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .bio-block-title { font-size: clamp(30px, 1vw + 22px, 36px) !important; line-height: 1.15 !important; }
+html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .bio-block-lede { font-size: clamp(15px, .35vw + 13px, 18px) !important; line-height: 1.55 !important; }
+html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tools-cat { font-size: clamp(12px, .2vw + 11px, 13.5px) !important; }
+html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tool-name { font-size: clamp(13px, .2vw + 12px, 14.5px) !important; }
+html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tools-typing { font-size: clamp(13.5px, .2vw + 12.5px, 15px) !important; line-height: 1.6 !important; }
