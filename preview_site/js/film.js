@@ -1665,11 +1665,11 @@
     stamp.textContent = '02';
     comp('blog').append(page, stamp);
 
-    /* 3 · The Designer — his sketch (assets/hero-sketch.webp, the portrait the home cards show)
-       in a circle, and the years. The hero no longer has #heroPortrait, so the circle was empty. */
+    /* 3 · The Designer — his hand-drawn sketch (the black line drawing in assets/portraits/; the
+       512px copy is plenty for the 128px circle) in a circle, and the years. The hero no longer
+       has #heroPortrait, so copying it left the circle empty. */
     const face = el('div', 'film-mc-face');
-    const sketch = doc.querySelector('img[src*="hero-sketch.webp"]');
-    face.append(pic(sketch ? sketch.src : '/assets/hero-sketch.webp'));
+    face.append(pic('/assets/portraits/5975b2ea9c58c7a294f8e82f0c620799b8625c2c481eaefa8c9139ddc474492a.webp'));
     const years = el('span', 'film-mc-pill mono');
     years.textContent = `2014 — ${new Date().getFullYear()}`;
     comp('bio').append(face, years);

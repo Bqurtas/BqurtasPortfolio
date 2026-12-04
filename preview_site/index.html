@@ -22,7 +22,7 @@
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=6650d0580a06" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
-  <link rel="preload" as="script" href="js/film.min.js?v=72bd484591a7" />
+  <link rel="preload" as="script" href="js/film.min.js?v=83039d6c2f96" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
   <link rel="preload" as="script" href="js/motion.f6f3456d449c.min.js?v=f6f3456d449c" />
@@ -1010,7 +1010,7 @@
   <link rel="stylesheet" href="css/polish.min.css?v=7c9f08ed0c8f">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=695222674706">
+  <link rel="stylesheet" href="css/film.min.css?v=20cbbe34650f">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
   <link rel="stylesheet" href="css/scenes.min.css?v=abe50579039d">
@@ -3642,7 +3642,7 @@
   <script defer src="js/main.v420.min.js?v=ac5a78fe222f"></script>
   <script defer src="js/gallery.v420.min.js?v=6650d0580a06"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=72bd484591a7"></script>
+  <script defer src="js/film.min.js?v=83039d6c2f96"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3832,7 +3832,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=a60e0676dc12', { updateViaCache: 'none' })
+            .register('/sw.js?v=f8cb66a6f513', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

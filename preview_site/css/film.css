@@ -2661,8 +2661,9 @@ html body .film-menu-stage .film-mc-stamp { font-family: 'Fraunces', serif !impo
 .film-menu-stage.is-on[data-room="blog"] .film-mc-page { transform: rotate(-5deg); }
 .film-menu-stage.is-on[data-room="blog"] .film-mc-stamp { transform: none; transition-delay: .2s; }
 
-/* 3 · The Designer — his sketch in a circle that grows from its centre, and the years.
-   The sketch is a colour drawing, so it is shown as it is in dark mode too (no invert). */
+/* 3 · The Designer — his line drawing in a circle that grows from its centre, and the years.
+   The drawing is set small and whole inside the circle, with the sheet's white around it
+   (owner, 2026-12-04: not filling the circle); its background is transparent. */
 .film-mc-face {
   left: 18px;
   top: 8px;
@@ -2673,7 +2674,8 @@ html body .film-menu-stage .film-mc-stamp { font-family: 'Fraunces', serif !impo
   background: var(--mc-shape);
   transform: scale(.5);
 }
-.film-mc-face > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; }
+.film-mc-face > img { display: block; width: 100%; height: 100%; box-sizing: border-box; padding: 15%; object-fit: contain; }
+:root[data-theme="dark"] .film-mc-face > img { filter: grayscale(1) invert(1); }
 .film-mc-pill {
   right: 6px;
   bottom: 12px;
