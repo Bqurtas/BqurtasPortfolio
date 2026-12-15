@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { IMAGE_FILE_PREFIXES, withStableImageIndices } from '../functions/_gallery-update.js';
@@ -9,6 +9,17 @@ export { IMAGE_FILE_PREFIXES } from '../functions/_gallery-update.js';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const defaultManifest = path.join(projectRoot, 'preview_site/assets/gallery-manifest.json');
+
+/* Flex6.webp is a fully transparent 800x400 canvas (1,150 bytes): in the gallery it was an
+   empty tile, with an empty work page and an empty Google Images entry. It stays in its
+   folder but out of the gallery, and comes back by itself (under a new work number) once a
+   real picture, larger than the limit here, replaces it. */
+const EMPTY_CANVASES = new Map([['Flex/Flex6.webp', 2048]]);
+async function isEmptyCanvas(root, name) {
+  const limit = EMPTY_CANVASES.get(name);
+  if (!limit) return false;
+  try { return (await stat(path.join(root, name))).size < limit; } catch { return false; }
+}
 
 /* Only Studio's gallery destinations are discoverable. Keep the authored
    order of existing works: the number in a filename is not its public URL
@@ -22,7 +33,10 @@ export async function discoverGalleryImages(manifest, root = projectRoot) {
   for (const [folder, prefix] of Object.entries(IMAGE_FILE_PREFIXES)) {
     // A missing collection directory is a broken checkout, not permission to
     // silently remove that entire collection from a production deployment.
-    const entries = await readdir(path.join(root, folder), { withFileTypes: true });
+    const entries = [];
+    for (const entry of await readdir(path.join(root, folder), { withFileTypes: true })) {
+      if (!(await isEmptyCanvas(root, `${folder}/${entry.name}`))) entries.push(entry);
+    }
     entries.filter(entry => entry.isFile() && /^[^/\\]+\.webp$/i.test(entry.name))
       .forEach(entry => available.add(`${folder}/${entry.name}`));
     const pattern = new RegExp(`^${prefix}[1-9][0-9]*\\.webp$`);
