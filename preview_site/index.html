@@ -12,7 +12,7 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=c2b7666a36f3" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
   <link rel="preload" as="style" href="css/experience.min.css?v=e275c116b2cc" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=7c9f08ed0c8f" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=a30cf2ef7b8a" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
@@ -1007,7 +1007,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
   <link rel="stylesheet" href="css/experience.min.css?v=e275c116b2cc">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=7c9f08ed0c8f">
+  <link rel="stylesheet" href="css/polish.min.css?v=a30cf2ef7b8a">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=20cbbe34650f">
@@ -1328,7 +1328,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=959a1de478fb">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=ed8b0c36ab9a">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -3832,7 +3832,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=f8cb66a6f513', { updateViaCache: 'none' })
+            .register('/sw.js?v=e19edcd3e529', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

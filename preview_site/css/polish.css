@@ -3885,21 +3885,22 @@ html:root { --bq-dock-inset: calc(var(--bq-deck-gutter, 14px) + 34px); }
   html:root { --bq-dock-bottom: max(28px, calc(env(safe-area-inset-bottom, 0px) + 18px)); }
   html:not([dir="rtl"]) body,
   html[dir="rtl"] body { --bq-dock-lift: var(--bq-dock-bottom); }
-  /* The browser animates its toolbar while the dock also changes size.
-     Keep those motions independent: a short translation follows viewport
-     updates in either direction without restarting the scale transition.
-     The stable svh anchor avoids a second native bottom-position jump. */
+  /* The bar stands on the screen's own lower edge, like the chat, the Latest
+     panel, the cookie card and the go-up button. When the browser's toolbar
+     slides away during a scroll the screen grows, and the bar goes down with
+     it on the browser's own clock. Anchored to the small viewport it stayed
+     up instead, so the chat (anchored to the edge) slid under it (owner,
+     2026-12-16). It never sinks below the paper's painted foot (100lvh). */
   html body .mobilebar.mobilebar,
   html[dir="rtl"] body .mobilebar.mobilebar,
   html body.nav-compact:not(.menu-open) .mobilebar.mobilebar,
   html[dir="rtl"] body.nav-compact:not(.menu-open) .mobilebar.mobilebar {
-    top: 100svh !important;
-    bottom: auto !important;
-    --bq-dock-offset-y: calc(max(100svh, var(--bq-frame-height, 100dvh)) - 100svh - var(--bq-dock-bottom) - 100%);
-    translate: -50% var(--bq-dock-offset-y) !important;
+    top: auto !important;
+    bottom: max(var(--bq-dock-bottom), calc(100% - 100lvh + var(--bq-dock-bottom))) !important;
+    translate: -50% 0 !important;
     transform: scale(calc(max(.82, var(--bq-viewport-scale, 1) * var(--bq-dock-shrink, 1)) * var(--bq-dock-grow, 1))) !important;
-    transition: translate .09s cubic-bezier(.22, 1, .36, 1), transform .32s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, visibility .2s ease !important;
-    will-change: translate, transform;
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1), opacity .2s ease, visibility .2s ease !important;
+    will-change: transform;
   }
 }
 html body #chat#chat,
@@ -4457,9 +4458,62 @@ html[dir='rtl'] body #design#design#design .hero-editorial .hero-kicker { letter
   /* iOS can paint scrolling content underneath translucent browser chrome
      without the fixed lower-rim overlay. Clip the incoming surface itself to
      the shared paper frame, so it never appears as a detached card below it. */
+  /* The clip ends at the paper's painted foot: the small viewport plus the reach
+     the toolbar can open (below), so the gallery's own extension shows too. */
   html body #portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.bq-entry-clipped {
-    clip-path: inset(0 0 var(--work-entry-clip, 100%) round var(--bq-deck-radius, 22px)) !important;
-    -webkit-clip-path: inset(0 0 var(--work-entry-clip, 100%) round var(--bq-deck-radius, 22px)) !important;
+    clip-path: inset(0 0 calc(var(--work-entry-clip, 200%) - var(--bq-paper-reach, 0px)) round var(--bq-deck-radius, 22px)) !important;
+    -webkit-clip-path: inset(0 0 calc(var(--work-entry-clip, 200%) - var(--bq-paper-reach, 0px)) round var(--bq-deck-radius, 22px)) !important;
+  }
+}
+
+/* ============================================================================
+   PHONE TOOLBAR: the paper reaches the screen's foot (owner, 2026-12-16).
+   A phone browser's toolbar slides away as the page scrolls, and the screen
+   grows by the gap between the large and the small viewport. The cards stay
+   laid out for the small viewport, so nothing inside them moves or re-wraps
+   mid-scroll; each paper is only PAINTED that much further down, a flat
+   extension in its own foot colour (--bq-paper-reach). The frame, the menu
+   bar, the chat and every panel follow the visible screen. With the toolbar
+   shown the extension lies under the frame's rim and the cover below it;
+   with the toolbar away the frame opens onto it, so the card fills the
+   screen and the next card still rises through the rim. Nothing here runs
+   per frame: lvh and svh change only with the window.
+   ========================================================================== */
+@media (max-width: 820px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
+  html:root { --bq-paper-reach: max(0px, calc(100lvh - 100svh)); }
+  /* The frame follows the screen, never past the painted paper. */
+  html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge {
+    height: calc(var(--bq-stack-sheet-h) + var(--bq-paper-reach, 0px) - 2px) !important;
+    max-height: calc(100% - var(--bq-stack-top, 10px) - var(--bq-deck-gutter, 10px) - 2px) !important;
+  }
+  /* The paper's lower corners are square here: the frame's rim rounds them while the
+     toolbar shows, and with the toolbar away the paper runs straight on into its
+     extension, with no notch or seam where the two meet. The paper's hairline at its
+     foot takes the foot's own tone for the same reason. */
+  html body :is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack > .paper-sheet:not(.work, .footer, .paper-sheet--footer),
+  html body :is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack > .paper-sheet:not(.work, .footer, .paper-sheet--footer) > .paper-scroll {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+  }
+  html body :is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio):is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack > .paper-sheet:not(.work, .footer, .paper-sheet--footer) > .paper-scroll {
+    border-bottom-color: var(--bq-paper-foot, var(--bq-paper-sheet, #f3f3f3)) !important;
+  }
+  /* A room's hero ends in its ink field and Let's talk in its ink, so their feet keep
+     that tone; Let's talk is paper at its foot only while its ink has not yet come in
+     (ink-talk.js marks that moment). The footer is not paper: it gets no extension. */
+  :root[data-film] body :is(#blog, #bio, #contact, #behance, #portfolio).paper-stack > .room-hero.paper-sheet { --bq-paper-foot: var(--film-field); }
+  html body #design.paper-stack > #talk.paper-sheet { --bq-paper-foot: var(--ink); }
+  html body #design.paper-stack > #talk.paper-sheet.it-foot-paper { --bq-paper-foot: var(--bq-paper-sheet, #f3f3f3); }
+}
+@layer bq-flat {
+  @media (max-width: 820px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
+    html body :is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack > .paper-sheet:not(.work, .footer, .paper-sheet--footer),
+    html body #portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
+      box-shadow: 0 var(--bq-paper-reach, 0px) 0 0 var(--bq-paper-foot, var(--bq-paper-sheet, #f3f3f3)) !important;
+    }
+    html body #portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:focus-visible {
+      box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bq-signal, #101010) 72%, transparent), 0 var(--bq-paper-reach, 0px) 0 0 var(--bq-paper-sheet, #f3f3f3) !important;
+    }
   }
 }
 

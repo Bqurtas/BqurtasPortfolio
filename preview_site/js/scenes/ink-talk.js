@@ -719,6 +719,16 @@
       if (on === liveClass) return;
       liveClass = on;
       layer.classList.toggle('is-live', on);
+      if (!on) setFootPaper(false);
+    };
+    /* While no ink has reached the card's foot, the foot is paper: the card's painted
+       extension under a phone's retracting toolbar (polish.css) takes that tone. Flips
+       at most twice a pass, never per frame. */
+    let footPaper = false;
+    const setFootPaper = (on) => {
+      if (on === footPaper) return;
+      footPaper = on;
+      sheet.classList.toggle('it-foot-paper', on);
     };
 
     const draw = (p) => {
@@ -868,6 +878,7 @@
       if (p <= 0.0005 && !liveInk) {
         lastP = p;
         blank();
+        setFootPaper(true);
         return false;
       }
       if (!renderer && p >= 1 && !liveInk && view.H * (1 - (Number(s.exit) || 0)) <= rest) {
@@ -877,6 +888,7 @@
       }
       if (p === lastP && !live.busy && !wasBusy && drawn) return false;
       simTo(p);
+      setFootPaper(sim.level >= view.H - 1);
       /* the surface calms toward its resting line: level, at the cut */
       const calm = smooth(CALM, 1, p);
       detLevel = sim.level + (sim.goal - sim.level) * calm;
