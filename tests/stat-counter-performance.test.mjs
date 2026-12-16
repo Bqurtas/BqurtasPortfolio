@@ -10,7 +10,7 @@ function section(from, to) {
   return main.slice(start, end);
 }
 const counterSource = section('  const statDigits = ', '  /* ---------- REVEAL on scroll');
-const observationSource = section("    const resizeObserver = typeof ResizeObserver === 'function'", '\n    document.fonts?.ready?.then(queueMeasure');
+const observationSource = section("    const resizeObserver = typeof ResizeObserver === 'function'", '\n    whenFontsReady(queueMeasure');
 
 function fixture() {
   const queued = [], mutations = [], sizeObservers = [];

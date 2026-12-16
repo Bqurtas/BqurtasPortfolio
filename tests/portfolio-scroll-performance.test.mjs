@@ -107,6 +107,45 @@ for (const room of ['design', 'portfolio', 'bio', 'blog', 'contact']) test(`${ro
   assert.equal(styleReads, 1, 'style is read only when the deck is measured');
 });
 
+test('behind the stylesheet gate the go-up control reads no layout until a frame asks', () => {
+  const animation = frames();
+  const pin = 16, height = 800;
+  const outerSheets = [0, 1000, 3000, 4500].map(start => ({
+    top: `${pin}px`,
+    scroller: { top: 'auto', dataset: { paperStart: String(start) } },
+    querySelector() { return this.scroller; }
+  }));
+  let reads = 0;
+  const ring = { style: style() };
+  const button = { ...eventTarget(), classList: classList() };
+  const root = {
+    classList: classList(['bq-css-pending']),
+    get scrollHeight() { reads++; return 6000; },
+    get clientHeight() { reads++; return height; }
+  };
+  const document = {
+    ...eventTarget(), documentElement: root, body: { dataset: { room: 'bio' } },
+    getElementById: id => ({ toTop: button, toTopProg: ring, bio: { querySelectorAll: () => outerSheets } })[id],
+    querySelector: () => null
+  };
+  const window = {
+    ...eventTarget(), innerHeight: height, __bqTopClickBound: true,
+    get scrollY() { reads++; return 650; },
+    matchMedia: () => ({ matches: false })
+  };
+  vm.runInNewContext(moduleSource('globalGoUp'), {
+    window, document, requestAnimationFrame: callback => animation.request(callback),
+    getComputedStyle: element => { reads++; return { top: element.top }; }
+  });
+  assert.equal(reads, 0, 'the hidden page is not laid out while the control starts');
+  document.fire('bq:route');
+  assert.equal(reads, 0, 'the start-up room is read in its frame, not in its event');
+  animation.flush();
+  const expected = (434 / 783) / 4;
+  const actual = 1 - Number(ring.style.strokeDashoffset) / (2 * Math.PI * 20);
+  assert.ok(Math.abs(actual - expected) < 1e-10, `expected ${expected}, received ${actual}`);
+});
+
 function workFixture({ scale = 1, viewportGate = false, lastCard = false } = {}) {
   const animation = frames();
   const scrollCalls = [];

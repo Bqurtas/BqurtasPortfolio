@@ -171,7 +171,7 @@ test('a growing work track refreshes following paper anchors even when its viewp
   });
   const work = sheets[1], following = sheets[2];
   const offsets = section('      const rootStyle = getComputedStyle(root);', '\n      hasMeasured = true;');
-  const registration = section("    const resizeObserver = typeof ResizeObserver === 'function'", '\n    document.fonts?.ready?.then(queueMeasure');
+  const registration = section("    const resizeObserver = typeof ResizeObserver === 'function'", '\n    whenFontsReady(queueMeasure');
   const context = {
     root, sheets, pin: 16, window: { scrollY: 0 }, ResizeObserver: Observer, serviceSequences: new WeakMap(),
     readingTracks: new WeakMap(),

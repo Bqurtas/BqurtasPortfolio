@@ -141,6 +141,21 @@ test('loading more portfolio content updates the dock scroll bounds without chan
   assert.equal(page.body.classList.contains('nav-compact'), true, 'the new document end also ignores rubber band');
 });
 
+test('the dock reads no layout while the page starts or a room changes, only in a frame', () => {
+  const page = fixture(false);
+  let reads = 0, height = page.root.scrollHeight, y = 0;
+  Object.defineProperty(page.root, 'scrollHeight', { get() { reads++; return height; }, configurable: true });
+  Object.defineProperty(page.window, 'scrollY', { get() { reads++; return y; }, set(value) { y = value; }, configurable: true });
+  page.run('dockScrollState', '  ');
+  assert.equal(reads, 0, 'start-up must not lay the hidden page out');
+  page.document.fire('bq:route');
+  assert.equal(reads, 0, 'the start-up room is read in its frame, not in its event');
+  page.flush();
+  assert.ok(reads > 0, 'the frame reads the document end and the position');
+  page.scroll(100);
+  assert.equal(page.body.classList.contains('nav-compact'), true, 'the first scroll still counts from the top');
+});
+
 test('go-up stays available across threshold corrections and refreshes after menu/foreground restoration', () => {
   const page = fixture();
   page.run('globalGoUp');

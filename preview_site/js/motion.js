@@ -276,7 +276,10 @@
           if (previewNote) previewNote.textContent = translated(link.dataset.i18nMenuNote, link.dataset.menuNote || '');
           if (figure) figure.dataset.room = room;
           menu.dataset.previewRoom = room;
-          placeRail(link);
+          /* The rail is measured on the open menu only. Measured on the closed menu at
+             start-up, it laid the whole hidden page out on the spot: the largest forced
+             layout of a desktop visit. The observer below places it once the menu is ready. */
+          if (menu.classList.contains('is-ready')) placeRail(link);
           roomLinks.forEach(function (el) { el.classList.toggle('is-preview', el === link); });
           if (coverImg) {
             var next = coverFor(link);

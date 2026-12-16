@@ -1045,13 +1045,32 @@ document.addEventListener('DOMContentLoaded', () => {
      the browser's rubber-band bounce at either end of a swipe. */
   (function dockScrollState() {
     let lastY = 0, travel = 0, frame = 0, maxY = 0;
+    /* The document's end and the scroll position are read in a frame, or in the observer
+       below after the browser's own layout. They are never read while the page starts or
+       in the middle of a room change: read there, between the start-up scripts and the
+       router's writes, they laid the whole hidden page out on the spot, again each time.
+       `bounded` stays false until the end has been read. `fresh` asks the next frame for a
+       refresh (a room, the menu, a page shown again), which still starts a fresh direction
+       measurement. */
+    let bounded = false, fresh = false;
     /* the scroll event's own position: read in the frame callback instead, after a card's
        scene had written (the figures' drums, the sign-off's year), it laid the page out again
        in every frame of that card */
     let eventY = null;
     const position = () => Math.min(maxY, Math.max(0, window.scrollY || 0));
+    const refreshBounds = () => {
+      bounded = true;
+      maxY = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      lastY = Math.min(maxY, Math.max(0, lastY));
+    };
     const update = () => {
       frame = 0;
+      if (fresh) {
+        fresh = false;
+        refreshBounds();
+        lastY = position();
+        travel = 0;
+      } else if (!bounded) refreshBounds();
       const read = eventY;
       eventY = null;
       const y = read !== null ? Math.min(maxY, Math.max(0, read)) : position(), delta = y - lastY;
@@ -1069,15 +1088,9 @@ document.addEventListener('DOMContentLoaded', () => {
         travel = 0;
       }
     };
-    const refreshBounds = () => {
-      maxY = Math.max(0, document.documentElement.scrollHeight - document.documentElement.clientHeight);
-      lastY = Math.min(maxY, Math.max(0, lastY));
-    };
     const refresh = () => {
-      refreshBounds();
-      lastY = position();
-      travel = 0;
-      update();
+      fresh = true;
+      if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener('scroll', () => {
       eventY = window.scrollY || 0;
@@ -1094,7 +1107,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Image/font-driven paper measurements can extend the document after the
     // initial layout. Cache that new end outside the scroll handler.
     if (typeof ResizeObserver === 'function') new ResizeObserver(refreshBounds).observe(document.body);
-    refresh();
   })();
 
   /* ---------- MOBILE BOTTOM-BAR POPUPS (language · socials) ----------
@@ -2912,6 +2924,30 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     } catch (_) { /* no navigation timing: measure as before */ }
     return false;
   };
+  /* document.fonts.ready, asked for only while it is pending. Once every font has loaded,
+     asking for the promise makes Chromium restyle and lay out the whole page on the spot
+     (motion.js has the same note). Every deck asked for it while the core bundle ran,
+     before DOMContentLoaded, when nothing had started loading yet: a full layout of the
+     hidden page in the middle of the start-up scripts. The shell fonts start loading at
+     DOMContentLoaded, so it is asked for then; with nothing loading by then there is
+     nothing to wait for. */
+  const whenFontsReady = (callback) => {
+    const fonts = document.fonts;
+    if (!fonts || !('ready' in fonts)) return;
+    let starting = false;
+    try {
+      const entry = fonts.status === 'loaded' && document.readyState === 'interactive'
+        ? performance.getEntriesByType('navigation')[0] : null;
+      starting = Boolean(entry) && !(entry.domContentLoadedEventStart > 0);
+    } catch (_) { starting = false; }
+    if (!starting) {
+      fonts.ready.then(callback, () => {});
+      return;
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      if (fonts.status === 'loading') fonts.ready.then(callback, () => {});
+    }, { once: true });
+  };
   const signalPaperShellReady = (measuredRevision) => {
     const html = document.documentElement;
     if (html.dataset.bqShellReady === '1') return;
@@ -4040,7 +4076,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const pin = readPin();
       const motionOff = reduced.matches;
 
-      /* Gather reading positions before writing any scroll offsets or meters. */
+      /* Gather reading positions before writing any scroll offsets or meters. The scroll
+         position is read once for the frame, before anything is written: read again for the
+         deep marks after the coverage writes below, it restyled and laid the page out a
+         second time in the frame. */
+      const y = window.scrollY;
       const reading = sheets.map((sheet) => {
         const scroller = sheet.querySelector(':scope > .paper-scroll');
         const sheetStart = Number(scroller?.dataset.paperStart);
@@ -4050,9 +4090,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         if (scroller.classList?.contains?.('is-scene-driven')) return null;
         const sequence = serviceSequences.get(sheet);
         const position = sequence
-          ? serviceSequencePosition(window.scrollY - sheetStart, sequence.step, sequence.panels.length, sequence.overflow)
+          ? serviceSequencePosition(y - sheetStart, sequence.step, sequence.panels.length, sequence.overflow)
           : null;
-        const innerY = position ? position.inner : Math.min(overflow, Math.max(0, window.scrollY - sheetStart));
+        const innerY = position ? position.inner : Math.min(overflow, Math.max(0, y - sheetStart));
         return { sheet, scroller, overflow: sequence ? sequence.overflow : overflow,
           sequence, position, innerY, scrollTop: scroller.scrollTop };
       }).filter(Boolean);
@@ -4063,7 +4103,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         const sheetStart = Number(scroller?.dataset.paperStart);
         return {
           naturalTop: Number.isFinite(sheetStart)
-            ? sheetStart + pin - window.scrollY
+            ? sheetStart + pin - y
             : sheet.getBoundingClientRect().top,
         };
       });
@@ -4077,7 +4117,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       /* Scene cards take their time from the anchors read above: no layout
          read, and a renderer runs only when its card's state changed. */
       if (sceneCards.length && driveScenes(sceneCards, {
-        y: window.scrollY, pin, vh, metrics, terminalTop, lastExited, terminal: Boolean(terminalSheet),
+        y, pin, vh, metrics, terminalTop, lastExited, terminal: Boolean(terminalSheet),
       })) queue();
 
       /* Every long paper follows one native document scroll. All geometry
@@ -4120,7 +4160,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       for (let i = 0; i < sheets.length - 1; i += 1) {
         applyCoverage(sheets[i], Math.max(pin, metrics[i + 1].naturalTop), sheets[i + 1].parentElement === root);
       }
-      markDeep(reached, metrics, pin, window.scrollY);
+      markDeep(reached, metrics, pin, y);
 
       if (terminalSheet) {
         /* The shared footer is outside secondary room roots, but it is still
@@ -4602,7 +4642,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         mutationObserver?.observe(scroller, { childList: true, subtree: true });
       }
     });
-    document.fonts?.ready?.then(queueMeasure, () => {});
+    whenFontsReady(queueMeasure);
     queueMeasure();
   };
 
@@ -5355,7 +5395,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          that is one full remeasure — and possibly a scrollTo — per image. */
       try { new ResizeObserver(queueRemeasure).observe(reel); } catch (e) {}
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueRemeasure, () => {});
+    if (document.fonts) whenFontsReady(queueRemeasure);
     remeasure();
   })();
 
@@ -5729,7 +5769,12 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
   document.addEventListener('visibilitychange', () => { if (!document.hidden) queue(); });
   document.addEventListener('click', () => setTimeout(queue, 80), { passive: true });
   window.__bqFooterScene = queue;
-  render();
+  /* Behind the stylesheet gate nothing is drawn: the footer's place is read in the frame
+     after the reveal, not in the middle of the start-up scripts, where it laid the hidden
+     page out on the spot. */
+  if (document.documentElement.classList?.contains?.('bq-css-pending')) {
+    window.addEventListener('bq:css-ready', queue, { once: true });
+  } else render();
   setTimeout(queue, 400);
 })();
 
@@ -5773,14 +5818,22 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
      the browser lay the page out again in the middle of every frame of that card. */
   let progressVh = 0;
   const readProgressVh = () => { progressVh = Math.max(window.innerHeight || 0, 1); };
+  let progressMeasured = false;
   const measureGalleryProgress = () => {
+    progressMeasured = true;
     const activeDeck = document.getElementById(document.body.dataset.room || 'design');
     const sheets = Array.from(activeDeck?.querySelectorAll(':scope > .paper-sheet') || []);
     progressSheets = sheets.map(sheet => sheet.querySelector(':scope > .paper-scroll'));
     if (sheets[0]) progressPin = parseFloat(getComputedStyle(sheets[0]).top) || 0;
     readProgressVh();
   };
-  measureGalleryProgress();
+  /* Behind the stylesheet gate nothing of the page is drawn and the deck has no anchors
+     yet. Reading the sticky pin, the window, the document's end and the scroll position
+     there laid the hidden page out on the spot, in the middle of the start-up scripts.
+     The start-up room's event (bq:route) and the reveal (bq:css-ready) ask for them in a
+     frame instead. */
+  const gated = Boolean(document.documentElement.classList?.contains?.('bq-css-pending'));
+  if (!gated) measureGalleryProgress();
 
   const deckProgress = (top) => {
     // The paper stack already measures normal-flow offsets whenever content
@@ -5810,6 +5863,7 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     eventTop = null;
     const top = Math.max(0, read !== null ? read : Number.isFinite(window.scrollY)
       ? window.scrollY : (document.scrollingElement?.scrollTop || 0));
+    if (!progressMeasured) measureGalleryProgress();
     if (!cachedMax) readMax();
     const deck = deckProgress(top);
     const progress = deck === null
@@ -5840,7 +5894,10 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     if (ringFrame) return;
     ringFrame = requestAnimationFrame(() => { ringFrame = 0; update(); });
   };
-  const onResize = () => { readMax(); measureGalleryProgress(); queueUpdate(); };
+  /* A change (the window, a room, the menu, the reveal) is read in the next frame, not in
+     its event: read there, the router's and the reveal's events laid the whole page out
+     once more before the frame that draws it. */
+  const onResize = () => { cachedMax = 0; progressMeasured = false; queueUpdate(); };
 
   window.addEventListener('scroll', () => {
     eventTop = Number.isFinite(window.scrollY) ? window.scrollY : null;
@@ -5881,5 +5938,5 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     window.__bqTopClickBound = true;
   }
 
-  update();
+  if (!gated) update();
 })();
