@@ -116,6 +116,14 @@
   mix-blend-mode: difference !important;
 }
 
+/* Safari (WebKit, on iPhones and Macs) blends a word with the paper and the ink only when
+   the word has a layer of its own. Painted into a shared layer over the ink's canvas, the
+   word blended with nothing and kept its own white: "Let's talk." white on the white paper,
+   and in dark mode the address and "Start a conversation" white on the light ink. */
+:root[data-scenes] #design#design#design#design #talk :is(.it-kick, .it-title, .it-mail, .it-go, .it-hint) {
+  will-change: transform !important;
+}
+
 :root[data-scenes] #design#design#design#design #talk .it-title {
   display: block !important;
   margin: 0 !important;

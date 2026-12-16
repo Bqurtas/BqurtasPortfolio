@@ -5028,6 +5028,15 @@ html:root[data-theme="dark"].bq-scrolling body .mobilebar.mobilebar {
   background-image: linear-gradient(180deg, rgb(255 255 255 / .2), rgb(255 255 255 / .04)) !important;
   border: 0 !important;
 }
+/* Dark mode's icons are light. Over a light field (the ink of Let's talk, of the contact
+   page's hero) the clear frost let the field through almost as it was, so the icons stood
+   white on near-white. The frost now dims what it sees by half: on the dark papers nothing
+   visible changes, on a light field the glass turns mid-grey and the icons read. Over the
+   footer the strip keeps the footer's own light frost (the rules below). */
+html:root[data-theme="dark"] body:not(.footer-under-dock) :is(.rail.rail, .mobilebar.mobilebar) {
+  -webkit-backdrop-filter: blur(22px) saturate(1.6) brightness(.5) !important;
+  backdrop-filter: blur(22px) saturate(1.6) brightness(.5) !important;
+}
 
 /* The footer is the inverse of the cards: black in light mode, paper in dark
    mode. Once the strip sits on it, swap the frost and the icon ink so the
