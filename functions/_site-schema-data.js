@@ -276,6 +276,9 @@ export const SITE_SCHEMA = {
         },
         {
           "@id": "https://bqurtas.com/#book-oppressed-kurds"
+        },
+        {
+          "@id": "https://bqurtas.com/#book-kurds-united-states"
         }
       ]
     },
@@ -548,6 +551,31 @@ export const SITE_SCHEMA = {
       "isbn": "0952995158",
       "url": "https://www.hewalname.com/ku/wp-content/uploads/2022/12/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B6%D8%B9%D9%81%D9%88%D9%86-%D8%A7%D9%84%DA%A9%D8%B1%D8%AF-%D9%88%D8%A7%D8%AE%D9%88%D8%A7%D9%86%D9%87%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85%D9%88%D9%86.pdf",
       "description": "Arabic-language book first issued in London in 1997; its colophon credits Barakat Qurtas Babakr as cover designer."
+    },
+    {
+      "@type": "Book",
+      "@id": "https://bqurtas.com/#book-kurds-united-states",
+      "name": "The History of the Kurds in the United States of America: Immigration, Diaspora, and Cultural History 1907–2022",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammed Qazi"
+      },
+      "translator": {
+        "@type": "Person",
+        "name": "Shobo Shali"
+      },
+      "contributor": {
+        "@type": "Role",
+        "roleName": "Illustrator",
+        "contributor": {
+          "@id": "https://bqurtas.com/#person"
+        }
+      },
+      "bookFormat": "https://schema.org/EBook",
+      "datePublished": "2026-12",
+      "url": "https://www.amazon.com/dp/B0HJMDM5T8",
+      "description": "A very important book and the first historical source on the history of the Kurds in the United States, published on Amazon in December 2026 (Kindle edition; paperback ISBN 9798989813940). Barakat Qurtas designed it; the Amazon listing credits him as illustrator."
     }
   ]
 };

@@ -16,7 +16,7 @@
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=952549517822" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=c502cf52130e" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
   <link rel="preload" as="script" href="js/main.v420.min.js?v=2dc3d8308c4a" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=4c30cec9d088" />
@@ -385,6 +385,9 @@
         },
         {
           "@id": "https://bqurtas.com/#book-oppressed-kurds"
+        },
+        {
+          "@id": "https://bqurtas.com/#book-kurds-united-states"
         }
       ]
     },
@@ -657,6 +660,31 @@
       "isbn": "0952995158",
       "url": "https://www.hewalname.com/ku/wp-content/uploads/2022/12/%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B6%D8%B9%D9%81%D9%88%D9%86-%D8%A7%D9%84%DA%A9%D8%B1%D8%AF-%D9%88%D8%A7%D8%AE%D9%88%D8%A7%D9%86%D9%87%D9%85-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D9%85%D9%88%D9%86.pdf",
       "description": "Arabic-language book first issued in London in 1997; its colophon credits Barakat Qurtas Babakr as cover designer."
+    },
+    {
+      "@type": "Book",
+      "@id": "https://bqurtas.com/#book-kurds-united-states",
+      "name": "The History of the Kurds in the United States of America: Immigration, Diaspora, and Cultural History 1907–2022",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Muhammed Qazi"
+      },
+      "translator": {
+        "@type": "Person",
+        "name": "Shobo Shali"
+      },
+      "contributor": {
+        "@type": "Role",
+        "roleName": "Illustrator",
+        "contributor": {
+          "@id": "https://bqurtas.com/#person"
+        }
+      },
+      "bookFormat": "https://schema.org/EBook",
+      "datePublished": "2026-12",
+      "url": "https://www.amazon.com/dp/B0HJMDM5T8",
+      "description": "A very important book and the first historical source on the history of the Kurds in the United States, published on Amazon in December 2026 (Kindle edition; paperback ISBN 9798989813940). Barakat Qurtas designed it; the Amazon listing credits him as illustrator."
     }
   ]
 }
@@ -2950,6 +2978,17 @@
           <span class="bio-social-go mono"><span data-i18n="soc.open">Open</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
 
+        <a class="bio-block bio-social bio-social--amazon" href="https://www.amazon.com/dp/B0HJMDM5T8" target="_blank" rel="noopener">
+          <span class="bio-social-mark"><i class="fa-solid fa-book-open"></i></span>
+          <div class="bio-social-text">
+            <span class="mono bio-social-eyebrow" data-i18n="pr.amz.eye">Print · Amazon Kindle</span>
+            <h3 class="bio-social-title" data-i18n="pr.us.title">Designer of the first history of the <em>Kurds in America</em></h3>
+            <p class="bio-social-desc" data-i18n="pr.us.desc">Designed The History of the Kurds in the United States of America by Muhammed Qazi, published on Amazon in December 2026: a very important book and the first historical source on the history of the Kurds in the United States.</p>
+            <span class="bio-social-handle mono">amazon.com · B0HJMDM5T8</span>
+          </div>
+          <span class="bio-social-go mono"><span data-i18n="soc.open">Open</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+        </a>
+
         <a class="bio-block bio-social bio-social--amazon" href="https://www.amazon.co.uk/Stations-My-Life-Shorja-America-ebook/dp/B0CR6XPWTP" target="_blank" rel="noopener">
           <span class="bio-social-mark"><i class="fa-solid fa-book-open"></i></span>
           <div class="bio-social-text">
@@ -3610,7 +3649,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=952549517822"></script>
+  <script defer src="js/i18n.v420.min.js?v=c502cf52130e"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3627,7 +3666,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=f051e490aa2e'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=fce961ccc8ac'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -3763,7 +3802,7 @@
   <script>
     (function () {
       var modules = {
-        chat: 'js/chat-kb.min.js?v=5e41058ac10a'
+        chat: 'js/chat-kb.min.js?v=3f8500c1571f'
       };
       var loaded = {};
       function load(name) {
@@ -3832,7 +3871,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=06027aca479d', { updateViaCache: 'none' })
+            .register('/sw.js?v=ad803ab4d1e8', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

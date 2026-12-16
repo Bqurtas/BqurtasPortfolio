@@ -53,6 +53,8 @@ window.I18N.en = Object.assign(window.I18N.en || {}, {
     "pr.sun.eye": "Press · Masthead",
     "pr.sun.title": "Art Director at <em>Sun of Erbil</em>",
     "pr.sun.desc": "Listed on the masthead of Sun of Erbil, the Erbil-based news and opinion outlet, as Technical & Art Director.",
+    "pr.us.title": "Designer of the first history of the <em>Kurds in America</em>",
+    "pr.us.desc": "Designed The History of the Kurds in the United States of America by Muhammed Qazi, published on Amazon in December 2026: a very important book and the first historical source on the history of the Kurds in the United States.",
     "pr.amz.eye": "Print · Amazon Kindle",
     "pr.amz.title": "Credited on <em>Amazon</em>",
     "pr.amz.desc": "Named among the contributors to Stations of My Life: From Shorja to America, Muhammed Qazi's memoir published on Amazon in December 2023.",
