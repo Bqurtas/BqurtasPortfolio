@@ -104,6 +104,39 @@ async function verifiedSession(request, env) {
   return { id: await keyedDigest(secret, `session-revocation|${nonce}`), expires };
 }
 
+/* A browser that has finished a whole login here (PIN and authenticator code)
+   keeps a signed device cookie for 180 days. It grants nothing by itself: it
+   only lets that browser skip the network-wide PIN budgets, so a stranger on
+   the owner's network or provider cannot lock him out of his own Studio
+   (OWASP: device cookies against lockout). The per-address budget and both
+   factors still apply. It is signed apart from the session cookie, so neither
+   can stand in for the other. */
+const DEVICE_COOKIE = '__Host-bq_admin_device';
+const DEVICE_TTL_MS = 180 * 24 * 60 * 60 * 1000;
+
+export async function issueDeviceCookie(env) {
+  const secret = signingSecret(env);
+  if (!secret) return null;
+  const expires = Date.now() + DEVICE_TTL_MS;
+  const nonce = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(18)));
+  const payload = `${expires}.${nonce}`;
+  const signature = await keyedDigest(secret, `studio-device|${payload}`);
+  return `${DEVICE_COOKIE}=${payload}.${signature}; Path=/; Max-Age=${DEVICE_TTL_MS / 1000}; HttpOnly; Secure; SameSite=Strict`;
+}
+
+export async function trustedDevice(request, env) {
+  const secret = signingSecret(env);
+  if (!secret) return false;
+  const parts = cookieValue(request, DEVICE_COOKIE).split('.');
+  if (parts.length !== 3) return false;
+  const [expiresText, nonce, signature] = parts;
+  if (!/^\d{13}$/.test(expiresText) || !/^[A-Za-z0-9_-]{20,32}$/.test(nonce) || !/^[A-Za-z0-9_-]{43}$/.test(signature)) return false;
+  const expires = Number(expiresText);
+  const now = Date.now();
+  if (!Number.isSafeInteger(expires) || expires <= now || expires > now + DEVICE_TTL_MS + 60_000) return false;
+  return constantTimeTextEqual(signature, await keyedDigest(secret, `studio-device|${expiresText}.${nonce}`));
+}
+
 async function ensureRevocationStore(DB) {
   let schema = revocationSchemaPromises.get(DB);
   if (!schema) {
@@ -164,21 +197,27 @@ async function ensureEditTokenStore(DB) {
 /* EDIT_TOKEN bootstraps the browser-facing Studio credential. The Settings UI
    may later rotate it without putting the replacement in plaintext in D1.
    Once a rotated digest exists, the bootstrap token is no longer accepted. */
-export async function hasEditToken(request, env) {
+/* 'ok', 'wrong', or 'unavailable' when the credential store could not be
+   read: a store failure is not a wrong password and must not spend guesses. */
+async function editTokenCheck(request, env) {
   const bootstrap = String((env && env.EDIT_TOKEN) || '');
   const supplied = request.headers.get('x-edit-token') || '';
-  if (!sessionConfigured(env) || !bootstrap || !supplied || !env || !env.DB) return false;
+  if (!sessionConfigured(env) || !bootstrap || !supplied || !env || !env.DB) return 'wrong';
   try {
     await ensureEditTokenStore(env.DB);
     const row = await env.DB.prepare("SELECT digest FROM studio_auth WHERE k='edit-token'").first();
     if (row && row.digest) {
       const digest = await keyedDigest(signingSecret(env), `studio-edit-token|${supplied}`);
-      return constantTimeTextEqual(digest, String(row.digest));
+      return constantTimeTextEqual(digest, String(row.digest)) ? 'ok' : 'wrong';
     }
   } catch (error) {
-    return false;
+    return 'unavailable';
   }
-  return secretEqual(supplied, bootstrap);
+  return (await secretEqual(supplied, bootstrap)) ? 'ok' : 'wrong';
+}
+
+export async function hasEditToken(request, env) {
+  return (await editTokenCheck(request, env)) === 'ok';
 }
 
 /* Call only after verifying the signed session. Reserve an attempt before
@@ -196,8 +235,18 @@ export async function editorAuthorization(request, env) {
   });
   if (slot.unavailable) return json({ ok: false, error: 'rate-limit-unavailable' }, 503);
   if (!slot.ok) return json({ ok: false, error: 'rate-limited', retryAfter: slot.retryAfter }, 429, { 'Retry-After': String(slot.retryAfter) });
-  if (!(await hasEditToken(request, env))) return json({ ok: false, error: 'unauthorized' }, 401);
+  const attempt = await takeSessionAttempt(request, env, 'editor-auth');
+  if (attempt.response) return attempt.response;
+  const check = await editTokenCheck(request, env);
+  if (check === 'unavailable') {
+    /* Not a guess: both units go back, the browser keeps its password and retries. */
+    await returnRateUnit(env, key);
+    await returnRateUnit(env, attempt.key);
+    return json({ ok: false, error: 'editor-unavailable' }, 503);
+  }
+  if (check !== 'ok') return json({ ok: false, error: 'unauthorized' }, 401);
   await clearRateLimit(env, key);
+  await clearRateLimit(env, attempt.key);
   return null;
 }
 
@@ -336,20 +385,55 @@ export function clientAddress(request) {
    anyone can rotate through its 2^64 addresses, so every limit counts the /64:
    otherwise each new address would bring a fresh budget of PIN, code and
    password guesses. Visitor identity in analytics keeps using clientAddress. */
+/* The first `count` groups of a lower-case IPv6 address, without leading
+   zeros, or null when they cannot be read. */
+function ipv6Prefix(bare, count) {
+  /* A dotted IPv4 tail (as in ::ffff:192.0.2.1) stands for the last two groups. */
+  const dotted = /^(.*:)(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(bare);
+  if (dotted) {
+    const octets = dotted.slice(2).map(Number);
+    if (octets.some((octet) => octet > 255)) return null;
+    bare = `${dotted[1]}${(octets[0] * 256 + octets[1]).toString(16)}:${(octets[2] * 256 + octets[3]).toString(16)}`;
+  }
+  const halves = bare.split('::');
+  if (halves.length > 2) return null;
+  const head = halves[0] ? halves[0].split(':') : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
+  const fill = halves.length === 2 ? Array(Math.max(0, 8 - head.length - tail.length)).fill('0') : [];
+  const groups = [...head, ...fill, ...tail].slice(0, count);
+  if (groups.length < count || !groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return null;
+  return groups.map((group) => group.replace(/^0+(?=.)/, ''));
+}
+
 export function rateAddress(request) {
   const ip = clientAddress(request);
   if (!ip.includes(':')) return ip;
   const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
   if (mapped) return mapped[1];
   const bare = ip.split('%')[0].toLowerCase();
-  const halves = bare.split('::');
-  if (halves.length > 2) return bare;
-  const head = halves[0] ? halves[0].split(':') : [];
-  const tail = halves.length === 2 && halves[1] ? halves[1].split(':') : [];
-  const fill = halves.length === 2 ? Array(Math.max(0, 8 - head.length - tail.length)).fill('0') : [];
-  const groups = [...head, ...fill, ...tail].slice(0, 4);
-  if (groups.length < 4 || !groups.every((group) => /^[0-9a-f]{1,4}$/.test(group))) return bare;
-  return `${groups.map((group) => group.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+  const groups = ipv6Prefix(bare, 4);
+  return groups ? `${groups.join(':')}::/64` : bare;
+}
+
+/* A wider network than rateAddress counts, for budgets that one party could
+   otherwise multiply: one free IPv6 /48 holds 65,536 /64s, one provider /32
+   holds 65,536 /48s. v6 is a prefix of 16, 32 or 48 bits and v4 one of 8, 16,
+   24 or 32 bits; 0 leaves that family out. '' when the address cannot be read
+   or its family is left out, so the caller skips that budget. */
+export function rateNetwork(request, { v6 = 48, v4 = 24 } = {}) {
+  const ip = clientAddress(request);
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(ip);
+  const ipv4 = mapped ? mapped[1] : (ip.includes(':') ? '' : ip);
+  if (ipv4) {
+    const octets = ipv4.split('.');
+    if (!v4 || octets.length !== 4 || !octets.every((octet) => /^\d{1,3}$/.test(octet) && Number(octet) <= 255)) return '';
+    const keep = Math.max(1, Math.min(4, Math.round(v4 / 8)));
+    return `${octets.slice(0, keep).map(Number).join('.')}/${keep * 8}`;
+  }
+  if (!ip.includes(':') || !v6) return '';
+  const count = Math.max(1, Math.min(3, Math.round(v6 / 16)));
+  const groups = ipv6Prefix(ip.split('%')[0].toLowerCase(), count);
+  return groups ? `${groups.join(':')}::/${count * 16}` : '';
 }
 
 export async function rateKey(request, env, scope, secretOverride) {
@@ -360,6 +444,41 @@ export async function rateKey(request, env, scope, secretOverride) {
   /* Do not mix UA into an available IP key: an attacker must not be able to
      reset a PIN limit simply by rotating User-Agent strings. */
   return keyedDigest(secret, `${scope}|${ip || `ua:${fallback}`}`);
+}
+
+/* rateKey for the network around the address (see rateNetwork). '' when no
+   network can be read: callers skip that budget rather than fail. Its input
+   starts with "net|", which no rateKey input can, so no address (not even a
+   forged header off Cloudflare) shares a counter with a network. */
+export async function networkRateKey(request, env, scope, prefixes) {
+  const secret = signingSecret(env);
+  const network = rateNetwork(request, prefixes);
+  if (!secret || !network) return '';
+  return keyedDigest(secret, `net|${scope}|${network}`);
+}
+
+/* How many wrong editor or analytics passwords one signed session may send
+   between correct ones, from any number of networks. */
+const SESSION_GUESS_LIMIT = { limit: 10, windowMs: TTL_MS, durable: true };
+
+/* Reserves one password attempt against the signed session itself, after the
+   per-address budget, so a copied cookie used from many networks gets ten
+   wrong tries between the owner's correct ones. When they are used up, the
+   session is signed out (revoked) and the answer is 'session-required': a
+   copied cookie dies, and the owner's Studio shows its sign-in, where PIN and
+   code open a fresh session. Returns { key } to clear after a correct
+   password, or { response } to send instead. */
+export async function takeSessionAttempt(request, env, scope) {
+  const session = await verifiedSession(request, env);
+  if (!session) return { response: json({ ok: false, error: 'session-required' }, 401) };
+  const key = await keyedDigest(signingSecret(env), `${scope}|session:${session.id}`);
+  const slot = await takeRateLimit({ DB: env && env.DB }, key, SESSION_GUESS_LIMIT);
+  if (slot.unavailable) return { response: json({ ok: false, error: 'rate-limit-unavailable' }, 503) };
+  if (!slot.ok) {
+    await revokeSession(request, env);
+    return { response: json({ ok: false, error: 'session-required' }, 401, { 'Set-Cookie': clearSession() }) };
+  }
+  return { key };
 }
 
 function memoryRate(key, now, limit, windowMs) {
@@ -444,4 +563,12 @@ export async function clearRateLimit(env, key) {
   memoryRates.delete(key);
   if (!env || !env.DB || !key) return;
   try { await env.DB.prepare('DELETE FROM api_rate WHERE k=?').bind(key).run(); } catch (error) { /* expiry still clears it */ }
+}
+
+/* Gives back one unit that takeRateLimit took in D1, when a later check found
+   the request should not count after all: a correct PIN is not a guess, and a
+   write the shared allowance refused was never stored. Best effort. */
+export async function returnRateUnit(env, key) {
+  if (!env || !env.DB || !key) return;
+  try { await env.DB.prepare('UPDATE api_rate SET n=n-1 WHERE k=? AND n>0').bind(key).run(); } catch (error) { /* expiry still clears it */ }
 }

@@ -136,3 +136,20 @@ test('one address cannot spend the shared daily allowance of the contact form', 
   // Another visitor is unaffected.
   assert.equal((await post(contact, env, draft(), { 'CF-Connecting-IP':'203.0.113.10' })).status, 200);
 });
+
+test('IPv6 /64s of one /48 share 30 enquiries a day, and a refused enquiry is not stored', async t => {
+  const env = database(t);
+  const count = async () => (await env.DB.prepare('SELECT COUNT(*) AS n FROM cms_inquiries').first()).n;
+  // Five /64s of one /48, each within its hourly six, send the /48's whole day.
+  for (let net = 1; net <= 5; net++) {
+    for (let host = 1; host <= 6; host++) {
+      assert.equal((await post(contact, env, draft(), { 'CF-Connecting-IP':`2001:db8:5:${net}::${host}` })).status, 200, `${net}/${host}`);
+    }
+  }
+  const refused = await post(contact, env, draft(), { 'CF-Connecting-IP':'2001:db8:5:6::1' });
+  assert.equal(refused.status, 429); assert.ok(Number(refused.headers.get('Retry-After')) > 0);
+  assert.equal(await count(), 30);
+  // Another /48 is unaffected.
+  assert.equal((await post(contact, env, draft(), { 'CF-Connecting-IP':'2001:db8:6:1::1' })).status, 200);
+  assert.equal(await count(), 31);
+});

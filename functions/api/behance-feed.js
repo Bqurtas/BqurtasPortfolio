@@ -3,15 +3,16 @@
    means the room shows its copy, never an error page. X-Behance-Feed says
    how the last answer went ("ok", or why Behance's feed was not usable). */
 import { loadBehanceCatalogue } from '../_behance-catalog.js';
+import { DATA_SECURITY_HEADERS } from '../_security-headers.js';
 import { feedProblem, freshBehanceProjects } from './_behance-feed.js';
 
 const reply = (body, maxAge, state) => new Response(JSON.stringify(body), {
   status: 200,
   headers: {
+    ...DATA_SECURITY_HEADERS,
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': `public, max-age=${maxAge}`,
     'CDN-Cache-Control': `public, max-age=${maxAge}`,
-    'X-Content-Type-Options': 'nosniff',
     'X-Behance-Feed': state,
   },
 });

@@ -372,7 +372,10 @@ function mailXmlHeaders(type) {
     'Content-Type': type,
     'Cache-Control': 'public, max-age=3600',
     'X-Content-Type-Options': 'nosniff',
-    'X-Robots-Tag': 'noindex'
+    'X-Robots-Tag': 'noindex',
+    /* Mail apps ignore it. A browser that opens one of these files (autodiscover
+       repeats the address it was asked about) runs and loads nothing. */
+    'Content-Security-Policy': "default-src 'none'; sandbox"
   };
 }
 
@@ -489,7 +492,8 @@ export async function onRequest(context) {
   }
   if (url.hostname === 'www.bqurtas.com') {
     url.hostname = 'bqurtas.com';
-    return Response.redirect(url.toString(), 301);
+    /* HSTS on the redirect too, so a first visit through www is remembered as HTTPS-only. */
+    return new Response(null, { status: 301, headers: { Location: url.toString(), 'Strict-Transport-Security': HSTS } });
   }
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, {

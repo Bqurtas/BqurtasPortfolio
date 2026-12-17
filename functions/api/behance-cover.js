@@ -3,6 +3,7 @@
    from this site so a visitor's browser never calls Behance. Only covers of
    the owner's own projects (present in his public feed) are ever fetched,
    and only from Behance's image host. */
+import { DATA_SECURITY_HEADERS } from '../_security-headers.js';
 import { COVER_FILE, readBehanceFeed } from './_behance-feed.js';
 
 const SIZES = new Set(['404', '808']);
@@ -37,9 +38,9 @@ export async function onRequestGet({ request }) {
   return new Response(upstream.body, {
     status: 200,
     headers: {
+      ...DATA_SECURITY_HEADERS,
       'Content-Type': type,
       'Cache-Control': 'public, max-age=86400',
-      'X-Content-Type-Options': 'nosniff',
       'Content-Security-Policy': "default-src 'none'; sandbox",
       'X-Robots-Tag': 'noindex',
     },

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { parseBehanceFeed, oembedTitle, freshBehanceProjects } from '../functions/api/_behance-feed.js';
 import { onRequestGet as feedGet } from '../functions/api/behance-feed.js';
 import { onRequestGet as coverGet } from '../functions/api/behance-cover.js';
+import { DATA_SECURITY_HEADERS, HSTS } from '../functions/_security-headers.js';
 
 const item = (id, slug, cover, date = 'Sat, 07 Nov 2026 12:19:11 +0000', title = 'Title') => `
   <item>
@@ -123,5 +124,47 @@ test('the cover endpoint serves only covers of projects in the owner feed', asyn
     ]) {
       assert.equal((await ask(query)).status, 404, query);
     }
+  });
+});
+
+/* JSON and pictures from these endpoints: never sniffed into another type,
+   never readable by another site as a no-cors resource, never framed. */
+function assertDataHeaders(response, label) {
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff', label);
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin', label);
+  assert.equal(response.headers.get('strict-transport-security'), HSTS, label);
+  assert.equal(response.headers.get('x-frame-options'), 'DENY', label);
+  for (const [name, value] of Object.entries(DATA_SECURITY_HEADERS)) assert.equal(response.headers.get(name), value, `${label}: ${name}`);
+}
+
+test('every feed answer, ok or not, and a served cover carry the data security headers', async () => {
+  const request = new Request('https://bqurtas.com/api/behance-feed');
+  await withFetch(behance, async () => {
+    const ok = await feedGet({ request, env: assets(KNOWN) });
+    assert.equal(ok.headers.get('x-behance-feed'), 'ok');
+    assert.equal(ok.headers.get('content-type'), 'application/json; charset=utf-8');
+    assertDataHeaders(ok, 'ok');
+    const copyless = await feedGet({ request, env: {} });
+    assert.equal(copyless.headers.get('x-behance-feed'), 'copy unavailable');
+    assertDataHeaders(copyless, 'copy unavailable');
+  });
+  for (const [failure, state] of [
+    [() => new Response('down', { status: 503 }), 'behance 503'],
+    [() => { throw new TypeError('Network connection lost.'); }, 'unreachable: TypeError Network connection lost.'],
+    [() => { throw Object.assign(new Error('The operation was aborted'), { name: 'AbortError' }); }, 'timeout'],
+  ]) {
+    await withFetch(failure, async () => {
+      const response = await feedGet({ request, env: assets(KNOWN) });
+      assert.equal(response.headers.get('x-behance-feed'), state);
+      assert.deepEqual((await response.json()).projects, [], state);
+      assertDataHeaders(response, state);
+    });
+  }
+  await withFetch(behance, async () => {
+    const cover = await coverGet({ request: new Request('https://bqurtas.com/api/behance-cover?id=999000111&f=a1b2c3999000111.Y3JvcCwxNjE2.png&s=808') });
+    assert.equal(cover.status, 200);
+    assert.equal(cover.headers.get('content-type'), 'image/png');
+    assert.equal(cover.headers.get('content-security-policy'), "default-src 'none'; sandbox");
+    assertDataHeaders(cover, 'cover');
   });
 });

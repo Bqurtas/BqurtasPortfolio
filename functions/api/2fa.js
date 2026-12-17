@@ -8,17 +8,32 @@ import {
   hasSession,
   inputErrorResponse,
   isSameOrigin,
+  issueDeviceCookie,
   issueSession,
   json,
+  networkRateKey,
   rateKey,
   readJson,
+  returnRateUnit,
   revokeSession,
   secretEqual,
   sessionConfigured,
-  takeRateLimit
+  takeRateLimit,
+  trustedDevice
 } from './_session.js';
 
 const PIN_LIMIT = { limit: 8, windowMs: 15 * 60 * 1000, durable: true };
+/* Wrong PINs are also counted per network, widest first: one free IPv6 /48
+   holds 65,536 /64s and one provider /32 holds 65,536 /48s, so a budget per
+   /64 alone could be multiplied at will. A refused request still counts, and a
+   spent network budget refuses even the right PIN, so a 429 tells nothing.
+   The right PIN gives its unit back. A browser that has finished a whole
+   login here before skips these budgets (trustedDevice): a stranger on the
+   owner's network or provider cannot lock him out of his own Studio. */
+const PIN_NETWORK_LIMITS = [
+  { scope: 'twofa-pin-provider', v6: 32, v4: 16, limit: 40 },
+  { scope: 'twofa-pin-site', v6: 48, v4: 24, limit: 16 }
+];
 const VERIFY_LIMIT = { limit: 8, windowMs: 15 * 60 * 1000, durable: true };
 const VERIFY_ALL_LIMIT = { limit: 20, windowMs: 15 * 60 * 1000, durable: true };
 
@@ -127,11 +142,22 @@ export async function onRequestPost({ request, env }) {
   /* Both login budgets live in D1 only. A Rate Limiting binding has one fixed
      limit and period of its own and would silently replace these. */
   const limits = { DB: env.DB };
+  const networkBuckets = [];
+  if (!(await trustedDevice(request, env))) {
+    for (const network of PIN_NETWORK_LIMITS) {
+      const bucket = await networkRateKey(request, env, network.scope, network);
+      if (!bucket) continue;
+      const slot = await takeRateLimit(limits, bucket, { limit: network.limit, windowMs: PIN_LIMIT.windowMs, durable: true });
+      if (!slot.ok) return rateResponse(slot);
+      networkBuckets.push(bucket);
+    }
+  }
   const pinBucket = await rateKey(request, env, 'twofa-pin');
   const pinSlot = await takeRateLimit(limits, pinBucket, PIN_LIMIT);
   if (!pinSlot.ok) return rateResponse(pinSlot);
   if (!(await secretEqual(body.pin, dashboardPin))) return json({ ok: false, error: 'bad-pin' }, 401);
   await clearRateLimit(env, pinBucket);
+  for (const bucket of networkBuckets) await returnRateUnit(env, bucket);
 
   if (!totpConfigured(env)) return json({ ok: false, error: 'not-configured' }, 503);
 
@@ -177,7 +203,11 @@ export async function onRequestPost({ request, env }) {
     await clearRateLimit(env, 'twofa-verify:all');
     const cookie = await issueSession(env);
     if (!cookie) return json({ ok: false, error: 'session-not-configured' }, 503);
-    return json({ ok: true }, 200, { 'Set-Cookie': cookie });
+    const response = json({ ok: true }, 200, { 'Set-Cookie': cookie });
+    /* This browser has now shown both factors: it skips the network budgets next time. */
+    const device = await issueDeviceCookie(env);
+    if (device) response.headers.append('Set-Cookie', device);
+    return response;
   }
 
   return json({ ok: false, error: 'bad-action' }, 400);

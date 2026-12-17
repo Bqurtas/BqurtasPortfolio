@@ -10,3 +10,8 @@ node_modules/
 
 # Archived experiments (local-only, not deployed)
 _attic/
+
+# Local secrets and Wrangler's runtime cache: never committed
+.dev.vars*
+.env*
+.wrangler/

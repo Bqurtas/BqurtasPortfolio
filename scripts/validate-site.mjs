@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -65,8 +66,19 @@ for (const file of ['sitemap.xml', 'sitemap-images.xml', 'sitemap-gallery.xml'])
   }
 }
 
+/* The retired dashboard PIN is checked by fingerprint, so this public file no
+   longer prints it: no run of six digits in index.html may match it. Six
+   digits can still be recovered from any fingerprint and stay in the history,
+   so the live DASH_PIN must be a new, long value. */
+const RETIRED_PIN_FINGERPRINT = '04c0279769ff97a7f7d2a41cf27e1a1341b1561201387c9fad6511f7f106e1dc';
+for (const run of new Set([...html.matchAll(/(?=(\d{6}))/g)].map((match) => match[1]))) {
+  if (createHash('sha256').update(`bq-retired-pin|${run}`).digest('hex') === RETIRED_PIN_FINGERPRINT) {
+    failures.push('index.html contains the retired dashboard PIN');
+    break;
+  }
+}
+
 for (const forbidden of [
-  '107502',
   'bq_dash_pin',
   'i18n-more.min.js?v=1',
   'i18n-more.min.js?v=5',

@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
-import { issueSession } from '../functions/api/_session.js';
+import { hasSession, issueSession } from '../functions/api/_session.js';
 import { onRequestGet as stats } from '../functions/api/stats.js';
 
 const ORIGIN = 'https://bqurtas.com';
 const SESSION_SECRET = 'test-only-stats-session-secret-more-than-32-bytes';
 const STATS_TOKEN = 'test-only-private-analytics-token';
+const CLEARED_SESSION = '__Host-bq_admin_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict';
 
 async function setup(t) {
   const sqlite = new DatabaseSync(':memory:');
@@ -44,7 +45,27 @@ async function setup(t) {
       })
     });
   }
-  return { env, state, call };
+  return { env, state, call, cookie };
+}
+
+/* "401 unauthorized" is a wrong token; "401 session-required" means signed
+   out. The status alone cannot tell them apart. */
+async function outcome(response) {
+  if (response.status === 200) return '200';
+  return `${response.status} ${(await response.json()).error}`;
+}
+
+const signedIn = (env, cookie) => hasSession(new Request(`${ORIGIN}/api/2fa`, { headers: { Cookie: cookie } }), env);
+
+/* One wrong token from each of many addresses: each per-address budget keeps
+   room, so only the session's own budget can stop them. */
+async function guessFrom(call, cookie, first, count) {
+  const outcomes = [];
+  for (let i = 0; i < count; i += 1) {
+    const headers = { Cookie: cookie, 'CF-Connecting-IP': `198.51.100.${first + i}` };
+    outcomes.push(await outcome(await call(`wrong-${first + i}`, i, headers)));
+  }
+  return outcomes;
 }
 
 test('a verified session cannot make unlimited analytics-token guesses by rotating user agents', async (t) => {
@@ -89,6 +110,50 @@ test('valid analytics tokens clear failed guesses while retaining the 60-per-min
     assert.equal((await call('wrong-again')).status, 401);
   }
   assert.equal((await call('one-too-many')).status, 429);
+});
+
+test('a session has ten analytics-token guesses in all, whatever network they come from', async (t) => {
+  const { env, state, call, cookie } = await setup(t);
+  assert.deepEqual(await guessFrom(call, cookie, 1, 10), Array(10).fill('401 unauthorized'));
+  // The eleventh signs the session out: Studio shows its sign-in, and a copied cookie dies.
+  const spent = await call('wrong-11', 10, { 'CF-Connecting-IP': '198.51.100.11' });
+  assert.equal(await outcome(spent), '401 session-required');
+  assert.equal(spent.headers.get('Set-Cookie'), CLEARED_SESSION);
+  assert.match(spent.headers.get('Cache-Control'), /no-store/);
+  assert.equal(await signedIn(env, cookie), false, 'revoked on the server, not only cleared in this browser');
+
+  // Every later request with that cookie is signed out, even with the right token.
+  const later = await call(STATS_TOKEN, 0, { 'CF-Connecting-IP': '198.51.100.12' });
+  assert.equal(await outcome(later), '401 session-required');
+  assert.equal(later.headers.get('Set-Cookie'), null, 'refused by the session check, before any budget');
+  assert.equal(state.analyticsReads, 0);
+
+  // A new login brings a fresh session with ten guesses of its own.
+  const second = (await issueSession(env)).split(';', 1)[0];
+  assert.equal(await outcome(await call(STATS_TOKEN, 0, { Cookie: second, 'CF-Connecting-IP': '198.51.100.20' })), '200');
+  assert.deepEqual(await guessFrom(call, second, 21, 11), [...Array(10).fill('401 unauthorized'), '401 session-required']);
+  assert.equal(await signedIn(env, second), false);
+});
+
+test('the right analytics token clears the session budget', async (t) => {
+  const { call, cookie } = await setup(t);
+  assert.deepEqual(await guessFrom(call, cookie, 1, 9), Array(9).fill('401 unauthorized'));
+  assert.equal(await outcome(await call(STATS_TOKEN, 0, { 'CF-Connecting-IP': '198.51.100.10' })), '200');
+  assert.deepEqual(await guessFrom(call, cookie, 11, 11), [...Array(10).fill('401 unauthorized'), '401 session-required']);
+});
+
+test('tokens the per-address budget refuses do not spend the session budget', async (t) => {
+  let now = Date.UTC(2026, 11, 17, 9, 0, 0);
+  t.mock.method(Date, 'now', () => now);
+  const { env, call, cookie } = await setup(t);
+  const first = [];
+  for (let attempt = 0; attempt < 12; attempt += 1) first.push(await outcome(await call(`wrong-${attempt}`, attempt)));
+  assert.deepEqual(first, [...Array(8).fill('401 unauthorized'), ...Array(4).fill('429 rate-limited')]);
+  now += 15 * 60_000 + 1_000; // the address budget starts again, the session budget does not
+  const later = [];
+  for (let attempt = 0; attempt < 3; attempt += 1) later.push(await outcome(await call(`later-${attempt}`, attempt)));
+  assert.deepEqual(later, ['401 unauthorized', '401 unauthorized', '401 session-required'], 'only the ten checked guesses spent the session');
+  assert.equal(await signedIn(env, cookie), false);
 });
 
 test('analytics auth fails closed if D1 rate limiting fails even with an allowing rate binding', async (t) => {

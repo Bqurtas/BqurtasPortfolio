@@ -9,7 +9,8 @@ import {
   rateKey,
   secretEqual,
   sessionConfigured,
-  takeRateLimit
+  takeRateLimit,
+  takeSessionAttempt
 } from './_session.js';
 import { ensureAnalyticsStore } from './_analytics.js';
 
@@ -87,8 +88,12 @@ export async function onRequestGet({ request, env }) {
   const authSlot = await takeRateLimit({ DB: env.DB }, authKey, { limit: 8, windowMs: 15 * 60_000, durable: true });
   if (authSlot.unavailable) return json({ ok: false, error: 'rate-limit-unavailable' }, 503);
   if (!authSlot.ok) return json({ ok: false, error: 'rate-limited', retryAfter: authSlot.retryAfter }, 429, { 'Retry-After': String(authSlot.retryAfter) });
+  /* The same guesses also count per signed session, across every network. */
+  const attempt = await takeSessionAttempt(request, env, 'stats-auth');
+  if (attempt.response) return attempt.response;
   if (!(await secretEqual(token, String(env.STATS_TOKEN)))) return json({ ok: false, error: 'unauthorized' }, 401);
   await clearRateLimit(env, authKey);
+  await clearRateLimit(env, attempt.key);
 
   const key = await rateKey(request, env, 'stats-read');
   const slot = await takeRateLimit(env, key, { limit: 60, windowMs: 60_000, durable: true });
