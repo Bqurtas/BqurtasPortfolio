@@ -1263,10 +1263,12 @@
   }
   window.__bqFilmSplash = true;
 
-  /* The clip writes 0.1–3.0 s. Large screens play it at 2×; phones a little slower and with
-     a longer rest on the finished name, so a small screen sees it being written. */
+  /* The clip writes 0.1–3.0 s. Large screens play it at 3× (the name in one second); phones
+     a little slower and with a longer rest on the finished name, so a small screen sees it
+     being written. The owner asked for a quicker opening on 2026-12-17 (the page's speed
+     score counts it as loading). */
   const phone = typeof matchMedia === 'function' && matchMedia('(max-width: 760px)').matches;
-  const RATE = phone ? 1.5 : 2, WRITTEN = 3, HOLD = phone ? 0.55 : 0.15;
+  const RATE = phone ? 2.25 : 3, WRITTEN = 3, HOLD = phone ? 0.3 : 0.1;
 
   /* The shutters part on the brand's cut (--film-cut in css/film.css): the home's first
      card has no cut of its own to read, so there is no line to measure here. */
@@ -1281,7 +1283,7 @@
     el.classList.add('is-open');
     removeEventListener('keydown', onKey);
     doc.removeEventListener('visibilitychange', onHidden);
-    setTimeout(() => { root.classList.remove('film-splashing'); el.remove(); }, 760);
+    setTimeout(() => { root.classList.remove('film-splashing'); el.remove(); }, 560);   // the shutters' .5 s (css/film.css)
   };
   /* the name is whole: rest on it a moment, then open */
   const written = () => {

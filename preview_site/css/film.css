@@ -2301,7 +2301,8 @@
   position: absolute;
   inset-inline: 0;
   background: var(--fs-bg);
-  transition: transform .68s cubic-bezier(.76, 0, .24, 1);
+  /* .5 s, the quicker opening of 2026-12-17; js/film.js lifts the opening 560 ms after it starts */
+  transition: transform .5s cubic-bezier(.76, 0, .24, 1);
   will-change: transform;
 }
 .film-splash > b:nth-child(1) { inset-block: 0 auto; block-size: var(--film-splash-cut, var(--film-cut, 61.8%)); }
@@ -2318,7 +2319,7 @@
   aspect-ratio: 900 / 200;
   transform: translate(-50%, -50%);
   direction: ltr;
-  transition: opacity .28s ease;
+  transition: opacity .2s ease;
 }
 /* a large screen keeps the name in proportion to its window */
 @media (min-width: 1600px) and (min-height: 900px) { .film-splash-name { inline-size: min(40vw, 1100px); } }
