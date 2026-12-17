@@ -6318,6 +6318,11 @@ html body #design#design#design .latest-blog .journal-front {
 @property --bq-out { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --bq-fade { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --bq-veil { syntax: '<number>'; inherits: false; initial-value: 0; }
+/* The deck also writes --bq-paper-z (a paper's place in the stack) and --bq-flow-extra (its
+   reading track) on every paper. Only the paper itself reads them, so they are not inherited
+   either: inherited, each write restyled every element of the card while the page started. */
+@property --bq-paper-z { syntax: '*'; inherits: false; }
+@property --bq-flow-extra { syntax: '*'; inherits: false; }
 .paper-sheet::before,
 .paper-sheet::after,
 .paper-sheet > .paper-scroll,

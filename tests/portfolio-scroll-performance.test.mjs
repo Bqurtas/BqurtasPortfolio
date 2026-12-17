@@ -162,6 +162,8 @@ function workFixture({ scale = 1, viewportGate = false, lastCard = false } = {})
   };
   if (viewportGate) vm.runInNewContext(moduleSource('viewportLayoutScheduler'), {
     window, setTimeout: setTimer, clearTimeout: clearTimer,
+    // Its initial reading runs as a microtask, before any event can arrive.
+    queueMicrotask(callback) { callback(); },
   });
   const body = { dataset: { room: 'portfolio' }, classList: classList() };
   const stage = { parentElement: body };
@@ -213,7 +215,8 @@ test('viewport height scales content and restores it without scroll-time writes'
     body: { appendChild() {} },
     documentElement: { style: { setProperty: (name, value) => writes.push([name, value]) } }
   };
-  vm.runInNewContext(moduleSource('viewportContentScale'), { window, document });
+  // The first reading runs as a microtask, before any event can arrive.
+  vm.runInNewContext(moduleSource('viewportContentScale'), { window, document, queueMicrotask: callback => callback() });
   assert.equal(window.__bqViewportScale, 1);
   window.innerHeight = smallViewportHeight = 480;
   window.fire('resize');
@@ -246,7 +249,7 @@ test('a CSS viewport that settles after resize refreshes the fitted papers witho
     constructor(callback) { observeSize = callback; }
     observe(target) { assert.equal(target, probe); }
   }
-  vm.runInNewContext(moduleSource('viewportContentScale'), { window, document, ResizeObserver });
+  vm.runInNewContext(moduleSource('viewportContentScale'), { window, document, ResizeObserver, queueMicrotask: callback => callback() });
   window.__bqViewportLayout = { refresh() { refreshes++; } };
   window.innerHeight = 568;
   window.fire('resize');

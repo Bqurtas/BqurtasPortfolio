@@ -12,13 +12,13 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=c2b7666a36f3" />
   <link rel="preload" as="style" href="css/fonts.css?v=54e3af0be96e" />
   <link rel="preload" as="style" href="css/experience.min.css?v=e275c116b2cc" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=5a83ad4e64e7" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=e8e072c3424f" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=c502cf52130e" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=2b7c1284180e" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=2dc3d8308c4a" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=b5fd5cf5c6b2" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=4c30cec9d088" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -1035,7 +1035,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=54e3af0be96e">
   <link rel="stylesheet" href="css/experience.min.css?v=e275c116b2cc">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=5a83ad4e64e7">
+  <link rel="stylesheet" href="css/polish.min.css?v=e8e072c3424f">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=20cbbe34650f">
@@ -3650,7 +3650,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=c502cf52130e"></script>
+  <script defer src="js/i18n.v420.min.js?v=2b7c1284180e"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3679,7 +3679,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=2dc3d8308c4a"></script>
+  <script defer src="js/main.v420.min.js?v=b5fd5cf5c6b2"></script>
   <script defer src="js/gallery.v420.min.js?v=4c30cec9d088"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=83039d6c2f96"></script>
@@ -3872,7 +3872,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=6563105f59bc', { updateViaCache: 'none' })
+            .register('/sw.js?v=7b5501a91152', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

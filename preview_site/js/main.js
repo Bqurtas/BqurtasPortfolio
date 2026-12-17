@@ -129,9 +129,16 @@
       window.__bqViewportScale = scale;
       document.documentElement.style.setProperty('--bq-viewport-scale', String(scale));
     }
-    window.__bqViewportLayout?.refresh();
+    if (measured) window.__bqViewportLayout?.refresh();
   };
-  update();
+  /* First read once this file has set the page up (the home deck wraps its
+     papers further down): read here, the probe laid the whole page out before
+     that wrapping, and the wrapping made the browser lay every paper out a
+     second time. Nothing reads these values before the file has run. */
+  let measured = false;
+  queueMicrotask(() => {
+    try { update(); } finally { measured = true; }
+  });
   window.addEventListener('resize', update, { passive: true });
   // Some browsers dispatch resize before recalculating svh. Observe the
   // probe's settled size too, otherwise every paper keeps the previous size
@@ -147,7 +154,13 @@
   const callbacks = new Set();
   const pending = new Set();
   const touch = window.matchMedia('(hover: none), (pointer: coarse)');
-  let width = window.innerWidth, height = window.__bqPaperViewport?.height || window.innerHeight;
+  let width = 0, height = 0;
+  /* On a phone innerWidth lays the page out; read here, it did so before the
+     home deck was wrapped. Read once the file has run, like the scale above. */
+  queueMicrotask(() => {
+    width = window.innerWidth;
+    height = window.__bqPaperViewport?.height || window.innerHeight;
+  });
   let settling = false, timer = 0;
   const flush = () => {
     clearTimeout(timer);
@@ -280,7 +293,6 @@ document.addEventListener('DOMContentLoaded', () => {
       roomName.dataset.i18n = key;
       roomName.textContent = label;
     }
-    document.documentElement.style.setProperty('--room-index', String(Math.max(0, Object.keys(roomLabelKeys).indexOf(room))));
   };
   const originalApplyLang = window.applyLang;
   window.applyLang = function(lang) {
@@ -877,7 +889,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!open && !restoreScroll) {
       menuRestoreScroll = false;
       // A newly selected room starts at its hero beneath the route curtain.
-      document.body.style.setProperty('--bq-menu-scroll-y', '0px');
+      // Unset already means 0px (its one reader falls back to it); written
+      // anyway at startup, it restyled every element of the page.
+      if (document.body.style.getPropertyValue('--bq-menu-scroll-y')) {
+        document.body.style.setProperty('--bq-menu-scroll-y', '0px');
+      }
     }
     // A route can change beneath the curtain before the menu's close finishes.
     // Cancel its old scroll destination without removing the transition guards.
@@ -3004,6 +3020,21 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   const paperTasks = [];
   let paperTaskChannel = null;
   const postPaperTask = (job) => {
+    /* While the first view is still hidden behind the stylesheet gate, ahead
+       of the page's other queued work (its load event, timers, late
+       callbacks): the first view waits for these papers, and as ordinary
+       tasks that work slipped in between them and pushed the first view
+       back. Nothing is drawn behind the gate, so no frame is lost. Once the
+       page shows they are ordinary tasks again: ahead of everything they
+       would also hold back the page's frames (the opening, the deck) until
+       the whole pass had run. */
+    if (!window.__bqShellReady
+      && document.documentElement.classList.contains('bq-css-pending')
+      && typeof window.scheduler?.postTask === 'function') {
+      window.scheduler.postTask(job, { priority: 'user-blocking' })
+        .catch((error) => { if (typeof window.reportError === 'function') window.reportError(error); });
+      return;
+    }
     if (typeof MessageChannel !== 'function') {
       setTimeout(job, 0);
       return;
@@ -4262,6 +4293,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     const measureSplit = () => {
       if (sheets.some((sheet) => sheet.dataset.paperFitGroup
         && sheet.hasAttribute('data-paper-fit') && !readingPaper(sheet))) return false;
+      /* The shell revision this pass measures. A font or frame change that
+         lands between its tasks must not let the closing pass reveal papers
+         fitted before it: they are fitted again (splitAgain) and that pass
+         reveals them. */
+      const revision = shellRevision;
       const vh = Math.max(window.innerHeight || 0, 1);
       const later = [];
       const papers = terminalSheet ? [...sheets, terminalSheet] : sheets;
@@ -4272,7 +4308,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         else later.push(fit);
       });
       if (!later.length) {
-        runPass();
+        runPass(revision);
         return true;
       }
       const pass = {};
@@ -4296,7 +4332,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           const again = splitAgain;
           splitPass = null;
           splitAgain = false;
-          runPass();
+          runPass(revision);
           if (again) queueMeasure();
         } catch (error) {
           if (splitPass === pass) dropSplit();
@@ -4338,11 +4374,19 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         // The visitor's own pass replaces the one in flight, whole.
         dropSplit();
       }
-      if (!now && hasMeasured && window.__bqShellReady && measureSplit()) return;
+      /* The first pass runs behind the startup gate (html.bq-css-pending draws
+         nothing) and the shell is revealed only after its closing pass has
+         measured every paper, so no one can see a paper between two of its
+         tasks: it is split like a pass the page starts on its own. As one task
+         it was the longest of the whole startup. The same holds for the pass
+         the shell fonts ask for before the reveal. */
+      const behindGate = !window.__bqShellReady
+        && document.documentElement.classList.contains('bq-css-pending');
+      if ((behindGate || (!now && hasMeasured && window.__bqShellReady)) && measureSplit()) return;
       runPass();
     };
 
-    function runPass() {
+    function runPass(revision = shellRevision) {
       const readingState = captureReadingState();
       const pin = refreshPin();
       /* The final card of a stack has no sibling below it, so it cannot buy its
@@ -4529,7 +4573,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       });
 
       hasMeasured = true;
-      measuredShellRevision = shellRevision;
+      measuredShellRevision = revision;
       if (readingState) {
         const newStart = Number(readingState.scroller.dataset.paperStart);
         const newOverflow = Number(readingState.scroller.dataset.paperOverflow) || 0;

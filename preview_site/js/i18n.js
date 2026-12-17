@@ -281,35 +281,52 @@ window.applyLang = function(lang) {
     // server's route title and seed those callbacks from the translated DOM.
     Object.keys(dict).filter(key => key.startsWith('meta.title.')).forEach(key => delete dict[key]);
   } else {
-    document.documentElement.lang = documentLang;
-    document.documentElement.dir = dict.dir;
-    document.documentElement.dataset.lang = activeLang;
+    /* Written only when they change. Setting lang, even to the value it
+       already had, made the browser match every :lang() rule again and
+       restyle the whole page while it started. */
+    const root = document.documentElement;
+    if (root.lang !== documentLang) root.lang = documentLang;
+    if (root.dir !== dict.dir) root.dir = dict.dir;
+    if (root.dataset.lang !== activeLang) root.dataset.lang = activeLang;
     window.__bqLanguagePainted = true;
   }
 
-  /* text content */
+  /* text content. Only what differs is rewritten: the page already carries
+     nearly all of this copy (the English page 493 of its 502 texts), and
+     rewriting identical markup re-parsed every one of them and laid the whole
+     page out again while it started. The test is on the parsed form, so a
+     quote or an entity written differently in the dictionary still counts as
+     the same text; whatever differs is written exactly as before. */
+  let parsed = null;
+  const sameMarkup = (el, html) => {
+    const now = el.innerHTML;
+    if (now === html) return true;
+    parsed = parsed || document.createElement('template');
+    parsed.innerHTML = html;
+    return parsed.innerHTML === now;
+  };
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (preserveServerCopy) dict[key] = el.innerHTML;
-    else if (dict[key] !== undefined) el.innerHTML = dict[key];
+    else if (dict[key] !== undefined && !sameMarkup(el, dict[key])) el.innerHTML = dict[key];
   });
   /* placeholders */
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');
     if (preserveServerCopy) dict[key] = el.getAttribute('placeholder');
-    else if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    else if (dict[key] !== undefined && el.getAttribute('placeholder') !== String(dict[key])) el.setAttribute('placeholder', dict[key]);
   });
   /* accessible names */
   document.querySelectorAll('[data-i18n-aria]').forEach(el => {
     const key = el.getAttribute('data-i18n-aria');
     if (preserveServerCopy) dict[key] = el.getAttribute('aria-label');
-    else if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    else if (dict[key] !== undefined && el.getAttribute('aria-label') !== String(dict[key])) el.setAttribute('aria-label', dict[key]);
   });
   /* <option> labels */
   document.querySelectorAll('[data-i18n-opt]').forEach(el => {
     const key = el.getAttribute('data-i18n-opt');
     if (preserveServerCopy) dict[key] = el.textContent;
-    else if (dict[key] !== undefined) el.textContent = dict[key];
+    else if (dict[key] !== undefined && el.textContent !== String(dict[key])) el.textContent = dict[key];
   });
 
   /* expose for dynamic strings + let the app re-localise (tab header, title…) */

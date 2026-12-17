@@ -38,7 +38,10 @@ function element(id) {
       remove: (...values) => values.forEach(value => classes.delete(value)),
       toggle(value, force) { if (force ?? !classes.has(value)) classes.add(value); else classes.delete(value); },
     },
-    style: { setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; } },
+    style: {
+      setProperty(name, value) { this[name] = value; }, removeProperty(name) { delete this[name]; },
+      getPropertyValue(name) { return this[name] ?? ''; },
+    },
     setAttribute(name, value) { this.attrs[name] = value; }, removeAttribute(name) { delete this.attrs[name]; },
     getAttribute(name) { return this.attrs[name] ?? null; },
     contains(item) { return item === this || this.children.some(child => child.contains(item)); },

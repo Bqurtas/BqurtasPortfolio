@@ -38,7 +38,11 @@ function page(lang, { serverRendered = true } = {}) {
   };
   const context = vm.createContext({
     window: {},
-    document: { documentElement: root, querySelectorAll(selector) { return nodes[selector] || []; } },
+    document: {
+      documentElement: root, querySelectorAll(selector) { return nodes[selector] || []; },
+      // applyLang compares markup through a template; this copy holds plain strings.
+      createElement: () => ({ innerHTML: '' }),
+    },
     localStorage: { setItem(key, value) { saved.push([key, value]); } }
   });
   vm.runInContext(source, context);

@@ -21,6 +21,8 @@ function fixture({ touch = true } = {}) {
   const window = { ...target(), innerWidth: 390, innerHeight: 700, visualViewport: target(), matchMedia: () => ({ matches: touch }) };
   vm.runInNewContext(main.slice(start, end), {
     window,
+    // The initial reading runs as a microtask, before any event can arrive.
+    queueMicrotask(callback) { callback(); },
     setTimeout(callback, ms) { timers.set(++id, { callback, at: clock + ms }); return id; },
     clearTimeout(key) { timers.delete(key); },
   });

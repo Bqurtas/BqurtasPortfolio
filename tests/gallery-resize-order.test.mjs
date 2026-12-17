@@ -37,6 +37,8 @@ function fixture() {
   };
   const context = vm.createContext({
     window,
+    // The scheduler's initial reading runs as a microtask, before any event.
+    queueMicrotask(callback) { callback(); },
     setTimeout(callback) { timers.set(++timerId, callback); return timerId; },
     clearTimeout(id) { timers.delete(id); },
     requestAnimationFrame(callback) { frames.push(callback); },
