@@ -220,6 +220,7 @@ test('the footer waits for the entire final paper reading distance before coveri
       readingTracks: new WeakMap(),
       pin: 10, window: { scrollY: 0 },
       document: { createElement: () => ({ style: style(), setAttribute() {}, remove() { spacer = null; } }) },
+      deckTrack: (className) => Object.assign(context.document.createElement(), { className }),
       getComputedStyle: node => ({
         borderTopWidth: '0px', paddingTop: '0px',
         marginTop: node.style?.['margin-top'] || '0px', marginBottom: '10px',

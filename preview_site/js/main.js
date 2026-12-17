@@ -85,6 +85,7 @@
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText = 'position:fixed;inset:0 auto auto 0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none;contain:strict;';
   (document.body || document.documentElement).appendChild(probe);
+  let writtenScale = 1;
   const update = () => {
     const height = probe.getBoundingClientRect().height || window.innerHeight || 720;
     /* Short windows (a phone on its side, a laptop with a small browser) draw
@@ -121,12 +122,17 @@
     const dockGrow = (window.innerWidth || 0) >= 1025 ? Math.min(1.3, grow) : 1;
     if (window.__bqViewportScale === scale && (window.__bqViewportGrow || 1) === grow && (window.__bqDockGrow || 1) === dockGrow) return;
     window.__bqViewportGrow = grow;
+    window.__bqViewportScale = scale;
     if ((window.__bqDockGrow || 1) !== dockGrow) {
       window.__bqDockGrow = dockGrow;
       document.documentElement.style.setProperty('--bq-dock-grow', String(dockGrow));
     }
-    if (window.__bqViewportScale !== scale) {
-      window.__bqViewportScale = scale;
+    /* Like the dock's growth, the scale goes on <html> only when it differs
+       from what the page already holds: the stylesheets read it as
+       var(--bq-viewport-scale, 1), and an inherited value written on <html>
+       restyles every element. On a window 720px tall or more it stays 1. */
+    if (writtenScale !== scale) {
+      writtenScale = scale;
       document.documentElement.style.setProperty('--bq-viewport-scale', String(scale));
     }
     if (measured) window.__bqViewportLayout?.refresh();
@@ -3785,6 +3791,12 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
      margin, the same distance came off its sticky travel, so on a short window
      it slid away before the last paper landed on it. */
   const readingTracks = new WeakMap();
+  const deckTrack = (className) => {
+    const track = document.createElement('div');
+    track.className = className;
+    track.setAttribute('aria-hidden', 'true');
+    return track;
+  };
   const setReadingTrack = (sheet, distance) => {
     let entry = readingTracks.get(sheet);
     if (!(distance > 0)) {
@@ -3795,15 +3807,29 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       return;
     }
     if (!entry) {
-      const track = document.createElement('div');
-      track.className = 'paper-reading-track';
-      track.setAttribute('aria-hidden', 'true');
-      entry = { track, distance: 0 };
+      entry = { track: deckTrack('paper-reading-track'), distance: 0 };
       readingTracks.set(sheet, entry);
     }
     if (sheet.nextElementSibling !== entry.track) sheet.after(entry.track);
     entry.track.style.setProperty('height', `${distance}px`, 'important');
     entry.distance = distance;
+  };
+  /* The home deck's two tracks go in with its cards, while the whole deck is
+     styled for the first time anyway. Added by the first measure instead, a
+     new child of the deck re-matched every card in it (the deck's sibling
+     rules walk all its children): about a thousand elements restyled in a
+     task that holds the page. They stay empty until that measure sizes them,
+     and it removes one the deck turns out not to need. */
+  const primeDeckTracks = (root, rootSheets) => {
+    const beforeTail = rootSheets[rootSheets.length - 2];
+    if (beforeTail && !readingTracks.has(beforeTail)) {
+      const entry = { track: deckTrack('paper-reading-track'), distance: 0 };
+      readingTracks.set(beforeTail, entry);
+      beforeTail.after(entry.track);
+    }
+    if (rootSheets.length && !root.querySelector(':scope > .paper-tail-track')) {
+      root.appendChild(deckTrack('paper-tail-track'));
+    }
   };
 
   window.__bqScrollPaperTarget = (target, { behavior = 'smooth', block = 'start' } = {}) => {
@@ -4081,7 +4107,6 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         sheet.style.setProperty('--bq-out', '0');
         sheet.style.setProperty('--bq-fade', '0');
         sheet.style.setProperty('--bq-veil', '0');
-        sheet.style.setProperty('--bq-push-y', '0px');
         sheet.classList.remove('is-paper-gone', 'is-paper-deep');
         sheet.inert = false;
       });
@@ -4178,7 +4203,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         if (was && was.out === out && was.fade === fade && was.veil === veil && was.covered === fullyCovered) return;
         coverCache.set(curr, { out, fade, veil, covered: fullyCovered });
 
-        if (!was) curr.style.setProperty('--bq-push-y', '0px');
+        /* No --bq-push-y write: nothing moves a card by it, the stylesheets
+           read var(--bq-push-y, 0px), and an inherited value written on a
+           card marks everything in it for restyling. */
         if (!was || was.out !== out) curr.style.setProperty('--bq-out', out);
         if (!was || was.fade !== fade) curr.style.setProperty('--bq-fade', fade);
         if (!was || was.veil !== veil) curr.style.setProperty('--bq-veil', veil);
@@ -4527,11 +4554,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          root.offsetHeight grows with it, so the footer offset stays correct. */
       let tailSpacer = root.querySelector(':scope > .paper-tail-track');
       if (tailTrack > 0) {
-        if (!tailSpacer) {
-          tailSpacer = document.createElement('div');
-          tailSpacer.className = 'paper-tail-track';
-          tailSpacer.setAttribute('aria-hidden', 'true');
-        }
+        if (!tailSpacer) tailSpacer = deckTrack('paper-tail-track');
         if (root.lastElementChild !== tailSpacer) root.appendChild(tailSpacer);
         tailSpacer.style.setProperty('height', `${tailTrack}px`, 'important');
       } else if (tailSpacer) {
@@ -4731,6 +4754,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         wrapPaperScroll(footer);
       }
 
+      primeDeckTracks(design, sections);
       bindStack(design, [...sections, footer].filter(Boolean), { requireActive: true });
     }
   }

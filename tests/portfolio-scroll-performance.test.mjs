@@ -218,22 +218,24 @@ test('viewport height scales content and restores it without scroll-time writes'
   // The first reading runs as a microtask, before any event can arrive.
   vm.runInNewContext(moduleSource('viewportContentScale'), { window, document, queueMicrotask: callback => callback() });
   assert.equal(window.__bqViewportScale, 1);
+  assert.deepEqual(writes, [], 'scale 1 is the stylesheet default: <html> is not restyled for it');
   window.innerHeight = smallViewportHeight = 480;
   window.fire('resize');
   assert.equal(window.__bqViewportScale, .82, 'a short window stops at the reading floor');
   window.fire('resize');
   window.fire('scroll');
-  assert.equal(writes.length, 2, 'unchanged dimensions and native scrolling do not write styles');
+  assert.equal(writes.length, 1, 'unchanged dimensions and native scrolling do not write styles');
   window.innerHeight = 560;
   window.fire('resize');
   assert.equal(window.__bqViewportScale, .82, 'hiding phone browser chrome keeps the existing scale');
-  assert.equal(writes.length, 2, 'chrome-only resize cannot rescale the reel after a scroll frame');
+  assert.equal(writes.length, 1, 'chrome-only resize cannot rescale the reel after a scroll frame');
   window.innerHeight = smallViewportHeight = 320;
   window.fire('resize');
   assert.equal(window.__bqViewportScale, .82, 'the reading floor keeps controls usable');
   window.innerHeight = smallViewportHeight = 900;
   window.fire('resize');
   assert.equal(window.__bqViewportScale, 1, 'expanding restores the original composition');
+  assert.deepEqual(writes.at(-1), ['--bq-viewport-scale', '1'], 'and writes it back');
 });
 
 test('a CSS viewport that settles after resize refreshes the fitted papers without a second resize', () => {
