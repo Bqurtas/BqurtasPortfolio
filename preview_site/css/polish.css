@@ -3890,7 +3890,9 @@ html:root { --bq-dock-inset: calc(var(--bq-deck-gutter, 14px) + 34px); }
      slides away during a scroll the screen grows, and the bar goes down with
      it on the browser's own clock. Anchored to the small viewport it stayed
      up instead, so the chat (anchored to the edge) slid under it (owner,
-     2026-12-16). It never sinks below the paper's painted foot (100lvh). */
+     2026-12-16). It never sinks below the paper's painted foot (100lvh).
+     The paper's lower rim (.bq-deck-foot) stands on the same edge, so the
+     card grows with the bar and the bar never goes down ahead of it. */
   html body .mobilebar.mobilebar,
   html[dir="rtl"] body .mobilebar.mobilebar,
   html body.nav-compact:not(.menu-open) .mobilebar.mobilebar,
@@ -4479,12 +4481,34 @@ html[dir='rtl'] body #design#design#design .hero-editorial .hero-kicker { letter
    screen and the next card still rises through the rim. Nothing here runs
    per frame: lvh and svh change only with the window.
    ========================================================================== */
+html body > .bq-deck-foot { display: none !important; }
 @media (max-width: 820px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
   html:root { --bq-paper-reach: max(0px, calc(100lvh - 100svh)); }
-  /* The frame follows the screen, never past the painted paper. */
+  /* Two pieces make the rim, each on the clock of the edge it follows (owner,
+     2026-12-17: the menu bar went down before the card grew). The frame keeps
+     the top and the sides and reaches the paper's painted foot. The lower rim
+     (.bq-deck-foot) stands on the screen's own lower edge, like the menu bar,
+     so while the toolbar slides away the browser carries the rim and the bar
+     down together, frame by frame, and the card grows as the bar goes. A rim
+     sized from the screen (100%) grew only once the scroll had stopped, while
+     the bar had already gone down. Where the two pieces overlap they draw one
+     rim; the painted foot still limits the opening. */
   html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge {
     height: calc(var(--bq-stack-sheet-h) + var(--bq-paper-reach, 0px) - 2px) !important;
-    max-height: calc(100% - var(--bq-stack-top, 10px) - var(--bq-deck-gutter, 10px) - 2px) !important;
+    max-height: none !important;
+  }
+  html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-foot {
+    display: block !important;
+    position: fixed;
+    top: auto;
+    bottom: calc(var(--bq-deck-gutter, 10px) + 1px);
+    inset-inline: calc(var(--bq-deck-gutter, 10px) + 1px);
+    height: calc(var(--bq-deck-radius, 22px) + 2px);
+    /* Square on top, so nothing of it shows above its upper edge. */
+    border-radius: 0 0 max(0px, calc(var(--bq-deck-radius, 22px) - 1px)) max(0px, calc(var(--bq-deck-radius, 22px) - 1px));
+    background: transparent;
+    z-index: 101;
+    pointer-events: none;
   }
   /* The paper's lower corners are square here: the frame's rim rounds them while the
      toolbar shows, and with the toolbar away the paper runs straight on into its
@@ -4507,6 +4531,9 @@ html[dir='rtl'] body #design#design#design .hero-editorial .hero-kicker { letter
 }
 @layer bq-flat {
   @media (max-width: 820px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
+    html body > .bq-deck-foot {
+      box-shadow: 0 64px 0 64px var(--bq-paper-underlay, #0a0a0a) !important;
+    }
     html body :is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack > .paper-sheet:not(.work, .footer, .paper-sheet--footer),
     html body #portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
       box-shadow: 0 var(--bq-paper-reach, 0px) 0 0 var(--bq-paper-foot, var(--bq-paper-sheet, #f3f3f3)) !important;
