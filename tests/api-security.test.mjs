@@ -53,6 +53,7 @@ test('2FA status is server-backed and logout expires the host cookie', async (t)
     request: new Request(`${ORIGIN}/api/2fa`, { headers: { Cookie: cookie } }),
     env: { SESSION_SECRET, DASH_PIN: '123456', TOTP_SECRET: 'JBSWY3DPEHPK3PXP', DB: sessionStore(t) }
   });
+  assert.equal(status.headers.get('x-robots-tag'), 'noindex', 'an API answer is not a search result');
   assert.deepEqual(await status.json(), {
     ok: true,
     configured: true,

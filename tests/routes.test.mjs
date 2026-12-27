@@ -21,6 +21,15 @@ test('retired routes redirect to canonical destinations and preserve locale/quer
   assert.equal(stationery.status, 301);
   assert.equal(stationery.headers.get('location'), 'https://bqurtas.com/design/stationery');
 
+  // The parent address of a work page, and the tab that was removed, never end in a 404.
+  for (const [path, target] of [['/design/invoices', '/design/stationery'], ['/design/flex', '/design/other'],
+    ['/ku/design/tickerlogo', '/ku/design/logo'], ['/tr/design/general', '/tr/design'], ['/ar/design/ai', '/ar/design']]) {
+    const parent = await runRoute(path);
+    assert.equal(parent.status, 301, path);
+    assert.equal(parent.headers.get('location'), 'https://bqurtas.com' + target, path);
+  }
+  assert.equal((await runRoute('/design/constructor')).status, 404);
+
   const studio = await runRoute('/ar/panjamor');
   assert.equal(studio.status, 301);
   assert.equal(studio.headers.get('location'), 'https://bqurtas.com/ar/contact');

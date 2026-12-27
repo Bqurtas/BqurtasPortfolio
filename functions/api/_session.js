@@ -281,6 +281,8 @@ export function noStoreHeaders(extra = {}) {
        browser were ever made to render it, it runs nothing and frames nothing. */
     'Cross-Origin-Resource-Policy': 'same-origin',
     'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; sandbox",
+    /* Google reads the addresses in our scripts and had crawled /api/2fa. */
+    'X-Robots-Tag': 'noindex',
     ...extra
   };
 }

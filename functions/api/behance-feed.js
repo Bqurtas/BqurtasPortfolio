@@ -13,6 +13,7 @@ const reply = (body, maxAge, state) => new Response(JSON.stringify(body), {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': `public, max-age=${maxAge}`,
     'CDN-Cache-Control': `public, max-age=${maxAge}`,
+    'X-Robots-Tag': 'noindex',
     'X-Behance-Feed': state,
   },
 });

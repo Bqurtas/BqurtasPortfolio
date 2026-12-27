@@ -14,6 +14,7 @@
 
 import { MEDIA_ARCHIVE_ROUTES } from './_media-archive-routes.js';
 import { parseWorkPath, serveWorkPage } from './_work-page.js';
+import { COLLECTIONS, collectionPath } from './_gallery-catalog.js';
 import { untransformedDocument } from './_untransformed.js';
 import { listPublishedPosts, getPublishedPost, cmsContentDates } from './api/_cms.js';
 import { readRequestBytes } from './api/_session.js';
@@ -143,8 +144,11 @@ function retiredRedirectPath(pathname) {
   /* The Design Room lives at /design; /portfolio is only a way in. */
   if (seg.length === 1 && first === 'portfolio') return prefix + '/design';
   if (seg.length === 1 && ['panjamor', 'pencemor', 'brandboard'].includes(first)) return prefix + '/contact';
-  if (seg.length === 2 && first === 'design' && ['business', 'invoices'].includes(seg[1])) {
-    return prefix + '/design/stationery';
+  /* /design/flex: a collection without a tab of its own opens the tab that shows it (its works keep
+     /design/flex/<n>). The AI tab is gone; its address opens the whole room. */
+  if (seg.length === 2 && first === 'design' && !TABS.includes(seg[1])) {
+    if (seg[1] === 'ai') return prefix + '/design';
+    if (Object.hasOwn(COLLECTIONS, seg[1])) return prefix + collectionPath(seg[1]);
   }
   return '';
 }
