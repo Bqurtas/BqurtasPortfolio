@@ -4186,6 +4186,31 @@ html:root[data-theme] body .footer.footer-v249 .footer-bottom [data-privacy-open
   outline: 2px solid currentColor !important;
   outline-offset: 3px !important;
 }
+/* Prices & answers: the way from any page to /answers, in the same quiet voice as the
+   privacy control and on the line under it, so the footer's three-part row is unchanged. */
+html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  justify-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+  padding: 8px 10px !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-family: Manrope, "Noto Naskh Arabic", system-ui, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers:hover {
+  color: #fff !important;
+}
+html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers:focus-visible {
+  outline: 2px solid currentColor !important;
+  outline-offset: 3px !important;
+}
 /* The round go-up control stands in the inline-end corner at the page's end. On the
    smallest phones (320-360 px wide) the footer's last row reached under it; the row keeps
    clear of it there (inline-end flips by itself in Sorani and Arabic). From 375 px up the
@@ -4217,6 +4242,9 @@ html:root[data-theme] body .footer.footer-v249 .footer-bottom [data-privacy-open
     width: 100% !important;
     max-width: none !important;
     text-align: center !important;
+  }
+  html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers {
+    grid-row: 3 !important;
   }
 }
 
@@ -8503,3 +8531,21 @@ html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .bio-block-lede { font-size:
 html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tools-cat { font-size: clamp(12px, .2vw + 11px, 13.5px) !important; }
 html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tool-name { font-size: clamp(13px, .2vw + 12px, 14.5px) !important; }
 html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tools-typing { font-size: clamp(13.5px, .2vw + 12.5px, 15px) !important; line-height: 1.6 !important; }
+
+/* ═════ a window as tall as the page (search engines, 2026-12-28) ═════
+   Google draws a page twice: in a phone's window, then in one window as tall as the whole
+   document. Every sheet is sized from the window, so there each one became 25,000 px tall
+   and the picture Google kept of every room was black: it filed the Design tabs as copies of
+   the homepage. No screen is that tall and that narrow, so nothing here reaches a visitor. In
+   that window the paper keeps the size it has on a screen (index.html, viewportPaperFrame),
+   and the frame, which would cover the sheet below the first one, stands aside. */
+@layer bq-flat {
+  @media (min-height: 3000px) and (max-aspect-ratio: 1/3) {
+    html:root,
+    html.bq-compact,
+    html body :is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack {
+      --bq-stack-sheet-h: calc(var(--bq-frame-height, 900px) - (var(--bq-deck-gutter, 10px) * 2)) !important;
+    }
+    html body > :is(.bq-deck-edge, .bq-deck-foot) { display: none !important; }
+  }
+}

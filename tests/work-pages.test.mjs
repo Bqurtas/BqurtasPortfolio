@@ -154,6 +154,10 @@ test('an image work page is a complete, crawlable, same-origin document', async 
   const image = graph.find((node) => node['@type'] === 'ImageObject');
   assert.equal(image.contentUrl, 'https://bqurtas.com/media/Book/BookCover7.webp');
   assert.equal(image.creator['@id'], 'https://bqurtas.com/#person');
+  // The page that names him and the site by reference also says who and what they are.
+  const byId = new Map(graph.map((node) => [node['@id'], node['@type']]));
+  assert.equal(byId.get('https://bqurtas.com/#person'), 'Person');
+  assert.equal(byId.get('https://bqurtas.com/#website'), 'WebSite');
   assert.equal(image.acquireLicensePage, 'https://bqurtas.com/contact');
   assert.equal(image.representativeOfPage, true);
   assert.equal(image.width.value, 696);
@@ -385,7 +389,7 @@ test('every distinct gallery image and film appears exactly once, under its own 
   assert.doesNotMatch(xml, /githubusercontent|jsdelivr/);
 
   const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
-  const homepage = urls.find(block => /<loc>https:\/\/bqurtas\.com<\/loc>/.test(block));
+  const homepage = urls.find(block => /<loc>https:\/\/bqurtas\.com\/<\/loc>/.test(block));
   assert.ok(homepage);
   // The home lists exactly the portraits its cards render (the X-ray and the note show his sketch),
   // each under its exact fingerprinted URL.

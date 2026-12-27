@@ -8,8 +8,10 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', value === 'dark' ? '#151713' : '#f5f4f0');
     document.querySelectorAll('[data-site-theme]').forEach(button => {
-      button.textContent = value === 'dark' ? 'Light mode' : 'Dark mode';
       button.setAttribute('aria-pressed', String(value === 'dark'));
+      // A page in another language names the control itself (data-label).
+      if (button.dataset && button.dataset.label) return;
+      button.textContent = value === 'dark' ? 'Light mode' : 'Dark mode';
       button.setAttribute('aria-label', value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
   }

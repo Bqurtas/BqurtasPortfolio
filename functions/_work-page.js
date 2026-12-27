@@ -114,12 +114,15 @@ function structuredData(item, copy, canon, list) {
       {
         '@type': 'BreadcrumbList', '@id': canon + '#breadcrumb',
         itemListElement: crumbs.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url }))
-      }
+      },
+      /* Named above by @id: a reader that takes one page at a time finds both here. */
+      { '@type': 'WebSite', '@id': SITE + '/#website', name: AUTHOR, url: SITE + '/' },
+      person
     ]
   };
 }
 
-const STYLE = `
+export const STYLE = `
 ${KUFI_FACES}
 :root{--bed:#e8e9e5;--paper:#f3f3f3;--plate:#fff;--ink:#141414;--ink-2:#2c2c2c;--muted:#6a6a6a;--line:rgba(20,20,20,.12);--bed-ink:#232421;--bed-muted:#60625a;--sans:'Noto Kufi Arabic',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;color-scheme:light}
 :root[data-theme="dark"]{--bed:#0b0b0c;--paper:#181a17;--plate:#20231d;--ink:#eeefe8;--ink-2:#d0d3c8;--muted:#aeb1a6;--line:#383c33;--bed-ink:#eeefe8;--bed-muted:#aeb1a6;color-scheme:dark}
@@ -303,7 +306,7 @@ ${twitter}
         <figcaption class="mono"><span>${esc(copy.title)} — ${esc(AUTHOR)}</span><span>${esc(format)}</span></figcaption>
       </figure>
       <div class="meta">
-        <p class="eyebrow mono">No. ${esc(pad2(item.index))} of ${esc(pad2(list.length))} · ${esc(c.title)}</p>
+        <p class="eyebrow mono">No. ${esc(pad2(at + 1))} of ${esc(pad2(own.length))} · ${esc(c.title)}</p>
         <h1>${esc(copy.title)}</h1>
         <p class="lede">${esc(copy.sentence)}</p>
         <div class="local">
@@ -327,13 +330,13 @@ ${twitter}
       </div>
     </article>
     ${siblings ? `<section class="more" aria-labelledby="more-title">
-      <h2 class="mono" id="more-title">More ${esc(c.title)} works · ${esc(String(list.length))}</h2>
+      <h2 class="mono" id="more-title">More ${esc(c.title)} works · ${esc(String(own.length))}</h2>
       <ol class="chips">${siblings}<li><a class="all mono" href="${esc(collectionHref)}">View collection <span aria-hidden="true">→</span></a></li></ol>
     </section>` : ''}
   </main>
   <footer class="foot mono">
     <span>© 2014–${year} ${esc(AUTHOR)} · Hewlêr, Kurdistan</span>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/design">All work</a><a href="/contact">Start a project</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/design">All work</a><a href="/answers">Prices &amp; answers</a><a href="/contact">Start a project</a></nav>
   </footer>
 </div>
 ${BACK_TO_TOP_HTML}

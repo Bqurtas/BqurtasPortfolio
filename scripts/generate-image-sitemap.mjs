@@ -62,7 +62,7 @@ export function buildImageSitemap(manifest, html = '') {
   if (home.length) {
     blocks.push([
       '  <url>',
-      `    <loc>${xmlEscape(SITE)}</loc>`,
+      `    <loc>${xmlEscape(SITE)}/</loc>`,
       ...home.map(imageBlock),
       '  </url>'
     ].join('\n'));

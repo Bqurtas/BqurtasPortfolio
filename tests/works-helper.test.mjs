@@ -246,9 +246,11 @@ test('titles and alt text follow the language, with Eastern digits in Sorani and
   assert.equal(ku.works.alt(book), `${GAL_I18N.ku.book.title} ٠٧ — بەرەکات قورتاس`);
   assert.equal(book.en, 'Book Cover 07');
 
-  const tr = page({ lang: 'tr' });
-  await tr.works.ready();
-  assert.equal(tr.works.get({ coll: 'book', index: 7 }).title, 'Book Cover 07', 'tr and sv fall back to English titles');
+  for (const [lang, title] of [['tr', 'Kitap Kapağı 07'], ['sv', 'Bokomslag 07']]) {
+    const { works } = page({ lang });
+    await works.ready();
+    assert.equal(works.get({ coll: 'book', index: 7 }).title, title, `${lang} has titles of its own`);
+  }
 
   // a language switch re-labels what the helper made, in place
   const nodes = [];

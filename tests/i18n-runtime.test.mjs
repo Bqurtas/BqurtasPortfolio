@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { minify } from 'terser';
 import { buildI18nRuntime, I18N_RUNTIME_TABLES } from '../scripts/build-i18n-runtime.mjs';
+import { SEARCH_COPY, SEARCH_TITLE_ROOMS, SEARCH_TITLE_TABS } from '../functions/_search-copy.js';
 
 const siteRoot = fileURLToPath(new URL('../preview_site',import.meta.url));
 const authored = await readFile(new URL('../preview_site/js/i18n.js',import.meta.url),'utf8');
@@ -13,6 +14,16 @@ const authoredMore = await readFile(new URL('../preview_site/js/i18n-more.js',im
 const built = await buildI18nRuntime(siteRoot);
 const plain = value => JSON.parse(JSON.stringify(value));
 const languages = ['en','ku','kmr','ar','fr','tr','sv'];
+
+/* The one deliberate difference between authored and built text: a document title is
+   the search title the edge sends, not the share title written in the dictionaries. */
+function withSearchTitles(window) {
+  for(const [lang,copy] of Object.entries(SEARCH_COPY)) {
+    const table=window.I18N[lang]; if(!table)continue;
+    for(const [room,key] of Object.entries(SEARCH_TITLE_ROOMS)) table['meta.title.'+room]=copy[key].t;
+    for(const tab of SEARCH_TITLE_TABS) table['meta.title.tab.'+tab]=copy[tab].t;
+  }
+}
 
 function browser({lang='en',server=false}={}) {
   const scripts=[], saved=[];
@@ -28,6 +39,7 @@ function browser({lang='en',server=false}={}) {
 
 test('compact initial and deferred tables reproduce every authored runtime table and all seven dictionaries',()=>{
   const expected=browser();expected.run(authored);expected.run(authoredMore);expected.context.window.__i18nMoreLoaded=true;
+  withSearchTitles(expected.context.window);
   const actual=browser();actual.run(built.initial);actual.run(built.more);actual.context.window.__i18nMoreLoaded=true;
   for(const key of I18N_RUNTIME_TABLES) assert.deepEqual(plain(actual.context.window[key]),plain(expected.context.window[key]),key);
   for(const lang of languages) {
@@ -38,7 +50,7 @@ test('compact initial and deferred tables reproduce every authored runtime table
 });
 
 test('English startup needs no extra request and keeps every English runtime label',()=>{
-  const expected=browser();expected.run(authored);expected.context.window.applyLang('en');
+  const expected=browser();expected.run(authored);withSearchTitles(expected.context.window);expected.context.window.applyLang('en');
   const actual=browser();actual.run(built.initial);actual.context.window.applyLang('en');
   assert.deepEqual(plain(actual.context.window.BQ_DICT),plain(expected.context.window.BQ_DICT));
   assert.equal(actual.scripts.length,0);

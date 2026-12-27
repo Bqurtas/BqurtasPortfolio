@@ -8,11 +8,13 @@ import { generateGalleryManifest } from './generate-gallery-manifest.mjs';
 import { generateMediaArchive } from './generate-media-archive.mjs';
 import { generateImageSitemap } from './generate-image-sitemap.mjs';
 import { generateLocalizedCopy } from './generate-localized-copy.mjs';
+import { generateAnswers } from './generate-answers.mjs';
 import { generateSiteSchema } from './generate-site-schema.mjs';
 import { generateFontAssets } from './fingerprint-font-assets.mjs';
 import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mjs';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
+import { dateSitemap } from './route-dates.mjs';
 import { pruneDeadCss, siteNames } from './css-prune.mjs';
 import { bucketSelectors } from './css-selector-buckets.mjs';
 
@@ -171,9 +173,9 @@ export function stripStaticBlogPosts(sitemap) {
 }
 
 export function stripUnverifiedStaticDates(sitemap) {
-  /* Room pages have no trusted per-page modification history. An old fixed
-     date (or today's build clock) misstates their content freshness. Keep
-     lastmod only in dynamic/generated sitemaps with a real content date. */
+  /* A fixed date in the file, or today's build clock, misstates how fresh a
+     page is. Whatever is written there is dropped; the only dates that go
+     back in are the days the pages' words changed (scripts/route-dates.mjs). */
   return sitemap.replace(/^[ \t]*<lastmod>[^<]*<\/lastmod>[ \t]*\r?\n/gm, '');
 }
 
@@ -320,6 +322,7 @@ export async function buildAssets() {
   const fonts = await generateFontAssets(projectRoot);
   if (fonts.changed.length) console.log('font assets -> immutable content-addressed URLs');
   if (await generateLocalizedCopy()) console.log('functions/_localized-copy.js -> browser translations for edge rendering');
+  if (await generateAnswers()) console.log('functions/_answers-data.js -> prices and answers for the /answers pages');
   await generateSiteSchema(projectRoot);
   await writeIfChanged(path.join(siteRoot, 'js/appearance.js'), APPEARANCE_JS);
   const manifest = await generateGalleryManifest();
@@ -382,10 +385,9 @@ export async function buildAssets() {
 
   const sitemapPath = path.join(siteRoot, 'sitemap.xml');
   const sitemap = await readFile(sitemapPath, 'utf8');
-  const staticPagesOnly = stripUnverifiedStaticDates(stripStaticBlogPosts(sitemap));
-  if (await writeIfChanged(sitemapPath, staticPagesOnly)) {
-    console.log('sitemap.xml -> static pages without unverified modification dates');
-  }
+  const dated = await dateSitemap(stripUnverifiedStaticDates(stripStaticBlogPosts(sitemap)));
+  if (dated.changed) console.log('scripts/route-dates.json -> the pages whose words changed');
+  if (await writeIfChanged(sitemapPath, dated.xml)) console.log('sitemap.xml -> static pages with the day their words last changed');
 
   return { serviceWorkerVersion: stamp };
 }

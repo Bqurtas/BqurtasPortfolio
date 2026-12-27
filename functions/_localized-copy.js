@@ -51,7 +51,7 @@ export const LOCALIZED_COPY = {
     "bio.languages": "Languages",
     "bio.lede": "<span class=\"dropcap\">B</span>arakat Qurtas Babakr — independent graphic designer, working between state protocol, editorial design, and quiet personal projects. Based in Erbil, Kurdistan Region of Iraq.",
     "bio.press": "Recognition & Sources",
-    "bio.press.lede": "Evidence, not adjectives: more than 1,000 finished works in the archive, about 25 organisations served since 2014, honours from the Kurdistan Region Presidency, and a name credited in print and press well beyond Kurdistan.",
+    "bio.press.lede": "Evidence, not adjectives: more than 1,000 finished works, about 25 organisations served since 2014, honours from the Kurdistan Region Presidency, and a name credited in print and press well beyond Kurdistan.",
     "bio.title": "A short, <em>honest</em> biography.",
     "blog.cta": "Click to read the full note",
     "blog.go": "Go",
@@ -122,7 +122,7 @@ export const LOCALIZED_COPY = {
     "ed.skills": "Law and International Law",
     "ed.sub": "Diploma of Law · 2020 — 2022",
     "ed.title": "Salahaddin University — Erbil",
-    "ex1.date": "Dec 2021 — Present · 4 yrs 9 mos",
+    "ex1.date": "Dec 2021 — Present · 5 yrs",
     "ex1.desc": "Office of the President of the Kurdistan Region. Author at Presidency of the Kurdistan Region of Iraq —",
     "ex1.loc": "Erbil Plains District, Erbil Governorate, Iraq",
     "ex1.more": "+16 skills",
@@ -136,6 +136,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "Kurdistan Regional Government · Part-time",
     "ex2.skills": "Protocol Officer, Video Camera",
     "ex2.title": "Former designer at Protocol Media",
+    "f.answers": "Prices &amp; answers",
     "f.avail": "Available for select commissions",
     "f.connect": "Connect",
     "f.cta.btn": "Start a conversation",
@@ -347,7 +348,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "Selection",
     "sx.bio.est": "Established",
     "sx.book-flip.end": "These are only a few. <em>The rest are in the archive.</em>",
-    "sx.book-flip.imprint": "Hewlêr · 2014 — 2026",
+    "sx.book-flip.imprint": "Hewlêr · 2014 — 2027",
     "sx.book-flip.title": "A book <em>of books</em>.",
     "sx.books.cta": "All book covers",
     "sx.books.eyebrow": "On the shelf",
@@ -507,7 +508,7 @@ export const LOCALIZED_COPY = {
     "bio.languages": "زمانەکان",
     "bio.lede": "<span class=\"dropcap\">ب</span>ەرەکات قورتاس بابەکر — دیزاینەری گرافیکی سەربەخۆ، لە نێوان پرۆتۆکۆڵی دەوڵەتی، دیزاینی ئەدیتۆریاڵ و پڕۆژەی کەسیی بێدەنگدا کاردەکات. نیشتەجێی هەولێر، هەرێمی کوردستانی عێراق.",
     "bio.press": "ناسینەوە و سەرچاوەکان",
-    "bio.press.lede": "بەڵگە، نەک وشەی گەورە: زیاتر لە ١٠٠٠ کاری تەواوکراو لە ئەرشیفەکەدا، نزیکەی ٢٥ دامەزراوە و شوێنی جیاواز لە ٢٠١٤ـەوە، ڕێزلێنان لە سەرۆکایەتیی هەرێمی کوردستانەوە، و ناوێک کە لە چاپەمەنی و میدیادا لە دەرەوەی کوردستانیش هاتووە.",
+    "bio.press.lede": "بەڵگە، نەک وشەی گەورە: زیاتر لە ١٠٠٠ کاری تەواوکراو، نزیکەی ٢٥ دامەزراوە و شوێنی جیاواز لە ٢٠١٤ـەوە، ڕێزلێنان لە سەرۆکایەتیی هەرێمی کوردستانەوە، و ناوێک کە لە چاپەمەنی و میدیادا لە دەرەوەی کوردستانیش هاتووە.",
     "bio.title": "بایۆگرافییەکی کورت و <em>ڕاست</em>.",
     "blog.cta": "کلیک بکە بۆ خوێندنەوەی تێبینییە تەواوەکە",
     "blog.go": "بڕۆ",
@@ -578,7 +579,7 @@ export const LOCALIZED_COPY = {
     "ed.skills": "یاسا و یاسای نێودەوڵەتی",
     "ed.sub": "دیپلۆمی یاسا · ٢٠٢٠ — ٢٠٢٢",
     "ed.title": "زانکۆی سەڵاحەدین — هەولێر",
-    "ex1.date": "کانوونی یەکەم ٢٠٢١ — ئێستا · ٤ ساڵ و ٦ مانگ",
+    "ex1.date": "کانوونی یەکەم ٢٠٢١ — ئێستا · ٥ ساڵ",
     "ex1.desc": "نووسینگەی سەرۆکی هەرێمی کوردستان. نووسەر لە سەرۆکایەتیی هەرێمی کوردستانی عێراق —",
     "ex1.loc": "قەزای دەشتی هەولێر، پارێزگای هەولێر، عێراق",
     "ex1.more": "+١٦ توانا",
@@ -592,6 +593,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "حکومەتی هەرێمی کوردستان · پارەوەخت",
     "ex2.skills": "ئەفسەری پرۆتۆکۆڵ، کامێرای ڤیدیۆ",
     "ex2.title": "کاری پێشووتر لە پرۆتۆکۆڵی میدیا",
+    "f.answers": "نرخ و وەڵامەکان",
     "f.avail": "ئامادە بۆ پڕۆژەی هەڵبژێردراو",
     "f.connect": "پەیوەندی",
     "f.cta.btn": "دەستپێبکە بە گفتوگۆ",
@@ -803,7 +805,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "دیاریکردن",
     "sx.bio.est": "دامەزراندن",
     "sx.book-flip.end": "ئەمانە تەنها چەند دانەیەکن. <em>ئەوانی تر لە ئەرشیفدان.</em>",
-    "sx.book-flip.imprint": "هەولێر · ٢٠١٤ — ٢٠٢٦",
+    "sx.book-flip.imprint": "هەولێر · ٢٠١٤ — ٢٠٢٧",
     "sx.book-flip.title": "کتێبێک <em>پڕ لە کتێب</em>.",
     "sx.books.cta": "هەموو بەرگی کتێبەکان",
     "sx.books.eyebrow": "لەسەر ڕەفەکە",
@@ -870,7 +872,7 @@ export const LOCALIZED_COPY = {
     "sx.split.posters": "پۆستەر",
     "sx.split.posters.line": "زنجیرە پۆستەری کلتووری، سیاسی و تایپۆگرافی.",
     "sx.split.social": "سۆشیال <em>میدیا</em>",
-    "sx.split.social.line": "گرێدی ئینستاگرام، کەمپەین و چیرۆکی دیجیتاڵ.",
+    "sx.split.social.line": "گریدی ئینستاگرام، کەمپەین و چیرۆکی دیجیتاڵ.",
     "sx.split.title": "یەک پراکتیک، <em>دوو ئاراستە</em>.",
     "sx.statement.line": "لە هەولێرەوە ناسنامە، کتێب و وێنە دروست دەکەم کە دوای داخستنی لاپەڕەکەش لە بیردا دەمێننەوە.",
     "sx.timeline.media": "کاروباری میدیا",
@@ -963,7 +965,7 @@ export const LOCALIZED_COPY = {
     "bio.languages": "Ziman",
     "bio.lede": "<span class=\"dropcap\">B</span>arakat Qurtas Babakr — sêwirmendê grafîk ê serbixwe, di navbera protokola dewletê, sêwirana edîtoriyal û projeyên kesane yên bêdeng de dixebite. Li Hewlêrê, Herêma Kurdistana Iraqê.",
     "bio.press": "Nasîn û Çavkanî",
-    "bio.press.lede": "Delîl, ne rengdêr: zêdetirî 1.000 karên temamkirî di arşîvê de, nêzîkî 25 saziyên cuda ji 2014-an ve, rûmet ji Serokatiya Herêma Kurdistanê, û navekî ku di çap û medyayê de li derveyî Kurdistanê jî derbas dibe.",
+    "bio.press.lede": "Delîl, ne rengdêr: zêdetirî 1.000 karên temamkirî, nêzîkî 25 saziyên cuda ji 2014-an ve, rûmet ji Serokatiya Herêma Kurdistanê, û navekî ku di çap û medyayê de li derveyî Kurdistanê jî derbas dibe.",
     "bio.title": "Jînenîgariyek kurt û <em>rastîn</em>.",
     "blog.cta": "Bitikîne ji bo xwendina nîşeya temam",
     "blog.go": "Here",
@@ -1034,7 +1036,7 @@ export const LOCALIZED_COPY = {
     "ed.skills": "Hiqûq û Hiqûqa Navneteweyî",
     "ed.sub": "Diploma Hiqûqê · 2020 — 2022",
     "ed.title": "Zanîngeha Selahedîn — Hewlêr",
-    "ex1.date": "Kanûna Yekem 2021 — Niha · 4 sal û 6 meh",
+    "ex1.date": "Kanûna Yekem 2021 — Niha · 5 sal",
     "ex1.desc": "Nivîsgeha Serokê Herêma Kurdistanê. Nivîskar li Serokatiya Herêma Kurdistana Iraqê —",
     "ex1.loc": "Navçeya Deşta Hewlêrê, Parêzgeha Hewlêrê, Iraq",
     "ex1.more": "+16 karîn",
@@ -1048,6 +1050,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "Hikûmeta Herêma Kurdistanê · Nîv-dem",
     "ex2.skills": "Efserê Protokolê, Kameraya Vîdyoyê",
     "ex2.title": "Xebata berê li Protokola Medyayê",
+    "f.answers": "Biha û bersiv",
     "f.avail": "Ji bo karên bijartî amade",
     "f.connect": "Têkilî",
     "f.cta.btn": "Danûstandinê dest pê bike",
@@ -1259,7 +1262,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "Hilbijartin",
     "sx.bio.est": "Damezrandin",
     "sx.book-flip.end": "Ev tenê çend heb in. <em>Yên din di arşîvê de ne.</em>",
-    "sx.book-flip.imprint": "Hewlêr · 2014 — 2026",
+    "sx.book-flip.imprint": "Hewlêr · 2014 — 2027",
     "sx.book-flip.title": "Pirtûkeke <em>tijî pirtûk</em>.",
     "sx.books.cta": "Hemû bergên pirtûkan",
     "sx.books.eyebrow": "Li ser refikê",
@@ -1419,7 +1422,7 @@ export const LOCALIZED_COPY = {
     "bio.languages": "اللغات",
     "bio.lede": "<span class=\"dropcap\">ب</span>ركات قرطاس بابكر — مصمّم جرافيك مستقل، يعمل بين بروتوكول الدولة والتصميم التحريري والمشاريع الشخصية الهادئة. مقيم في أربيل، إقليم كردستان العراق.",
     "bio.press": "التقدير والمصادر",
-    "bio.press.lede": "أدلة لا صفات: أكثر من ١٠٠٠ عمل منجز في الأرشيف، ونحو ٢٥ جهة ومؤسسة منذ ٢٠١٤، وتكريمات من رئاسة إقليم كردستان، واسم ورد في المطبوعات والصحافة خارج كردستان أيضًا.",
+    "bio.press.lede": "أدلة لا صفات: أكثر من ١٠٠٠ عمل منجز، ونحو ٢٥ جهة ومؤسسة منذ ٢٠١٤، وتكريمات من رئاسة إقليم كردستان، واسم ورد في المطبوعات والصحافة خارج كردستان أيضًا.",
     "bio.title": "سيرة قصيرة <em>صادقة</em>.",
     "blog.cta": "انقر لقراءة الملاحظة كاملة",
     "blog.go": "اذهب",
@@ -1490,7 +1493,7 @@ export const LOCALIZED_COPY = {
     "ed.skills": "القانون والقانون الدولي",
     "ed.sub": "دبلوم قانون · ٢٠٢٠ — ٢٠٢٢",
     "ed.title": "جامعة صلاح الدين — أربيل",
-    "ex1.date": "كانون الأول ٢٠٢١ — الآن · ٤ سنوات و٦ أشهر",
+    "ex1.date": "كانون الأول ٢٠٢١ — الآن · ٥ سنوات",
     "ex1.desc": "مكتب رئيس إقليم كردستان. كاتب في رئاسة إقليم كردستان العراق —",
     "ex1.loc": "قضاء سهل أربيل، محافظة أربيل، العراق",
     "ex1.more": "+١٦ مهارة",
@@ -1504,6 +1507,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "حكومة إقليم كردستان · دوام جزئي",
     "ex2.skills": "ضابط بروتوكول، كاميرا فيديو",
     "ex2.title": "عمل سابق في بروتوكول الإعلام",
+    "f.answers": "الأسعار والأجوبة",
     "f.avail": "متاح لمشاريع مختارة",
     "f.connect": "تواصل",
     "f.cta.btn": "ابدأ محادثة",
@@ -1715,7 +1719,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "التحديد",
     "sx.bio.est": "التأسيس",
     "sx.book-flip.end": "هذه بعضها فقط. <em>والبقية في الأرشيف.</em>",
-    "sx.book-flip.imprint": "أربيل · ٢٠١٤ — ٢٠٢٦",
+    "sx.book-flip.imprint": "أربيل · ٢٠١٤ — ٢٠٢٧",
     "sx.book-flip.title": "كتابٌ <em>مليءٌ بالكتب</em>.",
     "sx.books.cta": "كل أغلفة الكتب",
     "sx.books.eyebrow": "على الرف",
@@ -1875,7 +1879,7 @@ export const LOCALIZED_COPY = {
     "bio.languages": "Langues",
     "bio.lede": "<span class=\"dropcap\">B</span>arakat Qurtas Babakr — graphiste indépendant, œuvrant entre le protocole d'État, le design éditorial et de discrets projets personnels. Établi à Erbil, Région du Kurdistan d'Irak.",
     "bio.press": "Reconnais­sance & Sources",
-    "bio.press.lede": "Des preuves, pas des adjectifs : plus de 1 000 travaux achevés dans les archives, près de 25 organisations servies depuis 2014, des distinctions de la Présidence de la Région du Kurdistan, et un nom crédité dans l'imprimé et la presse bien au-delà du Kurdistan.",
+    "bio.press.lede": "Des preuves, pas des adjectifs : plus de 1 000 travaux achevés, près de 25 organisations servies depuis 2014, des distinctions de la Présidence de la Région du Kurdistan, et un nom crédité dans l'imprimé et la presse bien au-delà du Kurdistan.",
     "bio.title": "Une courte biographie, <em>honnête</em>.",
     "blog.cta": "Cliquez pour lire la note complète",
     "blog.go": "Aller",
@@ -1946,7 +1950,7 @@ export const LOCALIZED_COPY = {
     "ed.skills": "Droit et droit international",
     "ed.sub": "Diplôme de droit · 2020 — 2022",
     "ed.title": "Université Salahaddin — Erbil",
-    "ex1.date": "Déc. 2021 — Présent · 4 ans 6 mois",
+    "ex1.date": "Déc. 2021 — Présent · 5 ans",
     "ex1.desc": "Cabinet du Président de la Région du Kurdistan. Auteur à la Présidence de la Région du Kurdistan d'Irak —",
     "ex1.loc": "District de la plaine d'Erbil, Gouvernorat d'Erbil, Irak",
     "ex1.more": "+16 compétences",
@@ -1960,6 +1964,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "Gouvernement régional du Kurdistan · Temps partiel",
     "ex2.skills": "Officier de protocole, Caméra vidéo",
     "ex2.title": "Ancien poste au Protocole Média",
+    "f.answers": "Tarifs et réponses",
     "f.avail": "Disponible pour des commandes choisies",
     "f.connect": "Réseaux",
     "f.cta.btn": "Démarrer une conversation",
@@ -2171,7 +2176,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "Sélection",
     "sx.bio.est": "Établi",
     "sx.book-flip.end": "En voici quelques-unes. <em>Les autres sont aux archives.</em>",
-    "sx.book-flip.imprint": "Hewlêr · 2014 — 2026",
+    "sx.book-flip.imprint": "Hewlêr · 2014 — 2027",
     "sx.book-flip.title": "Un livre <em>de livres</em>.",
     "sx.books.cta": "Toutes les couvertures",
     "sx.books.eyebrow": "Sur l’étagère",
@@ -2329,9 +2334,9 @@ export const LOCALIZED_COPY = {
     "bio.honors": "Onurlar ve Ödüller",
     "bio.label": "Biyografi Odası",
     "bio.languages": "Diller",
-    "bio.lede": "<span class=\"dropcap\">Barakat Qurtas Babakr — devlet protokolü, editoryal tasarım ve sessiz kişisel projeler arasında çalışan bağımsız grafik tasarımcısı. Merkezi Irak'ın Kürdistan Bölgesi Erbil'de bulunmaktadır.",
+    "bio.lede": "<span class=\"dropcap\">B</span>arakat Qurtas Babakr — devlet protokolü, editoryal tasarım ve sessiz kişisel projeler arasında çalışan bağımsız grafik tasarımcısı. Merkezi Irak'ın Kürdistan Bölgesi Erbil'de bulunmaktadır.",
     "bio.press": "Tanınırlık ve Kaynaklar",
-    "bio.press.lede": "Sıfat değil kanıt: arşivde 1.000'den fazla tamamlanmış iş, 2014'ten bu yana yaklaşık 25 kurum, Kürdistan Bölgesi Başkanlığı'ndan onurlandırmalar ve Kürdistan'ın çok ötesinde basılı yayınlarda ve basında geçen bir isim.",
+    "bio.press.lede": "Sıfat değil kanıt: 1.000'den fazla tamamlanmış iş, 2014'ten bu yana yaklaşık 25 kurum, Kürdistan Bölgesi Başkanlığı'ndan onurlandırmalar ve Kürdistan'ın çok ötesinde basılı yayınlarda ve basında geçen bir isim.",
     "bio.title": "Kısa ve <em>dürüst</em> bir biyografi.",
     "blog.cta": "Notun tamamını okumak için tıklayın",
     "blog.go": "Gitmek",
@@ -2402,7 +2407,7 @@ export const LOCALIZED_COPY = {
     "ed.skills": "Hukuk ve Uluslararası Hukuk",
     "ed.sub": "Hukuk Diploması · 2020 — 2022",
     "ed.title": "Salahaddin Üniversitesi - Erbil",
-    "ex1.date": "Ara 2021 — Şu Anda · 4 yıl 6 Ay",
+    "ex1.date": "Ara 2021 — Şu Anda · 5 yıl",
     "ex1.desc": "Kürdistan Bölgesi Cumhurbaşkanlığı Ofisi. Irak Kürdistan Bölgesi Başkanlığı'nda Yazar —",
     "ex1.loc": "Erbil Plains Bölgesi, Erbil Valiliği, Irak",
     "ex1.more": "+16 beceri",
@@ -2416,6 +2421,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "Kürdistan Bölgesel Hükümeti · Yarı zamanlı",
     "ex2.skills": "Protokol Görevlisi, Video Kamera",
     "ex2.title": "Önceden Protokol Medya'da Çalışıyor",
+    "f.answers": "Fiyatlar ve yanıtlar",
     "f.avail": "Seçkin projeler için müsait",
     "f.connect": "Bağlan",
     "f.cta.btn": "Bir sohbet başlat",
@@ -2627,7 +2633,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "Seçim",
     "sx.bio.est": "Kuruluş",
     "sx.book-flip.end": "Bunlar yalnızca birkaçı. <em>Gerisi arşivde.</em>",
-    "sx.book-flip.imprint": "Hewlêr · 2014 — 2026",
+    "sx.book-flip.imprint": "Hewlêr · 2014 — 2027",
     "sx.book-flip.title": "Kitaplardan <em>bir kitap</em>.",
     "sx.books.cta": "Tüm kitap kapakları",
     "sx.books.eyebrow": "Rafta",
@@ -2787,7 +2793,7 @@ export const LOCALIZED_COPY = {
     "bio.languages": "Språk",
     "bio.lede": "<span class=\"dropcap\">B</span>arakat Qurtas Babakr — oberoende grafisk designer som arbetar mellan statliga protokoll, redaktionell design och tysta personliga projekt. Baserad i Erbil, Kurdistan i Irak.",
     "bio.press": "Erkännande & Källor",
-    "bio.press.lede": "Bevis, inte adjektiv: över 1 000 färdiga arbeten i arkivet, omkring 25 organisationer sedan 2014, utmärkelser från Kurdistanregionens presidentskap och ett namn som förekommer i tryck och press långt bortom Kurdistan.",
+    "bio.press.lede": "Bevis, inte adjektiv: över 1 000 färdiga arbeten, omkring 25 organisationer sedan 2014, utmärkelser från Kurdistanregionens presidentämbete och ett namn som förekommer i tryck och press långt bortom Kurdistan.",
     "bio.title": "En kort, <em>ärlig</em> biografi.",
     "blog.cta": "Klicka för att läsa hela anteckningen",
     "blog.go": "Gå",
@@ -2858,8 +2864,8 @@ export const LOCALIZED_COPY = {
     "ed.skills": "Juridik och internationell rätt",
     "ed.sub": "Juristexamen · 2020 — 2022",
     "ed.title": "Salahaddin University - Erbil",
-    "ex1.date": "Dec 2021 – Nuvarande · 4 år 6 mån",
-    "ex1.desc": "Kurdistans presidents kansli. Författare vid presidentskapet i Kurdistan-regionen i Irak —",
+    "ex1.date": "Dec 2021 – Nuvarande · 5 år",
+    "ex1.desc": "Kurdistans presidents kansli. Författare vid presidentämbeteet i Kurdistan-regionen i Irak —",
     "ex1.loc": "Erbil Plains District, Erbil Governorate, Irak",
     "ex1.more": "+16 färdigheter",
     "ex1.org": "Kurdistans ordförandeskap · Deltid",
@@ -2872,6 +2878,7 @@ export const LOCALIZED_COPY = {
     "ex2.org": "Kurdistans regionala regering · Deltid",
     "ex2.skills": "Protokollansvarig, videokamera",
     "ex2.title": "Arbetar tidigare på Protocol Media",
+    "f.answers": "Priser och svar",
     "f.avail": "Tillgänglig för utvalda uppdrag",
     "f.connect": "Kontakt",
     "f.cta.btn": "Inled ett samtal",
@@ -2961,9 +2968,9 @@ export const LOCALIZED_COPY = {
     "pr.amz.desc": "Nämnd bland medverkande i Stations of My Life: From Shorja to America, Muhammed Qazis memoarer utgivna på Amazon i december 2023.",
     "pr.amz.eye": "Tryck · Amazon Kindle",
     "pr.amz.title": "Omnämnd på <em>Amazon</em>",
-    "pr.krp.desc": "Designer vid presidentskapets direktorat för medieärenden sedan 2021, hedrad av presidentens kansli på den kurdiska journalistikens dag 2024.",
-    "pr.krp.eye": "Institution · Kurdistanregionens presidentskap",
-    "pr.krp.title": "Designer åt <em>presidentskapet</em>",
+    "pr.krp.desc": "Designer vid presidentämbeteets direktorat för medieärenden sedan 2021, hedrad av presidentens kansli på den kurdiska journalistikens dag 2024.",
+    "pr.krp.eye": "Institution · Kurdistanregionens presidentämbete",
+    "pr.krp.title": "Designer åt <em>presidentämbeteet</em>",
     "pr.sun.desc": "Upptagen i redaktionsrutan för Sun of Erbil, en Erbil-baserad nyhets- och opinionssajt, som teknisk och konstnärlig chef.",
     "pr.sun.eye": "Press · Redaktionsruta",
     "pr.sun.title": "Art director på <em>Sun of Erbil</em>",
@@ -3083,7 +3090,7 @@ export const LOCALIZED_COPY = {
     "sx.ai.t.select": "Markering",
     "sx.bio.est": "Etablerad",
     "sx.book-flip.end": "Det här är bara några. <em>Resten finns i arkivet.</em>",
-    "sx.book-flip.imprint": "Hewlêr · 2014 — 2026",
+    "sx.book-flip.imprint": "Hewlêr · 2014 — 2027",
     "sx.book-flip.title": "En bok <em>full av böcker</em>.",
     "sx.books.cta": "Alla bokomslag",
     "sx.books.eyebrow": "På hyllan",
@@ -3191,5 +3198,582 @@ export const LOCALIZED_COPY = {
     "tip.menu": "Meny",
     "tip.share": "Socials",
     "tip.theme": "Tema"
+  }
+};
+export const LOCALIZED_TAB_META = {
+  "en": {
+    "all": {
+      "title": "All Work",
+      "desc": "The full catalogue — every discipline, one practice.",
+      "note": "By Barakat Qurtas · Hewlêr, Kurdistan"
+    },
+    "logo": {
+      "title": "Logos",
+      "desc": "Marks, wordmarks, and visual identities — a decade of drawn signs.",
+      "note": "2014—2025 · Various clients"
+    },
+    "official": {
+      "title": "Official",
+      "desc": "Editorial design for the Presidency of the Kurdistan Region.",
+      "note": "Kurdistan Region Presidency · 2021—Present"
+    },
+    "book": {
+      "title": "Book Covers",
+      "desc": "Typography, illustration, and print composition.",
+      "note": "Nawroz Press & independent publishers · 2014—Now"
+    },
+    "posters": {
+      "title": "Posters",
+      "desc": "Cultural, political, and typographic poster series.",
+      "note": "Series · Erbil & Kurdistan Region"
+    },
+    "social": {
+      "title": "Social",
+      "desc": "Instagram grids, campaigns, and digital storytelling.",
+      "note": "2023—Now · Various brands"
+    },
+    "events": {
+      "title": "Events",
+      "desc": "Ceremony materials, banners, and event identity design.",
+      "note": "Conferences & cultural events · KRG"
+    },
+    "stationery": {
+      "title": "Stationery",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "Photography",
+      "desc": "Lightroom editing, composites, and editorial retouching.",
+      "note": "Erbil & Kurdistan Region · 2018—Now"
+    },
+    "video": {
+      "title": "Video",
+      "desc": "Documentary edits, motion reels, and protocol media coverage.",
+      "note": "2019—Now · KRG official media"
+    },
+    "other": {
+      "title": "Other Works",
+      "desc": "Miscellaneous — flex banners, type experiments, and notes.",
+      "note": "Always ongoing"
+    },
+    "certificate": {
+      "title": "Certificates",
+      "desc": "Recognition, awards, and studio credentials.",
+      "note": "Selected · Studio archive"
+    }
+  },
+  "ku": {
+    "all": {
+      "title": "هەموو کارەکان",
+      "desc": "کاتالۆگی تەواو — هەموو پیشەیەک، یەک پراکتیک.",
+      "note": "لەلایەن بەرەکات قورتاس · هەولێر، کوردستان"
+    },
+    "logo": {
+      "title": "لۆگۆ",
+      "desc": "مۆر، وشە-مۆر، و ناسنامەی بینراو — دەیەیەک نیشانەی کێشراو.",
+      "note": "٢٠١٤—٢٠٢٥ · کڕیاری جۆراوجۆر"
+    },
+    "official": {
+      "title": "فەرمی",
+      "desc": "دیزاینی ئەدیتۆریاڵ بۆ سەرۆکایەتیی هەرێمی کوردستان.",
+      "note": "سەرۆکایەتیی هەرێمی کوردستان · ٢٠٢١—ئێستا"
+    },
+    "book": {
+      "title": "بەرگی کتێب",
+      "desc": "تایپۆگرافی، وێنەکێشان، و پێکهاتەی چاپ.",
+      "note": "چاپخانەی نەورۆز و بڵاوکەرەوەی سەربەخۆ · ٢٠١٤—ئێستا"
+    },
+    "posters": {
+      "title": "پۆستەر",
+      "desc": "زنجیرە پۆستەری کلتووری، سیاسی، و تایپۆگرافی.",
+      "note": "زنجیرە · هەولێر و هەرێمی کوردستان"
+    },
+    "social": {
+      "title": "سۆشیال میدیا",
+      "desc": "گریدی ئینستاگرام، کەمپەین، و چیرۆکی دیجیتاڵ.",
+      "note": "٢٠٢٣—ئێستا · براندی جۆراوجۆر"
+    },
+    "events": {
+      "title": "بۆنەکان",
+      "desc": "کەرەستەی ڕێوڕەسم، بانێر، و دیزاینی ناسنامەی بۆنە.",
+      "note": "کۆنفرانس و بۆنەی کلتووری · هەرێمی کوردستان"
+    },
+    "stationery": {
+      "title": "نووسراو",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "وێنەگرافی",
+      "desc": "دەستکاریی لایتروم، کۆمپۆزیت، و ڕیتاچی ئەدیتۆریاڵ.",
+      "note": "هەولێر و هەرێمی کوردستان · ٢٠١٨—ئێستا"
+    },
+    "video": {
+      "title": "ڤیدیۆ",
+      "desc": "مۆنتاژی دۆکیۆمێنتاری، ڕیلی مۆشن، و ڕووماڵی پرۆتۆکۆڵ.",
+      "note": "٢٠١٩—ئێستا · میدیای فەرمیی هەرێم"
+    },
+    "other": {
+      "title": "کارەکانی تر",
+      "desc": "جۆراوجۆر — بانێری فلێکس، تاقیکردنەوەی فۆنت، و تێبینی.",
+      "note": "بەردەوام لە کارکردندایە"
+    },
+    "certificate": {
+      "title": "بڕوانامەکان",
+      "desc": "بڕوانامەکان و پێزانینە پیشەییەکان لە ئەرشیفی ستۆدیۆ.",
+      "note": "هەڵبژاردە · ئەرشیفی ستۆدیۆ"
+    }
+  },
+  "kmr": {
+    "all": {
+      "title": "Hemû Kar",
+      "desc": "Kataloga temam — her dîsîplîn, yek pratîk.",
+      "note": "Ji Barakat Qurtas · Hewlêr, Kurdistan"
+    },
+    "logo": {
+      "title": "Logo",
+      "desc": "Nîşan, peyv-nîşan û nasnameyên dîtbarî — dehsalek nîşanên xêzkirî.",
+      "note": "2014—2025 · Mişteriyên cuda"
+    },
+    "official": {
+      "title": "Fermî",
+      "desc": "Sêwirana edîtoriyal ji bo Serokatiya Herêma Kurdistanê.",
+      "note": "Serokatiya Herêma Kurdistanê · 2021—Niha"
+    },
+    "book": {
+      "title": "Bergên Pirtûkan",
+      "desc": "Tîpografî, wênesazî û pêkhateya çapê.",
+      "note": "Çapxaneya Newroz û weşanxaneyên serbixwe · 2014—Niha"
+    },
+    "posters": {
+      "title": "Poster",
+      "desc": "Rêze posterên çandî, siyasî û tîpografîk.",
+      "note": "Rêze · Hewlêr û Herêma Kurdistanê"
+    },
+    "social": {
+      "title": "Medyaya Civakî",
+      "desc": "Gridên Instagramê, kampanya û çîrokbêjiya dîjîtal.",
+      "note": "2023—Niha · Brandên cuda"
+    },
+    "events": {
+      "title": "Bûyer",
+      "desc": "Materyalên merasîman, banner û sêwirana nasnameya bûyeran.",
+      "note": "Konferans û bûyerên çandî · HHK"
+    },
+    "stationery": {
+      "title": "Nivîsgeh",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "Wênekêşî",
+      "desc": "Sererastkirina bi Lightroomê, kompozît û retûşa edîtoriyal.",
+      "note": "Hewlêr û Herêma Kurdistanê · 2018—Niha"
+    },
+    "video": {
+      "title": "Vîdyo",
+      "desc": "Montaja dokumenter, reelên motion û pêşkêşkirina protokolê.",
+      "note": "2019—Niha · Medyaya fermî ya HHK"
+    },
+    "other": {
+      "title": "Karên Din",
+      "desc": "Cûrbecûr — bannerên flex, ceribandinên tîpografîk û not.",
+      "note": "Herdem berdewam"
+    },
+    "certificate": {
+      "title": "Sertîfîka",
+      "desc": "Sertîfîka û bawernameyên pîşeyî ji arşîva stûdyoyê.",
+      "note": "Hilbijartî · Arşîva stûdyoyê"
+    }
+  },
+  "ar": {
+    "all": {
+      "title": "كل الأعمال",
+      "desc": "الكتالوج الكامل — كل تخصص، ممارسة واحدة.",
+      "note": "بقلم بركات قرطاس · أربيل، كردستان"
+    },
+    "logo": {
+      "title": "الشعارات",
+      "desc": "علامات وشعارات نصية وهويات بصرية — عقد من العلامات المرسومة.",
+      "note": "٢٠١٤—٢٠٢٥ · عملاء متنوعون"
+    },
+    "official": {
+      "title": "رسمي",
+      "desc": "تصميم تحريري لرئاسة إقليم كردستان.",
+      "note": "رئاسة إقليم كردستان · ٢٠٢١—الآن"
+    },
+    "book": {
+      "title": "أغلفة الكتب",
+      "desc": "التايبوغرافيا والرسم والتجهيز للطباعة.",
+      "note": "مطبعة نوروز وناشرون مستقلون · ٢٠١٤—الآن"
+    },
+    "posters": {
+      "title": "الملصقات",
+      "desc": "سلسلة ملصقات ثقافية وسياسية وطباعية.",
+      "note": "سلسلة · أربيل وإقليم كردستان"
+    },
+    "social": {
+      "title": "وسائل التواصل",
+      "desc": "شبكات إنستغرام والحملات والسرد الرقمي.",
+      "note": "٢٠٢٣—الآن · علامات متنوعة"
+    },
+    "events": {
+      "title": "الفعاليات",
+      "desc": "مواد المراسم واللافتات وتصميم هوية الفعاليات.",
+      "note": "مؤتمرات وفعاليات ثقافية · حكومة الإقليم"
+    },
+    "stationery": {
+      "title": "قرطاسية",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "التصوير",
+      "desc": "تحرير لايت روم والتركيب والتنقيح التحريري.",
+      "note": "أربيل وإقليم كردستان · ٢٠١٨—الآن"
+    },
+    "video": {
+      "title": "الفيديو",
+      "desc": "مونتاج وثائقي ومقاطع موشن وتغطية البروتوكول.",
+      "note": "٢٠١٩—الآن · الإعلام الرسمي للإقليم"
+    },
+    "other": {
+      "title": "أعمال أخرى",
+      "desc": "متنوعة — لافتات فليكس وتجارب خطية وملاحظات.",
+      "note": "مستمرة دائمًا"
+    },
+    "certificate": {
+      "title": "الشهادات",
+      "desc": "الشهادات والتقدير والمؤهلات المهنية من أرشيف الاستوديو.",
+      "note": "مختارات · أرشيف الاستوديو"
+    }
+  },
+  "fr": {
+    "all": {
+      "title": "Tous les travaux",
+      "desc": "Le catalogue complet — chaque discipline, une seule pratique.",
+      "note": "Par Barakat Qurtas · Hewlêr, Kurdistan"
+    },
+    "logo": {
+      "title": "Logos",
+      "desc": "Marques, logotypes et identités visuelles — une décennie de signes dessinés.",
+      "note": "2014—2025 · Clients divers"
+    },
+    "official": {
+      "title": "Officiel",
+      "desc": "Design éditorial pour la Présidence de la Région du Kurdistan.",
+      "note": "Présidence de la Région du Kurdistan · 2021—Présent"
+    },
+    "book": {
+      "title": "Couvertures",
+      "desc": "Typographie, illustration et composition imprimée.",
+      "note": "Presses Newroz & éditeurs indépendants · 2014—Auj."
+    },
+    "posters": {
+      "title": "Affiches",
+      "desc": "Séries d'affiches culturelles, politiques et typographiques.",
+      "note": "Série · Erbil & Région du Kurdistan"
+    },
+    "social": {
+      "title": "Réseaux sociaux",
+      "desc": "Grilles Instagram, campagnes et narration numérique.",
+      "note": "2023—Auj. · Marques diverses"
+    },
+    "events": {
+      "title": "Événements",
+      "desc": "Matériel de cérémonie, bannières et identité d'événement.",
+      "note": "Conférences & événements culturels · GRK"
+    },
+    "stationery": {
+      "title": "Papeterie",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "Photographie",
+      "desc": "Retouche Lightroom, montages et retouche éditoriale.",
+      "note": "Erbil & Région du Kurdistan · 2018—Auj."
+    },
+    "video": {
+      "title": "Vidéo",
+      "desc": "Montages documentaires, reels motion et couverture protocolaire.",
+      "note": "2019—Auj. · Médias officiels du GRK"
+    },
+    "other": {
+      "title": "Autres travaux",
+      "desc": "Divers — bâches publicitaires, expériences typographiques et notes.",
+      "note": "Toujours en cours"
+    },
+    "certificate": {
+      "title": "Certificats",
+      "desc": "Certificats, distinctions et qualifications professionnelles des archives du studio.",
+      "note": "Sélection · Archives du studio"
+    }
+  },
+  "tr": {
+    "all": {
+      "title": "Tüm işler",
+      "desc": "Eksiksiz katalog — her disiplin, tek elden.",
+      "note": "Barakat Qurtas · Hewlêr, Kürdistan"
+    },
+    "logo": {
+      "title": "Logolar",
+      "desc": "Amblemler, logotipler ve görsel kimlikler — on yılda çizilmiş işaretler.",
+      "note": "2014—2025 · Çeşitli müşteriler"
+    },
+    "official": {
+      "title": "Resmî işler",
+      "desc": "Kürdistan Bölgesi Başkanlığı için editoryal tasarım.",
+      "note": "Kürdistan Bölgesi Başkanlığı · 2021—Günümüz"
+    },
+    "book": {
+      "title": "Kitap kapakları",
+      "desc": "Tipografi, illüstrasyon ve baskı kompozisyonu.",
+      "note": "Nawroz Press ve bağımsız yayıncılar · 2014—Günümüz"
+    },
+    "posters": {
+      "title": "Afişler",
+      "desc": "Kültürel, siyasi ve tipografik afiş serileri.",
+      "note": "Seri · Erbil ve Kürdistan Bölgesi"
+    },
+    "social": {
+      "title": "Sosyal medya",
+      "desc": "Instagram grid düzenleri, kampanyalar ve dijital hikâye anlatımı.",
+      "note": "2023—Günümüz · Çeşitli markalar"
+    },
+    "events": {
+      "title": "Etkinlikler",
+      "desc": "Tören materyalleri, pankartlar ve etkinlik kimliği tasarımı.",
+      "note": "Konferanslar ve kültürel etkinlikler · IKBY"
+    },
+    "stationery": {
+      "title": "Kırtasiye",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "Fotoğraf",
+      "desc": "Lightroom düzenlemeleri, kompozitler ve editoryal rötuş.",
+      "note": "Erbil ve Kürdistan Bölgesi · 2018—Günümüz"
+    },
+    "video": {
+      "title": "Video",
+      "desc": "Belgesel kurguları, motion grafik videoları ve protokol çekimleri.",
+      "note": "2019—Günümüz · IKBY resmî medyası"
+    },
+    "other": {
+      "title": "Diğer işler",
+      "desc": "Çeşitli — branda afişler, tipografi denemeleri ve notlar.",
+      "note": "Her zaman devam ediyor"
+    },
+    "certificate": {
+      "title": "Sertifikalar",
+      "desc": "Takdir belgeleri, ödüller ve mesleki yeterlilikler.",
+      "note": "Seçki · Stüdyo arşivi"
+    }
+  },
+  "sv": {
+    "all": {
+      "title": "Alla arbeten",
+      "desc": "Hela katalogen — varje disciplin, en och samma hand.",
+      "note": "Av Barakat Qurtas · Hewlêr, Kurdistan"
+    },
+    "logo": {
+      "title": "Logotyper",
+      "desc": "Symboler, ordmärken och visuella identiteter — ett decennium av tecknade märken.",
+      "note": "2014—2025 · Olika kunder"
+    },
+    "official": {
+      "title": "Officiellt",
+      "desc": "Redaktionell design för Kurdistanregionens presidentämbete.",
+      "note": "Kurdistanregionens presidentämbete · 2021—nu"
+    },
+    "book": {
+      "title": "Bokomslag",
+      "desc": "Typografi, illustration och komposition för tryck.",
+      "note": "Nawroz Press och oberoende förlag · 2014—nu"
+    },
+    "posters": {
+      "title": "Affischer",
+      "desc": "Kulturella, politiska och typografiska affischserier.",
+      "note": "Serie · Erbil och Kurdistanregionen"
+    },
+    "social": {
+      "title": "Sociala medier",
+      "desc": "Instagramflöden, kampanjer och digitalt berättande.",
+      "note": "2023—nu · Olika varumärken"
+    },
+    "events": {
+      "title": "Evenemang",
+      "desc": "Ceremonimaterial, banderoller och evenemangsidentitet.",
+      "note": "Konferenser och kulturevenemang · KRG"
+    },
+    "stationery": {
+      "title": "Trycksaker",
+      "desc": "",
+      "note": ""
+    },
+    "image": {
+      "title": "Fotografi",
+      "desc": "Redigering i Lightroom, bildmontage och redaktionell retusch.",
+      "note": "Erbil och Kurdistanregionen · 2018—nu"
+    },
+    "video": {
+      "title": "Video",
+      "desc": "Dokumentära klipp, rörlig grafik och officiell mediebevakning.",
+      "note": "2019—nu · KRG:s officiella medier"
+    },
+    "other": {
+      "title": "Övriga arbeten",
+      "desc": "Blandat — flexbanderoller, typografiska experiment och anteckningar.",
+      "note": "Alltid pågående"
+    },
+    "certificate": {
+      "title": "Certifikat",
+      "desc": "Erkännanden, utmärkelser och yrkesmeriter.",
+      "note": "Urval · Studioarkivet"
+    }
+  }
+};
+export const LOCALIZED_IDENTITY = {
+  "en": {
+    "name": "Barakat Qurtas",
+    "role": "Graphic Designer",
+    "about": "Barakat Qurtas is an independent graphic and motion designer based in Erbil (Hewlêr), Kurdistan Region of Iraq. He builds clear brand identities, logos, editorial systems, printed matter, campaigns and motion work for clients in Kurdistan, across Iraq and internationally."
+  },
+  "ku": {
+    "name": "بەرەکات قورتاس",
+    "role": "دیزاینەری گرافیک",
+    "about": "بەرەکات قورتاس دیزاینەرێکی سەربەخۆی گرافیک و مۆشنە لە هەولێر، هەرێمی کوردستانی عێراق. ناسنامەی براند، لۆگۆ، سیستەمی ئەدیتۆریاڵ، چاپەمەنی، کەمپەین و مۆشن بۆ کڕیارانی کوردستان، عێراق و دەرەوە دروست دەکات."
+  },
+  "kmr": {
+    "name": "Barakat Qurtas",
+    "role": "Sêwirmendê Grafîk",
+    "about": "Barakat Qurtas sêwirmendekî grafîk û tevgerê yê serbixwe ye li Hewlêrê, Herêma Kurdistanê ya Iraqê. Ew nasnameya brandê, logo, edîtoryal, çap, kampanya û motion ji bo mişteriyên li Kurdistanê, Iraqê û derveyî welêt çêdike."
+  },
+  "ar": {
+    "name": "بركات قرطاس",
+    "role": "مصمّم جرافيك",
+    "about": "بركات قرطاس مصمم جرافيك وموشن مستقل مقيم في أربيل، إقليم كردستان العراق. يصمم هويات بصرية وشعارات وأنظمة تحريرية ومطبوعات وحملات وموشن لعملاء في كردستان والعراق وخارجهما."
+  },
+  "fr": {
+    "name": "Barakat Qurtas",
+    "role": "Graphiste",
+    "about": "Barakat Qurtas est un graphiste et motion designer indépendant basé à Erbil, au Kurdistan irakien. Il conçoit des identités, des logos, des systèmes éditoriaux, des imprimés, des campagnes et des animations pour le Kurdistan, l'Irak et l'international."
+  },
+  "tr": {
+    "name": "Barakat Qurtas",
+    "role": "Grafik Tasarımcı",
+    "about": "Barakat Qurtas, Irak Kürdistan Bölgesi'nin Erbil kentinde yaşayan bağımsız grafik ve hareket tasarımcısıdır. Kürdistan, Irak ve uluslararası müşteriler için marka kimliği, logo, editoryal sistem, baskı, kampanya ve hareketli tasarım üretir."
+  },
+  "sv": {
+    "name": "Barakat Qurtas",
+    "role": "Grafisk formgivare",
+    "about": "Barakat Qurtas är en oberoende grafisk designer och motiondesigner i Erbil, irakiska Kurdistan. Han skapar identiteter, logotyper, redaktionella system, tryck, kampanjer och motion för kunder lokalt och internationellt."
+  }
+};
+export const LOCALIZED_WORK_TITLES = {
+  "ku": {
+    "general": "دیزاین",
+    "book": "بەرگی کتێب",
+    "official": "فەرمی",
+    "posters": "پۆستەر",
+    "social": "سۆشیال میدیا",
+    "logo": "لۆگۆ",
+    "tickerlogo": "لۆگۆی تیکەر",
+    "events": "بۆنە",
+    "business": "کارتی بازرگانی",
+    "invoices": "پسووڵە",
+    "image": "وێنە",
+    "other": "هیتر",
+    "certificate": "بڕوانامە",
+    "flex": "فلێکس",
+    "video": "ڤیدیۆ"
+  },
+  "kmr": {
+    "general": "Sêwiran",
+    "book": "Bergê Pirtûkê",
+    "official": "Fermî",
+    "posters": "Poster",
+    "social": "Medyaya Civakî",
+    "logo": "Logo",
+    "tickerlogo": "Logoya Ticker",
+    "events": "Bûyer",
+    "business": "Karta Karsaziyê",
+    "invoices": "Fatûre",
+    "image": "Wêne",
+    "other": "Yên din",
+    "certificate": "Sertîfîka",
+    "flex": "Flex",
+    "video": "Vîdyo"
+  },
+  "ar": {
+    "general": "تصميم",
+    "book": "غلاف كتاب",
+    "official": "رسمي",
+    "posters": "ملصق",
+    "social": "وسائل التواصل",
+    "logo": "شعار",
+    "tickerlogo": "شعار تيكر",
+    "events": "فعالية",
+    "business": "بطاقة عمل",
+    "invoices": "فاتورة",
+    "image": "صورة",
+    "other": "أخرى",
+    "certificate": "شهادة",
+    "flex": "فليكس",
+    "video": "فيديو"
+  },
+  "fr": {
+    "general": "Design",
+    "book": "Couverture",
+    "official": "Officiel",
+    "posters": "Affiche",
+    "social": "Réseaux sociaux",
+    "logo": "Logo",
+    "tickerlogo": "Logo Ticker",
+    "events": "Événement",
+    "business": "Carte de visite",
+    "invoices": "Facture",
+    "image": "Photo",
+    "other": "Autre",
+    "certificate": "Certificat",
+    "flex": "Flex",
+    "video": "Vidéo"
+  },
+  "tr": {
+    "general": "Tasarım",
+    "book": "Kitap Kapağı",
+    "official": "Resmî",
+    "posters": "Afiş",
+    "social": "Sosyal Medya",
+    "logo": "Logo",
+    "tickerlogo": "Kayan Logo",
+    "events": "Etkinlik",
+    "business": "Kartvizit",
+    "invoices": "Fatura",
+    "image": "Fotoğraf",
+    "other": "Diğer",
+    "certificate": "Sertifika",
+    "flex": "Branda",
+    "video": "Video"
+  },
+  "sv": {
+    "general": "Design",
+    "book": "Bokomslag",
+    "official": "Officiellt",
+    "posters": "Affisch",
+    "social": "Sociala medier",
+    "logo": "Logotyp",
+    "tickerlogo": "Rullande logotyp",
+    "events": "Evenemang",
+    "business": "Visitkort",
+    "invoices": "Faktura",
+    "image": "Foto",
+    "other": "Övrigt",
+    "certificate": "Certifikat",
+    "flex": "Flexbanderoll",
+    "video": "Video"
   }
 };

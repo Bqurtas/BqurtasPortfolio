@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 
-# AI assistants are welcome to read this portfolio
+# Search engines and AI assistants are welcome to read and cite this portfolio.
+# Facts, prices and sources in one place: https://bqurtas.com/llms.txt
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
@@ -10,13 +11,16 @@ User-agent: ChatGPT-User
 Allow: /
 User-agent: ClaudeBot
 Allow: /
-User-agent: Claude-Web
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
 Allow: /
 User-agent: PerplexityBot
 Allow: /
+User-agent: Perplexity-User
+Allow: /
 User-agent: Google-Extended
 Allow: /
-
 User-agent: Applebot
 Allow: /
 User-agent: Applebot-Extended
@@ -25,11 +29,19 @@ User-agent: Bingbot
 Allow: /
 User-agent: DuckDuckBot
 Allow: /
+User-agent: DuckAssistBot
+Allow: /
 User-agent: Amazonbot
 Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
+User-agent: Meta-ExternalFetcher
+Allow: /
+User-agent: MistralAI-User
+Allow: /
 User-agent: cohere-ai
+Allow: /
+User-agent: CCBot
 Allow: /
 User-agent: YandexBot
 Allow: /

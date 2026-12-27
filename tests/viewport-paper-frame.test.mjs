@@ -336,3 +336,32 @@ test('desktop cold loads keep CSS sizing; without visualViewport the small viewp
   noUnits.window.fire('resize'); noUnits.paint();
   assert.equal(noUnits.window.__bqPaperViewport.height, 780);
 });
+
+test('a window as tall as the whole page keeps the size the paper had on a screen', async () => {
+  // Google loads a page in a phone's window, then grows that window to the document's height.
+  // Every sheet took that height, so the picture it kept of every room was a black page.
+  const page = fixture({ width: 412, height: 732 });
+  page.window.innerHeight = page.view.height = 25404;
+  page.resizeSmallViewport(25404);
+  page.window.fire('resize'); page.view.fire('resize'); page.paint(); page.paint();
+  assert.equal(page.properties.get('--bq-frame-height'), '732px');
+  assert.equal(page.window.__bqPaperViewport.height, 732);
+  assert.equal(page.window.__bqScreenHeight(25404), 732, 'the scripts that shade a paper get the same height');
+
+  const cold = fixture({ width: 412, height: 25404 });
+  assert.equal(cold.properties.get('--bq-frame-height'), '844px', 'opened page-tall, it takes a phone\'s height');
+
+  const desktop = fixture({ width: 1024, height: 12000 });
+  assert.equal(desktop.window.__bqScreenHeight(12000), 900);
+
+  for (const [width, height] of [[412, 732], [430, 1100], [820, 1180], [1440, 900], [2160, 3700]]) {
+    const real = fixture({ width, height });
+    assert.equal(real.window.__bqScreenHeight(height), height, `${width} x ${height} is a real window`);
+    if (width <= 820) assert.equal(real.properties.get('--bq-frame-height'), `${height}px`);
+  }
+
+  const polish = await readFile(new URL('../preview_site/css/polish.css', import.meta.url), 'utf8');
+  const tall = polish.slice(polish.indexOf('@media (min-height: 3000px) and (max-aspect-ratio: 1/3)'));
+  assert.match(tall, /--bq-stack-sheet-h: calc\(var\(--bq-frame-height, 900px\) - \(var\(--bq-deck-gutter, 10px\) \* 2\)\) !important;/,
+    'the style side must not size a sheet from the window there');
+});

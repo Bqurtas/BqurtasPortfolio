@@ -87,7 +87,8 @@
   (document.body || document.documentElement).appendChild(probe);
   let writtenScale = 1;
   const update = () => {
-    const height = probe.getBoundingClientRect().height || window.innerHeight || 720;
+    const probed = probe.getBoundingClientRect().height || window.innerHeight || 720;
+    const height = window.__bqScreenHeight?.(probed) ?? probed;
     /* Short windows (a phone on its side, a laptop with a small browser) draw
        the menu bar and the gallery smaller, but never under the rooms' reading
        floor (.82): below it their labels fell to 5-7 px. */
@@ -264,7 +265,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const setDocTitle = () => {
     const d = window.BQ_DICT || {};
     const room = document.body.dataset.room || 'design';
-    const t = d['meta.title.' + room];
+    /* An open Design Room tab keeps the title the server sent for
+       /design/<tab>; the room's own title belongs to All Work. */
+    const tab = room === 'portfolio' ? document.querySelector('#portfolio .tab.is-active[data-filter]') : null;
+    const t = (tab && d['meta.title.tab.' + tab.dataset.filter]) || d['meta.title.' + room];
     if (t) document.title = t;
   };
   /* Home (#design, '/') is the front door, named Home under the rail mark; the
@@ -404,9 +408,15 @@ document.addEventListener('DOMContentLoaded', () => {
     routeHrefPaths.forEach((path, link) => {
       link.setAttribute('href', path === '/' ? (prefix || '/') : prefix + path);
     });
+    // Standalone pages that exist in every language (the Answers page).
+    document.querySelectorAll('a[data-lang-href]').forEach(link => {
+      link.setAttribute('href', prefix + link.dataset.langHref);
+    });
   };
   document.addEventListener('bq:language', syncRouteHrefs);
   syncRouteHrefs();
+  // The edge writes the year too; this keeps a cached or offline copy current.
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
   let triggerReveals = () => {};
   let moveUnderline  = () => {};
@@ -1724,6 +1734,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tab.setAttribute('tabindex', '0');
     if (gridEl) gridEl.setAttribute('aria-labelledby', tab.id);
     currentFilter = tab.dataset.filter;
+    setDocTitle();
     window.__bqRenderGallery(true);
   };
 
@@ -3938,7 +3949,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   /* The viewport's height for the frame callbacks, refreshed on resize: read every frame
      after the decks' writes, window.innerHeight could force a layout on phones. */
   let frameVh = 0;
-  const viewportHeight = () => frameVh || (frameVh = Math.max(window.innerHeight || 0, 1));
+  /* A search engine's page-tall window (index.html, viewportPaperFrame) is not a screen: read
+     as one, it called every sheet half covered and shaded it. */
+  const screenHeight = () => Math.max(window.__bqScreenHeight?.(window.innerHeight) ?? window.innerHeight ?? 0, 1);
+  const viewportHeight = () => frameVh || (frameVh = screenHeight());
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
     ['resize', 'orientationchange', 'pageshow'].forEach((type) => window.addEventListener(type, () => { frameVh = 0; }, { passive: true }));
     window.visualViewport?.addEventListener?.('resize', () => { frameVh = 0; }, { passive: true });
@@ -5713,7 +5727,8 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     bottom.className = 'footer-bottom mono';
     bottom.innerHTML = `
       <span data-i18n="f.loc">${dict['f.loc'] || 'Erbil — Kurdistan, Iraq'}</span>
-      <span>© 2026 <span data-i18n="name.full">${dict['name.full'] || 'Barakat Qurtas'}</span></span>`;
+      <a class="footer-answers" href="/answers" data-lang-href="/answers" data-i18n="f.answers">${dict['f.answers'] || 'Prices &amp; answers'}</a>
+      <span>© <span data-year>${new Date().getFullYear()}</span> <span data-i18n="name.full">${dict['name.full'] || 'Barakat Qurtas'}</span></span>`;
     footerContent.append(bottom);
   }
 

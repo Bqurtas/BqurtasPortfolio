@@ -50,6 +50,20 @@ test('archive totals describe unique canonical images rather than repeated colle
   assert.ok(home.includes(`Browse ${uniqueImages} unique images and ${uniqueVideos} videos`));
 });
 
+test('each archive page is dated by its newest work', () => {
+  const xml = generated.files.get('sitemap-gallery.xml');
+  const dates = new Map([...xml.matchAll(/<loc>https:\/\/bqurtas\.com([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([, route, date]) => [route, date]));
+  assert.equal(dates.size, xml.match(/<url>/g).length, 'every page has one');
+  const byId = new Map([...catalog.byPath.values()].map(item => [`work-${item.coll}-${item.index}`, item.date]));
+  const newest = days => days.map(day => Date.parse(day)).reduce((a, b) => Math.max(a, b));
+  for (const [route, date] of dates) {
+    const html = generated.files.get(`${route.slice(1)}index.html`);
+    const shown = [...html.matchAll(/<article class="card" id="([^"]+)">/g)].map(([, id]) => byId.get(id));
+    const works = route === '/archive/' ? [...byId.values()] : shown;
+    assert.equal(Date.parse(date), newest(works), route);
+  }
+});
+
 test('deduplication updates collection navigation, pagination and totals without renumbering work URLs', () => {
   const entry = (path, index, hash) => ({ path, index, hash, width: 480, height: 640 });
   const sample = { images: [
@@ -129,6 +143,7 @@ test('all archive pages are reachable by HTML links without script or button int
     assert.match(html, new RegExp(`rel="canonical" href="https://bqurtas\\.com${route}"`));
     assert.doesNotMatch(html, /data-src=|noindex/);
     const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(([tag]) => tag);
+    assert.match(scripts.shift(), /^<script type="application\/ld\+json">\{/, 'structured data is a data block, not a script that runs');
     assert.match(scripts.shift(), /^<script src="\/js\/appearance\.js\?v=[a-f0-9]{12}"><\/script>$/, 'appearance applies before paint without a third-party request');
     assert.deepEqual(scripts, [`<script defer src="/${assets.motionScript.path}"></script>`], 'only the local progressive enhancement script is allowed');
     for (const match of html.matchAll(/<a\b[^>]*href="(\/archive\/[^"#]*)"/g)) queue.push(match[1]);
@@ -138,6 +153,29 @@ test('all archive pages are reachable by HTML links without script or button int
   assert.match(page2, /rel="prev" href="\/archive\/books\/"/);
   assert.match(page2, /rel="next" href="\/archive\/books\/3\/"/);
   assert.ok((page2.match(/<img /g) || []).length <= 24, 'each page keeps its image payload bounded');
+});
+
+test('every archive page names its subject and lists its works as the cards do', () => {
+  const titles = new Set();
+  for (const [name, html] of generated.files) {
+    if (!name.endsWith('.html')) continue;
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    assert.match(title, /Barakat Qurtas/, name);
+    assert.ok(title.replaceAll('&amp;', '&').length <= 65, `${name}: ${title}`);
+    titles.add(title);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+    const page = graph.find(node => node['@type'] === 'CollectionPage');
+    assert.equal(page.url, `https://bqurtas.com/${name.replace(/index\.html$/, '')}`);
+    const listed = page.mainEntity.itemListElement.map(item => item.url.replace('https://bqurtas.com', ''));
+    const cards = name === 'archive/index.html'
+      ? [...html.matchAll(/<a class="category-card" href="([^"]+)"/g)].map(match => match[1])
+      : [...html.matchAll(/<h2><a href="([^"]+)">([^<]+)/g)].map(match => match[1]);
+    assert.deepEqual(listed, cards, name);
+    const headings = [...html.matchAll(/<h2><a href="[^"]+">([^<]+)/g)].map(match => match[1].replace(' · Watch', ''));
+    if (headings.length) assert.deepEqual(page.mainEntity.itemListElement.map(item => item.name), headings, `${name}: a card is named after the page it opens`);
+    assert.ok(graph.some(node => node['@type'] === 'BreadcrumbList' && node['@id'] === page.breadcrumb['@id']));
+  }
+  assert.equal(titles.size, generated.pages.length, 'no two archive pages share a title');
 });
 
 test('the gallery sitemap lists exactly the generated archive pages', () => {

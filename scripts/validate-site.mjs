@@ -16,7 +16,7 @@ for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
   let ref = match[1];
   if (!ref || /^(?:https?:|mailto:|tel:|#|data:|blob:)/i.test(ref)) continue;
   ref = ref.split(/[?#]/, 1)[0];
-  if (!ref || ref === '/' || ref.startsWith('/design') || ref.startsWith('/blog') || ref.startsWith('/bio') || ref.startsWith('/contact') || ref.startsWith('/behance')) continue;
+  if (!ref || ref === '/' || ref.startsWith('/design') || ref.startsWith('/blog') || ref.startsWith('/bio') || ref.startsWith('/contact') || ref.startsWith('/behance') || ref === '/answers') continue;
   localRefs.add(ref.replace(/^\//, ''));
 }
 for (const ref of localRefs) {
@@ -86,7 +86,12 @@ for (const forbidden of [
   'js/menu-stage.js',
   'js/hero-pin.js'
 ]) {
-  if (html.includes(forbidden)) failures.push(`index.html contains retired token: ${forbidden}`);
+  // A retired token ends where it ends: "?v=5" is the old hand-written version,
+  // "?v=5a06…" is a content hash that happens to start with a 5.
+  const at = html.indexOf(forbidden);
+  if (at !== -1 && !(/\?v=\d+$/.test(forbidden) && /^[a-f0-9]/.test(html.slice(at + forbidden.length)))) {
+    failures.push(`index.html contains retired token: ${forbidden}`);
+  }
 }
 
 /* Room heroes follow the menu: 02 Journal, 03 Designer, 04 Contact and

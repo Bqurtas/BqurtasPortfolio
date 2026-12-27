@@ -70,6 +70,10 @@ test('known app routes and static files continue to Pages', async () => {
   assert.equal((await runRoute('/uploads/published-cover.webp', 'text/html')).status, 204, 'uploaded media can be opened directly as well as embedded');
   assert.equal((await runRoute('/font-assets/0123456789abcdef-Body.woff2', 'text/html')).status, 204, 'font files keep their static caching policy even when opened directly');
   assert.equal((await runRoute('/sitemap-images.xml', 'application/xml')).status, 204);
+  // Googlebot asks for every file as text/html: the service worker answered it with the 404 page.
+  assert.equal((await runRoute('/sw.js?v=0123456789ab', 'text/html,application/xhtml+xml')).status, 204, 'the service worker is a file for every reader');
+  assert.equal((await runRoute('/0123456789abcdef0123456789abcdef.txt', 'text/html')).status, 204, 'an IndexNow key can be opened directly');
+  assert.equal((await runRoute('/notes.txt', 'text/html')).status, 404, 'other names at the root stay unknown');
 });
 
 test('every visible gallery category has a working localized deep link', async () => {
@@ -333,7 +337,7 @@ test('localized pages share refreshed covers and retain canonical URLs and image
   const shell = await readFile(new URL('../preview_site/index.html', import.meta.url), 'utf8');
   const shellMeta = (name) => shell.match(new RegExp('<meta (?:property|name)="' + name + '" content="([^"]+)"'))?.[1];
   const imageMeta = (name) => page.apply(`meta[property="${name}"]`, { content: shellMeta(name) }).attrs.content;
-  const defaultCover = 'https://bqurtas.com/assets/covers/en-home.jpg?v=5';
+  const defaultCover = 'https://bqurtas.com/assets/covers/en-home.jpg?v=6';
   assert.equal(shellMeta('og:image'), defaultCover);
   assert.equal(shellMeta('twitter:image'), defaultCover);
 
@@ -347,7 +351,7 @@ test('localized pages share refreshed covers and retain canonical URLs and image
     for (const [key, suffix] of routes) {
       const path = (lang === 'en' ? '' : '/' + lang) + suffix || '/';
       const response = await behanceRoute(path);
-      const cover = `https://bqurtas.com/assets/covers/${lang}-${key}.jpg?v=5`;
+      const cover = `https://bqurtas.com/assets/covers/${lang}-${key}.jpg?v=6`;
       const canon = 'https://bqurtas.com' + path;
       assert.equal(response.status, 200, path);
       assert.equal(imageMeta('og:image'), cover, path);
@@ -473,9 +477,11 @@ test('a canonical Behance project page carries its own title, description, cover
 
   const room = await behanceRoute('/fr/behance');
   assert.equal(room.status, 200);
-  assert.equal(page.apply('title').content, 'Behance — Barakat Qurtas');
+  // The result page and the browser tab read the search title; the share card keeps its own.
+  assert.equal(page.apply('title').content, 'Projets Behance et études de cas | Barakat Qurtas');
+  assert.equal(page.apply('meta[property="og:title"]').attrs.content, 'Behance — Barakat Qurtas');
   assert.match(page.apply('meta[name="description"]').attrs.content, /^Tous les projets Behance/);
-  assert.equal(page.apply('meta[property="og:image"]').attrs.content, 'https://bqurtas.com/assets/covers/fr-behance.jpg?v=5');
+  assert.equal(page.apply('meta[property="og:image"]').attrs.content, 'https://bqurtas.com/assets/covers/fr-behance.jpg?v=6');
   assert.equal(page.apply('meta[property="og:image:width"]', { content: '1200' }).attrs.content, '1200', 'room covers keep the shell size');
   assert.equal(page.apply('head').appended, '');
   assert.equal(page.apply('html').attrs['data-room'], 'behance');

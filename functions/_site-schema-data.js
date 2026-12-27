@@ -13,7 +13,7 @@ export const SITE_SCHEMA = {
         "Barakat Qurtas Studio"
       ],
       "url": "https://bqurtas.com/",
-      "description": "The official multilingual portfolio and knowledge hub of Barakat Qurtas, a Kurdish multidisciplinary designer and creative technologist based in Hewlêr, Kurdistan Region of Iraq.",
+      "description": "The official multilingual portfolio of Barakat Qurtas, a Kurdish graphic designer and creative technologist based in Erbil (Hewlêr), Kurdistan Region of Iraq.",
       "inLanguage": [
         "en",
         "ckb",
@@ -73,6 +73,7 @@ export const SITE_SCHEMA = {
         "بەڕەکات قورتاس"
       ],
       "jobTitle": [
+        "Graphic Designer",
         "Multidisciplinary Designer",
         "Creative Technologist",
         "Graphic & Motion Designer",
@@ -80,7 +81,7 @@ export const SITE_SCHEMA = {
         "Content Producer",
         "Technical & Art Director, Sun of Erbil"
       ],
-      "description": "Barakat Qurtas is a Kurdish multidisciplinary designer, creative technologist, photographer and producer in Hewlêr, Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Technical & Art Director on the masthead of Sun of Erbil and is credited in books published on Amazon and in London. The archive on this site documents more than 1,000 finished works made for about 25 organisations.",
+      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Technical & Art Director on the masthead of Sun of Erbil and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
       "url": "https://bqurtas.com/",
       "image": "https://bqurtas.com/assets/portrait.webp",
       "email": "hello@bqurtas.com",
@@ -116,8 +117,7 @@ export const SITE_SCHEMA = {
         "https://dribbble.com/bqurtas",
         "https://www.facebook.com/bqurtas",
         "https://twitter.com/bqurtas",
-        "https://t.me/bqurtas",
-        "https://wa.me/9647517884985"
+        "https://t.me/bqurtas"
       ],
       "knowsAbout": [
         "Graphic design",
@@ -269,17 +269,6 @@ export const SITE_SCHEMA = {
             "name": "Google Cloud on Coursera"
           }
         }
-      ],
-      "subjectOf": [
-        {
-          "@id": "https://bqurtas.com/#book-stations-of-my-life"
-        },
-        {
-          "@id": "https://bqurtas.com/#book-oppressed-kurds"
-        },
-        {
-          "@id": "https://bqurtas.com/#book-kurds-united-states"
-        }
       ]
     },
     {
@@ -335,7 +324,11 @@ export const SITE_SCHEMA = {
       "sameAs": [
         "https://www.linkedin.com/in/bqurtas/",
         "https://instagram.com/bqurtas",
-        "https://www.behance.net/bqurtas"
+        "https://www.behance.net/bqurtas",
+        "https://dribbble.com/bqurtas",
+        "https://www.facebook.com/bqurtas",
+        "https://twitter.com/bqurtas",
+        "https://t.me/bqurtas"
       ],
       "founder": {
         "@id": "https://bqurtas.com/#person"

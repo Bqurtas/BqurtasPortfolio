@@ -55,12 +55,18 @@ test('room hrefs track every language without replacing home, query or fragment 
   const anchors = [link('design', '#'), link('design', '/design'), link('bio', '/ku/bio'),
     link('contact', '/contact?from=nav#pitchForm'), link('blog', '/blog')];
   const external = link('bio', 'https://example.com/bio');
+  const answers = link('', '/answers');
+  answers.dataset.langHref = '/answers';
+  const year = { textContent: '2014' };
   const listeners = {};
   const window = { __bqDesiredLang: 'ku' };
   const context = {
     routeLinks: [...anchors, external], validRooms: ['design', 'blog', 'bio', 'contact'],
     URL_LANGS: ['ku', 'kmr', 'ar', 'fr', 'tr', 'sv'], currentLang: 'en', window,
-    document: { addEventListener(type, callback) { listeners[type] = callback; } }
+    document: {
+      addEventListener(type, callback) { listeners[type] = callback; },
+      querySelectorAll: selector => ({ 'a[data-lang-href]': [answers], '[data-year]': [year] })[selector]
+    }
   };
   vm.runInNewContext(section(main, '  const routeHrefPaths = ', '\n  let triggerReveals'), context);
   assert.deepEqual(anchors.map(anchor => anchor.href), ['/ku', '/ku/design', '/ku/bio', '/ku/contact?from=nav#pitchForm', '/ku/blog'],
@@ -71,8 +77,10 @@ test('room hrefs track every language without replacing home, query or fragment 
     listeners['bq:language']();
     const prefix = language === 'en' ? '' : '/' + language;
     assert.deepEqual(anchors.map(anchor => anchor.href), [prefix || '/', prefix + '/design', prefix + '/bio', prefix + '/contact?from=nav#pitchForm', prefix + '/blog']);
+    assert.equal(answers.href, prefix + '/answers', 'a standalone page keeps the language too');
   }
   assert.equal(external.href, 'https://example.com/bio');
+  assert.equal(year.textContent, String(new Date().getFullYear()), 'the copyright year follows the calendar');
 });
 
 test('journal index links preserve native activations while an ordinary desktop click opens the reader', () => {
