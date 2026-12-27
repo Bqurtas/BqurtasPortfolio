@@ -135,8 +135,8 @@ function renderAnswersPage(lang, nonce) {
 
   const contents = page.groups.map((group) => `<li><a href="#${group.id}">${esc(group.title)}</a></li>`).join('');
   const groups = page.groups.map((group) => `
-    <section class="group" id="${group.id}" aria-labelledby="${group.id}-title">
-      <h2 id="${group.id}-title">${esc(group.title)}</h2>
+    <section class="group" id="${group.id}" aria-labelledby="heading-${group.id}">
+      <h2 id="heading-${group.id}">${esc(group.title)}</h2>
       <div>${group.items.map((item) => `
         <article class="qa" id="${item.id}">
           <h3>${esc(item.q)}</h3>
