@@ -1176,6 +1176,9 @@
         ac = Ctx ? new Ctx() : null;
         if (ac && ac.state === 'suspended') await ac.resume();
       } catch { ac = null; }
+      /* the clip gets its address on the first tap: with one in the page, Google took this
+         ornament for the video of every page (71 of them) and left them all out */
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
       try { video.currentTime = 0; } catch { /* first play */ }
       const started = () => {
         if (!ac) return;

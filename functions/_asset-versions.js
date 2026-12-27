@@ -28,7 +28,7 @@ export const ASSET_VERSIONS = {
   "/js/behance.min.js": "aef1cd827808",
   "/js/chat-kb.min.js": "c0861bb57de2",
   "/js/enhance.v420.min.js": "bbf357f72f5b",
-  "/js/film.min.js": "eb3ea19a7a5e",
+  "/js/film.min.js": "ed12b242c18a",
   "/js/gallery.v420.min.js": "4c30cec9d088",
   "/js/hero-work-trail.min.js": "21fa4cf951ac",
   "/js/i18n-more.min.js": "40aa637b9141",

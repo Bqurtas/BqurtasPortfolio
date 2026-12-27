@@ -22,7 +22,7 @@
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=4c30cec9d088" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
-  <link rel="preload" as="script" href="js/film.min.js?v=eb3ea19a7a5e" />
+  <link rel="preload" as="script" href="js/film.min.js?v=ed12b242c18a" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
   <link rel="preload" as="script" href="js/motion.86ef7a11c33e.min.js?v=86ef7a11c33e" />
@@ -3421,7 +3421,7 @@
                (B♭ A D A D A F · C G D F A E). Silent and still until the visitor taps. -->
           <button type="button" class="film-name" data-film-name aria-pressed="false"><span class="film-name-icon" aria-hidden="true"></span><span data-film-name-label>Hear the name</span></button>
           <div class="film-outro" data-film-outro hidden>
-            <video src="assets/film/logo-write.mp4?v=d04c2b1266c2" poster="assets/film/logo-still.webp?v=5a358370fa6f" width="900" height="200" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
+            <video data-src="assets/film/logo-write.mp4?v=d04c2b1266c2" poster="assets/film/logo-still.webp?v=5a358370fa6f" width="900" height="200" muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true"></video>
           </div>
         </div>
       </div>
@@ -3690,7 +3690,7 @@
   <script defer src="js/main.v420.min.js?v=9fa0aec44add"></script>
   <script defer src="js/gallery.v420.min.js?v=4c30cec9d088"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=eb3ea19a7a5e"></script>
+  <script defer src="js/film.min.js?v=ed12b242c18a"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3880,7 +3880,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=12f869074a84', { updateViaCache: 'none' })
+            .register('/sw.js?v=e51b7b015f3f', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

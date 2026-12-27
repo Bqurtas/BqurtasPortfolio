@@ -216,3 +216,11 @@ test('the write map records each pixel\'s keyed alpha and the moment it is first
   assert.deepEqual(at(9), { alpha: Math.round(120 * 1.085), q: Math.round(2.5 / 3 * 1023) });
   assert.deepEqual(at(11), { alpha: 0, q: 0 });
 });
+
+test('the clip at the foot of every page is an ornament, never the page\'s own video', () => {
+  const outro = html.match(/<div class="film-outro" data-film-outro hidden>\s*<video ([^>]*)>/)[1];
+  assert.match(outro, /data-src="assets\/film\/logo-write\.mp4\?v=[a-f0-9]{12}"/);
+  assert.doesNotMatch(outro, /(?:^|\s)src=/, 'an address here made Google list 71 pages under a video that is not theirs');
+  const tap = film.slice(film.indexOf("button.addEventListener('click'"), film.indexOf('const p = video.play();'));
+  assert.match(tap, /if \(!video\.getAttribute\('src'\)\) video\.src = video\.dataset\.src;/);
+});
