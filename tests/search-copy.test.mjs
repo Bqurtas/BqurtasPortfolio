@@ -89,6 +89,17 @@ test('the edge sends the search title, keeps the share title, and opens the tab 
   }
 });
 
+test('the current year is written only where it belongs', async () => {
+  // The edge and main.js put the year into every [data-year]: whatever such an element holds is
+  // replaced. The two jobs of the Experience card carried their own dates in it and lost their text.
+  const page = await readFile(new URL('../preview_site/index.html', import.meta.url), 'utf8');
+  const marked = page.match(/<[a-z][^>]*\sdata-year(?=[\s=>/])[^>]*>[^<]*<\/?/g) || [];
+  assert.ok(marked.length >= 3);
+  for (const element of marked) assert.match(element, /^<span data-year>\d{4}<\/$/, element);
+  for (const job of ['ex1.title', 'ex1.desc', 'ex2.title', 'ex2.desc']) assert.ok(page.includes(`data-i18n="${job}"`), job);
+  assert.equal((page.match(/<li class="tl-item" data-tl-from="\d{4}-\d{2}" data-tl-to="(?:\d{4}-\d{2}|now)">/g) || []).length, 2);
+});
+
 test('after JavaScript starts the browser keeps the title the edge sent', async () => {
   const siteRoot = fileURLToPath(new URL('../preview_site', import.meta.url));
   const { initial, more } = await buildI18nRuntime(siteRoot);

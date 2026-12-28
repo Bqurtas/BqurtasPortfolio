@@ -39,7 +39,7 @@ export const ASSET_VERSIONS = {
   "/js/motion.86ef7a11c33e.min.js": "86ef7a11c33e",
   "/js/recent-publications.js": "bf2ad4155a3c",
   "/js/recent-work.min.js": "af0ee3748474",
-  "/js/scene-bio.min.js": "1a9421462879",
+  "/js/scene-bio.min.js": "941d1611972e",
   "/js/scene-common.min.js": "6551600aa977",
   "/js/scene-contact.min.js": "d8d39889ad4b",
   "/js/scene-home.min.js": "ed8b0c36ab9a",

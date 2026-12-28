@@ -11,8 +11,9 @@
    p .88 the whole record comes back to full ink: the resting card.
    Markup (patch): .sx-tl[data-scene-stage] holding the years
    (.sx-tl-yr) and the role labels (.sx-tl-role[data-tl-from]
-   [data-tl-to]); each li.tl-item carries data-year and
-   data-year-end ('YYYY-MM' or 'now').
+   [data-tl-to]); each li.tl-item carries data-tl-from
+   and data-tl-to ('YYYY-MM' or 'now'). Never data-year: the edge and
+   main.js write the current year into every [data-year].
    Resting state (CSS, no renderer): a quiet ruler 2014 — 2026
    under the list, every entry in full ink.
    ========================================================= */
@@ -81,9 +82,9 @@
     })).filter((r) => Number.isFinite(r.a) && Number.isFinite(r.b) && r.b > r.a);
 
     /* the entries of the list, each with an ink rule of its own over its hairline */
-    const entries = Array.from(sheet.querySelectorAll('.tl-item[data-year]')).map((li) => {
-      const a = yearsOf(li.getAttribute('data-year'), false, NOW);
-      const b = yearsOf(li.getAttribute('data-year-end') || li.getAttribute('data-year'), true, NOW);
+    const entries = Array.from(sheet.querySelectorAll('.tl-item[data-tl-from]')).map((li) => {
+      const a = yearsOf(li.getAttribute('data-tl-from'), false, NOW);
+      const b = yearsOf(li.getAttribute('data-tl-to') || li.getAttribute('data-tl-from'), true, NOW);
       if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
       const mark = document.createElement('span');
       mark.className = 'sx-tl-mark paper-decor';
