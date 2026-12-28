@@ -4186,12 +4186,19 @@ html:root[data-theme] body .footer.footer-v249 .footer-bottom [data-privacy-open
   outline: 2px solid currentColor !important;
   outline-offset: 3px !important;
 }
-/* Prices & answers: the way from any page to /answers, in the same quiet voice as the
-   privacy control and on the line under it, so the footer's three-part row is unchanged. */
-html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers {
+/* Prices & answers, Website design: the way from any page to /answers and /website-design, in
+   the same quiet voice as the privacy control and on the line under it, so the footer's
+   three-part row is unchanged. */
+html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-links {
   grid-column: 1 / -1 !important;
   grid-row: 2 !important;
   justify-self: center !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 0 8px !important;
+}
+html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers {
   display: inline-flex !important;
   align-items: center !important;
   min-height: 44px !important;
@@ -4243,7 +4250,7 @@ html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers:fo
     max-width: none !important;
     text-align: center !important;
   }
-  html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers {
+  html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-links {
     grid-row: 3 !important;
   }
 }

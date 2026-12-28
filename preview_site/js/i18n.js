@@ -177,7 +177,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'Go to page', 'a11y.preview': 'Portfolio preview', 'a11y.close': 'Close', 'a11y.previous': 'Previous',
     'a11y.next': 'Next', 'a11y.send': 'Send', 'a11y.postComment': 'Post comment', 'a11y.comment': 'Comment',
     'a11y.morePosts': 'More posts', 'a11y.previousPost': 'Previous post', 'a11y.nextPost': 'Next post', 'a11y.yourName': 'Your name',
-    'a11y.view': 'View', 'd.latest.desc': 'Short notes on typography, place, and the craft of design.', 'f.answers': 'Prices &amp; answers'
+    'a11y.view': 'View', 'd.latest.desc': 'Short notes on typography, place, and the craft of design.', 'f.answers': 'Prices &amp; answers', 'f.websites': 'Website design'
   },
   ku: {
     'a11y.primaryNav': 'ڕێنیشاندەری سەرەکی', 'a11y.sections': 'بەشەکان', 'a11y.toolbar': 'شریتی ئامراز', 'a11y.home': 'سەرەتا',
@@ -186,7 +186,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'بڕۆ بۆ پەڕە', 'a11y.preview': 'پێشبینینی پۆرتفۆلیۆ', 'a11y.close': 'داخستن', 'a11y.previous': 'پێشوو',
     'a11y.next': 'دواتر', 'a11y.send': 'ناردن', 'a11y.postComment': 'بڵاوکردنەوەی لێدوان', 'a11y.comment': 'لێدوان',
     'a11y.morePosts': 'بابەتی زیاتر', 'a11y.previousPost': 'بابەتی پێشوو', 'a11y.nextPost': 'بابەتی دواتر', 'a11y.yourName': 'ناوەکەت',
-    'a11y.view': 'بینینی', 'd.latest.desc': 'تێبینیی کورت لەسەر تایپۆگرافی، شوێن و هونەری دیزاین.', 'f.answers': 'نرخ و وەڵامەکان'
+    'a11y.view': 'بینینی', 'd.latest.desc': 'تێبینیی کورت لەسەر تایپۆگرافی، شوێن و هونەری دیزاین.', 'f.answers': 'نرخ و وەڵامەکان', 'f.websites': 'دیزاینی وێبسایت'
   },
   kmr: {
     'a11y.primaryNav': 'Rêberiya sereke', 'a11y.sections': 'Beş', 'a11y.toolbar': 'Darikê amûran', 'a11y.home': 'Destpêk',
@@ -195,7 +195,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'Here rûpelê', 'a11y.preview': 'Pêşdîtina portfolyoyê', 'a11y.close': 'Bigire', 'a11y.previous': 'Berê',
     'a11y.next': 'Paş', 'a11y.send': 'Bişîne', 'a11y.postComment': 'Şîroveyê biweşîne', 'a11y.comment': 'Şîrove',
     'a11y.morePosts': 'Nivîsên din', 'a11y.previousPost': 'Nivîsa berê', 'a11y.nextPost': 'Nivîsa paş', 'a11y.yourName': 'Navê te',
-    'a11y.view': 'Bibîne', 'd.latest.desc': 'Notên kurt li ser tîpografî, cî û hunera sêwirandinê.', 'f.answers': 'Biha û bersiv'
+    'a11y.view': 'Bibîne', 'd.latest.desc': 'Notên kurt li ser tîpografî, cî û hunera sêwirandinê.', 'f.answers': 'Biha û bersiv', 'f.websites': 'Sêwirana malperê'
   },
   ar: {
     'a11y.primaryNav': 'التنقل الرئيسي', 'a11y.sections': 'الأقسام', 'a11y.toolbar': 'شريط الأدوات', 'a11y.home': 'الرئيسية',
@@ -204,7 +204,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'الانتقال إلى الصفحة', 'a11y.preview': 'معاينة معرض الأعمال', 'a11y.close': 'إغلاق', 'a11y.previous': 'السابق',
     'a11y.next': 'التالي', 'a11y.send': 'إرسال', 'a11y.postComment': 'نشر التعليق', 'a11y.comment': 'تعليق',
     'a11y.morePosts': 'مقالات أخرى', 'a11y.previousPost': 'المقال السابق', 'a11y.nextPost': 'المقال التالي', 'a11y.yourName': 'اسمك',
-    'a11y.view': 'عرض', 'd.latest.desc': 'ملاحظات قصيرة عن الطباعة والمكان وحرفة التصميم.', 'f.answers': 'الأسعار والأجوبة'
+    'a11y.view': 'عرض', 'd.latest.desc': 'ملاحظات قصيرة عن الطباعة والمكان وحرفة التصميم.', 'f.answers': 'الأسعار والأجوبة', 'f.websites': 'تصميم المواقع'
   },
   fr: {
     'a11y.primaryNav': 'Navigation principale', 'a11y.sections': 'Sections', 'a11y.toolbar': 'Barre d’outils', 'a11y.home': 'Accueil',
@@ -213,7 +213,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'Aller à la page', 'a11y.preview': 'Aperçu du portfolio', 'a11y.close': 'Fermer', 'a11y.previous': 'Précédent',
     'a11y.next': 'Suivant', 'a11y.send': 'Envoyer', 'a11y.postComment': 'Publier le commentaire', 'a11y.comment': 'Commentaire',
     'a11y.morePosts': 'Plus d’articles', 'a11y.previousPost': 'Article précédent', 'a11y.nextPost': 'Article suivant', 'a11y.yourName': 'Votre nom',
-    'a11y.view': 'Voir', 'd.latest.desc': 'De brèves notes sur la typographie, le lieu et le métier du design.', 'f.answers': 'Tarifs et réponses'
+    'a11y.view': 'Voir', 'd.latest.desc': 'De brèves notes sur la typographie, le lieu et le métier du design.', 'f.answers': 'Tarifs et réponses', 'f.websites': 'Création de site web'
   },
   tr: {
     'a11y.primaryNav': 'Ana gezinme', 'a11y.sections': 'Bölümler', 'a11y.toolbar': 'Araç çubuğu', 'a11y.home': 'Ana sayfa',
@@ -222,7 +222,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'Sayfaya git', 'a11y.preview': 'Portfolyo önizlemesi', 'a11y.close': 'Kapat', 'a11y.previous': 'Önceki',
     'a11y.next': 'Sonraki', 'a11y.send': 'Gönder', 'a11y.postComment': 'Yorumu gönder', 'a11y.comment': 'Yorum',
     'a11y.morePosts': 'Daha fazla yazı', 'a11y.previousPost': 'Önceki yazı', 'a11y.nextPost': 'Sonraki yazı', 'a11y.yourName': 'Adınız',
-    'a11y.view': 'Görüntüle', 'd.latest.desc': 'Tipografi, mekân ve tasarım zanaatı üzerine kısa notlar.', 'f.answers': 'Fiyatlar ve yanıtlar'
+    'a11y.view': 'Görüntüle', 'd.latest.desc': 'Tipografi, mekân ve tasarım zanaatı üzerine kısa notlar.', 'f.answers': 'Fiyatlar ve yanıtlar', 'f.websites': 'Web tasarım'
   },
   sv: {
     'a11y.primaryNav': 'Huvudnavigering', 'a11y.sections': 'Sektioner', 'a11y.toolbar': 'Verktygsfält', 'a11y.home': 'Startsida',
@@ -231,7 +231,7 @@ window.BQ_UI_I18N = {
     'a11y.goPage': 'Gå till sidan', 'a11y.preview': 'Portfolioförhandsvisning', 'a11y.close': 'Stäng', 'a11y.previous': 'Föregående',
     'a11y.next': 'Nästa', 'a11y.send': 'Skicka', 'a11y.postComment': 'Publicera kommentar', 'a11y.comment': 'Kommentar',
     'a11y.morePosts': 'Fler inlägg', 'a11y.previousPost': 'Föregående inlägg', 'a11y.nextPost': 'Nästa inlägg', 'a11y.yourName': 'Ditt namn',
-    'a11y.view': 'Visa', 'd.latest.desc': 'Korta anteckningar om typografi, plats och designhantverk.', 'f.answers': 'Priser och svar'
+    'a11y.view': 'Visa', 'd.latest.desc': 'Korta anteckningar om typografi, plats och designhantverk.', 'f.answers': 'Priser och svar', 'f.websites': 'Webbdesign'
   }
 };
 

@@ -12,13 +12,13 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=c2b7666a36f3" />
   <link rel="preload" as="style" href="css/fonts.css?v=ea1924c4a69b" />
   <link rel="preload" as="style" href="css/experience.min.css?v=e275c116b2cc" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=36257695d482" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=49f8f141e488" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=a7d1b0e49474" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=f3df15eaff98" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=9fa0aec44add" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=2d6b52109e9b" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=4c30cec9d088" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
@@ -31,7 +31,7 @@
   <meta name="color-scheme" content="light" />
 
   <!-- Optional Cloudflare and Umami pageviews require current visitor consent. -->
-  <script defer src="js/analytics.js?v=2d49f6b626ef"></script>
+  <script defer src="js/analytics.js?v=2cb0d1e6bbf0"></script>
 
   <!-- Meta (Facebook) Pixel removed 2026-06-14 — it was configured (in Facebook
        Events Manager) to forward visitor data to an unrecognised third-party
@@ -563,7 +563,8 @@
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Web Design, Creative Coding & Front-end Production"
+            "name": "Web Design, Creative Coding & Front-end Production",
+            "url": "https://bqurtas.com/website-design"
           }
         },
         {
@@ -1042,7 +1043,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=ea1924c4a69b">
   <link rel="stylesheet" href="css/experience.min.css?v=e275c116b2cc">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=36257695d482">
+  <link rel="stylesheet" href="css/polish.min.css?v=49f8f141e488">
   <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=6d432e1b81d7">
@@ -1834,13 +1835,13 @@
                 <span class="site-view">
                   <img class="site-shot is-active" data-site="bq" src="assets/sites/bqurtas-studio-desktop.webp?v=9470b3da42a5" alt="" width="1440" height="900" loading="lazy" decoding="async" />
                   <img class="site-shot" data-site="sun" src="assets/sites/sunoferbil-desktop.webp?v=cfc8f6544598" alt="" width="1440" height="900" loading="lazy" decoding="async" />
-                  <img class="site-shot" data-site="kosan" src="assets/sites/kosanh-desktop.webp?v=bd1bba6643b7" alt="" width="1440" height="900" loading="lazy" decoding="async" />
+                  <img class="site-shot" data-site="kosan" src="assets/sites/kosanh-desktop.webp?v=51535b8fdac5" alt="" width="1440" height="900" loading="lazy" decoding="async" />
                 </span>
               </span>
               <span class="site-phone">
                 <img class="site-shot is-active" data-site="bq" src="assets/sites/bqurtas-studio-mobile.webp?v=bb6cd815944d" alt="" width="390" height="844" loading="lazy" decoding="async" />
                 <img class="site-shot" data-site="sun" src="assets/sites/sunoferbil-mobile.webp?v=0fcdab2af5ea" alt="" width="390" height="844" loading="lazy" decoding="async" />
-                <img class="site-shot" data-site="kosan" src="assets/sites/kosanh-mobile.webp?v=6d0e60d4ce86" alt="" width="390" height="844" loading="lazy" decoding="async" />
+                <img class="site-shot" data-site="kosan" src="assets/sites/kosanh-mobile.webp?v=6838eaec4212" alt="" width="390" height="844" loading="lazy" decoding="async" />
               </span>
             </a>
           </div>
@@ -3429,7 +3430,10 @@
       <div class="footer-bottom mono">
         <span data-i18n="f.loc">Erbil — Kurdistan, Iraq</span>
         <button type="button" data-privacy-open>Privacy settings</button>
-        <a class="footer-answers" href="/answers" data-lang-href="/answers" data-i18n="f.answers">Prices &amp; answers</a>
+        <div class="footer-links">
+          <a class="footer-answers" href="/answers" data-lang-href="/answers" data-i18n="f.answers">Prices &amp; answers</a>
+          <a class="footer-answers" href="/website-design" data-lang-href="/website-design" data-i18n="f.websites">Website design</a>
+        </div>
         <span>© <span data-year>2027</span> <span data-i18n="name.full">Barakat Qurtas</span></span>
       </div>
     </footer>
@@ -3658,7 +3662,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=a7d1b0e49474"></script>
+  <script defer src="js/i18n.v420.min.js?v=f3df15eaff98"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3687,7 +3691,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=9fa0aec44add"></script>
+  <script defer src="js/main.v420.min.js?v=2d6b52109e9b"></script>
   <script defer src="js/gallery.v420.min.js?v=4c30cec9d088"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
   <script defer src="js/film.min.js?v=ed12b242c18a"></script>
@@ -3880,7 +3884,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=e51b7b015f3f', { updateViaCache: 'none' })
+            .register('/sw.js?v=5ae91f8793b6', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

@@ -5727,7 +5727,10 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
     bottom.className = 'footer-bottom mono';
     bottom.innerHTML = `
       <span data-i18n="f.loc">${dict['f.loc'] || 'Erbil — Kurdistan, Iraq'}</span>
-      <a class="footer-answers" href="/answers" data-lang-href="/answers" data-i18n="f.answers">${dict['f.answers'] || 'Prices &amp; answers'}</a>
+      <div class="footer-links">
+        <a class="footer-answers" href="/answers" data-lang-href="/answers" data-i18n="f.answers">${dict['f.answers'] || 'Prices &amp; answers'}</a>
+        <a class="footer-answers" href="/website-design" data-lang-href="/website-design" data-i18n="f.websites">${dict['f.websites'] || 'Website design'}</a>
+      </div>
       <span>© <span data-year>${new Date().getFullYear()}</span> <span data-i18n="name.full">${dict['name.full'] || 'Barakat Qurtas'}</span></span>`;
     footerContent.append(bottom);
   }

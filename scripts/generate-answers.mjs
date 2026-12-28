@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { SEARCH_COPY } from '../functions/_search-copy.js';
+import { keepWaw, typeset } from '../functions/_typeset.js';
+import { WEBSITES } from '../functions/_website-copy.js';
 import { LANGUAGES, loadDictionaries } from './generate-localized-copy.mjs';
 import { COPY, GROUPS, KB_INDEX, UPDATED } from './answers-copy.mjs';
 
@@ -16,17 +18,6 @@ export async function loadAssistantAnswers(root = projectRoot) {
 }
 
 const escapeText = (value) => value.replace(/&(?!(?:[a-z]+|#\d+);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/* Sorani typography: a standalone «و» stays with the word before it, so no line
-   can begin with it. */
-const keepWaw = (value, lang) => (lang === 'ku' ? value.replace(/ و (?=\S)/g, '\u00a0و ') : value);
-
-/* The chat writes a straight apostrophe, the authored half a curly one: the page has one kind.
-   French keeps the space before : ; ? ! » and after « on the line of its word. */
-const typeset = (value, lang) => {
-  const text = keepWaw(value, lang).replace(/(?<=[\p{L}\p{N}$%])'/gu, '’');
-  return lang === 'fr' ? text.replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0') : text;
-};
 
 /* A chat answer is one string of <b>, <i>, <br> and <a>. The page needs
    paragraphs and real lists, and nothing it did not expect: any other tag stops
@@ -78,6 +69,8 @@ const LINK_PATH = { design: '/design', contact: '/contact', bio: '/bio' };
 function linkFor(key, lang, copy) {
   // The archive is one English site; every other room has a page in this language.
   if (key === 'archive') return { href: '/archive/', label: copy.archive };
+  // The page about websites has its own words, not a search title.
+  if (key === 'website-design') return { href: PREFIX(lang) + '/website-design', label: WEBSITES[lang].h1 };
   const page = LINK_PATH[key] || '/design/' + key;
   return { href: PREFIX(lang) + page, label: SEARCH_COPY[lang][key].t.split(' | ')[0] };
 }

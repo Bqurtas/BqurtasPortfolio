@@ -32,7 +32,7 @@ export const GROUPS = [
     { id: 'video-price', kb: 8, link: 'video' },
     { id: 'monthly-price', kb: 9 },
     { id: 'book-price', kb: 24, link: 'book' },
-    { id: 'websites', copy: 'websites', link: 'contact' }
+    { id: 'websites', copy: 'websites', link: 'website-design' }
   ] },
   { id: 'process', topics: [
     { id: 'timeline', kb: 11 },

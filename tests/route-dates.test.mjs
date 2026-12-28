@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { addRouteDates, dateSitemap, datedRoutes, newestWorks, parseRoute, roomMarkup, routeFingerprints, today } from '../scripts/route-dates.mjs';
 import { UPDATED } from '../scripts/answers-copy.mjs';
+import { WEBSITES_UPDATED } from '../functions/_website-copy.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read = (file) => readFile(path.join(root, file), 'utf8');
@@ -24,7 +25,7 @@ test('every page of the sitemap carries one honest date', async () => {
     assert.match(dates[0], /^\d{4}-\d{2}-\d{2}$/, page);
     assert.ok(dates[0] <= today(), `${page} is not dated tomorrow`);
     const route = parseRoute(page);
-    if (route.answers) { assert.equal(dates[0], UPDATED, page); continue; }
+    if (route.authored) { assert.equal(dates[0], page.endsWith('/answers') ? UPDATED : WEBSITES_UPDATED, page); continue; }
     const work = (route.tab && newest[route.tab]) || '';
     assert.equal(dates[0], work > store[page].date ? work : store[page].date, page);
   }

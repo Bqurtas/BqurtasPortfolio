@@ -22,6 +22,7 @@ import { rewritePublicPortrait, rewritePortraitSitemap } from './api/_portrait.j
 import { LOCALIZED_COPY, LOCALIZED_TAB_META } from './_localized-copy.js';
 import { SEARCH_COPY } from './_search-copy.js';
 import { parseAnswersPath, serveAnswersPage } from './_answers-page.js';
+import { parseWebsitePath, serveWebsitePage } from './_website-page.js';
 import { tabWorksList } from './_tab-works.js';
 import { rewritePageSchema } from './_page-schema.js';
 import { articleContent, rewriteArticleContent } from './_article-content.js';
@@ -563,17 +564,17 @@ export async function onRequest(context) {
       securityHeaders: documentSecurityHeaders
     }));
   }
-  /* Prices, process and the questions people ask, as plain HTML with FAQ
-     data: /answers and its six language versions (functions/_answers-page.js). */
-  const answers = parseAnswersPath(url.pathname);
-  if (answers) {
-    if (answers.redirect) {
-      url.pathname = answers.redirect;
+  /* The standalone pages, each in seven languages as plain HTML with its own data:
+     /answers, prices, process and the questions people ask (functions/_answers-page.js);
+     /website-design, the websites he makes in Erbil (functions/_website-page.js). */
+  for (const [parse, serve] of [[parseAnswersPath, serveAnswersPage], [parseWebsitePath, serveWebsitePage]]) {
+    const page = parse(url.pathname);
+    if (!page) continue;
+    if (page.redirect) {
+      url.pathname = page.redirect;
       return Response.redirect(url.toString(), 301);
     }
-    return untransformedDocument(request, serveAnswersPage(request, answers.lang, {
-      securityHeaders: documentSecurityHeaders
-    }));
+    return untransformedDocument(request, serve(request, page.lang, { securityHeaders: documentSecurityHeaders }));
   }
   const r = resolve(url.pathname);
   if (!r) {

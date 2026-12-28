@@ -66,6 +66,7 @@ Logo examples: https://bqurtas.com/design/logo
 Book-cover examples: https://bqurtas.com/design/book
 Video examples: https://bqurtas.com/design/video
 Full archive: https://bqurtas.com/archive/
+Website design, with three sites to open: https://bqurtas.com/website-design
 Journal: https://bqurtas.com/blog
 Behance projects: https://bqurtas.com/behance
 Start a project: https://bqurtas.com/contact

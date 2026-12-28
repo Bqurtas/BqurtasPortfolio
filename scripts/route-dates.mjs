@@ -18,11 +18,14 @@ import { fileURLToPath } from 'node:url';
 import { COLLECTIONS, TABS, catalogFromManifest } from '../functions/_gallery-catalog.js';
 import { SEARCH_COPY } from '../functions/_search-copy.js';
 import { UPDATED as ANSWERS_UPDATED } from './answers-copy.mjs';
+import { WEBSITES_UPDATED } from '../functions/_website-copy.js';
 import { LANGUAGES, loadDictionaries } from './generate-localized-copy.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = 'https://bqurtas.com';
 const ROOMS = ['blog', 'bio', 'contact', 'behance'];
+/* Pages with a date written beside their own words. */
+const AUTHORED = { answers: ANSWERS_UPDATED, 'website-design': WEBSITES_UPDATED };
 
 /* The owner's day, not the server's: a build in Erbil at one in the morning is still yesterday in UTC. */
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Baghdad' }).format(now);
@@ -32,7 +35,7 @@ export function parseRoute(pathname) {
   const lang = LANGUAGES.includes(segments[0]) ? segments.shift() : 'en';
   const [first, second] = segments;
   if (!first) return { lang, room: 'design', key: 'home' };
-  if (segments.length === 1 && first === 'answers') return { lang, answers: true };
+  if (segments.length === 1 && Object.hasOwn(AUTHORED, first)) return { lang, authored: AUTHORED[first] };
   if (segments.length === 1 && ROOMS.includes(first)) return { lang, room: first, key: first };
   if (first === 'design' && segments.length === 1) return { lang, room: 'portfolio', key: 'design', tab: 'all' };
   if (first === 'design' && segments.length === 2 && TABS.includes(second)) return { lang, room: 'portfolio', key: second, tab: second };
@@ -73,7 +76,7 @@ export async function routeFingerprints(paths, root = projectRoot) {
   return Object.fromEntries(paths.map((pathname) => {
     const route = parseRoute(pathname);
     if (!route) throw new Error(`sitemap.xml lists a page this build does not know: ${pathname}`);
-    if (route.answers) return [pathname, null];
+    if (route.authored) return [pathname, null];
     const { text, keys } = rooms[route.room];
     const dictionary = dictionaries[route.lang];
     const own = [
@@ -129,7 +132,7 @@ export async function dateSitemap(sitemap, { root = projectRoot, day = today() }
     changed,
     xml: addRouteDates(sitemap, (pathname) => {
       const route = parseRoute(pathname);
-      if (route.answers) return ANSWERS_UPDATED;
+      if (route.authored) return route.authored;
       const work = (route.tab && newest[route.tab]) || '';
       return work > dates[pathname].date ? work : dates[pathname].date;
     })

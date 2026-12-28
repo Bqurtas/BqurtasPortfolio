@@ -102,8 +102,8 @@ export const ANSWERS = {
             "q": "Do you design websites in Erbil, and what does one cost?",
             "html": "<p>Yes. Barakat designs and builds websites, with the same care for Kurdish, Arabic and Latin type as in his printed work. Three of them are live:</p><ul><li><a href=\"/\">bqurtas.com</a>: this site, in seven languages</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a>: a news and opinion site from Erbil</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a>: eleven companies in Erbil under one name</li></ul><p>The price depends on the number of pages, the languages and what the site has to do, so no fixed price is given here. Send those details through the contact page and you receive an exact quote.</p>",
             "link": {
-              "href": "/contact",
-              "label": "Hire a Graphic Designer in Erbil"
+              "href": "/website-design",
+              "label": "Website design in Erbil"
             }
           }
         ]
@@ -362,8 +362,8 @@ export const ANSWERS = {
             "q": "لە هەولێر وێبسایت دروست دەکەیت و نرخەکەی چەندە؟",
             "html": "<p>بەڵێ. بەرەکات وێبسایت دیزاین دەکات و دروستی دەکات، بە هەمان وریایی کە لە کارە چاپکراوەکانیدا بۆ تایپۆگرافیی کوردی، عەرەبی و لاتینی هەیە. سێیان ئێستا لەسەر ئینتەرنێتن:</p><ul><li><a href=\"/ku\">bqurtas.com</a>: ئەم ماڵپەڕە، بە حەوت زمان</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a>: ماڵپەڕێکی هەواڵ و بۆچوون لە هەولێر</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a>: یازدە کۆمپانیا لە هەولێر، لەژێر یەک ناو</li></ul><p>نرخەکە بەپێی ژمارەی پەڕەکان، زمانەکان و کاری ماڵپەڕەکە دەگۆڕێت، بۆیە لێرەدا نرخی جێگیر نەنووسراوە. ئەم زانیارییانە لە پەڕەی پەیوەندییەوە بنێرە و نرخی ورد وەردەگریت.</p>",
             "link": {
-              "href": "/ku/contact",
-              "label": "پەیوەندی بە دیزاینەری گرافیک لە هەولێر"
+              "href": "/ku/website-design",
+              "label": "دیزاینی وێبسایت لە هەولێر"
             }
           }
         ]
@@ -622,8 +622,8 @@ export const ANSWERS = {
             "q": "Tu li Hewlêrê malperan çêdikî û bihayê malperekê çend e?",
             "html": "<p>Erê. Barakat malperan disêwirîne û çêdike, bi heman baldariya ku di karên xwe yên çapkirî de dide tîpografiya kurdî, erebî û latînî. Sê ji wan niha li ser înternetê ne:</p><ul><li><a href=\"/kmr\">bqurtas.com</a>: ev malper, bi heft zimanan</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a>: malpera nûçe û ramanê ya Hewlêrê</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a>: yazdeh şîrket li Hewlêrê, di bin yek navî de</li></ul><p>Biha li gorî hejmara rûpelan, ziman û karê malperê diguhere, lewma li vir bihayekî sabît nehatiye nivîsandin. Van agahiyan ji rûpela têkiliyê bişîne û bihayekî rast werbigire.</p>",
             "link": {
-              "href": "/kmr/contact",
-              "label": "Têkilî bi Sêwirmendê Grafîk re, Hewlêr"
+              "href": "/kmr/website-design",
+              "label": "Sêwirana malperê li Hewlêrê"
             }
           }
         ]
@@ -882,8 +882,8 @@ export const ANSWERS = {
             "q": "هل تصمم المواقع الإلكترونية في أربيل، وكم يكلّف الموقع؟",
             "html": "<p>نعم. يصمم بركات المواقع الإلكترونية ويبنيها، بالعناية نفسها التي يوليها للخط الكردي والعربي واللاتيني في أعماله المطبوعة. ثلاثة منها متاحة الآن:</p><ul><li><a href=\"/ar\">bqurtas.com</a>: هذا الموقع، بسبع لغات</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a>: موقع أخبار ورأي من أربيل</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a>: إحدى عشرة شركة في أربيل تحت اسم واحد</li></ul><p>يعتمد السعر على عدد الصفحات واللغات وما يُطلب من الموقع، لذلك لا يُذكر هنا سعر ثابت. أرسل هذه التفاصيل عبر صفحة التواصل لتحصل على عرض سعر دقيق.</p>",
             "link": {
-              "href": "/ar/contact",
-              "label": "تواصل مع مصمم جرافيك في أربيل"
+              "href": "/ar/website-design",
+              "label": "تصميم مواقع إلكترونية في أربيل"
             }
           }
         ]
@@ -1142,8 +1142,8 @@ export const ANSWERS = {
             "q": "Créez-vous des sites web à Erbil, et combien coûte un site ?",
             "html": "<p>Oui. Barakat conçoit et réalise des sites web, avec le même soin pour les écritures kurde, arabe et latine que dans ses imprimés. Trois sont en ligne :</p><ul><li><a href=\"/fr\">bqurtas.com</a> : ce site, en sept langues</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a> : un site d’actualité et d’opinion d’Erbil</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a> : onze sociétés d’Erbil réunies sous un seul nom</li></ul><p>Le prix dépend du nombre de pages, des langues et de ce que le site doit faire : aucun tarif fixe n’est donc indiqué ici. Envoyez ces informations par la page de contact et vous recevrez un devis précis.</p>",
             "link": {
-              "href": "/fr/contact",
-              "label": "Engager un graphiste à Erbil"
+              "href": "/fr/website-design",
+              "label": "Création de site web à Erbil"
             }
           }
         ]
@@ -1374,8 +1374,8 @@ export const ANSWERS = {
             "q": "Erbil’de web sitesi tasarlıyor musunuz ve bir site ne kadar tutar?",
             "html": "<p>Evet. Barakat web siteleri tasarlar ve kurar; Kürtçe, Arapça ve Latin yazısına basılı işlerindeki özeni gösterir. Üçü şu anda yayında:</p><ul><li><a href=\"/tr\">bqurtas.com</a>: bu site, yedi dilde</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a>: Erbil’den bir haber ve görüş sitesi</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a>: Erbil’de tek ad altında on bir şirket</li></ul><p>Fiyat sayfa sayısına, dillere ve sitenin ne yapacağına bağlıdır; bu yüzden burada sabit bir fiyat verilmez. Bu bilgileri iletişim sayfasından gönderin, net bir teklif alın.</p>",
             "link": {
-              "href": "/tr/contact",
-              "label": "Erbil’de Grafik Tasarımcı ile Çalışın"
+              "href": "/tr/website-design",
+              "label": "Erbil’de web tasarım"
             }
           }
         ]
@@ -1521,8 +1521,8 @@ export const ANSWERS = {
             "q": "Gör du webbplatser i Erbil, och vad kostar en webbplats?",
             "html": "<p>Ja. Barakat formger och bygger webbplatser, med samma omsorg om kurdisk, arabisk och latinsk skrift som i det tryckta. Tre av dem är i drift:</p><ul><li><a href=\"/sv\">bqurtas.com</a>: den här sajten, på sju språk</li><li><a href=\"https://sunoferbil.com/\" rel=\"noopener\">Sun of Erbil</a>: en sajt för nyheter och opinion i Erbil</li><li><a href=\"https://www.kosanh.com/\" rel=\"noopener\">Kosan Holding</a>: elva bolag i Erbil under ett namn</li></ul><p>Priset beror på antalet sidor, språken och vad webbplatsen ska göra, så här anges inget fast pris. Skicka uppgifterna via kontaktsidan så får du en exakt offert.</p>",
             "link": {
-              "href": "/sv/contact",
-              "label": "Anlita en grafisk designer i Erbil"
+              "href": "/sv/website-design",
+              "label": "Webbdesign i Erbil"
             }
           }
         ]

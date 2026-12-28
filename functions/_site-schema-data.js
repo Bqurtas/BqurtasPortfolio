@@ -454,7 +454,8 @@ export const SITE_SCHEMA = {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Service",
-            "name": "Web Design, Creative Coding & Front-end Production"
+            "name": "Web Design, Creative Coding & Front-end Production",
+            "url": "https://bqurtas.com/website-design"
           }
         },
         {

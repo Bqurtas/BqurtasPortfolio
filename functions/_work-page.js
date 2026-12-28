@@ -336,7 +336,7 @@ ${twitter}
   </main>
   <footer class="foot mono">
     <span>© 2014–${year} ${esc(AUTHOR)} · Hewlêr, Kurdistan</span>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/design">All work</a><a href="/answers">Prices &amp; answers</a><a href="/contact">Start a project</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/design">All work</a><a href="/answers">Prices &amp; answers</a><a href="/website-design">Website design</a><a href="/contact">Start a project</a></nav>
   </footer>
 </div>
 ${BACK_TO_TOP_HTML}

@@ -16,7 +16,7 @@ for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
   let ref = match[1];
   if (!ref || /^(?:https?:|mailto:|tel:|#|data:|blob:)/i.test(ref)) continue;
   ref = ref.split(/[?#]/, 1)[0];
-  if (!ref || ref === '/' || ref.startsWith('/design') || ref.startsWith('/blog') || ref.startsWith('/bio') || ref.startsWith('/contact') || ref.startsWith('/behance') || ref === '/answers') continue;
+  if (!ref || ref === '/' || ref.startsWith('/design') || ref.startsWith('/blog') || ref.startsWith('/bio') || ref.startsWith('/contact') || ref.startsWith('/behance') || ref === '/answers' || ref === '/website-design') continue;
   localRefs.add(ref.replace(/^\//, ''));
 }
 for (const ref of localRefs) {

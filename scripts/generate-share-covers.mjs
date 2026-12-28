@@ -24,6 +24,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LOCALIZED_COPY } from '../functions/_localized-copy.js';
+import { WEBSITES } from '../functions/_website-copy.js';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteRoot = path.join(projectRoot, 'preview_site');
@@ -35,13 +36,14 @@ const LANGS = ['en', 'ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];
    Its bundled 960px rendition preserves the exact live drawing and alpha. */
 const HOME_PORTRAIT = 'assets/portraits/4a2b01f6f4fae90b2becff2f7d45f1ed421c723f042eab0af557cbda8a9ce08d.webp';
 /* Every key the edge function can ask for (functions/[[route]].js: home,
-   design, the portfolio tabs and the four rooms). */
+   design, the portfolio tabs and the four rooms; functions/_website-page.js: websites). */
 const KEYS = [
-  'home', 'design', 'blog', 'bio', 'contact', 'behance',
+  'websites', 'home', 'design', 'blog', 'bio', 'contact', 'behance',
   'logo', 'official', 'book', 'posters', 'social', 'events',
   'stationery', 'image', 'video', 'other', 'certificate'
 ];
 const ROUTES = {
+  websites: '/website-design',
   home: '', design: '/design', blog: '/blog', bio: '/bio', contact: '/contact', behance: '/behance',
   logo: '/design/logo', official: '/design/official', book: '/design/book',
   posters: '/design/posters', social: '/design/social', events: '/design/events',
@@ -78,6 +80,9 @@ function shareCopy() {
   const certificateCopy = new Function(`return ${certificates[1]};`)();
   for (const [lang, meta] of Object.entries(certificateCopy)) {
     if (table[lang]) table[lang].certificate = meta;
+  }
+  for (const [lang, page] of Object.entries(WEBSITES)) {
+    if (table[lang]) table[lang].websites = { t: page.h1, d: page.description };
   }
   return table;
 }
