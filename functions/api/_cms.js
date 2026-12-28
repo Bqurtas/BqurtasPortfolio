@@ -1,6 +1,7 @@
 /* Native D1 content store. Separate tables preserve the older /api/content
    schema, and AUTOINCREMENT keeps previously published article IDs reserved. */
 import { json } from './_session.js';
+import { withReviewed } from './_journal-translations.js';
 
 const schemas = new WeakMap();
 export const CMS_SCHEMA = [
@@ -33,13 +34,13 @@ async function list(DB, table, gate, { since, limit } = {}) {
   const rows = await DB.prepare(`SELECT * FROM ${table} WHERE ${gate} AND (?='' OR created_at>?) ORDER BY pos ASC,created_at DESC,id DESC${limit == null ? '' : ' LIMIT ?'}`).bind(...args).all();
   return (rows.results || []).map(shape);
 }
-export const listPublishedPosts = (DB, options) => list(DB, 'cms_posts', 'published=1', options);
+export const listPublishedPosts = async (DB, options) => (await list(DB, 'cms_posts', 'published=1', options)).map(withReviewed);
 export const listPublishedProjects = (DB, options) => list(DB, 'cms_projects', 'published=1', options);
 export const listLatest = (DB, options) => list(DB, 'cms_latest', 'active=1', options);
 export async function getPublishedPost(DB, id) {
   await ensureCms(DB);
   const row = await DB.prepare('SELECT * FROM cms_posts WHERE id=? AND published=1').bind(Number(id)).first();
-  return row ? shape(row) : null;
+  return row ? withReviewed(shape(row)) : null;
 }
 function contentTimestamp(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value)) return '';
@@ -131,7 +132,8 @@ export async function handleCmsAdmin(service, body, env) {
   await ensureCms(env.DB);
   if (body.action === 'list') {
     const rows = (await env.DB.prepare(`SELECT * FROM ${table} ORDER BY pos ASC,created_at DESC,id DESC`).all()).results || [];
-    const items = rows.map(shape);
+    // The editor keeps the translations it is given, so its next save stores the corrected ones.
+    const items = rows.map(service === 'blog-admin' ? (row) => withReviewed(shape(row)) : shape);
     return json({ ok: true, [service === 'blog-admin' ? 'posts' : service === 'projects-admin' ? 'projects' : 'items']: items });
   }
   if (body.action === 'delete') {
