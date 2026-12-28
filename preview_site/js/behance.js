@@ -226,7 +226,7 @@
   else window.addEventListener('resize', layoutGrid, { passive: true });
 
   const renderGrid = () => {
-    const sizes = '(max-width: 560px) 92vw, (max-width: 1100px) 46vw, 30vw';
+    const sizes = '(max-width: 560px) 92vw, (max-width: 1100px) 46vw, (max-aspect-ratio: 5/6) 46vw, 30vw';
     gridCards = projects.map((p, i) => ({
       node: card(p, i, sizes, 'li'),
       tone: p.cover.tone || (i % 2 === 0 ? 'dark' : 'light'),

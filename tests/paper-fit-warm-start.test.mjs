@@ -16,6 +16,7 @@ function paper(limit, widthLimit = Infinity, { section = true, room = null, serv
     hasAttribute: () => true,
     classList: { add() {}, toggle() {}, contains: name => (section && name === 'section') || (service && name === 'service-showcase') || name === summary },
     closest: () => room ? { id: room } : null,
+    querySelector: () => null, // a room's opening looks for its rows; these papers have none
     style: { setProperty(_, value) { state.applied = Number(value); } },
   };
   const scroller = {
@@ -406,6 +407,49 @@ test('hero and terminal footer resize with the active room without gaining inner
   hero.state.height = terminal.state.height = 600;
   measure();
   for (const target of [hero, terminal]) assert.equal(target.state.fit, 1, 'height restoration restores the original scale');
+});
+
+test('a scene card too large for its window is measured in the layout it is read in, and fitted without it', () => {
+  const view = { innerWidth: 390, innerHeight: 300 };
+  const { fitPaper: fit, readingOverflow } = vm.runInNewContext(`${source}\n({ fitPaper, readingOverflow });`, { WeakMap, window: view });
+  const card = (room, scene) => {
+    const state = { height: 300, fit: 1 }, classes = new Set(room === 'design' ? [] : ['section']);
+    const sheet = {
+      dataset: scene ? { scene } : {}, closest: () => ({ id: room }),
+      hasAttribute: name => name === 'data-paper-fit',
+      classList: {
+        add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name),
+        toggle: (name, on) => on ? classes.add(name) : classes.delete(name),
+      },
+      style: { getPropertyValue: () => String(state.fit), setProperty(name, value) { if (name === '--bq-paper-fit') state.fit = Number(value); } },
+      querySelector: () => null, querySelectorAll: () => [],
+    };
+    const scroller = {
+      clientWidth: 380, scrollWidth: 380, querySelector: () => null, querySelectorAll: () => [],
+      get clientHeight() { return state.height; },
+      // the parts share one place in the scene (1000 px) and stand under one another when read (1800 px)
+      get scrollHeight() { return Math.max(state.height, Math.ceil((classes.has('has-paper-overflow') ? 1800 : 1000) * state.fit)); },
+    };
+    return { sheet, scroller, state, classes };
+  };
+  const home = card('design', 'orbit');
+  for (let pass = 0; pass < 2; pass++) {
+    fit(home.sheet, home.scroller);
+    assert.equal(home.classes.has('has-paper-overflow'), false, 'the size is found in the scene\u2019s own layout');
+    assert.equal(home.state.fit, 0.5);
+    assert.equal(readingOverflow(home.sheet, home.scroller), 600, 'the length counts every part');
+    assert.equal(home.classes.has('has-paper-overflow'), true);
+  }
+  home.state.height = 700;
+  fit(home.sheet, home.scroller);
+  assert.ok(home.state.fit > 0.69 && home.state.fit <= 0.7, 'a window that grows again gives the scene back');
+  assert.equal(readingOverflow(home.sheet, home.scroller), 0);
+  assert.equal(home.classes.has('has-paper-overflow'), false);
+  for (const other of [card('bio', 'odometer'), card('design')]) {
+    other.state.fit = 0.82;
+    assert.equal(readingOverflow(other.sheet, other.scroller), 520, 'a chapter or a plain paper is read as it stands');
+    assert.equal(other.classes.has('has-paper-overflow'), false);
+  }
 });
 
 test('when the copy grows or shrinks between measures the result matches a fresh search', () => {

@@ -6,7 +6,9 @@
      p 0 → .68    the flight: each work comes out of the paper, grows, and passes the eye,
                   sweeping out through the paper's own edge (the field spans the paper's
                   width and fades under the head and above the dock);
-                  the hairline beside the eyebrow fills as the archive goes by;
+                  the hairline beside the eyebrow fills as the archive goes by. In a low,
+                  wide window the words stand beside the field, and a work that sweeps out
+                  toward them dissolves before it reaches them;
      p .58 → .94  his name types itself with the scroll, letter by letter, in Liana, ink on
                   paper and nothing else (no fade, no effect), the first letters while the
                   last works pass (the spiral keeps the middle free), so the card is never
@@ -89,6 +91,10 @@
   const RIM = 0.46;         // the spiral's radius, in half-stage units: 0.46 … 0.92
   const ENTER_BACK = 0.9;   // the camera waits this far back while the card rises
   const LOAD_AHEAD = 4.6;   // fetch a work this far ahead of the camera
+  /* A work wider than this at the eye, in the screen's real pixels, outgrows its 320 px
+     thumbnail (a large monitor): its original follows once the work is this near. */
+  const THUMB_ENOUGH = 400;
+  const SHARP_AHEAD = 1.2;
   const GOLDEN = 2.399963229728653;
   const LEAN_MS = 140;      // the pointer lean's easing
 
@@ -103,6 +109,7 @@
     if (!stage) return { render() { return false; } };
     const world = stage.querySelector('.sx-flight-world');
     const end = stage.querySelector('.sx-flight-end');
+    const nameEl = stage.querySelector('.sx-flight-name');
     const typedEl = stage.querySelector('.sx-flight-typed');
     const cta = stage.querySelector('.sx-flight-cta');
     const fill = paper.querySelector('.sx-flight-rule-fill');
@@ -116,13 +123,16 @@
     let unit = 120;          // a work's side at depth 0, css px of the stage
     let halfW = 0;
     let halfH = 0;
-    let fieldL = 0;          // the field's edges from the stage's centre: the paper's own sides
+    let spread = 0;          // half the width the spiral takes
+    let fieldL = 0;          // the field's edges from the spiral's centre: the paper's own sides
     let fieldR = 0;
-    let offX = 0;            // the field's centre to the stage's centre
+    let offX = 0;            // the field's centre to the spiral's centre
+    let soft = false;        // the field stands beside the words: its edges dissolve but the paper's
     let bleedL = '';
     let bleedR = '';
     let measured = false;
     let rtl = false;
+    let pixels = 1;          // the screen's real pixels in one css px of the stage
 
     const regular = (work) => Boolean(work) && work.type === 'image' && work.w > 0 && work.h > 0
       && work.w / work.h >= 0.55 && work.w / work.h <= 1.9
@@ -215,13 +225,31 @@
       decode();
     };
 
+    /* The thumbnail flies until the original is decoded, then gives it its place. */
+    const outgrown = (item) => item.w * (item.mock ? 1.18 : 1) * pixels > THUMB_ENOUGH;
+    const sharpen = (item) => {
+      item.sharp = true;
+      const works = ctx.works;
+      const url = item.work.w > 320 && works && typeof works.full === 'function' ? works.full(item.work) : '';
+      if (!url || item.retried) return;
+      const original = new Image();
+      const swap = () => {
+        if (!(original.naturalWidth > item.img.naturalWidth)) return;
+        item.img.decoding = 'sync';
+        item.img.src = url;
+      };
+      original.src = url;
+      if (typeof original.decode === 'function') original.decode().then(swap, () => {});
+      else original.addEventListener('load', swap, { once: true });
+    };
+
     const make = (works, list) => {
       if (!world || !list.length) return;
       const pool = list.slice();
       const fragment = document.createDocumentFragment();
       list.forEach((work, i) => {
-        /* the thumbnail only: a print this size never needs the original, and a
-           work that must be there at its moment should not wait on /media */
+        /* the thumbnail first: a work that must be there at its moment should not wait
+           on /media (sharpen() brings the original where a work is drawn larger) */
         const img = document.createElement('img');
         img.alt = typeof works.alt === 'function' ? works.alt(work) : '';
         img.width = work.w;
@@ -245,12 +273,13 @@
         const angle = i * GOLDEN + 0.65;
         const radius = RIM + RIM * frac(i * 0.6180339887 + 0.21);
         const item = {
-          work, a, img, i,
+          work, a, img, i, mock: Boolean(mock), sharp: false,
           src: typeof works.thumb === 'function' ? works.thumb(work) : '',
           aspect: mock === 'a' ? MOCK_ASPECT : mock === 'b' ? MOCK_B_ASPECT : work.w / work.h,
           scale: 0.9 + 0.24 * frac(i * 0.4142135624 + 0.37),
           x: Math.cos(angle) * radius,
           y: Math.sin(angle) * radius * 0.92,
+          lane: Math.sin(angle) * radius * 0.92,
           depth: FIRST + i * GAP,
           w: 0, h: 0, state: 0, retried: false,
           tf: '', op: -1, on: false
@@ -261,8 +290,25 @@
         fragment.appendChild(a);
       });
       travel = FIRST + (items.length - 1) * GAP - NEAR + 0.04;
+      setLanes();
       world.appendChild(fragment);
       ctx.wake();
+    };
+
+    /* The first letters are written while the last two works pass. Where his name takes the
+       stage's whole width (a phone, an upright sheet, the narrow stage beside the words) those
+       two pass over its line or under it, whichever is nearer, and never behind a letter. */
+    let line = null;         // the name's line, from the stage's centre: { top, foot }
+    const setLanes = () => {
+      items.forEach((item, n) => {
+        item.lane = item.y;
+        if (!line || !(halfH > 0) || n < items.length - 2) return;
+        const air = halfH * 0.08;
+        const up = line.top * (line.top < 0 ? 1.25 : 1) - air - item.h / 2;
+        const down = line.foot * (line.foot > 0 ? 1.25 : 1) + air + item.h / 2;
+        const y = item.y * halfH;
+        if (y > up && y < down) item.lane = (Math.abs(up) < Math.abs(down) ? up : down) / halfH;
+      });
     };
 
     const build = () => {
@@ -321,27 +367,46 @@
         halfH = h / 2;
         rtl = Boolean(geom && geom.rtl);
         /* The field reaches out of the stage to the paper's own sides (its side padding,
-           less the paper's 1 px rim), so a work leaves through the paper's rounded edge. */
+           less the paper's 1 px rim), so a work leaves through the paper's rounded edge.
+           Where the words stand beside it (wide) it begins at the stage. */
+        const wide = Boolean(geom && geom.wide);
+        const most = wide ? 4000 : 120;
         const pr = paper.getBoundingClientRect();
-        const l = paper !== stage && pr.width > 0 ? clamp((box.left - pr.left) / fit - 1, 0, 120) : 0;
-        const r = paper !== stage && pr.width > 0 ? clamp((pr.right - box.right) / fit - 1, 0, 120) : 0;
+        const l = paper !== stage && pr.width > 0 && !(wide && !rtl) ? clamp((box.left - pr.left) / fit - 1, 0, most) : 0;
+        const r = paper !== stage && pr.width > 0 && !(wide && rtl) ? clamp((pr.right - box.right) / fit - 1, 0, most) : 0;
         const ls = l.toFixed(1) + 'px';
         const rs = r.toFixed(1) + 'px';
         if (ls !== bleedL) { bleedL = ls; stage.style.setProperty('--sx-flight-l', ls); }
         if (rs !== bleedR) { bleedR = rs; stage.style.setProperty('--sx-flight-r', rs); }
-        fieldL = halfW + l;
-        fieldR = halfW + r;
-        offX = (l - r) / 2;
-        unit = clamp(w * 0.14, 110, 220);
+        /* the spiral stands on the stage; beside the words, on the whole field, which runs on
+           to the paper's end edge (a third of the stage and more on a 32:9 monitor) */
+        spread = wide ? halfW + (l + r) / 2 : halfW;
+        fieldL = wide ? spread : halfW + l;
+        fieldR = wide ? spread : halfW + r;
+        offX = wide ? 0 : (l - r) / 2;
+        soft = wide;
+        /* a third of the field's height at the eye; beside the words the field is low and wide,
+           so there the height sets it */
+        unit = wide ? clamp(h * 0.33, 100, 280) : clamp(w * 0.14, 110, 220);
+        /* (on a large monitor a work is still looked at as it grows past the eye) */
+        pixels = fit * (window.devicePixelRatio || 1) * (fit > 1 ? 1.25 : 1);
         measured = true;
         items.forEach(sizeItem);
-        /* his name: most of a phone's width, a calm half of a desk (catalogue: 7.6vw) */
+        /* his name: most of a phone's width, a calm half of a desk (catalogue: 7.6vw), and
+           beside the words nearly the whole stage */
         const phone = geom && typeof geom.phone === 'boolean' ? geom.phone : w < 600;
-        const size = clamp(Math.min(w * (phone ? 0.13 : 0.088), h * 0.17), 38, 118).toFixed(1) + 'px';
+        const size = (wide ? clamp(Math.min(w * 0.134, h * 0.4), 32, 260)
+          : clamp(Math.min(w * (phone ? 0.13 : 0.088), h * 0.17), 38, 118)).toFixed(1) + 'px';
         if (end && size !== nameSize) {
           nameSize = size;
           end.style.setProperty('--sx-flight-name', size);
         }
+        line = null;
+        if (nameEl && (wide || phone)) {
+          const nr = nameEl.getBoundingClientRect();
+          if (nr.height > 0) line = { top: (nr.top - box.top) / fit - halfH, foot: (nr.bottom - box.top) / fit - halfH };
+        }
+        setLanes();
       },
 
       render(state) {
@@ -384,6 +449,7 @@
           const item = items[n];
           const d = item.depth - camera;
           if (near && item.state === 0 && d < LOAD_AHEAD && d > NEAR) load(item);
+          else if (near && item.state === 2 && !item.sharp && d < SHARP_AHEAD && d > NEAR && outgrown(item)) sharpen(item);
           let o = 0;
           let x = 0;
           let y = 0;
@@ -392,8 +458,8 @@
             scale = 1 / (1 + d);
             /* past the eye the work sweeps outward, smoothly from d = 0 */
             const k = d < 0 ? scale * (1 + RUSH * d * d) : scale;
-            x = vx + (item.x * mirror * halfW - cx) * k;
-            y = vy + (item.y * halfH - cy) * k;
+            x = vx + (item.x * mirror * spread - cx) * k;
+            y = vy + (item.lane * halfH - cy) * k;
             const hw = item.w * scale / 2;
             const hh = item.h * scale / 2;
             /* wholly outside the field (the paper's sides, the field's top and foot): gone */
@@ -401,6 +467,12 @@
             if (!gone) {
               o = smooth(clamp01((FAR - d) / (FAR - FAR_FULL)));
               if (d < NEAR_FULL) o = Math.min(o, smooth(clamp01((d - NEAR) / (NEAR_FULL - NEAR))));
+              /* half out through a soft edge (toward the words, the top, the foot) it dissolves
+                 with what is left of it: never a sliver of colour alone beside the words */
+              if (soft && d < 0) {
+                const left = Math.min((x * mirror + spread) / hw, (halfH - Math.abs(y)) / hh) + 1;
+                if (left < 1) o = Math.min(o, smooth(clamp01(left)));
+              }
             }
           }
           o = Math.round(o * 100) / 100;

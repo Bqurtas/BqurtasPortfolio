@@ -3,14 +3,14 @@
    (.it-pool at rest, the canvas .it-ink when the scene draws), then the words. The words are
    white with difference blending, so they read as ink on the paper and as paper in the ink;
    the layer is an isolated group with an opaque paper of its own, so the blend never reaches
-   past the card. The cut (--it-cut, a share of the card's height) is where the ink rests,
+   past the card. The cut (--it-cut, measured from the card's top) is where the ink rests,
    just under the title: "Let's talk." above it on the paper, the e-mail and "Start a
    conversation" below it in the ink.
    Rest state (no renderer, and p = 1): the ink level at the cut.
    Dark mode turns the frame over through the tokens: dark paper, light ink. */
 
 :root[data-scenes] #design#design#design#design #talk .it-scene {
-  --it-cut: .6;
+  --it-cut: 60%;
   --it-pt: clamp(22px, 4.2vh, 42px);
   --it-px: clamp(20px, 4.4vw, 64px);
   --it-gap: clamp(18px, 3.4vh, 34px);
@@ -52,7 +52,7 @@
 /* the ink at rest: from the cut to the card's foot (the scene hides it and draws its own) */
 :root[data-scenes] #design#design#design#design #talk .it-pool {
   position: absolute !important;
-  inset: calc(var(--it-cut) * 100%) 0 0 0 !important;
+  inset: var(--it-cut) 0 0 0 !important;
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -82,7 +82,7 @@
 /* above the cut: the room's number and the title, standing on it */
 :root[data-scenes] #design#design#design#design #talk .it-upper {
   position: absolute !important;
-  inset: 0 0 calc((1 - var(--it-cut)) * 100%) 0 !important;
+  inset: 0 0 calc(100% - var(--it-cut)) 0 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -97,12 +97,12 @@
 /* below the cut: the address and the way in, inside the ink */
 :root[data-scenes] #design#design#design#design #talk .it-lower {
   position: absolute !important;
-  inset: calc(var(--it-cut) * 100%) 0 0 0 !important;
+  inset: var(--it-cut) 0 0 0 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: clamp(14px, 2.6cqh, 26px) !important;
+  gap: clamp(16px, 2.6cqh, 26px) !important;
   margin: 0 !important;
   padding: calc(var(--it-gap) * 1.5) var(--it-px) var(--it-pb) !important;
   text-align: center !important;
@@ -178,7 +178,7 @@
   border-radius: 0 !important;
   background: none !important;
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
-  font-size: 12px !important;
+  font-size: max(12px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1 !important;
   letter-spacing: .16em !important;
@@ -211,7 +211,7 @@
   display: none !important;
   margin: 0 !important;
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
-  font-size: 11px !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1.5 !important;
   letter-spacing: .2em !important;
@@ -243,6 +243,21 @@
   }
 }
 
+/* a finger needs 40 px: the two links reach past their letters, unseen */
+@media (pointer: coarse) {
+  :root[data-scenes] #design#design#design#design #talk :is(.it-mail, .it-go) {
+    position: relative !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk :is(.it-mail, .it-go)::after {
+    content: '';
+    position: absolute;
+    inset: -10px -10px;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-go::after {
+    inset-block: -5px;
+  }
+}
+
 /* Sorani and Arabic: Noto Kufi takes the Arabic letters; joined letters, room for them,
    and the accent in weight (Kufi has no italic) */
 :root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title {
@@ -269,20 +284,22 @@
 /* ---- phones ---- */
 /* The title fills the phone's width as huge type: the cut rises to the card's middle, and
    each language takes the largest size its longest line allows on a 320 px phone (content
-   = the card less 40 px; widths measured with HarfBuzz on the site's own font files). */
-@media (max-width: 820px) {
+   = the card less 40 px; widths measured with HarfBuzz on the site's own font files).
+   Every size is a share of the card, with no ceiling of its own: a monitor turned on its
+   side is the same poster, not a small one in a large sheet. */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #talk.paper-sheet > .paper-scroll {
     background: linear-gradient(to bottom, var(--bq-paper-sheet) 0, var(--bq-paper-sheet) 50%, var(--ink) 50%, var(--ink) 100%) !important;
   }
   :root[data-scenes] #design#design#design#design #talk .it-scene {
-    --it-cut: .5;
+    --it-cut: 50%;
     --it-pt: 18px;
     --it-px: 20px;
-    --it-gap: 18px;
+    --it-gap: max(18px, calc(2.6cqh - 7px));
   }
   /* tr: "Konuşalım." (4.76em), one line */
   :root[data-scenes] #design#design#design#design #talk .it-title {
-    font-size: clamp(40px, min(18cqw, 11cqh), 96px) !important;
+    font-size: max(40px, min(18cqw, 11cqh)) !important;
   }
   /* en "Let’s / talk." (1.91em), sv "Låt oss / prata." (2.93em), kmr "Em / biaxivin."
      (3.6em): two lines, the accent on the second */
@@ -291,32 +308,180 @@
     white-space: pre;
   }
   :root[data-scenes][data-lang="en"] #design#design#design#design #talk .it-title {
-    font-size: clamp(48px, min(30cqw, 14.5cqh), 150px) !important;
+    font-size: max(48px, min(30cqw, 14.5cqh)) !important;
   }
   :root[data-scenes][data-lang="sv"] #design#design#design#design #talk .it-title {
-    font-size: clamp(44px, min(27cqw, 14.5cqh), 136px) !important;
+    font-size: max(44px, min(27cqw, 14.5cqh)) !important;
   }
   :root[data-scenes][data-lang="kmr"] #design#design#design#design #talk .it-title {
-    font-size: clamp(40px, min(23cqw, 13cqh), 118px) !important;
+    font-size: max(40px, min(23cqw, 13cqh)) !important;
   }
   /* fr "Parlons." (3.45em), one line */
   :root[data-scenes][data-lang="fr"] #design#design#design#design #talk .it-title {
-    font-size: clamp(40px, min(24cqw, 13cqh), 122px) !important;
+    font-size: max(40px, min(24cqw, 13cqh)) !important;
   }
   /* ku "با قسە / بکەین." (two balanced lines of ≈ 3.25em in Kufi), ar "لنتحدث." (3.57em) */
   :root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title {
-    font-size: clamp(32px, min(21cqw, 10.5cqh), 104px) !important;
+    font-size: max(32px, min(21cqw, 10.5cqh)) !important;
   }
   :root[data-scenes][data-lang="ar"] #design#design#design#design #talk .it-title {
-    font-size: clamp(32px, min(22cqw, 11cqh), 108px) !important;
+    font-size: max(32px, min(22cqw, 11cqh)) !important;
   }
   :root[data-scenes] #design#design#design#design #talk .it-lower {
     padding-block-start: calc(var(--it-gap) * 2) !important;
   }
   :root[data-scenes] #design#design#design#design #talk .it-mail {
-    font-size: clamp(18px, 6.2cqw, 30px) !important;
+    font-size: max(18px, min(6.2cqw, max(30px, 3.2cqh))) !important;
   }
   :root[data-scenes] #design#design#design#design #talk .it-go {
-    font-size: 11px !important;
+    font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1)), calc(1.4cqh - 2.4px)) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-kick {
+    font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1)), calc(1.4cqh - 2.4px)) !important;
+  }
+}
+
+/* a small box of a window: the second link stands clear of the menu bar */
+@media (max-height: 340px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 340px) {
+  :root[data-scenes] #design#design#design#design #talk .it-lower {
+    gap: 4px !important;
+    padding-block-start: 10px !important;
+  }
+}
+
+/* ---- a window much wider than it is tall ---- */
+/* The title standing on the ink's level is the card's picture, and a level only reads from
+   side to side: it stays one picture here, as tall as the paper over the cut allows. What
+   gives way is the stack under it: the address and the way in share one row, halfway
+   between the cut and the menu bar, so neither rests under the bar on a phone on its side.
+   That row always has its 52px: where the bar stands higher (an iPhone with the browser's
+   own bars) the cut rises, and the title with it. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #talk.paper-sheet > .paper-scroll {
+    --it-cut: min(62%, 100% - var(--bq-dock-top, 92px) + var(--bq-deck-gutter, 10px) - 52px);
+    background: linear-gradient(to bottom, var(--bq-paper-sheet) 0, var(--bq-paper-sheet) var(--it-cut), var(--ink) var(--it-cut), var(--ink) 100%) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-scene {
+    /* to the menu bar's top edge and no further: the row is centred in what is left */
+    --it-pb: calc((var(--bq-dock-top, 92px) - var(--bq-deck-gutter, 10px)) / var(--bq-paper-fit, 1));
+    --it-cut: min(62%, 100% - var(--it-pb) - 52px / var(--bq-paper-fit, 1));
+    /* what stood for 1% of the card's height in the title's size, now that the paper over the
+       cut may be lower than 62% of it */
+    --it-paper: calc(min(62cqh, 100cqh - var(--it-pb) - 52px / var(--bq-paper-fit, 1)) / 62);
+    --it-pt: 3.4cqh;
+    --it-px: clamp(20px, 3.4cqw, 64px);
+    --it-gap: 2.6cqh;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-upper {
+    gap: 1.6cqh !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-kick {
+    font-size: max(13.5px, 2.4cqh) !important;
+  }
+  /* one line in every language; kmr "Em biaxivin." (4.53em) is the longest in Latin */
+  :root[data-scenes] #design#design#design#design #talk .it-title {
+    font-size: min(19.5cqw, 50 * var(--it-paper)) !important;
+  }
+  :root[data-scenes]:is([data-lang="en"], [data-lang="fr"]) #design#design#design#design #talk .it-title {
+    font-size: min(28cqw, 50 * var(--it-paper)) !important;
+  }
+  :root[data-scenes][data-lang="tr"] #design#design#design#design #talk .it-title {
+    font-size: min(23cqw, 50 * var(--it-paper)) !important;
+  }
+  /* ku (6.04em), ar (3.11em) */
+  :root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title {
+    font-size: min(14cqw, 33 * var(--it-paper)) !important;
+  }
+  :root[data-scenes][data-lang="ar"] #design#design#design#design #talk .it-title {
+    font-size: min(26cqw, 36 * var(--it-paper)) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-lower {
+    flex-flow: row wrap !important;
+    align-items: baseline !important;
+    align-content: center !important;
+    justify-content: center !important;
+    gap: 1cqh min(6cqw, 12cqh) !important;
+    padding: 0 var(--it-px) var(--it-pb) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-mail {
+    font-size: max(20px, min(7.4cqh, 5cqw)) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-go {
+    font-size: max(12px, calc(10.5px / var(--bq-paper-fit, 1)), min(2.7cqh, 1.8cqw)) !important;
+  }
+  /* on a 32:9 monitor the margins of every card take the rest, this corner's too */
+  :root[data-scenes] #design#design#design#design #talk .it-hint {
+    inset-inline-end: max(var(--it-px), calc((100cqw - 250cqh) / 2)) !important;
+  }
+}
+
+/* "Click to drop ink" (a mouse only) shares the label's row in a wide window: where the two
+   have no room beside each other the hint gives way. The French, Turkish and Swedish ones
+   are the longest. */
+@media (min-width: 440px) and (max-width: 700px) and (min-aspect-ratio: 4/3), (max-height: 360px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 360px) {
+  :root[data-scenes] #design#design#design#design #talk .it-scene.is-live .it-hint {
+    display: none !important;
+  }
+}
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-width: 960px) and (max-height: 560px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes]:is([data-lang="fr"], [data-lang="tr"], [data-lang="sv"]) #design#design#design#design #talk .it-scene.is-live .it-hint {
+    display: none !important;
+  }
+}
+
+/* ---- a small box of a window ---- */
+/* A page enlarged to 400 %, the cover screen of a folding phone: the title takes one line, as
+   in a wide window, and the two links stand together between the cut and the menu bar.
+   "Start a conversation" lay under the bar. */
+@media (max-height: 360px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 360px) {
+  :root[data-scenes] #design#design#design#design #talk .it-scene {
+    --it-pt: 12px;
+    --it-gap: 8px;
+    --it-pb: calc((var(--bq-dock-top, 92px) - var(--bq-deck-gutter, 10px)) / var(--bq-paper-fit, 1));
+  }
+  /* (its floor is in its size, scenes/_base.css; polish.css's zoom counted it twice here) */
+  :root[data-scenes] #design#design#design#design #talk .it-kick {
+    zoom: 1 !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-upper {
+    gap: 6px !important;
+  }
+  :root[data-scenes]:is([data-lang="en"], [data-lang="sv"], [data-lang="kmr"]) #design#design#design#design #talk .it-title em::before {
+    content: none;
+  }
+  :root[data-scenes]:is([data-lang="sv"], [data-lang="kmr"]) #design#design#design#design #talk .it-title {
+    font-size: min(16.4cqw, 30cqh) !important;
+  }
+  :root[data-scenes]:is([data-lang="en"], [data-lang="fr"]) #design#design#design#design #talk .it-title {
+    font-size: min(26.5cqw, 30cqh) !important;
+  }
+  :root[data-scenes][data-lang="tr"] #design#design#design#design #talk .it-title {
+    font-size: min(20cqw, 30cqh) !important;
+  }
+  :root[data-scenes][dir="rtl"] #design#design#design#design #talk .it-title {
+    font-size: min(14cqw, 26cqh) !important;
+  }
+  :root[data-scenes][data-lang="ar"] #design#design#design#design #talk .it-title {
+    font-size: min(25cqw, 28cqh) !important;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-lower {
+    justify-content: center !important;
+    gap: 0 !important;
+    padding-block-start: 0 !important;
+  }
+  /* each reaches away from the other, or a finger between them met both */
+  :root[data-scenes] #design#design#design#design #talk .it-mail::after {
+    inset-block: -23px 0;
+  }
+  :root[data-scenes] #design#design#design#design #talk .it-go::after {
+    inset-block: 0 -9px;
+  }
+}
+
+/* lower still: the question gives its line to the title and the way in stands aside (the bar's own
+   round button leads there), or the address lay on the title */
+@media (max-height: 200px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 200px) {
+  :root[data-scenes] #design#design#design#design #talk :is(.it-kick, .it-go) {
+    display: none !important;
   }
 }

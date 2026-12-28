@@ -67,3 +67,10 @@
     display: block;
   }
 }
+
+/* A narrow window has no room for the hint beside the counter: they shared one spot. */
+@media (max-width: 520px) {
+  :root[data-scenes] #lbOverlay .sx-loupe-hint {
+    display: none;
+  }
+}

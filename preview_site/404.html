@@ -17,6 +17,7 @@
       font-display: swap;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center;
       background: #e8e9eb; color: #232220; text-align: center; padding: 24px;
@@ -49,9 +50,22 @@
       p { margin-bottom: 10px; font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
       a { max-width: 100%; padding: 9px 12px; gap: 6px; font-size: 11px; letter-spacing: .08em; white-space: normal; }
     }
+    /* A phone on its side, a small laptop enlarged: the whole page stands in the window, the way back included. */
+    @media (min-width: 280.02px) and (min-height: 320.02px) and (max-height: 560px) {
+      body { padding: 12px 24px; }
+      .mark { margin-bottom: 4vh; font-size: 26px; }
+      .eyebrow { margin-bottom: 8px; }
+      .num { font-size: clamp(72px, min(24vw, 52vh - 78px), 190px); }
+      h1 { margin: 3vh 0 6px; }
+      p { margin-bottom: 4vh; }
+      a { padding-block: clamp(10px, 8vh - 16px, 16px); }
+    }
     /* Large screens: the page grows with the window, like every room. */
     @media (min-width: 1920px) and (min-height: 1000px) { .wrap { zoom: 1.25; } }
-    @media (min-width: 2400px) and (min-height: 1300px) { .wrap { zoom: 1.5; } }
+    @media (min-width: 2400px) and (min-height: 1300px), (min-width: 2100px) and (min-height: 2400px) { .wrap { zoom: 1.6; } }
+    @media (min-width: 3400px) and (min-height: 1900px) { .wrap { zoom: 2.4; } }
+    @media (min-width: 4800px) and (min-height: 2700px) { .wrap { zoom: 3.2; } }
+    @media (min-width: 7200px) and (min-height: 4000px) { .wrap { zoom: 4.8; } }
   </style>
 </head>
 <body>

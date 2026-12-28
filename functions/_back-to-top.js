@@ -4,11 +4,16 @@ export const BACK_TO_TOP_HTML = '<a class="document-to-top" data-document-top hr
 
 export const BACK_TO_TOP_STYLE = `
 .document-to-top{display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.document-to-top.is-ready{position:fixed;inset-inline-end:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:1px solid var(--line,rgba(20,20,20,.2));border-radius:50%;background:var(--paper,#f6f5f1);color:var(--ink,#141414);font:400 24px/1 system-ui,sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,visibility .2s}
+.document-to-top.is-ready{position:fixed;inset-inline-end:max(20px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;border:1px solid var(--line,rgba(20,20,20,.2));border-radius:50%;background:var(--paper,#f6f5f1);color:var(--ink,#141414);font:400 24px/1 system-ui,sans-serif;text-decoration:none;transition:opacity .2s,transform .2s,visibility .2s}
 .document-to-top.is-ready:not(.is-shown){opacity:0;visibility:hidden;pointer-events:none;transform:translateY(6px)}
 .document-to-top.is-ready .document-top-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .document-to-top:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 body:has(.document-to-top.is-ready){padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+@media(min-width:1920px) and (min-height:1000px){.document-to-top.is-ready{zoom:1.25}}
+@media(min-width:2400px) and (min-height:1300px),(min-width:2100px) and (min-height:2400px){.document-to-top.is-ready{zoom:1.6}}
+@media(min-width:3400px) and (min-height:1900px){.document-to-top.is-ready{zoom:2.3}}
+@media(min-width:4800px) and (min-height:2700px){.document-to-top.is-ready{zoom:3}}
+@media(min-width:7200px) and (min-height:4000px){.document-to-top.is-ready{zoom:4.4}}
 @media(prefers-reduced-motion:reduce){.document-to-top.is-ready{transition:none}html{scroll-behavior:auto!important}}
 `;
 

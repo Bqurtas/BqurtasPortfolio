@@ -3,7 +3,9 @@
    between them, the discipline's name on a hairline: its number above, one line about it
    below, each turning over in its own window. The columns fade out at the stage's top and
    bottom edges instead of being cut. One column on a narrow stage (.is-one, set by the
-   renderer from the stage's own width), the name beside it. No frames around the works;
+   renderer from the stage's own width), the name beside it. The whole name is always shown:
+   the renderer draws the three names smaller together (--sx-name-k) when the longest is wider
+   than its place, or turns the accent onto a second line (.is-two). No frames around the works;
    book files are cropped to the cover (their mock-up margin and shadow stay outside).
    Rest state without the renderer: both columns from their top, the first name showing. */
 
@@ -20,6 +22,7 @@
   margin: 0 !important;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #fff 9%, #fff 91%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #fff 9%, #fff 91%, transparent 100%);
+  clip-path: inset(1px 0);  /* Safari leaves the last row of a moving layer out of the mask: a hairline */
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-col--a {
@@ -54,7 +57,7 @@
   margin: 0 !important;
   padding: 12px 0 !important;
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
-  font-size: 11px !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1 !important;
   letter-spacing: .16em !important;
@@ -184,15 +187,15 @@
 
 /* the number */
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-win--i {
-  block-size: 14px !important;
+  block-size: max(14px, calc(13.5px / var(--bq-paper-fit, 1))) !important;  /* grows with its letters in a card drawn small */
   direction: ltr !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-win--i .sx-split-roll > * {
-  block-size: 14px !important;
-  font-size: 11px !important;
+  block-size: max(14px, calc(13.5px / var(--bq-paper-fit, 1))) !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
-  line-height: 14px !important;
+  line-height: max(14px, calc(13.5px / var(--bq-paper-fit, 1))) !important;
   letter-spacing: .16em !important;
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
@@ -200,7 +203,7 @@
 /* the name: the discipline's own link */
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-win--w {
   block-size: 1.2em !important;
-  font-size: clamp(30px, min(4.6vw, 7.6vh), 84px) !important;
+  font-size: calc(var(--sx-name-k, 1) * clamp(30px, min(4.6vw, 7.6vh), 84px)) !important;
   line-height: 1.2 !important;
 }
 
@@ -253,7 +256,7 @@
   margin: 0 auto !important;
   max-inline-size: 30ch !important;
   padding: 0 4% !important;
-  font-size: clamp(13px, .5vw + 8px, 15.3px) !important;
+  font-size: max(clamp(13px, .5vw + 8px, 15.3px), calc(12.5px / var(--bq-paper-fit, 1))) !important;
   line-height: 1.6 !important;
   color: color-mix(in srgb, var(--ink) 62%, transparent) !important;
 }
@@ -285,7 +288,7 @@
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--w {
   block-size: 2.4em !important;
-  font-size: clamp(19px, 16cqi, 30px) !important;
+  font-size: calc(var(--sx-name-k, 1) * clamp(calc(21px / var(--bq-paper-fit, 1)), 16cqi, 30px)) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-name {
@@ -317,13 +320,158 @@
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--k .sx-split-roll > * {
   margin: 0 !important;
   padding: 0 !important;
-  font-size: 12.5px !important;
+  font-size: max(12.5px, calc(12.5px / var(--bq-paper-fit, 1))) !important;
   line-height: 1.55 !important;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage {
     --sx-colw: 30%;
     --sx-gap: 14px;
   }
+
+  /* an upright tablet or monitor keeps both columns: the name is sized from the room between
+     them. Taken from the window, it ended in dots ("Social me…") */
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-mid {
+    container-type: inline-size !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage:not(.is-one) .sx-split-win--w {
+    font-size: calc(var(--sx-name-k, 1) * clamp(calc(21px / var(--bq-paper-fit, 1)), 17cqi, 84px)) !important;
+  }
+}
+
+/* an upright tablet or monitor: a title of two lines keeps them even, no last word alone */
+@media (min-width: 821px) and (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-title {
+    text-wrap: balance;
+  }
+}
+
+/* a window much wider than it is tall: the words stand beside the stage (zz-wide.css) and
+   both columns stay, from a phone on its side to an ultra-wide monitor. The columns take a
+   fixed share of the stage: a length taken from the window left them thin and far apart, with
+   an empty middle. The name is sized from the room between them. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #split {
+    --sx-wide-head: 30%;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-title {
+    max-width: 9.5em !important;
+    text-wrap: balance;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage {
+    --sx-colw: 28%;
+    --sx-gap: calc(clamp(9px, 1.2vw, 44px) / var(--bq-paper-fit, 1));
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-mid {
+    container-type: inline-size !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-win--w {
+    font-size: calc(var(--sx-name-k, 1) * clamp(calc(21px / var(--bq-paper-fit, 1)), 17cqi, 84px)) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-win--k .sx-split-roll > * {
+    max-inline-size: 32ch !important;
+    padding: 0 !important;
+    line-height: 1.5 !important;
+    text-wrap: balance;
+  }
+}
+
+/* a phone on its side inside a browser's own bars: under 250px there is no room under the
+   hairline, and the line of text was cut through its letters. The name stands alone on it */
+@media (min-width: 440px) and (max-height: 249px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-below {
+    display: none !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-above {
+    bottom: 6px !important;
+  }
+}
+
+/* the name is a link: a finger needs 40px, and its window cuts whatever reaches out of it.
+   The slot grows upwards, under the number; the letters stay where they were */
+@media (min-width: 440px) and (pointer: coarse) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (pointer: coarse) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (pointer: coarse) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-above {
+    gap: 2px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-win--w {
+    block-size: max(1.2em, calc(40px / var(--bq-paper-fit, 1))) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-name {
+    box-sizing: border-box !important;
+    block-size: max(1.2em, calc(40px / var(--bq-paper-fit, 1))) !important;
+    padding-block-start: max(0px, calc(40px / var(--bq-paper-fit, 1) - 1.2em)) !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #split .sx-split-name {
+    block-size: max(1.4634em, calc(40px / var(--bq-paper-fit, 1))) !important;
+    padding-block-start: max(0px, calc(40px / var(--bq-paper-fit, 1) - 1.4634em)) !important;
+  }
+}
+
+/* between two columns, a name of two long words: the accent on the second line, as beside
+   one column, but centred on the hairline */
+:root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-two .sx-split-win--w {
+  block-size: 2.4em !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-two .sx-split-name {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  block-size: 2.4em !important;
+  padding: 0 !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-two .sx-split-name em {
+  display: block !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #split .sx-split-stage.is-two .sx-split-name {
+  block-size: 2.9268em !important;
+}
+
+/* a small box of a window (a page enlarged to 400 %): the word, its rule and its line of text
+   stand whole beside the picture; the line takes four rows there, so the rule stands higher */
+@media (max-height: 340px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 340px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio #split.paper-sheet > .paper-scroll > .sx-split-stage {
+    min-block-size: calc(178px / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-cap {
+    top: 37% !important;
+  }
+
+  /* beside one column the name takes two lines and its number would stand above the stage */
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--i {
+    display: none !important;
+  }
+}
+
+/* a window too small for the scene: the card is read by scrolling, and the three names, which
+   pass through one window otherwise, stand under one another beside the picture */
+:root[data-scenes] #portfolio#portfolio#portfolio#portfolio #split.has-paper-overflow .sx-split-cap {
+  top: 0 !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio#portfolio #split.has-paper-overflow .sx-split-above {
+  position: static !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio#portfolio #split.has-paper-overflow :is(.sx-split-win--w, .sx-split-win--w .sx-split-name) {
+  block-size: auto !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio#portfolio #split.has-paper-overflow :is(.sx-split-line, .sx-split-below) {
+  display: none !important;
 }

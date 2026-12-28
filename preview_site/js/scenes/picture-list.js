@@ -49,6 +49,8 @@
   const SPIN = 800;           /* ms: a drum's turn, and SPIN_STEP more for each next digit (U) */
   const SPIN_STEP = 240;
   const DIGITS = 3;
+  const CAP_ROOM = 36;        /* px under the picture for its work's name */
+  const THUMB_W = 320;        /* px: a thumbnail's own width */
   /* Each discipline's pool is the works the home may show (works.pool, looked at one by
      one on 2026-11-29: no Official row, no portrait of the President, no Presidency, Region
      or party mark, no flag or martyrs' memorial, no state visit or meeting). A row with no
@@ -140,12 +142,19 @@
     /* the rows the markup gives, each already a /design/<tab> link */
     const rows = Array.prototype.slice.call(list.querySelectorAll('.sx-pl-row[data-route-tab]')).map((a, i) => {
       const countEl = a.querySelector('.sx-pl-count');
+      const li = (a.closest && a.closest('.sx-pl-item')) || a;
+      /* the rule that draws under the lit row */
+      let line = a.querySelector('.sx-pl-line');
+      if (!line) { line = make('span', 'sx-pl-line'); a.appendChild(line); }
       return {
-        i, a,
-        li: (a.closest && a.closest('.sx-pl-item')) || a,
+        i, a, li,
+        /* what the row's light draws with: each is handed the value itself, since Safari
+           leaves a value that is not inherited unread on the parts under the row */
+        lit: [li, line, a.querySelector('.sx-pl-arrow'), a.querySelector('.sx-pl-txt'), a.querySelector('.sx-pl-ku'), countEl],
         tab: a.getAttribute('data-route-tab'),
         name: a.querySelector('.sx-pl-name'),
         txt: a.querySelector('.sx-pl-txt'),
+        ku: a.querySelector('.sx-pl-ku'),
         countEl,
         n: parseInt((countEl && countEl.textContent) || '0', 10) || 0,
         on: 0, wheels: null, hidden: false,
@@ -336,8 +345,13 @@
     }
 
     /* ---------- geometry (stage px), read in measure and on pointerenter ---------- */
-    let SW = 0, SH = 0, k = 1, sLeft = 0, sTop = 0, rectAt = NaN, listTop = 0, listBottom = 0;
-    let rtl = false, phone = false, side = 200;
+    /* LX, LW: the list's own place in the stage; beside the words (a wide window) the stage
+       is wider than the list, and the picture belongs to the list */
+    let SW = 0, SH = 0, k = 1, sLeft = 0, sTop = 0, rectAt = NaN, listTop = 0, listBottom = 0, LX = 0, LW = 0;
+    let dock = 0;              /* where the walk's picture hangs, across the list … */
+    let room = Infinity;       /* … and how wide the rows' open space is there */
+    let capZoom = 1;           /* the caption keeps its size in a card drawn small (polish.css) */
+    let rtl = false, phone = false, wide = false, side = 200;
     /* the type: the longest name fits its cell with room for the step aside, never taller
        than its row would carry */
     function fitType() {
@@ -351,8 +365,19 @@
       if (!(cellW > 0) || !(rowH > 0) || !(cs > 0) || !(widest > 0)) return;
       const byWidth = (cellW - 6) / (widest / cs + 0.8);
       const byHeight = rowH * (phone ? 0.62 : 0.7);
-      const fs = Math.max(14, Math.min(phone ? 46 : 80, byHeight, byWidth));
+      /* a phone's names stop at 46px; on an upright tablet or a turned monitor they keep the
+         phone's share of the width */
+      const most = phone ? Math.max(46, LW * 0.115) : 80;
+      const fs = Math.max(14, Math.min(most, byHeight, byWidth));
       put(list, '--sx-pl-fs', fs.toFixed(2) + 'px');
+    }
+    /* the picture's size: its share of the list's width; beside the words the list is low, so
+       it takes its share of the height too, and never covers more than half of the rows */
+    function sideOf() {
+      const height = listBottom - listTop;
+      if (wide) return clamp(Math.min(LW * 0.24, height * 0.4), 64, 280);
+      if (phone) return clamp(LW * 0.3, 88, Math.max(124, height / Math.max(1, shown.length) * 1.35));
+      return clamp(LW * 0.17, 132, 250);
     }
     function layout() {
       const srect = stage.getBoundingClientRect();
@@ -360,7 +385,10 @@
       const sh = stage.clientHeight;
       if (!sw || !sh || !srect.width) { SW = 0; return; }
       SW = sw; SH = sh; k = srect.width / sw; sLeft = srect.left; sTop = srect.top; rectAt = window.scrollY;
+      LX = list.offsetLeft || 0; LW = list.clientWidth || sw;
       fitType();
+      let openA = rtl ? Infinity : -Infinity;
+      let openB = rtl ? -Infinity : Infinity;
       shown.forEach((row) => {
         const rr = row.li.getBoundingClientRect();
         row.top = (rr.top - srect.top) / k;
@@ -369,16 +397,29 @@
         const nr = row.name ? row.name.getBoundingClientRect() : rr;
         const tw = row.txt ? row.txt.offsetWidth : 0;
         row.nameEnd = rtl ? (nr.right - srect.left) / k - tw : (nr.left - srect.left) / k + tw;
+        if (!wide) return;
+        /* the row's open space: from the end of its name, stepped aside, to what stands at
+           its end (the Sorani name where it shows, else the count) */
+        const aside = row.name ? (parseFloat(getComputedStyle(row.name).fontSize) || 0) * 0.8 : 0;
+        const er = row.ku && row.ku.offsetWidth ? row.ku.getBoundingClientRect() : row.countEl ? row.countEl.getBoundingClientRect() : rr;
+        const from = row.nameEnd + (rtl ? -aside : aside);
+        const to = (rtl ? er.right - srect.left : er.left - srect.left) / k;
+        openA = rtl ? Math.min(openA, from) : Math.max(openA, from);
+        openB = rtl ? Math.max(openB, to) : Math.min(openB, to);
       });
+      dock = wide ? (openA + openB) / 2 : LX + LW * (rtl ? 0.4 : 0.6);
+      room = wide ? Math.abs(openB - openA) - 12 : Infinity;
+      capZoom = parseFloat(getComputedStyle(capEl).zoom) || 1;
       listTop = shown.length ? shown[0].top : 0;
       listBottom = shown.length ? shown[shown.length - 1].bottom : SH;
-      side = phone ? clamp(SW * 0.3, 88, 124) : clamp(SW * 0.17, 132, 250);
+      side = sideOf();
       if (current) { const f = fit(current.img, side); current.w = f.w; current.h = f.h; }
     }
     function measure(geom) {
       const g = geom || {};
       rtl = typeof g.rtl === 'boolean' ? g.rtl : !!(ctx && typeof ctx.rtl === 'function' && ctx.rtl());
       phone = typeof g.phone === 'boolean' ? g.phone : !!(ctx && typeof ctx.phone === 'function' && ctx.phone());
+      wide = !phone && !!g.wide;
       put(list, '--sx-pl-sign', rtl ? '-1' : '1');
       /* the catalogue did not arrive the first time: ask again (works.ready never rejects) */
       if (!built && works && typeof works.ready === 'function') works.ready().then(adopt, () => {});
@@ -421,11 +462,23 @@
       let w = h * ratio;
       if (w > s * 1.5) { w = s * 1.5; h = w / ratio; }
       if (h > s * 1.5) { h = s * 1.5; w = h * ratio; }
+      /* beside the words the rows are short: a wide picture stays between the names and the counts */
+      if (w > room && room > s * 0.7) { w = room; h = w / ratio; }
       put(img, 'width', w.toFixed(1) + 'px');
       put(img, 'height', h.toFixed(1) + 'px');
       put(img, 'margin-left', (-w / 2).toFixed(1) + 'px');
       put(img, 'margin-top', (-h / 2).toFixed(1) + 'px');
+      sharpen(img, w * k);
       return { w, h };
+    }
+    /* where a big monitor draws the picture larger than its thumbnail, the original comes in */
+    function sharpen(img, seen) {
+      const work = img.__work;
+      if (img.__sharp || !(seen > THUMB_W * 1.15) || !work || work.type === 'video' || !(work.w > THUMB_W)
+        || !works || typeof works.full !== 'function') return;
+      img.__sharp = true;
+      img.sizes = Math.ceil(seen) + 'px';
+      img.srcset = works.thumb(work) + ' ' + THUMB_W + 'w, ' + works.full(work) + ' ' + work.w + 'w';
     }
 
     function present(row, j, fast) {
@@ -464,7 +517,7 @@
         const v = works.title(img.__work);
         if (capNode.data !== v) capNode.data = v;
       }
-      put(capEl, '--sx-pl-cy', (f.h / 2 + 14).toFixed(1) + 'px');
+      put(capEl, '--sx-pl-cy', ((f.h / 2 + 14) / capZoom).toFixed(1) + 'px');
     }
     function stepFades(at) {
       let moving = false;
@@ -589,7 +642,8 @@
           if (Math.abs(goal - row.on) < 0.003) row.on = goal;
           if (row.on !== goal) moving = true;
         }
-        put(row.li, '--sx-pl-on', row.on.toFixed(3));
+        const v = row.on.toFixed(3);
+        for (let n = 0; n < row.lit.length; n++) put(row.lit[n], '--sx-pl-on', v);
       });
       const goal = active ? 1 : 0;
       if (dim !== goal) {
@@ -597,7 +651,8 @@
         if (Math.abs(goal - dim) < 0.003) dim = goal;
         if (dim !== goal) moving = true;
       }
-      put(list, '--sx-pl-dim', dim.toFixed(3));
+      const v = dim.toFixed(3);
+      rows.forEach((row) => put(row.li, '--sx-pl-dim', v));
       return moving;
     }
 
@@ -691,11 +746,13 @@
           ty = row.cy < SH * 0.52 ? row.bottom + 10 + h / 2 : row.top - 10 - h / 2;
         } else {
           /* docked in the row's open space, and kept inside the list: the first row's
-             picture hangs from it, the last row's stands on it, never on the foot */
-          tx = SW * (rtl ? 0.4 : 0.6);
-          ty = clamp(row.cy, listTop + h / 2, Math.max(listTop + h / 2, listBottom - h / 2));
+             picture hangs from it, the last row's stands on it, never on the foot. Beside
+             the words the list ends with its stage: the work's name keeps its line there */
+          const low = listBottom - h / 2 - (wide ? CAP_ROOM : 0);
+          tx = dock;
+          ty = clamp(row.cy, listTop + h / 2, Math.max(listTop + h / 2, low));
         }
-        tx = clamp(tx, w / 2 + 4, Math.max(w / 2 + 4, SW - w / 2 - 4));
+        tx = clamp(tx, LX + w / 2 + 4, Math.max(LX + w / 2 + 4, LX + LW - w / 2 - 4));
         ty = clamp(ty, h / 2 + 4, Math.max(h / 2 + 4, SH - h / 2 - 4));
         if (P.s < 0.05) { P.x = tx; P.y = ty; P.vx = 0; P.vy = 0; P.r = 0; }
         P.tx = tx;
@@ -759,7 +816,8 @@
       clearPictures();
       rows.forEach((row) => {
         row.on = 0;
-        drop(row.li, '--sx-pl-on');
+        row.lit.forEach((el) => drop(el, '--sx-pl-on'));
+        drop(row.li, '--sx-pl-dim');
         if (row.wheels) {
           row.wheels.forEach((w) => {
             w.pos = w.from = w.to = w.d;
@@ -768,7 +826,6 @@
         }
       });
       dim = 0;
-      drop(list, '--sx-pl-dim');
     }
 
     let unLanguage = null;

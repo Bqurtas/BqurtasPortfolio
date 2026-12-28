@@ -1,6 +1,7 @@
 /* Scene: journal-rows — the Journal's reading list (.blog-index-sheet), js/scenes/journal-rows.js.
-   The renderer writes, on the rows enhance.js builds, one custom property (--sx-jr-on: how
-   fully a row is being read) and, on the preview's cover, a clip-path (the scroll-mapped mask).
+   The renderer writes, on the rows enhance.js builds, two custom properties (--sx-jr-on: how
+   fully a row is being read; --sx-jr-cover: how open its own cover is) and, on the preview's
+   cover, a clip-path (the scroll-mapped mask).
    Each falls back to the list as it is, so without the renderer, at rest and after reset() the
    card reads exactly as today. Its own nodes: a cover in a row's number column on a phone
    (.sx-jr-thumb) and the waiting page (.sx-jr-wait: hairline rules, "Try again"). */
@@ -8,6 +9,11 @@
 /* the row being read is in full ink, the others step back */
 :root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > :is(.index-row-num, .index-row-title, .index-row-tag) {
   opacity: calc(.42 + .58 * var(--sx-jr-on, 1)) !important;
+}
+
+/* the date gives way to the row's own cover, which opens on its place */
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > .index-row-num {
+  opacity: calc((.42 + .58 * var(--sx-jr-on, 1)) * (1 - var(--sx-jr-cover, 0))) !important;
 }
 
 /* a phone: the row's cover opens in its number column, cut by the renderer's mask */
@@ -44,6 +50,15 @@
   border-radius: 0 !important;
 }
 
+/* the number column is 36px wide here: the cover keeps to it, off the title */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) {
+  :root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .index-row > .sx-jr-thumb {
+    inline-size: 36px !important;
+    block-size: 46px !important;
+    margin-block-start: -23px !important;
+  }
+}
+
 /* the waiting page: before the notes arrive, when there are none, or after an error. A box the
    size of the paper clips it, so a page placed for an older layout never reads as overflow. */
 :root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] > .paper-scroll > .sx-jr-clip {
@@ -71,7 +86,7 @@
 }
 
 :root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-clip > .sx-jr-wait[hidden],
-:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > [hidden] {
+:root[data-scenes] body #blog#blog#blog#blog#blog#blog > [data-scene="journal-rows"] .sx-jr-wait > [hidden][hidden] {
   display: none !important;
 }
 

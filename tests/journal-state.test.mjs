@@ -19,7 +19,8 @@ assert.ok(readerState > reader && readerOpen > readerState && readerClose > read
   && readerNavigation > readerClose && readerRoutes > readerNavigation && readerReady > readerRoutes);
 // Run the real index, preview, feed and reader dismissal/routing paths. Reader
 // painting is replaced by a spy so no simulated layout or network is needed.
-const source = authored.slice(start, reader) + authored.slice(readerState, readerOpen)
+const source = authored.match(/^ {2}const keepWaw = .+$/m)[0] + '\n'
+  + authored.slice(start, reader) + authored.slice(readerState, readerOpen)
   + authored.slice(readerClose, readerNavigation) + authored.slice(readerRoutes, readerReady)
   + authored.slice(load, loaded) + `
     renderPage();
@@ -220,6 +221,14 @@ for (const mobile of [false, true]) test(`${mobile ? 'touch' : 'desktop'} journa
   row.fire('click', { preventDefault() { prevented = true; } });
   assert.equal(prevented, true);
   assert.equal(f.opened.at(-1).id, 27);
+});
+
+test('a Sorani note keeps the lone «و» with the word before it, and no other language is touched', async () => {
+  for (const [lang, expected] of [['ku', 'کتێب\u00a0و وێنە'], ['ar', 'کتێب و وێنە']]) {
+    const f = fixture({ lang });
+    await f.complete([{ ...post(1), title: 'کتێب و وێنە' }]);
+    assert.ok(f.nodes.blogList.innerHTML.includes(expected) || f.rows().some(row => row.innerHTML.includes(expected)), lang);
+  }
 });
 
 test('an empty refresh cancels a pending preview before it can revive an old post', async () => {

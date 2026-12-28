@@ -4,6 +4,7 @@
    hairline fills with ink. Everything is ink on the paper.
    Resting state (no renderer): a quiet ruler 2014 — 2026 under the list (small years, the
    milestones in italic, the two roles named where they begin) and every entry in full ink.
+   In a wide, low window the ruler stands under the heading instead, beside the list.
    Live (.is-live, set by the renderer): the years stand on one baseline and are placed and
    scaled by CSSOM transforms; the canvas draws the months, the roles and the needle. Its
    height never changes between the two, so the card is never refitted for it. */
@@ -108,7 +109,7 @@
   display: block !important;
   margin: 0 !important;
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace;
-  font-size: 9.5px !important;
+  font-size: max(10.5px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1.25 !important;
   letter-spacing: .14em !important;
@@ -117,13 +118,20 @@
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
-/* at rest each name stands where its role begins on the 2014 — 2026 rule */
-:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role:nth-of-type(1) {
-  left: 42.4% !important;
+/* at rest each name stands where its role begins on the 2014 — 2026 rule: the space before it
+   gives way when the name would not fit behind it (a narrow rule, a long language) */
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role {
+  display: flex !important;
+  width: 100% !important;
 }
 
-:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role:nth-of-type(2) {
-  left: 66% !important;
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role::before {
+  content: '';
+  flex: 0 1 42.4%;
+}
+
+:root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role:nth-of-type(2)::before {
+  flex-basis: 66%;
 }
 
 :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl.is-live .sx-tl-role {
@@ -173,7 +181,7 @@
   text-transform: none !important;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl {
     --sx-tl-f: 38px;
     --sx-tl-rule: 50px;
@@ -192,7 +200,55 @@
     top: 33px !important;
   }
 
-  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl-role {
-    font-size: 9px !important;
+}
+
+/* on a narrow rule the two names are longer than the years between them: one under the other */
+@media (max-width: 820px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role:nth-of-type(2) {
+    top: calc(12px + 1.4em) !important;
+  }
+}
+
+/* A window much wider than it is tall: the ruler stands under the heading, in the column of the
+   words (zz-rooms.css), and the entries beside them. Its year is as large as that column lets it
+   be; at rest the years stand on their own place of the rule, whatever their width. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl {
+    --sx-tl-f: min(5.2cqw, 12.5svh / var(--bq-paper-fit, 1));
+    grid-area: 3 / 1 / auto / auto !important;
+    margin: calc(clamp(8px, 3svh, 44px) / var(--bq-paper-fit, 1)) 0 0 !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr {
+    display: flex !important;
+    justify-content: center !important;
+    inline-size: 0 !important;
+    font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:first-child {
+    justify-content: flex-start !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:last-child {
+    justify-content: flex-end !important;
+  }
+}
+
+/* a column of words too narrow for thirteen years names the milestones only */
+@media (min-width: 440px) and (max-width: 1100px) and (min-aspect-ratio: 4/3) and (max-height: 560px), (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:not(.is-mile) {
+    visibility: hidden;
+  }
+}
+
+/* two of them (2019 and 2021) stand close: on the narrowest column each keeps to its own side */
+@media (min-width: 440px) and (max-width: 700px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:nth-child(6) {
+    justify-content: flex-end !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:nth-child(8) {
+    justify-content: flex-start !important;
   }
 }

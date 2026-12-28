@@ -72,9 +72,37 @@
   } catch (e) {}
 })();
 
+/* Safari counts a card's zoom twice in container units; the stylesheets correct every one of
+   them while <html> says so (scripts/css-container-units.mjs). Measured, not guessed from the
+   browser's name, so a Safari that has learned better is left alone; Chromium (the only engine
+   with userAgentData: Chrome on an iPhone is Safari underneath) counts the zoom once and is
+   spared the reading. Read once this file has set the page up, before any paper is fitted,
+   like the window's own size below. */
+(function containerUnitsUnderZoom() {
+  if (navigator.userAgentData) return;
+  queueMicrotask(() => {
+    const box = document.createElement('span'), inner = document.createElement('i');
+    box.className = 'bq-viewport-measure';   // the opening hides everything else in the body
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:fixed;inset:0 auto auto 0;width:10px;height:1px;visibility:hidden;pointer-events:none;zoom:2;container-type:inline-size;';
+    inner.style.cssText = 'display:block;width:100cqw;';
+    box.appendChild(inner);
+    (document.body || document.documentElement).appendChild(box);
+    const twice = inner.getBoundingClientRect().width > box.getBoundingClientRect().width * 1.5;
+    box.remove();
+    document.documentElement.toggleAttribute('data-cq-twice', twice);
+  });
+})();
+
 /* Width and height are independent: a wide, shallow window needs the same
    proportional reduction as a narrow one. Keep the value numeric for CSS and
    the gallery's physical-pixel scroll mapper. No work runs on scroll. */
+/* While two fingers zoom the page in, Safari's innerWidth shrinks with them; the window itself
+   has not changed. Chrome's stays as it is. */
+window.__bqPageWidth = () => ((window.visualViewport?.scale || 1) > 1.001
+  ? Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0)
+  : window.innerWidth || 0);
+
 (function viewportContentScale() {
   /* svh follows window resizing and orientation, while staying fixed as a
      phone's address bar opens/closes. Using innerHeight alone would resize
@@ -85,7 +113,8 @@
   probe.setAttribute('aria-hidden', 'true');
   probe.style.cssText = 'position:fixed;inset:0 auto auto 0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none;contain:strict;';
   (document.body || document.documentElement).appendChild(probe);
-  let writtenScale = 1;
+  let writtenScale = 1, writtenFloat = 1;
+  const hundredths = value => Math.round(value * 100) / 100;
   const update = () => {
     const probed = probe.getBoundingClientRect().height || window.innerHeight || 720;
     const height = window.__bqScreenHeight?.(probed) ?? probed;
@@ -101,32 +130,50 @@
        a device preview widen that ratio too, but then the outer height no
        longer matches the zoomed inner height plus a toolbar, so it is not
        taken for zoom. */
-    const zoomRatio = window.innerWidth > 0 && window.outerWidth > 0 ? window.outerWidth / window.innerWidth : 1;
+    const inner = window.__bqPageWidth?.() ?? window.innerWidth;
+    const zoomRatio = inner > 0 && window.outerWidth > 0 ? window.outerWidth / inner : 1;
     const toolbar = (window.outerHeight || 0) - height * zoomRatio;
     const browserZoom = window.outerHeight > 0 && toolbar >= -2 && toolbar <= 220 ? zoomRatio : 1;
-    const wide = (window.innerWidth || 1440) * browserZoom, tall = height * browserZoom;
+    const wide = (inner || 1440) * browserZoom, tall = height * browserZoom;
     /* An upright tablet uses the phone composition (up to 820px wide) on a
        sheet far taller and wider than a phone's. Left at phone size, every
        sheet was a small block lost in an empty page. There the content grows
        toward the sheet the same way, measured against the phone window the
        composition was drawn for, and never past what both sides allow. */
-    /* A wider upright tablet (iPad Pro) keeps the desktop composition, which is
-       drawn for a window wider than it is tall, so the same emptiness opened
-       below it. Its ceiling rises with the spare height; the fitter still
-       stops at whatever really fits, in both directions. */
-    const upright = (window.innerWidth || 1440) <= 820
+    /* A wider upright window (iPad Pro, a monitor turned on its side) keeps the
+       desktop composition, which is drawn for a window wider than it is tall, so
+       the same emptiness opened below it. Its ceiling rises with the spare
+       height, and past the size of a full upright screen (1080x1620) with the
+       window itself; the fitter still stops at whatever really fits, in both
+       directions. From a square window on it starts at 1, so nothing jumps while
+       a window is being resized. */
+    const upright = (inner || 1440) <= 820
       ? Math.min(1.6, wide / 430, tall / 780)
-      : tall > wide * 1.1 ? Math.min(1.5, tall / (wide * .9)) : 1;
-    const grow = Math.round(Math.min(2.4, Math.max(1, upright, Math.min(wide / 1440, tall / 900))) * 100) / 100;
-    /* The computer's menu bar grows with the cards on a large window, a little
-       less than they do, so it stays a bar and never a banner. */
-    const dockGrow = (window.innerWidth || 0) >= 1025 ? Math.min(1.3, grow) : 1;
-    if (window.__bqViewportScale === scale && (window.__bqViewportGrow || 1) === grow && (window.__bqDockGrow || 1) === dockGrow) return;
+      : Math.min(1.5, tall / (wide * .9)) * Math.max(1, Math.min(wide / 1080, tall / 1620));
+    const grow = hundredths(Math.min(5, Math.max(1, upright, Math.min(wide / 1440, tall / 900))));
+    /* The menu bar grows with the cards, a little less than they do, so it stays
+       a bar and never a banner: step for step up to 1.3, then four fifths of the
+       way (a 4K screen), and a touch on an upright tablet, whose cards grow too. */
+    const barGrow = (inner || 0) >= 1025
+      ? (grow <= 1.3 ? grow : Math.max(1.3, 1 + (grow - 1) * .8))
+      : 1 + Math.min(.25, (grow - 1) * .4);
+    const dockGrow = hundredths(Math.max(1, Math.min(barGrow, (inner || 1440) / 620, height / 480)));
+    /* What floats over the papers (the menu's list, the article reader, the
+       picture viewer, the notices) has no fitter of its own, so its growth also
+       stops at what the window can hold: a visitor's Cmd/Ctrl + never pushes it
+       past the screen. */
+    const floatGrow = hundredths(Math.max(1, Math.min(grow, (inner || 1440) / 1250, height / 620)));
+    if (window.__bqViewportScale === scale && (window.__bqViewportGrow || 1) === grow
+      && (window.__bqDockGrow || 1) === dockGrow && writtenFloat === floatGrow) return;
     window.__bqViewportGrow = grow;
     window.__bqViewportScale = scale;
     if ((window.__bqDockGrow || 1) !== dockGrow) {
       window.__bqDockGrow = dockGrow;
       document.documentElement.style.setProperty('--bq-dock-grow', String(dockGrow));
+    }
+    if (writtenFloat !== floatGrow) {
+      writtenFloat = floatGrow;
+      document.documentElement.style.setProperty('--bq-grow', String(floatGrow));
     }
     /* Like the dock's growth, the scale goes on <html> only when it differs
        from what the page already holds: the stylesheets read it as
@@ -162,10 +209,17 @@
   const pending = new Set();
   const touch = window.matchMedia('(hover: none), (pointer: coarse)');
   let width = 0, height = 0;
+  /* A turned phone: the browser moves the page on its own before anything is measured again
+     (Chrome keeps an anchor of its own, a shorter document cuts the position off). Until the
+     deck has measured the new window, the reader's place is the last one of the old window. */
+  let steadyY = 0, turned = false, calm = 0;
+  const turn = () => { turned = true; clearTimeout(calm); calm = 0; };
+  window.addEventListener('scroll', () => { if (!turned) steadyY = window.scrollY; }, { passive: true });
   /* On a phone innerWidth lays the page out; read here, it did so before the
      home deck was wrapped. Read once the file has run, like the scale above. */
+  const pageWidth = () => window.__bqPageWidth?.() ?? window.innerWidth;
   queueMicrotask(() => {
-    width = window.innerWidth;
+    width = pageWidth();
     height = window.__bqPaperViewport?.height || window.innerHeight;
   });
   let settling = false, timer = 0;
@@ -178,12 +232,13 @@
     work.forEach(callback => callback());
   };
   const resize = () => {
-    const nextWidth = window.innerWidth;
+    const nextWidth = pageWidth();
     const nextHeight = window.__bqPaperViewport?.height || window.innerHeight;
     // The early frame bridge ignores pinch/keyboard changes but also reports
     // toolbar frames where Safari has not updated innerHeight yet.
     if (nextWidth === width && nextHeight === height) return;
     const widthChanged = nextWidth !== width;
+    if (widthChanged) turn();
     width = nextWidth;
     height = nextHeight;
     if (touch.matches && !widthChanged) {
@@ -194,6 +249,15 @@
   };
   window.__bqViewportLayout = {
     refresh: flush,
+    turned: () => turned,
+    place: () => (turned ? steadyY : window.scrollY),
+    /* iOS moves the page once more with its orientationchange, after the deck's first pass: the
+       place holds a moment longer. Later passes do not prolong it, or a reader who scrolls on
+       right after turning a slow phone would be pulled back. */
+    settled() {
+      steadyY = window.scrollY;
+      if (turned && !calm) calm = setTimeout(() => { calm = 0; turned = false; steadyY = window.scrollY; }, 400);
+    },
     subscribe(callback) { callbacks.add(callback); },
     defer(callback) {
       if (!settling) return false;
@@ -203,8 +267,12 @@
   };
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('bq:frame-resize', resize, { passive: true });
-  window.visualViewport?.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('orientationchange', flush, { passive: true });
+  /* Two fingers zooming the page are not another window, though Safari's innerWidth shrinks
+     with them. */
+  window.visualViewport?.addEventListener('resize', () => {
+    if (Math.abs((window.visualViewport.scale || 1) - 1) < .001) resize();
+  }, { passive: true });
+  window.addEventListener('orientationchange', () => { turn(); flush(); }, { passive: true });
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1543,13 +1611,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const CARD_GAP = 16;
   const CAPTION_EST = 48;
 
+  /* The gallery's own share of the growth every other card has (viewportContentScale): only
+     beside the rail, and never more than the width carries on a monitor turned on its side. */
+  const galleryGrow = () => {
+    const w = window.__bqPageWidth?.() ?? window.innerWidth;
+    return w >= 1025 ? Math.max(1, Math.round(Math.min(Number(window.__bqViewportGrow) || 1, w / 1200) * 100) / 100) : 1;
+  };
+  window.__bqGalleryGrow = galleryGrow;
+  /* Columns follow the window's width, and its shape: a low window (a phone on its side, a
+     shallow browser) takes one more, so a picture is not taller than what can be seen; a very
+     wide one takes as many as its height calls for, instead of six enormous ones. */
   const colCountForWidth = () => {
-    const w = window.innerWidth;
+    const w = window.__bqPageWidth?.() ?? window.innerWidth;
+    const low = w > window.innerHeight * 1.6 && (Number(window.__bqViewportScale) || 1) <= .82 ? 1 : 0;
     if (w <= 560)  return 2;
-    if (w <= 1024) return 3;
-    if (w <= 1280) return 4;
-    if (w <= 1450) return 5;
-    return 6;
+    if (w <= 1024) return 3 + (w > 640 ? low : 0);
+    if (w <= 1280) return 4 + low;
+    if (w <= 1450) return 5 + low;
+    return Math.max(6 + low, Math.min(14, Math.round(w / (320 * (window.__bqGalleryGrow?.() || 1)))));
   };
 
   let portfolioRevealObserver = null;
@@ -1599,7 +1678,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  const placeCard = (entry, rank, colWidth) => {
+  const placeCard = (entry, rank, colWidth, grow) => {
     let card = entry && entry.el;
     if (!card && entry && entry.item && window.__bqBuildGalleryCard) {
       card = window.__bqBuildGalleryCard(entry.item);
@@ -1618,7 +1697,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const source = entry.item || {};
     const mediaWidth = Number(source.width) || Number(media && media.getAttribute('width')) || 4;
     const mediaHeight = Number(source.height) || Number(media && media.getAttribute('height')) || 5;
-    heights[i] += Math.round(colWidth * mediaHeight / mediaWidth) + CAPTION_EST + CARD_GAP;
+    heights[i] += Math.round(colWidth * mediaHeight / mediaWidth) + (CAPTION_EST + CARD_GAP) * grow;
+    /* The small picture is 320 px wide. On a very large screen a column is wider than that, and
+       there the card takes its original, which still loads only when it comes near. */
+    if (media && media.tagName === 'IMG' && source.url && colWidth > 340 && !media.dataset.original) {
+      media.dataset.original = 'true';
+      media.src = source.url;
+    }
 
     prepPortfolioReveal(card, i, media, rank);
   };
@@ -1629,7 +1714,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!entries.length || !mCols.length) return;
     const gridWidth = gridEl.clientWidth || window.innerWidth;
     const colWidth = Math.max(1, (gridWidth - CARD_GAP * Math.max(0, mCols.length - 1)) / mCols.length);
-    entries.forEach((entry, index) => placeCard(entry, startRank + index, colWidth));
+    const grow = galleryGrow();   // read once: on a phone innerWidth lays the page out
+    entries.forEach((entry, index) => placeCard(entry, startRank + index, colWidth, grow));
   };
 
   let categoryOrderSource = null, categoryOrderFilter = null, categoryOrder = [];
@@ -1802,8 +1888,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* Rebuild only at a column breakpoint, before the deck's queued frame
      measures its track. Delaying this left phone columns at desktop width
-     for one measurement and could move the reader into a later paper. */
-  window.addEventListener('resize', () => {
+     for one measurement and could move the reader into a later paper. The
+     window's settled height can arrive after its resize event, so the layout
+     scheduler asks once more. */
+  const refitColumns = () => {
     if (!gridEl || !mCols.length) return;
     if (colCountForWidth() === mCols.length) return;
     const shown = currentShown;
@@ -1812,8 +1900,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const entries = matchingCards().slice(0, shown);
     placeCards(entries);
     currentShown = entries.length;
+    window.__bqRecutWorkReel?.();
     updateLoadMore(matchingCards().length);
-  }, { passive: true });
+  };
+  window.addEventListener('resize', refitColumns, { passive: true });
+  window.__bqViewportLayout?.subscribe(refitColumns);
 
   const clearWorkOverflowFloor = () => {
     const workTrack = document.querySelector('#portfolio.paper-stack > .section.work.paper-sheet');
@@ -2569,7 +2660,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (form) {
     const pitchCopy = {
       en: { missing: 'Please add your name, email and a short message.', email: 'Please enter a valid email address.', sending: 'Sending your pitch…', success: 'Thank you — your pitch is saved in my studio inbox. I aim to reply within 48 hours.', failure: 'Your pitch could not be sent. Your text is saved here; please try again or email hello@bqurtas.com.', timeout: 'Sending took too long to confirm. Your text is saved here; contact hello@bqurtas.com if you need help.' },
-      ku: { missing: 'تکایە ناو، ئیمەیڵ و پەیامێکی کورت بنووسە.', email: 'تکایە ناونیشانێکی دروستی ئیمەیڵ بنووسە.', sending: 'پەیامەکەت دەنێردرێت…', success: 'سوپاس — پەیامەکەت لە سندووقی ستۆدیۆکەم پاشەکەوت کرا. هەوڵ دەدەم لە ٤٨ کاتژمێردا وەڵام بدەمەوە.', failure: 'پەیامەکەت نەنێردرا. دەقەکەت لێرە ماوەتەوە؛ تکایە دووبارە هەوڵ بدەوە یان ئیمەیڵ بنێرە بۆ hello@bqurtas.com.', timeout: 'پشتڕاستکردنەوەی ناردن زۆری خایاند. دەقەکەت لێرە ماوەتەوە؛ بۆ یارمەتی ئیمەیڵ بنێرە بۆ hello@bqurtas.com.' },
+      ku: { missing: 'تکایە ناو، ئیمەیڵ\u00a0و پەیامێکی کورت بنووسە.', email: 'تکایە ناونیشانێکی دروستی ئیمەیڵ بنووسە.', sending: 'پەیامەکەت دەنێردرێت…', success: 'سوپاس — پەیامەکەت لە سندووقی ستۆدیۆکەم پاشەکەوت کرا. هەوڵ دەدەم لە ٤٨ کاتژمێردا وەڵام بدەمەوە.', failure: 'پەیامەکەت نەنێردرا. دەقەکەت لێرە ماوەتەوە؛ تکایە دووبارە هەوڵ بدەوە یان ئیمەیڵ بنێرە بۆ hello@bqurtas.com.', timeout: 'پشتڕاستکردنەوەی ناردن زۆری خایاند. دەقەکەت لێرە ماوەتەوە؛ بۆ یارمەتی ئیمەیڵ بنێرە بۆ hello@bqurtas.com.' },
       kmr: { missing: 'Ji kerema xwe nav, e-name û peyameke kurt binivîse.', email: 'Ji kerema xwe navnîşaneke e-nameyê ya derbasdar binivîse.', sending: 'Peyama te tê şandin…', success: 'Spas — peyama te di qutiya stûdyoya min de hat tomarkirin. Ez hewl didim di nav 48 saetan de bersiv bidim.', failure: 'Peyama te nehat şandin. Nivîsa te li vir maye; dîsa biceribîne an e-nameyê bişîne hello@bqurtas.com.', timeout: 'Piştrastkirina şandinê pir dirêj kir. Nivîsa te li vir maye; ji bo alîkariyê binivîse hello@bqurtas.com.' },
       ar: { missing: 'يرجى إدخال اسمك وبريدك الإلكتروني ورسالة قصيرة.', email: 'يرجى إدخال عنوان بريد إلكتروني صالح.', sending: 'جارٍ إرسال رسالتك…', success: 'شكراً — حُفظت رسالتك في صندوق الاستوديو. أسعى للرد خلال ٤٨ ساعة.', failure: 'تعذر إرسال رسالتك. ما زال نصك هنا؛ حاول مجدداً أو راسل hello@bqurtas.com.', timeout: 'استغرق تأكيد الإرسال وقتاً طويلاً. ما زال نصك هنا؛ للمساعدة راسل hello@bqurtas.com.' },
       fr: { missing: 'Indiquez votre nom, votre adresse e-mail et un court message.', email: 'Indiquez une adresse e-mail valide.', sending: 'Envoi de votre message…', success: 'Merci — votre message est enregistré dans la boîte du studio. Je vise une réponse sous 48 heures.', failure: 'Votre message n’a pas pu être envoyé. Votre texte est conservé ici ; réessayez ou écrivez à hello@bqurtas.com.', timeout: 'L’envoi n’a pas pu être confirmé à temps. Votre texte est conservé ici ; contactez hello@bqurtas.com si besoin.' },
@@ -3031,6 +3122,18 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     'bio-honors-sheet', 'bio-press-sheet', 'bio-world-sheet', 'bio-connect-sheet', 'bio-docs-sheet',
   ].some(name => sheet.classList.contains(name));
   const lastPaperFit = new WeakMap();
+  /* What a paper leaves to read under its frame, taken once it is fitted. A scene on the home and
+     in the Design Room shows its parts one after another in one place; where the window is too
+     small for it the card is read by scrolling instead, and its stylesheet stands those parts
+     under one another (.has-paper-overflow). It is laid out that way before its length is read. */
+  const PAPER_OVERFLOW_SPARE = 12;   // sub-pixels and font rounding are no reading
+  const readsAsList = (sheet) => Boolean(sheet.dataset?.scene) && !readingPaper(sheet);
+  const readingOverflow = (sheet, scroller) => {
+    const left = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+    if (left <= PAPER_OVERFLOW_SPARE || !readsAsList(sheet)) return left;
+    sheet.classList.add('has-paper-overflow');
+    return Math.max(PAPER_OVERFLOW_SPARE + 1, scroller.scrollHeight - scroller.clientHeight);
+  };
   /* A split measuring pass (bindStack) works through its papers below the fold
      in tasks of about this length, each its own task in the queue. */
   const PAPER_SPLIT_BUDGET_MS = 4;
@@ -3067,11 +3170,14 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     paperTaskChannel.port2.postMessage(0);
   };
   /* Section content follows the viewport's height even while it comfortably
-     fits, and grows with a large window. The home hero and the footer retain
-     their intrinsic fitting; their type and artwork are sized by the stylesheet. */
+     fits, and grows with a large window. So do the room heroes and the footer,
+     which stood as a small block in the corner of a large screen. The old home
+     hero retains its intrinsic fitting; its type is sized by the stylesheet. */
   const paperFitCeiling = (sheet) => {
     const grow = Number(window.__bqViewportGrow) || 1;
-    if (!sheet.classList.contains('section')) return sheet.classList.contains('room-hero') ? grow : 1;
+    if (!sheet.classList.contains('section')) {
+      return sheet.classList.contains('room-hero') || sheet.classList.contains('footer') ? grow : 1;
+    }
     const viewportScale = Number(window.__bqViewportScale)
       || ((window.innerHeight || 720) / 720);
     return Math.min(1, Math.max(PAPER_READING_MIN, viewportScale)) * grow;
@@ -3181,6 +3287,35 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   // the menu curtain is not a fitted paper: it asks for the same care when it opens
   if (typeof window !== 'undefined') window.__bqKeepWordsWhole = keepWordsWhole;
 
+  /* A room opens on paper above and ink below (film.css, --room-cut). The stylesheet gives
+     the ink a depth that suits most windows, but its words can need more: a line that wraps
+     once more, a longer language, the wider air of a tall phone. The last of them, the
+     room's own link, then stood on the menu bar. The rows' used heights say how deep the
+     ink must be; it is never made shallower than the stylesheet has it. (The bar's row
+     holds 20 px of air over the bar, --room-reserve; 14 of them are enough here, so an
+     opening that stood well keeps its place.) */
+  const INK_FIELD_SPARE = 6;
+  const deepenInkField = (sheet, fit) => {
+    const inner = sheet.querySelector('.room-hero-inner');
+    if (!inner) return;
+    const style = getComputedStyle(inner);
+    // the title's row, three rows of words, the free row, the menu bar's row
+    const rows = style.gridTemplateRows.split(' ').map(parseFloat);
+    if (rows.length !== 6 || !rows.every(Number.isFinite)) return;
+    // a room without a link has an empty third row: its gap is no room the words need
+    const words = rows[1] + rows[2] + rows[3] + (parseFloat(style.rowGap) || 0) * (rows[3] > 0 ? 3 : 2);
+    const need = Math.ceil((words + rows[5]) * fit - INK_FIELD_SPARE);
+    /* on a very low window the cut may rise past its usual limit, as far as the title allows */
+    const title = inner.querySelector('.room-hero-title');
+    const least = title
+      ? Math.ceil((title.offsetHeight + (parseFloat(getComputedStyle(title).marginBottom) || 0)) * fit) + 8
+      : 0;
+    [['--room-ink-need', need], ['--room-cut-least', least]].forEach(([name, size]) => {
+      const value = `${size}px`;
+      if (size > 0 && sheet.style.getPropertyValue(name) !== value) sheet.style.setProperty(name, value);
+    });
+  };
+
   const fitPaper = (sheet, scroller) => {
     if (!sheet.hasAttribute('data-paper-fit')) { keepWordsWhole(sheet); return; }
     const apply = (fit) => {
@@ -3190,6 +3325,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     /* Entrance motion parks copy a few pixels low with transforms, which the
        browser counts as scrollable overflow; measure the settled layout. */
     sheet.classList.add('is-paper-measuring');
+    /* A scene card that had to be read stands in its reading layout (readingOverflow): it is
+       fitted in the scene's own, or a window that grows again would still find it too tall. */
+    if (readsAsList(sheet) && sheet.classList.contains('has-paper-overflow')) sheet.classList.remove('has-paper-overflow');
     keepWordsWhole(sheet);
     /* The bisection always lands on the largest step within this viewport's
        ceiling that fits. Most re-measures (a font arriving, an observer echo) change
@@ -3299,6 +3437,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       }
     }
     lastPaperFit.set(sheet, { fit, ceiling, over });
+    if (sheet.classList.contains('room-hero')) deepenInkField(sheet, fit);
     // The caller reads the final overflow before lifting is-paper-measuring.
     sheet.classList.toggle('is-paper-fitted', fit < 1);
   };
@@ -3459,7 +3598,13 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   let sceneMedia = null;
   const sceneQueries = () => sceneMedia || (sceneMedia = {
     fine: window.matchMedia('(hover: hover) and (pointer: fine)'),
-    phone: window.matchMedia('(max-width: 820px)'),
+    /* The three compositions of a card, in the same words as css/scenes/*.css:
+       phone - an upright window: phones, upright tablets, a monitor turned on its side;
+       wide  - a window much wider than it is tall: a phone on its side, a low browser
+               window, an ultra-wide monitor (the words stand beside the picture);
+       every other window takes the ordinary one. */
+    phone: window.matchMedia('(max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6)'),
+    wide: window.matchMedia('(min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3)'),
     reduced: window.matchMedia('(prefers-reduced-motion: reduce)'),
     coarse: window.matchMedia('(pointer: coarse)'),
   });
@@ -3569,6 +3714,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           cardW, cardH, fit,
           rtl: html.dir === 'rtl',
           phone: sceneQueries().phone.matches,
+          wide: sceneQueries().wide.matches,
           dpr: Math.min(2, Number(window.devicePixelRatio) || 1),
         };
         if (mode !== 'scene' && mode !== 'seq' && mode !== 'read') {
@@ -3714,6 +3860,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       t: (id, fallback) => (window.BQ_DICT || {})[id] || fallback,
       get fine() { return sceneQueries().fine.matches; },
       phone: () => sceneQueries().phone.matches,
+      wide: () => sceneQueries().wide.matches,
       reduced: () => sceneQueries().reduced.matches,
       wake: () => card.wake(),
       onLanguage(fn) {
@@ -4254,7 +4401,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
 
     const captureReadingState = () => {
       if (!hasMeasured || suppressNextPreserve || inactive()) return null;
-      const y = window.scrollY;
+      const y = window.__bqViewportLayout?.place?.() ?? window.scrollY;
       let current = null;
       sheets.forEach((sheet) => {
         const scroller = sheet.querySelector(':scope > .paper-scroll');
@@ -4265,7 +4412,13 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       /* Portfolio owns its own tall-track geometry and preserves its reel/hold
          phase during remeasure. Treating its full page offset as generic
          handoff distance can jump into the following papers after rotation. */
-      if (current.sheet.classList.contains('work')) return null;
+      if (current.sheet.classList.contains('work')) {
+        /* ... except in its first pixels, before its own pin takes hold: nobody kept that
+           place, and a wider window left the reader three cards back. */
+        const before = Math.max(0, y - current.start);
+        return before > 24 ? null
+          : { ...current, inner: 0, atEnd: false, handoff: before, phase: null, scene: false };
+      }
       const overflow = Number(current.scroller.dataset.paperOverflow) || 0;
       const inner = Math.min(overflow, Math.max(0, y - current.start));
       const atEnd = overflow > 0 && inner >= overflow - 1;
@@ -4273,7 +4426,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       const sequence = serviceSequences.get(current.sheet);
       /* A scene card keeps its place in scene time, not in pixels: a refit
          that changes the card's height scales its distance with it. */
-      const scene = !sequence && overflow > 0 && current.scroller.classList.contains('is-scene-driven');
+      const scene = !sequence && overflow > 0
+        && (window.__bqViewportLayout?.turned?.() || current.scroller.classList.contains('is-scene-driven'));
       const phase = sequence ? inner / sequence.step : scene ? inner / overflow : null;
       return { ...current, inner, atEnd, handoff, phase, scene };
     };
@@ -4305,9 +4459,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         : null;
       if (readingSpacer) readingSpacer.style.setProperty('display', 'none', 'important');
       fitPaper(sheet, scroller);
-      const naturalOverflow = allowInner
-        ? Math.max(0, scroller.scrollHeight - scroller.clientHeight)
-        : 0;
+      const naturalOverflow = allowInner ? readingOverflow(sheet, scroller) : 0;
       sheet.__bqSceneCard?.read();
       sheet.classList.remove('is-paper-measuring');
       if (readingSpacer) readingSpacer.style.removeProperty('display');
@@ -4479,9 +4631,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           return;
         }
         entry.lift = true;
-        entry.naturalOverflow = allowInner
-          ? Math.max(0, scroller.scrollHeight - scroller.clientHeight)
-          : 0;
+        entry.naturalOverflow = allowInner ? readingOverflow(sheet, scroller) : 0;
         // A scene card's own size, read in the same layout as its overflow.
         sheet.__bqSceneCard?.read();
       });
@@ -4501,7 +4651,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
            which reads as an inner scroll on a page that has nothing to scroll.
            Measuring the authored content alone means a card that fits simply
            hands over to the next one. Sub-pixel/font rounding is ignored. */
-        const contentOverflow = naturalOverflow > 12 ? Math.ceil(naturalOverflow) : 0;
+        const contentOverflow = naturalOverflow > PAPER_OVERFLOW_SPARE ? Math.ceil(naturalOverflow) : 0;
         const sequence = serviceSequences.get(sheet);
         if (sequence) sequence.measure(contentOverflow);
         /* A scene card holds for its scene time instead (window.__bqScenes);
@@ -4639,6 +4789,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          deck has its final paper heights (the scene cards above it included),
          or the card unpins early and the gallery's origin goes stale. */
       if (root.id === 'portfolio') window.__bqSyncWorkPin?.();
+      window.__bqViewportLayout?.settled?.();
     }
 
     const queueMeasure = () => {
@@ -4981,6 +5132,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let headTitle = null, paintedTitleOpacity = null;
     let paintedPinned = null;
     let paintedUnder = null;
+    let paintedAcross = null;
+    const toTopButton = document.getElementById('toTop');
     let paintedEntryClip = null;
     let contentScale = 1;
     let trackOrigin = 0;
@@ -5029,7 +5182,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
          (viewportContentScale). The gallery is not a fitted paper, so its heading and
          tabs take the same factor through one property on the card (portfolio-tabs.css);
          written before the head is read below, and only when the window changes. */
-      const grow = window.innerWidth >= 1025 ? (Number(window.__bqViewportGrow) || 1) : 1;
+      const grow = window.__bqGalleryGrow?.() || 1;
       if (grow !== paintedGrow) {
         paintedGrow = grow;
         if (grow === 1) card.style.removeProperty('--pf-grow');
@@ -5064,16 +5217,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         paintedHeadY = null;
         card.style.removeProperty('--work-head-h');
         if (headEl) {
-          const headX = (card.clientWidth || 0) * (1 - contentScale) / 2;
-          // Twelve filters can exceed even a wide card's vertical space.
-          // Keep their whole rail visible, centred beside the scaled work.
-          const filterScale = Math.min(contentScale, Math.max(.1, (cardH - 16) / (tabsWrap?.scrollHeight || 1)));
-          headEl.style.transform = filterScale === 1 ? '' : `translate3d(${headX}px,0,0) scale(${filterScale})`;
+          // Twelve filters can exceed even a wide card's vertical space. Keep their whole
+          // rail visible beside the work, with a little paper above and below it.
+          const air = 2 * Math.max(8, Math.min(24, cardH * .045));
+          const filterScale = Math.min(contentScale, Math.max(.1, (cardH - air) / (tabsWrap?.scrollHeight || 1)));
+          headEl.style.transform = filterScale === 1 ? '' : `scale(${filterScale})`;
         }
       }
       const vpH = vp.clientHeight;
-      // The layout remains at its original width, preserving every image's
-      // ratio and masonry order. Its visible height shrinks with the content.
+      // On a low window the reel is laid out wider and drawn smaller, so it still
+      // fills the card (portfolio-tabs.css). Its visible height shrinks with it.
       const reelH = reel.scrollHeight * contentScale;
       overflow = Math.max(0, reelH - vpH);
       const floor = Number(track.dataset.overflowFloor);
@@ -5152,6 +5305,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       card.style.visibility = covered ? 'hidden' : 'visible';
     };
     const rememberReading = (local) => {
+      if (window.__bqViewportLayout?.turned?.()) return;   // the page moved by itself: keep the place of the old window
       const span = overflow + cardH;
       const active = document.body.dataset.room === 'portfolio'
         && span > 0
@@ -5285,6 +5439,13 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         track.classList.toggle('film-work-under', under);
         paintedUnder = under;
       }
+      /* the rail of buttons stands at the left in every language, where the "to top" button of
+         the right-to-left languages rests: beside the gallery it changes sides (polish.css) */
+      const across = Math.abs(cardTop - g) < cardH * .35;
+      if (across !== paintedAcross) {
+        toTopButton?.classList.toggle('is-across', across);
+        paintedAcross = across;
+      }
       rememberReading(local);
     };
     const onScroll = () => {
@@ -5377,7 +5538,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       /* The scene cards above the gallery buy their reading distance in this
          deck measure, so the gallery can move down the page under a reader who
          is inside it. Keep the same images under the eye, as remeasure() does. */
-      if (saved && Math.abs(trackOrigin - origin) > 0.75) {
+      if (saved && (window.__bqViewportLayout?.turned?.() || Math.abs(trackOrigin - origin) > 0.75)) {
         const local = saved.phase === 'hold'
           ? overflow + (cardH * saved.progress)
           : Math.min(overflow, Math.max(0, Number.isFinite(saved.offset) ? saved.offset : overflow * saved.progress));
@@ -5386,6 +5547,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       }
       drive();
     };
+    /* Another number of columns puts the same works at another distance: there the fraction of
+       the reel finds them again, not the pixels. */
+    window.__bqRecutWorkReel = () => { delete workReadingState.offset; };
     /* Sending the reel home. remeasure() restores the saved reading position
        after every measurement, and a tab switch causes several (the grid
        rebuilds, then each image lands and resizes it) — so simply scrolling to

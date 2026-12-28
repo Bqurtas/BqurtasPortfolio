@@ -10,7 +10,9 @@
    the way in for keyboards and screen readers.
 
    The wall is built from the catalogue (an even mix of disciplines, the same selection as
-   the card's markup), reusing the tiles the markup already has; images load lazily.
+   the card's markup), reusing the tiles the markup already has; images load lazily, each
+   from its thumbnail. Only a tile that is drawn larger than its thumbnail holds takes the
+   original, once the wall rests.
 
    Rest state (no renderer yet): the wall's last fifty works filling the stage. */
 (function sceneWall() {
@@ -25,6 +27,8 @@
   const GROW = 1.3;                /* the dock: up to 1 + 1.3 at the pointer */
   const BAND = 0.85;               /* the band: up to 1 + 0.85 under its middle */
   const BAND_REACH = 1.75;         /* the band's half width, in tile pitches */
+  const SHARP = 400;               /* a picture drawn wider than this (screen pixels) takes its original */
+  const SETTLE = 180;              /* ms the wall rests before one does */
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth01 = (x) => { const t = clamp(x, 0, 1); return t * t * (3 - 2 * t); };
@@ -35,6 +39,20 @@
     const node = document.createTextNode('');
     el.appendChild(node);
     return node;
+  }
+
+  function loadImage(src) {
+    return new Promise((resolve) => {
+      if (!src) { resolve(null); return; }
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => {
+        const done = () => resolve(im.naturalWidth ? im : null);
+        if (typeof im.decode === 'function') im.decode().then(done, done); else done();
+      };
+      im.onerror = () => resolve(null);
+      im.src = src;
+    });
   }
 
   /* the wall's works: disciplines in turn, still images only, no extreme strips */
@@ -62,9 +80,9 @@
     return out;
   }
 
-  /* The band's lens. Its stretch is 1 + BAND (1 - t^2)^2 across its width (t = -1..1);
+  /* The band's lens. Its stretch is 1 + grow (1 - t^2)^2 across its width (t = -1..1);
      this is the extra distance it adds up to t, so a point at t lands at
-     t + BAND * lensShift(t) (in reach units): what is under the glass grows, the columns
+     t + grow * lensShift(t) (in reach units): what is under the glass grows, the columns
      beyond it make room by a constant, and nothing overlaps. */
   function lensShift(t) {
     const a = Math.abs(t);
@@ -102,7 +120,9 @@
       else el.style[prop] = '';
     }
 
-    /* tiles: { el, work, s (current scale), dx, dy, painted } in wall order */
+    /* tiles: { el, img, work, over (how much wider than its tile the picture is drawn: a
+                cover's crop, a mock-up's margins), sharp (it has asked for its original),
+                on (in the view), s (current scale), dx, dy, painted } in wall order */
     let tiles = [];
     let live = false;
     let liveClass = false;
@@ -132,6 +152,11 @@
         child.setAttribute('draggable', 'false');
         child.alt = '';
         child.setAttribute('aria-hidden', 'true');
+        /* from its thumbnail: a 3x phone would otherwise fetch every original for a 65px square */
+        if (child.srcset) {
+          child.srcset = child.getAttribute('src') + ' 1x';
+          child.removeAttribute('sizes');
+        }
         const a = typeof works.anchor === 'function' ? works.anchor(work, list, i, child) : null;
         if (!a) return;
         a.className = 'sx-wall-tile paper-decor';
@@ -145,7 +170,8 @@
           old.replaceWith(a);
           have.delete(work.key);
         }
-        made.push({ el: a, work, s: 1, dx: 0, dy: 0, painted: '' });
+        const over = crop === 'is-book' ? 1.073 : crop === 'is-logo' ? 1.173 : Math.max(1, work.w / work.h);
+        made.push({ el: a, img: child, work, over, sharp: false, on: false, s: 1, dx: 0, dy: 0, painted: '' });
       });
       have.forEach((a) => a.remove());
       /* the wall in its order, every tile placed once */
@@ -162,10 +188,12 @@
 
     /* ---------- geometry ---------- */
     let VW = 0, VH = 0;          /* the view, local css px */
-    let rows = 1, T = 0, gap = 6, pitch = 1;
+    let rows = 1, T = 0, gap = 6;
+    let pitch = 1, rowPitch = 1; /* from one column to the next, from one row to the next */
     let first = 0;               /* tiles before this one are left off this layout */
     let shown = 0;               /* tiles on the wall in this layout */
     let cols = 0, wallW = 0, range = 0;
+    let grow = BAND, lead = 0;   /* the band's strength; how much further the pan goes for it */
     let rtl = false, phone = false;
     let zoom = 1, viewRect = null, viewScroll = 0;
     let cardH = 0;
@@ -174,31 +202,71 @@
       viewScroll = window.scrollY;
       zoom = VW && viewRect.width ? viewRect.width / VW : 1;
     }
+    /* The band pushes what stands beyond it outwards. On a screen wide enough for the wall's
+       last column to stand clear of it (a tablet, a large phone on its side) that left a
+       strip of the column at the view's edge: there the pan goes further by as much, and both
+       ends of the wall stand whole. A strip at the other edge is taken in by a slightly
+       stronger band. */
+    function clearEnds() {
+      const side = VW * 0.3;     /* from the band's middle to that edge, at both ends of the pan */
+      const reach = BAND_REACH * pitch;
+      const push = (d) => grow * reach * lensShift(d / reach);
+      const clear = side > T && T - push(side - T) < T / 3;
+      for (let pass = 0; pass < 3; pass++) {
+        let d = side;
+        for (let i = 0; clear && i < 12; i++) d = side - push(d);
+        lead = side - d;
+        const strip = (VW - lead - push(VW)) % pitch;
+        if (strip < 0.5 || strip > T / 4) break;
+        grow *= 1 + (strip + gap + 1) / (lead + push(VW));
+      }
+    }
     /* rows from the view's height, columns from the scene's length: the pan moves at about
-       the speed of the scroll */
+       the speed of the scroll. Only full columns: a last column cut short left a hole at the
+       wall's end. Where the works are too few to cover a very wide view, fewer rows of
+       larger tiles do. */
     function layout() {
       VW = view.offsetWidth;
       VH = view.offsetHeight;
       if (!VW || !VH || !tiles.length) return;
       gap = phone ? 5 : 6;
       const target = phone ? 74 : 94;
-      rows = clamp(Math.round((VH + gap) / target), 3, 10);
-      T = Math.max(24, (VH - (rows - 1) * gap) / rows);
-      pitch = T + gap;
       const travel = 0.85 * 1.2 * (cardH || VH * 1.6);
-      const want = Math.max(Math.ceil((VW + gap) / pitch) + 1, Math.ceil((VW + travel) / pitch));
-      shown = Math.min(tiles.length, want * rows);
+      rows = clamp(Math.round((VH + gap) / target), 3, 10);
+      for (;;) {
+        T = Math.max(24, (VH - (rows - 1) * gap) / rows);
+        pitch = rowPitch = T + gap;
+        const want = Math.max(Math.ceil((VW + gap) / pitch) + 1, Math.ceil((VW + travel) / pitch));
+        cols = Math.max(1, Math.min(want, Math.floor(tiles.length / rows)));
+        wallW = cols * T + (cols - 1) * gap;
+        if (wallW >= VW || rows === 1) break;
+        rows -= 1;
+      }
+      /* a strip of one more column at the view's edge reads as a mistake: the columns stand up
+         to 2.5px further apart until it is gone */
+      grow = BAND;
+      lead = 0;
+      if (ctx && ctx.fine) {
+        const seen = Math.floor((VW + gap) / pitch), strip = VW - seen * pitch;
+        const spread = strip > 0 && seen > 1 ? (strip + gap) / (seen - 1) : 0;
+        if (spread <= 2.5) {
+          pitch += spread;
+          wallW += (cols - 1) * spread;
+        }
+      } else {
+        clearEnds();
+      }
+      shown = Math.min(tiles.length, cols * rows);
       first = tiles.length - shown;
-      cols = Math.ceil(shown / rows);
-      wallW = cols * T + (cols - 1) * gap;
       range = Math.max(0, wallW - VW);
       put(grid, '--sx-wall-rows', String(rows));
       put(grid, '--sx-wall-t', T.toFixed(2) + 'px');
-      put(grid, '--sx-wall-gap', gap + 'px');
+      put(grid, '--sx-wall-gap', gap + 'px ' + (pitch - T).toFixed(2) + 'px');
       tiles.forEach((t, i) => {
         const on = i >= first;
         t.el.classList.toggle('is-off', !on);
         if (!on) {
+          t.on = false;
           t.s = 1;
           t.dx = t.dy = 0;
         }
@@ -211,6 +279,26 @@
       cardH = (geom && geom.cardH) || 0;
       layout();
       if (ctx && ctx.wake) ctx.wake();
+    }
+
+    /* once the wall rests: a tile in view whose picture is drawn wider than its thumbnail
+       holds (under the glass, or on a large screen) takes the original, decoded first so
+       nothing blinks */
+    let settle = 0;
+    function sharpen() {
+      if (!liveClass || !works || typeof works.full !== 'function') return;
+      const px = T * zoom * (window.devicePixelRatio || 1);
+      for (let i = first; i < tiles.length; i++) {
+        const t = tiles[i];
+        if (t.sharp || !t.on || px * t.over * t.s <= SHARP) continue;
+        t.sharp = true;
+        loadImage(works.full(t.work)).then((im) => {
+          if (!im) return;
+          t.img.removeAttribute('srcset');
+          t.img.decoding = 'sync';
+          t.img.src = im.src;
+        });
+      }
     }
 
     /* ---------- the pointer (fine pointer only) ----------
@@ -261,7 +349,7 @@
       const at = hand && s.active && fine ? hand : null;
 
       /* the pan: the wall's start at the view's start at p = 0, its end at its end at p = 1 */
-      const pan = (rtl ? 1 : -1) * range * ps;
+      const pan = (rtl ? 1 : -1) * (range * ps + lead * (2 * ps - 1));
       put(grid, 'transform', 'translate3d(' + pan.toFixed(2) + 'px,0,0)');
       const x0 = rtl ? VW - wallW : 0;       /* the wall's left edge in the view, before the pan */
       const y0 = (VH - (rows * T + (rows - 1) * gap)) / 2;
@@ -282,18 +370,19 @@
         const col = Math.floor(j / rows), row = j % rows;
         const cxw = rtl ? wallW - (col * pitch + T / 2) : col * pitch + T / 2;
         const X = x0 + cxw + pan;
-        const Y = y0 + row * pitch + T / 2;
+        const Y = y0 + row * rowPitch + T / 2;
+        t.on = X > -T && X < VW + T;
         let gs = 1, gdx = 0, gdy = 0;
         if (band) {
           /* both edges of the column go through the lens, so tiles and gaps grow together */
           const d = X - bx;
           const l = d - T / 2, r = d + T / 2;
-          const l2 = l + BAND * reach * lensShift(l / reach);
-          const r2 = r + BAND * reach * lensShift(r / reach);
+          const l2 = l + grow * reach * lensShift(l / reach);
+          const r2 = r + grow * reach * lensShift(r / reach);
           gs = (r2 - l2) / T;
           gdx = (l2 + r2) / 2 - d;
           gdy = (Y - VH / 2) * (gs - 1);
-          if (Math.abs(d) < pitch / 2 && Math.abs(Y - VH / 2) < pitch / 2 + 1) {
+          if (Math.abs(d) < pitch / 2 && Math.abs(Y - VH / 2) < rowPitch / 2 + 1) {
             const dd = Math.abs(d) + Math.abs(Y - VH / 2);
             if (dd < nearestD) { nearestD = dd; nearest = t; }
           }
@@ -329,10 +418,15 @@
         }
       }
       setName(nearest ? nearest.work : null);
+      if (s.active && !moving) {
+        clearTimeout(settle);
+        settle = setTimeout(sharpen, SETTLE);
+      }
       return moving && !!s.active;
     }
 
     function reset() {
+      clearTimeout(settle);
       tiles.forEach((t) => {
         drop(t.el, 'transform');
         drop(t.el, 'zIndex');

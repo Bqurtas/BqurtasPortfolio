@@ -46,6 +46,7 @@
   letter-spacing: inherit !important;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #fff 18%, #fff 82%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #fff 18%, #fff 82%, transparent 100%);
+  clip-path: inset(1px 0);  /* Safari leaves the last row of a moving layer out of the mask: a hairline */
 }
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance) [data-odo-to] .sx-odo-strut {

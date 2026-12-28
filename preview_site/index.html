@@ -9,29 +9,29 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=c2b7666a36f3" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=c692fa45c735" />
   <link rel="preload" as="style" href="css/fonts.css?v=ea1924c4a69b" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=e275c116b2cc" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=49f8f141e488" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=904b6a5e2342" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=869c6648444f" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=f3df15eaff98" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=c8f049efcd82" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=2d6b52109e9b" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=27066f9b8243" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=4c30cec9d088" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
   <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
-  <link rel="preload" as="script" href="js/film.min.js?v=ed12b242c18a" />
+  <link rel="preload" as="script" href="js/film.min.js?v=18977603f199" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
-  <link rel="preload" as="script" href="js/motion.86ef7a11c33e.min.js?v=86ef7a11c33e" />
+  <link rel="preload" as="script" href="js/motion.01ac3ac59465.min.js?v=01ac3ac59465" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fbfbfa" />
   <meta name="color-scheme" content="light" />
 
   <!-- Optional Cloudflare and Umami pageviews require current visitor consent. -->
-  <script defer src="js/analytics.js?v=2cb0d1e6bbf0"></script>
+  <script defer src="js/analytics.js?v=e11061b01466"></script>
 
   <!-- Meta (Facebook) Pixel removed 2026-06-14 — it was configured (in Facebook
        Events Manager) to forward visitor data to an unrecognised third-party
@@ -961,9 +961,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=7fafe78b5628" data-href="css/style.v417.min.css?v=7fafe78b5628" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=c2b7666a36f3">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=7fafe78b5628"></noscript>
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=7053bc2c2cce" data-href="css/style.v417.min.css?v=7053bc2c2cce" fetchpriority="high" id="bqFullCss">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=c692fa45c735">
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=7053bc2c2cce"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -1041,15 +1041,15 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=ea1924c4a69b">
-  <link rel="stylesheet" href="css/experience.min.css?v=e275c116b2cc">
+  <link rel="stylesheet" href="css/experience.min.css?v=904b6a5e2342">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=49f8f141e488">
-  <link rel="stylesheet" href="css/recent-work.min.css?v=0a55228e94a1">
+  <link rel="stylesheet" href="css/polish.min.css?v=869c6648444f">
+  <link rel="stylesheet" href="css/recent-work.min.css?v=4edfd0432833">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=6d432e1b81d7">
-  <link rel="stylesheet" href="css/hero-work-trail.min.css?v=38c2abc32a53">
+  <link rel="stylesheet" href="css/film.min.css?v=3bd12d63a191">
+  <link rel="stylesheet" href="css/hero-work-trail.min.css?v=5ed5f94cd1bc">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=8afc8dd3c122">
+  <link rel="stylesheet" href="css/scenes.min.css?v=d4cbf1293016">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9"></noscript>
 
@@ -1357,7 +1357,7 @@
   <!-- The visible site becomes the moving editorial card while the menu opens. -->
   <div class="bq-page-stage" id="bqPageStage">
   <!-- ===== MAIN ===== -->
-  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=6551600aa977">
+  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=3c1b877307cc">
 
     <!-- ============================================================
          HOME — the front door (/): the story in cards, "From pencil to Illustrator"
@@ -1365,7 +1365,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=ed8b0c36ab9a">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=6b7293ba2192">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -1873,7 +1873,7 @@
           </ol>
           <div class="sx-pl-float" aria-hidden="true"><div class="sx-pl-pics"></div><span class="sx-pl-cap"></span></div>
           <div class="sx-pl-foot">
-            <p class="sx-pl-sum"><span class="sx-pl-total">663</span><span data-i18n="sx.picture-list.since">works since 2014</span></p>
+            <p class="sx-pl-sum"><span class="sx-pl-total">662</span><span data-i18n="sx.picture-list.since">works since 2014</span></p>
             <a class="sx-cta sx-pl-cta" href="/design" data-route="portfolio"><span data-i18n="hero.cta">View the work</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -2122,7 +2122,7 @@
          The portfolio as a room of its own: the room hero, the cards the
          scenes bring, the archive by discipline, and the whole gallery last.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=d51699aa2797">
+    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=fb337f5fd810">
       <div class="room-hero paper-sheet" data-paper="portfolio-1" data-paper-fit data-scene="dots" data-scene-length="0.4" data-scene-hold="0">
         <div class="paper-scroll">
         <canvas class="sx-bleed sx-dots-sea paper-decor" aria-hidden="true"></canvas>
@@ -2175,7 +2175,7 @@
           <header class="section-head film-archive-head">
             <span class="section-num mono"><i class="fa-solid fa-grip" aria-hidden="true"></i> &nbsp; <span data-i18n="design.label">Design Room</span></span>
             <h2 class="section-title film-archive-title" id="archiveChartTitle" data-film-copy="archive.title">The archive, <em>by discipline</em>.</h2>
-            <p class="film-archive-sum mono" data-film-sum>663 works · 633 images · 30 films</p>
+            <p class="film-archive-sum mono" data-film-sum>662 works · 632 images · 30 films</p>
           </header>
           <div class="sx-ai-stage paper-decor" data-scene-stage>
             <ol class="sx-ai-rows paper-decor">
@@ -2194,7 +2194,7 @@
             <div class="sx-ai-float paper-decor" aria-hidden="true"></div>
           </div>
           <div class="film-archive-foot">
-            <span class="film-archive-total sx-latin" data-film-total aria-hidden="true">663</span>
+            <span class="film-archive-total sx-latin" data-film-total aria-hidden="true">662</span>
             <a class="film-archive-link mono" href="/archive/" data-i18n="gallery.archive">Browse the full archive ↗</a>
           </div>
         </div>
@@ -2478,7 +2478,7 @@
                 </div>
                 <div class="sx-wall-hud">
                   <span class="sx-wall-name sx-label" aria-hidden="true"></span>
-                  <a class="sx-wall-all sx-label" href="/design" data-route="portfolio" data-route-tab="all"><b class="sx-wall-n">663</b><span data-i18n="sx.wall.all">works in the gallery</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                  <a class="sx-wall-all sx-label" href="/design" data-route="portfolio" data-route-tab="all"><b class="sx-wall-n">662</b><span data-i18n="sx.wall.all">works in the gallery</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
               </div>
             </section>
@@ -2584,7 +2584,7 @@
     <!-- ============================================================
          ROOM 02 — BLOG
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="blog" data-room="blog" data-scene-src="js/scene-rooms.min.js?v=e06fbda82704">
+    <section class="room paper-stack room-paper is-hidden" id="blog" data-room="blog" data-scene-src="js/scene-rooms.min.js?v=6a5c6f5d8936">
       <div class="room-hero paper-sheet" data-paper="blog-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -2672,7 +2672,7 @@
     <!-- ============================================================
          ROOM 03 — BIOGRAPHY
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=941d1611972e">
+    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=b62581f783a4">
       <div class="room-hero paper-sheet" data-paper="bio-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3141,7 +3141,7 @@
     <!-- ============================================================
          ROOM 04 — CONTACT
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="contact" data-room="contact" data-scene-src="js/scene-contact.min.js?v=d8d39889ad4b">
+    <section class="room paper-stack room-paper is-hidden" id="contact" data-room="contact" data-scene-src="js/scene-contact.min.js?v=bf0fa0a4669a">
       <div class="room-hero paper-sheet" data-paper="contact-1" data-paper-fit data-scene="ink-drops" data-scene-length="1.1" data-scene-hold="0.25">
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3352,7 +3352,7 @@
          The owner's Behance projects, copied to this site. js/behance.js
          lists them from projects.json and opens each in #bhViewer.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="behance" data-room="behance" data-scene-src="js/scene-rooms.min.js?v=e06fbda82704" data-behance-src="assets/behance/projects.json?v=3c28059b58c3">
+    <section class="room paper-stack room-paper is-hidden" id="behance" data-room="behance" data-scene-src="js/scene-rooms.min.js?v=6a5c6f5d8936" data-behance-src="assets/behance/projects.json?v=3c28059b58c3">
       <div class="room-hero paper-sheet" data-paper="behance-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3662,7 +3662,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=f3df15eaff98"></script>
+  <script defer src="js/i18n.v420.min.js?v=c8f049efcd82"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3679,7 +3679,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=40aa637b9141'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=1c958e406d9c'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -3691,10 +3691,10 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=2d6b52109e9b"></script>
+  <script defer src="js/main.v420.min.js?v=27066f9b8243"></script>
   <script defer src="js/gallery.v420.min.js?v=4c30cec9d088"></script>
   <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=ed12b242c18a"></script>
+  <script defer src="js/film.min.js?v=18977603f199"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3714,7 +3714,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=bbf357f72f5b';
+        s.src = 'js/enhance.v420.min.js?v=e3f684220ebb';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3737,13 +3737,14 @@
         if (behanceLoading) return;
         behanceLoading = true;
         var b = document.createElement('script');
-        b.src = 'js/behance.min.js?v=aef1cd827808';
+        b.src = 'js/behance.min.js?v=b53bbe879f9b';
         b.onerror = function () { behanceLoading = false; b.remove(); };
         document.body.appendChild(b);
       }
       window.__bqLoadBehance = loadBehance;
       document.addEventListener('bq:route', function (e) {
         if (e.detail && e.detail.room === 'behance') loadBehance();
+        else if (e.detail && /^(blog|bio|contact)$/.test(e.detail.room)) loadEnhance();
       });
       /* A finger landing may be the start of a scroll: loading a bundle then froze the scenes
          mid-scroll on phones. Touch warms on a tap's pointerup (a scroll ends in pointercancel). */
@@ -3810,7 +3811,7 @@
     }());
   </script>
   <script defer src="js/lux.min.js?v=2484ce382503"></script>
-  <script defer src="js/motion.86ef7a11c33e.min.js?v=86ef7a11c33e"></script>
+  <script defer src="js/motion.01ac3ac59465.min.js?v=01ac3ac59465"></script>
   <!-- The chatbot knowledge base is loaded only when a visitor shows intent. -->
   <script>
     (function () {
@@ -3884,7 +3885,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=e70f42aa844d', { updateViaCache: 'none' })
+            .register('/sw.js?v=0ed72f51129c', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

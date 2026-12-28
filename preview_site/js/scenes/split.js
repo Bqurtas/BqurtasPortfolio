@@ -14,9 +14,12 @@
   const S = window.__bqScenes;
   if (!S || S.get('split')) return;
 
-  const ONE_BELOW = 560;  /* stage width (px) under which one column is shown */
+  const ONE_BELOW = 560;  /* stage width (px) under which an upright window shows one column */
   const PAD = 0.22;       /* the empty run before the first and after the last work */
+  const PAD_WIDE = 0.12;  /* the same in a wide window: its little height is for the works */
+  const NAME_MIN = 21;    /* px as the eye sees them: a name on one line is never smaller */
   const SETTLE = 0.07;    /* how much smaller a work is at the edge than on the line */
+  const HAIR = 0.045;     /* of the stage's height: half of the fade at its two edges */
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -35,6 +38,7 @@
     if (!reels[0] || !reels[1]) return { render() { return false; } };
     const groups = reels.map((reel) => Array.prototype.slice.call(reel.querySelectorAll('.sx-split-grp')));
     const rolls = Array.prototype.slice.call(stage.querySelectorAll('.sx-split-roll'));
+    const nameWin = stage.querySelector('.sx-split-win--w');
     const nameRoll = stage.querySelector('.sx-split-win--w .sx-split-roll');
     const names = nameRoll ? Array.prototype.slice.call(nameRoll.children) : [];
     const lineWin = stage.querySelector('.sx-split-win--k');
@@ -59,23 +63,26 @@
       else el.style[prop] = '';
     }
 
-    /* tiles: { el, side, y } — y is the tile's centre in its reel */
+    /* tiles: { el, side, y, h } — y is the tile's centre in its reel, h half its height */
     let tiles = [];
-    /* link -> { img, work }: the picture gets its sharper original once its width is known */
+    /* link -> { img, work }: the picture gets its sharper original once its width is known.
+       The card draws everything at its own scale (fit): on a large monitor a work is half as
+       wide again as its css width, and the thumbnail was stretched over it. */
     const pictures = new WeakMap();
+    let fit = 1;
     function sharpen(el, cssWidth) {
       const pic = pictures.get(el);
       if (!pic || !works || typeof works.full !== 'function' || typeof works.thumb !== 'function') return;
       const { img, work } = pic;
       if (work.type !== 'image' || !(work.w > 320) || !(cssWidth > 0)) return;
-      const sizes = Math.ceil(cssWidth) + 'px';
+      const sizes = Math.ceil(cssWidth * fit) + 'px';
       if (img.getAttribute('sizes') !== sizes) img.setAttribute('sizes', sizes);
       if (!img.getAttribute('srcset')) img.setAttribute('srcset', works.thumb(work) + ' 320w, ' + works.full(work) + ' ' + work.w + 'w');
     }
     function collect() {
       tiles = [];
       reels.forEach((reel, side) => {
-        reel.querySelectorAll('.sx-split-tile').forEach((el) => tiles.push({ el, side, y: 0 }));
+        reel.querySelectorAll('.sx-split-tile').forEach((el) => tiles.push({ el, side, y: 0, h: 0 }));
       });
     }
 
@@ -114,16 +121,51 @@
       if (ctx && ctx.wake) ctx.wake();
     }
 
+    /* A Sorani line never begins with the lone «و»: it stays with the word before it. The
+       language switch writes the plain sentence again, and the deck measures after it. */
+    function bindAnd(el) {
+      for (let c = el.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3 && c.data.indexOf(' و ') >= 0) c.data = c.data.replace(/ و /g, '\u00a0و ');
+      }
+    }
+
     /* ---------- geometry (stage px); each discipline gets the same height in both columns,
        so the two hand-overs line up to the pixel ---------- */
-    let H = 0, T = 0, b1 = 0, b2 = 0, w = 0, one = false;
+    let H = 0, T = 0, b1 = 0, b2 = 0, w = 0, one = false, two = false, wide = false;
+    let past = [0, 0];
+    /* works are at full size on the centre line and settle back towards the edges */
+    const settle = (away) => {
+      const d = Math.min(1, Math.abs(away) / (H * 0.62));
+      return 1 - SETTLE * d * d;
+    };
+    /* The whole name is always shown. Where the longest of the three (they change with the
+       language) is wider than its place, all three get smaller together; where one line would
+       make them small print, the accent turns onto a second line. */
+    const room = () => names.reduce((k, el) => (el.scrollWidth > el.clientWidth + 1
+      ? Math.min(k, el.clientWidth / el.scrollWidth) : k), 1);
+    function fitNames() {
+      drop(stage, '--sx-name-k');
+      stage.classList.remove('is-two');
+      two = false;
+      if (!nameWin || !names.length) return;
+      let k = room();
+      if (k < 1 && !one && parseFloat(getComputedStyle(nameWin).fontSize) * fit * k < NAME_MIN) {
+        stage.classList.add('is-two');
+        const k2 = room();
+        two = k2 > k;
+        if (two) k = k2;
+        else stage.classList.remove('is-two');
+      }
+      if (k < 1) put(stage, '--sx-name-k', (k * 0.985).toFixed(3));
+    }
     function layout() {
       const width = stage.clientWidth, height = stage.clientHeight;
       if (!width || !height) { H = 0; return; }
-      one = width < ONE_BELOW;
+      one = !wide && width < ONE_BELOW;
       stage.classList.toggle('is-one', one);
+      fitNames();
       H = height;
-      const pad = Math.round(H * PAD);
+      const pad = Math.round(H * (wide ? PAD_WIDE : PAD));
       reels.forEach((reel) => put(reel, 'padding-block', pad + 'px'));
       groups.forEach((list) => list.forEach((g) => drop(g, 'height')));
       const count = groups[0].length;
@@ -144,23 +186,38 @@
       /* the labels roll over this much scroll on either side of a hand-over; on a phone the
          names stand on two lines, and a long roll left two names cut through their middle in
          the window for ~200 px of scroll (the Design Room study, 2026-12-01) */
-      w = one ? Math.min(H * 0.09, 84) : Math.min(H * 0.16, 150);
+      w = one || two ? Math.min(H * 0.09, 84) : Math.min(H * 0.16, 150);
       const widths = tiles.map((t) => {
-        t.y = t.el.offsetTop + t.el.offsetHeight / 2;
+        t.h = t.el.offsetHeight / 2;
+        t.y = t.el.offsetTop + t.h;
         /* a cropped book draws its file a little wider than the tile */
         const img = t.el.querySelector('img');
         return img ? img.offsetWidth : t.el.offsetWidth;
       });
+      /* A work cut by the edge belongs to the scene; at rest the last hair of one, half faded,
+         is a smudge on the paper. That column comes to rest the little bit further that hides it. */
+      past = [0, 0];
+      tiles.forEach((t) => {
+        if (one && t.side) return;
+        const at = t.side ? t.y : t.y - T, half = t.h * settle(at - H / 2);
+        const seen = t.side ? H - (at - half) : at + half;
+        if (seen > 0 && seen < H * HAIR) past[t.side] = seen;
+      });
       if (lineWin) {
         drop(lineWin, '--sx-kh');
         let kh = 0;
+        lineItems.forEach(bindAnd);
         lineItems.forEach((el) => { kh = Math.max(kh, el.offsetHeight); });
         if (kh) put(lineWin, '--sx-kh', Math.ceil(kh) + 'px');
       }
       tiles.forEach((t, i) => sharpen(t.el, widths[i]));
       painted = -1;
     }
-    function measure() {
+    function measure(geom) {
+      if (geom) {
+        wide = !!geom.wide;
+        if (geom.fit > 0) fit = geom.fit;
+      }
       layout();
       if (ctx && ctx.wake) ctx.wake();
     }
@@ -172,7 +229,7 @@
       const p = clamp(Number(Number.isFinite(s.ps) ? s.ps : s.p) || 0, 0, 1);
       if (p === painted) return false;
       painted = p;
-      const yl = -p * T, yr = -(1 - p) * T;
+      const yl = -p * (T + past[0]), yr = p * past[1] - (1 - p) * T;
       put(reels[0], 'transform', 'translate3d(0,' + yl.toFixed(1) + 'px,0)');
       if (!one) put(reels[1], 'transform', 'translate3d(0,' + yr.toFixed(1) + 'px,0)');
       /* c: the point of the first column that sits on the centre line right now */
@@ -189,12 +246,9 @@
         names.forEach((el, i) => el.classList.toggle('is-on', i === at));
         shown = at;
       }
-      /* works are at full size on the centre line and settle back towards the edges */
-      const mid = H / 2, reach = H * 0.62;
       tiles.forEach((t) => {
         if (one && t.side) return;
-        const d = Math.min(1, Math.abs((t.side ? yr : yl) + t.y - mid) / reach);
-        put(t.el, 'transform', 'scale(' + (1 - SETTLE * d * d).toFixed(3) + ')');
+        put(t.el, 'transform', 'scale(' + settle((t.side ? yr : yl) + t.y - H / 2).toFixed(3) + ')');
       });
       return false;
     }

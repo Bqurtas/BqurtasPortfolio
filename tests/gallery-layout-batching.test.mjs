@@ -99,15 +99,16 @@ test('paper measurement batches spacer reads and paints meters without further s
   });
   const meterSource = section('  const updatePaperMeter = ', '  const ensurePaperSpacer = ');
   const measurementSource = section('      const rootSheets = sheets.filter', '      /* Give the final card');
+  const overflowSource = section('  const PAPER_OVERFLOW_SPARE = ', '  /* A split measuring pass');
   const context = {
-    sheets, root, terminalSheet: null, ensurePaperMeter: sheet => sheet.meter, serviceSequences: new WeakMap(),
+    readingPaper: () => true, sheets, root, terminalSheet: null, ensurePaperMeter: sheet => sheet.meter, serviceSequences: new WeakMap(),
     setReadingTrack() {},
     allowsInnerScroll: () => true, paperLabel: () => 'Reading section',
     // These sheets are not home papers marked data-paper-fit; fitting is a no-op.
     fitPaper: () => {},
     fitGroups: () => {},
   };
-  vm.runInNewContext(meterSource + measurementSource + '\nglobalThis.finalTailTrack = tailTrack;', context);
+  vm.runInNewContext(overflowSource + meterSource + measurementSource + '\nglobalThis.finalTailTrack = tailTrack;', context);
   assert.deepEqual(sheets.map(sheet => sheet.scroller.dataset.paperOverflow), ['20', '0', '400']);
   assert.equal(context.finalTailTrack, 400);
   assert.equal(sheets[0].meter.style['--bq-meter-h'], '171.43px', 'meter keeps its original ratio using restored scroller height');

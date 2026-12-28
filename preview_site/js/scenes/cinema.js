@@ -152,6 +152,7 @@
       live = n > 0;
       if (W && H) irisCentre();
       if (wantFull) loadFull();
+      if (!liveClass) rest();   /* the name in the page's language, also where the card never plays */
       if (ctx && ctx.wake) ctx.wake();
     }
 
@@ -165,6 +166,7 @@
           if (!im || f.img.getAttribute('src') === im.src) return;
           f.img.removeAttribute('srcset');
           f.img.removeAttribute('sizes');
+          f.img.decoding = 'sync';   /* already decoded: the swap never blinks */
           f.img.src = im.src;
         });
       });
@@ -259,6 +261,15 @@
         : ((f.img && f.img.getAttribute('alt')) || '').split(' — ')[0];
       if (nameNode && name) nameNode.data = name;
     }
+    /* at rest the last scene fills the screen: its number, its cut, its name, the reel's end */
+    function rest() {
+      if (!n) return;
+      captionFor = -1;
+      caption(n - 1);
+      captionFor = -1;
+      if (idxNode) idxNode.data = two(n);
+      if (tcNode) tcNode.data = '00:' + two(Math.floor(REEL / 60)) + ':' + two(REEL % 60) + ':00';
+    }
     function setCurrent(i) {
       if (i === shownCurrent) return;
       if (shownCurrent >= 0 && scenes[shownCurrent]) scenes[shownCurrent].el.classList.remove('is-current');
@@ -338,6 +349,7 @@
       captionFor = -1;
       frameShown = -1;
       painted = '';
+      rest();
     }
 
     function focusProgress(el) {
@@ -347,7 +359,7 @@
 
     let unLanguage = null;
     if (ctx && typeof ctx.onLanguage === 'function') {
-      unLanguage = ctx.onLanguage(() => { captionFor = -1; painted = ''; if (ctx.wake) ctx.wake(); });
+      unLanguage = ctx.onLanguage(() => { if (!liveClass) rest(); captionFor = -1; painted = ''; if (ctx.wake) ctx.wake(); });
     }
 
     /* the cut's name and the work's name are written here from now on */

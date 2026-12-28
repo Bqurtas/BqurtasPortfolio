@@ -9,6 +9,13 @@
   display: flex !important;
   flex-direction: column !important;
   gap: clamp(10px, 1.7vh, 16px) !important;
+  overflow: visible !important;  /* the link's touch area reaches below the last line; the water ends at its frame */
+}
+
+/* in a card drawn small the labels keep their size by their font-size (_base.css); the older
+   floor by zoom (polish.css) would enlarge them a second time and cut the poster's name */
+:root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-label {
+  zoom: 1 !important;
 }
 
 /* the well takes what the stage has left; the frame fits it at the posters' own shape */
@@ -131,6 +138,7 @@
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-all {
+  position: relative !important;
   flex: none !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -140,6 +148,13 @@
   padding: 0 !important;
   color: var(--ink) !important;
   text-decoration: none !important;
+}
+
+/* the line is 16px high; a finger gets 40, more of it below, away from the poster */
+:root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-all::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: calc(-10px / var(--bq-paper-fit, 1)) calc(-8px / var(--bq-paper-fit, 1)) calc(-15px / var(--bq-paper-fit, 1)) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-all i {
@@ -163,10 +178,26 @@
   text-transform: none !important;
 }
 
+/* the hint takes the room that is left on the line. Where it cannot stand whole it falls to a
+   line outside its own box and is not seen: a long hint used to cut the poster's name */
 @media (hover: hover) and (pointer: fine) {
   :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage.is-stirrable .sx-pl-hint {
-    display: inline !important;
-    margin-inline-start: auto !important;
+    display: flex !important;
+    flex: 1 1 0 !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    justify-content: flex-end !important;
+    min-inline-size: 0 !important;
+    box-sizing: border-box !important;
+    block-size: 2.3em !important;
+    margin-block: -.4em !important;
+    padding-block: .4em !important;
+    overflow: hidden !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage.is-stirrable .sx-pl-hint::before {
+    content: '\200b' !important;
+    margin-block-end: 2em !important;
   }
 
   :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage.is-stirrable .sx-pl-hint + .sx-pl-all {
@@ -184,12 +215,116 @@
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-hud {
     gap: 12px !important;
   }
 
   :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-link {
     border-radius: 3px !important;
+  }
+}
+
+/* on a phone the longest link ("Toutes les affiches") left no room for the poster's name: a
+   link that does not fit beside it stands on a line of its own. A mouse's hint never fits here */
+@media (max-width: 424px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-hud {
+    flex-wrap: wrap !important;
+    gap: 4px 12px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-name {
+    flex: none !important;
+    max-inline-size: 100% !important;
+    margin-inline-end: auto !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage .sx-pl-hud > .sx-pl-hint {
+    display: none !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage .sx-pl-hud > .sx-pl-hint + .sx-pl-all {
+    margin-inline-start: 0 !important;
+  }
+}
+
+/* a closed foldable: the count, the name and the link on one line in most languages */
+@media (max-width: 300px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-label {
+    letter-spacing: .1em !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-hud {
+    column-gap: 8px !important;
+  }
+
+  /* Sorani: the «و» still fits at the end of the first line */
+  :root[data-scenes][data-lang="ku"] #portfolio#portfolio#portfolio #posters .sx-title {
+    font-size: 26px !important;
+  }
+}
+
+/* wide: the poster stands at the full height of the sheet, and its count, its name and the way
+   to every poster close the words beside it. The stage gives up its own box, so the well and
+   the labels take their places in the card's grid: one group of words, one picture. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > #posters.sx-card.paper-sheet > .paper-scroll {
+    display: grid !important;
+    grid-template: minmax(0, 1fr) auto auto minmax(0, 1fr) / var(--sx-pl-words, max(33%, min(44%, 216px))) minmax(0, 1fr) !important;
+    row-gap: 0 !important;
+  }
+
+  /* Sorani: room for the «و» at the end of the title's first line, where it belongs */
+  :root[data-scenes][data-lang="ku"] #portfolio#portfolio#portfolio #posters {
+    --sx-pl-words: max(38%, min(50%, 240px));
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > #posters.sx-card.paper-sheet > .paper-scroll > .sx-head {
+    grid-area: 2 / 1 !important;
+    max-width: none !important;
+  }
+
+  /* two even lines */
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-title {
+    text-wrap: balance !important;
+  }
+
+  /* a box that is gone carries no scale: its children take the card's (Safari measures a
+     child's place wrongly otherwise) */
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage {
+    display: contents !important;
+    zoom: 1 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters :is(.sx-pl-well, .sx-pl-hud) {
+    zoom: var(--bq-paper-fit, 1) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-well {
+    grid-area: 1 / 2 / -1 / 3 !important;
+  }
+
+  /* which poster on the first line, where to go (and what the hand can do) on the second */
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-hud {
+    grid-area: 3 / 1 !important;
+    flex-wrap: wrap !important;
+    gap: 6px 18px !important;
+    margin-block-start: clamp(14px, calc(3.2vh / var(--bq-paper-fit, 1)), 30px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-hud::before {
+    content: '' !important;
+    order: 1 !important;
+    flex: 0 0 100% !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage .sx-pl-hud > .sx-pl-hint + .sx-pl-all {
+    order: 2 !important;
+    margin-inline-start: 0 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #posters .sx-pl-stage .sx-pl-hud > .sx-pl-hint {
+    order: 3 !important;
+    justify-content: flex-start !important;
   }
 }

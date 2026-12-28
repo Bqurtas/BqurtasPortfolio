@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { loadDictionaries } from '../scripts/generate-localized-copy.mjs';
+import { LOCALIZED_COPY, LOCALIZED_IDENTITY, LOCALIZED_TAB_META } from '../functions/_localized-copy.js';
 
 test('the always-available UI dictionary has complete coverage in every language', async () => {
   const source = await readFile(new URL('../preview_site/js/i18n.js', import.meta.url), 'utf8');
@@ -119,6 +121,18 @@ test('the Design Room and the scene cards are written in every language', async 
   // i18n-more.js applies the table again after the full dictionaries replace each language.
   const more = await readFile(new URL('../preview_site/js/i18n-more.js', import.meta.url), 'utf8');
   assert.match(more, /window\.I18N_SCROLL \|\| \{\}/);
+});
+
+test('the lone Sorani «و» is tied to the word before it, for the browser and for the edge', async () => {
+  const { dictionaries, tabTables } = await loadDictionaries();
+  const tables = { browser: dictionaries.ku, tabs: tabTables.ku, edge: LOCALIZED_COPY.ku, edgeTabs: LOCALIZED_TAB_META.ku };
+  for (const [name, table] of Object.entries(tables)) {
+    const text = JSON.stringify(table);
+    assert.match(text, /\u00a0و /, `${name}: the texts use the word`);
+    assert.doesNotMatch(text, / و (?=\S)/, `${name}: a line could begin with «و»`);
+  }
+  // Machines read plain spaces: names and roles in the identity graph carry no fixed one.
+  assert.doesNotMatch(JSON.stringify(LOCALIZED_IDENTITY), /\u00a0/);
 });
 
 test('a late dictionary callback cannot override a newer language choice', async () => {

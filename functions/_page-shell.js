@@ -116,6 +116,8 @@ function renderPage(page, nonce) {
     : `<button type="button" data-site-theme data-label="${esc(labels.theme)}" aria-label="${esc(labels.themeLabel)}" aria-pressed="false">${esc(labels.theme)}</button>`;
   const toTop = BACK_TO_TOP_HTML.replaceAll('Back to top', esc(labels.top));
   const year = new Date().getUTCFullYear();
+  /* the lone Sorani «و» stays with the word before it and never begins a line */
+  const content = lang === 'ku' ? page.content.replace(/ و (?=\S)/g, '\u00a0و ') : page.content;
   const languages = Object.entries(LANGUAGES).map(([key, value]) =>
     `<li><a href="${pathOf(key)}" hreflang="${value.tag}" lang="${value.tag}"${value.rtl ? ' dir="rtl"' : ' dir="ltr"'}${key === lang ? ' aria-current="page"' : ''}>${value.name}</a></li>`).join('');
 
@@ -161,7 +163,7 @@ ${alternates.map(([tag, href]) => `<link rel="alternate" hreflang="${tag}" href=
   </header>
   <main class="sheet" id="${id}">
     <nav class="crumbs mono"><ol><li><a href="${home}">${esc(labels.home)}</a></li><li aria-current="page">${esc(h1)}</li></ol></nav>
-    ${page.content}
+    ${content}
     <nav class="langs" aria-label="${esc(labels.languages)}"><p class="mono">${esc(labels.languages)}</p><ol class="chips">${languages}</ol></nav>
   </main>
   <footer class="foot mono">

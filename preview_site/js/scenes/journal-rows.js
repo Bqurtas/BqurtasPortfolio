@@ -107,7 +107,10 @@
     };
 
     const dropThumbs = () => {
-      thumbs.forEach((th) => { if (th && th.el.parentNode) th.el.parentNode.removeChild(th.el); });
+      thumbs.forEach((th, i) => {
+        if (th && th.el.parentNode) th.el.parentNode.removeChild(th.el);
+        if (rows[i]) write(rows[i], '--sx-jr-cover', '');
+      });
       thumbs = [];
     };
     /* a phone shows the cover in the row itself: built once per list render */
@@ -277,7 +280,9 @@
         for (let i = 0; i < thumbs.length; i++) {
           const th = thumbs[i];
           if (!th) continue;
-          write(th.el, 'clip-path', thumbClip(i === at ? open : 0, d > 0));
+          const own = i === at ? open : 0;
+          write(th.el, 'clip-path', thumbClip(own, d > 0));
+          write(rows[i], '--sx-jr-cover', own <= 0.001 ? '' : own.toFixed(3));
         }
       }
       return easing;

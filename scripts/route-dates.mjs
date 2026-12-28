@@ -85,7 +85,8 @@ export async function routeFingerprints(paths, root = projectRoot) {
       route.key === 'home' ? homeSearch[0] : JSON.stringify(SEARCH_COPY[route.lang]?.[route.key] || ''),
       route.tab ? JSON.stringify((tabTables[route.lang] || tabTables.en)[route.tab] || tabTables.en[route.tab]) : ''
     ];
-    return [pathname, createHash('sha256').update(own.join('\n')).digest('hex').slice(0, 16)];
+    /* The fixed space before a lone Sorani "و" (js/i18n.js) sets a line, it says nothing new. */
+    return [pathname, createHash('sha256').update(own.join('\n').replaceAll('\u00a0و ', ' و ')).digest('hex').slice(0, 16)];
   }));
 }
 

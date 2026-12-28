@@ -1,0 +1,52 @@
+/* A window much wider than it is tall: a phone on its side, a low browser window, an
+   ultra-wide monitor. The card's words stand beside its picture instead of over it.
+   Stacked, the words took half of the little height there is and the whole card was drawn
+   at half size to fit under them; on an ultra-wide monitor the picture sat small in the
+   middle of an empty sheet.
+   One frame for every card, so they read as one family; what a card needs beyond it stands
+   in its own file under the same query. This file is bundled last on purpose: it follows
+   every card's own rules. The margins and the gap belong to the sheet, which is not scaled:
+   only the words and the picture inside it are (by --bq-paper-fit).
+   A card tunes the frame with three variables of its own, set on the card:
+   --sx-wide-head (the words' share of the width), --sx-wide-gap (the space between words
+   and picture, as the eye sees it) and --sx-wide-align (where the words stand).
+   On a sheet wider than two and a half times its height (a 32:9 monitor) the margins take
+   the rest, for every scene card: words at one end and picture at the other, a metre
+   apart, are no longer one composition. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .sx-card.paper-sheet > .paper-scroll {
+    padding-inline: max(clamp(24px, 3.4vw, 56px), calc((100vw - 250vh) / 2)) !important;
+  }
+
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .sx-card.paper-sheet:is([data-scene="xray"], [data-scene="books-rows"], [data-scene="flight"], [data-scene="book-flip"], [data-scene="picture-list"], [data-scene="years"], [data-scene="figures"], [data-scene="clients-plate"], [data-scene="zoom"], [data-scene="split"], [data-scene="books-strip"], [data-scene="posters-liquid"], [data-scene="cinema"], [data-scene="before-after"], [data-scene="wall"], [data-scene="sign"]) > .paper-scroll {
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: var(--sx-wide-gap, clamp(20px, 3.6vw, 96px)) !important;
+  }
+
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .sx-card.paper-sheet:is([data-scene="xray"], [data-scene="books-rows"], [data-scene="flight"], [data-scene="book-flip"], [data-scene="picture-list"], [data-scene="years"], [data-scene="figures"], [data-scene="clients-plate"], [data-scene="zoom"], [data-scene="split"], [data-scene="books-strip"], [data-scene="posters-liquid"], [data-scene="cinema"], [data-scene="before-after"], [data-scene="wall"], [data-scene="sign"]) > .paper-scroll > .sx-head {
+    display: flex !important;
+    flex: 0 0 var(--sx-wide-head, 33%) !important;
+    flex-direction: column !important;
+    align-self: var(--sx-wide-align, center) !important;
+    align-items: flex-start !important;
+    max-width: var(--sx-wide-head, 33%) !important;
+    text-align: start !important;
+  }
+
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .sx-card.paper-sheet:is([data-scene="xray"], [data-scene="books-rows"], [data-scene="flight"], [data-scene="book-flip"], [data-scene="picture-list"], [data-scene="years"], [data-scene="figures"], [data-scene="clients-plate"], [data-scene="zoom"], [data-scene="split"], [data-scene="books-strip"], [data-scene="posters-liquid"], [data-scene="cinema"], [data-scene="before-after"], [data-scene="wall"], [data-scene="sign"]) > .paper-scroll > .sx-stage {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
+  }
+}
+
+/* A small box of a window, neither wide nor high (a page enlarged to 400 %): under the words the
+   pictures had a finger's breadth. They keep a height one can see them at; the card is drawn
+   smaller for it, and where that is not enough one reads on down the card, as on the longer ones. */
+@media (max-height: 340px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 340px) {
+  :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack > .sx-card.paper-sheet:is([data-scene="xray"], [data-scene="books-rows"], [data-scene="flight"], [data-scene="clients-plate"], [data-scene="zoom"], [data-scene="split"], [data-scene="books-strip"], [data-scene="posters-liquid"], [data-scene="cinema"], [data-scene="before-after"], [data-scene="wall"]) > .paper-scroll > .sx-stage {
+    min-block-size: calc(104px / var(--bq-paper-fit, 1)) !important;
+  }
+}

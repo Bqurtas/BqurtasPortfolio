@@ -3,6 +3,8 @@
    and its foot (the big total, the way into /archive/); between them the stage holds one
    row per discipline: its name, a bar as long as its share of the largest, its count.
    The rows share the height left between head and foot (never taller than 48px each).
+   A wide window sets head and foot beside the chart; where one column would leave the rows
+   too low for a finger, the chart stands in two (.is-cols, decided in the renderer's measure).
    Rest state without the renderer: the static rows, names and counts, no bars (a bar
    needs its length from the catalogue). Live (.is-live): the bars, filled with p. */
 
@@ -39,6 +41,52 @@
 :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-foot {
   flex: none !important;
   margin-block: clamp(14px, 2.6vh, 32px) 0 !important;
+}
+
+/* at rest the next figures' heads showed through the drums' lower edge: three grey dashes
+   under the total. The edge closes a little sooner here; the window is cut a pixel inside its
+   fade because Safari leaves the last row of a moving layer out of the mask, and the dashes
+   stood there again as a hairline */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-total .sx-odo-wheel {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #fff 18%, #fff 79%, transparent 93%);
+  mask-image: linear-gradient(to bottom, transparent 0, #fff 18%, #fff 79%, transparent 93%);
+  clip-path: inset(1px 0);
+}
+
+/* the title breaks before its accent, never inside it (six ems in the longest language, and the
+   narrowest card holds eight) */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle em {
+  white-space: nowrap !important;
+}
+
+/* Sorani and Arabic have no italic: the accent stays upright and joined and speaks in a
+   quieter ink, as in every scene's title (_base.css); title and label keep their letters joined */
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle em {
+  font-style: normal !important;
+  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+}
+
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle,
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #archiveChart#archiveChart .section-num {
+  letter-spacing: 0 !important;
+}
+
+/* the sum breaks between its parts, never inside one (the renderer binds each part) */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-sum {
+  text-wrap: balance;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-link {
+  position: relative !important;
+}
+
+/* a finger needs more than the line of text; the look stays as it is */
+@media (pointer: coarse) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-link::after {
+    content: '';
+    position: absolute;
+    inset: -13px -8px -11px;
+  }
 }
 
 /* ---------- the stage: the rows, centred in the height between head and foot ---------- */
@@ -237,6 +285,11 @@
 :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-float.is-shown {
   visibility: visible !important;
 }
+/* while the paper is measured the preview stands aside: its pictures, fetched but not yet drawn to
+   size, counted as content that does not fit, and the whole chart fell to half its size */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart.is-paper-measuring .sx-ai-float {
+  display: none !important;
+}
 
 :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-pic {
   position: absolute !important;
@@ -259,7 +312,7 @@
 
 /* phones: the list keeps the start side, the preview rides in the space beside it;
    a row is its name and count over its bar */
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
     justify-content: flex-start !important;
   }
@@ -279,16 +332,280 @@
 
   :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
     grid-area: 1 / 1 !important;
-    font-size: 15px !important;
+    font-size: max(15px, calc(12.5px / var(--bq-paper-fit, 1))) !important;
   }
 
   :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-count {
     grid-area: 1 / 2 !important;
-    font-size: 11.5px !important;
+    font-size: max(11.5px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   }
 
   :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-track {
     grid-area: 2 / 1 / 3 / 3 !important;
     block-size: 4px !important;
+  }
+}
+
+/* upright with a mouse: the preview follows the pointer, so nothing rides beside the list
+   and it takes the whole width */
+@media (hover: hover) and (pointer: fine) and (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (hover: hover) and (pointer: fine), (hover: hover) and (pointer: fine) and (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows {
+    inline-size: 100% !important;
+  }
+}
+
+/* a monitor turned on its side: the rows use all of its height and their type grows with
+   them; capped as on a phone, they floated in the middle, far above their own total */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000) and (min-height: 1000px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) and (min-height: 1000px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
+    container-type: size;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows {
+    max-block-size: none !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-line {
+    row-gap: clamp(6px, 1.15cqh, 11px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
+    font-size: clamp(15px, 2.75cqh, 26px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-count {
+    font-size: clamp(11.5px, 1.9cqh, 17px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-track {
+    block-size: clamp(4px, .8cqh, 8px) !important;
+  }
+}
+
+/* a narrow phone: the way in takes two lines beside the total. The line under it belongs to
+   its words; drawn under the whole box, it ran on past them or carried a lone arrow */
+@media (max-width: 420px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-link {
+    padding-block-end: 0 !important;
+    border-block-end: 0 !important;
+    line-height: 1.75 !important;
+    text-decoration: underline 1px !important;
+    text-underline-offset: 5px !important;
+    text-wrap: balance;
+  }
+}
+
+/* a window much wider than it is tall: the words, the one total and the way into the
+   archive stand beside the chart, and the rows share the whole free height. This card is not
+   one of zz-wide.css (its foot joins its head here), so it writes the frame itself, with the
+   same shares and margins. The stage is sized from outside: eleven rows can never make the
+   words smaller. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio.paper-stack > #archiveChart#archiveChart.paper-sheet > .paper-scroll {
+    padding-inline: max(clamp(24px, 3.4vw, 56px), calc((100vw - 250vh) / 2)) !important;
+  }
+
+  /* seven ids: polish.css keeps every direct child of a paper to its reading width with six */
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-mid {
+    display: grid !important;
+    grid-template-columns: max(33%, calc(196px / var(--bq-paper-fit, 1))) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) !important;
+    column-gap: calc(clamp(20px, 3.6vw, 96px) / var(--bq-paper-fit, 1)) !important;
+    max-inline-size: none !important;
+    margin-inline: 0 !important;
+    padding: 0 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-head {
+    grid-area: 2 / 1 !important;
+    justify-self: start !important;
+    margin: 0 !important;
+    text-align: start !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle {
+    /* Safari sets this face narrower: at 9.5em the English title stood on one line there */
+    max-inline-size: 8.8em !important;
+    margin: 0 !important;
+    font-size: clamp(28px, 3.75vw, 54px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-foot {
+    grid-area: 3 / 1 !important;
+    justify-self: start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: calc(clamp(2px, .9vh, 12px) / var(--bq-paper-fit, 1)) !important;
+    margin: calc(clamp(8px, 3.2vh, 44px) / var(--bq-paper-fit, 1)) 0 0 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-total {
+    font-size: clamp(48px, 5.9vw, 96px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
+    grid-area: 1 / 2 / -1 / 3 !important;
+    container-type: size;
+    margin: 0 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-rows {
+    inline-size: 100% !important;
+    max-block-size: none !important;
+  }
+
+  /* the row's type is a share of the chart's height; the name's column holds the longest
+     name of the seven languages */
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-line {
+    grid-template-columns: 6.9em minmax(0, 1fr) auto !important;
+    column-gap: 1em !important;
+    min-block-size: 0 !important;
+    font-size: clamp(calc(12.5px / var(--bq-paper-fit, 1)), 4cqh, 36px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-name {
+    font-size: 1em !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-count {
+    font-size: max(calc(10.5px / var(--bq-paper-fit, 1)), .64em) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-track {
+    block-size: clamp(4px, 1.3cqh, 14px) !important;
+  }
+}
+
+/* a phone on its side: the way in stays on one line in its narrow column */
+@media (min-width: 440px) and (max-width: 760px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-link {
+    font-size: 11.1px !important;
+    letter-spacing: .06em !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-link {
+    letter-spacing: 0 !important;
+  }
+}
+
+/* a phone on its side inside a browser's own bars: under 310px the words were taller than the
+   sheet. The total and the way in share one line, and the sum above them, which the bars
+   already tell, stays away */
+@media (min-width: 440px) and (max-height: 309px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-sum {
+    display: none !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-foot {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-block-start: 4px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-link {
+    padding-block-end: 0 !important;
+    border-block-end: 0 !important;
+    line-height: 1.6 !important;
+    white-space: normal !important;
+    text-decoration: underline 1px !important;
+    text-underline-offset: 4px !important;
+    text-wrap: balance;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-line {
+    row-gap: 3px !important;
+  }
+}
+
+/* two columns: the longest six, then the rest. Each row is its name and count over its bar,
+   and the bar's own pale track is the only line it needs; the type follows the stage, by its
+   height and by the width of one column */
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols {
+  container-type: size;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-rows {
+  grid-auto-flow: column !important;
+  grid-template-rows: repeat(var(--sx-ai-half, 6), minmax(0, 1fr)) !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: clamp(16px, 5cqw, 48px) !important;
+  inline-size: 100% !important;
+  border: 0 !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-row {
+  border: 0 !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-line {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: auto auto !important;
+  align-content: center !important;
+  column-gap: 8px !important;
+  row-gap: clamp(5px, 2.1cqh, 11px) !important;
+  min-block-size: 0 !important;
+  font-size: clamp(calc(12.5px / var(--bq-paper-fit, 1)), min(6.4cqh, 5.2cqw), 24px) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-name {
+  grid-area: 1 / 1 !important;
+  font-size: 1em !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-count {
+  grid-area: 1 / 2 !important;
+  min-inline-size: 0 !important;
+  font-size: max(calc(10.5px / var(--bq-paper-fit, 1)), .7em) !important;
+}
+
+:root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols .sx-ai-track {
+  grid-area: 2 / 1 / 3 / 3 !important;
+  block-size: clamp(4px, 1.7cqh, 8px) !important;
+}
+
+/* a small box of a window (a page enlarged to 400 %): six rows need their height, or they were
+   printed over one another; one reads on down the card instead */
+@media (max-height: 340px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 340px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-mid {
+    flex: 0 0 auto !important;
+    block-size: auto !important;
+    min-block-size: min-content !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
+    flex: 0 0 auto !important;
+    block-size: calc(214px / var(--bq-paper-fit, 1)) !important;
+    min-block-size: 0 !important;
+  }
+}
+
+/* a short upright window, nearly square (the cover screen of a folding phone, a small window on
+   a desk): the line of totals repeats the foot's number, so its height goes to the rows, which
+   stood on their neighbours' bars */
+@media (max-width: 820px) and (min-height: 340.02px) and (max-height: 480px) and (max-aspect-ratio: 13333/10000) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-sum {
+    display: none !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage.is-cols {
+    min-block-size: calc(142px / var(--bq-paper-fit, 1)) !important;
+  }
+
+  /* the title keeps to one line, as large as the other cards' there; and what still does not
+     fit is measured, so the total never stands under the menu bar */
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle {
+    font-size: calc(min(26px, 5.9vw) / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart .film-archive-mid {
+    min-block-size: min-content !important;
+  }
+
+  /* (the rows take the height that is there; they never ask for one of their own) */
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart .sx-ai-stage {
+    container-type: size;
   }
 }

@@ -58,6 +58,12 @@
   font-weight: 400 !important;
 }
 
+/* Sorani and Arabic letters carry dots and marks above and below: at the Latin titles' line
+   height the marks of two lines ran into each other */
+:root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title {
+  line-height: 1.3 !important;
+}
+
 /* Sorani and Arabic have no italic: the accent keeps its letters upright and joined, and
    speaks in a quieter ink instead */
 :root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
@@ -78,13 +84,13 @@
   display: inline-flex !important;
   align-items: center !important;
   gap: .65em !important;
-  min-height: 40px !important;
-  padding: 0 18px !important;
+  min-height: max(40px, calc(38px / var(--bq-paper-fit, 1))) !important;
+  padding: 0 max(18px, calc(17px / var(--bq-paper-fit, 1))) !important;
   border: 0 !important;
   border-radius: 999px !important;
   background: var(--ink) !important;
   color: var(--bq-paper-sheet, #f3f3f3) !important;
-  font-size: 11px !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 600 !important;
   letter-spacing: .12em !important;
   text-transform: uppercase !important;
@@ -94,7 +100,7 @@
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-label {
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
-  font-size: 11px !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;  /* a card drawn small keeps its labels readable */
   font-weight: 500 !important;
   line-height: 1.5 !important;
   letter-spacing: .16em !important;
@@ -182,16 +188,24 @@ html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, 
   letter-spacing: 0 !important;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-eyebrow {
-    font-size: 11px !important;
+    zoom: 1 !important;  /* its floor is in its size here; polish.css's would count it twice */
+    font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   }
 
   :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-lede {
-    font-size: 13.5px !important;
+    zoom: 1 !important;  /* as above */
+    font-size: max(13.5px, calc(12.5px / var(--bq-paper-fit, 1))) !important;
   }
 
   :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-head {
     gap: 10px !important;
   }
+}
+
+/* Safari counts a card's zoom twice in container units; the built stylesheets multiply every
+   one of them by this (scripts/css-container-units.mjs, measured once in main.js). */
+:root[data-cq-twice] .paper-sheet {
+  --bq-cq: calc(1 / var(--bq-paper-fit, 1));
 }

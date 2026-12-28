@@ -175,6 +175,7 @@
     const pencil = board.querySelector('.sx-ai-pencil');
     const toast = desk.querySelector('.sx-ai-toast');
     const cue = stage.querySelector('.sx-ai-cue');
+    const words = stage.querySelector('.sx-ai-top');
     const stepHost = stage.querySelector('.sx-ai-step');
     const toolHost = win.querySelector('.sx-ai-tool');
     const tools = {};
@@ -375,10 +376,17 @@
       const c = boxIn(canvas);
       if (!(W > 0 && H > 0) || !b || !w || !c || !(b.w > 0 && c.w > 0 && c.h > 0)) return;
       const phone = Boolean(g && g.phone);
+      /* Beside the words (a window much wider than tall) the sheet fills its column, and the
+         drawing keeps its own square in the sheet's middle, as the ruling and the logo do.
+         Everywhere else the sheet is that square. */
+      const wide = Boolean(g && g.wide);
+      const side = wide ? Math.min(b.w, b.h) : b.w;
+      const tall = wide ? b.h : b.w;
       /* on the desk the sheet lies large (the card's own layout); in the window it is the
          artboard: centred on the pasteboard with air round it, and lifted (or made smaller)
-         only as far as it takes to keep the "Saved" note on the pasteboard under it */
-      let size = Math.max(40, Math.min(c.w * (phone ? 0.86 : 0.8), c.h * 0.86));
+         only as far as it takes to keep the "Saved" note on the pasteboard under it
+         (size is the artboard's height: its side, where the sheet is square) */
+      let size = Math.max(40, Math.min(c.w * (wide ? 0.9 * b.h / b.w : phone ? 0.86 : 0.8), c.h * 0.86));
       let cy = c.y + c.h / 2;
       const note = toast ? boxIn(toast) : null;
       if (note && note.h > 0) {
@@ -389,21 +397,40 @@
           cy = top + size / 2;
         }
       }
-      const s1 = size / b.w;
-      const u0 = 1000 / b.w;        // drawing units per px while the sheet lies on the desk
-      const u1 = 1000 / size;       // and once it is the artboard
+      const s1 = size / tall;
+      const inked = side * s1;      // the drawing's side on the artboard
+      const u0 = 1000 / side;       // drawing units per px while the sheet lies on the desk
+      const u1 = 1000 / inked;      // and once it is the artboard
       /* An anchor's half side, in px: 2.4 on a large artboard (every anchor, as the catalogue
          draws them), smaller with a smaller artboard (a short window, 1280 x 720), 1 on a
          phone, where the letters are half as big; there the squares would run into a chain. */
-      const half = phone ? 1 : clamp(size * 0.0052, 1.2, 2.4);
+      const half = phone ? 1 : clamp(inked * 0.0052, wide ? 1 : 1.2, 2.4);
+      /* a phone's artboard, held upright or on its side: the finer strokes */
+      const fine = phone || (wide && inked < 260);
       const crowded = half < 2.2;
+      const ox = wide ? (b.w - side) / 2 : 0;
+      const oy = wide ? (b.h - side) / 2 : 0;
+      /* The pencil leaves to the right, over the card's edge. Beside the words, right to left,
+         his name stands there: it goes only as far that way as it stays clear of the name, and
+         climbs for the rest of the same distance. */
+      const beside = wide && words && words.offsetLeft > desk.offsetLeft
+        ? words.offsetLeft - desk.offsetLeft : Infinity;
+      const end = ox + pointAt(contours[contours.length - 1].t, 1)[0] / 1000 * side;
+      const goX = clamp((beside - end) / side - 0.24, 0, 0.62);
       geo = {
         phone,
         /* the sheet's and the window's boxes in the desk (the window opens out of the sheet's
            current box, frame by frame) */
         b,
         w,
-        bw: b.w,
+        /* beside the words the sheet lies over the whole window */
+        covers: b.x <= w.x + 1 && b.y <= w.y + 1
+          && b.x + b.w >= w.x + w.w - 1 && b.y + b.h >= w.y + w.h - 1,
+        side,
+        ox,
+        oy,
+        goX,
+        goY: Math.sqrt(0.62 * 0.62 + 0.2 * 0.2 - goX * goX),
         s1,
         dx: (c.x + c.w / 2) - (b.x + b.w / 2),
         dy: cy - (b.y + b.h / 2),
@@ -426,13 +453,14 @@
         });
         ct.keep = keep;
       });
-      /* strokes keep their screen width: the sketch is sized for the sheet on the desk, the
-         paths for the artboard in the window */
-      gSketch.style.setProperty('stroke-width', (1.5 * u0).toFixed(3));
-      gVector.style.setProperty('stroke-width', ((phone ? 0.9 : 1.1) * u1).toFixed(3));
+      /* strokes keep their screen width: the sketch is sized for the sheet on the desk (a
+         little fuller on the wide window's larger one), the paths for the artboard in the
+         window */
+      gSketch.style.setProperty('stroke-width', ((wide ? clamp(side * 0.003, 1.5, 2.4) : 1.5) * u0).toFixed(3));
+      gVector.style.setProperty('stroke-width', ((fine ? 0.9 : 1.1) * u1).toFixed(3));
       const knob = phone ? 1.8 : clamp(half * 1.17, 1.8, 2.8);
-      gAnchors.style.setProperty('stroke-width', ((phone ? 0.5 : crowded ? 0.75 : 1) * u1).toFixed(3));
-      gHandles.style.setProperty('stroke-width', ((phone ? 0.6 : crowded ? 0.8 : 1) * u1).toFixed(3));
+      gAnchors.style.setProperty('stroke-width', ((fine ? 0.5 : crowded ? 0.75 : 1) * u1).toFixed(3));
+      gHandles.style.setProperty('stroke-width', ((fine ? 0.6 : crowded ? 0.8 : 1) * u1).toFixed(3));
       gBox.style.setProperty('stroke-width', u1.toFixed(3));
       handle.ka.setAttribute('r', (knob * u1).toFixed(2));
       handle.kb.setAttribute('r', (knob * u1).toFixed(2));
@@ -454,8 +482,8 @@
     }
 
     function apply(p) {
-      const bw = geo.bw;
-      const local = (pt) => [pt[0] / 1000 * bw, pt[1] / 1000 * bw];
+      const side = geo.side;
+      const local = (pt) => [geo.ox + pt[0] / 1000 * side, geo.oy + pt[1] / 1000 * side];
 
       /* 1 · the sketch; the pencil rides on the stroke being drawn */
       let tip = null;
@@ -468,13 +496,19 @@
       /* 2 · into Illustrator: the window opens out from under the sheet's own edges while the
          sheet moves and becomes its artboard. The clip is the sheet's box at this very frame,
          let out toward the window's edges, so the chrome grows round it on every side and
-         nothing shows beside it as a band; the window stays clear until the clip has begun. */
+         nothing shows beside it as a band; the window stays clear until the clip has begun.
+         A sheet that covers the whole window needs no clip: the program stands still under it
+         and is uncovered, so its menu is never cut by an edge that is still moving. */
       const t2 = ease(seg(p, INTO[0], INTO[1]));
       const scale = 1 + (geo.s1 - 1) * t2;
       put(board, 'transform', t2 <= 0 ? 'none'
         : 'translate(' + (geo.dx * t2).toFixed(1) + 'px,' + (geo.dy * t2).toFixed(1) + 'px) scale(' + scale.toFixed(4) + ')');
       if (t2 <= 0) {
         put(win, 'visibility', 'hidden');
+      } else if (geo.covers) {
+        put(win, 'visibility', 'visible');
+        put(win, 'opacity', '1');
+        put(win, 'clip-path', 'none');
       } else {
         const open = 1 - ease(seg(t2, 0, 0.82));
         put(win, 'visibility', 'visible');
@@ -506,16 +540,16 @@
       const gone = leave >= 0.999;
       put(pencil, 'opacity', gone ? '0' : (1 - ease(seg(leave, 0.55, 1))).toFixed(3));
       if (!gone) {
-        const px = at[0] + leave * bw * 0.62;
-        const py = at[1] - leave * bw * 0.2;
+        const px = at[0] + leave * side * geo.goX;
+        const py = at[1] - leave * side * geo.goY;
         const hand = p > SKETCH[0] && p < SKETCH[1] ? Math.sin(p * 260) * 2.2 : 0;
         /* on a phone the sheet is the card's width: the pencil stands up as its point nears the
            right edge (31 deg to about 7), so the eraser never leaves the stage */
-        const lean = geo.phone ? 31 - 24 * ease(seg(at[0] / bw, 0.5, 0.92)) : 31;
+        const lean = geo.phone ? 31 - 24 * ease(seg(at[0] / side, 0.5, 0.92)) : 31;
         /* its size is the sheet's (CSS); the point lands on the stroke; 1 / scale keeps its
            size on screen while the sheet becomes the artboard */
         put(pencil, 'transform', 'translate(calc(' + px.toFixed(1) + 'px - 50%), calc(' + py.toFixed(1) + 'px - 100%)) rotate('
-          + (lean + hand + leave * 14).toFixed(2) + 'deg) scale(' + (1 / scale).toFixed(4) + ')');
+          + (lean + hand + leave * 14 * geo.goX / 0.62).toFixed(2) + 'deg) scale(' + (1 / scale).toFixed(4) + ')');
       }
 
       /* 3 · the tile, then the Pen tool through every contour */
@@ -632,7 +666,9 @@
       }
       if (step !== lastStep) {
         lastStep = step;
-        if (stepLive) stepLive.text.data = step.n + ' — ' + ctx.t(step.key, step.en);
+        /* on a small phone on its side a long step takes two lines: the middle dot ends the
+           first, it never begins the second */
+        if (stepLive) stepLive.text.data = step.n + ' — ' + ctx.t(step.key, step.en).replace(' ·', '\u00a0·');
       }
     }
 

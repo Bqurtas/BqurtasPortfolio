@@ -49,6 +49,11 @@ export function articleContent(post, lang = 'en', dictionary = {}) {
 
 export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '', dictionary = {} } = {}) {
   const article = articleContent(post, lang, dictionary);
+  /* the lone Sorani «و» stays with the word before it, as the reader writes it (keepWaw, enhance.js) */
+  if (lang === 'ku') {
+    const keepWaw = value => value.replace(/ و (?=\S)/g, '\u00a0و ');
+    Object.assign(article, { title: keepWaw(article.title), subtitle: keepWaw(article.subtitle), paragraphs: article.paragraphs.map(keepWaw) });
+  }
   const setText = value => ({ element(el) { el.setInnerContent(value); } });
   rewriter.on('#reader', { element(el) {
     const classes = new Set((el.getAttribute('class') || '').split(/\s+/).filter(Boolean));

@@ -133,7 +133,7 @@ test('the opening never shows a finished still; its markup, its paper and its pl
   // the shutters wear the theme's own sheet: #f3f3f3 light, #161616 dark (never a new tint)
   assert.match(css, /:root\.film-splashing \.film-splash \{\s*--fs-bg: #f3f3f3;/);
   assert.match(css, /:root\.film-splashing\[data-theme="dark"\] \.film-splash \{ --fs-bg: #161616; \}/);
-  assert.match(css, /\.film-splash > b:nth-child\(1\) \{ inset-block: 0 auto; block-size: var\(--film-splash-cut, var\(--film-cut, 61\.8%\)\); \}/);
+  assert.match(css, /\.film-splash > b:nth-child\(1\) \{ inset-block: 0 auto; block-size: calc\(var\(--film-splash-cut, var\(--film-cut, 61\.8%\)\) \+ 1px\); \}/);
   // the home has no hero any more: the opening starts none and reads no cut from one
   assert.doesNotMatch(splashPart, /beginHero|F\.hero/);
 });

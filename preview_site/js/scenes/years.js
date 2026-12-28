@@ -281,10 +281,14 @@
       if (g) lastGeom = g;
       if (!pen) return;
       const fit = clamp(Number(g && g.fit) || 1, 0.25, 4);
-      /* the view spans the paper edge to edge: its own padding, in the stage's (zoomed) px */
+      /* the view spans the paper edge to edge: its own padding, in the stage's (zoomed) px.
+         Beside the words (a wide window) it runs out on its own side only, and fades toward
+         them: the ruler reads left to right in every language, so the words' side is the left
+         one, or the right one in Sorani and Arabic */
+      const words = g && g.wide && !g.phone ? (g.rtl ? 1 : -1) : 0;
       const pcs = getComputedStyle(paper);
-      const bl = (parseFloat(pcs.paddingLeft) || 0) / fit;
-      const br = (parseFloat(pcs.paddingRight) || 0) / fit;
+      const bl = words < 0 ? 0 : (parseFloat(pcs.paddingLeft) || 0) / fit;
+      const br = words > 0 ? 0 : (parseFloat(pcs.paddingRight) || 0) / fit;
       view.style.setProperty('--sx-yr-bl', bl.toFixed(2) + 'px');
       view.style.setProperty('--sx-yr-br', br.toFixed(2) + 'px');
       const W = view.clientWidth;
@@ -299,13 +303,26 @@
       const scale = clamp((Number(window.devicePixelRatio) || Number(g && g.dpr) || 1) * fit, 1, 3);
       const rgb = channels(getComputedStyle(stage).color);
       const tint = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',';
-      const step = Math.max(W * 0.22, yearW * 0.62 + 24);
+      /* the needle stands over the middle of the deck */
+      const cx = W / 2 + (bl - br) / 2;
+      /* beside the words, where the ruler is shorter, and on the narrowest phones the next year
+         stands closer to the large one: at every stop it is whole, clear of the paper's edge */
+      const free = (words > 0 ? cx : W - cx) - yearW * 0.742;
+      const step = Math.max(W * 0.22, yearW * 0.62 + clamp(words ? free * 0.4 : free - 8, 10, 24));
       const barH = Math.max(2, Math.round(3 * k));
       const barY = H - LABEL - 4 - barH;
+      const veil = words ? clamp(W * 0.09, 24, 120) : 0;
+      const inset = Math.max(6, Math.min(bl || br, br || bl, W * 0.08));
       geo = {
         W,
         H,
         k,
+        cx,
+        words,
+        veil,
+        /* the room a year keeps to the paper's edge at a stop: over it, it comes and goes */
+        rim: clamp(free + yearW * 0.62 - step, 8, 56),
+        yearW,
         scale,
         step,
         barY,
@@ -313,13 +330,15 @@
         needleH: Math.max(12, barY - 4),
         tickMax: Math.max(10, barY - 4 - BASE),
         /* outside the practice the ruler fades out by the card's edge */
-        fade: Math.max(1.5, (W / 2) / step + 0.25),
-        inset: Math.max(6, Math.min(bl, br, W * 0.08)),
+        fade: Math.max(1.5, Math.max(cx, W - cx) / step + 0.25),
+        insetL: words < 0 ? veil * 0.7 : inset,
+        insetR: words > 0 ? veil * 0.7 : inset,
         ink: (a) => tint + (a >= 1 ? '1' : a <= 0 ? '0' : a.toFixed(3)) + ')'
       };
       /* a riding name fades over the room between the card's margin and the edge (at most
          24px), so it is whole at the margin and gone before the edge could cut it */
-      geo.edgeFade = clamp(geo.inset - EDGE, 6, FADE_PX);
+      geo.fadeL = clamp(geo.insetL - EDGE, 6, FADE_PX);
+      geo.fadeR = clamp(geo.insetR - EDGE, 6, FADE_PX);
       const cw = Math.max(1, Math.round(W * scale));
       const ch = Math.max(1, Math.round(H * scale));
       if (canvas.width !== cw) canvas.width = cw;
@@ -335,8 +354,7 @@
        the first half of their tail and only then fade, so the instrument reads across the
        whole card in every frame, also at 2014 and at 2026. Ticks are whole device pixels. */
     function draw(pos) {
-      const { W, H, k, scale, step, barY, barH, needleH, tickMax, fade, ink } = geo;
-      const cx = W / 2;
+      const { W, H, k, cx, words, veil, scale, step, barY, barH, needleH, tickMax, fade, ink } = geo;
       const X = (t) => cx + (t - pos) * step;
       const px = Math.max(1, Math.round(scale)) / scale;
       const line = (x) => Math.round(x * scale - px * scale / 2) / scale;
@@ -371,7 +389,7 @@
       }
       const end = Math.round(NOW * 12);
       const m0 = Math.floor((pos - cx / step) * 12) - 1;
-      const m1 = Math.ceil((pos + cx / step) * 12) + 1;
+      const m1 = Math.ceil((pos + (W - cx) / step) * 12) + 1;
       for (let m = m0; m <= m1; m += 1) {
         const t = m / 12;
         const x = X(t);
@@ -417,14 +435,25 @@
         pen.fill();
       });
       pen.fillRect(Math.round(cx * scale) / scale - 1, 0, 2, Math.min(H, needleH));
+      /* beside the words the whole ruler fades out before it reaches them */
+      if (veil) {
+        const from = words < 0 ? 0 : W;
+        const g = pen.createLinearGradient(from, 0, from - words * veil, 0);
+        g.addColorStop(0, 'rgba(0,0,0,1)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        pen.globalCompositeOperation = 'destination-out';
+        pen.fillStyle = g;
+        pen.fillRect(words < 0 ? 0 : W - veil, 0, veil, H);
+        pen.globalCompositeOperation = 'source-over';
+      }
     }
 
     /* how much of a riding name may show at x (its left edge) with width w: whole while it
        holds at the card's margin, gone before the card's edge could cut it */
     function edgeRoom(x, w) {
-      const { W, inset, edgeFade } = geo;
-      const left = Math.min((x - EDGE) / edgeFade, 1 - (inset - x) / FADE_PX);
-      const right = (W - EDGE - (x + w)) / edgeFade;
+      const { W, insetL, fadeL, fadeR } = geo;
+      const left = Math.min((x - EDGE) / fadeL, 1 - (insetL - x) / FADE_PX);
+      const right = (W - EDGE - (x + w)) / fadeR;
       return clamp(Math.min(left, right), 0, 1);
     }
 
@@ -432,8 +461,7 @@
 
     /* Years grow as they near the needle, like a lens over the ruler (T). */
     function place(pos) {
-      const { W, step, inset } = geo;
-      const cx = W / 2;
+      const { W, cx, words, veil, rim, yearW, step, insetL } = geo;
       years.forEach(({ el, i }) => {
         const d = i - pos;
         const x = cx + d * step;
@@ -442,9 +470,15 @@
           return;
         }
         const g = Math.exp(-Math.pow(d / 0.42, 2));
+        const s = 0.24 + 0.76 * g;
+        /* beside the words: a year is gone before the view's edge could cut it, on its way to
+           the words as on its way out of the paper */
+        const half = yearW * s / 2;
+        const near = words < 0 ? x : W - x;
+        const room = veil ? clamp(Math.min((near - half) / veil, (W - near - half) / rim), 0, 1) : 1;
         put(el, 'visibility', 'visible');
-        put(el, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) translateX(-50%) scale(' + (0.24 + 0.76 * g).toFixed(4) + ')');
-        put(el, 'opacity', (0.48 + 0.52 * Math.sqrt(g)).toFixed(3));
+        put(el, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) translateX(-50%) scale(' + s.toFixed(4) + ')');
+        put(el, 'opacity', ((0.48 + 0.52 * Math.sqrt(g)) * room).toFixed(3));
       });
       /* each role's name rides along its bar (T) and stays readable while the bar's start is
          off the ruler, held at the card's own margin, in line with the title. Once the bar's
@@ -456,7 +490,7 @@
         const ra = cx + (r.a - pos) * step;
         const rb = cx + (r.b - pos) * step;
         flag(r.el, 'is-on', pos >= Math.floor(r.a) - 0.02 && pos < r.b - 0.02);
-        let tx = Math.max(ra, inset);
+        let tx = Math.max(ra, insetL);
         if (tx + r.w > rb) tx = Math.max(ra, rb - r.w);
         const o = edgeRoom(tx, r.w);
         r.o = o;

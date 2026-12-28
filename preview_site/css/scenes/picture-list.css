@@ -2,9 +2,10 @@
    Head on top; the stage is the list of disciplines in big type (number, name with its
    italic accent, its quiet Sorani name, count), a quiet foot (the archive's total, the way
    into the Design Room, both at the inline start: the end corner is the back-to-top
-   ring's) and the floating picture. The renderer writes two custom properties (--sx-pl-on per row, --sx-pl-dim on
-   the list) from which this sheet draws the row's light, the drums' strips, the
-   picture's spring and fades, and the type's fitted size; nothing here animates.
+   ring's) and the floating picture. The renderer writes two custom properties (--sx-pl-on on
+   the parts a row's light draws with, --sx-pl-dim on each row) from which this sheet draws
+   the row's light, the drums' strips, the picture's spring and fades, and the type's fitted
+   size; nothing here animates.
    Resting state (no renderer, and p >= .88): every row in full ink, no picture. */
 
 /* ---- head: the title keeps one line on a desktop card ------------------------------------- */
@@ -81,8 +82,7 @@
 }
 
 /* the rule that draws under the lit row */
-:root[data-scenes] #design#design#design#design #index .sx-pl-row::after {
-  content: "" !important;
+:root[data-scenes] #design#design#design#design #index .sx-pl-line {
   position: absolute !important;
   inset-inline: 0 !important;
   bottom: -1px !important;
@@ -93,7 +93,7 @@
   pointer-events: none !important;
 }
 
-:root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-row::after {
+:root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-line {
   transform-origin: 100% 50% !important;
 }
 
@@ -153,7 +153,7 @@
   unicode-bidi: isolate !important;
   white-space: nowrap !important;
   font-family: 'Noto Kufi Arabic', sans-serif !important;
-  font-size: clamp(12px, 1vw, 14.5px) !important;
+  font-size: max(clamp(12px, 1vw, 14.5px), calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-style: normal !important;
   font-weight: 400 !important;
   line-height: 1.6 !important;
@@ -190,7 +190,7 @@
 :root[data-scenes] #design#design#design#design #index .sx-pl-count {
   justify-self: end !important;
   display: inline-flex !important;
-  height: 1em !important;
+  height: max(1em, calc(.87em / var(--bq-paper-fit, 1))) !important;  /* polish.css keeps the drums at .95 of their size in a card drawn small: their window follows down to the figures' feet, or it cuts them; a full .95 would let the next figure's head in */
   overflow: hidden !important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
@@ -365,7 +365,7 @@
 }
 
 /* ---- phones ------------------------------------------------------------------------------- */
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #design#design#design#design #index .sx-pl-stage {
     gap: 12px !important;
   }
@@ -373,7 +373,9 @@
   :root[data-scenes] #design#design#design#design #index .sx-pl-list {
     --sx-pl-fs: clamp(26px, 9.4vw, 42px);
     min-height: 300px !important;
-    max-height: calc(var(--sx-pl-n) * 84px) !important;
+    /* a phone's row is 84px at most; on an upright tablet or a turned monitor it grows with
+       the window, so the list goes on filling the card instead of floating in it */
+    max-height: calc(var(--sx-pl-n) * max(84px, calc(19vw / var(--bq-paper-fit, 1)))) !important;
   }
 
   :root[data-scenes] #design#design#design#design #index .sx-pl-row {
@@ -401,12 +403,134 @@
   }
 }
 
+/* a low, nearly square window (the cover screen of a folding phone): rows and names close up
+   before the whole card is drawn at half size */
+@media (max-height: 480px) and (min-aspect-ratio: 5/6) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 480px) and (min-aspect-ratio: 5/6) {
+  :root[data-scenes] #design#design#design#design #index .sx-pl-list {
+    --sx-pl-fs: 24px;
+    min-height: calc(var(--sx-pl-n) * 34px) !important;
+  }
+}
+
+/* in a window lower than any phone on its side the card is drawn so small that its label,
+   which makes up for it, would outgrow the title */
+@media (min-width: 440px) and (max-height: 300px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design#design #index .sx-eyebrow {
+    font-size: 13px !important;
+  }
+}
+
+/* ---- a window much wider than it is tall: a phone on its side, a low browser window, an
+   ultra-wide monitor. The list takes the whole free height and its seven rows share it; the
+   words and the foot (the archive's total, the button) stand beside it as one group, in the
+   middle of the height. The stage lies over the whole card and the list keeps clear of the
+   words, so the foot can stand under the title without leaving its stage. ----------------- */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #design#design#design#design #index {
+    --sx-wide-head: max(33%, calc(178px / var(--bq-paper-fit, 1)));
+    --sx-wide-align: start;
+    /* the title's size, and the line it stands on: from it the group is centred */
+    --sx-pl-ts: max(calc(21px / var(--bq-paper-fit, 1)), min(3.75vw, 54px));
+    --sx-pl-line: calc(50% + var(--sx-pl-ts) * 1.06 - 24px);
+  }
+
+  /* one cell for both, never lower than the rows need: in a window lower than any phone the
+     deck then draws the card smaller instead of letting it run under the menu bar */
+  :root[data-scenes] #design#design#design#design #index > .paper-scroll {
+    display: grid !important;
+    grid-template: minmax(min-content, 1fr) / minmax(0, 1fr) !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-head {
+    grid-area: 1 / 1 !important;
+    justify-content: flex-end !important;
+    height: var(--sx-pl-line) !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-head .sx-title {
+    font-size: var(--sx-pl-ts) !important;
+  }
+
+  /* two lines in every language: the accent opens the second */
+  :root[data-scenes] #design#design#design#design #index .sx-pl-head .sx-title em::before {
+    content: "\A";
+    white-space: pre;
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-stage {
+    grid-area: 1 / 1 !important;
+    padding-inline-start: calc(var(--sx-wide-head) + clamp(20px, 3.6vw, 96px) / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-list {
+    --sx-pl-fs: clamp(16px, calc(6.3vh / var(--bq-paper-fit, 1)), 80px);
+    min-height: calc(var(--sx-pl-n) * 30px) !important;
+    max-height: none !important;
+  }
+
+  /* the counts end with the rules, also where no Sorani name stands before them */
+  :root[data-scenes] #design#design#design#design #index .sx-pl-count {
+    grid-column: 4 !important;
+  }
+
+  /* the work's name under its picture stays readable in a card drawn small */
+  :root[data-scenes] #design#design#design#design #index .sx-pl-cap {
+    font-size: 11px !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-foot {
+    position: absolute !important;
+    top: calc(var(--sx-pl-line) + clamp(14px, 1.6vw, 28px)) !important;
+    inset-inline-start: 0 !important;
+    width: var(--sx-wide-head) !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  /* the longest of the seven languages' buttons stays inside the words' column */
+  :root[data-scenes] #design#design#design#design #index .sx-pl-cta {
+    padding-inline: calc(clamp(13px, 2.2vw, 18px) * max(1, .95 / var(--bq-paper-fit, 1))) !important;
+  }
+}
+
+/* lower than any phone on its side: the group stands without its label, whole and in the middle */
+@media (min-width: 440px) and (min-aspect-ratio: 4/3) and (max-height: 255px) {
+  :root[data-scenes] #design#design#design#design #index {
+    --sx-pl-line: calc(50% - 20px);
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-head .sx-eyebrow {
+    display: none !important;
+  }
+
+  :root[data-scenes] #design#design#design#design #index .sx-pl-foot {
+    gap: 8px !important;
+  }
+}
+
+/* a phone on its side: its list is as narrow as the upright one, so the Sorani column gives
+   its room to the picture here too */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design#design #index .sx-pl-ku {
+    display: none !important;
+  }
+
+  /* the longest total and button of the languages end inside the words' column */
+  :root[data-scenes]:not([dir="rtl"]) #design#design#design#design #index .sx-pl-sum {
+    letter-spacing: .05em !important;
+  }
+
+  :root[data-scenes]:not([dir="rtl"]) #design#design#design#design #index .sx-pl-cta {
+    gap: .55em !important;
+    padding-inline: max(12px, calc(11.4px / var(--bq-paper-fit, 1))) !important;
+    letter-spacing: .045em !important;
+  }
+}
+
 /* The lit row and the dimmed list are drawn from two values the renderer writes every frame
    of the walk. As inherited values they restyled every element of the rows, the counters'
-   drums included (557 elements, a stutter on phones); not inherited, only the parts that
-   draw with them take them over. Browsers without @property keep the inherited behaviour. */
+   drums included (557 elements, a stutter on phones); not inherited, they reach only the
+   parts the renderer hands them to. Browsers without @property keep the inherited behaviour. */
 @property --sx-pl-on { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --sx-pl-dim { syntax: '<number>'; inherits: false; initial-value: 0; }
-:root[data-scenes] #design#design#design#design #index .sx-pl-item { --sx-pl-dim: inherit; }
-:root[data-scenes] #design#design#design#design #index :is(.sx-pl-row, .sx-pl-name, .sx-pl-arrow, .sx-pl-txt, .sx-pl-ku, .sx-pl-count),
-:root[data-scenes] #design#design#design#design #index .sx-pl-row::after { --sx-pl-on: inherit; }

@@ -17,6 +17,8 @@ import { buildI18nRuntime } from './build-i18n-runtime.mjs';
 import { dateSitemap } from './route-dates.mjs';
 import { pruneDeadCss, siteNames } from './css-prune.mjs';
 import { bucketSelectors } from './css-selector-buckets.mjs';
+import { correctContainerUnits } from './css-container-units.mjs';
+import { closeBreakpoints } from './css-breakpoints.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const siteRoot = path.join(projectRoot, 'preview_site');
@@ -223,13 +225,16 @@ async function compileJavaScript() {
    out (scripts/css-prune.mjs; the names are read once per build, from the git
    checkout that holds `root`, after the scripts above have been generated).
    Then the rules Chrome could not file under an id, class, attribute or tag
-   are split so that it can (scripts/css-selector-buckets.mjs). Each pass keeps
-   the cascade exactly; the hand-written stylesheets, with their comments, are
-   never changed. */
+   are split so that it can (scripts/css-selector-buckets.mjs). Last, lengths in
+   container units are written so that Safari counts a card's zoom once
+   (scripts/css-container-units.mjs), and the two sides of each breakpoint are
+   closed up for windows of a fraction of a pixel (scripts/css-breakpoints.mjs).
+   Each pass keeps the cascade exactly; the hand-written stylesheets, with their
+   comments, are never changed. */
 const stylesheetNames = new Map();
 export function finishStylesheet(css, root = siteRoot) {
   if (!stylesheetNames.has(root)) stylesheetNames.set(root, siteNames(root));
-  return bucketSelectors(pruneDeadCss(css, { names: stylesheetNames.get(root) }));
+  return closeBreakpoints(correctContainerUnits(bucketSelectors(pruneDeadCss(css, { names: stylesheetNames.get(root) }))));
 }
 
 async function compileStylesheets() {

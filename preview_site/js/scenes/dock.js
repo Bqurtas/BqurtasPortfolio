@@ -24,7 +24,7 @@
   const panel = menu && menu.querySelector('.mm-left');
   if (!rail && !panel) return;
 
-  const gate = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)');
+  const gate = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024.02px)');
   const allowed = (event) => gate.matches && (!event || !event.pointerType || event.pointerType === 'mouse' || event.pointerType === 'pen');
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const focusVisible = (el) => {
@@ -189,6 +189,9 @@
     const spotFor = (link) => () => {
       if (!link.isConnected || !open()) return null;
       const box = panel.getBoundingClientRect();
+      /* a large screen draws the panel larger: divided by that, distances are its own pixels */
+      const k = panel.offsetWidth ? box.width / panel.offsetWidth : 1;
+      if (!(k > 0)) return null;
       const r = link.getBoundingClientRect();
       if (!r.height) return null;
       const text = link.querySelector('.mm-link-text') || link;
@@ -197,12 +200,13 @@
       let line = parseFloat(style.lineHeight);
       if (!(line > 0)) line = (parseFloat(style.fontSize) || 16) * 1.2;
       const rtl = doc.documentElement.dir === 'rtl';
-      const x = clamp(rtl ? r.right + GAP : r.left - GAP, box.left + 6, box.right - 6);
+      line *= k;
+      const x = clamp(rtl ? r.right + GAP * k : r.left - GAP * k, box.left + 6 * k, box.right - 6 * k);
       /* the middle of the name's first line */
       const y = t.top + Math.min(line, t.height || line) / 2;
       return {
-        x: x - box.left - panel.clientLeft + panel.scrollLeft,
-        y: y - box.top - panel.clientTop + panel.scrollTop
+        x: (x - box.left) / k - panel.clientLeft + panel.scrollLeft,
+        y: (y - box.top) / k - panel.clientTop + panel.scrollTop
       };
     };
     const aimAt = (link) => {

@@ -17,6 +17,8 @@
    picture turned round (each row's last cover where the other row's first one stood), so the
    hold rests half a cover apart too. Where a card's width cannot give exact bricks and clean
    edges together, the two give way evenly (the stagger scores full from 45% of a pitch).
+   In a low, wide window the words stand beside the shelves: the field then begins where the
+   stage does (its CSS lets the covers dissolve there) and only its end reaches the paper's edge.
 
    The covers are the card's own links (a.sx-rows-cover[data-work="coll/index"], crawlable
    without JavaScript). Once the catalogue is in, each becomes the catalogue's own link: a
@@ -44,6 +46,7 @@
   const CUT = 0.35;             /* the cut before the scene measures (css --sx-rows-cut), and the one shelve() leans to */
   const DRIFT = 0.6;            /* of that cut: how far a row moves while the card arrives, and leaves */
   const PICTURE = 320 / 271.5;  /* a picture's width over its cover's (css: the crop window 20..291.5) */
+  const THUMB_ENOUGH = 400;     /* a picture this wide on the screen, in its real pixels, still reads from its 320 px thumbnail */
   /* shelve(): an edge cover keeps at least this much hidden and this much in view (of its
      width), and the rows stand at least JOG of a pitch apart before the edges give way */
   const HIDE = 0.1;
@@ -128,16 +131,36 @@
       else el.style[prop] = '';
     }
 
-    /* link -> { img, work }: the picture gets its sharper original once its width is known */
+    /* link -> { img, work }. On a large monitor or a dense screen a cover is drawn larger than
+       its thumbnail (crisp, set in layout()): its original is fetched when the cover comes into
+       view, and takes the thumbnail's place once it is decoded, so nothing blinks. */
     const pictures = new WeakMap();
-    function sharpen(el, cssWidth) {
-      const pic = pictures.get(el);
-      if (!pic || !works || typeof works.full !== 'function' || typeof works.thumb !== 'function') return;
+    let crisp = false;
+    function sharpen(c) {
+      const pic = pictures.get(c.el);
+      if (!pic || !works || typeof works.full !== 'function') return;
+      c.sharp = true;
       const { img, work } = pic;
-      if (work.type !== 'image' || !(work.w > 320) || !(cssWidth > 0)) return;
-      const sizes = Math.ceil(cssWidth) + 'px';
-      if (img.getAttribute('sizes') !== sizes) img.setAttribute('sizes', sizes);
-      if (!img.getAttribute('srcset')) img.setAttribute('srcset', works.thumb(work) + ' 320w, ' + works.full(work) + ' ' + work.w + 'w');
+      const url = work.type === 'image' && work.w > 320 ? works.full(work) : '';
+      if (!url) return;
+      const original = new Image();
+      const swap = () => {
+        if (!(original.naturalWidth > img.naturalWidth)) return;
+        img.decoding = 'sync';
+        img.src = url;
+      };
+      original.src = url;
+      if (typeof original.decode === 'function') original.decode().then(swap, () => {});
+      else original.addEventListener('load', swap, { once: true });
+    }
+    /* the covers of a row that stand in the field now, and one more on either side */
+    function look(row) {
+      const from = origin(row) + row.shift;
+      row.covers.forEach((c) => {
+        if (c.sharp || !(c.w > 0)) return;
+        const at = from + c.s;
+        if (at > -c.w && at < FW + c.w) sharpen(c);
+      });
     }
     function collect() {
       rows.forEach((row) => {
@@ -188,7 +211,7 @@
         });
         row.covers = row.covers.filter((c) => row.track.contains(c.el));
       });
-      rows.forEach((row) => row.covers.forEach((c) => sharpen(c.el, c.w * PICTURE)));
+      rows.forEach((row) => { row.key = ''; });   /* the next frame looks at the covers again */
       wake();
     }
 
@@ -205,25 +228,28 @@
     }
 
     /* ---- geometry (the field's own px; inline = from the field's inline-start edge) ---- */
-    let FW = 0, rtl = false, run = 0, cardH = 0;
+    let FW = 0, rtl = false, wide = false, fit = 1, run = 0, cardH = 0;
     let half = 0;                   /* half a row's height: how far the lean moves a corner, per unit of tan */
     let driftIn = 0, driftOut = 0;  /* px a row moves while the card arrives / while it is covered */
     /* The rows run to the paper's own edges: the field reaches out of the stage by the
        paper's side padding, measured as a share of the stage's width (so the paper's fit
-       zoom never enters into it). */
+       zoom never enters into it). Beside the words (wide) it stays at the stage's start, and
+       on a 32:9 monitor the margin at its end is a third of the stage and more. */
     function bleed() {
       const pr = paper.getBoundingClientRect();
       const sr = stage.getBoundingClientRect();
       if (!(sr.width > 0 && pr.width > 0)) return;
       const k = 100 / sr.width;
-      put(stage, '--sx-rows-l', clamp((sr.left - pr.left) * k, 0, 40).toFixed(3) + '%');
-      put(stage, '--sx-rows-r', clamp((pr.right - sr.right) * k, 0, 40).toFixed(3) + '%');
+      const most = wide ? 400 : 40;
+      const l = wide && !rtl ? 0 : clamp((sr.left - pr.left) * k, 0, most);
+      const r = wide && rtl ? 0 : clamp((pr.right - sr.right) * k, 0, most);
+      put(stage, '--sx-rows-l', l.toFixed(3) + '%');
+      put(stage, '--sx-rows-r', r.toFixed(3) + '%');
     }
     function layout() {
       const fw = field.clientWidth;
       if (!fw) { FW = 0; return; }
       FW = fw;
-      rtl = !!(ctx && typeof ctx.rtl === 'function' ? ctx.rtl() : document.documentElement.dir === 'rtl');
       let w = 0, P = 0;
       half = 0;
       rows.forEach((row) => {
@@ -244,12 +270,12 @@
           P = (lefts[lefts.length - 1] - lefts[0]) / (lefts.length - 1);
         }
         if (!half) half = row.track.offsetHeight / 2;
-        row.covers.forEach((c) => sharpen(c.el, c.w * PICTURE));
         row.key = '';
         row.nudge = 0;
         row.nudgeTo = 0;
       });
       if (!(P > w)) P = w * 1.12;
+      crisp = w * PICTURE * fit * (window.devicePixelRatio || 1) > THUMB_ENOUGH;
       /* the rest: a for the first row, b for the second; one travel for both, the one that
          turns the p = 0 picture round (the first row's last cover stops b past the end edge,
          the second row's a past the start edge) */
@@ -274,6 +300,9 @@
     }
     function measure(geom) {
       if (geom && geom.cardH) cardH = geom.cardH;
+      fit = geom && geom.fit > 0 ? geom.fit : 1;
+      wide = !!(geom && geom.wide);
+      rtl = !!(ctx && typeof ctx.rtl === 'function' ? ctx.rtl() : document.documentElement.dir === 'rtl');
       bleed();
       layout();
       wake();
@@ -348,6 +377,7 @@
         if (key === row.key) return;
         row.key = key;
         put(row.track, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) skewX(' + tilt.toFixed(2) + 'deg)');
+        if (crisp && warmed) look(row);
       });
       return moving && shown;
     }

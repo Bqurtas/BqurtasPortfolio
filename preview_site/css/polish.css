@@ -4767,7 +4767,10 @@ html body > .bq-deck-foot { display: none !important; }
   }
 }
 
-@media (max-width: 1024px) {
+/* Only the phone's own sheet is paper. From 821px the page steps aside in front
+   of the computer's curtain: painted light up to 1024px, that curtain stood
+   half white, half black. */
+@media (max-width: 820px) {
   html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu {
     --menu-ink: var(--bq-paper-sheet, #f3f3f3);
     --menu-paper: #0f0f0f;
@@ -6368,6 +6371,9 @@ html body #design#design#design .latest-blog .journal-front {
   --bq-out: inherit;
   --bq-fade: inherit;
   --bq-veil: inherit;
+  /* draws nothing. Safari takes a registered value over once and never again, so no covered paper
+     was toned down on an iPhone or a Mac; a part with a container length it does look at again. */
+  shape-margin: 0cqw;
 }
 
 html body {
@@ -7024,13 +7030,12 @@ html body :is(#bio, #blog, #contact, #behance).paper-stack > .paper-sheet[data-p
 }
 /* Chapter 01's numeral sits inside a floored label and already follows the fit. */
 html body #bio#bio#bio .section-num .bio-chapter-index { font-size: clamp(10px, calc(10px / var(--bq-paper-fit, 1)), calc(10px / .95)) !important; }
-/* The scene cards (round 2) share the same floors: their eyebrows, buttons, counters and
-   step labels stop at 95% of their size, their short copy at 80%, while pictures and
-   spacing keep giving way on a short window. One selector per class keeps every rule in
+/* The scene cards (round 2) share the same floors: their eyebrows, counters and step
+   labels stop at 95% of their size, their short copy at 80%, while pictures and spacing
+   keep giving way on a short window. Buttons and mono labels carry the same floor in their
+   own size (scenes/_base.css); counted here as well, they outgrew the title on a low window. One selector per class keeps every rule in
    its class bucket. The years card stays out: its labels move inside a clipped view. */
 html body :is(#design, #portfolio).paper-stack > .paper-sheet[data-paper-fit][data-scene] .sx-eyebrow,
-html body :is(#design, #portfolio).paper-stack > .paper-sheet[data-paper-fit][data-scene] .sx-cta,
-html body :is(#design, #portfolio).paper-stack > .paper-sheet[data-paper-fit][data-scene] .sx-label,
 html body :is(#design, #portfolio).paper-stack > .paper-sheet[data-paper-fit][data-scene] .sx-ai-step,
 html body :is(#design, #portfolio).paper-stack > .paper-sheet[data-paper-fit][data-scene] .sx-pl-no,
 html body :is(#design, #portfolio).paper-stack > .paper-sheet[data-paper-fit][data-scene] .sx-pl-sum,
@@ -8554,5 +8559,531 @@ html body #bio#bio#bio#bio#bio#bio > .bio-kit-sheet .tools-typing { font-size: c
       --bq-stack-sheet-h: calc(var(--bq-frame-height, 900px) - (var(--bq-deck-gutter, 10px) * 2)) !important;
     }
     html body > :is(.bq-deck-edge, .bq-deck-foot) { display: none !important; }
+  }
+}
+
+/* ============================================================================
+   ELASTIC — what floats over the papers, and the footer (owner, 2026-12-28:
+   "the website completely elastic, fitting itself to every size, every screen
+   and every measurement"). The papers already fit their frame; the bar's lists,
+   the chat, the Latest panel, the menu, the article reader, the picture viewer
+   and the footer now do the same.
+   --bq-dock-grow and --bq-grow come from main.js (viewportContentScale): both
+   are 1 on a phone and on an ordinary computer window, where nothing below
+   changes a size, and rise with a large screen. A zoomed box multiplies its own
+   lengths, its distance from the screen's edge included, so a distance measured
+   from the menu bar is divided by the same number.
+   ========================================================================== */
+
+/* ---- the bar's companions ------------------------------------------------ */
+html body #chat#chat#chat,
+html body #latestPanel#latestPanel#latestPanel {
+  zoom: var(--bq-dock-grow, 1);
+  bottom: calc((var(--bq-dock-top, 92px) + 12px) / var(--bq-dock-grow, 1)) !important;
+  max-width: calc((100vw - 24px) / var(--bq-dock-grow, 1)) !important;
+  height: min(440px, calc(58vh / var(--bq-dock-grow, 1))) !important;
+  max-height: min(440px, calc(58vh / var(--bq-dock-grow, 1))) !important;
+}
+html body #toTop#toTop {
+  zoom: var(--bq-dock-grow, 1);
+  bottom: calc((var(--bq-dock-top, 92px) + 14px) / var(--bq-dock-grow, 1)) !important;
+}
+html body:has(> #cookieCard.is-shown):not(.menu-open):not(.menu-closing) #toTop#toTop.is-shown {
+  bottom: calc(min(calc(var(--bq-dock-top, 92px) + var(--bq-cookie-height, 210px) + 36px), calc(100svh - 74px)) / var(--bq-dock-grow, 1)) !important;
+}
+@media (min-width: 821px) and (min-height: 451px) {
+  html body #cookieCard#cookieCard#cookieCard.cookie-card {
+    zoom: var(--bq-dock-grow, 1);
+    bottom: calc((var(--bq-dock-top, 6px) + 16px) / var(--bq-dock-grow, 1)) !important;
+    max-height: calc((100svh - var(--bq-dock-top, 70px) - 32px) / var(--bq-dock-grow, 1)) !important;
+  }
+}
+/* The lists open inside the bar's own glass, so their frost cannot see the page
+   behind them: it stayed as sharp as it was and ran through the names. They
+   keep the sheen, over a tint that covers. */
+html body :is(#langFlyout#langFlyout#langFlyout#langFlyout#langFlyout, #socialFlyout#socialFlyout#socialFlyout#socialFlyout#socialFlyout, #langPop#langPop#langPop#langPop#langPop, #socialPop#socialPop#socialPop#socialPop#socialPop) {
+  background-color: color-mix(in srgb, #f4f3ef 97%, transparent) !important;
+}
+html[data-theme="dark"] body :is(#langFlyout#langFlyout#langFlyout#langFlyout#langFlyout, #socialFlyout#socialFlyout#socialFlyout#socialFlyout#socialFlyout, #langPop#langPop#langPop#langPop#langPop, #socialPop#socialPop#socialPop#socialPop#socialPop) {
+  background-color: color-mix(in srgb, #141414 97%, transparent) !important;
+}
+/* The chat, the Latest panel and the privacy note hold sentences to read. In the
+   dark theme the white sheet of the first paper shone through their glass and
+   took the light words with it: the same covering tint there. */
+html[data-theme="dark"] body :is(#chat#chat#chat#chat#chat, #latestPanel#latestPanel#latestPanel#latestPanel#latestPanel, #cookieCard#cookieCard#cookieCard#cookieCard#cookieCard) {
+  background-color: color-mix(in srgb, #141414 96%, transparent) !important;
+}
+/* In the lowest windows the note's two buttons stay in sight while its words slide
+   under them (functions/_visitor-privacy.js), on the note's own colour. */
+@media (max-height: 340px), (max-width: 439.98px) and (max-height: 450px) {
+  html body #cookieCard#cookieCard#cookieCard .privacy-actions { background: #f7f6f3; }
+  html[data-theme="dark"] body #cookieCard#cookieCard#cookieCard .privacy-actions { background: #1e1e1e; }
+}
+/* A short window: the lists turn into rows of two (computer) or a small grid
+   centred over the bar (phone on its side), and every entry stays in sight. */
+@media (max-height: 640px) {
+  html body .rail.rail :is(.lang-flyout.lang-flyout, .social-flyout.social-flyout) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(max-content, 1fr)) !important;
+    width: max-content !important;
+    max-width: none !important;
+  }
+  html body .rail.rail .lang-flyout.lang-flyout .lang-head { grid-column: 1 / -1 !important; }
+}
+@media (max-height: 480px) and (min-width: 281px), (max-height: 640px) and (min-width: 481px) {
+  html body .mobilebar.mobilebar .mobilebar-pop-wrap.mobilebar-pop-wrap { position: static !important; }
+  html body .mobilebar.mobilebar .mobilebar-pop.mobilebar-pop {
+    width: max-content !important;
+    max-width: calc((100vw - 16px) / .82) !important;
+    max-height: none !important;
+  }
+  html body .mobilebar.mobilebar .mobilebar-pop--lang.mobilebar-pop--lang {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(56px, auto)) !important;
+    gap: 2px 4px !important;
+  }
+  html body .mobilebar.mobilebar .mobilebar-pop--social.mobilebar-pop--social {
+    grid-template-columns: repeat(5, 46px) !important;
+  }
+}
+/* A short window has no room for a 58 % panel: it kept its heading and lost the
+   field to write in. The panel takes the height there is, over a compact head. */
+@media (max-height: 520px) {
+  html body #chat#chat#chat,
+  html body #latestPanel#latestPanel#latestPanel {
+    top: max(8px, env(safe-area-inset-top, 0px)) !important;
+    bottom: calc(var(--bq-dock-top, 92px) + 8px) !important;
+    width: min(520px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))) !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+  html body #chat#chat#chat .chat-head,
+  html body #latestPanel#latestPanel#latestPanel .latest-panel-head {
+    min-height: 0 !important;
+    padding: 7px 12px 8px !important;
+  }
+  html body #chat#chat#chat .chat-ava { width: 30px !important; height: 30px !important; }
+  html body #chat#chat#chat .chat-head-id > div { flex-direction: row !important; align-items: baseline !important; gap: 10px !important; }
+  html body #chat#chat#chat #chatBody { padding: 10px 14px !important; }
+  html body #chat#chat#chat .chat-input { padding: 6px 10px 8px !important; }
+  html body #chat#chat#chat #chatText#chatText { min-height: 40px !important; padding: 9px 14px !important; }
+}
+/* The ready questions keep to one line there and slide sideways, on a small upright
+   phone too: in two lines they left the conversation itself a gap of 20 to 70 px. */
+@media (max-height: 600px) {
+  html body #chat#chat#chat .chat-quick {
+    flex-wrap: nowrap !important;
+    padding: 2px 12px 6px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  html body #chat#chat#chat .chat-quick::-webkit-scrollbar { display: none; }
+  html body #chat#chat#chat .chat-chip { flex: 0 0 auto !important; white-space: nowrap !important; }
+}
+@media (max-height: 520px) and (max-width: 420px) {
+  html body #chat#chat#chat .chat-head-id > div { flex-direction: column !important; align-items: flex-start !important; gap: 0 !important; }
+  html body #chat#chat#chat :is(.chat-head-id strong, .chat-status) { line-height: 1.3 !important; white-space: nowrap !important; }
+}
+/* Lower still (a small phone on its side, a computer's page enlarged to 300 or
+   400 %): the open panel takes the whole window and lies over the bar; its own
+   arrow closes it. */
+@media (max-height: 374px) {
+  html body #chat#chat#chat,
+  html body #latestPanel#latestPanel#latestPanel {
+    z-index: 870 !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html body #chat#chat#chat #chatText::placeholder { white-space: nowrap; }
+}
+/* The smallest upright phone (320 x 568): 58 % of it cut the greeting in half while the space
+   above the panel stayed empty. */
+@media (max-width: 420px) and (min-height: 521px) and (max-height: 600px) {
+  html body #chat#chat#chat {
+    height: min(440px, calc(100svh - var(--bq-dock-top, 92px) - 40px)) !important;
+    max-height: min(440px, calc(100svh - var(--bq-dock-top, 92px) - 40px)) !important;
+  }
+}
+
+/* ---- the menu ------------------------------------------------------------ */
+/* From 821 px the page steps aside and leaves 35.6 % of the screen to the rooms'
+   list. The list takes exactly that part at every width (below 1250 px it
+   started under the page, which hid its numbers) and grows with the screen
+   instead of standing small at its far edge. */
+@media (min-width: 821px) {
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-left {
+    zoom: var(--bq-grow, 1);
+    width: calc(35.6vw / var(--bq-grow, 1)) !important;
+    min-width: 0 !important;
+  }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mobile-menu-close { zoom: var(--bq-grow, 1); }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-n { font-size: 11px !important; }
+}
+/* Safari keeps the width it measured before main.js zoomed the list, and broke "The Journal" in
+   two: where the list grows, every name has room and keeps to its line. */
+@media (min-width: 1251px) {
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link .mm-link-text { white-space: nowrap !important; }
+}
+@media (min-width: 821px) and (max-height: 640px) {
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-left { padding-block: 0 !important; }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-menu-body { padding-block: 0 !important; }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav { gap: 0 !important; }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link {
+    min-height: 0 !important;
+    height: calc((100svh - 32px) / 5) !important;
+    max-height: 100px !important;
+    padding-block: 0 !important;
+    align-content: center !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    align-items: center !important;
+  }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link .mm-link-text { font-size: clamp(20px, min(6.6svh, 3vw), 40px) !important; line-height: 1.3 !important; }
+}
+/* A phone on its side: the five rooms stand in two columns, all of them in sight. */
+@media (max-width: 820px) and (max-height: 480px) and (min-width: 480px) {
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-left { padding-block: 14px !important; }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav {
+    display: grid !important;
+    grid-template-rows: repeat(3, auto) !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: minmax(0, 1fr) !important;
+    gap: 2px 20px !important;
+  }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link .mm-link-text { font-size: clamp(21px, 7.4svh, 28px) !important; }
+}
+
+/* ---- the article reader and the picture viewers -------------------------- */
+html body #reader#reader#reader .reader-panel { zoom: var(--bq-grow, 1); }
+/* the Studio's sign-in card, a dialog like them */
+html body #dash#dash:not(.is-full) .dash-panel {
+  zoom: var(--bq-grow, 1);
+  max-block-size: calc((100dvh - 32px) / var(--bq-grow, 1));
+}
+@media (max-height: 520px) {
+  html body #reader#reader#reader .reader-bar { padding-block: 4px !important; }
+}
+/* The picture grows with the screen up to 1.75 times (most works are kept at
+   800 px), its frame and its buttons all the way. The frame itself is not
+   zoomed: the print loupe measures the picture against it. */
+@media (min-width: 1025px) {
+  html body #lbOverlay#lbOverlay#lbOverlay #lbWrap {
+    width: min(92vw, calc(1200px * var(--bq-grow, 1))) !important;
+    height: min(88dvh, calc(920px * var(--bq-grow, 1))) !important;
+    padding: calc(50px * var(--bq-grow, 1)) calc(58px * var(--bq-grow, 1)) calc(54px * var(--bq-grow, 1)) !important;
+  }
+  html body #lbOverlay#lbOverlay#lbOverlay #lbWrap > :is(img, video) {
+    zoom: min(1.75, var(--bq-grow, 1));
+    max-height: calc((min(88dvh, 920px * var(--bq-grow, 1)) - 104px * var(--bq-grow, 1)) / min(1.75, var(--bq-grow, 1))) !important;
+  }
+  html body #lbOverlay#lbOverlay#lbOverlay :is(.lb-close, .lb-prev, .lb-next, .lb-caption, .lb-counter, .sx-loupe-hint) { zoom: var(--bq-grow, 1); }
+  html body #bhViewer#bhViewer#bhViewer :is(.bhv-bar, .bhv-side) { zoom: var(--bq-grow, 1); }
+  html body #bhViewer#bhViewer#bhViewer .bhv-scroll { inset-block-start: calc(64px * var(--bq-grow, 1)); }
+  html body #bhViewer#bhViewer#bhViewer .bhv-canvas { zoom: min(1.5, var(--bq-grow, 1)); }
+}
+/* On a low window the picture takes the height: its number stays above it and its
+   name below, each on a thin line of its own, and the arrows stand beside it. */
+@media (max-height: 560px) and (min-aspect-ratio: 4/3) {
+  html body #lbOverlay#lbOverlay#lbOverlay #lbWrap {
+    height: calc(100dvh - 8px) !important;
+    max-height: none !important;
+    padding: 28px 62px !important;
+  }
+  html body #lbOverlay#lbOverlay#lbOverlay #lbWrap > :is(img, video) { max-height: calc(100dvh - 64px) !important; }
+  html body #lbOverlay#lbOverlay#lbOverlay :is(.lb-counter, .sx-loupe-hint) { top: 4px; }
+  html body #lbOverlay#lbOverlay#lbOverlay .lb-caption { bottom: 4px !important; }
+}
+@media (max-height: 520px) {
+  html body #bhViewer#bhViewer#bhViewer .bhv-bar { height: 50px; }
+  html body #bhViewer#bhViewer#bhViewer .bhv-scroll { inset-block-start: 50px; }
+  html body #bhViewer#bhViewer#bhViewer .bhv-who img { width: 30px; height: 30px; }
+  html body #bhViewer#bhViewer#bhViewer .bhv-who-text :is(strong, small) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+/* Up to 820 px the frame's dark strip covers the window's first 10 px: both readers' bars begin
+   under it, or it cut the upper edge of their buttons. */
+@media (max-height: 520px) and (max-width: 820px) {
+  html body #reader#reader#reader .reader-bar { padding-block: 13px 4px !important; }
+  html body #bhViewer#bhViewer#bhViewer .bhv-bar { height: 58px; padding-top: 8px; }
+  html body #bhViewer#bhViewer#bhViewer .bhv-scroll { inset-block-start: 58px; }
+}
+/* The narrow phones: the line under a project's title broke in two and pushed the title up
+   under that strip. It keeps to one line, set a little closer. */
+@media (max-width: 389px) {
+  html body #bhViewer#bhViewer#bhViewer .bhv-who-text :is(strong, small) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  html:not([dir="rtl"]) body #bhViewer#bhViewer#bhViewer .bhv-who-text small { letter-spacing: .02em; }
+}
+
+/* ---- the footer ---------------------------------------------------------- */
+/* On a short window the first letters were cut: the stage had lost its side
+   padding with its height. The title follows the width as well, the two ways to
+   write stand beside it where there is room, and the last line is one row. */
+@media (max-height: 640px) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage.footer-stage.footer-stage {
+    /* as seen, the same edge as the last line, which shrinks less */
+    padding: 0 calc(clamp(16px, 4.6vw, 72px) * max(var(--bq-paper-fit, 1), .95) / var(--bq-paper-fit, 1)) !important;
+  }
+  html body .footer.footer.footer.footer.footer-v249 #footerCtaTitle#footerCtaTitle {
+    font-size: clamp(24px, min(10svh, 9.4vw), 56px) !important;
+    max-width: none !important;
+    margin-block: 8px 0 !important;
+    text-wrap: balance !important;
+  }
+  /* what is left of the height is shared above and below, not all of it under the last line */
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet > .paper-scroll.paper-scroll {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: safe center !important;
+  }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage .footer-email { margin-top: 6px !important; padding-block: 7px !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage .film-name { margin-top: 8px !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-bottom.footer-bottom {
+    margin-inline: clamp(16px, 4.6vw, 72px) !important;
+    padding-inline: 0 !important;
+    font-size: 11px !important;
+    column-gap: 8px !important;
+    row-gap: 0 !important;
+  }
+}
+@media (max-height: 640px) and (min-width: 440px) and (min-aspect-ratio: 3/2) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy.footer-stage-copy {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 28px !important;
+    align-items: end !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-kicker { grid-column: 1 / -1 !important; margin: 0 !important; justify-self: start !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > #footerCtaTitle { grid-column: 1 !important; grid-row: 2 / span 2 !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-email { grid-column: 2 !important; grid-row: 2 !important; justify-self: end !important; margin: 0 !important; width: auto !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { grid-column: 2 !important; grid-row: 3 !important; justify-self: end !important; margin: 10px 0 0 !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-outro { grid-column: 1 / -1 !important; }
+  /* Erbil … © on the first line, the three small ways on the second */
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom { grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr) !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > :is(span:first-child, span:last-child) { grid-column: 1 / -1 !important; grid-row: 1 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom [data-privacy-open] { grid-column: 2 !important; grid-row: 2 !important; width: max-content !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom .footer-links { grid-column: 3 !important; grid-row: 2 !important; }
+}
+@media (max-height: 640px) and (min-width: 900px) and (min-aspect-ratio: 3/2) {
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > span:first-child { grid-column: 1 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > span:last-child { grid-column: 4 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom :is([data-privacy-open], .footer-links) { grid-row: 1 !important; }
+}
+/* A phone on its side under its browser's own bars (280 to 340px): the address stands on the
+   first small line and the button beside the title. One line lower, as on taller windows,
+   they left the stage no height and the whole footer was drawn at half its size. */
+@media (max-height: 360px) and (min-width: 440px) and (min-aspect-ratio: 3/2) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-kicker { grid-column: 1 !important; grid-row: 1 !important; align-self: center !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-email { grid-row: 1 !important; padding-block: 0 !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > #footerCtaTitle#footerCtaTitle { grid-row: 2 !important; margin-block: 6px 0 !important; align-self: center !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { grid-row: 2 !important; margin: 6px 0 0 !important; align-self: center !important; }
+}
+@media (max-height: 300px) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet > .paper-scroll.paper-scroll { padding-top: 6px !important; }
+}
+/* the lowest of them: the button and the last line keep their size and give some of their air,
+   or the title and the address were drawn at half theirs to make up for it */
+@media (max-height: 290px) and (min-width: 440px) and (min-aspect-ratio: 3/2) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { padding-block: 7px !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-bottom.footer-bottom { margin-block-start: 8px !important; padding-block-start: 6px !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom :is([data-privacy-open], .footer-answers) { min-height: 34px !important; padding-block: 5px !important; }
+}
+
+/* A folded phone (280px): the chat and the Latest panel keep the whole height above the
+   bar. An older rule for this width let the box fill the room; a later one gave it a set
+   height and it hung from the top of the screen with a hole under it. */
+@media (max-width: 300px) and (min-height: 521px) {
+  html body #chat#chat#chat,
+  html body #latestPanel#latestPanel#latestPanel {
+    top: auto !important;
+    height: min(520px, calc(100svh - var(--bq-dock-top, 92px) - 24px)) !important;
+    max-height: min(520px, calc(100svh - var(--bq-dock-top, 92px) - 24px)) !important;
+  }
+}
+
+/* ---- the smallest labels -------------------------------------------------
+   Nine-pixel lines beside fifteen-pixel text: they read like the site's other
+   labels now (10.5px and up), at every size. */
+html body #chat#chat#chat .chat-status { font-size: 10.5px !important; letter-spacing: .06em !important; }
+html body #chat#chat#chat .chat-chip { font-size: 11px !important; }
+html body .rail.rail .lang-flyout.lang-flyout .lang-head,
+html body .mobilebar.mobilebar .lang-head { font-size: 10.5px !important; }
+html body .reader-panel.reader-panel .reader-author small { font-size: 10.5px !important; letter-spacing: .06em !important; }
+html body .reader-panel.reader-panel :is(.reader-tag, .reader-date, .reader-read) { font-size: 11px !important; }
+
+/* A tablet, and a phone on its side, zoom the page in when a field below 16px is touched. */
+@media (pointer: coarse) {
+  html body #dash#dash .dash-login input { font-size: 16px !important; }
+}
+
+/* ---- an article's cover and byline ----------------------------------------
+   The cover is as wide as the text. A set height of 200px under its 16:9 shape had
+   made it 356px wide on every phone: past the edge of the narrow ones, so the whole
+   article slid sideways, and short of the text on the wide ones. The writer keeps a
+   line of their own there, so no separating dot is left hanging at a line's end. */
+html body #reader#reader .reader-cover { width: 100%; height: auto; }
+html body #reader#reader .reader-title { text-wrap: pretty; }
+@media (max-width: 520px) {
+  html body #reader#reader .reader-meta { row-gap: 8px !important; }
+  html body #reader#reader .reader-author { flex: 1 0 100%; }
+  html body #reader#reader .reader-author + .reader-meta-dot { display: none; }
+}
+
+/* ---- the footer on the narrowest phones ----------------------------------
+   The signature stays on one line. Up to 374px the go-up button reaches the
+   last row only, so that row alone keeps clear of it: its links and the privacy
+   control start at the text's edge, and the rows above use the whole width. */
+@media (max-width: 480px) and (max-aspect-ratio: 1499/1000) {
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom { grid-template-columns: minmax(0, 1fr) auto !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > span:last-child { white-space: nowrap !important; }
+}
+/* An upright tablet, an open folding phone, a monitor turned upright: the row reaches the ends of
+   its own rule, so the place and the name each stay on one line. */
+@media (min-width: 481px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom { padding-inline: 0 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > :is(span:first-child, span:last-child) { white-space: nowrap !important; }
+}
+@media (max-width: 374px) {
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom { padding-inline-end: 0 !important; column-gap: 8px !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom [data-privacy-open] { justify-self: start !important; justify-content: flex-start !important; width: max-content !important; padding-inline: 0 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom .footer-links { justify-self: start !important; justify-content: flex-start !important; gap: 0 16px !important; padding-inline: 0 56px !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom .footer-answers { padding-inline: 0 !important; }
+}
+@media (max-width: 300px) {
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom { grid-template-columns: minmax(0, 1fr) !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > span:first-child { grid-column: 1 !important; grid-row: 1 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > span:last-child { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom [data-privacy-open] { grid-column: 1 !important; grid-row: 3 !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom .footer-links { grid-row: 4 !important; }
+}
+/* A small box of a window (a page enlarged to 300 or 400 %, the cover screen of a folding
+   phone): the address stands beside the button, the small print is two close rows and may
+   shrink a little further, so that nothing is left under the bar. */
+@media (max-height: 360px) and (max-aspect-ratio: 1499/1000), (max-height: 420px) and (max-width: 439px) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage.footer-stage.footer-stage { padding-inline: calc(16px * max(var(--bq-paper-fit, 1), .85) / var(--bq-paper-fit, 1)) !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy.footer-stage-copy {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    column-gap: 12px !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > :is(.footer-kicker, .film-outro) { grid-column: 1 / -1 !important; margin: 0 !important; justify-self: start !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-kicker { letter-spacing: .05em !important; }
+  html:is([lang="ku"], [lang="ar"], [dir="rtl"]) body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-kicker { letter-spacing: 0 !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > #footerCtaTitle#footerCtaTitle { grid-column: 1 / -1 !important; margin-block: 4px 0 !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-email { grid-column: 1 !important; margin: 0 !important; padding-block: 0 !important; width: auto !important; white-space: nowrap !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { grid-column: 2 !important; margin: 6px 0 0 !important; min-height: 32px !important; padding-block: 0 !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet > .paper-scroll.paper-scroll::after { block-size: calc(var(--bq-dock-top, 92px) + 8px - var(--bq-deck-gutter, 10px)); }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom { grid-template-columns: minmax(0, 1fr) auto !important; margin-block-start: 8px !important; padding-block-start: 5px !important; padding-inline-end: 0 !important; zoom: max(var(--bq-paper-fit, 1), .85) !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom :is([data-privacy-open], .footer-answers) { min-height: 30px !important; padding: 4px 0 !important; font-size: 12px !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom [data-privacy-open] { grid-column: 1 !important; grid-row: 2 !important; justify-self: start !important; width: max-content !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom .footer-links { grid-column: 1 / -1 !important; grid-row: 3 !important; justify-self: start !important; justify-content: flex-start !important; gap: 0 14px !important; padding-inline: 0 56px !important; }
+}
+/* …and in the narrow ones the address is one word: it is set smaller beside the button instead
+   of running under it or being broken in two, and the small print keeps its rows apart */
+@media (max-height: 420px) and (max-width: 419px) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-email { font-size: calc(12px / var(--bq-paper-fit, 1)) !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { padding-inline: 9px !important; gap: 6px !important; letter-spacing: .02em !important; font-size: calc(10.5px / max(var(--bq-paper-fit, 1), .95)) !important; }
+  html[dir="rtl"] body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { letter-spacing: 0 !important; }
+}
+@media (min-height: 300px) and (max-height: 420px) and (min-width: 320px) and (max-width: 419px) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-email { font-size: calc(min(20px, 15px + (100vw - 320px) * .075) / var(--bq-paper-fit, 1)) !important; }
+}
+@media (max-height: 420px) and (max-width: 319px) {
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .footer-email { font-size: calc(12px / var(--bq-paper-fit, 1)) !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy.footer-stage-copy { column-gap: 8px !important; }
+  html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { padding-inline: 7px !important; gap: 6px !important; letter-spacing: 0 !important; font-size: calc(10.5px / max(var(--bq-paper-fit, 1), .95)) !important; }
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > span:last-child { display: none !important; }
+}
+/* the dark theme's footer is light: the sign inside the dark button is light with it */
+html:root[data-theme="dark"] body .footer.footer-v249 .film-name-icon { --bg: #f4f3ef; }
+/* a finger finds the address: the line stays as thin as it is, its reach grows */
+@media (pointer: coarse) {
+  html body .footer.footer.footer.footer.footer-v249 .footer-email,
+  html body #behance#behance#behance#behance#behance .bh-hero-link,
+  html body #portfolio#portfolio#portfolio#portfolio#portfolio .room-hero-cta { position: relative !important; }
+  html body .footer.footer.footer.footer.footer-v249 .footer-email::after,
+  html body #behance#behance#behance#behance#behance .bh-hero-link::after,
+  html body #portfolio#portfolio#portfolio#portfolio#portfolio .room-hero-cta::after { content: ""; position: absolute; inset: -11px -8px; }
+}
+
+/* ---- a phone on its side, with its camera in the edge --------------------
+   The camera (or its island) stands half-way up the side, the very height where
+   a card's words now stand. The deck keeps clear of it on both sides and the
+   black around the papers takes it in; the footer, black itself, reaches the
+   edge and moves only its content. Everywhere else these insets are 0. */
+html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance).paper-stack {
+  padding-left: max(var(--bq-deck-gutter, 10px), env(safe-area-inset-left, 0px)) !important;
+  padding-right: max(var(--bq-deck-gutter, 10px), env(safe-area-inset-right, 0px)) !important;
+}
+html body:not(.menu-open):not(.menu-revealed):not(.menu-closing) > .bq-deck-edge.bq-deck-edge {
+  left: calc(max(var(--bq-deck-gutter, 10px), env(safe-area-inset-left, 0px)) + 1px);
+  right: calc(max(var(--bq-deck-gutter, 10px), env(safe-area-inset-right, 0px)) + 1px);
+}
+html body .lux-transition.lux-transition.lux-transition {
+  left: max(var(--bq-deck-gutter, 10px), env(safe-area-inset-left, 0px)) !important;
+  right: max(var(--bq-deck-gutter, 10px), env(safe-area-inset-right, 0px)) !important;
+}
+html body .footer.footer.footer.footer.footer-v249.paper-sheet > .paper-scroll.paper-scroll {
+  padding-left: max(0px, calc(env(safe-area-inset-left, 0px) - 18px)) !important;
+  padding-right: max(0px, calc(env(safe-area-inset-right, 0px) - 18px)) !important;
+}
+/* ten pixels inside the paper, whose edge is where the camera's room ends */
+html body #toTop#toTop { inset-inline-end: max(clamp(14px, 2.4vw, 28px), calc(max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + 10px)) !important; }
+/* The gallery's rail of buttons stands at the left in every language; in Kurdish and Arabic this
+   button rested on its last two. While the gallery is on the card it keeps the other corner. */
+@media (min-width: 1025px) {
+  html[dir="rtl"] body[data-room="portfolio"] #toTop#toTop.is-across {
+    inset-inline: max(clamp(14px, 2.4vw, 28px), calc(max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) + 10px)) auto !important;
+  }
+}
+/* on such a low window the go-up button stands beside the bar, not above it */
+@media (max-height: 520px) and (min-width: 440px) {
+  html body #toTop#toTop { bottom: max(10px, calc((var(--bq-dock-top, 92px) - 44px) / var(--bq-dock-grow, 1))) !important; }
+}
+/* in the smallest boxes there is no room beside it: the button rests on the bar's edge,
+   clear of the footer's signature */
+@media (max-height: 360px) and (max-width: 439px) {
+  html body #toTop#toTop { bottom: calc(var(--bq-dock-top, 92px) + 3px) !important; }
+}
+/* the menu: its paper stands inside the same frame; from 821px the close mark,
+   which rests half-way up the edge, steps in and the rooms' names leave it room */
+@media (max-width: 820px) {
+  html body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu.mobile-menu,
+  html body:is(.menu-open, .menu-revealed, .menu-closing) > .bq-deck-edge.bq-deck-edge {
+    left: max(var(--bq-menu-shape-left, var(--bq-deck-gutter, 10px)), env(safe-area-inset-left, 0px)) !important;
+    width: min(var(--bq-menu-shape-width, 100vw), calc(100vw - max(var(--bq-deck-gutter, 10px), env(safe-area-inset-left, 0px)) - max(var(--bq-deck-gutter, 10px), env(safe-area-inset-right, 0px)))) !important;
+  }
+}
+@media (min-width: 821px) and (max-height: 520px) {
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mobile-menu-close { right: max(clamp(18px, 2.4vw, 36px), calc(env(safe-area-inset-right, 0px) - 15px)) !important; }
+  html[dir="rtl"] body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mobile-menu-close { right: auto !important; left: max(clamp(18px, 2.4vw, 36px), calc(env(safe-area-inset-left, 0px) - 15px)) !important; }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link { grid-template-columns: 20px minmax(0, 1fr) !important; column-gap: 10px !important; }
+  html:root body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link .mm-link-text { font-size: clamp(19px, min(6.6svh, 3vw, (35.6vw - env(safe-area-inset-right, 0px) - 110px) / 5.9), 40px) !important; }
+  html[dir="rtl"] body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu.mobile-menu .mm-nav .mm-link .mm-link-text { font-size: clamp(18px, min(6.6svh, 3vw, (35.6vw - env(safe-area-inset-left, 0px) - 110px) / 6.6), 40px) !important; }
+}
+/* the reader's lines (its panel is 760px at most) and the viewers' arrows */
+html body #reader#reader#reader .reader-panel {
+  padding-left: max(0px, calc(env(safe-area-inset-left, 0px) - 16px - max(0px, (100vw - 760px) / 2))) !important;
+  padding-right: max(0px, calc(env(safe-area-inset-right, 0px) - 16px - max(0px, (100vw - 760px) / 2))) !important;
+}
+@media (max-height: 520px) {
+  html body #lbOverlay#lbOverlay#lbOverlay .lb-prev { left: max(8px, calc(env(safe-area-inset-left, 0px) + 4px)); }
+  html body #lbOverlay#lbOverlay#lbOverlay .lb-next { right: max(8px, calc(env(safe-area-inset-right, 0px) + 4px)); }
+  html body #bhViewer#bhViewer#bhViewer .bhv-side--prev { inset-inline-start: max(10px, calc(env(safe-area-inset-left, 0px) + 4px)); }
+  html body #bhViewer#bhViewer#bhViewer .bhv-side--next { inset-inline-end: max(10px, calc(env(safe-area-inset-right, 0px) + 4px)); }
+  html body #bhViewer#bhViewer#bhViewer .bhv-bar { padding-inline: max(clamp(14px, 3vw, 28px), calc(env(safe-area-inset-left, 0px) - 8px)); }
+  html body #bhViewer#bhViewer#bhViewer .bhv-scroll { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+}
+/* The page that steps aside for the menu has four round corners. On a phone on its side its lower
+   two were square: the rim that rounds them there (.bq-deck-foot) is away while the menu is open. */
+@media (min-width: 821px) and (hover: none) and (pointer: coarse) and (max-height: 540px) {
+  html body:is(.menu-open, .menu-revealed, .menu-closing) :is(#design#design#design#design#design#design#design#design#design, #blog#blog#blog#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio).paper-stack > .paper-sheet:not(.footer, .paper-sheet--footer),
+  html body:is(.menu-open, .menu-revealed, .menu-closing) :is(#design#design#design#design#design#design#design#design#design, #blog#blog#blog#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio).paper-stack > .paper-sheet:not(.footer, .paper-sheet--footer) > .paper-scroll {
+    border-bottom-left-radius: var(--bq-deck-radius, 22px) !important;
+    border-bottom-right-radius: var(--bq-deck-radius, 22px) !important;
   }
 }

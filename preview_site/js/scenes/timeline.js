@@ -10,12 +10,13 @@
    rule fills; the others wait at a third of their ink. From
    p .88 the whole record comes back to full ink: the resting card.
    Markup (patch): .sx-tl[data-scene-stage] holding the years
-   (.sx-tl-yr) and the role labels (.sx-tl-role[data-tl-from]
-   [data-tl-to]); each li.tl-item carries data-tl-from
-   and data-tl-to ('YYYY-MM' or 'now'). Never data-year: the edge and
-   main.js write the current year into every [data-year].
+   (.sx-tl-yr) and the role labels (.sx-tl-role); each role label
+   and each li.tl-item carries data-tl-from and data-tl-to
+   ('YYYY-MM' or 'now'). Never data-year: main.js and the server
+   write the current year into every [data-year].
    Resting state (CSS, no renderer): a quiet ruler 2014 — 2026
-   under the list, every entry in full ink.
+   under the list (beside it in a wide window), every entry in
+   full ink.
    ========================================================= */
 (function sceneTimeline() {
   'use strict';
@@ -82,9 +83,10 @@
     })).filter((r) => Number.isFinite(r.a) && Number.isFinite(r.b) && r.b > r.a);
 
     /* the entries of the list, each with an ink rule of its own over its hairline */
-    const entries = Array.from(sheet.querySelectorAll('.tl-item[data-tl-from]')).map((li) => {
-      const a = yearsOf(li.getAttribute('data-tl-from'), false, NOW);
-      const b = yearsOf(li.getAttribute('data-tl-to') || li.getAttribute('data-tl-from'), true, NOW);
+    const entries = Array.from(sheet.querySelectorAll('.tl-item')).map((li) => {
+      const from = li.getAttribute('data-tl-from') || li.getAttribute('data-year');
+      const a = yearsOf(from, false, NOW);
+      const b = yearsOf(li.getAttribute('data-tl-to') || li.getAttribute('data-year-end') || from, true, NOW);
       if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
       const mark = document.createElement('span');
       mark.className = 'sx-tl-mark paper-decor';
@@ -135,7 +137,10 @@
       const H = ruler.clientHeight;
       if (!(W > 0 && H > 0)) return;
       const phone = Boolean(g && g.phone);
-      const dpr = clamp(Number(g && g.dpr) || 1, 1, 2);
+      const narrow = phone || Boolean(g && g.wide);   // beside the list the rail is a phone's width again
+      // the card is drawn larger on a large window (its fit), and a phone has three pixels to one:
+      // the hairlines need those pixels too
+      const dpr = clamp((Number(window.devicePixelRatio) || Number(g && g.dpr) || 1) * (Number(g && g.fit) || 1), 1, 4);
       const k = phone ? 0.8 : 1;
       const rgb = channels(getComputedStyle(rail).color);
       geo = {
@@ -143,16 +148,21 @@
         H,
         dpr,
         k,
-        S: clamp(W * (phone ? 0.3 : 0.2), 96, 300),
+        S: clamp(W * (narrow ? 0.3 : 0.2), 96, 300),
         barY: phone ? 27 : 34,
         needle: Math.round(28 * k),
+        /* a phone read from the right: the button back to the top stands where the ruler begins */
+        fromEnd: phone && getComputedStyle(sheet).direction === 'rtl',
         ink: (a) => 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'
       };
       const cw = Math.round(W * dpr);
       const ch = Math.round(H * dpr);
       if (canvas.width !== cw) canvas.width = cw;
       if (canvas.height !== ch) canvas.height = ch;
+      /* a name's own width: at rest its box also holds the way to where its role begins */
+      rail.classList.add('is-live');
       roles.forEach((r) => { r.w = r.el.offsetWidth || 0; });
+      rail.classList.toggle('is-live', live);
     }
 
     function drawRuler(pos) {
@@ -227,9 +237,10 @@
         put(r.el, 'opacity', off ? '0' : '1');
         flag(r.el, 'is-on', pos >= r.a - 0.02 && pos <= r.b + 0.02);
         if (off) return;
-        /* the name rides along its bar and stays readable while the bar's start is off the rail */
-        let tx = Math.max(ra, 6);
-        if (tx + r.w > rb) tx = Math.max(ra, rb - r.w);
+        /* the name rides along its bar and stays readable while the bar's start (or its end)
+           is off the rail */
+        let tx = geo.fromEnd ? Math.min(rb, geo.W - 6) - r.w : Math.max(ra, 6);
+        if (geo.fromEnd ? tx < ra : tx + r.w > rb) tx = Math[geo.fromEnd ? 'min' : 'max'](ra, rb - r.w);
         put(r.el, 'transform', 'translateX(' + tx.toFixed(1) + 'px)');
       });
       drawRuler(pos);

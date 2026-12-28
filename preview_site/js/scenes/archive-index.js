@@ -27,6 +27,10 @@
   const WIN0 = 0.04, WIN1 = 0.88; /* the stretch of p the rows share */
   const SHARE = 0.36;             /* each row fills over this share of it, starting in turn */
   const PICKS = 6;                /* pictures per discipline in the preview */
+  /* the lowest row, as the eye sees it, that one column may have; below it the chart stands in
+     two. A finger asks for more than a pointer; a phone held upright keeps its one column (the
+     preview rides beside it) until its names touch their bars */
+  const ROW_WIDE = 38, ROW_UPRIGHT = 27, ROW_POINTER = 19;
   const CYCLE = 980;              /* ms a picture stays while a row is held */
   /* the scroll walk changes rows every ~50 px on a phone: quick fades, so at most the picture
      going and the one coming are seen (340/260 left three or four see-through pictures riding
@@ -53,6 +57,9 @@
   function fill(template, values) {
     return String(template).replace(/\{(\w+)\}/g, (m, key) => (key in values ? String(values[key]) : m));
   }
+  /* "662 works · 632 images · 30 films": a number never leaves its word, and a dot ends a line
+     but never begins one */
+  const bind = (text) => String(text).split(' · ').map((part) => part.replace(/ /g, '\u00a0')).join('\u00a0· ');
 
   S.define('archive-index', function archiveIndex(sheet, ctx) {
     const paper = (ctx && ctx.paper) || sheet;
@@ -104,8 +111,8 @@
     function relabel() {
       rows.forEach((row) => row.a.setAttribute('aria-label', rowLabel(row)));
       if (sumNode && built) {
-        sumNode.data = fill(t('sx.archive-index.sum', '{works} works · {images} images · {films} films'),
-          { works: total, images: total - films, films });
+        sumNode.data = bind(fill(t('sx.archive-index.sum', '{works} works · {images} images · {films} films'),
+          { works: total, images: total - films, films }));
       }
     }
 
@@ -152,6 +159,7 @@
       rows = found;
       list.textContent = '';
       list.appendChild(frag);
+      list.style.setProperty('--sx-ai-half', String(Math.ceil(found.length / 2)));
       list.classList.add('is-live');
       built = true;
 
@@ -173,13 +181,31 @@
         }
       }
       relabel();
+      columns(frame);
       layout();
       if (ctx && ctx.wake) ctx.wake();
     }
 
     /* ---------- geometry (stage px), read in measure and on pointerenter ---------- */
     let SW = 0, SH = 0, k = 1, sLeft = 0, sTop = 0, rtl = false, rectAt = NaN;
-    let dockX = 0, dockOK = false, side = 200, dockSide = 110;
+    let dockX = 0, dockOK = false, side = 200, dockSide = 110, dockRoom = 0;
+    let cols = false;
+    /* one column or two: by the height the stage really has, with a little slack before it
+       turns back, so a window being resized never flickers between them */
+    function columns(geom) {
+      if (!geom || !rows.length) return;
+      const height = stage.getBoundingClientRect().height;
+      if (!height) return;
+      /* a nearly square sheet has the width for two, as a wide one has */
+      const low = geom.wide || (geom.phone && geom.cardW > geom.cardH * 0.85)
+        ? (fine() ? ROW_POINTER : ROW_WIDE)
+        /* Kurdish and Arabic letters reach higher and lower: their rows need a little more */
+        : geom.phone ? (fine() ? ROW_POINTER + (document.documentElement.dir === 'rtl' ? 5 : 0) : ROW_UPRIGHT) : 0;
+      const two = height / rows.length < low + (cols ? 2 : 0);
+      if (two === cols) return;
+      cols = two;
+      stage.classList.toggle('is-cols', cols);
+    }
     function layout() {
       const srect = stage.getBoundingClientRect();
       const sw = stage.clientWidth, sh = stage.clientHeight;
@@ -202,8 +228,12 @@
       dockX = rtl ? ls / 2 : le + free / 2;
       side = clamp(SW * 0.17, 132, 250);
       dockSide = clamp(free * 0.8, 72, 150);
+      dockRoom = free - 10;
     }
-    function measure() {
+    let frame = null;        /* the engine's last geometry, for the chart that arrives after it */
+    function measure(geom) {
+      if (geom) frame = geom;
+      columns(frame);
       layout();
       if (ctx && ctx.wake) ctx.wake();
     }
@@ -248,12 +278,14 @@
     }
     const loaded = (img) => !!img && img.complete && img.naturalWidth > 0;
 
-    /* every picture gets the same weight: a constant area, whatever its shape */
+    /* every picture gets the same weight: a constant area, whatever its shape. Beside the list
+       a wide one keeps to the free space: it lay over the counts, the very thing being told */
     function fit(img, s) {
       const ratio = img.__w / img.__h || 0.75;
       const area = s * s * 1.12;
+      const most = !fine() && dockOK ? Math.min(s * 1.5, dockRoom) : s * 1.5;
       let h = Math.sqrt(area / ratio), w = h * ratio;
-      if (w > s * 1.5) { w = s * 1.5; h = w / ratio; }
+      if (w > most) { w = most; h = w / ratio; }
       if (h > s * 1.5) { h = s * 1.5; w = h * ratio; }
       put(img, 'width', w.toFixed(1) + 'px');
       put(img, 'height', h.toFixed(1) + 'px');
@@ -533,6 +565,7 @@
         if (typeof unLanguage === 'function') unLanguage();
         if (odo && typeof odo.destroy === 'function') odo.destroy();
         reset();
+        stage.classList.remove('is-cols');
       }
     };
   });

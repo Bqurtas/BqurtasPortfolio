@@ -437,6 +437,9 @@
     var scene = null, layers = [], surface = null, surfaceRect = null;
     var clientX = 0, clientY = 0, surfaceDirty = false;
     var eventY = null, paintVh = 0;
+    /* a window as tall as the document (how Google draws the page) shows every chapter at once:
+       a title half way to its place would stand on the text under it */
+    var paintWhole = false;
     var clamp = function (value, min, max) { return Math.max(min, Math.min(max, value)); };
     var scenes = Array.from(document.querySelectorAll('.room > .hero, .room > .room-hero'));
     /* Reuse the paper deck's measured starts. Only existing heading leaves
@@ -494,7 +497,7 @@
         var rawStart = chapter.scroller.dataset.paperStart;
         var start = Number(rawStart);
         if (rawStart == null || !Number.isFinite(start)) return;
-        var progress = clamp((scrollTop - start + vh * .78) / (vh * .58), 0, 1);
+        var progress = paintWhole ? 1 : clamp((scrollTop - start + vh * .78) / (vh * .58), 0, 1);
         var eased = progress * progress * (3 - 2 * progress);
         var shift = ((1 - eased) * amplitude).toFixed(2) + 'px';
         var opacity = (.76 + .24 * eased).toFixed(3);
@@ -520,7 +523,11 @@
       // comes from the scroll event and the height from the last resize.
       var scrollTop = eventY !== null ? eventY : window.scrollY;
       eventY = null;
-      var vh = paintVh || (paintVh = Math.max(1, innerHeight));
+      if (!paintVh) {
+        paintVh = Math.max(1, innerHeight);
+        paintWhole = !!window.__bqScreenHeight && window.__bqScreenHeight(paintVh) !== paintVh;
+      }
+      var vh = paintVh;
       paintChapters(scrollTop, vh);
       var start = scene && scene.scroller && Number(scene.scroller.dataset.paperStart);
       var progress = scene ? clamp((scrollTop - (Number.isFinite(start) ? start : 0)) / vh, 0, 1) : 1;
@@ -690,7 +697,7 @@
 
   var root = document.documentElement;
   var fine = matchMedia('(hover: hover) and (pointer: fine)');
-  var desktop = matchMedia('(min-width: 900px)');
+  var desktop = matchMedia('(min-width: 899.02px)');
 
   var dot = document.createElement('div');
   dot.className = 'cursor-dot';

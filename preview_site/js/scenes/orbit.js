@@ -33,9 +33,11 @@
   const POP = 0.18;                                // the front picture is this much larger
   const LIFT = 0.06;                               // and the one under a fine pointer this much
   const NAME_EM = 6.53;                            // "Barakat Qurtas" in Liana is 6.53 em wide (Liana.ttf advances)
+  const NAME_LOW = 0.372;                          // and its lowest loop hangs this far under its middle
   const PANEL_IN = 80;                            // ms: the caption's time constants, in and out
   const PANEL_OUT = 40;
   const LIGHT_MS = 90;                             // ms: a pointer's lift
+  const THUMB_W = 320;                             // a gallery thumbnail's own width, px
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -106,7 +108,7 @@
       el.classList.toggle(cls, !!on);
     }
 
-    const sats = satEls.slice(0, COUNT).map((el, i) => ({ el, i, hv: 0 }));
+    const sats = satEls.slice(0, COUNT).map((el, i) => ({ el, i, hv: 0, w: 0 }));
     const panels = panelEls.slice(0, COUNT).map((el, i) => ({ el, i, o: i === COUNT - 1 ? 1 : 0 }));
 
     /* ---------- the pictures become the works' own links ---------- */
@@ -228,6 +230,22 @@
       return moving;
     }
 
+    /* The front picture is drawn half as large again, and a large monitor scales the whole
+       card: where that passes the thumbnail, the work on show in front asks for its original,
+       and no other does (an original that fails gives its thumbnail back: works.js). */
+    let sharpKey = '';
+    function sharpen() {
+      const s = sats[chapter];
+      const it = s && s.stack ? s.stack[s.at] : null;
+      if (!it || !s.w) return;
+      const key = chapter + '|' + s.at + '|' + unit.toFixed(1) + '|' + fit;
+      if (key === sharpKey) return;
+      sharpKey = key;
+      const need = Math.ceil(unit * s.w * nearest * (1 + POP) * fit);
+      const img = it.a.querySelector('img[srcset]');
+      if (img && need * dpr > THUMB_W * 1.1) img.sizes = need + 'px';
+    }
+
     /* the website's name follows the language (it is a proper name in most of them) */
     const siteLinks = Array.prototype.slice.call(space.querySelectorAll('a.sx-orb-link[data-orb-site]'));
     function relabel() {
@@ -253,6 +271,12 @@
     let tauMax = 0.3;
     let tauRest = 0.24;
     let phone = false;
+    let wide = false;          // the caption stands at the orbit's side, the title over it
+    let widest = 1.44;         // the widest picture, in units (read in a wide window only)
+    let foot = 0;              // the front picture's label, where the stylesheet says how high it is
+    let nearest = 1.31;        // how much larger the perspective draws the front picture
+    let fit = 1;               // the card's own scale, and the screen's
+    let dpr = 1;
     let dir = -1;              // the next service arrives from the right (from the left in RTL)
     let chapter = -1;
     let target = Math.PI / 2;
@@ -284,28 +308,53 @@
        keeps its floor between them, and the radius is what is left, so the side pictures
        end just inside the space. The tilt comes from the height, so the back picture's top
        and the front picture's label both stay inside; the orbit is centred on its real
-       extent (the front picture's lift and label below, the back picture above). */
+       extent (the front picture's lift and label below, the back picture above).
+       In a wide window the space is the card's whole height, nearly square on a small phone
+       and twice as wide as high on a large monitor: the pictures take a quarter of it and the
+       plane tilts as far as it must to fill it. An upright monitor has height to spare too:
+       past a phone's and a tablet's measures (112) the pictures go on growing, and his name
+       and the tilt with them (tall, 0 to 1). */
     function place() {
-      const half = phone ? 0.475 : 0.72;               // half the widest picture (the screen), in units
+      const half = wide ? widest / 2 : phone ? 0.475 : 0.72;  // half the widest picture (the screen), in units
       const rtlNow = dir > 0;
-      const label = phone ? (rtlNow ? 38 : 32) : (rtlNow ? 44 : 38);  // the front label: number over name
-      const edge = phone ? 4 : 10;                     // a side picture's margin to the space's edge
-      const air = phone ? 10 : 18;                     // the air between a side picture and his name
-      const nameMin = phone ? Math.min(W * 0.5, 170) : Math.min(W * 0.42, 320);
-      unit = phone ? clamp(H * 0.25, 54, 112) : clamp(H * 0.21, 64, 140);
+      const label = foot || (phone ? (rtlNow ? 38 : 32) : (rtlNow ? 44 : 38));  // the front label: number over name
+      const edge = wide ? 6 : phone ? 4 : 10;          // a side picture's margin to the space's edge
+      const air = wide ? 12 : phone ? 10 : 18;         // the air between a side picture and his name
+      const nameMin = phone ? Math.min(W * 0.5, 170) : Math.min(W * (wide ? 0.46 : 0.42), 320);
+      unit = wide ? clamp(H * 0.24 + 14, 40, 210) : phone ? clamp(H * 0.25, 54, 172) : clamp(H * 0.21, 64, 140);
       unit = Math.min(unit, Math.max(40, (W / 2 - edge - air - nameMin / 2) / (2 * half)));
-      R = Math.max(40, Math.min(W / 2 - half * unit - edge, 560));
+      const tall = phone ? clamp((unit - 112) / 60, 0, 1) : 0;
+      R = Math.max(40, Math.min(W / 2 - half * unit - edge, wide ? 900 : 560));
       F = R * 4.2;
-      /* his name between the side pictures, never under one */
-      const nameW = Math.max(0, Math.min(phone ? 200 : 440, 2 * (R - half * unit - air)));
-      const sf = F / (F - R);
-      const sb = F / (F + R);
-      const top = (unit / 2) * sb + 6;
-      const bottom = (unit / 2 + label) * sf * (1 + POP) + 6;
-      const b = clamp((H - top - bottom) / (sf + sb), R * 0.08, R * (phone ? 0.72 : 0.5));
-      tauMax = Math.asin(clamp(b / R, 0, 1));
+      /* his name between the side pictures, never under one; where the orbit is drawn large
+         the paper beside his name grows with it */
+      const nameMax = wide ? Math.min(R * 1.4, 560) : phone ? 200 + 120 * tall : 440;
+      const nameW = Math.max(0, Math.min(nameMax, 2 * (R - half * unit - air - (wide ? 4 : 8 * tall))));
+      let sf = F / (F - R);
+      let sb = F / (F + R);
+      let top = 0;
+      let bottom = 0;
+      let b = 0;
+      /* a steep plane brings its front less near: where the height is to be filled the tilt is
+         solved for the depth it really has */
+      for (let turn = 0; turn < (wide || tall ? 4 : 1); turn += 1) {
+        if (turn) {
+          const depth = R * Math.cos(tauMax);
+          sf = F / (F - depth);
+          sb = F / (F + depth);
+        }
+        top = (unit / 2) * sb + 6;
+        bottom = (unit / 2 + label) * sf * (1 + POP) + 6;
+        b = clamp((H - top - bottom) / (sf + sb), R * 0.08, R * (wide ? 0.84 : phone ? 0.72 + 0.12 * tall : 0.5));
+        tauMax = Math.asin(clamp(b / R, 0, 1));
+      }
       tauMin = tauMax * 0.45;
-      tauRest = tauMax * 0.8;
+      /* where the height is to be filled the orbit rests nearly full; on a phone gently, but as
+         steep as it takes to keep the front picture under his name */
+      const near = F / (F - R * Math.cos(tauMax));
+      const under = Math.asin(clamp(((unit / 2) * (1 + POP) + (NAME_LOW * nameW / NAME_EM + 2) / near) / R, 0, 1));
+      tauRest = wide ? tauMax * 0.98 : phone ? clamp(under, tauMax * (0.8 + 0.16 * tall), tauMax * 0.98) : tauMax * 0.8;
+      nearest = F / (F - R * Math.cos(tauRest));
       const used = top + b * (sf + sb) + bottom;
       cx = W / 2;
       cy = Math.max(0, (H - used) / 2) + top + b * sb;
@@ -498,6 +547,9 @@
       const nextDir = rtl ? 1 : -1;
       if (nextDir !== dir) { dir = nextDir; theta = NaN; }
       phone = typeof g.phone === 'boolean' ? g.phone : !!(ctx.phone && ctx.phone());
+      wide = typeof g.wide === 'boolean' ? g.wide : !!(ctx.wide && ctx.wide());
+      fit = g.fit > 0 ? g.fit : 1;
+      dpr = g.dpr > 0 ? g.dpr : 1;
       if (phone) { pointer.inside = false; hover = -1; }
       pointer.rect = null;
       relabel();
@@ -513,6 +565,14 @@
       }
       W = w;
       H = h;
+      sats.forEach((st) => { st.w = parseFloat(getComputedStyle(st.el).getPropertyValue('--sx-orb-w')) || 0; });
+      /* the stylesheet composes the wide windows and the lowest phones: it says how high the
+         label is (one line in a low window), at the size the card's floor gives it, and how
+         wide the pictures are */
+      const lab = space.querySelector('.sx-orb-lab');
+      foot = (parseFloat(getComputedStyle(space).getPropertyValue('--sx-orb-foot')) || 0)
+        * (lab ? parseFloat(getComputedStyle(lab).zoom) || 1 : 1);
+      if (wide) widest = sats.reduce((most, st) => Math.max(most, st.w), 0) || 1.44;
       place();
       if (!Number.isFinite(tau) || tau > tauMax || tau < tauMin) tau = tauRest;
       /* pose it now on the service the card is at, so no frame shows the pictures unplaced */
@@ -591,6 +651,7 @@
       }
       paint();
       if (paintStacks(ps, ch, dt, !on)) moving = true;
+      if (on) sharpen();
       if (paintPanels(dt, !on)) moving = true;
       paintMeter(ps);
       return on && moving;

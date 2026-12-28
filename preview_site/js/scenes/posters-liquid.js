@@ -204,6 +204,7 @@
       current = -1;
       nameShown = '';
       if (ofNode) ofNode.data = ' / ' + pad2(n);
+      rest();
       live = n > 0;
       if (wantFull) loadFull();
       if (ctx && ctx.wake) ctx.wake();
@@ -223,6 +224,7 @@
           if (f.img && f.img.getAttribute('src') !== im.src) {
             f.img.removeAttribute('srcset');
             f.img.removeAttribute('sizes');
+            f.img.decoding = 'sync';   /* already decoded: the swap never blinks */
             f.img.src = im.src;
           }
           drawnKey = '';
@@ -551,8 +553,13 @@
       if (countNode) countNode.data = pad2(i + 1);
       relabel();
     }
+    /* at rest the last poster fills the frame: its number and its name */
+    function rest() {
+      if (n && countNode) countNode.data = pad2(n);
+      relabel();
+    }
     function relabel() {
-      const f = items[current];
+      const f = items[current < 0 ? n - 1 : current];
       const label = !f ? '' : f.work && works && typeof works.title === 'function' ? works.title(f.work)
         : ((f.img && f.img.getAttribute('alt')) || '').split(' — ')[0];
       if (nameNode && label !== nameShown) {
@@ -659,6 +666,7 @@
       current = -1;
       nameShown = '';
       drawnKey = '';
+      rest();
     }
 
     function focusProgress(el) {

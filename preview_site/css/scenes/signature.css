@@ -3,8 +3,9 @@
    milestones. Ink on paper in both themes (--ink on the card's paper).
    Every mark stands at its label: desktop, the four labels are four equal columns and the
    line runs from the first column's middle to the last one's (12.5 % → 87.5 %), the marks at
-   the columns' middles; phones, the labels are one column and the rail stands beside them,
-   top to bottom, a mark at the middle of each label's row (the rail on the right in ku/ar).
+   the columns' middles; upright and very wide windows, the labels are one column and the rail
+   stands beside them, top to bottom, a mark at the middle of each label's row (the rail on
+   the right in ku/ar). Upright, the name stands over that column; wide, beside it.
    Rest state (no renderer, and p = 1): the written name as a still masked in --ink, the
    rail full at 2026, every milestone lit. The script writes --sg-u (0..1) on the rail,
    the year's text node, and .is-ahead on the milestones not reached yet. */
@@ -97,7 +98,7 @@
   inline-size: 4ch !important;
   margin: 0 !important;
   font-family: 'JetBrains Mono', ui-monospace, monospace !important;
-  font-size: 11px !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1 !important;
   letter-spacing: 0 !important;
@@ -165,7 +166,7 @@
 :root[data-scenes] #design#design#design #signoff .sg-year {
   display: block !important;
   font-family: 'JetBrains Mono', ui-monospace, monospace !important;
-  font-size: 11px !important;
+  font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
   letter-spacing: .16em !important;
@@ -174,7 +175,7 @@
 :root[data-scenes] #design#design#design #signoff .sg-what {
   display: block !important;
   max-inline-size: 22ch !important;
-  font-size: 15.3px !important;
+  font-size: max(15.3px, calc(12.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 400 !important;
   line-height: 1.45 !important;
   letter-spacing: 0 !important;
@@ -197,6 +198,17 @@
   outline-offset: 4px !important;
   border-radius: 2px !important;
 }
+/* a finger needs 40 px: the link reaches past its one line, unseen */
+@media (pointer: coarse) {
+  :root[data-scenes] #design#design#design #signoff a.sg-what {
+    position: relative !important;
+  }
+  :root[data-scenes] #design#design#design #signoff a.sg-what::after {
+    content: '';
+    position: absolute;
+    inset: -15px -10px;
+  }
+}
 :root[data-scenes] #design#design#design #signoff .sg-step.is-ahead {
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
@@ -204,22 +216,17 @@
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
 }
 
-/* Phones: the rail stands beside the four labels, top to bottom: the line runs from the
-   first label's middle to the last one's, the year rides its head down, and each mark sits
-   at the middle of its label's row (four equal rows). The script still writes only --sg-u.
-   In Sorani and Arabic the rail stands on the right, the labels read from the right.
-   Upright windows only: a phone on its side keeps the one-line timeline, which fits its
-   short stage (the four rows cut his name and the 2026 row there). */
-@media (max-width: 820px) and (orientation: portrait) {
-  :root[data-scenes] #design#design#design #signoff .sg-stage {
-    gap: clamp(24px, 4.4vh, 40px) !important;
-  }
+/* Upright and very wide windows: the rail stands beside the four labels, top to bottom: the
+   line runs from the first label's middle to the last one's, the year rides its head down,
+   and each mark sits at the middle of its label's row (four equal rows). The script still
+   writes only --sg-u. In Sorani and Arabic the rail stands on the right, the labels read
+   from the right. */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6), (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
   :root[data-scenes] #design#design#design #signoff .sg-time {
     grid-template-columns: 56px minmax(0, 1fr) !important;
     column-gap: 14px !important;
     row-gap: 0 !important;
     align-items: stretch !important;
-    inline-size: min(100%, 420px) !important;
   }
   :root[data-scenes] #design#design#design #signoff .sg-rail {
     block-size: auto !important;
@@ -254,7 +261,7 @@
     left: auto !important;
     right: 21px !important;
     inline-size: auto !important;
-    margin: -5.5px 0 0 !important;
+    margin: -.5em 0 0 !important;
     text-align: right !important;
   }
   :root[data-scenes][dir="rtl"] #design#design#design #signoff .sg-line {
@@ -285,6 +292,160 @@
   }
   :root[data-scenes] #design#design#design #signoff .sg-what {
     max-inline-size: none !important;
-    font-size: 15px !important;
+  }
+}
+
+/* Upright: his name over the column. --sg-tall is what the window has beyond a phone's or a
+   tablet's height (0 there): on a monitor turned on its side the column takes its share of
+   it, or a small block stood alone in a tall sheet. */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes] #design#design#design #signoff .sg-stage {
+    --sg-tall: 0px;
+    gap: calc(clamp(24px, 4.4vh, 40px) + var(--sg-tall) * .14) !important;
+    /* never lower than what stands in it: the card is drawn smaller, or read on, and the last
+       year is not cut (in Sorani on a phone of 480px) */
+    flex-shrink: 0 !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-time {
+    grid-template-columns: calc(56px + var(--sg-tall) * .06) minmax(0, 1fr) !important;
+    inline-size: min(100%, calc(420px + var(--sg-tall) * .5)) !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-step {
+    padding: calc(9px + var(--sg-tall) * .08) 0 !important;
+  }
+  :root[data-scenes] #design#design#design #signoff :is(.sg-now, .sg-year) {
+    font-size: calc(max(11px, 10.5px / var(--bq-paper-fit, 1)) + var(--sg-tall) * .012) !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-what {
+    font-size: calc(max(15px, 12.5px / var(--bq-paper-fit, 1)) + var(--sg-tall) * .021) !important;
+  }
+}
+
+/* (never in a window as tall as the whole document, which is how Google draws the page) */
+@media (min-height: 961px) and (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes][data-scenes] #design#design#design #signoff .sg-stage {
+    --sg-tall: max(0px, calc(100svh / var(--bq-paper-fit, 1) - 960px));
+  }
+}
+
+/* A low upright window (half of a split screen, a page enlarged to 400 %, the cover screen of
+   a folding phone): the parts stand closer, and where they still do not fit one reads on down
+   the card. */
+@media (max-height: 440px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 440px) {
+  /* (its floor is in its size, scenes/_base.css; polish.css's zoom counted it twice here) */
+  :root[data-scenes] #design#design#design#design #signoff .sx-eyebrow {
+    zoom: 1 !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-stage {
+    gap: 16px !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-step {
+    padding: 6px 0 !important;
+  }
+}
+
+/* Wide: the years run down the start side over the whole free height, his name stands beside
+   them as large as the rest of the paper allows, with "Written by hand" over it. The head and
+   the stage share one cell: the head keeps the name's own room under its line (the drawing is
+   831 × 150, so 18.05 % of its width), and the two are centred as one. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #signoff.sx-card.paper-sheet > .paper-scroll {
+    --sg-years: 36%;
+    --sg-gap: calc(clamp(18px, 3.6vw, 96px) / var(--bq-paper-fit, 1));
+    --sg-air: calc(max(10px, 2.4svh) / var(--bq-paper-fit, 1));
+    --sg-cap: max(13.5px, calc(2svh / var(--bq-paper-fit, 1)));
+    --sg-num: max(11px, calc(10.5px / var(--bq-paper-fit, 1)), min(3cqh, 18px));
+    display: grid !important;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important;
+    gap: 0 !important;
+    /* four rows of two lines need every pixel a phone on its side has over the menu bar */
+    padding-block: max(12px, 3.4svh) calc(var(--bq-dock-top, 92px) - var(--bq-deck-gutter, 10px) + max(8px, 2svh)) !important;
+  }
+  :root[data-scenes] body #design#design#design#design#design#design#design#design.paper-stack > #signoff.paper-sheet > .paper-scroll > .sx-head {
+    grid-area: 1 / 1 !important;
+    justify-content: center !important;
+    max-width: none !important;
+    max-inline-size: none !important;
+    padding-block-end: calc((100% - var(--sg-years) - var(--sg-gap)) * .1805 + var(--sg-air)) !important;
+    padding-inline-start: calc(var(--sg-years) + var(--sg-gap)) !important;
+    pointer-events: none !important;
+  }
+  :root[data-scenes] #design#design#design#design #signoff .sx-eyebrow {
+    font-size: var(--sg-cap) !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-stage {
+    grid-area: 1 / 1 !important;
+    display: grid !important;
+    grid-template: minmax(0, 1fr) / var(--sg-years) minmax(0, 1fr) !important;
+    gap: 0 var(--sg-gap) !important;
+    align-items: center !important;
+    container-type: size;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-sign {
+    grid-area: 1 / 2 !important;
+    inline-size: 100% !important;
+    /* the caption's own line and the air under it: the two are centred as one */
+    margin-block-start: calc(var(--sg-cap) * 1.55 + var(--sg-air)) !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-time {
+    grid-area: 1 / 1 !important;
+    /* the riding year (four digits, 2.4em) and its 21px to the line */
+    grid-template: minmax(0, 1fr) / calc(22px + var(--sg-num) * 2.4) minmax(0, 1fr) !important;
+    align-self: stretch !important;
+    inline-size: 100% !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-step {
+    gap: .15em !important;
+    padding: 0 !important;
+  }
+  /* (the rail is a container of its own, as high as the stage: the same share of it) */
+  :root[data-scenes] #design#design#design #signoff :is(.sg-now, .sg-year) {
+    font-size: var(--sg-num) !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-year {
+    line-height: 1.2 !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-what {
+    font-size: max(15.3px, calc(12.5px / var(--bq-paper-fit, 1)), min(4.4cqh, 2.5cqw, 26px)) !important;
+    line-height: 1.3 !important;
+  }
+  :root[data-scenes][dir="rtl"] #design#design#design #signoff .sg-what {
+    line-height: 1.42 !important;
+  }
+}
+/* a long sheet: one line of a label needs less than a third of it */
+@media (min-width: 1200px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 1200px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #signoff.sx-card.paper-sheet > .paper-scroll {
+    --sg-years: 31%;
+  }
+}
+
+/* The lowest windows (a phone on its side under the browser's bars): four rows of a year over
+   two lines are taller than what is free, and 2026 was cut. The year stands beside its label
+   there, at the height of its mark. */
+@media (min-width: 540px) and (max-height: 310px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design #signoff .sg-step {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-year {
+    flex: 0 0 auto !important;
+  }
+}
+@media (min-width: 440px) and (max-width: 700px) and (max-height: 310px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-width: 540px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #signoff.sx-card.paper-sheet > .paper-scroll {
+    --sg-years: 46%;
+  }
+}
+/* and the smallest (a page enlarged to 300 %): the years keep their own height, so where it is
+   more than the window's the card is read to its end like any other, not cut */
+@media (min-width: 440px) and (max-width: 540px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #signoff.sx-card.paper-sheet > .paper-scroll {
+    grid-template: minmax(min-content, 1fr) / minmax(0, 1fr) !important;
+  }
+  :root[data-scenes] #design#design#design #signoff .sg-stage {
+    container-type: inline-size;
   }
 }

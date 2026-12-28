@@ -15,6 +15,7 @@
   const LEAN = 0.08;     /* degrees of lean per px of scroll per frame: a breath, not a shear */
   const LEAN_MAX = 3.5;  /* never more than this */
   const GHOST = 0.35;    /* the outlined words move this share of the strip's travel, the other way */
+  const HAIR = 0.08;     /* less than this share of a cut cover is no cover, only a line */
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const ease = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
@@ -49,21 +50,24 @@
       else el.style[prop] = '';
     }
 
-    /* covers: { el, cx } — cx is the cover's centre from the track's left edge */
+    /* covers: { el, cx, w } — cx is the cover's centre from the track's left edge, w its width */
     let covers = [];
-    /* link -> { img, work }: the picture gets its sharper original once its width is known */
+    /* link -> { img, work }: the picture gets its sharper original once its width is known.
+       The card draws everything at its own scale (fit): on a large monitor a cover is half as
+       wide again as its css width, and the thumbnail was stretched over it. */
     const pictures = new WeakMap();
+    let fit = 1;
     function sharpen(el, cssWidth) {
       const pic = pictures.get(el);
       if (!pic || !works || typeof works.full !== 'function' || typeof works.thumb !== 'function') return;
       const { img, work } = pic;
       if (work.type !== 'image' || !(work.w > 320) || !(cssWidth > 0)) return;
-      const sizes = Math.ceil(cssWidth) + 'px';
+      const sizes = Math.ceil(cssWidth * fit) + 'px';
       if (img.getAttribute('sizes') !== sizes) img.setAttribute('sizes', sizes);
       if (!img.getAttribute('srcset')) img.setAttribute('srcset', works.thumb(work) + ' 320w, ' + works.full(work) + ' ' + work.w + 'w');
     }
     function collect() {
-      covers = Array.prototype.slice.call(track.querySelectorAll('.sx-books-cover')).map((el) => ({ el, cx: 0 }));
+      covers = Array.prototype.slice.call(track.querySelectorAll('.sx-books-cover')).map((el) => ({ el, cx: 0, w: 0 }));
     }
 
     function adopt() {
@@ -100,7 +104,7 @@
     }
 
     /* ---------- geometry (stage px) ---------- */
-    let SW = 0, TW = 0, T = 0, rtl = false, run = 0;
+    let SW = 0, TW = 0, T = 0, rtl = false, run = 0, past = 0;
     let cardH = 0;
     function layout() {
       const sw = stage.clientWidth;
@@ -110,9 +114,17 @@
       T = Math.max(0, TW - SW);
       rtl = !!(ctx && typeof ctx.rtl === 'function' ? ctx.rtl() : document.documentElement.dir === 'rtl');
       const widths = covers.map((c) => {
-        c.cx = c.el.offsetLeft + c.el.offsetWidth / 2;
+        c.w = c.el.offsetWidth;
+        c.cx = c.el.offsetLeft + c.w / 2;
         const img = c.el.querySelector('img');
-        return img ? img.offsetWidth : c.el.offsetWidth;
+        return img ? img.offsetWidth : c.w;
+      });
+      /* At rest the last hair of a cut cover is only a line beside the next one: the shelf goes
+         on the little bit that takes it out (split.js does the same with its columns). */
+      past = 0;
+      covers.forEach((c) => {
+        const seen = rtl ? SW - (c.cx - c.w / 2) : c.cx + c.w / 2 - T;
+        if (seen > 0 && seen < c.w * HAIR) past = seen;
       });
       /* px of page scroll per unit of p: the lean reads the strip's speed in px per frame */
       const info = typeof S.info === 'function' ? S.info(sheet) : null;
@@ -122,6 +134,7 @@
     }
     function measure(geom) {
       if (geom && geom.cardH) cardH = geom.cardH;
+      if (geom && geom.fit > 0) fit = geom.fit;
       layout();
       if (ctx && ctx.wake) ctx.wake();
     }
@@ -138,7 +151,7 @@
       const target = clamp(-speed * LEAN, -LEAN_MAX, LEAN_MAX) * (rtl ? -1 : 1);
       lean += (target - lean) * ease(0.18, dt);
       if (Math.abs(target - lean) < 0.02) lean = target;
-      const x = (rtl ? 1 : -1) * ps * T;
+      const x = (rtl ? 1 : -1) * ps * (T + past);
       const key = x.toFixed(1) + '|' + lean.toFixed(2);
       if (key !== painted) {
         put(track, 'transform', 'translate3d(' + x.toFixed(1) + 'px,0,0) skewX(' + lean.toFixed(2) + 'deg)');

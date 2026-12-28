@@ -114,12 +114,13 @@ test('service chapters hold their sticky paper with a sibling track and keep the
       const node = { style: style(), attrs: {}, setAttribute(name, value) { this.attrs[name] = value; } };
       created.push(node); return node;
     } },
-    allowsInnerScroll: () => true, fitPaper() {}, fitGroups() {}, ensurePaperMeter: () => null,
+    allowsInnerScroll: () => true, readingPaper: () => true, fitPaper() {}, fitGroups() {}, ensurePaperMeter: () => null,
     updatePaperMeter() {}, paperLabel: () => 'Services',
     getComputedStyle: node => ({ borderTopWidth: '0px', paddingTop: '0px', marginTop: '0px',
       marginBottom: `${10 + (parseFloat(node.style?.['--bq-flow-extra']) || 0)}px` }),
   };
-  vm.runInNewContext(source('  const serviceSequences = ', '  window.__bqScrollPaperTarget = ')
+  vm.runInNewContext(source('  const PAPER_OVERFLOW_SPARE = ', '  /* A split measuring pass')
+    + source('  const serviceSequences = ', '  window.__bqScrollPaperTarget = ')
     + '\nglobalThis.setup = setupServiceSequence;', context);
   const sequence = context.setup(sheet, scroller);
   const measure = () => vm.runInNewContext(`{

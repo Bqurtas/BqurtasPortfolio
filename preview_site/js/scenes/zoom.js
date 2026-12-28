@@ -117,6 +117,7 @@
     let items = [];
     let n = 0;
     let live = false;
+    let lit = false;  /* the canvas shows the works; the page's own pictures are out of sight */
     let wantFull = false;
 
     /* geometry, canvas CSS px; cached in measure */
@@ -180,7 +181,6 @@
       items = found;
       n = items.length;
       relabel();
-      stage.classList.add('is-live');
       live = true;
       if (ofNode) ofNode.data = ' / ' + pad2(n);
       layout();
@@ -236,7 +236,8 @@
       ox = (srect.left - crect.left) / k;
       oy = (srect.top - crect.top) / k;
       const sw = srect.width / k;
-      const gap = clamp(H * 0.028, 12, 26);
+      /* in a wide window the height is short: the counter stands closer under the picture */
+      const gap = lastGeom && lastGeom.wide ? clamp(H * 0.02, 6, 22) : clamp(H * 0.028, 12, 26);
       const bottom = hrect && hrect.height ? (hrect.top - crect.top) / k - gap : oy + srect.height / k;
       const ah = Math.max(120, bottom - oy), aw = Math.max(120, sw);
       cx = ox + aw / 2;
@@ -311,6 +312,7 @@
     function render(state) {
       const s = state || {};
       if (!live || !n || !W) return false;
+      if (!lit) { stage.classList.add('is-live'); lit = true; }
       if (!fullAsked && (s.active || (Number(s.enter) || 0) > 0)) { wantFull = true; loadFull(); }
       const ps = clamp(Number(Number.isFinite(s.ps) ? s.ps : s.p) || 0, 0, 1);
       depth = depthAt(ps);
@@ -349,6 +351,17 @@
       items.forEach((f) => { f.el.classList.remove('is-current'); drop(f.el, 'transform'); });
       drop(head, 'opacity');
       drop(fill, 'transform');
+      /* a card whose content no longer fits its window reads like any paper, at rest: the last
+         work stands there as a picture of the page. With the canvas empty and the pictures still
+         kept out of sight for it, the card had none. */
+      if (lit) {
+        stage.classList.remove('is-live');
+        lit = false;
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        if (countNode) countNode.data = pad2(n);
+        if (magNode) magNode.data = '×' + Math.round(Math.pow(RATIO, n - 1)).toLocaleString('en-US');
+      }
       shown = -1;
       painted = NaN;
       kindShown = '';

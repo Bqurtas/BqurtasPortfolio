@@ -330,7 +330,7 @@ test('after the first measure every scene card of the room is drawn once with it
   const [hero, alpha] = [log.lead[0].renders[0], log.alpha[0].renders[0]];
   assert.deepEqual({ p: hero.p, active: hero.active, enter: hero.enter, exit: hero.exit }, { p: 0, active: true, enter: 1, exit: 0 });
   assert.deepEqual({ p: alpha.p, active: alpha.active, enter: alpha.enter }, { p: 0, active: false, enter: 0 });
-  assert.deepEqual({ ...log.alpha[0].measures[0] }, { cardW: 1400, cardH: 800, fit: 1, rtl: false, phone: false, dpr: 2 });
+  assert.deepEqual({ ...log.alpha[0].measures[0] }, { cardW: 1400, cardH: 800, fit: 1, rtl: false, phone: false, wide: false, dpr: 2 });
   assert.equal(page.byId.hero.classList.contains('is-scene-active'), true);
   assert.equal(page.byId.hero.__bqScene.active, true, 'the public state is current');
   assert.equal(page.frames.size, 0, 'a settled deck keeps no frame');

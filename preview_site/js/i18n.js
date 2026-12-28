@@ -3300,3 +3300,19 @@ window.I18N_SCROLL = {
 Object.keys(window.I18N_SCROLL).forEach(function (lang) {
   window.I18N[lang] = Object.assign(window.I18N[lang] || {}, window.I18N_SCROLL[lang]);
 });
+
+/* Sorani: the lone «و» ("and") belongs to the word before it and never begins a line. The
+   tables above are written with plain spaces; the one before a «و» becomes a fixed space here,
+   once, for the browser's dictionary and for the pages the edge sends (both are built from
+   these files). i18n-more.js runs it again over the full tables. */
+window.__bqKeepWaw = function () {
+  var keep = function (value) {
+    if (typeof value === 'string') return value.replace(/ و (?=\S)/g, '\u00a0و ');
+    if (value && typeof value === 'object') Object.keys(value).forEach(function (key) { value[key] = keep(value[key]); });
+    return value;
+  };
+  Object.keys(window).forEach(function (name) {
+    if (/I18N|_COPY$/.test(name) && name !== 'CHAT_I18N') keep(window[name]);   // the chat's holds words a visitor types
+  });
+};
+window.__bqKeepWaw();

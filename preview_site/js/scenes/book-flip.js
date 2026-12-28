@@ -477,8 +477,9 @@
         edgeBase = Number.isFinite(base) && base >= 0 ? base : EDGE_BASE;
         edgeStep = Number.isFinite(step) && step >= 0 ? step : EDGE_STEP;
         edgeKey = '';
-        /* the picture is drawn CROP x the page: past the thumbnail the original comes in */
-        const next = pw > 0 ? Math.ceil(pw * CROP) + 'px' : '';
+        /* the picture is drawn CROP x the page, at the card's own scale (a large monitor draws
+           the card up to three times larger): past the thumbnail the original comes in */
+        const next = pw > 0 ? Math.ceil(pw * CROP * fit) + 'px' : '';
         if (next !== sizes) {
           sizes = next;
           for (let i = 0; i < N; i += 1) if (loaded[i] & 1) sharpen(i);

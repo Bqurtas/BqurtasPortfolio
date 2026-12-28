@@ -153,3 +153,58 @@ test('a measured width change supersedes a pending phone-height fit immediately'
   page.advance(200);
   assert.equal(fits, 1);
 });
+
+test('a turned window keeps the reader at the old place until everything is calm', () => {
+  const page = fixture();
+  page.window.scrollY = 5000;
+  page.window.fire('scroll');
+  page.window.innerWidth = 844;
+  page.window.fire('resize');
+  page.window.scrollY = 3100;                       // the browser moves the page by itself
+  page.window.fire('scroll');
+  assert.equal(page.gate.turned(), true);
+  assert.equal(page.gate.place(), 5000);
+  page.window.scrollY = 9000;                       // the deck has measured and put the card back
+  page.gate.settled();
+  page.window.fire('orientationchange');            // iOS says so late, and moves the page once more
+  page.window.scrollY = 8200;
+  page.window.fire('scroll');
+  assert.equal(page.gate.place(), 9000);
+  page.window.scrollY = 9000;
+  page.gate.settled();
+  page.advance(300);
+  assert.equal(page.gate.turned(), true);
+  page.gate.settled();                              // a later pass does not hold the reader longer
+  page.advance(99);
+  assert.equal(page.gate.turned(), true);
+  page.advance(1);
+  assert.equal(page.gate.turned(), false);
+  page.window.scrollY = 9400;
+  page.window.fire('scroll');
+  assert.equal(page.gate.place(), 9400, 'the reader scrolls on');
+});
+
+test('two fingers zooming the page in are not another window', () => {
+  const page = fixture();
+  let fits = 0;
+  page.gate.subscribe(() => fits++);
+  page.window.visualViewport.scale = 2;
+  page.window.innerWidth = 195;                     // Safari
+  page.window.visualViewport.fire('resize');
+  page.advance(200);
+  assert.equal(fits, 0);
+  assert.equal(page.gate.turned(), false);
+  page.window.visualViewport.scale = 1;
+  page.window.innerWidth = 390;
+  page.window.visualViewport.fire('resize');
+  assert.equal(fits, 0);
+  const start = main.indexOf('window.__bqPageWidth = '), end = main.indexOf(';\n', start) + 1;
+  const width = (window, clientWidth) => {
+    vm.runInNewContext(main.slice(start, end), { window, document: { documentElement: { clientWidth } }, Math });
+    return window.__bqPageWidth();
+  };
+  assert.equal(width({ innerWidth: 390, visualViewport: { scale: 1 } }, 390), 390);
+  assert.equal(width({ innerWidth: 195, visualViewport: { scale: 2 } }, 390), 390, 'Safari');
+  assert.equal(width({ innerWidth: 1440, visualViewport: { scale: 2 } }, 1425), 1440, 'Chrome, with a scrollbar');
+  assert.equal(width({ innerWidth: 1440 }, 1425), 1440);
+});

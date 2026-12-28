@@ -74,6 +74,9 @@
     clip.setAttribute('aria-hidden', 'true');
     const layer = document.createElement('div');
     layer.className = 'sx-hewler-stage';
+    /* out of sight until measure() gives it a place: a card taller than its window reads,
+       is never measured, and the coordinates stood in its corner */
+    layer.hidden = true;
     const canvas = document.createElement('canvas');
     canvas.className = 'sx-hewler-ink';
     const coords = document.createElement('span');
@@ -90,6 +93,7 @@
 
     /* geometry (layer CSS px) */
     let W = 0, H = 0, px = 1, rtl = false, on = false;
+    let tag = 1;                          // the coordinates' scale: the card's own, never under 1 (hewler.css)
     let box = null;                       // the canvas on screen: left, top, k (screen px per CSS px)
     let wordH = 0;
     let ink = [20, 20, 20];
@@ -127,12 +131,20 @@
       octx.textBaseline = 'alphabetic';
       if ('direction' in octx) octx.direction = rtl ? 'rtl' : 'ltr';
       octx.textAlign = rtl ? 'right' : 'left';
-      octx.font = fontFor(100);
-      const m0 = octx.measureText(text);
-      const a0 = m0.actualBoundingBoxAscent || 74, d0 = m0.actualBoundingBoxDescent || 4;
-      const size = Math.max(10, Math.min(w * 0.985 / Math.max(1, m0.width) * 100, h * 0.96 / Math.max(1, a0 + d0) * 100));
+      /* Fraunces sets small letters wider than large ones (optical size): measured once at
+         100px and drawn at 60, the word ran past the canvas and lost its last letter. So
+         it is measured again at the size it takes, until that size holds. */
+      let size = 100, m = null;
+      for (let i = 0; i < 4; i++) {
+        octx.font = fontFor(size.toFixed(1));
+        m = octx.measureText(text);
+        const a0 = m.actualBoundingBoxAscent || size * 0.74, d0 = m.actualBoundingBoxDescent || size * 0.04;
+        const next = Math.max(10, size * Math.min(w * 0.985 / Math.max(1, m.width), h * 0.96 / Math.max(1, a0 + d0)));
+        if (Math.abs(next - size) < 0.2) break;
+        size = next;
+      }
       octx.font = fontFor(size.toFixed(1));
-      const m = octx.measureText(text);
+      m = octx.measureText(text);
       const asc = m.actualBoundingBoxAscent || size * 0.74;
       octx.fillText(text, rtl ? w : 0, asc + 1);
       let data;
@@ -228,7 +240,7 @@
         SA[i] = Math.sin(a);
       }
       /* the coordinates sit under the word's lowest ink */
-      coords.style.setProperty('top', Math.round(Math.min(H - 16, sh.bottom + Math.max(10, wordH * 0.12))) + 'px');
+      coords.style.setProperty('top', Math.round(Math.min(H - 16 * tag, sh.bottom + Math.max(10, wordH * 0.12))) + 'px');
       built = true;
       painted = '';
     }
@@ -428,18 +440,24 @@
       };
       const hr = local(head.getBoundingClientRect(), base, k);
       const qr = local(quick.getBoundingClientRect(), base, k);
-      const gap = clamp(ph * 0.03, 14, 34);
+      const fit = parseFloat(cs.getPropertyValue('--bq-paper-fit')) || 1;
+      tag = Math.max(1, fit);
+      /* In a wide window the heading keeps the word's own room at its foot, as padding: the
+         word starts where that begins. Not at the title's edge: the title waits a little
+         lower for its entrance, so the word stood in one place before it and another after. */
+      const under = hr.bottom - (parseFloat(getComputedStyle(head).paddingBottom) || 0) * fit;
+      const gap = geom && geom.wide ? clamp(ph * 0.046, 22, 64) : clamp(ph * 0.03, 14, 34);
       const side = qr.left >= hr.right - 2 || qr.right <= hr.left + 2;
       let region = null;
       if (side) {
-        region = { x: hr.left, w: hr.width, y: hr.bottom + gap, h: inner.bottom - hr.bottom - gap };
+        region = { x: hr.left, w: hr.width, y: under + gap, h: inner.bottom - under - gap };
       } else {
         region = { x: qr.left, w: qr.width, y: qr.bottom + gap, h: inner.bottom - qr.bottom - gap };
         if (region.h < 72) region = { x: hr.left, w: hr.width, y: inner.top, h: hr.top - gap - inner.top };
       }
       /* a word needs room: below that the card simply stays as it is */
       if (!region || region.w < 160 || region.h < 60) { layer.hidden = true; return; }
-      const label = 26;
+      const label = 26 * tag;
       const maxWord = Math.min(region.w / 3.1, region.h - label, ph * 0.2);
       if (maxWord < 28) { layer.hidden = true; return; }
       W = Math.round(region.w);
@@ -502,6 +520,8 @@
       measure,
       render,
       reset() {
+        on = false;
+        layer.hidden = true;
         still();
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, canvas.width, canvas.height);

@@ -10,6 +10,18 @@
   display: flex !important;
   flex-direction: column !important;
   gap: clamp(10px, 1.7vh, 16px) !important;
+  overflow: visible !important;  /* the link's touch area reaches below the last line; the view cuts the wall */
+}
+
+/* a title that needs two lines breaks before its second voice, never inside it */
+:root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-title em {
+  white-space: nowrap !important;
+}
+
+/* in a card drawn small the labels keep their size by their font-size (_base.css); the older
+   floor by zoom (polish.css) would enlarge them a second time and cut the work's name */
+:root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-label {
+  zoom: 1 !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-view {
@@ -132,6 +144,7 @@
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-all {
+  position: relative !important;
   flex: none !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -141,6 +154,13 @@
   padding: 0 !important;
   color: var(--ink) !important;
   text-decoration: none !important;
+}
+
+/* the line is 16px high; a finger gets 40, more of it below, away from the tiles */
+:root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-all::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: calc(-10px / var(--bq-paper-fit, 1)) calc(-8px / var(--bq-paper-fit, 1)) calc(-15px / var(--bq-paper-fit, 1)) !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-n {
@@ -179,7 +199,7 @@
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     grid-template-rows: repeat(10, minmax(0, 1fr)) !important;
@@ -188,5 +208,121 @@
 
   :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-hud {
     gap: 12px !important;
+  }
+}
+
+/* on a phone the longest names ("Book Cover 63") were cut beside the link: a little less
+   tracking lets both stand on one line, and on the narrowest phones each has its own */
+@media (max-width: 424px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-label {
+    letter-spacing: .08em !important;
+  }
+}
+
+/* French has the longest words of the seven: it takes the two lines on every phone */
+@media (max-width: 440px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) {
+  :root[data-scenes][data-lang="fr"] #portfolio#portfolio#portfolio #wall .sx-wall-hud {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  :root[data-scenes][data-lang="fr"] #portfolio#portfolio#portfolio #wall .sx-wall-name {
+    min-block-size: 1.5em !important;
+  }
+
+  :root[data-scenes][data-lang="fr"] #portfolio#portfolio#portfolio #wall .sx-wall-all {
+    margin-inline-start: 0 !important;
+  }
+}
+
+@media (max-width: 380px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-hud {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-name {
+    min-block-size: 1.5em !important;
+    max-inline-size: 100% !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-all {
+    margin-inline-start: 0 !important;
+  }
+}
+
+/* wide: the wall fills its side of the sheet from top to bottom, and the way to the gallery
+   closes the words beside it, with the name of the work under the glass below it. The stage
+   gives up its own box, so the view and the labels take their places in the card's grid: one
+   group of words, one picture. The link needs 206px on one line. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > #wall.sx-card.paper-sheet > .paper-scroll {
+    display: grid !important;
+    grid-template: minmax(0, 1fr) auto auto minmax(0, 1fr) / max(33%, min(44%, 206px)) minmax(0, 1fr) !important;
+    row-gap: 0 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > #wall.sx-card.paper-sheet > .paper-scroll > .sx-head {
+    grid-area: 2 / 1 !important;
+    max-width: none !important;
+  }
+
+  /* a box that is gone carries no scale: its children take the card's (Safari measures a
+     child's place wrongly otherwise) */
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-stage {
+    display: contents !important;
+    zoom: 1 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall :is(.sx-wall-view, .sx-wall-hud) {
+    zoom: var(--bq-paper-fit, 1) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-view {
+    grid-area: 1 / 2 / -1 / 3 !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-hud {
+    grid-area: 3 / 1 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-block-start: clamp(14px, calc(3.2vh / var(--bq-paper-fit, 1)), 30px) !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-all {
+    max-inline-size: 100% !important;
+    margin-inline-start: 0 !important;
+    white-space: normal !important;
+  }
+
+  /* its line is kept even while no work is under the glass, so the words never move */
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-name {
+    order: 1 !important;
+    min-block-size: 1.5em !important;
+    max-inline-size: 100% !important;
+  }
+}
+
+/* a small window on its side: the longest link stays on one line */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-label {
+    letter-spacing: .1em !important;
+  }
+}
+
+/* a small box of a window whose card is read by scrolling (a page enlarged to 400 %): the wall
+   at rest is three rows of ten, not ten rows of slivers */
+@media (max-height: 340px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 340px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-stage:not(.is-live) .sx-wall-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+
+  :root[data-scenes] #portfolio#portfolio#portfolio #wall .sx-wall-stage:not(.is-live) .sx-wall-tile:nth-child(-n + 20) {
+    display: none !important;
   }
 }

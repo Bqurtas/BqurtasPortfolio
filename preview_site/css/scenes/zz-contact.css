@@ -1,0 +1,426 @@
+/* The contact room's two reading cards, the addresses (.contact-reach-sheet) and the letter
+   (.contact-pitch-sheet): what lets them answer to any window. Their own rules stand in
+   polish.css and know two layouts, side by side in a column 1160px wide and stacked on a
+   narrow window. On a phone on its side that stacked them (the first line cut, the rows
+   under the menu bar), and on an ultra-wide monitor it left a small block in the middle of
+   the sheet. Bundled after every scene. Seven ids: polish.css reaches six. */
+
+/* The smallest type stays readable when the card is drawn smaller: these labels stopped at
+   95 % of their size, and the tick box's line and the Kurdish and Arabic field labels shrank
+   all the way (under 10px). At the card's full size nothing changes. */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > :is(.contact-reach-sheet, .contact-pitch-sheet) :is(.section-num, .qc-card .mono, .pitch-head > .mono, .pitch-mail) {
+  zoom: max(1, calc(1 / var(--bq-paper-fit, 1))) !important;
+}
+
+/* the labels of the addresses at the size of the room's other labels, 10.5px (12px in Kurdish
+   and Arabic), in the line they had at 10px, so no row grows */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card .mono {
+  font-size: 10.5px !important;
+  line-height: 1.6 !important;
+}
+
+:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card .mono {
+  font-size: 12px !important;
+}
+
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .field label.checkbox,
+:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .field label {
+  font-size: max(12px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
+}
+
+/* upright and very wide windows: every label of the form at the same 12px */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6), (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes][dir] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .field label {
+    font-size: max(12px, calc(12px / var(--bq-paper-fit, 1))) !important;
+  }
+}
+
+/* On a 1280 x 720 screen the letter stood 13px taller than its sheet, one more than the deck
+   lets pass: it lost its entrance and scrolled inside for those 13px. */
+@media (min-width: 821px) and (max-height: 760px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .field label.checkbox {
+    margin-block-end: 0 !important;
+  }
+}
+
+/* its line of words must not squeeze the box itself */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .checkbox > input {
+  flex: 0 0 auto !important;
+}
+
+/* a hint longer than its field ends in an ellipsis, not in half a letter */
+:root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+
+/* a phone: the labels of the addresses each in one line, the four rows sharing a column as
+   wide as their language needs ("— Formgivare"), never narrower than polish.css has it */
+@media (max-width: 480px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .contact-quick {
+    grid-template-columns: minmax(max(84px, (100% - 16px) * .36 / 1.36), max-content) minmax(0, 1fr) !important;
+    column-gap: 16px !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card,
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card > div {
+    display: grid !important;
+    grid-column: 1 / -1 !important;
+    grid-template-columns: subgrid !important;
+    gap: normal !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card .mono {
+    white-space: nowrap !important;
+  }
+}
+
+/* the smallest: that column no wider than its longest label; and in the letter the visitor's
+   own address and number each across the whole width */
+@media (max-width: 340px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .contact-quick {
+    grid-template-columns: max-content minmax(0, 1fr) !important;
+    column-gap: calc(10px / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2:nth-of-type(2) > .field {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* "Start a conversation" in the three languages whose two lines are the longest. Where the
+   room's title outgrows this column (a laptop 1440px wide, and every larger screen) they
+   fell into three, a lone «بە» or "une" in the middle, and Kurmanji's last word ran past the
+   column. Each stops at the share of it that holds two lines. */
+:root[data-scenes][data-lang="ku"] body #contact > .contact-reach-sheet { --cr-title: 15.6cqw; }
+:root[data-scenes][data-lang="kmr"] body #contact > .contact-reach-sheet { --cr-title: 13.5cqw; }
+:root[data-scenes][data-lang="fr"] body #contact > .contact-reach-sheet { --cr-title: 13.2cqw; }
+
+@media (min-width: 821px) and (min-aspect-ratio: 83334/100000), (min-width: 821px) and (max-aspect-ratio: 33333/100000), (min-width: 440px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes]:is([data-lang="ku"], [data-lang="kmr"], [data-lang="fr"]) body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .section-head {
+    container-type: inline-size;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .section-title {
+    font-size: min(var(--room-title), var(--cr-title, 100vw)) !important;
+  }
+}
+
+/* a large upright window: heading, list and the city's name under them stand as one group in
+   the middle of the sheet (hewler.js fills what is left under the list) */
+@media (min-width: 821px) and (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet > .paper-scroll > .sheet-mid {
+    margin-block-end: calc(min((100svh - 100vw) * .36, 28vw) / var(--bq-paper-fit, 1)) !important;
+  }
+}
+
+/* Kurdish on an upright tablet as well: its title takes two lines there, and the room left
+   above and under the group was too little for the word on either side */
+@media (min-width: 560px) and (max-width: 820px) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes][data-lang="ku"] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet > .paper-scroll > .sheet-mid {
+    margin-block-end: calc(min((100svh - 100vw) * .36, 28vw) / var(--bq-paper-fit, 1)) !important;
+  }
+}
+
+/* a finger needs 40 px: the address and the tick box reach past their letters, unseen */
+@media (pointer: coarse) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-mail {
+    position: relative !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-mail::after {
+    content: '';
+    position: absolute;
+    inset: -13px -10px;
+  }
+}
+
+/* under 821px the tick box's line is 44px high; a longer phone on its side gets the same, a
+   tablet, whose whole letter fits its sheet, the reach alone */
+@media (pointer: coarse) and (min-width: 821px) and (max-height: 560px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .checkbox {
+    min-block-size: calc(44px / var(--bq-paper-fit, 1)) !important;
+  }
+}
+
+@media (pointer: coarse) and (min-width: 821px) and (min-height: 561px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .checkbox {
+    position: relative !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .checkbox::after {
+    content: '';
+    position: absolute;
+    inset: -12px -8px;
+  }
+}
+
+/* A window much wider than it is tall: the two join the room's other wide cards. The sheet's
+   margins are those of zz-wide.css, the words stand on the same axis as the signing card's
+   (sign.css), the list or the form over the whole free height beside them. */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  /* ---- the frame both cards share ---- */
+  /* --cr-frame: the sheet's free height over the menu bar, in the card's own scale */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > :is(.contact-reach-sheet, .contact-pitch-sheet) {
+    --cr-top: clamp(14px, 4.4svh, 64px);
+    --cr-foot: calc(var(--bq-dock-top, 92px) - var(--bq-deck-gutter, 10px) + max(10px, 2svh));
+    --cr-frame: calc((100svh - 2 * var(--bq-deck-gutter, 10px) - var(--cr-top) - var(--cr-foot)) / var(--bq-paper-fit, 1));
+    --cr-gap: calc(clamp(20px, 3.6vw, 96px) / var(--bq-paper-fit, 1));
+    --cr-words: 36%;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > :is(.contact-reach-sheet, .contact-pitch-sheet) > .paper-scroll {
+    padding-block: var(--cr-top) var(--cr-foot) !important;
+    padding-inline: max(clamp(24px, 3.4vw, 56px), calc((100vw - 250vh) / 2)) !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > :is(.contact-reach-sheet, .contact-pitch-sheet) > .paper-scroll > .sheet-mid {
+    inline-size: 100% !important;
+    max-inline-size: none !important;
+    margin-inline: 0 !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet > .paper-scroll > .sheet-mid,
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > .contact-pitch-sheet .pitch-wrap {
+    grid-template-columns: var(--cr-words) minmax(0, 1fr) !important;
+    gap: 0 var(--cr-gap) !important;
+  }
+
+  /* the small labels: a little more beside the large type of an ultra-wide monitor */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > :is(.contact-reach-sheet, .contact-pitch-sheet) :is(.section-num, .qc-card .mono, .pitch-head > .mono, .pitch-mail) {
+    margin: 0 !important;
+    font-size: max(10.5px, min(1.5svh, 22px) / max(1, var(--bq-paper-fit, 1))) !important;
+  }
+
+  :root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact#contact > :is(.contact-reach-sheet, .contact-pitch-sheet) :is(.section-num, .qc-card .mono, .pitch-head > .mono) {
+    font-size: max(12px, min(1.7svh, 25px) / max(1, var(--bq-paper-fit, 1))) !important;
+  }
+
+  /* ---- the addresses: four rows share the free height ---- */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet > .paper-scroll > .sheet-mid {
+    flex: 1 0 auto !important;
+    align-items: stretch !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .contact-quick {
+    position: static !important;
+    grid-template-rows: repeat(4, minmax(0, 1fr)) !important;
+    min-block-size: calc(168px / var(--bq-paper-fit, 1)) !important;
+    container-type: size;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: center !important;
+    padding-block: 0 !important;
+  }
+
+  /* room for the longest label in one line ("— Formgivare", "— WhatsApp") */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card > div {
+    grid-template-columns: minmax(calc(96px / var(--bq-paper-fit, 1)), .36fr) minmax(0, 1fr) !important;
+    gap: calc(clamp(10px, 1.4vw, 24px) / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card .mono {
+    white-space: nowrap !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .qc-card p {
+    font-size: max(18px, min(6.9cqh, 5.2cqw)) !important;
+  }
+
+  /* the words and, under them, the city's name in ink (hewler.js finds its place under the
+     title): the heading keeps that word's room, so the two are centred as one */
+  /* --cr-city: the word's height, a share of the column (Kufi's stands taller for its width
+     than Fraunces' capitals); --cr-lines: the title's two lines, in its own size */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet {
+    --cr-city: 24;
+    --cr-label: 26px;
+    --cr-lines: 2.16;
+  }
+
+  :root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet {
+    --cr-city: 31;
+    --cr-label: 31px;
+    --cr-lines: 2.56;
+  }
+
+  :root[data-scenes][data-lang="ar"] body #contact#contact#contact#contact#contact#contact#contact > .contact-reach-sheet {
+    --cr-lines: 1.16;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .section-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    align-self: center !important;
+    gap: calc(max(8px, 1.6svh) / var(--bq-paper-fit, 1)) !important;
+    padding-block-end: calc(min(var(--cr-city) * 1%, 19svh / var(--bq-paper-fit, 1)) + (24px + 5svh) / var(--bq-paper-fit, 1)) !important;
+    container-type: inline-size;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .section-title {
+    max-inline-size: none !important;
+    /* never more than its label and that word leave of the free height: on a phone on its side,
+       with the browser's own bar, two Kurdish lines pushed the last row under the menu bar */
+    font-size: min(15cqw, var(--cr-title, 15cqw), 14svh / var(--bq-paper-fit, 1), max(21px / var(--bq-paper-fit, 1), (var(--cr-frame) - min(var(--cr-city) * 1cqw, 19svh / var(--bq-paper-fit, 1)) - (var(--cr-label) + 24px + 5svh) / var(--bq-paper-fit, 1)) / var(--cr-lines))) !important;
+  }
+
+  /* what the taller Kufi line adds over the first line and under the last */
+  :root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact#contact .contact-reach-sheet .section-title {
+    margin-block: -.12em !important;
+  }
+
+  /* ---- the letter: its words stay beside the form while it is read ---- */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head.pitch-head--compact {
+    position: sticky !important;
+    top: calc(var(--cr-top) / var(--bq-paper-fit, 1)) !important;
+    align-self: start !important;
+    justify-content: center !important;
+    gap: calc(max(6px, 1.6svh) / var(--bq-paper-fit, 1)) !important;
+    min-block-size: min(100%, var(--cr-frame)) !important;
+    margin: 0 !important;
+    container-type: inline-size;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head h3 {
+    max-inline-size: none !important;
+    margin: 0 !important;
+    font-size: max(calc(21px / var(--bq-paper-fit, 1)), min(var(--cr-letter, 10.6cqw), 8svh / var(--bq-paper-fit, 1))) !important;
+    line-height: 1.1 !important;
+    /* the same break in a wide column as on a phone: after the dash */
+    text-wrap: balance;
+  }
+
+  :root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head h3 {
+    line-height: 1.4 !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head .section-lede {
+    margin: 0 !important;
+    font-size: max(calc(12.5px / var(--bq-paper-fit, 1)), min(15.5px, 4.2cqw)) !important;
+    line-height: 1.5 !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-mail {
+    padding: 0 !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: calc(clamp(8px, 1.5svh, 26px) / var(--bq-paper-fit, 1)) calc(clamp(10px, 1.6vw, 32px) / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .row-2 > .field {
+    grid-column: auto !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .field {
+    justify-content: flex-end !important;
+  }
+}
+
+/* a small phone on its side: the letter's words are many (four or five lines under a title of
+   three in Turkish and Kurdish); a wider column and a tighter group keep them over the bar */
+@media (min-width: 440px) and (max-width: 700px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact > .contact-pitch-sheet {
+    --cr-words: 40.5%;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head.pitch-head--compact {
+    gap: calc(4px / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head .section-lede {
+    line-height: 1.42 !important;
+  }
+
+  /* (the field itself keeps its 16px: under that an iPhone zooms the page in) */
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form :is(input, textarea)::placeholder {
+    font-size: .94em !important;
+  }
+}
+
+/* the smallest: those words alone are taller than the free height, so they are read on with
+   the form instead of standing with their last line under the bar */
+@media (min-width: 440px) and (max-width: 540px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 290px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head.pitch-head--compact {
+    position: static !important;
+    justify-content: flex-start !important;
+    min-block-size: 0 !important;
+  }
+}
+
+/* "Pitch your project — in one careful letter." is longer in these languages. Beside the form
+   it took three lines, in Kurdish with a lone «بە» at the end of one, and on a phone on its
+   side the words stood taller than the free height. Each stops at the share of the column
+   that holds it in two, broken after the dash as in English (the two that would balance it
+   the other way are left to fill their first line). */
+@media (min-width: 821px) and (max-height: 560px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes][data-lang="fr"] body #contact > .contact-pitch-sheet { --cr-letter: 9.1cqw; }
+  :root[data-scenes][data-lang="sv"] body #contact > .contact-pitch-sheet { --cr-letter: 9.05cqw; }
+  :root[data-scenes][data-lang="kmr"] body #contact > .contact-pitch-sheet { --cr-letter: 8.45cqw; }
+  :root[data-scenes][data-lang="tr"] body #contact > .contact-pitch-sheet { --cr-letter: 9.4cqw; }
+
+  :root[data-scenes]:is([data-lang="fr"], [data-lang="sv"]) body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head h3 {
+    text-wrap: wrap;
+  }
+}
+
+@media (min-width: 821px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 821px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes][data-lang="ku"] body #contact > .contact-pitch-sheet { --cr-letter: 8.15cqw; }
+
+  :root[data-scenes][data-lang="ku"] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-head h3 {
+    text-wrap: wrap;
+  }
+}
+
+/* a laptop's window under its browser's bars (561 to 760px high) and a small upright tablet:
+   the letter stands at the side of the last three lines, so the whole form keeps over the menu
+   bar without a scroll */
+@media (min-width: 560px) and (min-height: 561px) and (max-height: 760px) and (max-aspect-ratio: 23333/10000), (min-width: 560px) and (max-width: 820px) and (min-height: 761px) and (max-height: 1000px) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2 + .field,
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2 + .field ~ :is(.field, .pitch-submit) {
+    grid-column: 1 !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2 + .field + .field {
+    grid-column: 2 !important;
+    grid-row: 5 / span 3 !important;
+    align-self: stretch !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form textarea {
+    flex: 1 0 auto !important;
+    block-size: 0 !important;
+    min-block-size: calc(100px / var(--bq-paper-fit, 1)) !important;
+  }
+}
+
+/* a low window with room to the side: the short fields four in a row; under them the letter
+   itself, as tall as the window lets it be, with the last three lines at its side. So the
+   whole form stands over the menu bar without a scroll. */
+@media (min-width: 1180px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 1180px) and (max-height: 740px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form {
+    grid-template: auto auto 1fr auto auto / repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > :is(.field, .pitch-submit) {
+    grid-column: span 2 !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2 + .field {
+    align-self: start !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2 + .field + .field {
+    grid-row: span 3 !important;
+    align-self: stretch !important;
+  }
+
+  :root[data-scenes] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form textarea {
+    flex: 1 0 auto !important;
+    block-size: calc(clamp(64px, 100svh - 400px, 300px) / var(--bq-paper-fit, 1)) !important;
+    min-block-size: 0 !important;
+  }
+}

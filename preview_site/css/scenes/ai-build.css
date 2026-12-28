@@ -37,6 +37,9 @@
   --sx-ai-bar-h: 30px;
   --sx-ai-tab-h: 26px;
   --sx-ai-status-h: 22px;
+  /* the smallest words, as the eye sees them: on a card drawn small (a low window, a small
+     phone) they stop here, the picture gives way instead. At full size nothing changes. */
+  --sx-ai-least: calc(10.5px / var(--bq-paper-fit, 1));
 }
 
 /* dark: the sheet stays white and its drawing dark; the window stays the program's dark UI,
@@ -191,7 +194,7 @@
   display: block !important;
   margin: 14px 0 0 !important;
   font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
-  font-size: 12.5px !important;
+  font-size: max(12.5px, var(--sx-ai-least)) !important;
   font-weight: 600 !important;
   font-style: normal !important;
   line-height: 1.4 !important;
@@ -205,7 +208,7 @@
   margin: 0 !important;
   padding: 0 !important;
   font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
-  font-size: 11px !important;
+  font-size: max(11px, var(--sx-ai-least)) !important;
   font-weight: 500 !important;
   font-style: normal !important;
   line-height: 1.5 !important;
@@ -221,6 +224,7 @@
 
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-step {
   flex: none !important;
+  zoom: 1 !important;   /* the labels' shared floor (polish.css) would enlarge it a second time */
   width: 27em !important;
   max-width: 100% !important;
   overflow: hidden !important;
@@ -291,7 +295,7 @@
   grid-template-rows: var(--sx-ai-bar-h) var(--sx-ai-tab-h) minmax(0, 1fr) var(--sx-ai-status-h);
   margin: 0;
   padding: 0;
-  font-size: 11px;
+  font-size: max(11px, var(--sx-ai-least));
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
@@ -314,7 +318,7 @@
 
 /* desktop: the window stops short of the desk's sides (the page's back-to-top button sits in
    the paper's lower corner); the pasteboard is wider than the artboard needs anyway */
-@media (min-width: 821px) {
+@media (min-width: 821px) and (min-aspect-ratio: 83334/100000), (min-width: 821px) and (max-aspect-ratio: 33333/100000), (min-width: 440px) and (min-aspect-ratio: 4/3) {
   :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) {
     inset: 0 48px;
   }
@@ -384,9 +388,11 @@
   border-radius: 4px 4px 0 0;
   background: var(--sx-ai-board);
   color: var(--sx-ai-text);
-  font-size: 10.5px;
+  font-size: max(10.5px, var(--sx-ai-least));
 }
 
+/* on a low window the tools stand closer, so that the last of them, the fill and stroke
+   squares the take fills, never goes under the status line */
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-tools {
   grid-column: 1;
   grid-row: 2 / 4;
@@ -395,7 +401,7 @@
   align-items: center;
   gap: 3px;
   min-height: 0;
-  padding: 8px 0 0;
+  padding: 8px 0 6px;
   overflow: hidden;
   border-right: 1px solid var(--sx-ai-rule);
   background: var(--sx-ai-side);
@@ -404,9 +410,10 @@
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-ic {
   display: grid;
   place-items: center;
-  flex: none;
+  flex: 0 1 auto;
   width: 30px;
   height: 28px;
+  min-height: 18px;
   border-radius: 5px;
   color: var(--sx-ai-text);
 }
@@ -452,12 +459,14 @@
   background: var(--sx-ai-board);
 }
 
+/* a panel that finds no room goes to a second column, outside the box: whole or not at all */
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-panels {
   grid-column: 3;
   grid-row: 2 / 4;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  gap: 14px 40px;
   min-width: 0;
   min-height: 0;
   padding: 10px 10px 0;
@@ -469,6 +478,7 @@
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-panel {
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-width: 0;
 }
 
@@ -485,7 +495,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
   height: 22px;
   overflow: hidden;
   white-space: nowrap;
@@ -493,7 +503,7 @@
 
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-prop > .sx-mono {
   color: var(--sx-ai-soft);
-  font-size: 10px;
+  font-size: max(10px, calc(var(--sx-ai-least) * .95));
   /* a narrow panel ends the value with an ellipsis instead of cutting a glyph;
      clipped across only, so no letter loses its top or foot */
   min-width: 0;
@@ -598,7 +608,7 @@
   white-space: nowrap;
   background: var(--sx-ai-bar);
   color: var(--sx-ai-soft);
-  font-size: 10.5px;
+  font-size: max(10.5px, var(--sx-ai-least));
 }
 
 /* ---- the sheet: on the desk at rest (centred, a little under the desk's height), on the
@@ -708,7 +718,7 @@
   border-radius: 6px;
   background: var(--sx-ai-on);
   color: var(--sx-ai-hi) !important;
-  font-size: 11px !important;
+  font-size: max(11px, var(--sx-ai-least)) !important;
   line-height: 1 !important;
   letter-spacing: .08em !important;
   opacity: 0;
@@ -803,13 +813,19 @@
 
 /* ---- phones: the name over its role, the step under them; a smaller window without its
    panels, centred on the desk; the sheet nearly as wide as the card ---- */
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #design#design#design #aiBuild {
     --sx-ai-tools-w: 34px;
     --sx-ai-panel-w: 0px;
     --sx-ai-bar-h: 26px;
     --sx-ai-tab-h: 22px;
     --sx-ai-status-h: 20px;
+  }
+
+  /* the sheet is nearly as wide as the card: the pencil leaves over the card's own edge, it is
+     not cut by the stage's, a few pixels before it */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-stage {
+    overflow: visible !important;
   }
 
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-top {
@@ -850,7 +866,7 @@
   }
 
   :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
-    font-size: 10px !important;
+    font-size: max(10px, calc(var(--sx-ai-least) * .95)) !important;
   }
 
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-step {
@@ -911,7 +927,7 @@
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-doc {
     height: 19px;
     padding: 0 10px;
-    font-size: 10px;
+    font-size: max(10px, calc(var(--sx-ai-least) * .95));
   }
 
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-ic {
@@ -933,7 +949,7 @@
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-status {
     gap: 12px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: max(10px, calc(var(--sx-ai-least) * .95));
   }
 
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-sheet {
@@ -950,10 +966,21 @@
     height: 40cqw;
   }
 
+  /* (up to the pasteboard's edges: "Saved" is a longer word in French, Turkish, Kurmanji) */
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-toast {
+    max-width: calc(100% - 8px);
     margin-bottom: 12px !important;
     padding: 8px 11px !important;
-    font-size: 10px !important;
+    font-size: max(10px, calc(var(--sx-ai-least) * .9)) !important;
+  }
+}
+
+/* the smallest phones, a closed foldable: the note without its tracking, so it stays whole */
+@media (max-width: 359px) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-toast {
+    padding-inline: 8px !important;
+    font-size: max(10px, calc(var(--sx-ai-least) * .86)) !important;
+    letter-spacing: 0 !important;
   }
 }
 
@@ -967,15 +994,343 @@
   text-transform: none !important;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px), (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
   :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
     margin-top: 8px !important;
-    font-size: 11px !important;
+    font-size: max(11px, var(--sx-ai-least)) !important;
     letter-spacing: .22em !important;
   }
 
   :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
     font-size: 13px !important;
     letter-spacing: 0 !important;
+  }
+}
+
+/* the largest upright screens (an iPad Pro, a monitor on its side) are the phone's page, not a
+   small head over a large sheet: his name keeps its share of the card and the lines under it
+   follow. The sheet leaves the pencil, whose eraser stands over the sheet's upper edge, the
+   air it needs under the step. */
+@media (min-width: 821px) and (min-aspect-ratio: 1/3) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name {
+    --sx-ai-name-w: 64cqi;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-desk {
+    --sx-ai-s: min(96cqw, calc(100cqh - 124px));
+  }
+}
+
+@media (min-width: 821px) and (max-aspect-ratio: 2/3) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name {
+    --sx-ai-name-w: 78cqi;
+  }
+
+  :root[data-scenes]:not([dir="rtl"]) #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    margin-top: 14px !important;
+    font-size: 15px !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
+    font-size: 13px !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    font-size: 17px !important;
+  }
+}
+
+/* ---- a window much wider than it is tall (a phone on its side, a low browser window, an
+   ultra-wide monitor): his name, his role and the step stand beside the sheet, start side,
+   like the words of the other cards (zz-wide.css), and the sheet takes the whole free height.
+   Stacked, the head left it fifty pixels on a phone. 36 parts of the width for the words, 4
+   between, 60 for the sheet; the drawing keeps its square in the sheet's middle. Shares, not
+   lengths: Safari does not scale a grid's gap with the card. The smallest text is divided by
+   the card's own scale. ---- */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-track: .1em;
+  }
+
+  /* the name stands in the column's middle, so the stage needs no room above it; the pencil
+     leaves over the card's own edge, not the stage's, where the sheet ends */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-stage {
+    grid-template-columns: 36% minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    gap: 0 4% !important;
+    min-height: 0 !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    overflow: visible !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-top {
+    grid-area: 1 / 1 !important;
+    align-self: center !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    text-align: start !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 {
+    text-align: start !important;
+  }
+
+  /* his name across the whole column. The handwriting begins 1.4 % inside its box and ends as
+     far from the other edge: the box is that much wider, so the ink itself stands on the
+     column's edges, over the first letter of his role (both margins: Kurdish and Arabic
+     hold it by the right one) */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name {
+    --sx-ai-name-w: 37.1cqi;
+    max-inline-size: none !important;
+    margin: 0 -.52cqi !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    margin-top: max(10px, 1.1cqi) !important;
+    font-size: max(var(--sx-ai-least), .9cqi) !important;
+    letter-spacing: .2em !important;
+  }
+
+  /* (the cue lies in the desk, so its cqi is the desk's) */
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
+    font-size: max(var(--sx-ai-least), .78cqi) !important;
+    letter-spacing: var(--sx-ai-track) !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-cue {
+    font-size: max(11px, var(--sx-ai-least), 1cqi) !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-step {
+    width: 100% !important;
+    margin-top: max(7px, .55cqi) !important;
+    text-align: start !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    font-size: max(14px, 1.05cqi) !important;
+    letter-spacing: 0 !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
+    font-size: max(12px, var(--sx-ai-least), .82cqi) !important;
+    letter-spacing: 0 !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-cue {
+    font-size: max(12px, var(--sx-ai-least), 1cqi) !important;
+  }
+
+  /* the cue at the foot of the words' column, its last line on the sheet's lower edge. It
+     lies in the desk, so the column is counted from there: 40 / 60 back, 36 / 60 wide */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-cue {
+    inset-block: auto 0 !important;
+    inset-inline: -66.6667% auto !important;
+    inline-size: 60% !important;
+    max-width: none !important;
+    justify-content: flex-start !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-desk {
+    grid-area: 1 / 2 !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-sheet {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+  }
+
+  /* the pencil from the drawing's square (cqmin), its point at the same 32.999 % / 28.086 %;
+     the units stay inside the transform: scripts/css-container-units.mjs counts on it */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-pencil {
+    width: 3.6cqmin;
+    height: 30cqmin;
+    transform: translate(calc(50cqw - 17.001cqmin - 50%), calc(50cqh - 21.914cqmin - 100%)) rotate(31deg);
+  }
+
+  /* the construction lines run across the whole sheet, as a calligrapher rules it; the words
+     and their slants keep their place in the middle */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-ruling {
+    clip-path: inset(0 4%);
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-guides line:not(.sx-ai-slant) {
+    transform: scaleX(3);
+    transform-origin: 500px 0;
+  }
+
+  /* ---- the program's window, over the whole of the sheet's column. A menu word that finds no
+     room goes to a second row, outside the box, instead of being cut in half ---- */
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) {
+    inset: 0;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-bar {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    column-gap: 13px;
+    row-gap: 8px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-bar > span:not(.sx-ai-mark) {
+    line-height: var(--sx-ai-bar-h);
+  }
+}
+
+/* a phone on its side, a low window: the program as it looks on a small screen, its tools in
+   two columns and a slimmer frame, so that the artboard keeps the height */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-tools-w: 60px;
+    --sx-ai-bar-h: 26px;
+    --sx-ai-tab-h: 22px;
+    --sx-ai-status-h: 20px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-win {
+    border-radius: 10px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-mark {
+    width: 18px;
+    height: 18px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-doc {
+    height: 19px;
+    padding: 0 10px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 24px;
+    gap: 3px 0;
+    align-content: start;
+    justify-items: center;
+    padding: 6px 3px 0;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-ic {
+    width: 25px;
+    height: 24px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-ic svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-fs {
+    grid-column: 1 / -1;
+    width: 26px;
+    height: 26px;
+    margin-top: 4px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-fs svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-toast {
+    margin-bottom: 9px !important;
+    padding: 7px 11px !important;
+  }
+}
+
+/* a low window's panel is narrower than the size line; the line is left out, not cut */
+@media (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 719px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-ph + .sx-ai-prop {
+    display: none;
+  }
+}
+
+/* phones and the narrower low windows have no room for the panels at all, the drawing needs
+   it; the lowest windows give the status line's height to the artboard as well */
+@media (min-width: 440px) and (max-width: 1180px) and (min-aspect-ratio: 4/3) and (max-height: 560px), (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-panel-w: 0px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-panels {
+    display: none;
+  }
+}
+
+@media (min-width: 440px) and (max-height: 430px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-status-h: 0px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-status {
+    display: none;
+  }
+}
+
+/* the narrowest of them (a small phone on its side): the capitals stand closer, so that his
+   role stays on one line and the cue on two; a long step may take a second line, whose room
+   is kept, so the name never moves while the take plays */
+@media (min-width: 440px) and (max-width: 760px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-track: .02em;
+  }
+
+  :root[data-scenes]:not([dir="rtl"]) #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    letter-spacing: .06em !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-step {
+    min-height: 3em !important;
+    white-space: normal !important;
+    text-wrap: balance;
+  }
+
+  /* the note fits the narrow pasteboard in every language, whole */
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-toast {
+    max-width: calc(100% - 8px);
+    padding-inline: 8px !important;
+    font-size: calc(10px / var(--bq-paper-fit, 1)) !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* a small box of a window (a page enlarged to 400 %): the sheet takes the height its cue had,
+   and the pencil keeps to the sheet */
+@media (max-height: 340px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 340px) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-name {
+    --sx-ai-name-w: min(62cqi, 330px);
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-top {
+    gap: 5px !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
+    margin-top: 4px !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-desk {
+    --sx-ai-s: min(96cqw, calc(100cqh - 6px));
+    --sx-ai-st: 3px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-cue {
+    display: none !important;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-pencil {
+    width: 5.4cqh;
+    height: 45cqh;
+  }
+}
+
+/* a wide window at 300 % on a small laptop (the role takes two lines there), or lower than any
+   phone on its side: the step stood right on the cue, so the cue gives way */
+@media (min-width: 440px) and (max-width: 540px) and (max-height: 290px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 245px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes] #design#design#design #aiBuild .sx-ai-cue {
+    display: none !important;
   }
 }

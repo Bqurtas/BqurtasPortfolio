@@ -30,8 +30,12 @@
    made smaller than the CSS size), the resting line breaks are locked with every book open (a
    one-letter word, "I", "û", "i", "و", or a short article or preposition, "the", "in", "لە",
    "في", never ends a line: it is glued to the word after it, as a book is glued to its word;
-   and of the settings with the fewest lines, one that leaves a word alone on a line costs
-   more), and the centre of every letter is read for the pointer. render() writes CSSOM only (letter
+   the Sorani "و" never starts one either; and of the settings with the fewest lines, one that
+   leaves a word alone on a line, or a line half empty, costs more), and the centre of every
+   letter is read for the pointer. Where two covers come to stand over one another in
+   neighbouring lines they are cut lower (.is-close) and keep a word space between them. In a low, wide window the sentence is
+   the whole picture: there the scene looks for the number of lines at which the type grows
+   largest, so it fills the sheet's height or its width. render() writes CSSOM only (letter
    weights, each book's opening, its leaves' swing), change-detected, and reads no layout. */
 (function sceneStatementLive() {
   'use strict';
@@ -46,6 +50,7 @@
   const K = 140;                        // the pointer's spring
   const C = 17;
   const FIT_H = 0.9;                    // the sentence's share of the stage's height, at most
+  const FIT_W = 0.9;                    // ...and of its width, where it fills the sheet (the wave's heavier letters widen a line)
 
   /* The sentence with its places, as the old home statement set it (recent-work.js LINES at main
      5f775a3; without the {} each line is sx.statement.line). Three of the four places hold a book:
@@ -73,7 +78,15 @@
   const RING = 4;            // pictures per book: the cover before, the cover, the next two
   const COVER_RATIO = 320 / 500;  // the mock-up files (617 x 964) whose cover the CSS crops out
 
-  const LONE = 0.25;         // a line holding one word costs as much as one left half empty
+  const LONE = 0.25;         // a line holding one word costs as much as one left half empty...
+  const SHORT = 0.42;        // ...and so does a line of small words no longer than one
+  const NEAR = 0.3;          // em: covers of neighbouring lines closer than this, side to side, read as one picture
+  const UNEVEN = 0.7;        // the shortest line over the longest: under this a setting looks ragged
+  /* a low, wide window: how far the type may give way (of the largest it could be) for a better
+     setting, and what covers that touch and uneven lines cost in that trade */
+  const GIVE = 0.84;
+  const TOUCH = 0.1;
+  const RAGGED = 0.14;
 
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -170,6 +183,10 @@
     let half = 6;              // half the wave's width, in units
     let reach = 200;           // the pointer's reach, in the stage's layout pixels
     let locked = false;
+    let phone = false;         // the window's class (measure): upright, or low and wide
+    let wide = false;
+    let cut = '';              // the letters' optical size, as a font setting
+    let zoom = 1;              // the paper's scale (--bq-paper-fit): how much larger they are seen
     let origin = null;         // the stage on screen: left, top, k (screen px per layout px), at
     let ptr = null;
     let springs = false;       // a spring is still moving
@@ -350,6 +367,18 @@
         /* the book and the word it stands before never part at a line's end, nor a one-letter
            word and the word after it: they share one unbreakable group */
         let g = hold;
+        if (!g && word === 'و' && items.length) {
+          /* the lone «و» never starts a line: it stays with the word before it as well */
+          const before = items[items.length - 1];
+          g = before;
+          if (!before.classList.contains('sx-sl-g')) {
+            g = doc.createElement('span');
+            g.className = 'sx-sl-g';
+            before.replaceWith(g);
+            g.appendChild(before);
+            items[items.length - 1] = g;
+          }
+        }
         if (g) {
           g.appendChild(doc.createTextNode(' '));
         } else {
@@ -380,19 +409,168 @@
       return true;
     };
 
+    /* Fraunces draws its letters finer and narrower the larger they are seen. On a zoomed paper a
+       browser reckons that size now with the zoom and now without it, and keeps what it found:
+       a tablet turned on its side had its sentence a sixth wider, and in five lines where a new
+       visit set four. So the size they are seen at is said outright (px is the size set). */
+    const trim = (px) => {
+      cut = rtl ? '' : '"opsz" ' + clamp(px * zoom, 9, 144).toFixed(2);
+      copy.style.fontVariationSettings = cut;
+    };
+
+    /* What the lines are made of at the size the type has now, in em: each item's width, the
+       covers inside it (from its start side), and the space between two items. Measure time only. */
+    const read = (spaceEm) => {
+      const sr = stage.getBoundingClientRect();
+      const k = sr.width / (stage.offsetWidth || sr.width || 1) || 1;
+      let fontPx = 60;
+      let pitch = 1.08;
+      try {
+        const cs = getComputedStyle(copy);
+        fontPx = parseFloat(cs.fontSize) || 60;
+        pitch = (parseFloat(cs.lineHeight) || fontPx * 1.08) / fontPx;
+      } catch (error) { /* keep */ }
+      const em = k * fontPx;
+      let tall = 0;
+      const spots = items.map(() => []);
+      const widths = items.map((el, i) => {
+        const r = el.getBoundingClientRect();
+        el.querySelectorAll('.sx-sl-book').forEach((book) => {
+          const b = book.getBoundingClientRect();
+          const a = (rtl ? r.right - b.right : b.left - r.left) / em;
+          spots[i].push([a, a + b.width / em]);
+          tall = Math.max(tall, b.height / em);
+        });
+        return r.width / em;
+      });
+      /* tight: a cover fills its line, so covers of two neighbouring lines touch */
+      return { widths, spots, space: spaceEm, fontPx, pitch, tight: tall > pitch - 0.1 };
+    };
+
+    /* The items in n lines no wider than room: the most even setting, the least sum of the
+       squared room each line leaves, where a line holding a single word (or a single book with
+       its word) costs more; with apart, so do two covers that would touch in neighbouring lines.
+       CSS balance would do the first part up to six lines; a phone sets seven or eight.
+       -> { starts, cost, even, touching }, or null where no such setting exists. */
+    const setIn = (n, m, room, apart) => {
+      const M = m.widths.length;
+      const pre = [0];
+      for (let i = 0; i < M; i += 1) pre.push(pre[i] + m.widths[i]);
+      const span = (i, j) => pre[j + 1] - pre[i] + (j - i) * m.space;
+      const price = (w, i, j) => (room - w) * (room - w) + ((i === j && M > 1) || w < SHORT * room ? LONE * room * room : 0);
+      /* the covers of the line i..j, from the middle every line is centred on */
+      const placed = (i, j) => {
+        const out = [];
+        const from = -span(i, j) / 2;
+        for (let x = i; x <= j; x += 1) {
+          m.spots[x].forEach(([a, b]) => {
+            const at = from + pre[x] - pre[i] + (x - i) * m.space;
+            out.push([at + a, at + b]);
+          });
+        }
+        return out;
+      };
+      const touches = (s, i, j) => {
+        if (!m.tight) return 0;
+        const under = placed(i, j);
+        let hits = 0;
+        if (under.length) placed(s.i, s.j).forEach((p) => under.forEach((q) => { if (Math.max(p[0], q[0]) - Math.min(p[1], q[1]) < NEAR) hits += 1; }));
+        return hits;
+      };
+      const slack = room + 0.5 / m.fontPx;
+      let layer = [];
+      for (let j = 0; j < M; j += 1) {
+        const w = span(0, j);
+        if (w > slack) break;
+        layer.push({ i: 0, j, w, cost: price(w, 0, j), hits: 0, from: null });
+      }
+      for (let l = 1; l < n; l += 1) {
+        const best = new Map();
+        layer.forEach((s) => {
+          const i = s.j + 1;
+          for (let j = i; j < M; j += 1) {
+            const w = span(i, j);
+            if (w > slack) break;
+            const hits = touches(s, i, j);
+            const cost = s.cost + price(w, i, j) + (apart ? hits * room * room : 0);
+            const old = best.get(i * M + j);
+            if (!old || cost < old.cost) best.set(i * M + j, { i, j, w, cost, hits: s.hits + hits, from: s });
+          }
+        });
+        layer = Array.from(best.values());
+      }
+      const end = layer.reduce((a, s) => (s.j === M - 1 && (!a || s.cost < a.cost) ? s : a), null);
+      if (!end) return null;
+      const starts = [];
+      let most = 0;
+      let least = Infinity;
+      for (let s = end; s; s = s.from) {
+        if (s.from) starts.unshift(items[s.i]);
+        most = Math.max(most, s.w);
+        least = Math.min(least, s.w);
+      }
+      return { starts, cost: end.cost, even: least / most, touching: end.hits };
+    };
+
+    /* the fewest lines no wider than room */
+    const fewest = (m, room) => {
+      let count = 1;
+      let run = 0;
+      m.widths.forEach((w) => {
+        if (run > 0 && run + m.space + w > room + 0.5 / m.fontPx) {
+          count += 1;
+          run = w;
+        } else {
+          run += (run > 0 ? m.space : 0) + w;
+        }
+      });
+      return count;
+    };
+    /* how narrow the widest of n lines can be */
+    const narrowest = (m, n) => {
+      let lo = Math.max.apply(null, m.widths);
+      let hi = m.widths.reduce((sum, w) => sum + w + m.space, 0);
+      for (let i = 0; i < 24; i += 1) {
+        const mid = (lo + hi) / 2;
+        if (fewest(m, mid) <= n) hi = mid;
+        else lo = mid;
+      }
+      return hi;
+    };
+
+    /* A low, wide window: the size, and the number of lines, at which the sentence fills W x H
+       (layout px) best. The largest type wins, unless a slightly smaller one sets clearly better
+       lines or keeps two covers apart. */
+    const largest = (m, W, H) => {
+      const tops = m.widths.map((w, i) => Math.min(W / narrowest(m, i + 1), H / ((i + 1) * m.pitch)));
+      const top = Math.max.apply(null, tops);
+      let pick = null;
+      tops.forEach((max, i) => {
+        for (let size = max; size >= top * GIVE; size *= 0.98) {
+          const set = setIn(i + 1, m, W / size, true);
+          if (!set) continue;
+          const score = size / top - (set.touching ? TOUCH : 0) - RAGGED * (1 - set.even);
+          if (!pick || score > pick.score) pick = { score, size, n: i + 1, set };
+        }
+      });
+      return pick;
+    };
+
     /* Fit, set the resting lines (every book open), read every centre. Measure time only. */
     const lock = () => {
       if (!units.length) { locked = false; return; }
       copy.classList.add('sx-measuring');
-      copy.classList.remove('sx-set');
+      copy.classList.remove('sx-set', 'is-close');
       units.forEach((u) => {
         if (u.w !== -1 && u.w !== u.lo) u.el.style.fontVariationSettings = '';
         u.w = -1;
       });
+      stage.style.removeProperty('--sx-sl-k');
       let sr = stage.getBoundingClientRect();
       let k = sr.width / (stage.offsetWidth || sr.width || 1) || 1;
       let fontPx = 60;
       try { fontPx = parseFloat(getComputedStyle(copy).fontSize) || 60; } catch (error) { fontPx = 60; }
+      trim(fontPx);
 
       /* a book keeps a word space on either side: the space this face sets between two words */
       let spaceEm = rtl ? 0.3 : 0.16;
@@ -411,79 +589,62 @@
         break;
       }
 
-      /* the CSS size, made smaller only when this language would not fit the stage */
-      let fit = 1;
-      stage.style.removeProperty('--sx-sl-k');
-      sr = stage.getBoundingClientRect();
-      for (let i = 0; i < 4 && sr.width > 0 && sr.height > 0; i += 1) {
-        const cr = copy.getBoundingClientRect();
-        if (!cr.height) break;
-        /* too tall for the stage, or a single word wider than the measure */
-        const over = Math.max(
-          cr.height / (sr.height * FIT_H),
-          copy.scrollWidth / Math.max(1, copy.clientWidth)
-        );
-        if (over <= 1.002) break;
-        fit *= 0.985 / over;
-        stage.style.setProperty('--sx-sl-k', fit.toFixed(4));
-      }
+      let set = null;
+      if (wide && stage.offsetWidth > 0 && stage.offsetHeight > 0) {
+        /* as large as the sheet allows; the face is drawn finer the larger it is (its optical
+           size), so its widths are read again at the size found */
+        const base = fontPx;
+        const W = stage.offsetWidth * FIT_W;
+        const H = stage.offsetHeight * FIT_H;
+        for (let i = 0; i < 4; i += 1) {
+          const m = read(spaceEm);
+          const pick = largest(m, W, H);
+          if (!pick) break;
+          set = pick.set;
+          fontPx = m.fontPx;
+          if (Math.abs(pick.size / m.fontPx - 1) < 0.004) break;
+          fontPx = pick.size;
+          stage.style.setProperty('--sx-sl-k', (pick.size / base).toFixed(4));
+          trim(fontPx);
+        }
+      } else {
+        /* the CSS size, made smaller only when this language would not fit the stage */
+        let fit = 1;
+        for (let i = 0; i < 4 && sr.width > 0 && sr.height > 0; i += 1) {
+          const cr = copy.getBoundingClientRect();
+          if (!cr.height) break;
+          /* too tall for the stage, or a single word wider than the measure */
+          const over = Math.max(
+            cr.height / (sr.height * FIT_H),
+            copy.scrollWidth / Math.max(1, copy.clientWidth)
+          );
+          if (over <= 1.002) break;
+          fit *= 0.985 / over;
+          stage.style.setProperty('--sx-sl-k', fit.toFixed(4));
+          trim(fontPx * fit);
+        }
 
-      /* The resting lines. As few as the measure allows (the CSS sets them greedily), and of
-         those, the most even: the least sum of the squared room each line leaves, where a line
-         holding a single word (or a single book with its word) costs more. CSS balance would do
-         it up to six lines; a phone sets seven or eight. */
-      sr = stage.getBoundingClientRect();
-      k = sr.width / (stage.offsetWidth || sr.width || 1) || 1;
-      try { fontPx = parseFloat(getComputedStyle(copy).fontSize) || fontPx; } catch (error) { /* keep */ }
-      const M = items.length;
-      const wide = items.map((el) => el.getBoundingClientRect().width / k);
-      const space = spaceEm * fontPx;
-      const room = copy.clientWidth || 1;
-      const pre = [0];
-      for (let i = 0; i < M; i += 1) pre.push(pre[i] + wide[i]);
-      const span = (i, j) => pre[j + 1] - pre[i] + (j - i) * space;
-      let count = 1;
-      const greedy = [];
-      for (let i = 0, run = 0; i < M; i += 1) {
-        if (run > 0 && run + space + wide[i] > room + 0.5) {
-          count += 1;
-          greedy.push(items[i]);
-          run = wide[i];
-        } else {
-          run += (run > 0 ? space : 0) + wide[i];
+        /* The resting lines: as few as the measure allows, and of those the most even. */
+        const m = read(spaceEm);
+        fontPx = m.fontPx;
+        const room = (copy.clientWidth || 1) / fontPx;
+        const n = fewest(m, room);
+        set = setIn(n, m, room, false);
+        if (set && phone && set.even < UNEVEN) {
+          /* covers cut lower are narrower as well: where that saves a line and evens the rest
+             (a tall sheet, whose measure just misses the tall covers), they are cut lower */
+          copy.classList.add('is-close');
+          const low = read(spaceEm);
+          const fewer = fewest(low, room);
+          const other = fewer < n ? setIn(fewer, low, room, false) : null;
+          if (other && other.even > UNEVEN) set = other;
+          else copy.classList.remove('is-close');
         }
       }
-      const cost = [];
-      const from = [];
-      for (let l = 0; l < count; l += 1) {
-        const row = new Array(M).fill(Infinity);
-        const back = new Array(M).fill(-1);
-        for (let j = l; j < M; j += 1) {
-          for (let i = l; i <= j; i += 1) {
-            if (l === 0 && i > 0) break;
-            const w = span(i, j);
-            if (w > room + 0.5) continue;
-            const before = l ? cost[l - 1][i - 1] : 0;
-            if (before === Infinity) continue;
-            const c = before + (room - w) * (room - w) + (i === j && M > 1 ? LONE * room * room : 0);
-            if (c < row[j]) {
-              row[j] = c;
-              back[j] = i;
-            }
-          }
-        }
-        cost.push(row);
-        from.push(back);
-      }
-      let starts = greedy;
-      if (M && cost[count - 1][M - 1] < Infinity) {
-        starts = [];
-        for (let l = count - 1, j = M - 1; l > 0; l -= 1) {
-          const i = from[l][j];
-          starts.unshift(items[i]);
-          j = i - 1;
-        }
-      }
+      const starts = set ? set.starts : [];
+      /* two covers over one another in neighbouring lines: cut lower, they keep a word space
+         (an ordinary sheet's covers are as low as its lines already) */
+      if (set && set.touching && (phone || wide)) copy.classList.add('is-close');
 
       /* the resting line breaks, written only when they really move */
       const breaks = Array.from(copy.querySelectorAll('br.sx-sl-br'));
@@ -673,7 +834,7 @@
         const w = clamp(Math.round((ww + (u.hi - ww) * clamp(u.s, 0, 1)) / 25) * 25, Math.min(u.lo, u.hi), Math.max(u.lo, u.hi));
         if (w !== u.w) {
           u.w = w;
-          u.el.style.fontVariationSettings = w === u.lo ? '' : '"wght" ' + w;
+          u.el.style.fontVariationSettings = w === u.lo ? '' : (cut ? cut + ', ' : '') + '"wght" ' + w;
         }
       }
       paintBooks(crest, ps);
@@ -738,7 +899,10 @@
     fill();
 
     const renderer = {
-      measure() {
+      measure(geom) {
+        phone = Boolean(geom && geom.phone);
+        wide = Boolean(geom && geom.wide);
+        zoom = geom && geom.fit > 0 ? geom.fit : 1;
         build();
         if (!units.length) {
           stage.classList.remove('is-live');

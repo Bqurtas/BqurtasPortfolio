@@ -76,13 +76,14 @@ function readingDeck(names) {
   });
   const context = {
     window: { scrollY: 0 }, serviceSequences: new WeakMap(), root, sheets: papers.map(p => p.sheet), pin: 10, terminalSheet: null,
-    allowsInnerScroll, fitPaper() {}, fitGroups() {}, ensurePaperMeter: () => null,
+    allowsInnerScroll, readingPaper: () => true, fitPaper() {}, fitGroups() {}, ensurePaperMeter: () => null,
     updatePaperMeter() {}, paperLabel: () => 'Paper',
     document: { createElement: () => ({ style: style(), setAttribute() {}, remove() { this.removed = true; } }) },
     getComputedStyle: node => ({ borderTopWidth: '0px', paddingTop: '0px', marginTop: '0px',
       marginBottom: `${10 + (parseFloat(node.style?.['--bq-flow-extra']) || 0)}px` }),
   };
-  vm.runInNewContext(source('  const readingTracks = new WeakMap();', '  window.__bqScrollPaperTarget = '), context);
+  vm.runInNewContext(source('  const PAPER_OVERFLOW_SPARE = ', '  /* A split measuring pass')
+    + source('  const readingTracks = new WeakMap();', '  window.__bqScrollPaperTarget = '), context);
   const measure = () => vm.runInNewContext(`{
     ${source('      const rootSheets = sheets.filter', '      /* Give the final card')}
     ${source('      const rootStyle = getComputedStyle(root);', '\n      hasMeasured = true;')}

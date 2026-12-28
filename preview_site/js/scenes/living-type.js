@@ -58,7 +58,7 @@
     const splitText = (node, units) => {
       [...node.childNodes].forEach((child) => {
         if (child.nodeType === 3) {
-          const parts = child.data.split(/(\s+)/);
+          const parts = child.data.split(/([^\S\u00a0]+)/);   // a fixed space holds its two words together
           if (parts.length === 1 && !parts[0]) return;
           const frag = document.createDocumentFragment();
           parts.forEach((part) => {

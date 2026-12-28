@@ -87,7 +87,7 @@
       const face = wheel.faces[i];
       const angle = a * FACE;
       const c = Math.cos(angle);
-      if (c < 0.72) {
+      if (c < 0.812) {   // the neighbours of a figure at rest (cos 36°) are not drawn: slices of them showed under it
         if (face.o !== '0') { face.el.style.opacity = '0'; face.o = '0'; }
         continue;
       }

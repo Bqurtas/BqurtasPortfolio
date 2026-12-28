@@ -558,7 +558,7 @@
       const text = em.textContent;
       em.textContent = '';
       let j = 0;
-      for (const part of text.split(/(\s+)/)) {
+      for (const part of text.split(/([^\S\u00a0]+)/)) {   // a fixed space holds its two words together
         if (!part) continue;
         if (/^\s+$/.test(part)) { em.append(part); continue; }
         const word = doc.createElement('span');
@@ -578,7 +578,7 @@
         if (child.nodeType === 3) {
           if (!child.data.trim()) continue;
           const frag = doc.createDocumentFragment();
-          for (const part of child.data.split(/(\s+)/)) {
+          for (const part of child.data.split(/([^\S\u00a0]+)/)) {
             if (!part) continue;
             if (/^\s+$/.test(part)) { frag.append(part); continue; }
             const w = doc.createElement('span');
@@ -1629,7 +1629,7 @@
   if (!menu) return;
   const links = [...menu.querySelectorAll('.mm-link[data-route]')];
   if (!links.length) return;
-  const fine = typeof matchMedia === 'function' ? matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)') : null;
+  const fine = typeof matchMedia === 'function' ? matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024.02px)') : null;
   const isOpen = () => menu.classList.contains('is-open') || menu.classList.contains('is-ready');
   let stage = null, hideTimer = 0;
   const el = (tag, cls) => { const n = doc.createElement(tag); if (cls) n.className = cls; return n; };

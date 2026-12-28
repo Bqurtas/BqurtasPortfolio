@@ -1106,7 +1106,7 @@ body.menu-revealed .bq-page-stage {
 .lb-img-wrap > video {
   display: block !important;
   max-width: 100% !important;
-  max-height: calc(88dvh - 104px) !important;
+  max-height: calc(min(88dvh, 920px) - 104px) !important;
   object-fit: contain !important;
   border-radius: 10px !important;
   box-shadow: 0 30px 80px rgba(0, 0, 0, .58) !important;
@@ -10379,7 +10379,8 @@ body,
 
 /* ---- Chat + Latest: above the menu strip, slightly smaller ---- */
 .rail,
-.mobilebar {
+.mobilebar,
+[dir="rtl"] .mobilebar {
   z-index: 860 !important;
 }
 
