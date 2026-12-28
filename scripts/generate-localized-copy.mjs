@@ -13,6 +13,9 @@ const TAB_KEYS = ['all', 'logo', 'official', 'book', 'posters', 'social', 'event
 /* Who he is, in the page's language, for the identity graph of localized routes. */
 const IDENTITY_KEYS = { name: 'name.full', role: 'profile.role', about: 'local.lede' };
 
+/* Words the server writes into an opened article that stand on no element of the page. */
+const ARTICLE_KEYS = ['blog.minRead', 'blog.months'];
+
 /* Execute only the repository's authored dictionaries at build time. Calling
    their real merger keeps server text identical to a fully loaded browser,
    including identity-copy overrides, UI labels and English fallback strings. */
@@ -41,8 +44,8 @@ export async function loadDictionaries(root = projectRoot) {
 
 export async function localizedCopySource(root = projectRoot) {
   const html = await readFile(path.join(root, 'preview_site/index.html'), 'utf8');
-  const keys = [...new Set([...html.matchAll(/\bdata-i18n(?:-ph|-aria|-opt)?="([^"]+)"/g)]
-    .map((match) => match[1]))].sort();
+  const keys = [...new Set([...ARTICLE_KEYS, ...[...html.matchAll(/\bdata-i18n(?:-ph|-aria|-opt)?="([^"]+)"/g)]
+    .map((match) => match[1])])].sort();
   const { dictionaries: full, tabTables, galleryTables } = await loadDictionaries(root);
   const dictionaries = {};
   const tabMeta = {};

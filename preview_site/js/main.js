@@ -2640,7 +2640,7 @@ document.addEventListener('DOMContentLoaded', () => {
     set('hcVol',  (year ? vol : vol.replace(/\s*·\s*\{year\}/, '')).replace('{num}', loc(d.num)).replace('{year}', loc(year)));
     set('hcTitle', highlightTitle(title), true);
     set('hcSub',  sub);
-    set('hcMeta', (dict['hon.issued'] || 'ISSUED BY {tag}').replace('{tag}', tag.toUpperCase()));
+    set('hcMeta', (dict['hon.issued'] || 'ISSUED BY {tag}').replace('{tag}', tag.toLocaleUpperCase(currentLang === 'tr' ? 'tr' : 'en')));
     set('hcBig',  `№ ${loc(d.num)}`);
     const ic = document.getElementById('hcIcon');
     if (ic && d.icon) ic.className = `fa-solid ${d.icon} index-card-icon`;

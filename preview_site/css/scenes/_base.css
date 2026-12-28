@@ -58,6 +58,15 @@
   font-weight: 400 !important;
 }
 
+/* Safari takes the optical size of Fraunces after the card's zoom (54px drawn 1.6 times larger: 86),
+   the other browsers before it. On a large monitor its headlines were finer and narrower, their
+   words almost touching. From 1440px this title is 54px, so the size is named there. */
+@media (min-width: 1440px) and (min-height: 700px) {
+  :root[data-cq-twice][data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title {
+    font-variation-settings: "opsz" 54 !important;
+  }
+}
+
 /* Sorani and Arabic letters carry dots and marks above and below: at the Latin titles' line
    height the marks of two lines ran into each other */
 :root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title {
@@ -184,7 +193,7 @@ html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, 
 }
 
 /* Sorani and Arabic keep their letters joined */
-:root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) :is(.sx-eyebrow, .sx-title, .sx-cta) {
+:root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) :is(.sx-eyebrow, .sx-title, .sx-cta, .sx-label) {
   letter-spacing: 0 !important;
 }
 

@@ -3375,8 +3375,19 @@
     list.appendChild(feedStatus);
     /* translate a post into the active language (falls back to English) */
     const blogLang = () => (document.documentElement.dataset.lang || 'en');
+    /* The journal keeps "Jun 2026": the month and the digits as the page's language writes them.
+       The server says the same into an opened article (functions/_article-content.js). */
+    const MONTHS_EN = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+    const digitsIn = (n) => (/^(ku|ar)$/.test(blogLang()) ? String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n));
+    const dateIn = (value) => {
+      const found = /^\s*([a-z]{3,9})\.?\s+(\d{4})\s*$/i.exec(value || '');
+      const month = found && dT('blog.months', '').split('|')[MONTHS_EN.indexOf(found[1].slice(0, 3).toLowerCase())];
+      return month ? month + ' ' + digitsIn(found[2]) : value || '';
+    };
+    const capitals = (value) => String(value || '').toLocaleUpperCase(blogLang() === 'tr' ? 'tr' : 'en');
     const L = (p) => {
-      const q = inLanguage(p);
+      const own = inLanguage(p);
+      const q = { ...own, date: dateIn(own.date) };
       return blogLang() !== 'ku' ? q : { ...q, title: keepWaw(q.title), sub: keepWaw(q.sub), body: Array.isArray(q.body) ? q.body.map(keepWaw) : keepWaw(q.body) };
     };
     const inLanguage = (p) => {
@@ -3445,8 +3456,8 @@
         if (els.tag)  els.tag.textContent = q.tag;
         if (els.title) els.title.innerHTML = hl(q.title);
         if (els.sub)  els.sub.textContent = q.sub;
-        if (els.meta) els.meta.textContent = `${q.tag.toUpperCase()} · ${q.date.toUpperCase()}`;
-        if (els.read) els.read.textContent = dT('blog.min', '{n} MIN').replace('{n}', p.read);
+        if (els.meta) els.meta.textContent = `${capitals(q.tag)} · ${capitals(q.date)}`;
+        if (els.read) els.read.textContent = dT('blog.min', '{n} MIN').replace('{n}', digitsIn(p.read));
         els.card.style.cursor = 'pointer';
         els.card.setAttribute('role', 'button');
         els.card.setAttribute('tabindex', '0');
@@ -3633,8 +3644,8 @@
       if (rd.img) { setCover(rd.img, q.img); rd.img.alt = String(q.title || ''); }
       if (rd.tag) rd.tag.textContent = q.tag;
       if (rd.title) rd.title.textContent = q.title;
-      if (rd.date) rd.date.textContent = (q.date || '').toUpperCase();
-      if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', p.read);
+      if (rd.date) rd.date.textContent = capitals(q.date);
+      if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', digitsIn(p.read));
       if (rd.highlight) rd.highlight.textContent = q.sub || p.sub || '';
       if (rd.text) rd.text.innerHTML = (Array.isArray(q.body) ? q.body : [q.body]).map(x => `<p>${esc(x)}</p>`).join('');
       if (rd.cName && !rd.cName.value) { const pn = profile().name; if (pn) rd.cName.value = pn; }   // prefill from the saved profile
@@ -3889,8 +3900,8 @@
         const q = L(curPostObj);
         if (rd.tag) rd.tag.textContent = q.tag;
         if (rd.title) rd.title.textContent = q.title;
-        if (rd.date) rd.date.textContent = (q.date || '').toUpperCase();
-        if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', curPostObj.read);
+        if (rd.date) rd.date.textContent = capitals(q.date);
+        if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', digitsIn(curPostObj.read));
         if (rd.text) rd.text.innerHTML = (Array.isArray(q.body) ? q.body : [q.body]).map(x => `<p>${esc(x)}</p>`).join('');
         if (rd.img) rd.img.alt = String(q.title || '');
         loadEngagement(curPostObj);

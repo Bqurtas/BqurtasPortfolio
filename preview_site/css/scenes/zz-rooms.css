@@ -1294,3 +1294,10 @@
 :root[data-scenes][dir="rtl"] body :is(#bio#bio#bio#bio#bio#bio#bio, #blog#blog#blog#blog#blog#blog#blog, #behance#behance#behance#behance#behance#behance#behance) > .section.paper-sheet :is(.sx-fig-label, .index-card-meta .mono, .tools-cat[data-i18n], .tl-date, .bhp-name, .bhp-available, .bhp-follow, .bhp-message, .bhp-stats dt, .blog-card-cta, .section-title em, .bio-phil-label em, .bio-social-title em, .subscribe-title em) {
   letter-spacing: 0 !important;
 }
+
+/* …and the story's text ends before the button back to the top, which lay on its last letters */
+@media (min-width: 700px) and (max-width: 960px) and (max-aspect-ratio: 5/6) {
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-story-sheet .bio-phil-text {
+    padding-inline-end: calc(28px / var(--bq-paper-fit, 1)) !important;
+  }
+}

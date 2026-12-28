@@ -151,8 +151,8 @@
         S: clamp(W * (narrow ? 0.3 : 0.2), 96, 300),
         barY: phone ? 27 : 34,
         needle: Math.round(28 * k),
-        /* a phone read from the right: the button back to the top stands where the ruler begins */
-        fromEnd: phone && getComputedStyle(sheet).direction === 'rtl',
+        /* a page read from the right: the button back to the top stands where the ruler begins */
+        fromEnd: getComputedStyle(sheet).direction === 'rtl',
         ink: (a) => 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'
       };
       const cw = Math.round(W * dpr);

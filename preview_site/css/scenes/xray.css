@@ -265,3 +265,10 @@ html body #design#design#design#design#design#design#design.paper-stack > #xray.
     letter-spacing: 0 !important;
   }
 }
+
+/* the smallest boxes (a page enlarged to 400 % on a small phone): the title on two lines */
+@media (max-width: 300px) and (max-height: 340px) {
+  :root[data-scenes] #design#design#design #xray .sx-head .sx-title {
+    font-size: 24px !important;
+  }
+}

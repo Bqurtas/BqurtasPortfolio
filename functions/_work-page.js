@@ -186,7 +186,7 @@ h1{margin:0;font-size:clamp(34px,5.2vw,68px);line-height:1.02;font-weight:600;le
 .chips a:hover{border-color:var(--ink);background:var(--plate)}
 .chips .all{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chips .all:hover{background:var(--ink-2)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;padding:6px clamp(6px,1.4vw,14px) 10px;color:var(--bed-muted)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:6px clamp(6px,1.4vw,14px) 10px;color:var(--bed-muted)}
 .foot a:hover{color:var(--bed-ink)}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 @media (max-width:900px) and (min-height:561px),(max-width:559px){.work{grid-template-columns:minmax(0,1fr)}.meta{position:static}.plate img,.plate video{max-height:92vh}}

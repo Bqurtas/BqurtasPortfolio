@@ -166,7 +166,7 @@
 }
 
 /* Sorani and Arabic keep their letters joined */
-:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact > #signLetter :is(.sx-sign-hint, .sx-sign-clear) {
+:root[data-scenes][dir="rtl"] body #contact#contact#contact#contact#contact#contact > #signLetter :is(.sx-sign-hint, .sx-sign-clear, .sx-sign-note) {
   letter-spacing: 0 !important;
 }
 

@@ -228,6 +228,13 @@
   }
 }
 
+/* the Sorani title in three lines on the narrower phones as on the others (it fell into four) */
+@media (min-width: 350px) and (max-width: 392.98px) {
+  :root[data-scenes][lang="ckb"] #design#design#design#design #note .sx-ht-head .sx-title {
+    font-size: clamp(25px, 6.92vw, 27px) !important;
+  }
+}
+
 /* A narrow or a very short phone (a folded one, 320 px): the title may give way as far as
    the card needs it, the portrait keeps a quarter of the paper, and the button holds the
    column's width: a long one takes a second line instead of leaving the paper. */

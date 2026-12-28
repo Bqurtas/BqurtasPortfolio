@@ -458,6 +458,12 @@
   }
 }
 
+@media (max-width: 439.98px) and (max-height: 360px) {
+  :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--i {
+    display: none !important;
+  }
+}
+
 /* a window too small for the scene: the card is read by scrolling, and the three names, which
    pass through one window otherwise, stand under one another beside the picture */
 :root[data-scenes] #portfolio#portfolio#portfolio#portfolio #split.has-paper-overflow .sx-split-cap {

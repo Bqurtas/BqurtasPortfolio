@@ -112,6 +112,9 @@
     const magNode = textOf(hud && hud.querySelector('.sx-zoom-mag'));
     const works = (ctx && ctx.works) || window.__bqWorks || null;
     const t = (key, fallback) => (ctx && typeof ctx.t === 'function' ? ctx.t(key, fallback) : fallback);
+    /* thousands as the page's language groups them */
+    const GROUP = { fr: '\u00a0', sv: '\u00a0', tr: '.', kmr: '.' };
+    const grouped = (v) => v.toLocaleString('en-US').replace(/,/g, GROUP[ctx && typeof ctx.lang === 'function' ? ctx.lang() : 'en'] || ',');
 
     /* items: { el (the link), work, crop, thumb, full, w, h (the file's own size) } */
     let items = [];
@@ -341,7 +344,7 @@
       put(fill, 'transform', 'scaleX(' + (n > 1 ? depth / (n - 1) : 1).toFixed(4) + ')');
       if (magNode) {
         const z = Math.pow(RATIO, depth);
-        const txt = '×' + (z < 10 ? z.toFixed(1) : Math.round(z).toLocaleString('en-US'));
+        const txt = '×' + (z < 10 ? z.toFixed(1) : grouped(Math.round(z)));
         if (magNode.data !== txt) magNode.data = txt;
       }
       return false;
@@ -360,7 +363,7 @@
         g.setTransform(1, 0, 0, 1, 0, 0);
         g.clearRect(0, 0, canvas.width, canvas.height);
         if (countNode) countNode.data = pad2(n);
-        if (magNode) magNode.data = '×' + Math.round(Math.pow(RATIO, n - 1)).toLocaleString('en-US');
+        if (magNode) magNode.data = '×' + grouped(Math.round(Math.pow(RATIO, n - 1)));
       }
       shown = -1;
       painted = NaN;

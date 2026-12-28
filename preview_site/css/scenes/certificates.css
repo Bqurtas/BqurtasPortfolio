@@ -43,7 +43,7 @@
   display: flex !important;
   flex-wrap: wrap !important;
   align-items: flex-start !important;
-  gap: 16px 26px !important;
+  gap: 16px 20px !important;
   margin: clamp(16px, 2.6svh, 26px) 0 0 !important;
   padding: clamp(12px, 1.8svh, 18px) 0 0 !important;
   border: 0 !important;
@@ -63,7 +63,7 @@
 :root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-num {
   display: block !important;
   margin: 0 !important;
-  font-size: clamp(30px, 2.7vw, 40px) !important;
+  font-size: clamp(30px, 2.7vw, 34px) !important;
   font-style: normal !important;
   font-weight: 300 !important;
   line-height: 1 !important;

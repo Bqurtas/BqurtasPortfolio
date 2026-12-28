@@ -1327,6 +1327,19 @@
   }
 }
 
+/* …and in the lowest of them the program keeps its bar and its tools alone: the file's name, the
+   note and the status line took a third of the drawing */
+@media (max-height: 305px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) and (max-height: 305px) {
+  :root[data-scenes] #design#design#design #aiBuild {
+    --sx-ai-tab-h: 0px;
+    --sx-ai-status-h: 0px;
+  }
+
+  :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-tab, .sx-ai-status, .sx-ai-toast) {
+    display: none !important;
+  }
+}
+
 /* a wide window at 300 % on a small laptop (the role takes two lines there), or lower than any
    phone on its side: the step stood right on the cue, so the cue gives way */
 @media (min-width: 440px) and (max-width: 540px) and (max-height: 290px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 245px) and (min-aspect-ratio: 4/3) {

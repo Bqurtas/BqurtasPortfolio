@@ -424,3 +424,18 @@
     min-block-size: 0 !important;
   }
 }
+
+/* The Sorani lists begin with words longer than half of these windows ("یەکێک هەڵبژێرە…" and its
+   arrow): one list to a row there. */
+@media (max-width: 359px), (min-width: 440px) and (max-width: 600px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes][lang="ckb"] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form .row-2 > .field:has(select) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* …and in the narrowest of them the visitor's own address and number too */
+@media (max-width: 359px), (min-width: 440px) and (max-width: 500px) and (min-aspect-ratio: 4/3) {
+  :root[data-scenes][lang="ckb"] body #contact#contact#contact#contact#contact#contact#contact .contact-pitch-sheet .pitch-form > .row-2:nth-of-type(2) > .field {
+    grid-column: 1 / -1 !important;
+  }
+}

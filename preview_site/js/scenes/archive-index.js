@@ -188,7 +188,7 @@
 
     /* ---------- geometry (stage px), read in measure and on pointerenter ---------- */
     let SW = 0, SH = 0, k = 1, sLeft = 0, sTop = 0, rtl = false, rectAt = NaN;
-    let dockX = 0, dockOK = false, side = 200, dockSide = 110, dockRoom = 0;
+    let dockX = 0, dockOK = false, side = 200, dockSide = 110, dockRoom = 0, listTop = 0;
     let cols = false;
     /* one column or two: by the height the stage really has, with a little slack before it
        turns back, so a window being resized never flickers between them */
@@ -214,6 +214,7 @@
       rtl = !!(ctx && typeof ctx.rtl === 'function' ? ctx.rtl() : document.documentElement.dir === 'rtl');
       const lrect = list.getBoundingClientRect();
       const ls = (lrect.left - srect.left) / k, le = (lrect.right - srect.left) / k;
+      listTop = (lrect.top - srect.top) / k;
       rows.forEach((row) => {
         const rr = row.li.getBoundingClientRect();
         const nr = row.name.getBoundingClientRect();
@@ -289,6 +290,7 @@
       if (h > s * 1.5) { h = s * 1.5; w = h * ratio; }
       put(img, 'width', w.toFixed(1) + 'px');
       put(img, 'height', h.toFixed(1) + 'px');
+      img.__half = h / 2;
       put(img, 'margin-left', (-w / 2).toFixed(1) + 'px');
       put(img, 'margin-top', (-h / 2).toFixed(1) + 'px');
     }
@@ -464,7 +466,9 @@
           const gap = rows.length > 1 ? (rows[1].from - rows[0].from) : 1;
           const i = clamp(Math.round((p - WIN0 - rows[0].len / 2) / gap), 0, rows.length - 1);
           row = rows[i];
-          tx = dockX; ty = row.cy; size = dockSide;
+          /* beside the first rows it stands no higher than the list: it lay on the line of facts */
+          const pic = current && current.row === row ? current.img : row.imgs[0];
+          tx = dockX; ty = Math.max(row.cy, listTop + ((pic && pic.__half) || dockSide * 0.75)); size = dockSide;
         }
       }
       if (focusRow && !hover && active && SW) { row = focusRow; tx = dockOK ? dockX : focusRow.nameEdge; ty = focusRow.cy; size = dockSide; }

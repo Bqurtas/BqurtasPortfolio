@@ -2432,6 +2432,7 @@
 :root[data-film][dir="rtl"] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-title {
   margin-block-end: calc(clamp(20px, 4vh, 44px) - .19em) !important;
   line-height: 1.3 !important;
+  letter-spacing: 0 !important;   /* (Safari spaces joined letters, the other browsers do not) */
 }
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-num {
   grid-area: 2 / 1 !important;
@@ -2444,6 +2445,7 @@
   opacity: 1 !important;
   visibility: visible !important;
 }
+:root[data-film][dir="rtl"] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-num { letter-spacing: 0 !important; }
 :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-sub {
   grid-area: 3 / 1 !important;
   margin: clamp(8px, 1.4vh, 14px) 0 0 !important;
@@ -2510,11 +2512,11 @@
     margin-block-end: clamp(12px, 4vh, 22px) !important;
     font-size: clamp(34px, min(8.2vw, 15vh), 84px) !important;
   }
-  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-num { margin-block-start: clamp(12px, 3.6vh, 20px) !important; padding-block-end: 0 !important; }
+  :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-num { align-self: baseline !important; margin-block-start: clamp(12px, 3.6vh, 20px) !important; padding-block-end: 0 !important; }
   :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-sub { grid-area: 3 / 1 / 4 / 3 !important; margin-block-start: clamp(6px, 1.8vh, 10px) !important; }
   :root[data-film] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio) > .room-hero.paper-sheet .room-hero-inner > :is(a, .room-hero-link, .room-hero-meta, p ~ *):not(.room-hero-ghost) {
     grid-area: 2 / 2 !important;
-    align-self: end !important;
+    align-self: baseline !important;
     margin-block-start: 0 !important;
     min-block-size: 0 !important;
   }
@@ -2522,6 +2524,8 @@
     margin-block-end: max(.34em, calc(clamp(12px, 4vh, 22px) - .19em)) !important;   /* (the mark under a Sorani r reaches .13em below its line) */
     font-size: clamp(30px, min(6.5vw, 13vh), 72px) !important;
   }
+  /* the longest title of all, on one line as well */
+  :root[data-film][lang="sv"] body #behance#behance#behance#behance#behance#behance > .room-hero.paper-sheet .room-hero-title { font-size: clamp(30px, min(7.3vw, 13.4vh), 76px) !important; }
 }
 /* A small box of a window (a page enlarged to 400 %, the cover screen of a folding phone):
    neither wide nor high, so the title is set for a line or two of its own and the room's line
@@ -2869,8 +2873,9 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
     row-gap: clamp(14px, 2.2vh, 24px) !important;
   }
   :root[data-film] body #design#design#design#design .sites-sheet .sites-index { gap: clamp(14px, 1.8vw, 30px) !important; }
-  :root[data-film] body #design#design#design#design .sites-sheet .site-name { font-size: clamp(16px, 1.35vw, 22px) !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  :root[data-film] body #design#design#design#design .sites-sheet .site-meta { overflow: hidden !important; }
+  :root[data-film] body #design#design#design#design .sites-sheet .site-name { font-size: clamp(16px, min(1.35vw, 2.15vh), 22px) !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  /* (the dot before the word breathes: it needs a little room inside the clipped line) */
+  :root[data-film] body #design#design#design#design .sites-sheet .site-meta { overflow: hidden !important; padding-inline-start: 8px !important; margin-inline-start: -8px !important; padding-block: 6px !important; margin-block: -6px !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-host { display: none !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-kind::after { content: none !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .sites-notes { border-top: 0 !important; padding: 0 !important; }

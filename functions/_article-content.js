@@ -21,6 +21,17 @@ function coverUrl(value) {
   } catch { return ''; }
 }
 
+/* "Jun 2026", as the journal keeps it: the month and the digits as the page's language writes
+   them, the same as dateIn in enhance.js. The names come from the dictionaries (blog.months). */
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const digitsIn = (value, language) => /^(?:ku|ar)$/.test(language)
+  ? String(value).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]) : String(value);
+function dateIn(value, names, language) {
+  const found = /^\s*([a-z]{3,9})\.?\s+(\d{4})\s*$/i.exec(value);
+  const month = found && text(names).split('|')[MONTHS.indexOf(found[1].slice(0, 3).toLowerCase())];
+  return (month ? month + ' ' + digitsIn(found[2], language) : value).toLocaleUpperCase(language === 'tr' ? 'tr' : 'en');
+}
+
 export function articleContent(post, lang = 'en', dictionary = {}) {
   if (!post || typeof post !== 'object' || Array.isArray(post)) throw new TypeError('published article required');
   const language = LANGS.has(lang) ? lang : 'en';
@@ -39,8 +50,8 @@ export function articleContent(post, lang = 'en', dictionary = {}) {
     subtitle: field('subtitle'),
     paragraphs: field('body').split(/\n\s*\n/).map(value => value.trim()).filter(Boolean),
     tag: text(post.tag) || 'Note',
-    date: date.toUpperCase(),
-    read: (text(dictionary['blog.minRead']) || '{n} MIN READ').replace('{n}', String(minutes)),
+    date: dateIn(date, dictionary['blog.months'], language),
+    read: (text(dictionary['blog.minRead']) || '{n} MIN READ').replace('{n}', digitsIn(minutes, language)),
     cover: coverUrl(post.cover),
     back: text(dictionary['rd.back']) || 'Back',
     blogUrl: (language === 'en' ? '' : '/' + language) + '/blog'

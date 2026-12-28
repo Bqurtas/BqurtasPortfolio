@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { articleContent, rewriteArticleContent } from '../functions/_article-content.js';
+import { LOCALIZED_COPY } from '../functions/_localized-copy.js';
 
 const post = {
   id: 27, title: 'Original title', subtitle: 'Original summary', tag: 'Design',
@@ -39,7 +40,7 @@ test('article SSR uses stored translations and the reader field fallback rules',
   assert.equal(localized.subtitle, 'پوختە');
   assert.deepEqual(localized.paragraphs, ['یەکەم', 'دووەم']);
   assert.equal(localized.blogUrl, '/ku/blog');
-  assert.equal(localized.read, '6 خولەک');
+  assert.equal(localized.read, '٦ خولەک');
   assert.equal(localized.back, 'گەڕانەوە');
   assert.equal(localized.date, 'JUN 2026');
   assert.equal(localized.cover, 'https://bqurtas.com/assets/article.webp');
@@ -53,6 +54,17 @@ test('article SSR uses stored translations and the reader field fallback rules',
   const partial = articleContent({ ...post, i18n: { fr: { title: 'Titre', body: '  ' } } }, 'fr');
   assert.equal(partial.title, 'Titre');
   assert.deepEqual(partial.paragraphs, ['First paragraph.', 'Second paragraph.']);
+});
+
+test('the date and the reading time are written in the language of the page', () => {
+  const said = lang => { const { date, read } = articleContent(post, lang, LOCALIZED_COPY[lang]); return [date, read]; };
+  assert.deepEqual(said('en'), ['JUN 2026', '6 MIN READ']);
+  assert.deepEqual(said('ku'), ['حوزەیران ٢٠٢٦', '٦ خولەک خوێندنەوە']);
+  assert.equal(said('ar')[0], 'حزيران ٢٠٢٦');
+  assert.deepEqual(['kmr', 'fr', 'tr', 'sv'].map(lang => said(lang)[0]), ['HEZÎRAN 2026', 'JUIN 2026', 'HAZ 2026', 'JUNI 2026']);
+  assert.equal(articleContent({ ...post, date: 'Şub 2026' }, 'tr', LOCALIZED_COPY.tr).date, 'ŞUB 2026');
+  assert.equal(articleContent({ ...post, date: 'Winter' }, 'ku', LOCALIZED_COPY.ku).date, 'WINTER');
+  for (const [lang, copy] of Object.entries(LOCALIZED_COPY)) assert.equal(copy['blog.months'].split('|').length, 12, lang);
 });
 
 test('article SSR treats authored markup as text and only emits escaped paragraphs', () => {

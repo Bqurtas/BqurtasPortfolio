@@ -204,6 +204,12 @@
   transform: translateX(calc(1px - 100%));
 }
 
+@media (max-width: 340px) {
+  :root[data-scenes] #design#design#design#design #years .sx-yr-now {
+    letter-spacing: .06em !important;
+  }
+}
+
 :root[data-scenes] #design#design#design#design #years .sx-yr-stage.is-live .sx-yr-now {
   left: 0 !important;
 }

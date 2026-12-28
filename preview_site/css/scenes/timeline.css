@@ -191,6 +191,27 @@
     font-size: 11px !important;
   }
 
+  /* every year stands on its own place of the rule, whatever its width: with their widths the
+     thirteen of them were longer than a small phone's rule, and the last one was cut */
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr {
+    display: flex !important;
+    justify-content: center !important;
+    inline-size: 0 !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:first-child {
+    justify-content: flex-start !important;
+  }
+
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:last-child {
+    justify-content: flex-end !important;
+  }
+
+  /* the names of the roles end before the button back to the top, which stands there at the end */
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role {
+    padding-inline-end: calc(46px / var(--bq-paper-fit, 1)) !important;
+  }
+
   /* at rest on a phone only the milestones are named, so the thirteen years never crowd */
   :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-yr:not(.is-mile) {
     visibility: hidden;

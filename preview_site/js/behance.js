@@ -120,11 +120,9 @@
     .catch(() => {});
 
   /* ---------- the profile ---------- */
-  /* Kurdish and Arabic group thousands with the Arabic separator. */
-  const groupDigits = (n) => {
-    const grouped = digits(Number(n).toLocaleString('en-US'));
-    return ['ku', 'ar'].includes(lang()) ? grouped.replace(/,/g, '\u066C') : grouped;
-  };
+  /* Thousands as the page's language groups them; Kurdish and Arabic with the Arabic separator. */
+  const GROUP = { ku: '\u066C', ar: '\u066C', fr: '\u00a0', sv: '\u00a0', tr: '.', kmr: '.' };
+  const groupDigits = (n) => digits(Number(n).toLocaleString('en-US').replace(/,/g, GROUP[lang()] || ','));
   const renderProfile = () => {
     if (!owner) return;
     const stats = owner.stats || {};

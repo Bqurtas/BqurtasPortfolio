@@ -10,7 +10,8 @@
    Item:  <span data-odo-to="1000" data-odo-plus>1,000+</span>
      data-odo-to             the final whole number (required)
      data-odo-plus           a "+" that lands with the last wheel (a trailing "+" counts too)
-     data-odo-sep            thousands separator; default "," from 1,000 up, "" for none
+     data-odo-sep            thousands separator; "" for none; default from 1,000 up: the one of
+                             the page's language ("," or "." or a no-break space)
      data-odo-mode="text"    roll the digits as text (Text.data only) instead of drums
    The item's own text is its resting look and stays for screen readers. Put only the
    number in it (no data-i18n). Give it .sx-latin to keep Fraunces figures in ku/ar.
@@ -29,6 +30,9 @@
   const EYE = 4.6;                             // eye distance in em, for the drum's perspective
   const TURN = 0.86;                           // share of a wheel's run spent turning
   const SWING = 0.2;                           // how far past its figure a wheel swings as it lands
+
+  /* each language's thousands separator (the same as the board's, figures.js) */
+  const SEP = { en: ',', ku: ',', ar: ',', fr: '\u00a0', sv: '\u00a0', tr: '.', kmr: '.' };
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const smooth = (t) => t * t * (3 - 2 * t);
@@ -108,7 +112,7 @@
     const sep = sepAttr !== null ? sepAttr : to >= 1000 ? ',' : '';
     const digits = String(to).split('').map(Number);
     const kind = (el.getAttribute('data-odo-mode') || mode) === 'text' ? 'text' : 'drum';
-    const item = { el, to, digits, sep, plus, kind, u: -1, from: 0, len: 1 };
+    const item = { el, to, digits, sep, plus, kind, own: sepAttr !== null, u: -1, from: 0, len: 1 };
 
     if (kind === 'text') {
       let node = null;
@@ -173,6 +177,25 @@
     }
   }
 
+  /* the page's language groups the thousands: on the drums, in the number read aloud and in the
+     one that stays when the card leaves */
+  function separate(item, sep) {
+    if (item.own || item.to < 1000 || item.sep === sep) return;
+    item.sep = sep;
+    const said = pad(item.to, item.digits.length, sep);
+    const like = (text) => said + (/\+\s*$/.test(text) ? '+' : '');
+    if (item.kind === 'text') {
+      item.done = said + (item.plus ? '+' : '');
+      item.resting = like(item.resting);
+      if (item.u >= 0) paint(item, item.u);
+      return;
+    }
+    item.holder.querySelectorAll('.sx-odo-sep').forEach((el) => { el.textContent = sep; });
+    for (let node = item.reader.firstChild; node; node = node.nextSibling) {
+      if (node.nodeType === 3 && node.data.trim()) { node.data = like(node.data); break; }
+    }
+  }
+
   function restore(item) {
     if (item.kind === 'text') {
       if (item.node.data !== item.resting) item.node.data = item.resting;
@@ -208,6 +231,14 @@
     /* until the first frame the wheels already show the final numbers */
     items.forEach((item) => { paint(item, 1); item.u = 1; });
 
+    const spoken = () => (ctx && typeof ctx.lang === 'function' ? ctx.lang() : document.documentElement.getAttribute('data-lang')) || 'en';
+    const localize = (lang) => {
+      const sep = Object.prototype.hasOwnProperty.call(SEP, lang) ? SEP[lang] : ',';
+      items.forEach((item) => separate(item, sep));
+    };
+    localize(spoken());
+    const unlisten = ctx && typeof ctx.onLanguage === 'function' ? ctx.onLanguage((next) => localize(next || spoken())) : null;
+
     /* as the card's own scene, "odometer + reveal" is one card */
     let reveal = null;
     if (own && sheet.hasAttribute('data-scene-items')) {
@@ -240,6 +271,7 @@
         return Number.isFinite(asked) ? asked : 1;
       },
       destroy() {
+        if (typeof unlisten === 'function') unlisten();
         items.forEach(restore);
         items.length = 0;
         call('destroy');

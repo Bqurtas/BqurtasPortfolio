@@ -2673,6 +2673,11 @@ html body #bio#bio#bio#bio .dropcap {
   font-family: var(--rm-serif) !important;
   font-weight: 500 !important;
 }
+/* …and in Sorani and Arabic it is a joined letter of its word like the others */
+html[dir="rtl"] body #bio#bio#bio#bio#bio .dropcap {
+  font: inherit !important;
+  color: inherit !important;
+}
 
 /* ============================================================================
    DARK MODE — the frame inverts with the cards.
@@ -3362,6 +3367,7 @@ html body #blog#blog#blog .index-row::after {
   opacity: .65;
   transform: none !important;
 }
+html[dir="rtl"] body #blog#blog#blog .index-row::after { content: '↖'; }
 html body #blog#blog#blog .index-row-num { grid-column: 1; grid-row: 1 / span 2; font-size: 10px !important; line-height: 1.8; color: var(--ink-soft) !important; white-space: normal !important; }
 html body #blog#blog#blog .blog-index-sheet .index-row .index-row-title {
   grid-column: 2;
@@ -3473,6 +3479,9 @@ html body #contact#contact#contact .pitch-form .field > label:not(.checkbox) { f
 html body #contact#contact#contact .pitch-form .field > label:not(.checkbox) i { display: none !important; }
 html body #contact#contact#contact#contact.paper-stack > .paper-sheet[data-paper-fit] .pitch-form :is(input:not([type='checkbox']), select) { block-size: max(48px, calc(40px / var(--bq-paper-fit, 1))) !important; min-block-size: max(48px, calc(40px / var(--bq-paper-fit, 1))) !important; padding-inline: 14px !important; border: 1px solid var(--line) !important; border-radius: 9px !important; background: transparent !important; }
 html body #contact#contact#contact .pitch-form textarea { block-size: 120px !important; min-block-size: 120px !important; padding: 14px !important; border: 1px solid var(--line) !important; border-radius: 9px !important; background: transparent !important; }
+/* Safari counts the card's zoom twice in an empty text field's own words: they ran out of it */
+html body #contact#contact#contact#contact#contact .pitch-form textarea::placeholder { min-inline-size: 100% !important; max-inline-size: 100% !important; }
+html[dir="rtl"] body #contact#contact#contact#contact#contact .pitch-form input[type="tel"] { text-align: right !important; }
 html body #contact#contact#contact .pitch-form .pitch-submit { min-block-size: 50px !important; font-size: 11px !important; letter-spacing: .1em; }
 
 @media (max-width: 1024px) {
@@ -3652,6 +3661,10 @@ html body #bio#bio#bio .tools-grid { display: grid !important; grid-template-col
 html body #bio#bio#bio .tools-grid .tool { display: flex !important; flex-direction: row !important; justify-content: flex-start !important; align-items: center !important; gap: 9px !important; inline-size: 100% !important; min-inline-size: 0 !important; padding: 0 !important; margin: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important; }
 html body #bio#bio#bio .tool-ic { display: flex !important; align-items: center !important; justify-content: center !important; flex: 0 0 26px !important; inline-size: 26px !important; block-size: 28px !important; padding: 0 !important; border: 0 !important; transform: none !important; }
 html body #bio#bio#bio .tool-ic img { inline-size: 24px !important; block-size: 24px !important; object-fit: contain; filter: grayscale(1); }
+/* on the dark paper the dark signs are turned light (on wide windows they were black on black) */
+html[data-theme="dark"] body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img { filter: grayscale(1) invert(1); }
+html[data-theme="dark"] body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img:is([src$="/filmora.svg"], [src$="/davinci.svg"], [src$="/canva.svg"], [src$="/claude.svg"]) { filter: grayscale(1); }
+html[data-theme="dark"] body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img:is([src$="/gemini.svg"], [src$="/firefly.svg"]) { filter: brightness(0) invert(1); }
 html body #bio#bio#bio .tool-ic--txt { font-size: 11px !important; font-weight: 600; color: var(--ink) !important; }
 html body #bio#bio#bio .tool-name { min-inline-size: 0; font-size: 12px !important; line-height: 1.6 !important; color: var(--ink) !important; text-align: start !important; white-space: normal !important; }
 html body #bio#bio#bio .tools-typing { margin: 26px 0 0 !important; padding-block-start: 18px !important; border-block-start: 1px solid var(--bio-rule) !important; font-size: 11px !important; line-height: 1.9 !important; color: var(--bio-muted) !important; }
@@ -3690,7 +3703,7 @@ html body #bio#bio#bio .index-card--honor :is(.index-card-top, .index-card-body,
 html body #bio#bio#bio .index-card--honor .index-card-body { margin-block: 24px !important; }
 html body #bio#bio#bio .index-card--honor .index-card-icon { position: static !important; font-size: 28px !important; opacity: .6 !important; color: inherit !important; margin: 0 0 18px !important; }
 html body #bio#bio#bio .index-card--honor .index-card-title { max-inline-size: none !important; margin: 0 0 14px !important; font-family: Fraunces, Georgia, serif !important; font-size: clamp(23px, 2.3vw, 32px) !important; font-weight: 400 !important; line-height: 1.3 !important; color: inherit !important; }
-html body #bio#bio#bio .index-card--honor .index-card-title .hl { color: inherit !important; }
+html body #bio#bio#bio .index-card--honor .index-card-title .hl { color: inherit !important; font-family: inherit !important; }
 html body #bio#bio#bio .index-card--honor .index-card-sub { margin: 0 !important; font-size: 12px !important; line-height: 1.85 !important; color: inherit !important; opacity: .8 !important; }
 html body #bio#bio#bio .index-card--honor :is(.index-card-vol, .index-card-meta .mono) { color: inherit !important; font-size: 10px !important; line-height: 1.8 !important; opacity: .75; }
 html body #bio#bio#bio .index-card--honor .index-card-meta { display: block !important; }
@@ -3744,11 +3757,8 @@ html body #bio#bio#bio .bio-docs-sheet .bio-social-title { font-size: clamp(26px
   html body #bio#bio#bio#bio .bio-kit-sheet .tool-ic { flex: 0 0 26px !important; inline-size: 26px !important; block-size: 26px !important; }
   html body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img { inline-size: 24px !important; block-size: 24px !important; }
   html body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img:is([src$="/gemini.svg"], [src$="/firefly.svg"]) { filter: grayscale(1) brightness(.45); }
-  html[data-theme="dark"] body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img { filter: grayscale(1) invert(1); }
-  html[data-theme="dark"] body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img:is([src$="/filmora.svg"], [src$="/davinci.svg"], [src$="/canva.svg"], [src$="/claude.svg"]) { filter: grayscale(1); }
-  html[data-theme="dark"] body #bio#bio#bio#bio .bio-kit-sheet .tool-ic img:is([src$="/gemini.svg"], [src$="/firefly.svg"]) { filter: brightness(0) invert(1); }
   html body #bio#bio#bio#bio .bio-kit-sheet .tool-name { inline-size: 100%; font-size: max(12px, calc(12px / var(--bq-paper-fit, 1))) !important; line-height: 1.4 !important; letter-spacing: 0 !important; text-align: center !important; overflow-wrap: anywhere; }
-  html body #bio#bio#bio#bio .bio-kit-sheet .tools-typing { margin-block-start: 14px !important; padding-block-start: 10px !important; padding-left: max(32px, calc(32px / var(--bq-paper-fit, 1))) !important; }
+  html body #bio#bio#bio#bio .bio-kit-sheet .tools-typing { margin-block-start: 14px !important; padding-block-start: 10px !important; padding-inline: 0 max(40px, calc(40px / var(--bq-paper-fit, 1))) !important; }
   html body #bio#bio#bio .bio-block-title { font-size: 23px !important; gap: 11px !important; }
   html body #bio#bio#bio .index-layout--honors { grid-template-columns: minmax(0, 1fr) !important; }
   html body #bio#bio#bio .index-layout--honors .index-row { grid-template-columns: max(48px, calc(40px / var(--bq-paper-fit, 1))) minmax(0, 1fr) 32px !important; gap: 8px !important; padding-block: 16px !important; }
@@ -7584,13 +7594,22 @@ html body #bio#bio#bio#bio#bio .bio-docs-sheet .bio-social-desc { font-size: var
 @media (max-width: 1024px) {
   html body #blog#blog#blog#blog#blog .index-layout--blog { grid-template-columns: minmax(0, 1fr) !important; }
 }
+/* Safari: the reading rooms' titles in their own optical size (see .sx-title, scenes/_base.css). */
+@media (min-width: 1440px) and (min-height: 700px) {
+  html[data-cq-twice] body :is(#blog#blog#blog, #contact#contact#contact) > .section .bq-chapter-title { font-variation-settings: "opsz" 74; }
+  html[data-cq-twice] body #contact#contact#contact > .contact-pitch-sheet .bq-chapter-title { font-variation-settings: "opsz" 54; }
+  html[data-cq-twice] body #bio#bio#bio > .section :is(.bq-chapter-title, .bio-block-title > span) { font-variation-settings: "opsz" 46; }
+}
 @media (max-width: 820px) {
   html body #bio#bio#bio#bio#bio .bio-block.bio-tools { grid-template-columns: minmax(0, 1fr) !important; }
 }
 /* Kurdish and Arabic need taller lines than the Latin titles above. */
 html[dir="rtl"] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance) :is(.section-title, .bio-block-title, .subscribe-title, .pitch-head h3), html[dir="rtl"] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section-title, .bio-block-title, .subscribe-title, .pitch-head h3):where(:not(.section.work, .section.work *, .film-archive, .film-archive *)) { line-height: 1.4 !important; }
 html[dir="rtl"] body :is(#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio) :is(.index-row-title, .tl-card h4, .bio-card h4, .bio-social-title) { line-height: 1.55 !important; }
-html[dir="rtl"] body :is(.pitch-submit, .subscribe-form button, .blog-card-cta) .fa-arrow-right { transform: scaleX(-1); }
+/* Joined letters are not spaced: the gallery's labels and its count. */
+html[dir="rtl"] body #portfolio#portfolio #grid .card-caption .card-tag,
+html[dir="rtl"] body #portfolio#portfolio#portfolio .load-more-info { letter-spacing: 0 !important; }
+html[dir="rtl"] body :is(.pitch-submit, .subscribe-form button, .blog-card-cta) .fa-arrow-right { transform: scaleX(-1) !important; }
 /* Autofill stays on the paper instead of painting a tinted slab. */
 html body #contact#contact#contact#contact#contact .pitch-form input:-webkit-autofill,
 html body #blog#blog#blog#blog#blog .subscribe-field input:-webkit-autofill {
@@ -8157,6 +8176,7 @@ html body .bh-card-title {
   letter-spacing: -.01em;
   overflow-wrap: anywhere;
 }
+html[dir="rtl"] body #behance#behance#behance#behance#behance .bh-card-title { text-align: right !important; }
 html body .bh-card-meta {
   font-size: 10.5px;
   letter-spacing: .14em;
@@ -8705,6 +8725,13 @@ html[data-theme="dark"] body :is(#chat#chat#chat#chat#chat, #latestPanel#latestP
     max-height: min(440px, calc(100svh - var(--bq-dock-top, 92px) - 40px)) !important;
   }
 }
+/* Sorani and Arabic take taller lines: the greeting's last one stood behind the ready questions. */
+@media (max-width: 420px) and (min-height: 601px) and (max-height: 780px) {
+  html[dir="rtl"] body #chat#chat#chat {
+    height: min(480px, calc(100svh - var(--bq-dock-top, 92px) - 40px)) !important;
+    max-height: min(480px, calc(100svh - var(--bq-dock-top, 92px) - 40px)) !important;
+  }
+}
 
 /* ---- the menu ------------------------------------------------------------ */
 /* From 821 px the page steps aside and leaves 35.6 % of the screen to the rooms'
@@ -8888,6 +8915,11 @@ html body #dash#dash:not(.is-full) .dash-panel {
   html body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-stage-copy > .film-name { padding-block: 7px !important; }
   html:root[data-theme] body .footer.footer.footer.footer.footer-v249.paper-sheet .footer-bottom.footer-bottom { margin-block-start: 8px !important; padding-block-start: 6px !important; }
   html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom :is([data-privacy-open], .footer-answers) { min-height: 34px !important; padding-block: 5px !important; }
+}
+
+/* The narrowest phones: the place and the year on one line each ("IRAQ" fell under it). */
+@media (max-width: 359px) {
+  html:root[data-theme] body .footer.footer.footer.footer.footer-v249 .footer-bottom.footer-bottom > :is(span:first-child, span:last-child) { letter-spacing: 0 !important; }
 }
 
 /* A folded phone (280px): the chat and the Latest panel keep the whole height above the
@@ -9083,6 +9115,13 @@ html body #reader#reader#reader .reader-panel {
 @media (min-width: 821px) and (hover: none) and (pointer: coarse) and (max-height: 540px) {
   html body:is(.menu-open, .menu-revealed, .menu-closing) :is(#design#design#design#design#design#design#design#design#design, #blog#blog#blog#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio).paper-stack > .paper-sheet:not(.footer, .paper-sheet--footer),
   html body:is(.menu-open, .menu-revealed, .menu-closing) :is(#design#design#design#design#design#design#design#design#design, #blog#blog#blog#blog#blog#blog#blog#blog#blog, #bio#bio#bio#bio#bio#bio#bio#bio#bio, #contact#contact#contact#contact#contact#contact#contact#contact#contact, #behance#behance#behance#behance#behance#behance#behance#behance#behance, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio).paper-stack > .paper-sheet:not(.footer, .paper-sheet--footer) > .paper-scroll {
+    border-bottom-left-radius: var(--bq-deck-radius, 22px) !important;
+    border-bottom-right-radius: var(--bq-deck-radius, 22px) !important;
+  }
+  /* …and over the footer, where the card behind the gallery ends 10px higher than it: its square
+     corners looked out above the round ones */
+  html body.footer-arriving #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > #wall.paper-sheet,
+  html body.footer-arriving #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > #wall.paper-sheet > .paper-scroll {
     border-bottom-left-radius: var(--bq-deck-radius, 22px) !important;
     border-bottom-right-radius: var(--bq-deck-radius, 22px) !important;
   }
