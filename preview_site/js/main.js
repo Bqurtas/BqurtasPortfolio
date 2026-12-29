@@ -3353,6 +3353,12 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
        ten. A different height changes the search interval, so it receives a
        fresh search and restores the original scale as the window grows. */
     const ceiling = paperFitCeiling(sheet);
+    /* The Journal's list settles how many notes stand on a page, read at the card's full size:
+       what does not stand in the card goes to the next page (enhance.js, fitPages). */
+    if (typeof sheet.__bqFitPages === 'function') {
+      apply(ceiling);
+      sheet.__bqFitPages(ceiling);
+    }
     /* Biography, journal and contact used to keep authored type on a portrait
        phone and scroll the remainder inside the card. That inner track is not
        needed: every chapter scales with its frame the way the hero does, down

@@ -12,13 +12,13 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=3db6e4e68671" />
   <link rel="preload" as="style" href="css/fonts.css?v=ea1924c4a69b" />
   <link rel="preload" as="style" href="css/experience.min.css?v=904b6a5e2342" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=17d60aeb6cf1" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=7d5d7f3905e0" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=f7360f4beb96" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=f0d7e4f20b22" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=33f4199d8c2a" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=ee0cb9886bce" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=04ec538ac01b" />
   <link rel="modulepreload" href="js/recent-publications.js?v=d3ac44cb74ab" />
@@ -1044,13 +1044,13 @@
   <link rel="stylesheet" href="css/fonts.css?v=ea1924c4a69b">
   <link rel="stylesheet" href="css/experience.min.css?v=904b6a5e2342">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=17d60aeb6cf1">
+  <link rel="stylesheet" href="css/polish.min.css?v=7d5d7f3905e0">
   <link rel="stylesheet" href="css/recent-work.min.css?v=4edfd0432833">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=6a2eaaaabe28">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=5ed5f94cd1bc">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=e36aa96a6d76">
+  <link rel="stylesheet" href="css/scenes.min.css?v=6e0c11c373a9">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9"></noscript>
 
@@ -2648,7 +2648,7 @@
     <!-- ============================================================
          ROOM 02 — BLOG
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="blog" data-room="blog" data-scene-src="js/scene-rooms.min.js?v=6a5c6f5d8936">
+    <section class="room paper-stack room-paper is-hidden" id="blog" data-room="blog" data-scene-src="js/scene-rooms.min.js?v=8bde2c1a4ddd">
       <div class="room-hero paper-sheet" data-paper="blog-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -2667,7 +2667,7 @@
         </div>
       </div>
 
-      <div class="section blog-index-sheet" data-scene="journal-rows" data-scene-length="1.0">
+      <div class="section blog-index-sheet" data-scene="journal-rows" data-scene-length="0">
         <div class="sheet-mid">
           <header class="section-head">
             <span class="section-num mono"><i class="fa-solid fa-feather-pointed"></i> <span data-i18n="blog.label">Journal</span></span>
@@ -2709,6 +2709,7 @@
               <button type="submit" aria-label="Go to page" data-i18n-aria="a11y.goPage" data-i18n="blog.go">Go</button>
             </form>
           </nav>
+          <span class="bq-visually-hidden" id="blogPageStatus" role="status" aria-live="polite"></span>
         </div>
       </div>
 
@@ -3416,7 +3417,7 @@
          The owner's Behance projects, copied to this site. js/behance.js
          lists them from projects.json and opens each in #bhViewer.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="behance" data-room="behance" data-scene-src="js/scene-rooms.min.js?v=6a5c6f5d8936" data-behance-src="assets/behance/projects.json?v=3c28059b58c3">
+    <section class="room paper-stack room-paper is-hidden" id="behance" data-room="behance" data-scene-src="js/scene-rooms.min.js?v=8bde2c1a4ddd" data-behance-src="assets/behance/projects.json?v=3c28059b58c3">
       <div class="room-hero paper-sheet" data-paper="behance-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3694,7 +3695,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=f0d7e4f20b22"></script>
+  <script defer src="js/main.v420.min.js?v=33f4199d8c2a"></script>
   <script defer src="js/gallery.v420.min.js?v=ee0cb9886bce"></script>
   <script type="module" src="js/recent-work.min.js?v=04ec538ac01b"></script>
   <script defer src="js/film.min.js?v=19a69b357bb3"></script>
@@ -3717,7 +3718,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=fd13f9548a35';
+        s.src = 'js/enhance.v420.min.js?v=40eed66cd454';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3888,7 +3889,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=0049d5cdf687', { updateViaCache: 'none' })
+            .register('/sw.js?v=d7b2f886df8e', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

@@ -3354,11 +3354,33 @@
     let POSTS = [
     ];
 
+    /* A page holds as many notes as stand in its card over the menu bar, so the list is never
+       scrolled (owner, 2026-12-29: only as many as need no scrolling, the others go to other
+       pages). PAGE_SIZE is the most a page takes, and what it takes until the card was read. */
     const PAGE_SIZE = 8;
+    const PAGE_LEAST = 2;   // the smallest windows read the last of it by scrolling
     const slugify = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 60) || 'note';
     POSTS.forEach((p) => { if (!p.slug) p.slug = String(p.num || slugify(p.title)); });   // built-ins: numeric link
     let pageCount = Math.ceil(POSTS.length / PAGE_SIZE);
     let page = 1;
+    let reading = 0;   // the note the reader turned to, by its place in the list being read
+    /* what the card was read to hold (fitPages): the height left for its rows, the height of every
+       note's own row, the numbers its pager has room for */
+    const held = { seen: '', room: 0, rows: new Map(), most: 0, stage: 0, numbers: 9 };
+    const rowKey = (p) => { const q = L(p); return `${q.tag}|${q.title}`; };
+    const tallest = (heights, pages) => {
+      const from = (n) => Math.ceil(heights.length * n / pages);
+      return Math.max(...Array.from({ length: pages }, (_, n) => heights.slice(from(n), from(n + 1)).reduce((sum, one) => sum + one, 0)));
+    };
+    /* the fewest even pages whose fullest one stands in the given height */
+    const heightsOf = (posts) => { const heights = posts.map((p) => held.rows.get(rowKey(p))); return heights.every(Boolean) ? heights : []; };
+    const pagesFor = (posts, room) => {
+      const heights = heightsOf(posts);
+      if (!room || !heights.length) return Math.max(1, Math.ceil(posts.length / (held.most || PAGE_SIZE)));
+      let pages = Math.ceil(posts.length / PAGE_SIZE);
+      while (pages < Math.ceil(posts.length / PAGE_LEAST) && tallest(heights, pages) > room) pages += 1;
+      return pages;
+    };
 
     /* ----- rich preview ----- */
     const els = {
@@ -3496,22 +3518,35 @@
       const cats = new Map();
       POSTS.forEach(p => { const key = catNorm(p.tag); if (key && !cats.has(key)) cats.set(key, tagIn(p.tag)); });
       const allLabel = (window.BQ_DICT && window.BQ_DICT['blog.all']) || 'All';
-      const chip = (label, key) => `<button class="blog-filter${key === curCat ? ' is-active' : ''}" data-cat="${esc(key)}">${esc(label)}</button>`;
+      const chip = (label, key) => `<button class="blog-filter${key === curCat ? ' is-active' : ''}" data-cat="${esc(key)}" aria-pressed="${key === curCat}">${esc(label)}</button>`;
+      const on = bar.contains?.(document.activeElement) ? document.activeElement.getAttribute('data-cat') : null;
       bar.innerHTML = chip(allLabel, 'all') + [...cats].map(([key, label]) => chip(label, key)).join('');
+      /* written anew, the bar gives the keyboard back the subject it was on */
+      if (on !== null) ([...bar.querySelectorAll('.blog-filter')].find((b) => b.getAttribute('data-cat') === on) || bar.querySelector('.is-active')).focus({ preventScroll: true });
       bar.querySelectorAll('.blog-filter').forEach(b => b.addEventListener('click', () => {
-        curCat = b.getAttribute('data-cat'); page = 1; renderPage();
+        curCat = b.getAttribute('data-cat'); page = 1; reading = 0; renderPage();
       }));
     };
+    const rowInside = (p, place, count) => {
+      const q = L(p);
+      return `<span class="mono index-row-num">${twoDigits(place)} / ${twoDigits(count)}</span>
+           <span class="index-row-title">${esc(q.title)}</span>
+           <span class="mono index-row-tag">${esc(q.tag)}</span>`;
+    };
     const renderPage = () => {
+      /* a subject that has no notes any more gives way to the whole journal */
+      if (curCat !== 'all' && !viewPosts().length) { curCat = 'all'; page = 1; reading = 0; }
       renderFilters();
       list.querySelectorAll('.index-row, .index-inline').forEach(r => r.remove());
       /* the links the server wrote for readers without JavaScript give way to the list itself */
       if (feedState === 'ready') list.querySelector('.journal-links')?.remove();
       const FP = viewPosts();
-      pageCount = Math.max(1, Math.ceil(FP.length / PAGE_SIZE));
-      if (page > pageCount) page = 1;
+      /* a filter's pages stand in the height the whole journal's pages have */
+      const pages = pagesFor(FP, curCat === 'all' ? held.room : held.stage);
       /* shared out evenly: 25 notes are pages of 7, 6, 6 and 6, never a last page with one line on it */
       const from = (n) => Math.ceil(FP.length * n / pageCount);
+      /* a new share: the reader goes on at the page that has the note they turned to */
+      if (pages !== pageCount) { pageCount = pages; page = 1; while (page < pages && from(page) <= reading) page += 1; }
       const slice = FP.slice(from(page - 1), from(page));
       renderFeedState(slice.length ? 'ready' : feedState === 'ready' ? 'empty' : feedState);
       slice.forEach((p, i) => {
@@ -3522,11 +3557,7 @@
         // smooth in-app open (preventDefault).
         a.href = blogBase() + '/' + (p.slug || slugify(p.title));
         a.className = 'index-row' + (i === 0 ? ' is-active' : '');
-        if (q.img) a.dataset.cover = p.small || q.img;
-        a.innerHTML =
-          `<span class="mono index-row-num">${twoDigits(from(page - 1) + i + 1)} / ${twoDigits(FP.length)}</span>
-           <span class="index-row-title">${esc(q.title)}</span>
-           <span class="mono index-row-tag">${esc(q.tag)}</span>`;
+        a.innerHTML = rowInside(p, from(page - 1) + i + 1, FP.length);
         a.addEventListener('mouseenter', () => { setActive(a); preview(p); });
         a.addEventListener('focus', () => { setActive(a); preview(p); });
         a.addEventListener('click', (e) => {
@@ -3541,40 +3572,119 @@
         list.appendChild(a);
       });
       if (slice[0]) preview(slice[0]);
-      /* the list's scroll time follows its rows: a fixed card length held one note still for a
-         whole screen of scroll (owner, 2026-12-01: an even pace) */
-      const indexSheet = list.closest ? list.closest('.blog-index-sheet') : null;
-      if (indexSheet) {
-        const rows = slice.length;
-        /* one note arrives with its card and then rests like every finished card (the site's
-           own rest, no hold of its own: 0.15 was chosen when the site's rest was 0.12) */
-        const length = rows > 1 ? Math.min(1.6, 0.35 * (rows - 1)) : 0.2;
-        if (indexSheet.dataset.sceneLength !== String(length)) indexSheet.dataset.sceneLength = String(length);
-        if ('sceneHold' in indexSheet.dataset) delete indexSheet.dataset.sceneHold;
-      }
+      setPace(slice);
       const pager = $('#blogPager');
-      if (pager) pager.hidden = FP.length === 0;
+      if (pager) { pager.hidden = FP.length === 0; pager.dataset.pages = String(pageCount); }
       renderPager();
     };
     const setActive = (row) => { list.querySelectorAll('.index-row').forEach(r => r.classList.remove('is-active')); row.classList.add('is-active'); };
 
     /* ----- pager ----- */
     const pagesWrap = $('#blogPages');
-    const goTo = (n) => { page = Math.min(Math.max(1, n), pageCount); renderPage(); scrollTarget(layout, { behavior: 'smooth', block: 'start' }); };
+    const goTo = (n) => {
+      page = Math.min(Math.max(1, n), pageCount);
+      reading = Math.ceil(viewPosts().length * (page - 1) / pageCount);
+      renderPage();
+      const said = $('#blogPageStatus');
+      if (said) said.textContent = `${twoDigits(page)} / ${twoDigits(pageCount)}`;
+      /* a page stands whole in its card, and the card stays where it is; a list outside the deck, or
+         in a window too small even for two notes, starts again at its top */
+      if (!held.room || sheet.querySelector(':scope > .paper-scroll.is-paper-scrollable')) scrollTarget(layout, { behavior: 'smooth', block: 'start' });
+    };
     const renderPager = () => {
       if (!pagesWrap) return;
+      const on = pagesWrap.contains?.(document.activeElement) ? document.activeElement.textContent : null;
       pagesWrap.innerHTML = '';
-      for (let n = 1; n <= pageCount; n++) {
+      /* as many numbers as the line holds, around the page being read */
+      const shown = Math.min(pageCount, Math.max(1, held.numbers));
+      const first = Math.min(Math.max(1, page - Math.floor(shown / 2)), pageCount - shown + 1);
+      for (let n = first; n < first + shown; n++) {
         const b = document.createElement('button');
         b.className = 'blog-page' + (n === page ? ' is-active' : '');
+        if (n === page) b.setAttribute('aria-current', 'page');
         b.textContent = twoDigits(n);
         b.addEventListener('click', () => goTo(n));
         pagesWrap.appendChild(b);
       }
       const prev = $('#blogPrev'), next = $('#blogNext');
+      /* the keyboard stays on the pager: a number is written anew, and an arrow at its end takes no focus */
+      const ended = [[prev, page === 1], [next, page === pageCount]].some(([arrow, end]) => arrow && end && arrow === document.activeElement);
       if (prev) prev.disabled = page === 1;
       if (next) next.disabled = page === pageCount;
+      if (on !== null || ended) ([...pagesWrap.children].find((b) => b.textContent === on) || pagesWrap.querySelector('.is-active'))?.focus({ preventScroll: true });
     };
+
+    /* ----- what a page holds -----
+       The deck calls this each time it fits the card, at the card's full size (fitPaper, main.js).
+       It reads the height the card leaves for the rows and, once for a window, a language and its
+       fonts, the height of every note's row. The fullest page of the whole journal gives the list
+       its height on every page and under every filter (--blog-stage, --blog-row), so the filters
+       and the pager stay where they are while the pages turn. */
+    const sheet = layout.closest?.('.blog-index-sheet') || null;
+    const setStage = () => {
+      const all = pagesFor(POSTS, held.room), fullest = tallest(heightsOf(POSTS), all);
+      held.most = Math.ceil(POSTS.length / all);
+      held.stage = Math.max(fullest, Math.min(held.room, Math.floor(fullest * 1.15)));   // a little air where the card has it
+      layout.style.setProperty('--blog-stage', `${held.stage + 1}px`);   // and the line over the first row
+    };
+    /* The rows of a page share the list's height: every row stands as tall as the others, unless
+       its title takes more lines. A page with fewer notes keeps the same pace and ends sooner. */
+    const setPace = (posts) => {
+      const heights = heightsOf(posts);
+      if (!held.stage || !heights.length) { layout.style.removeProperty?.('--blog-row'); return; }
+      const total = (pace) => heights.reduce((sum, one) => sum + Math.max(one, pace), 0);
+      let pace = held.stage / held.most, low = 0;
+      if (total(pace) > held.stage) {
+        for (let high = pace, step = 0; step < 14; step += 1) { pace = (low + high) / 2; if (total(pace) > held.stage) high = pace; else low = pace; }
+        pace = low;
+      }
+      layout.style.setProperty('--blog-row', `${pace.toFixed(2)}px`);
+    };
+    const fitPages = (size) => {
+      const paper = sheet.querySelector(':scope > .paper-scroll'), mid = paper?.querySelector(':scope > .sheet-mid');
+      const pager = $('#blogPager'), one = pagesWrap?.querySelector('.blog-page');
+      if (!mid || !pager || !one || !POSTS.length || !paper.clientHeight || !list.offsetWidth) return;
+      const px = (el, ...names) => { const css = getComputedStyle(el); return names.reduce((sum, name) => sum + (parseFloat(css[name]) || 0), 0); };
+      const free = (paper.clientHeight - px(paper, 'paddingTop', 'paddingBottom')) / size;
+      /* beside the list the note takes the list's height, and its cover what its words leave (three
+         lines of summary at most); in a tall window it stands under the list */
+      const note = els.card?.parentNode, under = note?.offsetWidth && note.offsetTop >= list.offsetTop + list.offsetHeight;
+      if (note?.offsetWidth && els.sub) layout.style.setProperty('--blog-words', `${Math.ceil(els.sub.parentNode.offsetHeight - els.sub.offsetHeight + 3 * px(els.sub, 'lineHeight'))}px`);
+      const room = Math.floor(free - (mid.offsetHeight - (under ? list : layout).offsetHeight)) - 2;
+      const gap = px(pager, 'columnGap'), between = px(pagesWrap, 'columnGap');
+      const beside = [...pager.children].reduce((sum, el) => sum + (el !== pagesWrap && el.offsetWidth ? el.offsetWidth + gap : 0), 0);
+      const numbers = Math.floor((pager.clientWidth - px(pager, 'paddingLeft', 'paddingRight') - beside + between) / (one.offsetWidth + between));
+      const seen = () => [blogLang(), size, room, numbers, list.offsetWidth, ...[...list.querySelectorAll('.index-row')].map((row) => row.offsetHeight)].join();
+      if (seen() === held.seen && POSTS.every((p) => held.rows.has(rowKey(p)))) return;
+      const ruler = document.createElement('div');
+      ruler.className = 'blog-ruler paper-decor';
+      ruler.setAttribute('aria-hidden', 'true');
+      POSTS.forEach((p, i) => {
+        const row = document.createElement('a');
+        row.className = 'index-row';
+        row.innerHTML = rowInside(p, i + 1, POSTS.length);
+        ruler.appendChild(row);
+      });
+      list.appendChild(ruler);
+      held.rows = new Map(POSTS.map((p, i) => [rowKey(p), ruler.children[i].offsetHeight]));
+      ruler.remove();
+      held.room = Math.max(1, room);
+      held.numbers = Math.min(9, Math.max(1, numbers)) || 9;
+      setStage();
+      const posts = viewPosts(), start = () => Math.ceil(posts.length * (page - 1) / pageCount);
+      if (pagesFor(posts, curCat === 'all' ? held.room : held.stage) !== pageCount) {
+        /* the keyboard stays on the note it is on, and that is the reader's note now */
+        const row = [...list.querySelectorAll('.index-row')].indexOf(document.activeElement);
+        if (row >= 0) reading = start() + row;
+        renderPage();
+        if (row >= 0) list.querySelectorAll('.index-row')[reading - start()].focus({ preventScroll: true });
+      } else {
+        setPace(posts.slice(start(), Math.ceil(posts.length * page / pageCount)));
+        renderPager();
+      }
+      held.seen = seen();
+    };
+    if (sheet) sheet.__bqFitPages = fitPages;
     $('#blogPrev')?.addEventListener('click', () => goTo(page - 1));
     $('#blogNext')?.addEventListener('click', () => goTo(page + 1));
     $('#blogGoForm')?.addEventListener('submit', (e) => {
@@ -3934,8 +4044,6 @@
           POSTS = cms;   // DB is the ONLY source — when it's empty the blog is empty (no demo posts), until the owner writes their own
           feedState = 'ready';
           try { window.__bqBlogCount = POSTS.length; } catch (e) {}   // live blog count for the dashboard overview
-          pageCount = Math.ceil(POSTS.length / PAGE_SIZE);
-          if (page > pageCount) page = 1;
           renderPage();
           renderLatest();
           if (pendingSlug) {
@@ -3959,7 +4067,7 @@
     loadCmsPosts();
     window.__bqReloadBlog = loadCmsPosts;
     window.__bqLangCb.push(() => {
-      curCat = 'all';
+      if (curCat !== 'all') { curCat = 'all'; page = 1; reading = 0; }   // the whole journal opens at its beginning
       renderPage();
       renderLatest();
       if (reader && reader.classList.contains('is-open') && curPostObj) {

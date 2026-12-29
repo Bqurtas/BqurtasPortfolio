@@ -280,6 +280,12 @@ test('words that cannot be read leave a way to the page itself, and the next ope
   assert.equal(broken.requests.length, 2);
 });
 
+test('the list of notes takes no scroll of its own', async () => {
+  const page = await readFile(new URL('../preview_site/index.html', import.meta.url), 'utf8');
+  assert.match(page, /class="section blog-index-sheet" data-scene="journal-rows" data-scene-length="0"/);
+  assert.doesNotMatch(authored, /sceneLength/);
+});
+
 test('a long journal is shared out in even pages', () => {
   const size = Number(/const PAGE_SIZE = (\d+);/.exec(authored)[1]);
   assert.match(authored, /const from = \(n\) => Math\.ceil\(FP\.length \* n \/ pageCount\);/);

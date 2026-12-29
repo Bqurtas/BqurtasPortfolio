@@ -55,6 +55,16 @@ test('a re-measure confirms the previous fit in two layouts and returns the same
   }
 });
 
+test('a list that turns its pages settles them at full size, before its paper is fitted', () => {
+  const { sheet, scroller, state } = paper(0.9);
+  const asked = [];
+  sheet.__bqFitPages = (size) => { asked.push([size, state.applied]); state.limit = 1; }; // what did not fit went to the next page
+  fitPaper(sheet, scroller);
+  fitPaper(sheet, scroller);
+  assert.deepEqual(asked, [[1, 1], [1, 1]]);
+  assert.equal(state.applied, 1);
+});
+
 test('a short wide window fits horizontal overflow as well as the paper height', () => {
   const { sheet, scroller, state } = paper(1.2, 0.8);
   fitPaper(sheet, scroller);

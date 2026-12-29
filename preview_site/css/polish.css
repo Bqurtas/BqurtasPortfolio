@@ -7379,7 +7379,7 @@ html body #blog#blog#blog#blog#blog .blog-card-cta {
 }
 html body #blog#blog#blog#blog#blog .blog-card-cover:has(> img[hidden]) { display: none !important; }
 html body #blog#blog#blog#blog#blog .index-layout--blog .index-row.is-active { border-block-end-color: var(--ink) !important; }
-html body #blog#blog#blog#blog#blog .blog-pager:not(:has(.blog-page + .blog-page)) { display: none !important; }
+html body #blog#blog#blog#blog#blog .blog-pager:is([data-pages='1'], :not([data-pages])) { visibility: hidden !important; }
 html body #blog#blog#blog#blog#blog :is(.blog-pager-arrow, .blog-page, .blog-pager-go button),
 html body #blog#blog#blog#blog#blog :is(.blog-pager-arrow, .blog-page, .blog-pager-go button):is(:hover, :focus-visible) {
   border: 0 !important;
@@ -7393,6 +7393,86 @@ html body #blog#blog#blog#blog#blog :is(.blog-pager-arrow, .blog-page, .blog-pag
 html body #blog#blog#blog#blog#blog .blog-page.is-active,
 html body #blog#blog#blog#blog#blog .blog-page.is-active:is(:hover, :focus-visible) { border-block-end-color: var(--ink) !important; }
 html body #blog#blog#blog#blog#blog .blog-pager-go input { border: 0 !important; border-block-end: 1px solid var(--room-line) !important; border-radius: 0 !important; background: none !important; }
+/* The list turns its pages (owner, 2026-12-29: no scrolling, the notes that do not fit go to other
+   pages). enhance.js counts what the card holds; the fullest page gives the list its height on
+   every page and under every filter (--blog-stage) and its rows one even pace (--blog-row), so
+   the filters and the pager stay where they are. The titles are set so that most stand on one
+   line: five notes on a page, on a laptop as on a phone. */
+html body #blog#blog#blog#blog#blog .index-layout--blog { grid-template-columns: minmax(0, 1.2fr) minmax(0, .88fr) !important; }
+html body #blog#blog#blog#blog#blog #blogList {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: start !important;
+  min-block-size: var(--blog-stage, 0px) !important;
+}
+html body #blog#blog#blog#blog#blog .index-layout--blog .index-row {
+  flex: none !important;
+  align-content: center !important;
+  gap: 5px 14px !important;
+  margin: 0 !important;
+  min-block-size: var(--blog-row, 0px) !important;
+  padding-block: clamp(8px, 1.4svh, 13px) !important;
+}
+html body #blog#blog#blog#blog#blog .index-layout--blog .index-row-title { font-size: max(calc(16px / var(--bq-paper-fit, 1)), clamp(17px, min(1.5vw, 2.35svh), 22px)) !important; }
+/* every note's row, laid out for a moment to be measured (enhance.js, fitPages) */
+html body #blog#blog#blog#blog#blog .blog-ruler {
+  position: absolute !important;
+  inset: 0 0 auto !important;
+  display: block !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+html body #blog#blog#blog#blog#blog .blog-ruler > .index-row { min-block-size: 0 !important; }
+html body #blog#blog#blog#blog#blog .blog-pager {
+  margin-block-start: clamp(6px, 1.2svh, 14px) !important;
+  padding-block-start: 0 !important;
+  border-block-start: 0 !important;
+}
+/* The note beside the list stands in the list's height and never adds to it: its cover stays whole
+   (16:9) and gives up width where the list is low, over three lines of its summary. */
+@media (min-width: 1025px) and (min-aspect-ratio: 10001/10000) {
+  html body #blog#blog#blog#blog#blog #blogIndex[data-blog-state='ready'] > .index-preview { contain: size !important; align-self: stretch !important; }
+  html body #blog#blog#blog#blog#blog #blogIndex[data-blog-state='ready'] .blog-card-cover { inline-size: min(100%, calc((var(--blog-stage, 100vw) - var(--blog-words, 128px)) * 16 / 9)) !important; }
+  html body #blog#blog#blog#blog#blog #blogIndex[data-blog-state='ready'] .blog-card-excerpt { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; overflow: hidden !important; }
+}
+/* A tall window (a monitor stood upright): the heading on one line over its sentence, and the note
+   one strip under the list, its cover beside its words, always as high (it changes with the row
+   under the pointer, and the list must not). */
+@media (min-width: 821px) and (max-aspect-ratio: 1/1) {
+  html body #blog#blog#blog#blog#blog .blog-index-sheet .section-head { grid-template-columns: minmax(0, 1fr) !important; }
+  html body #blog#blog#blog#blog#blog .blog-index-sheet .section-title { font-size: min(var(--room-title), calc(7.4vw / var(--bq-paper-fit, 1))) !important; }
+  html body #blog#blog#blog#blog#blog .blog-index-sheet .section-head > .section-lede { grid-area: auto / 1 / auto / auto !important; max-width: none !important; text-align: start !important; }
+}
+@media (min-width: 1025px) and (max-aspect-ratio: 1/1) {
+  html body #blog#blog#blog#blog#blog .index-layout--blog { gap: 22px !important; }
+  html body #blog#blog#blog#blog#blog .index-layout--blog > .index-preview { contain: size !important; inline-size: 100% !important; aspect-ratio: 4 / 1 !important; }
+  html body #blog#blog#blog#blog#blog .index-card--blog { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; align-items: center !important; gap: 24px !important; block-size: 100% !important; }
+  html body #blog#blog#blog#blog#blog .blog-card-cover { inline-size: auto !important; block-size: 100% !important; }
+  html body #blog#blog#blog#blog#blog .blog-card-body { padding: 0 !important; }
+  html body #blog#blog#blog#blog#blog .blog-card-excerpt { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; overflow: hidden !important; }
+}
+/* An upright phone: the heading on one line, the filters in close lines, the pager one line that
+   leaves the "to top" button its corner; the numbers say every page, so "Go to" is not needed. */
+@media (max-width: 820px) and (max-aspect-ratio: 13333/10000), (max-width: 439.98px) {
+  html body #blog#blog#blog#blog#blog .blog-index-sheet .section-title { font-size: clamp(22px, calc(7.6vw / var(--bq-paper-fit, 1)), 64px) !important; }
+  html body #blog#blog#blog#blog#blog .blog-index-sheet .section-head { gap: 5px !important; margin-block-end: 14px !important; }
+  html body #blog#blog#blog#blog#blog .blog-index-sheet .section-lede { max-width: none !important; font-size: 14px !important; line-height: 1.5 !important; }
+  html body #blog#blog#blog#blog#blog .index-layout--blog .index-row { grid-template-columns: 36px minmax(0, 1fr) 18px !important; gap: 4px 10px !important; padding-block: 9px !important; }
+  html body #blog#blog#blog#blog#blog .index-layout--blog .index-row-title { font-size: 17px !important; }
+  html body #blog#blog#blog#blog#blog .index-layout--blog .index-row::after { font-size: 19px !important; }
+  html body #blog#blog#blog#blog#blog .blog-pager { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 4px !important; }
+  html body #blog#blog#blog#blog#blog .blog-pager-pages { flex: 0 0 auto !important; flex-wrap: nowrap !important; gap: 2px !important; min-inline-size: 0 !important; max-inline-size: none !important; overflow: visible !important; }
+  html body #blog#blog#blog#blog#blog .blog-pager-arrow { min-inline-size: 40px !important; inline-size: 40px !important; padding-inline: 0 !important; }
+  html body #blog#blog#blog#blog#blog .blog-page { min-inline-size: 30px !important; inline-size: 30px !important; padding-inline: 0 !important; }
+  html body #blog#blog#blog#blog#blog .blog-pager-go { display: none !important; }
+}
+/* A contrast theme paints a see-through line like any other: only the subject and the page being
+   read keep theirs. */
+@media (forced-colors: active) {
+  html body #blog#blog#blog#blog#blog :is(.blog-filter, .blog-page, .blog-pager-arrow, .blog-pager-go button) { border-block-end-color: Canvas !important; }
+  html body #blog#blog#blog#blog#blog :is(.blog-filter, .blog-page, .blog-pager-go button).is-active { border-block-end-color: Highlight !important; }
+}
 /* The newsletter: one sentence and one line to write on. */
 html body #blog#blog#blog#blog#blog .subscribe {
   display: grid !important;

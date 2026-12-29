@@ -90,9 +90,27 @@ function element(tagName = 'div') {
   return el;
 }
 
-function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered = false } = {}) {
+/* The card the list stands in, as the deck measures it: its height, the height of all that is not
+   the list, and rows as tall as their titles need. */
+function measured(nodes, card) {
+  const sheet = element(), paper = element(), mid = element(), written = {};
+  sheet.querySelector = selector => (selector.endsWith('.paper-scroll') ? paper : null);
+  paper.querySelector = () => mid;
+  Object.defineProperty(paper, 'clientHeight', { get: () => card.height });
+  Object.assign(mid, { offsetHeight: card.rest }); Object.assign(nodes.blogIndex, { offsetHeight: 0, closest: () => sheet });
+  nodes.blogIndex.style = { setProperty(name, value) { written[name] = value; }, removeProperty(name) { delete written[name]; } };
+  nodes.blogList.offsetWidth = 640; nodes.blogPager.clientWidth = 400;
+  let watch = () => {};
+  return { sheet, written, watch(callback) { watch = callback; }, createElement(tagName) {
+    const el = Object.assign(element(tagName), { offsetWidth: 30 });
+    watch(el);
+    return Object.defineProperty(el, 'offsetHeight', { get: () => (/index-row-title">[^<]*long/.test(el.innerHTML) ? 120 : 80) });
+  } };
+}
+
+function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered = false, card = null } = {}) {
   const ids = ['blogIndex', 'blogList', 'blogGhost', 'blogCard', 'bcImg', 'bcTag', 'bcTitle', 'bcSub', 'bcMeta', 'bcRead',
-    'blogPager', 'blogPages', 'blogPrev', 'blogNext', 'blogGoForm', 'blogGoInput', 'reader', 'readerBack', 'readerClose', 'bqPageStage'];
+    'blogPager', 'blogPageStatus', 'blogPages', 'blogPrev', 'blogNext', 'blogGoForm', 'blogGoInput', 'reader', 'readerBack', 'readerClose', 'bqPageStage'];
   const nodes = Object.fromEntries(ids.map(id => [id, element()]));
   const section = element(), preview = element(), foot = element(), cta = element();
   section.appendChild(nodes.blogIndex);
@@ -105,8 +123,9 @@ function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered =
   nodes.blogCard.appendChild(foot); nodes.blogCard.appendChild(cta);
   nodes.bcTitle.textContent = 'On the architecture of meaning';
   nodes.bcRead.textContent = '6 MIN';
+  const deck = card && measured(nodes, card);
   const document = Object.assign(element('document'), {
-    createElement: element, documentElement: { dataset: { lang } }, body: element('body')
+    createElement: deck?.createElement || element, documentElement: { dataset: { lang } }, body: element('body')
   });
   const window = Object.assign(element('window'), { matchMedia: () => ({ matches: mobile }) });
   const location = { pathname: path };
@@ -122,7 +141,7 @@ function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered =
   let timer = 0;
   vm.runInNewContext(source, {
     $: selector => nodes[selector.slice(1)] || null,
-    document, window, location, history, AbortSignal, CDN: '',
+    document, window, location, history, AbortSignal, CDN: '', getComputedStyle: () => ({}),
     blogBase: () => (lang === 'en' ? '' : '/' + lang) + '/blog', scrollTarget() {},
     openReader: post => opened.push(post), renderLatest() {},
     setTimeout(callback) { timers.set(++timer, callback); return timer; },
@@ -135,7 +154,7 @@ function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered =
     scheduled.forEach(callback => callback());
   };
   const rows = () => nodes.blogList.querySelectorAll('.index-row');
-  return { nodes, section, document, window, location, requests, timers, opened, foot, cta, rows, flushPreview,
+  return { nodes, section, document, window, location, requests, timers, opened, foot, cta, rows, flushPreview, deck,
     status: () => nodes.blogList.querySelector('.blog-feed-status'),
     async complete(data, index = 0, ok = true, promise = window.journal.initialLoad) {
       requests[index].resolve({ ok, json: async () => data });
@@ -209,6 +228,71 @@ test('mobile article taps open the reader without changing pinned-sheet geometry
   f.rows()[0].fire('click');
   f.window.journal.renderPage(); // Language changes use the same renderer.
   assert.equal(f.nodes.blogList.querySelectorAll('.index-inline').length, 0);
+});
+
+const numbers = f => f.rows().map(row => Number(/index-row-num">(\d+)/.exec(row.innerHTML)[1]));
+const heights = f => f.rows().reduce((sum, row) => sum + row.offsetHeight, 0);
+
+test('a page holds the notes that stand in its card, and the others go to the next pages', async () => {
+  const card = { height: 600, rest: 200 };
+  const f = fixture({ card });
+  await f.complete(Array.from({ length: 10 }, (_, i) => ({ ...post(i + 1, i < 5 ? 'Type' : 'Place'), title: i === 1 ? 'A long note 2' : `Note ${i + 1}` })));
+  f.deck.sheet.__bqFitPages(1);
+  /* five rows of eighty do not stand in the 398 that are left */
+  const pages = [];
+  for (let n = 0; n < 3; n += 1) { pages.push(numbers(f)); assert.ok(heights(f) <= 398); f.nodes.blogNext.fire('click'); }
+  assert.deepEqual(pages, [[1, 2, 3, 4], [5, 6, 7], [8, 9, 10]]);
+  assert.equal(f.nodes.blogNext.disabled, true);
+  assert.equal(f.nodes.blogPages.children.length, 3);
+  assert.equal(f.nodes.blogPages.children[2].getAttribute('aria-current'), 'page');
+  assert.equal(f.nodes.blogPageStatus.textContent, '03 / 03', 'the page turned to is said aloud');
+  /* the list keeps one height, so the filters over it and the pager under it stay in place */
+  const stage = f.deck.written['--blog-stage'];
+  assert.equal(stage, '399px');
+  f.section.querySelectorAll('.blog-filter').find(button => button.getAttribute('data-cat') === 'place').fire('click');
+  assert.deepEqual(numbers(f), [1, 2, 3], 'five notes of one subject are pages of three and two');
+  assert.equal(f.nodes.blogPager.dataset.pages, '2');
+  f.deck.sheet.__bqFitPages(1);
+  assert.equal(f.deck.written['--blog-stage'], stage);
+});
+
+test('a smaller window turns to the page that has the note being read', async () => {
+  const card = { height: 600, rest: 200 };
+  const f = fixture({ card });
+  await f.complete(Array.from({ length: 10 }, (_, i) => post(i + 1)));
+  f.deck.sheet.__bqFitPages(1);
+  f.nodes.blogNext.fire('click'); f.nodes.blogNext.fire('click');
+  assert.deepEqual(numbers(f), [8, 9, 10]);
+  /* a window dragged smaller and larger again ends where it began, not some pages earlier */
+  for (const [height, notes] of [[380, [7, 8]], [900, [6, 7, 8, 9, 10]], [380, [7, 8]], [600, [8, 9, 10]]]) {
+    card.height = height;
+    f.deck.sheet.__bqFitPages(1);
+    assert.deepEqual(numbers(f), notes);
+  }
+  /* the keyboard is on note 10: it stays there, whatever page that note is on now */
+  let focused = null;
+  f.document.activeElement = f.rows()[2];
+  f.deck.watch(row => { row.focus = () => { focused = row; }; });
+  card.height = 380;
+  f.deck.sheet.__bqFitPages(1);
+  assert.deepEqual(numbers(f), [9, 10]);
+  assert.equal(focused, f.rows()[1]);
+  f.document.activeElement = null;
+  /* less than two notes is no page: such a window reads its last line by scrolling */
+  card.height = 250;
+  f.deck.sheet.__bqFitPages(1);
+  assert.equal(f.rows().length, 2);
+});
+
+test('a subject that lost its last note gives way to the whole journal', async () => {
+  const f = fixture();
+  await f.complete([post(1), post(2, 'Place'), post(3)]);
+  f.section.querySelectorAll('.blog-filter').find(button => button.getAttribute('data-cat') === 'place').fire('click');
+  assert.deepEqual(numbers(f), [1]);
+  const again = f.window.journal.loadCmsPosts();
+  await f.complete([post(1), post(3)], 1, true, again);
+  assert.equal(f.nodes.blogIndex.dataset.blogState, 'ready');
+  assert.deepEqual(numbers(f), [1, 2]);
 });
 
 for (const mobile of [false, true]) test(`${mobile ? 'touch' : 'desktop'} journal links keep native modified-click navigation`, async () => {
