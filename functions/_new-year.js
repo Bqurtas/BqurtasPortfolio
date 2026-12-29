@@ -83,7 +83,7 @@ export const NEW_YEAR_JS = String.raw`(() => {
        half. Whatever lies behind, each half has one clean edge: its line, or its own colour. */
     const INK = '#111', PAPER = '#f5f4f0';
     /* The card takes the pointer: a touch on it ends the greeting and reaches nothing that lies under it. */
-    const card = make('div', { isolation: 'isolate', 'box-sizing': 'border-box', 'max-width': '100%', padding: 'min(6.1vw,7.8vh,40px) min(8.5vw,70px) min(7.9vw,10.2vh,52px)', background: 'linear-gradient(90deg,' + PAPER + ' 50%,' + INK + ' 50%)', border: '1px solid ' + INK, 'border-image': 'linear-gradient(90deg,' + INK + ' 50%,' + PAPER + ' 50%) 1', 'text-align': 'center', opacity: '0', 'pointer-events': 'auto' });
+    const card = make('div', { isolation: 'isolate', 'box-sizing': 'border-box', 'max-width': '100%', padding: 'min(6.54vw,8.41vh,43px) min(8.5vw,70px) min(7.46vw,9.59vh,49px)', background: 'linear-gradient(90deg,' + PAPER + ' 50%,' + INK + ' 50%)', border: '1px solid ' + INK, 'border-image': 'linear-gradient(90deg,' + INK + ' 50%,' + PAPER + ' 50%) 1', 'text-align': 'center', opacity: '0', 'pointer-events': 'auto' });
     card.style.setProperty('cursor', 'default', 'important');
     const line = (parts, joint, o) => {
       const el = make('div', Object.assign({ position: 'relative', margin: '0', color: '#fff', 'mix-blend-mode': 'difference', 'white-space': 'nowrap', 'letter-spacing': '0' }, o));
