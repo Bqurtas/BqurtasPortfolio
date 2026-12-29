@@ -87,7 +87,7 @@ const WEBSITE_STYLE = `
 const labelsOf = (lang) => ({ ...ANSWERS[lang].labels, skip: WEBSITES[lang].skip });
 /* What somebody without a logo reads next: its prices on the answers page. */
 const LOGO_PRICES = (lang) => `${prefixOf(lang)}/answers#logo-price`;
-const coverOf = (lang) => `${SITE}/assets/covers/${lang}-websites.jpg?v=2`;
+const coverOf = (lang) => `${SITE}/assets/covers/${lang}-websites.jpg?v=3`;
 
 function structuredData(lang, page, canon) {
   const area = SITE_SCHEMA['@graph'].find((node) => node['@type'] === 'ProfessionalService').areaServed;

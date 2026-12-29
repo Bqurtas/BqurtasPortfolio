@@ -628,8 +628,8 @@ export async function onRequest(context) {
       meta = { t: headline + ' — ' + (AUTHOR_NAME[r.lang] || AUTHOR_NAME.en),
                d: article.subtitle.trim() || blogD };
       /* The note's own picture, for its data; a link shows the poster with its title, where one is drawn. */
-      const picture = article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=7';
-      const poster = own ? shareCoverOf(id, r.lang) + '?v=1' : noteCover(id, r.lang, article.title.trim());
+      const picture = article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=8';
+      const poster = own ? shareCoverOf(id, r.lang) + '?v=2' : noteCover(id, r.lang, article.title.trim());
       img = poster ? SITE + poster : picture;
       imgSizeUnknown = Boolean(article.cover) && !poster;
       imgType = /\.png(\?|$)/i.test(img) ? 'image/png' : /\.webp(\?|$)/i.test(img) ? 'image/webp' : 'image/jpeg';
@@ -675,7 +675,7 @@ export async function onRequest(context) {
       postJsonLd = [ld, questions].filter(Boolean).map((node) => '<script type="application/ld+json">' + JSON.stringify(node).replace(/</g, '\\u003c') + '</script>').join('');
     } else {
       meta = (OG[r.lang] && OG[r.lang].blog) || OG.en.blog;
-      img  = SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=7';
+      img  = SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=8';
     }
   } else if (r.key === 'behanceproject') {
     /* Project pages read the same published catalogue as the Behance room.
@@ -714,7 +714,7 @@ export async function onRequest(context) {
       imgType = project.cover.type;
       imgSize = { w: project.cover.w, h: project.cover.h };
     } else {
-      img = SITE + '/assets/covers/' + r.lang + '-behance.jpg?v=7';
+      img = SITE + '/assets/covers/' + r.lang + '-behance.jpg?v=8';
     }
     const images = [...new Set([project.cover && project.cover.src, ...project.images].filter(Boolean))]
       .map((src) => SITE + src);
@@ -738,7 +738,7 @@ export async function onRequest(context) {
     postJsonLd = '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>';
   } else {
     meta = (OG[r.lang] && OG[r.lang][r.key]) || OG.en[r.key] || OG.en.home;
-    img  = SITE + '/assets/covers/' + r.lang + '-' + r.key + '.jpg?v=7';
+    img  = SITE + '/assets/covers/' + r.lang + '-' + r.key + '.jpg?v=8';
     search = (SEARCH_COPY[r.lang] && SEARCH_COPY[r.lang][r.key]) || SEARCH_COPY.en[r.key] || null;
   }
   const page = search || meta;

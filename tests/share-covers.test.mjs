@@ -77,7 +77,7 @@ test('every cover on the list is there, 1200 by 630 and light, and no other file
 test('a link to a work shows the work on the sheet, and the page and its data keep the work itself', async () => {
   for (const coll of ['book', 'logo', 'video']) {
     const item = drawn(coll), html = await (await page(`/design/${coll}/${item.index}`)).text(), meta = metaOf(html);
-    const cover = `https://bqurtas.com/assets/covers/works/${coll}-${item.index}.jpg?v=${pictureOf(item)}`;
+    const cover = `https://bqurtas.com/assets/covers/works/${coll}-${item.index}.jpg?v=${pictureOf(item)}.2`;
     assert.equal(meta['og:image'], cover);
     assert.equal(meta['twitter:image'], cover);
     assert.deepEqual([meta['og:image:width'], meta['og:image:height'], meta['og:image:type']], ['1200', '630', 'image/jpeg']);
@@ -105,7 +105,7 @@ test('a Behance project is shared on the sheet until Behance has another cover',
     cover: { src: `/assets/behance/${id}/cover.webp?v=${v}`, small: `/assets/behance/${id}/cover-404.webp?v=${v}`, w: 808, h: 632 }, images: [] });
   for (const lang of ['', '/ku']) {
     assert.equal((await page(`${lang}/behance/${id}-a-project`, { projects: [project(stamp)] })).status, 200);
-    for (const name of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) assert.equal(apply(name).attrs.content, `https://bqurtas.com/assets/covers/projects/${id}.jpg?v=${stamp}`);
+    for (const name of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) assert.equal(apply(name).attrs.content, `https://bqurtas.com/assets/covers/projects/${id}.jpg?v=${stamp}.2`);
     assert.equal(apply('meta[property="og:image:type"]').attrs.content, 'image/jpeg');
     assert.equal(apply('meta[property="og:image:width"]', { content: '1200' }).attrs.content, '1200');
     assert.match(apply('head').appended, new RegExp(`"image":\\["https://bqurtas\\.com/assets/behance/${id}/cover\\.webp`), 'its data keep the cover from Behance');
@@ -132,7 +132,7 @@ test('the World Cup note is shared with its title in the language of the page', 
   await save({ ...stored, published: true });
   for (const lang of LANGS) {
     assert.equal((await page(`${lang === 'en' ? '' : '/' + lang}/blog/27`, { DB })).status, 200, lang);
-    assert.equal(apply('meta[property="og:image"]').attrs.content, `https://bqurtas.com/assets/covers/notes/27-${lang}.jpg?v=1`);
+    assert.equal(apply('meta[property="og:image"]').attrs.content, `https://bqurtas.com/assets/covers/notes/27-${lang}.jpg?v=2`);
     assert.equal(apply('meta[property="og:image:type"]').attrs.content, 'image/jpeg');
     assert.equal(apply('meta[property="og:image:width"]', { content: '1200' }).removed, false);
     assert.match(apply('head').appended, picture, 'its data keep its own picture');

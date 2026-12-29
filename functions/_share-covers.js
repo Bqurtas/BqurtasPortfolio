@@ -11,6 +11,9 @@
 import { NOTE_COVERS, PROJECT_COVERS, WORK_COVERS } from './_share-cover-list.js';
 
 const own = (list, key) => (Object.hasOwn(list, key) ? list[key] : '');
+/* Which drawing of the covers this is. An app keeps a picture under its address, so when all of them are drawn
+   again in a changed design this number is raised, and with it every address. */
+const DRAWN = 2;
 
 /* The picture of a work in eight letters: the hash of its bytes, or for a film, which has none,
    everything the manifest says about it (FNV-1a). */
@@ -28,13 +31,13 @@ export const projectPictureOf = (project) => (/\?v=([0-9a-f]{12})$/.exec(project
 /* Each returns a path on this site, or '' when the page has no cover of its own. */
 export function workCover(item, list = WORK_COVERS) {
   const picture = pictureOf(item);
-  return picture && own(list, `${item.coll}/${item.index}`) === picture ? `/assets/covers/works/${item.coll}-${item.index}.jpg?v=${picture}` : '';
+  return picture && own(list, `${item.coll}/${item.index}`) === picture ? `/assets/covers/works/${item.coll}-${item.index}.jpg?v=${picture}.${DRAWN}` : '';
 }
 export function projectCover(project, list = PROJECT_COVERS) {
   const picture = projectPictureOf(project);
-  return picture && own(list, project.id) === picture ? `/assets/covers/projects/${project.id}.jpg?v=${picture}` : '';
+  return picture && own(list, project.id) === picture ? `/assets/covers/projects/${project.id}.jpg?v=${picture}.${DRAWN}` : '';
 }
 export function noteCover(id, lang, title, list = NOTE_COVERS) {
   const titles = own(list, String(id));
-  return titles && title && titles[lang] === title ? `/assets/covers/notes/${id}-${lang}.jpg?v=1` : '';
+  return titles && title && titles[lang] === title ? `/assets/covers/notes/${id}-${lang}.jpg?v=${DRAWN}` : '';
 }

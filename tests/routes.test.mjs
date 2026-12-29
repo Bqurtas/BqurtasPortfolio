@@ -346,7 +346,7 @@ test('localized pages share refreshed covers and retain canonical URLs and image
   const shell = await readFile(new URL('../preview_site/index.html', import.meta.url), 'utf8');
   const shellMeta = (name) => shell.match(new RegExp('<meta (?:property|name)="' + name + '" content="([^"]+)"'))?.[1];
   const imageMeta = (name) => page.apply(`meta[property="${name}"]`, { content: shellMeta(name) }).attrs.content;
-  const defaultCover = 'https://bqurtas.com/assets/covers/en-home.jpg?v=7';
+  const defaultCover = 'https://bqurtas.com/assets/covers/en-home.jpg?v=8';
   assert.equal(shellMeta('og:image'), defaultCover);
   assert.equal(shellMeta('twitter:image'), defaultCover);
 
@@ -360,7 +360,7 @@ test('localized pages share refreshed covers and retain canonical URLs and image
     for (const [key, suffix] of routes) {
       const path = (lang === 'en' ? '' : '/' + lang) + suffix || '/';
       const response = await behanceRoute(path);
-      const cover = `https://bqurtas.com/assets/covers/${lang}-${key}.jpg?v=7`;
+      const cover = `https://bqurtas.com/assets/covers/${lang}-${key}.jpg?v=8`;
       const canon = 'https://bqurtas.com' + path;
       assert.equal(response.status, 200, path);
       assert.equal(imageMeta('og:image'), cover, path);
@@ -490,7 +490,7 @@ test('a canonical Behance project page carries its own title, description, cover
   assert.equal(page.apply('title').content, 'Projets Behance et études de cas | Barakat Qurtas');
   assert.equal(page.apply('meta[property="og:title"]').attrs.content, 'Behance — Barakat Qurtas');
   assert.match(page.apply('meta[name="description"]').attrs.content, /^Tous les projets Behance/);
-  assert.equal(page.apply('meta[property="og:image"]').attrs.content, 'https://bqurtas.com/assets/covers/fr-behance.jpg?v=7');
+  assert.equal(page.apply('meta[property="og:image"]').attrs.content, 'https://bqurtas.com/assets/covers/fr-behance.jpg?v=8');
   assert.equal(page.apply('meta[property="og:image:width"]', { content: '1200' }).attrs.content, '1200', 'room covers keep the shell size');
   assert.equal(page.apply('head').appended, '');
   assert.equal(page.apply('html').attrs['data-room'], 'behance');
