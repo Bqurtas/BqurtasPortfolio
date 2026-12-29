@@ -65,6 +65,7 @@ function fixture({ observation = true, initialLanguage = 'en' } = {}) {
   const context = {
     window, document,
     galLang: () => language,
+    galEsc: value => value,
     galTag: () => `${language} Logos`,
     galTitle: (_collection, index) => `${language} logo ${index}`,
     galViewLabel: title => `${language} view ${title}`,

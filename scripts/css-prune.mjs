@@ -57,7 +57,10 @@ const CONTENT = [
   /^preview_site\/assets\/behance\//,
   /^preview_site\/archive\//,
   /^preview_site\/sitemap[^/]*\.xml$/,
-  /^functions\/_media-archive-routes\.js$/
+  /^functions\/_media-archive-routes\.js$/,
+  /^content\/journal\//,
+  /^preview_site\/journal\//,
+  /^functions\/_journal-index\.js$/
 ];
 
 /* A tracked file (path relative to the checkout) whose words can name a class or an id. */

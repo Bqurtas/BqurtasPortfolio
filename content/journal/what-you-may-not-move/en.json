@@ -1,0 +1,210 @@
+{
+  "title": "Retouching a news photo: where forgery begins",
+  "subtitle": "What news agencies allow, what to ask about first, what is never done, and how to make room for a title without touching the picture.",
+  "short": [
+    "You may crop, correct light and colour towards what was there, and remove dust that sat on the sensor. The big agencies agree on this.",
+    "You may add nothing, and nothing that stood in front of the camera may be removed, moved or mirrored: not a hand, a medal, a flag, a word or a crowd.",
+    "A poster may cut out and combine, if it looks like a design at first glance and nobody can take it for a photograph of an event that never happened."
+  ],
+  "body": [
+    {
+      "p": "On 10 March 2024 the Associated Press, Reuters, AFP and Getty Images [withdrew the same family photograph](https://pressgazette.co.uk/news/four-news-agencies-withdraw-manipulated-kate-family-photo/) on the day it was released. It showed the Princess of Wales with her three children, and part of a child’s cardigan sleeve did not line up. The next day the Princess apologised and wrote that, like many amateur photographers, she sometimes experiments with editing. AP itself wrote that there was no suggestion the picture was fake. It had been changed, and for a news picture that is enough."
+    },
+    {
+      "fig": "allowed",
+      "caption": "One picture three times: two corrections that leave the event alone, and one change that rewrites it.",
+      "legend": [
+        "Cropped: allowed",
+        "Brightened: allowed",
+        "A person removed: never"
+      ]
+    },
+    {
+      "h": "Four rulebooks, one rule"
+    },
+    {
+      "p": "The agencies and associations word it differently, but the rule is the same. Light and colour may be corrected, because every camera translates them a little wrongly. What stood in front of the lens may not, because that is the news."
+    },
+    {
+      "ul": [
+        "**Associated Press.** [Its standards](https://www.ap.org/about/news-values-and-principles/telling-the-story/) accept minor adjustments: cropping, lightening or darkening a part, greyscale, normal toning, removing sensor dust. A background may not be blurred, and not even a red eye may be corrected.",
+        "**Reuters.** [The photo chapter of its handbook, from 2008,](https://www.mediareform.org.uk/wp-content/uploads/2015/12/Reuters_Handbook_of_Journalism.pdf) allows cropping, levels up to the ends of the histogram and minor colour correction. The cloning tool is for sensor dust only, and altering a picture materially means dismissal.",
+        "**NPPA**, the American association of press photographers: [editing keeps content and context whole](https://nppa.org/resources/code-ethics), and nothing may mislead viewers or misrepresent the people shown.",
+        "**World Press Photo.** People and objects [may not be added, rearranged, reversed, distorted or removed](https://www.worldpressphoto.org/contest/verification-process/what-counts-as-manipulation)."
+      ]
+    },
+    {
+      "p": "In 2015 World Press Photo rejected [20 percent of the entries](https://time.com/3706626/world-press-photo-processing-manipulation-disqualified) that had reached the last round but one. Among the reasons were small details removed to clean up an image, and toning so heavy that it changed the content. The photographers had to hand in their raw files, and independent experts reported the anomalies to the jury."
+    },
+    {
+      "h": "Correct towards the room, never away from it"
+    },
+    {
+      "p": "How much light and colour is within reason? We find the direction more useful than the amount. Correction moves a picture towards what stood in front of the camera: the white shirt is white again, the face as bright as it was in the room. Manipulation moves it away: day becomes evening, a grey sky turns blue. Reuters adds a test you can see: in shadows you darken, everything visible in the raw file must stay visible."
+    },
+    {
+      "h": "What is allowed, what to ask, what never happens"
+    },
+    {
+      "table": {
+        "head": [
+          "Change",
+          "Verdict",
+          "Why"
+        ],
+        "rows": [
+          [
+            "Crop, straighten",
+            "Allowed",
+            "If only the unimportant is cut"
+          ],
+          [
+            "Exposure, contrast, white balance",
+            "Allowed",
+            "Towards what was there"
+          ],
+          [
+            "Dust from the sensor",
+            "Allowed",
+            "It was never in the room"
+          ],
+          [
+            "Blurring a bystander",
+            "Ask first",
+            "In news no; elsewhere, say so in the caption"
+          ],
+          [
+            "Removing a cable or a stain",
+            "Ask first",
+            "In news the answer is no"
+          ],
+          [
+            "Mirroring a portrait",
+            "Never",
+            "Medals and writing change sides"
+          ],
+          [
+            "Extending an edge",
+            "Never",
+            "You invent what stood there"
+          ],
+          [
+            "Faces, hands, medals, flags, writing",
+            "Never",
+            "They are the content"
+          ],
+          [
+            "The size of a crowd",
+            "Never",
+            "It is a number told in a picture"
+          ],
+          [
+            "Two pictures joined into a meeting",
+            "Never",
+            "It did not take place"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "The dust was on the sensor. The cable was in the room."
+    },
+    {
+      "h": "An official photo is judged like a news photo"
+    },
+    {
+      "p": "The family photograph of 2024 did not come from a news agency. It was a handout, a picture that an office gives to the media; the British agency PA Media said it had passed it on in good faith. That is why the case matters to every ministry, university and company: once your picture goes to the press, the rules of the press apply to it. If your office has blurred or removed something, say so in the caption before somebody else finds it."
+    },
+    {
+      "h": "A poster may do more, as long as it looks like one"
+    },
+    {
+      "p": "A poster is not evidence. It may cut a person out, change the background, put an archive picture beside a new one. The Associated Press combines photographs in graphics too, if [the result is clearly a graphic](https://www.ap.org/about/news-values-and-principles/telling-the-story/), does not look like a photograph and does not misrepresent the facts. The line is crossed when the poster can be taken for a photograph: two people who never met, on one floor, in one light, with matching shadows. The better your compositing, the more clearly you must break the illusion:"
+    },
+    {
+      "ul": [
+        "Put cut-outs on a flat colour or a graphic shape, not in a believable room.",
+        "Do not let people touch, shake hands or look at each other if they did not.",
+        "Leave the seam visible: another scale, black and white beside colour, a clean edge.",
+        "Say it in the credit: who took each photograph and who put them together. Say it inside the file as well: the IPTC metadata standard has a value for exactly this, `compositeCapture`, [a composite of captured elements](https://cv.iptc.org/newscodes/digitalsourcetype/compositeCapture)."
+      ]
+    },
+    {
+      "h": "Make room for the title without touching the picture"
+    },
+    {
+      "p": "The small forgery that designers commit without noticing is the longer wall. The picture is too tight for a title, so the background is stretched, cloned or generated. World Press Photo forbids both copying material at the border and generative fill. These ways leave the photograph alone:"
+    },
+    {
+      "ul": [
+        "**A colour field.** On a post of `1080 × 1350`, a `3:2` picture at full width is 720 pixels high. That leaves 630 pixels for the title, and not one pixel of the photograph has changed.",
+        "**A crop** that puts the person at one side and the calm part of the room under the title.",
+        "**A gradient** that begins where the person ends, never crosses a face, and is dark enough for [the contrast the words need](/blog/contrast-is-a-number).",
+        "**Another frame.** Ask the photographer for the neighbouring pictures; one of them may have more air."
+      ]
+    },
+    {
+      "h": "Keep the untouched file and write down the rest"
+    },
+    {
+      "p": "Keep three files: the original as the camera recorded it, the working file with its layers, and the exported version. Keep the frames before and after the chosen one as well; they are the best witnesses if somebody asks. Under the picture belong the photographer’s name, the place, the date and any change beyond light and crop. How strangers will test your picture [is another article](/blog/is-this-photo-real)."
+    },
+    {
+      "h": "Lay the new version over the old one today"
+    },
+    {
+      "p": "Open your last published picture and its original in one file, align them exactly, new one on top, and set it to `Difference`. Where nothing has changed, the screen is black. If everything is black, brighten it with a Levels layer on top. A correction of light shows as a faint ghost of the whole picture. A removed cable, a smoothed cheek or a moved flag shows as a patch with its own shape. If you can name the shape, undo it or write it in the caption."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is turning a photo black and white a manipulation?",
+      "a": "No. World Press Photo permits conversion to greyscale as long as the content does not change. If a colour matters to the story, say in the caption that the original is in colour."
+    },
+    {
+      "q": "May I extend the background of a news photo with AI?",
+      "a": "No. Generative fill adds things that were never in front of the camera, and World Press Photo excludes it. Put a colour field beside the picture, or make a poster that is clearly a design."
+    },
+    {
+      "q": "May I remove a cable from an official photograph?",
+      "a": "Not if the picture goes to the news media, because agencies treat a removal as a change of content. For your own publication ask the photographer first, and crop instead of erasing wherever you can."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Kate apologises after five news agencies withdraw manipulated family photo",
+      "by": "Press Gazette",
+      "url": "https://pressgazette.co.uk/news/four-news-agencies-withdraw-manipulated-kate-family-photo/"
+    },
+    {
+      "t": "Telling the Story: visuals",
+      "by": "The Associated Press",
+      "url": "https://www.ap.org/about/news-values-and-principles/telling-the-story/"
+    },
+    {
+      "t": "Handbook of Journalism: standards, Photoshop and captions (PDF)",
+      "by": "Reuters, copy kept by the Media Reform Coalition",
+      "url": "https://www.mediareform.org.uk/wp-content/uploads/2015/12/Reuters_Handbook_of_Journalism.pdf"
+    },
+    {
+      "t": "Code of Ethics for Visual Journalists",
+      "by": "National Press Photographers Association (NPPA)",
+      "url": "https://nppa.org/resources/code-ethics"
+    },
+    {
+      "t": "What counts as manipulation",
+      "by": "World Press Photo",
+      "url": "https://www.worldpressphoto.org/contest/verification-process/what-counts-as-manipulation"
+    },
+    {
+      "t": "World Press Photo Disqualifies 20% of Its Contest Finalists",
+      "by": "TIME",
+      "url": "https://time.com/3706626/world-press-photo-processing-manipulation-disqualified"
+    },
+    {
+      "t": "Digital Source Type: composite of captured elements",
+      "by": "IPTC",
+      "url": "https://cv.iptc.org/newscodes/digitalsourcetype/compositeCapture"
+    }
+  ]
+}

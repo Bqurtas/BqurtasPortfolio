@@ -1,0 +1,142 @@
+{
+  "title": "Une vidéo qui se comprend sans le son et sonne juste",
+  "subtitle": "D’abord la version muette, ensuite le volume, la musique et les coupes : celui qui met le son doit recevoir plus que celui qui s’en passe.",
+  "short": [
+    "Commencez par la version muette : chaque mot prononcé en sous-titre, un rythme qui se voit dans le mouvement et une première image qui annonce le sujet de la vidéo.",
+    "Puis le son : environ `−14 LUFS` en ligne, `−23 LUFS` pour la télévision européenne, des crêtes vraies jamais au-dessus de `−1 dBTP` et une musique au moins 12 dB sous la voix.",
+    "Coupez sur un temps de la musique ou une image avant, jamais après. Un son en avance se remarque à partir d’environ 45 millisecondes, un son en retard seulement vers 125."
+  ],
+  "body": [
+    {
+      "p": "En avril 2019, Verizon Media et Publicis Media ont demandé à 5 616 Américains de 18 à 54 ans comment ils regardaient les vidéos. Dans les lieux publics, [69 % disent](https://www.streamingmedia.com/Articles/News/Online-Video-News/80-of-Video-Caption-Users-Arent-Hearing-Impaired-Finds-Verizon-131860.aspx) couper le son ; 25 % le font même en privé. Ces chiffres sont américains et datent de quelques années, mais ils décrivent deux publics que toute vidéo rencontre encore : l’un lit, l’autre écoute. Construisez la vidéo pour le premier, puis ajoutez ce que le second peut entendre. Dans l’ordre inverse, vous découvrirez le dernier jour que le film ne dit rien sans sa voix."
+    },
+    {
+      "h": "YouTube n’écrira pas vos sous-titres kurdes à votre place"
+    },
+    {
+      "p": "Sans le son, une vidéo en anglais garde ses mots, parce que YouTube la sous-titre. [Sa liste de langues](https://support.google.com/youtube/answer/6373554?hl=en) compte 66 noms, dont l’arabe, le persan et le turc. En décembre 2026, le kurde n’y est pas. Privée de son, une vidéo kurde ne dit donc que ce que vous y mettez. Écrivez les sous-titres vous-même et relisez-les avec autant de soin qu’un titre. Envoyez-les sous forme de fichier quand la plateforme l’accepte. Pour les réseaux sociaux, placez-les dans l’image, à [une vitesse que l’œil peut suivre](/blog/moving-kurdish-letters), environ trois mots par seconde."
+    },
+    {
+      "h": "Rendez le rythme visible"
+    },
+    {
+      "p": "Les sous-titres remplacent les mots, pas la musique. Le rythme, lui, doit se voir : faites tomber les titres, les coupes et les petits mouvements sur les temps de la musique, et celui qui n’entend rien sentira tout de même que le film a un pouls. Là où la musique s’interrompt, laissez l’image s’immobiliser un instant. Et traitez la première image comme une affiche. Elle doit dire de qui ou de quoi parle la vidéo avant que quiconque ait décidé d’écouter, car c’est la seule que tout le monde voit."
+    },
+    {
+      "h": "Les LUFS mesurent le tout, la crête un seul instant"
+    },
+    {
+      "p": "Les LUFS donnent la sonie d’une vidéo entière, c’est-à-dire son volume perçu. L’outil de mesure fait la moyenne du début à la fin : c’est la valeur intégrée (Integrated). Il écarte les passages muets et compte moins les basses profondes, comme le fait l’oreille. `dBTP` désigne la crête vraie (true peak), le point le plus haut que l’onde atteint, ne serait-ce qu’un instant. Deux vidéos peuvent avoir la même crête et un volume perçu très différent ; voilà pourquoi le son ne se règle plus sur ses crêtes. Un LUFS d’écart vaut un décibel : il manque 3 dB à un mixage à `−17 LUFS` pour atteindre `−14 LUFS`."
+    },
+    {
+      "fig": "loudness",
+      "caption": "La place des trois niveaux, du plus fort au plus faible.",
+      "legend": [
+        "Limite de crête vraie, `−1 dBTP`",
+        "Vidéo en ligne, environ `−14 LUFS`",
+        "Télévision européenne, `−23 LUFS`"
+      ]
+    },
+    {
+      "p": "La télévision européenne vise [`−23 LUFS`, avec des crêtes à `−1 dBTP` au plus](https://tech.ebu.ch/docs/r/r128.pdf). Dans son réglage normal, Spotify [diffuse à `−14 LUFS`](https://support.spotify.com/us/artists/article/loudness-normalization/) et conseille aux musiciens de livrer à ce niveau, avec des crêtes sous `−1 dBTP`. Nous n’avons trouvé aucun chiffre publié par YouTube lui-même ; [un fabricant d’outils de mesure de la sonie](https://www.meterplugs.com/blog/master-to-14-lufs.html) y constate le même niveau : les vidéos trop fortes sont baissées, les plus faibles jamais remontées. Meta [harmonise le volume des reels](https://engineering.fb.com/2023/04/11/video-engineering/high-quality-audio-xhe-aac-codec-meta/) sans donner de valeur. Ces `−14 LUFS` sont donc un niveau de lecture et une cible raisonnable, pas une condition de mise en ligne."
+    },
+    {
+      "h": "Gardez la musique 12 décibels sous la voix"
+    },
+    {
+      "p": "Partez de là : quand quelqu’un parle, gardez la musique au moins 12 dB plus bas. Pour une voix enregistrée sans image, les règles WCAG d’accessibilité du web, à leur niveau le plus strict, [en demandent 20](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio), afin que les personnes malentendantes puissent suivre. Ne laissez pas la musique basse d’un bout à l’autre. Faites-la descendre juste avant que la voix commence, et remonter quand elle s’arrête. Les monteurs appellent cela le « ducking » ; beaucoup de logiciels s’en chargent pour vous. Mesurez la sonie en dernier, avec la voix, la musique et les effets en place."
+    },
+    {
+      "h": "L’image peut devancer le son, jamais l’inverse"
+    },
+    {
+      "p": "La lumière va plus vite que le son : on voit frapper un marteau au loin avant de l’entendre. Nous avons l’habitude de cet ordre et remarquons vite le contraire. L’Union internationale des télécommunications [donne des chiffres](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf). Un son en avance se remarque à partir d’environ 45 millisecondes, un son en retard seulement vers 125. À 25 images par seconde, une image dure 40 millisecondes : un son en avance d’une image est déjà à la limite, un son en retard de trois images passe encore."
+    },
+    {
+      "q": "Le son peut arriver un peu en retard, jamais en avance."
+    },
+    {
+      "p": "Ces chiffres viennent d’essais menés avec un présentateur de journal télévisé. Ils donnent aussi un bon repère pour les coupes sur la musique. Si un temps tombe entre deux images, coupez sur celle qui précède : la vidéo devance la musique de moins d’une image. Comptez chaque coupe depuis le premier temps, pas depuis la coupe précédente. À 120 battements par minute et 25 images par seconde, un temps dure 12,5 images. Arrondissez chacun à 12 et, après dix temps, la vidéo a cinq images d’avance : 200 millisecondes, alors que le spectateur n’en tolère qu’environ 185."
+    },
+    {
+      "table": {
+        "head": [
+          "Battements par minute",
+          "Images par temps à 25 i/s",
+          "Images par temps à 30 i/s"
+        ],
+        "rows": [
+          [
+            "60",
+            "25",
+            "30"
+          ],
+          [
+            "75",
+            "20",
+            "24"
+          ],
+          [
+            "100",
+            "15",
+            "18"
+          ],
+          [
+            "120",
+            "12,5",
+            "15"
+          ],
+          [
+            "125",
+            "12",
+            "14,4"
+          ],
+          [
+            "150",
+            "10",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Le calcul : 60 divisé par le nombre de battements par minute, multiplié par la cadence. À 60, 75, 100 et 150, chaque temps tombe sur une image entière, [à 25 comme à 30](/blog/frames-per-second). Quand un même film est destiné à la télévision et aux téléphones, choisissez une musique à l’un de ces tempos, et aucune coupe n’aura à bouger."
+    },
+    {
+      "h": "Un vrai silence vaut mieux qu’une musique basse"
+    },
+    {
+      "p": "Avant le titre qui compte le plus, coupez tous les sons pendant 12 à 15 images, environ une demi-seconde, et laissez le titre et la note suivante arriver ensemble. Le silence complet a aussi un avantage technique sur une musique douce. Sur YouTube, le [« Volume stable »](https://support.google.com/youtube/answer/14106294?hl=en), activé par défaut, ajuste le son en permanence pour rapprocher les passages faibles des passages forts. Il peut relever un passage doux ; dans un silence, il n’a rien à relever. Si le mouvement s’arrête pendant la même demi-seconde, celui qui regarde sans le son a droit à la pause, lui aussi."
+    },
+    {
+      "h": "Exportez une fois, écoutez trois fois"
+    },
+    {
+      "p": "Exportez le son en AAC, 48 kHz, stéréo ; YouTube [recommande 384 kilobits par seconde](https://support.google.com/youtube/answer/1722171?hl=en). Gardez une copie non compressée du mixage pour la télévision : `−23 LUFS`, sauf si la chaîne demande un autre niveau. Écoutez ensuite le fichier terminé, pas la timeline, à trois endroits."
+    },
+    {
+      "ul": [
+        "Sur le haut-parleur du téléphone : chaque mot est-il clair ? Il ne rend presque pas les basses ; un rythme porté par la seule grosse caisse y disparaît.",
+        "Avec des écouteurs : guettez les clics aux coupes, les respirations et la musique qui s’arrête comme si quelqu’un avait arraché la prise.",
+        "En voiture : les basses sont de retour, et cette fois elles risquent de couvrir la voix."
+      ]
+    },
+    {
+      "p": "Passez ensuite la vidéo une quatrième fois, sans le son. Notez la première seconde où vous aimeriez l’entendre, et réparez cette seconde-là dans l’image."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Combien de LUFS pour une vidéo Instagram ou YouTube ?",
+      "a": "Environ `−14 LUFS`, avec des crêtes vraies à `−1 dBTP` au plus. Nous n’avons trouvé aucun chiffre publié par YouTube ni par Meta. Un fabricant d’outils de mesure de la sonie relève ce niveau pour YouTube ; c’est aussi un point de départ raisonnable pour Instagram."
+    },
+    {
+      "q": "À quel niveau mettre la musique de fond sous une voix ?",
+      "a": "Au moins 12 dB sous la voix pour commencer, et 20 dB si beaucoup de vos auditeurs sont malentendants. Ne baissez la musique que lorsque quelqu’un parle."
+    },
+    {
+      "q": "YouTube fait-il des sous-titres automatiques en kurde ?",
+      "a": "Pas en décembre 2026 : le kurde ne figure pas dans la liste de langues de YouTube. Mettez en ligne votre propre fichier de sous-titres, ou placez les mots dans l’image."
+    }
+  ]
+}

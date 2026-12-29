@@ -16,7 +16,7 @@
 
 import {
   SITE, PERSON_ID, AUTHOR, COLLECTIONS, collectionLabel, collectionPath, describe, displayTitle,
-  isoDuration, loadCatalog, mediaPath, mediaType, mediaUrl, pad2, workPath, workUrl
+  isoDuration, loadCatalog, mediaPath, mediaType, mediaUrl, pad2, titleOf, workPath, workUrl
 } from './_gallery-catalog.js';
 import { KUFI_FACES } from './_font-faces.js';
 import { PAGE_GUARD_JS } from './_page-guard.js';
@@ -32,6 +32,8 @@ const esc = (value) => String(value == null ? '' : value)
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const easternDigits = (value) => String(value).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const jsonLd = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
+/* A name is printed in the language of the work: Sorani, sometimes Arabic or English. */
+const scriptOf = (text) => /[ەێۆڕڵڤپچژگ]/.test(text) ? 'ckb' : /[\u0600-\u06ff]/.test(text) ? 'ar' : 'en';
 
 /* Classify a path shaped like a work page.
    null                      -> not a work URL; the caller carries on
@@ -72,6 +74,7 @@ function structuredData(item, copy, canon, list) {
   const common = {
     '@id': canon + '#media',
     name: copy.title,
+    ...(item.names ? { alternateName: [item.names[0], displayTitle(item.coll, item.index)].filter((name) => name !== copy.title) } : {}),
     description: copy.sentence,
     contentUrl: media,
     width: px(item.width),
@@ -160,9 +163,12 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:
 .meta{min-width:0;position:sticky;top:24px}
 .eyebrow{margin:0 0 14px;color:var(--muted)}
 h1{margin:0;font-size:clamp(34px,5.2vw,68px);line-height:1.02;font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere}
+h1.name{font-size:clamp(28px,3.6vw,50px);line-height:1.12;overflow-wrap:break-word;text-wrap:balance}
+h1.name--long{font-size:clamp(24px,2.7vw,38px);line-height:1.18;letter-spacing:-.018em}
 .lede{margin:clamp(16px,2vw,24px) 0 0;max-width:46ch;color:var(--ink-2);font-size:17px}
 .local{margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
 .local p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.9}
+.local strong{font-weight:600;color:var(--ink)}
 .facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:24px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
 .facts dt{color:var(--muted);padding-top:3px}
 .facts dd{margin:0;font-size:15px;overflow-wrap:anywhere}
@@ -182,7 +188,7 @@ h1{margin:0;font-size:clamp(34px,5.2vw,68px);line-height:1.02;font-weight:600;le
 .more{margin-top:clamp(36px,5vw,72px);padding-top:clamp(20px,2.4vw,28px);border-top:1px solid var(--line)}
 .more h2{margin:0 0 16px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:border-color .2s,background .2s}
+.chips a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;font-size:14px;transition:border-color .2s,background .2s}
 .chips a:hover{border-color:var(--ink);background:var(--plate)}
 .chips .all{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .chips .all:hover{background:var(--ink-2)}
@@ -210,18 +216,21 @@ export function renderWorkPage({ item, list, nonce }) {
   const poster = isVideo && item.poster ? SITE + item.poster : '';
   const shareImage = isVideo ? poster : media;
   const kuNumber = easternDigits(pad2(item.index));
-  const ku = c.rel === 'archive'
-    ? `${c.ku} ${kuNumber} — لە ئەرشیفی بەرەکات قورتاس، دیزاینەری گرافیکی کورد لە هەولێر، هەرێمی کوردستان.`
-    : `${c.ku} ${kuNumber} — کارێکی بەرەکات قورتاس، دیزاینەری گرافیکی کورد لە هەولێر، هەرێمی کوردستان.`;
-  const ar = c.rel === 'archive'
-    ? `${c.ar} ${kuNumber} — من أرشيف بركات قرطاس، مصمم جرافيك كردي في أربيل، إقليم كردستان.`
-    : `${c.ar} ${kuNumber} — من أعمال بركات قرطاس، مصمم جرافيك كردي في أربيل، إقليم كردستان.`;
+  /* Under a name, the kind of work and its number move into the sentence. */
+  const kuTail = c.rel === 'archive'
+    ? 'لە ئەرشیفی بەرەکات قورتاس، دیزاینەری گرافیکی کورد لە هەولێر، هەرێمی کوردستان.'
+    : 'کارێکی بەرەکات قورتاس، دیزاینەری گرافیکی کورد لە هەولێر، هەرێمی کوردستان.';
+  const arTail = c.rel === 'archive'
+    ? 'من أرشيف بركات قرطاس، مصمم جرافيك كردي في أربيل، إقليم كردستان.'
+    : 'من أعمال بركات قرطاس، مصمم جرافيك كردي في أربيل، إقليم كردستان.';
+  const own = item.names && `<strong><bdi lang="${scriptOf(item.names[0])}">${esc(item.names[0])}</bdi></strong> — `;
+  const local = (kind, tail) => (own ? `${own}${esc(`${kind} ${kuNumber}، ${tail}`)}` : esc(`${kind} ${kuNumber} — ${tail}`));
   // Duplicate copies redirect, so the pager and sibling list skip them.
-  const own = list.filter((entry) => !entry.canonical);
-  const at = own.indexOf(item);
-  const prev = at > 0 ? own[at - 1] : null;
-  const next = at >= 0 && at < own.length - 1 ? own[at + 1] : null;
-  const pageTitle = `${copy.title} — ${AUTHOR}, Graphic Designer in Erbil`;
+  const works = list.filter((entry) => !entry.canonical);
+  const at = works.indexOf(item);
+  const prev = at > 0 ? works[at - 1] : null;
+  const next = at >= 0 && at < works.length - 1 ? works[at + 1] : null;
+  const { pageTitle } = copy;
   const format = isVideo
     ? `${item.width} × ${item.height} px · MP4${item.duration ? ' · ' + fmtDuration(item.duration) : ''}`
     : `${item.width} × ${item.height} px · ${(item.path.split('.').pop() || '').toUpperCase()}`;
@@ -266,8 +275,8 @@ export function renderWorkPage({ item, list, nonce }) {
   if (c.tab) crumbs.push(`<li><a href="${esc(collectionHref)}">${esc(label)}</a></li>`);
   crumbs.push(`<li aria-current="page">${esc(copy.title)}</li>`);
 
-  const siblings = siblingsOf(own, item.index).map((s) =>
-    `<li><a href="${esc(workPath(s.coll, s.index))}">${esc(displayTitle(s.coll, s.index))}</a></li>`).join('');
+  const siblings = siblingsOf(works, item.index).map((s) =>
+    `<li><a href="${esc(workPath(s.coll, s.index))}">${esc(titleOf(s))}</a></li>`).join('');
   const year = new Date().getUTCFullYear();
 
   return `<!doctype html>
@@ -308,12 +317,12 @@ ${twitter}
         <figcaption class="mono"><span>${esc(copy.title)} — ${esc(AUTHOR)}</span><span>${esc(format)}</span></figcaption>
       </figure>
       <div class="meta">
-        <p class="eyebrow mono">No. ${esc(pad2(at + 1))} of ${esc(pad2(own.length))} · ${esc(c.title)}</p>
-        <h1>${esc(copy.title)}</h1>
+        <p class="eyebrow mono">No. ${esc(pad2(at + 1))} of ${esc(pad2(works.length))} · ${esc(c.title)}</p>
+        <h1${item.names ? ` class="name${copy.title.length > 28 ? ' name--long' : ''}"` : ''}>${esc(copy.title)}</h1>
         <p class="lede">${esc(copy.sentence)}</p>
         <div class="local">
-          <p lang="ckb" dir="rtl">${esc(ku)}</p>
-          <p lang="ar" dir="rtl">${esc(ar)}</p>
+          <p lang="ckb" dir="rtl">${local(c.ku, kuTail)}</p>
+          <p lang="ar" dir="rtl">${local(c.ar, arTail)}</p>
         </div>
         <dl class="facts">
           <dt class="mono">${c.rel === 'archive' ? 'Holder' : 'Designer'}</dt><dd><a href="/bio">${esc(AUTHOR)}</a></dd>
@@ -326,13 +335,13 @@ ${twitter}
           <a class="btn" href="${esc(collectionHref)}">${c.tab ? `View the ${esc(label)} collection` : 'View all work'}</a>
         </div>
         ${prev || next ? `<nav class="pager" aria-label="Previous and next ${esc(c.title)} works">
-          ${prev ? `<a class="prev" href="${esc(workPath(prev.coll, prev.index))}"><span class="mono">← Previous</span><b>${esc(displayTitle(prev.coll, prev.index))}</b></a>` : ''}
-          ${next ? `<a class="next" href="${esc(workPath(next.coll, next.index))}"><span class="mono">Next →</span><b>${esc(displayTitle(next.coll, next.index))}</b></a>` : ''}
+          ${prev ? `<a class="prev" href="${esc(workPath(prev.coll, prev.index))}"><span class="mono">← Previous</span><b>${esc(titleOf(prev))}</b></a>` : ''}
+          ${next ? `<a class="next" href="${esc(workPath(next.coll, next.index))}"><span class="mono">Next →</span><b>${esc(titleOf(next))}</b></a>` : ''}
         </nav>` : ''}
       </div>
     </article>
     ${siblings ? `<section class="more" aria-labelledby="more-title">
-      <h2 class="mono" id="more-title">More ${esc(c.title)} works · ${esc(String(own.length))}</h2>
+      <h2 class="mono" id="more-title">More ${esc(c.title)} works · ${esc(String(works.length))}</h2>
       <ol class="chips">${siblings}<li><a class="all mono" href="${esc(collectionHref)}">View collection <span aria-hidden="true">→</span></a></li></ol>
     </section>` : ''}
   </main>

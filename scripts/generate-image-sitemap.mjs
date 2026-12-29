@@ -6,7 +6,8 @@
    show the image. Now every work has its own page and a same-origin /media
    URL, and this sitemap is generated from the same catalogue the Pages
    Function uses: one <url> per work page with its image, or for a film a
-   <video:video> block.
+   <video:video> block. The journal's articles follow, each language's page with
+   the cover it shows.
 
    Output is deterministic (manifest order, verified film dates
    from the manifest), so CI rebuilding it never produces a diff. */
@@ -14,8 +15,9 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LANGS } from './journal-format.mjs';
 import {
-  SITE, AUTHOR, COLLECTIONS, ORDER, catalogFromManifest, describe, mediaUrl, workUrl
+  SITE, AUTHOR, COLLECTIONS, ORDER, catalogFromManifest, changedOn, describe, mediaUrl, workUrl
 } from '../functions/_gallery-catalog.js';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -54,7 +56,7 @@ function videoBlock(item, copy) {
   return lines.filter(Boolean).join('\n');
 }
 
-export function buildImageSitemap(manifest, html = '') {
+export function buildImageSitemap(manifest, html = '', articles = []) {
   const catalog = catalogFromManifest(manifest);
   const blocks = [];
 
@@ -74,8 +76,9 @@ export function buildImageSitemap(manifest, html = '') {
       if (item.canonical) continue;
       const copy = describe(item);
       // Image dates record first publication for Latest, not the most recent
-      // meaningful edit to their work page. Do not advertise them as lastmod.
-      const lastmod = item.type === 'video' && item.date ? item.date.slice(0, 10) : '';
+      // meaningful edit to their work page. Do not advertise them as lastmod;
+      // the day a work got its own name is one: its title and heading changed.
+      const lastmod = item.type === 'video' ? changedOn(item) : item.named;
       blocks.push([
         '  <url>',
         `    <loc>${xmlEscape(workUrl(item.coll, item.index))}</loc>`,
@@ -84,6 +87,10 @@ export function buildImageSitemap(manifest, html = '') {
         '  </url>'
       ].filter(Boolean).join('\n'));
     }
+  }
+
+  for (const { slug } of articles) for (const lang of LANGS) {
+    blocks.push(['  <url>', `    <loc>${SITE}${lang === 'en' ? '' : '/' + lang}/blog/${slug}</loc>`, imageBlock(`${SITE}/assets/journal/${slug}.webp`), '  </url>'].join('\n'));
   }
 
   const missing = Object.keys(COLLECTIONS).filter((key) => !ORDER.includes(key));
@@ -102,11 +109,12 @@ export function buildImageSitemap(manifest, html = '') {
 
 export async function generateImageSitemap({
   manifestFile = path.join(siteRoot, 'assets/gallery-manifest.json'),
-  sitemapFile = path.join(siteRoot, 'sitemap-images.xml')
+  sitemapFile = path.join(siteRoot, 'sitemap-images.xml'),
+  journalFile = path.join(projectRoot, 'content/journal/index.json')
 } = {}) {
   const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
   const html = await readFile(path.join(siteRoot, 'index.html'), 'utf8');
-  const xml = buildImageSitemap(manifest, html);
+  const xml = buildImageSitemap(manifest, html, JSON.parse(await readFile(journalFile, 'utf8')));
   let current = null;
   try { current = await readFile(sitemapFile, 'utf8'); } catch (error) {
     if (!error || error.code !== 'ENOENT') throw error;

@@ -1,0 +1,212 @@
+{
+  "title": "Police d’écriture kurde : le test des trois lettres",
+  "subtitle": "Une minute pour vérifier une police en sorani : quelles lettres manquent, comment une lettre empruntée casse un mot et quelles polices du Mac s’en sortent.",
+  "short": [
+    "Tapez ڕ ڵ ێ dans la police que vous voulez utiliser. Si l’une des trois paraît plus grasse, plus maigre ou d’une autre main, la police ne l’a pas : le logiciel l’a empruntée ailleurs.",
+    "Composez ensuite une phrase qui contient les 33 lettres du sorani, puis quelques mots courts qui les montrent liées. Une police peut avoir une lettre sans savoir la lier.",
+    "Dans `macOS 27.2.1`, sur les 26 familles de polices dont l’alphabet arabe est complet, cinq écrivent sans faute des mots entiers en sorani : Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro et Damascus."
+  ],
+  "body": [
+    {
+      "p": "Composez le mot kurde « شێر » (lion) en Baghdad, une police arabe livrée avec macOS. Au lieu d’un mot d’un seul tenant, vous obtenez trois morceaux détachés, et celui du milieu est plus gras que ses voisins, parce qu’il vient d’une autre police. Aucun message ne vous prévient. Le premier à s’en apercevoir sera peut-être un lecteur, devant l’affiche imprimée."
+    },
+    {
+      "h": "« Compatible arabe » promet 28 lettres ; le sorani en a 33"
+    },
+    {
+      "p": "Une police vendue comme arabe doit couvrir les 28 lettres de l’arabe. Le sorani en compte 33, d’après la liste qu’[Unicode tient à jour pour les éditeurs de logiciels](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml). Certaines lettres supplémentaires, comme پ et گ, servent aussi au persan et figurent dans toute bonne police persane. D’autres, non : le standard Unicode présente ڕ et ڵ comme des lettres propres au sorani. Un dessinateur de caractères qui ne compose jamais un mot kurde n’a aucune raison de s’apercevoir qu’elles manquent."
+    },
+    {
+      "p": "Nous voulions des chiffres : un script a donc lu les 369 fichiers de polices de `macOS 27.2.1`. Parmi les familles qu’affiche un menu de polices, 26 ont un alphabet arabe complet. Il manque au moins une lettre du sorani à dix-huit d’entre elles ; le tableau dresse la liste des absentes."
+    },
+    {
+      "table": {
+        "head": [
+          "Lettre",
+          "Point de code",
+          "Absente (sur 26)",
+          "Conséquence"
+        ],
+        "rows": [
+          [
+            "ڕ",
+            "`U+0695`",
+            "18",
+            "Empruntée ; « پڕ » se coupe en deux"
+          ],
+          [
+            "ڵ",
+            "`U+06B5`",
+            "18",
+            "Empruntée ; « سڵاو » se casse en quatre morceaux"
+          ],
+          [
+            "ێ",
+            "`U+06CE`",
+            "18",
+            "Empruntée ; « شێر » se casse en trois morceaux"
+          ],
+          [
+            "ۆ",
+            "`U+06C6`",
+            "17",
+            "Empruntée ; « بۆ » se défait"
+          ],
+          [
+            "ە",
+            "`U+06D5`",
+            "17",
+            "Empruntée, ou imitée avec ه et un caractère invisible"
+          ],
+          [
+            "ک",
+            "`U+06A9`",
+            "12",
+            "Empruntée, ou remplacée par l’arabe `ك U+0643`"
+          ],
+          [
+            "ی",
+            "`U+06CC`",
+            "12",
+            "Empruntée, ou remplacée par l’arabe `ي U+064A`"
+          ],
+          [
+            "ڤ",
+            "`U+06A4`",
+            "5",
+            "Présente dans la plupart des polices, elle ne prouve pas grand-chose"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Ce sont les trois mêmes lettres, ڕ ڵ ێ, qui manquent aux dix-huit. Sur ce Mac, elles suffisent donc à démasquer toutes les polices incomplètes, et c’est pourquoi le test commence par elles. Qu’une police soit à l’aise en persan n’y change rien : six des dix-huit ont toutes les lettres du persan."
+    },
+    {
+      "h": "Une lettre empruntée casse le mot qui l’entoure"
+    },
+    {
+      "p": "Quand une lettre manque à une police, macOS, les navigateurs et Photoshop vont la chercher dans une autre, dite police de substitution (fallback en anglais) ; Photoshop parle de protection des glyphes et l’active par défaut. La lettre empruntée arrive avec sa propre graisse et son propre style. Plus grave, la liaison se perd à l’endroit où la police change. Dans macOS, les deux lettres voisines reprennent leur forme isolée ; Chrome sait conserver les formes liées mais, dans notre test, les traits ne se rejoignaient pas."
+    },
+    {
+      "p": "Certains mots cachent le défaut. En Baghdad, « کوڕ » (garçon) reste intact, parce que le و ne se lie jamais à la lettre qui le suit ; seule la graisse du ڕ change. Dans la même police, « پڕ » (plein) se coupe en deux. Un mot pris au hasard peut faire passer une mauvaise police pour une bonne."
+    },
+    {
+      "h": "Avoir la lettre ne suffit pas, il faut savoir la lier"
+    },
+    {
+      "p": "Sur les 33 lettres, 24 ont quatre formes : isolée, initiale, médiane et finale, selon leur place dans un groupe de lettres liées. Les neuf autres, dont le ڕ, n’en ont que deux. Huit familles ont les 33 lettres, mais trois d’entre elles ne savent pas s’en servir. Arial Unicode MS n’a pas de formes liées pour ڕ ڵ ۆ ێ. Courier New, en graisse normale, dessine le ێ médian comme si le mot s’arrêtait là, et son ە ne se lie jamais. Tahoma garde la forme initiale du ێ même au milieu d’un mot, et un vide s’ouvre dans « شێر »."
+    },
+    {
+      "h": "Une seule phrase pour toutes les lettres du sorani"
+    },
+    {
+      "p": "Un alphabet tapé d’affilée cache les mauvaises liaisons. Nous avons donc écrit un pangramme, une phrase de 20 mots qui contient les 33 lettres, et même وو ; un petit script l’a confirmé. Elle raconte que, chaque soir d’automne, une vieille dame souriante s’attarde devant son thé dans la cour de la citadelle, lit un magazine et écrit des poèmes pour ses petits-enfants."
+    },
+    {
+      "specimen": "هەموو ئێوارەیەکی پایز، پیرەژنێکی ڕووخۆش لە حەوشەی قەڵا بەدیار فنجانێک چاوە گۆڤار دەخوێنێتەوە و لەسەر کاغەز شیعر بۆ نەوەکانی دەنووسێت."
+    },
+    {
+      "p": "Cinq mots courts ajoutent les formes de ڕ ڵ ێ que la phrase ne montre pas."
+    },
+    {
+      "table": {
+        "head": [
+          "Mot",
+          "Ce qu’il montre"
+        ],
+        "rows": [
+          [
+            "« پڕ » (plein)",
+            "ڕ lié, en fin de mot"
+          ],
+          [
+            "« بڵێ » (dis-le)",
+            "ڵ en milieu de mot, ێ à la fin"
+          ],
+          [
+            "« گڵ » (terre)",
+            "ڵ lié, en fin de mot"
+          ],
+          [
+            "« ماڵ » (maison)",
+            "ڵ isolé"
+          ],
+          [
+            "« ڕێ » (chemin)",
+            "ێ isolé"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Le test en six étapes, dans votre propre logiciel"
+    },
+    {
+      "ol": [
+        "Travaillez dans le logiciel où la police servira : réussi dans l’un, le test ne garantit rien dans un autre.",
+        "Tapez ڕ ڵ ێ à côté de ب س, à 100 points au moins. Comparez les traits et le dessin des signes.",
+        "Collez la phrase et lisez-la lentement, à l’affût d’une lettre détachée ou d’un changement de graisse.",
+        "Collez les cinq mots, puis « سڵاو » (bonjour), où ڵ et ا doivent se fondre en une seule forme.",
+        "Composez trois lignes avec l’interligne que vous comptez employer et repérez les signes qui se touchent ou disparaissent.",
+        "Recommencez avec chaque graisse dont vous avez besoin. Chacune est un dessin à part et peut échouer seule, comme le montre Courier New."
+      ]
+    },
+    {
+      "ul": [
+        "**InDesign :** dans le menu du panneau « Paragraphe », choisissez « Compositeur de paragraphe universel Adobe » (Adobe World-Ready Paragraph Composer).",
+        "**Illustrator :** dans les préférences « Texte », activez les options des écritures indiennes (Show Indic Options), puis choisissez un compositeur pour le Moyen-Orient et l’Asie du Sud (Middle Eastern & South Asian).",
+        "**Photoshop** `23.0` ou plus récent et **After Effects :** aucun compositeur particulier à choisir ; [orientez le paragraphe](https://helpx.adobe.com/photoshop/desktop/effects-filters/blur-sharpen-filters/work-with-arabic-and-hebrew-type.html) de droite à gauche.",
+        "**Navigateur :** l’[onglet « Polices » de Firefox](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/edit_fonts/index.html) donne le nom de chaque police réellement employée dans un texte."
+      ]
+    },
+    {
+      "h": "Les signes ont besoin de place, en haut comme en bas"
+    },
+    {
+      "p": "Le ڕ porte son signe sous la ligne, le ڵ et le ێ au-dessus. Du signe le plus haut au plus bas, nous avons mesuré de 1,09 à 1,27 fois le corps dans les cinq polices qui réussissent le test, en graisse normale, et 1,55 fois dans Noto Kufi Arabic ; les lettres latines, du haut du H au bas du p, se contentent d’environ 0,9. À 1,2, l’interligne par défaut habituel, les signes de deux lignes se frôlent ou se heurtent, et un bouton, un masque ou un cadre de sous-titre trop serré les coupe. Partez de 1,6, pour les raisons données dans [l’article sur le kurde et les lettres latines](/blog/kurdish-and-latin-on-one-page)."
+    },
+    {
+      "fig": "kurdish-marks",
+      "caption": "En haut, ڕ ڵ ێ avec la place que demandent leurs signes ; en bas, les mêmes lettres avec un interligne trop serré.",
+      "legend": [
+        "Le signe du ڕ a besoin de place sous la ligne",
+        "Les signes du ڵ et du ێ ont besoin de place au-dessus",
+        "Un interligne trop serré coupe les uns et les autres"
+      ]
+    },
+    {
+      "h": "Certaines lettres fausses ont l’air justes"
+    },
+    {
+      "p": "Parfois la police est bonne et c’est le clavier qui se trompe. Un clavier arabe donne `ي U+064A` et `ك U+0643` là où le sorani veut ی et ک. Au milieu d’un mot, personne ne voit la différence. En fin de mot, la première garde ses deux points, et une recherche risque de passer à côté du mot, parce qu’un ordinateur compare des codes, pas des formes. Il en va de même quand un ە est fabriqué avec ه et le caractère invisible `U+200C`. Remplacez ces lettres avant de juger une police."
+    },
+    {
+      "h": "Sur un Mac : ce qui passe, ce qui casse"
+    },
+    {
+      "ul": [
+        "**Lettres et liaisons justes :** Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro, Damascus.",
+        "**Toutes les lettres, mais des liaisons cassées :** Arial Unicode MS, Courier New, Tahoma.",
+        "**Lettres manquantes :** 18 familles, dont Al Nile, Baghdad, Beirut, DecoType Naskh, Muna et Waseem."
+      ]
+    },
+    {
+      "p": "Ces résultats valent pour `macOS 27.2.1` ; un autre système contient d’autres versions des mêmes polices. Testez dès maintenant la police de votre dernier travail en kurde. Gardez la phrase et les cinq mots dans un petit fichier, et ouvrez-le avant d’acheter ou d’installer la prochaine police."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Peut-on écrire en kurde avec la police Arial ?",
+      "a": "Oui : la version d’Arial livrée avec `macOS 27.2.1` a les 33 lettres du sorani et les lie correctement. Arial Unicode MS, une autre police du même menu, a elle aussi les lettres, mais ne lie pas ڕ ڵ ۆ ێ."
+    },
+    {
+      "q": "Quelles polices gratuites permettent d’écrire en kurde sorani ?",
+      "a": "Noto Naskh Arabic et Noto Kufi Arabic sont toutes deux gratuites, sous licence libre. Nous avons testé d’anciennes versions, `1.01` et `1.02`, et de plus récentes, `2.021` et `2.109`, en normal et en gras : toutes les lettres sont là et toutes les liaisons tiennent."
+    },
+    {
+      "q": "Pourquoi certaines lettres de mon texte kurde sont-elles plus épaisses que les autres ?",
+      "a": "Parce que la police ne les a pas : le logiciel les a prises dans une autre. Changer la taille ou l’espacement n’y fera rien ; choisissez une police qui possède ڕ ڵ ێ."
+    }
+  ]
+}

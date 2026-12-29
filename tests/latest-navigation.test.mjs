@@ -224,6 +224,19 @@ test('a Journal notification opens its selected post after the blog route is rea
   assert.deepEqual(posts, ['27']);
 });
 
+test('a Journal notification names its subject in the language of the page', () => {
+  const page = fixture();
+  page.context.dict = () => ({ 'blog.tag.political-photography': 'وێنەی سیاسی' });
+  page.context.items = [
+    { id: 28, title: 'One', tag: 'Political photography', created_at: new Date().toISOString() },
+    { id: 29, title: 'Two', tag: 'A new subject', created_at: new Date().toISOString() },
+  ];
+  page.api.render();
+  assert.match(page.context.list.innerHTML, /وێنەی سیاسی/);
+  assert.doesNotMatch(page.context.list.innerHTML, /Political photography/);
+  assert.match(page.context.list.innerHTML, /A new subject/, 'a subject without a translation stays as written');
+});
+
 test('a pinned preview of an existing work opens that work instead of only its category', () => {
   const item = makeWork('logo', 29), page = fixture([item]);
   let click;

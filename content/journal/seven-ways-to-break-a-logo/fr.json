@@ -1,0 +1,178 @@
+{
+  "title": "Tester un logo, c’est le casser avant le client",
+  "subtitle": "Sept tests, du noir seul à la broderie et à la dorure : comment les mener, ce qui passe, ce qui casse, et la mesure qui annonce la plupart des échecs.",
+  "short": [
+    "Avant de montrer votre logo au client, regardez-le en une seule couleur, en blanc sur fond sombre, à 16 pixels, flou, tourné et en miroir, dans un cercle, puis brodé, tamponné et doré.",
+    "Divisez d’abord le trait ou le vide le plus fin par la largeur du logo. Un onglet de navigateur demande environ 6 % ; une broderie côté cœur, de 1,25 à 1,6 % ; un tampon, 1 %.",
+    "Trois échecs ont d’ordinaire une même cause, le plus souvent des traits trop fins. Corrigez le dessin, pas chaque résultat, puis refaites les sept tests."
+  ],
+  "body": [
+    {
+      "p": "Tracez un trait dont l’épaisseur fait un centième de la largeur du logo. Sur une diapositive, il est parfaitement net. Dans un onglet de navigateur, le même logo mesure `16 px` de large : il ne reste au trait que 0,16 pixel, et l’écran répond par une traînée gris pâle. L’idée n’est pas mauvaise ; seulement, personne ne l’avait emmenée jusque-là avant le client."
+    },
+    {
+      "h": "Une seule mesure annonce la plupart des échecs"
+    },
+    {
+      "p": "Cherchez le trait le plus fin ou le vide le plus étroit, et divisez-le par la largeur du logo. Nous appelons le résultat l’épaisseur relative : un vide de 1 mm dans un logo de 100 mm de large donne 1 %. Avec la règle de votre logiciel de dessin, vous savez en une minute comment finiront les tests 3, 4 et 7."
+    },
+    {
+      "fig": "logo-tests",
+      "caption": "Un même symbole, inventé pour l’occasion, soumis aux sept tests ; les numéros sont ceux du texte.",
+      "legend": [
+        "Une seule couleur",
+        "Blanc sur fond sombre",
+        "À 16 pixels",
+        "Flou, ou vu les yeux plissés",
+        "Tourné et en miroir",
+        "Dans un cercle",
+        "Fil, tampon et dorure"
+      ]
+    },
+    {
+      "h": "La couleur ne doit pas faire le travail de la forme"
+    },
+    {
+      "p": "**1. Une seule couleur.** Remplissez chaque partie d’un aplat noir, sans trame, sans dégradé, sans transparence. Les niveaux de gris ne comptent pas, car ils cachent le problème : un tampon, un plotter de découpe et une imprimante à tickets ne connaissent que le tout ou rien. Le logo passe si chaque partie se distingue encore de sa voisine. Il échoue si deux parties que seule la couleur séparait se fondent en une même tache ; ouvrez alors entre elles un vide aussi large que votre trait le plus fin."
+    },
+    {
+      "p": "**2. Blanc sur fond sombre.** Placez le logo en blanc sur du noir, sur la couleur la plus sombre de la marque et sur une photo. Galilée avait remarqué qu’une tache claire sur fond sombre paraît plus grande qu’une tache sombre de même taille sur fond clair : c’est l’illusion d’irradiation. À l’écran, la version blanche a donc l’air plus grasse ; sur le papier, à l’inverse, l’encre et la dorure gagnent sur les traits blancs les plus fins et les bouchent. Dessinez une version pour chaque support. Le logo passe si toutes deux gardent la graisse de l’original. Il échoue si la lumière devient ombre, comme la lune sur un négatif."
+    },
+    {
+      "h": "L’onglet du navigateur est le juge le plus sévère"
+    },
+    {
+      "p": "**3. À 16 pixels.** Exportez le symbole sans le nom en `16 × 16` et regardez-le dans un vrai onglet, parmi dix autres, en mode clair et en mode sombre, sans zoomer. Le logo passe si vous trouvez votre onglet en une seconde. Il échoue si vous ne voyez qu’une miette grise. Le fichier à livrer est plus grand : Google veut un carré d’au moins `8 × 8` et recommande plus de `48 × 48`. Oubliez les tutoriels qui réclament un multiple de 48 ; Google a abandonné cette règle en [octobre 2024](https://developers.google.com/search/updates)."
+    },
+    {
+      "p": "**4. Flou.** Prenez un export de `1000 px` de large et appliquez-lui un flou gaussien de `30 px`, qui, d’après nos calculs, efface à peu près autant de détails que l’onglet du navigateur. Ou plissez simplement les yeux. Il ne reste que la masse. Floutez maintenant les logos de trois concurrents et alignez les quatre. Le vôtre passe si vous le reconnaissez aussitôt. Il échoue si vous avez devant vous quatre taches rondes."
+    },
+    {
+      "h": "Quelqu’un le lira dans l’autre sens"
+    },
+    {
+      "p": "**5. Tourné et en miroir.** Faites pivoter le logo d’un quart de tour, puis d’un demi-tour, et mettez-le enfin en miroir. Montrez chaque vue à une personne qui lit l’écriture arabe et à une autre qui ne lit que les lettres latines, et demandez-leur ce qu’elles lisent. En juin 1997, Nike a rappelé plus de 38 000 paires de chaussures parce que [le mot « Air » en forme de flamme](https://www.deseret.com/1997/4/10/19305849/nike-draws-muslim-fire-for-flamelike-shoe-logo/) y ressemblait au mot « Allah » en écriture arabe. Le logo passe si personne n’y trouve une lettre ou un signe que vous n’avez pas dessiné."
+    },
+    {
+      "p": "Le symbole se place à gauche d’un nom en lettres latines et à droite d’un nom kurde : là où commence la lecture. Un oiseau qui vole vers le premier nom tourne le dos au second. Décidez dès l’esquisse si le symbole a vraiment besoin d’une direction."
+    },
+    {
+      "h": "Un cercle coupe un cinquième du carré"
+    },
+    {
+      "p": "**6. Dans un cercle.** Instagram, Facebook et WhatsApp affichent les photos de profil en rond. Un cercle couvre 78,5 % de son carré ; les 21,5 % manquants sont tous dans les angles, et un symbole carré qui doit rester entier se réduit à environ 70 % du diamètre. C’est plus strict encore pour les icônes d’applications web, que chaque téléphone découpe à sa façon : le document de travail du `W3C` ne protège qu’un cercle central, dont le diamètre fait 80 % de la largeur de l’icône. Le logo passe si rien n’approche du bord. Il échoue si personne ne le reconnaît sans le nom entier."
+    },
+    {
+      "h": "Le fil et le caoutchouc ont leur trait minimal"
+    },
+    {
+      "p": "**7. Fil, tampon et dorure.** Chacun a une épaisseur au-dessous de laquelle il ne peut pas descendre. ZSK, qui construit des machines à broder, demande un point satin d’au moins 1 mm de large, même avec un fil fin ; [Printful](https://www.printful.com/uk/blog/how-to-design-a-logo-for-embroidery) demande 0,05 pouce, soit environ 1,3 mm, et des lettres de 6,4 mm de haut. Un [modèle de tampon Trodat](https://www.onlineprinters.ie/p/multi-packs-trodat-professional-stamp-5274) demande des traits de 0,4 mm. La dorure à chaud tient [0,3 mm](https://www.qinprinting.com/foil-stamping/) sur le papier, mais il lui faut de 0,75 à 1 mm sur le tissu. Les largeurs de logo du tableau sont nos hypothèses : mettez-y les vôtres et divisez."
+    },
+    {
+      "table": {
+        "head": [
+          "Support",
+          "Largeur du logo",
+          "Trait le plus fin",
+          "Épaisseur relative"
+        ],
+        "rows": [
+          [
+            "Onglet de navigateur",
+            "`16 px`",
+            "`1 px`",
+            "6,25 %"
+          ],
+          [
+            "Broderie côté cœur",
+            "80 mm",
+            "De 1 à 1,3 mm",
+            "De 1,25 à 1,6 %"
+          ],
+          [
+            "Dorure sur couverture en tissu",
+            "60 mm",
+            "De 0,75 à 1 mm",
+            "De 1,25 à 1,7 %"
+          ],
+          [
+            "Tampon",
+            "40 mm",
+            "0,4 mm",
+            "1 %"
+          ],
+          [
+            "Dorure sur papier",
+            "40 mm",
+            "0,3 mm",
+            "0,75 %"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Votre logo passe partout où son épaisseur relative atteint au moins le chiffre de la dernière colonne. L’onglet demande quatre à cinq fois plus que le fil, et un logo engraissé jusqu’à convenir à l’onglet serait pataud partout ailleurs. Dessinez donc une seconde version, plus simple, pour les petites tailles : le symbole seul, avec moins de parties et aucun trait de moins de `1 px`."
+    },
+    {
+      "h": "Deux noms, une seule graisse"
+    },
+    {
+      "p": "Si le nom s’écrit en kurde et en lettres latines, refaites les quatre premiers tests avec [les deux noms côte à côte](/blog/kurdish-and-latin-on-one-page). L’écriture arabe n’a pas de capitales et paraît petite à côté de celles de l’alphabet latin, si bien qu’Apple conseille environ 2 points de plus pour les boutons et les titres. Dans un logo, amenez le ا à la hauteur des capitales latines et laissez le flou décider : si l’un des deux noms pâlit, épaississez ses traits au lieu de l’agrandir. Cachez ensuite le symbole. La paire passe si les deux noms semblent encore sortis de la même main."
+    },
+    {
+      "h": "Trois échecs cachent souvent un seul défaut"
+    },
+    {
+      "p": "Répondez à chaque test par oui ou par non ; un demi-point ne fait que repousser la décision. Avec un ou deux échecs, corrigez, puis refaites les sept tests, car une retouche peut faire échouer un test déjà réussi. À partir de trois, arrêtez de rafistoler et regardez lesquels ont échoué ensemble."
+    },
+    {
+      "table": {
+        "head": [
+          "Ratés ensemble",
+          "Cause probable",
+          "Correction"
+        ],
+        "rows": [
+          [
+            "3, 4 et 7",
+            "Traits trop fins, trop de parties",
+            "Enlevez des parties, puis épaississez"
+          ],
+          [
+            "1 et 2",
+            "L’idée tient à la couleur ou aux ombres",
+            "Redessinez d’abord le logo en noir"
+          ],
+          [
+            "5 et 6",
+            "Silhouette faible ou très large",
+            "Changez la silhouette, pas les détails"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "Un symbole qui ne supporte pas de perdre sa couleur, sa taille ou sa direction n’est encore qu’une image, pas un logo."
+    },
+    {
+      "h": "Apportez une seule feuille au rendez-vous"
+    },
+    {
+      "p": "Réunissez les sept résultats sur une page `A4` et posez-la à côté du logo : le client aura de quoi parler d’autre chose que de ses goûts. Pour vous exercer, prenez un logo dans [le portfolio de ce site](/design) : il est plus facile d’être sévère avec le travail des autres. Ouvrez ensuite le dernier logo que vous avez livré et mesurez son trait le plus fin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quelle taille doit avoir un favicon ?",
+      "a": "Dessinez-le pour `16 × 16`, la taille habituelle dans un onglet de navigateur, mais livrez un fichier carré de plus de `48 × 48`, comme le recommande Google. Prenez le symbole sans le nom."
+    },
+    {
+      "q": "Quelle épaisseur de trait minimale pour un logo brodé ?",
+      "a": "Comptez 1,3 mm, ou 1 mm si l’atelier emploie un fil fin, et demandez un échantillon brodé avant de commander le reste."
+    },
+    {
+      "q": "Faut-il mettre un logo en miroir pour le kurde ou l’arabe ?",
+      "a": "Non. [Les recommandations d’Apple](https://developer.apple.com/design/human-interface-guidelines/right-to-left) préviennent qu’un logo inversé déroute et peut avoir des conséquences juridiques. Laissez le symbole tel quel et placez-le à droite du nom, là où commence la lecture."
+    }
+  ]
+}

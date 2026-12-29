@@ -1,0 +1,172 @@
+{
+  "title": "Textkontrast är ett tal, och solen sänker det",
+  "subtitle": "Hur du mäter om en text går att läsa, vilket kontrastförhållande som krävs inomhus och på gatan, och tre test med dina egna ögon och en mobil.",
+  "short": [
+    "Mät de två färgerna. En kontrastmätare svarar med ett förhållande från `1:1` till `21:1`: vanlig text behöver `4.5:1`, stor text och ikoner `3:1`.",
+    "Talet gäller inomhus. På en mobil mitt på en molnig dag sjunker `4.54:1` till ungefär `2.75:1` enligt vår egen beräkning, så välj `7:1` eller mer för allt som läses utomhus.",
+    "Vit text klarar sig på alla foton som ligger under ett svart lager på 54 %. Liten kurdisk text behöver en mörkgrå färg som `#333333`, för hakarna blir blekare än bokstäverna."
+  ],
+  "body": [
+    {
+      "p": "I februari 2026 gick ett program igenom startsidorna på en miljon webbplatser för [WebAIM:s årliga rapport](https://webaim.org/projects/million/). På 83,9 % av dem hittade det text som var för blek mot bakgrunden, i genomsnitt 34 gånger per sida. Inget öga var inblandat: programmet delade ett tal med ett annat. Det kan du också göra, innan någon klagar."
+    },
+    {
+      "h": "Kontrast mäter ljus, inte färg"
+    },
+    {
+      "p": "För ögat består skärmens vita av 72 % grönt ljus, 21 % rött och 7 % blått. Den gula färgen `#FFD400` saknar bara det blå och en del av det gröna. Därför har den 68 % av ljuset kvar och smälter ihop med en vit sida. [Formeln](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) i WCAG, riktlinjerna för tillgänglighet på webben, adderar 5 % till vardera färgen och delar den större summan med den mindre. Resultatet går från `1:1` till `21:1`, som är svart på vitt."
+    },
+    {
+      "ul": [
+        "`4.5:1` för vanlig text.",
+        "`3:1` för stor text, från `24 px` och uppåt eller från `18.66 px` i fet vikt, och för knappar, ikoner och linjerna i ett diagram.",
+        "`7:1` för vanlig text på nivån AAA, den strängaste."
+      ]
+    },
+    {
+      "p": "Varför just 4,5? En äldre standard för skärmar krävde `3:1` för normal syn. WCAG [lade till en marginal](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) för den som ser hälften så skarpt, vilket är vanligt vid åttio års ålder. Då behövs en och en halv gång så hög kontrast, och 3 × 1,5 är 4,5. Ingenting avrundas uppåt: `#777777` på vitt har `4.48:1` och underkänns, `#767676` har `4.54:1` och godkänns."
+    },
+    {
+      "fig": "contrast",
+      "caption": "Det första och det sista ordet har samma gula färg; bara bakgrunden är en annan.",
+      "legend": [
+        "Gult `#FFD400` på vitt, `1.43:1`",
+        "Grått `#949494` på vitt, `3.03:1`",
+        "Grått `#767676` på vitt, `4.54:1`",
+        "Samma gula färg på `#111111`, `13.19:1`"
+      ]
+    },
+    {
+      "h": "Varje färg klarar svarta eller vita bokstäver"
+    },
+    {
+      "p": "Multiplicera en färgs kontrast mot vitt med dess kontrast mot helsvart, så får du alltid 21. En enda mätning ger alltså två svar. Den gröna färgen `#009640` har `3.86:1` mot vitt, för lite för små bokstäver. Men 21 delat med 3,86 är 5,44, så svarta bokstäver på samma gröna godkänns. Och eftersom 4,5 × 4,5 bara är 20,25 kan ingen enfärgad yta underkännas med både svarta och vita bokstäver. Profilfärgen får vara kvar. På sin höjd byter bokstäverna färg."
+    },
+    {
+      "h": "Rött på grönt: olika färg men nästan samma ljus"
+    },
+    {
+      "p": "Den röda färgen `#E30613` är säker på vitt, med `4.88:1`. På samma gröna som nyss har den `1.26:1`: det röda ger 17 % av ljuset från vitt och det gröna 22 %, så bara kulörtonen skiljer dem åt. För små bokstäver är det för lite, även med fullgott färgseende. I en [studie från 2025](https://doi.org/10.1167/iovs.66.4.3) läste 94 personer arabisk text i rött på grönt med samma ljushet lika snabbt som i svart på vitt, men de behövde ungefär en och en halv gång så stora bokstäver, delvis för att det gröna arket var mörkare."
+    },
+    {
+      "p": "Vid röd-grön färgblindhet bleknar också kulörtonen. [Ungefär 8 % av männen och 0,5 % av kvinnorna](https://medlineplus.gov/genetics/condition/color-vision-deficiency/) med nordeuropeiskt ursprung har den. I Erbil (Hewlêr) testade [en studie från 2013](https://jjbs.hu.edu.jo/files/v6n3/Paper%20Number11m.pdf) 1 856 elever och studenter och fann den hos 8,47 % av de manliga och 1,37 % av de kvinnliga. Kurdistans flagga visar lösningen: ett vitt band mellan det röda och det gröna."
+    },
+    {
+      "h": "Formelns 5 % är ljuset på ett kontor"
+    },
+    {
+      "p": "Dessa 5 % är rummets ljus, speglat i skärmen. WCAG hämtade siffran från [standarden sRGB](https://www.w3.org/Graphics/Color/sRGB), som utgår från ett kontor med 200 lux. Under en molnig himmel är det [ungefär 20 000](https://learn.microsoft.com/en-us/previous-versions/windows/win32/sensorsapi/understanding-and-interpreting-lux-values). Glaset lägger en del av det ljuset över både bokstäver och bakgrund, så det verkliga förhållandet är `(Lw + Lr) / (Lb + Lr)`: den ljusare och den mörkare färgen, var och en med det speglade ljuset tillagt."
+    },
+    {
+      "p": "Ta en [iPhone 16](https://support.apple.com/en-us/121029), vars vita normalt når `1000 cd/m²`. Mobilglas speglar [ungefär 4,5 %](https://api.creol.ucf.edu/Publications/12305.pdf): 20 000 lux, delat med π och multiplicerat med 4,5 %, lägger till 286. Det grå `#767676` ger självt 181, och `(1000 + 286) / (181 + 286)` är `2.75:1`. Vid mobilens högsta ljusstyrka utomhus, 2 000, skulle det bli `3.52:1`, på en äldre mobil med 500 bara `2.09:1`. Beräkningen är vår egen, och i inget av fallen behåller texten sina 4,5."
+    },
+    {
+      "table": {
+        "head": [
+          "Text på bakgrund",
+          "I kontrastmätaren",
+          "Mitt på en molnig dag, `1000 cd/m²`"
+        ],
+        "rows": [
+          [
+            "`#111111` på vitt",
+            "`18.88:1`",
+            "`4.40:1`"
+          ],
+          [
+            "`#FFD400` på `#111111`",
+            "`13.19:1`",
+            "`3.32:1`"
+          ],
+          [
+            "`#E30613` på vitt",
+            "`4.88:1`",
+            "`2.85:1`"
+          ],
+          [
+            "`#767676` på vitt",
+            "`4.54:1`",
+            "`2.75:1`"
+          ],
+          [
+            "`#009640` på vitt",
+            "`3.86:1`",
+            "`2.53:1`"
+          ],
+          [
+            "`#949494` på vitt",
+            "`3.03:1`",
+            "`2.21:1`"
+          ],
+          [
+            "`#FFD400` på vitt",
+            "`1.43:1`",
+            "`1.33:1`"
+          ],
+          [
+            "`#E30613` på `#009640`",
+            "`1.26:1`",
+            "`1.13:1`"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Till och med `#111111` på vitt hamnar under de 4,5 som krävs inomhus. Utomhus finns det ingen kontrast att avvara, så för skärmar på gatan sätter du den nedre gränsen vid `7:1`, och då återstår `3.33:1`. [Den amerikanska vägmyndigheten](https://www.fhwa.dot.gov/publications/research/safety/03065/03.cfm) anger samma två tal för symboler på skärmar i bilar: minst `3:1`, helst `7:1`."
+    },
+    {
+      "q": "Kontrastmätaren sitter på ett kontor. Din läsare kanske står i solen."
+    },
+    {
+      "p": "Matt papper slipper undan. Solen mångdubblar ljuset från papper och tryckfärg lika mycket, så en affisch har samma kontrast mitt på dagen som den hade inomhus. Med blank laminering är spegeln tillbaka: där den fångar himlen täcker reflexen allt. Ska affischen sitta på gatan beställer du matt."
+    },
+    {
+      "h": "På ett foto har varje punkt sin egen kontrast"
+    },
+    {
+      "p": "På ett foto växlar bakgrunden under varje bokstav. Mät på det sämsta stället: för vita bokstäver är det den ljusaste punkten bakom dem. Du kan också lägga ett svart lager emellan: vid 54 % blir till och med helvitt `#757575`, och vita bokstäver får `4.61:1`. För en stor rubrik räcker 42 %, `3.03:1` (vår egen beräkning, för ett lager i läget `Normal`). Vill du skona bilden använder du en övertoning: full styrka bakom orden, ingenting utanför dem."
+    },
+    {
+      "h": "Den lilla haken är blekare än sin bokstav"
+    },
+    {
+      "p": "Kontrastmätaren läser färgkoden, inte pixlarna. Vi skrev ڕ med Noto Naskh Arabic i `16 px` och `#767676`, för en skärm med vanlig pixeltäthet, och mätte resultatet. Bokstaven hade sina `4.54:1`. Den lilla haken under den, tunnare än en pixel och uppblandad med det vita runt omkring, stannade nära `3:1`. I `#333333` behåller haken ungefär `5:1`, och det är den färgen vi föreslår som utgångspunkt för liten kurdisk text."
+    },
+    {
+      "p": "Mobilernas täta skärmar och en fetare vikt löser det mesta av detta. Men kontrast kan inte ersätta storlek, som [bestäms av avståndet](/blog/letter-height-and-distance), och inte laga ett typsnitt som [lånar sitt ڕ från ett annat](/blog/kurdish-font-test)."
+    },
+    {
+      "h": "Tre test med ögonen och en mobil"
+    },
+    {
+      "ol": [
+        "Kisa tills bokstäverna blir suddiga. Det som försvinner först har svagast kontrast och bör vara det minst viktiga.",
+        "Ställ mobilen på gråskala. [På en iPhone](https://support.apple.com/111773): `Settings > Accessibility > Display & Text Size > Color Filters > Grayscale` (Inställningar > Hjälpmedel > Skärm och textstorlek > Färgfilter > Gråskala). [På Android](https://support.google.com/accessibility/android/answer/11183305): `Settings > Accessibility > Color & motion > Color correction > Grayscale` (Inställningar > Tillgänglighet > Färg och rörelse > Färgkorrigering > Gråskala). En text som då försvinner hölls uppe av kulörtonen och inget annat.",
+        "Gå ut mitt på dagen och låt någon som inte har sett texten läsa den högt från mobilen. Där läsaren stannar upp har du ditt svaga färgpar."
+      ]
+    },
+    {
+      "note": "Använd inte Desaturate (Avmätta) för testet i gråskala. [I läget Ljushet](https://docs.gimp.org/3.0/en/gimp-filter-desaturate.html) tar funktionen mitten mellan den starkaste och den svagaste kanalen: det gula `#FFD400` blir `#808080` och tycks ha `3.95:1` på vitt."
+    },
+    {
+      "h": "Skriv talet bredvid färgen"
+    },
+    {
+      "p": "Öppna det senaste du publicerade och leta upp den blekaste texten. Mata in de två färgerna i [WebAIM:s kontrastmätare](https://webaim.org/resources/contrastchecker/), eller hämta dem var du vill på skärmen med gratisprogrammet [Colour Contrast Analyser](https://vispero.com/colour-contrast-analyser/). Räcker kontrasten inte till börjar du med att göra texten mörkare. Skriv sedan resultatet bredvid färgen i den grafiska profilen: `#767676`, `4.54:1`, vanlig text, bara inomhus."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur hög kontrast ska text ha?",
+      "a": "Minst `4.5:1` för vanlig text och `3:1` för stor text. Sikta på `7:1` eller mer för långa texter och för skärmar utomhus."
+    },
+    {
+      "q": "Måste en logotyp uppfylla kontrastkraven?",
+      "a": "Nej, WCAG undantar logotyper, men bara själva logotypen. En rubrik, ett pris eller en knapp i profilfärgen måste klara det vanliga kravet."
+    },
+    {
+      "q": "Kommer `WCAG 3` att ändra talen?",
+      "a": "Kanske. Utkastet från den 10 september 2026 lämnar kontrastformeln öppen och räknar med att den ska ta hänsyn till storlek och vikt. Till dess gäller `WCAG 2.2` med sina `4.5:1`."
+    }
+  ]
+}

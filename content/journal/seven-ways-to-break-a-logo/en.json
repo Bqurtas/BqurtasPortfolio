@@ -1,0 +1,52 @@
+{
+  "title": "Seven ways to break a logo before the client does",
+  "subtitle": "Seven tests, from one colour to thread and foil: how to run them, what passes, what fails, and one measurement that predicts most failures.",
+  "short": [
+    "Test a logo in seven ways before the client sees it: in one colour, white on dark, at 16 pixels, blurred, turned and mirrored, inside a circle, and in thread, stamp and foil.",
+    "Before you test, divide the thinnest line or gap by the logo’s width. A browser tab asks for about 6%, embroidery on a chest for 1.25 to 1.6%, a rubber stamp for 1%.",
+    "Three failed tests usually share one cause, most often lines that are too thin. Repair the drawing, not each result, and then run all seven again."
+  ],
+  "body": [
+    {"p": "Draw a line one hundredth as thick as the logo is wide. On a slide it looks crisp. In a browser tab the same logo is `16 px` wide, so the line is left with 0.16 of a pixel and the screen answers with a pale grey smear. Nothing is wrong with the idea; nobody had taken it there before the client did."},
+    {"h": "One measurement predicts most failures"},
+    {"p": "Find the thinnest line or gap and divide it by the width of the logo. We call the result the thin share: a gap of 1 mm in a logo 100 mm wide gives 1%. With the ruler of your drawing program you know in a minute how tests 3, 4 and 7 will end."},
+    {"fig": "logo-tests", "caption": "One invented sign in all seven tests, numbered as in the text.", "legend": ["One colour", "White on dark", "At 16 pixels", "Blurred or squinted at", "Turned and mirrored", "Inside a circle", "Thread, stamp and foil"]},
+    {"h": "Colour must not do the work of shape"},
+    {"p": "**1. One colour.** Fill every part with solid black, without tints, gradients or transparency. Greyscale does not count, because it hides the problem: a rubber stamp, a vinyl cutter and a receipt printer know only on and off. It passes if each part can still be told from its neighbour. It fails if two parts that only colour kept apart melt into one blot; then open a gap between them, as wide as your thinnest line."},
+    {"p": "**2. White on dark.** Set it in white on black, on the darkest brand colour and on a photo. Galileo noticed that a light patch on dark looks larger than an equal dark patch on light, the irradiation illusion. So on a screen the white version looks heavier, while on paper ink and foil spread into thin white lines and close them: draw one for each. It passes if both keep the weight of the original. It fails if light turns to shadow, like a moon in a negative."},
+    {"h": "The browser tab is the strictest judge"},
+    {"p": "**3. At 16 pixels.** Export the sign without the name at `16 × 16` and look at it in a real tab beside ten others, in light and dark mode, without zooming. It passes if you find your tab in a second. It fails if you see a grey crumb. The file you deliver is larger: Google wants a square of at least `8 × 8` and recommends more than `48 × 48`. Ignore tutorials that ask for a multiple of 48; Google dropped that rule in [October 2024](https://developers.google.com/search/updates)."},
+    {"p": "**4. Blurred.** Give an export `1000 px` wide a Gaussian blur of `30 px`, which by our arithmetic wipes out about as much as the browser tab, or half close your eyes. Only the mass remains. Now blur the logos of three competitors too and set all four in a row. Yours passes if you know it at once. It fails if the row is four round stains."},
+    {"h": "Someone will read it from the other side"},
+    {"p": "**5. Turned and mirrored.** Turn it by a quarter and by a half, then mirror it. Show each view to one person who reads Arabic script and one who reads only Latin, and ask what they read. In June 1997 Nike recalled more than 38,000 pairs of shoes because [the flame-shaped word Air](https://www.deseret.com/1997/4/10/19305849/nike-draws-muslim-fire-for-flamelike-shoe-logo/) on them resembled the word Allah in Arabic script. It passes if nobody finds a letter or a sign that you did not draw."},
+    {"p": "The sign stands to the left of an English name and to the right of a Kurdish one, where each reader begins. A bird that flies towards the first name flies away from the second. Decide while sketching whether the sign needs a direction at all."},
+    {"h": "A circle cuts off a fifth of the square"},
+    {"p": "**6. Inside a circle.** Instagram, Facebook and WhatsApp show profile pictures as circles. A circle covers 78.5% of its square; the missing 21.5% is all in the corners, and a square sign that must stay whole shrinks to about 70% of the diameter. Web app icons are stricter, because each phone cuts them to its own shape: the `W3C` draft keeps only a central circle safe, 80% as wide as the icon. It passes if nothing comes near the edge. It fails if nobody knows it without the full name."},
+    {"h": "Thread and rubber have a smallest line"},
+    {"p": "**7. Thread, stamp and foil.** Each has a line it cannot make thinner. The machine maker ZSK asks for satin stitches at least 1 mm wide even in fine thread; [Printful](https://www.printful.com/uk/blog/how-to-design-a-logo-for-embroidery) asks for 0.05 inch, about 1.3 mm, and letters 6.4 mm high. One [Trodat stamp](https://www.onlineprinters.ie/p/multi-packs-trodat-professional-stamp-5274) needs lines of 0.4 mm. Foil can hold [0.3 mm](https://www.qinprinting.com/foil-stamping/) on paper, but wants 0.75 to 1 mm on fabric. The logo widths below are our assumptions: put in your own and divide."},
+    {"table": {"head": ["Where", "Logo width", "Thinnest line", "Thin share"], "rows": [["Browser tab", "`16 px`", "`1 px`", "6.25%"], ["Embroidery on a chest", "80 mm", "1 to 1.3 mm", "1.25 to 1.6%"], ["Foil on a fabric cover", "60 mm", "0.75 to 1 mm", "1.25 to 1.7%"], ["Rubber stamp", "40 mm", "0.4 mm", "1%"], ["Foil on paper", "40 mm", "0.3 mm", "0.75%"]]}},
+    {"p": "Your logo passes where its thin share is at least the figure in the last column. The tab asks for four to five times as much as thread, and a logo fattened until it suits the tab would be clumsy everywhere else. So draw a second, simpler version for small sizes: the sign alone, with fewer parts and no line under `1 px`."},
+    {"h": "Two names, one weight"},
+    {"p": "If the name is written in Kurdish and Latin, repeat the first four tests with [both names side by side](/blog/kurdish-and-latin-on-one-page). Arabic script has no capitals and looks small beside Latin ones, so Apple suggests about 2 points more for buttons and titles. In a logo, bring ا to the height of the Latin capitals and let the blur decide: if one name turns paler, thicken its strokes instead of enlarging it. Then cover the sign. The pair passes if both names still seem to come from one hand."},
+    {"h": "Three failures are usually one fault"},
+    {"p": "Give each test a yes or a no; half a mark only postpones the decision. With one or two failures, mend them and run all seven again, because a repair can break a test that had passed. With three or more, stop patching and see which failed together."},
+    {"table": {"head": ["Failed together", "Likely cause", "Repair"], "rows": [["3, 4 and 7", "Lines too thin, too many parts", "Remove parts, then thicken"], ["1 and 2", "Colour or shading carries the idea", "Redraw it in black first"], ["5 and 6", "Weak or very wide outline", "Change the outline, not the details"]]}},
+    {"q": "A sign that cannot bear to lose its colour, size or direction is still a picture, not yet a logo."},
+    {"h": "Take one sheet to the meeting"},
+    {"p": "Put all seven results on one `A4` page and lay it beside the logo; it gives the client something to discuss besides taste. To practise, take a logo from [the portfolio on this site](/design): it is easier to be strict with other people’s work. Then open the last logo you delivered and measure its thinnest line."}
+  ],
+  "faq": [
+    {"q": "What size should a favicon be?", "a": "Draw it for `16 × 16`, the usual size in a browser tab, but deliver a square file larger than `48 × 48`, as Google recommends. Use the sign without the name."},
+    {"q": "How thin can a line be in an embroidered logo?", "a": "Plan for 1.3 mm, or 1 mm if the workshop uses fine thread, and ask for one sewn sample before you order the rest."},
+    {"q": "Should a logo be mirrored for Kurdish or Arabic?", "a": "No. [Apple’s guidelines](https://developer.apple.com/design/human-interface-guidelines/right-to-left) warn that a flipped logo confuses people and can have legal consequences. Keep the sign as it is and move it to the right of the name, where reading begins."}
+  ],
+  "sources": [
+    {"t": "Define a favicon to show in search results", "by": "Google Search Central", "url": "https://developers.google.com/search/docs/appearance/favicon-in-search"},
+    {"t": "Neuronal nonlinearity explains greater visual spatial resolution for darks than lights", "by": "Proceedings of the National Academy of Sciences, 2014", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3939872/"},
+    {"t": "Nike is brought down to earth", "by": "The Irish Times, 26 June 1997", "url": "https://www.irishtimes.com/news/nike-is-brought-down-to-earth-1.85440"},
+    {"t": "Right to left", "by": "Apple, Human Interface Guidelines", "url": "https://developer.apple.com/design/human-interface-guidelines/right-to-left"},
+    {"t": "Web Application Manifest: icon masks and safe zone (working draft)", "by": "W3C", "url": "https://www.w3.org/TR/appmanifest/"},
+    {"t": "How to create small embroideries", "by": "ZSK Stickmaschinen", "url": "https://www.zsk.de/en/service/how-to-overview/small-embroideries/"},
+    {"t": "Foil Stamping Setup Guide", "by": "PrintNinja", "url": "https://printninja.com/foil-stamping-setup-guide/"}
+  ]
+}

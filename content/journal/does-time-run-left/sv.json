@@ -1,0 +1,167 @@
+{
+  "title": "Åt vilket håll ska tiden gå i ett kurdiskt diagram?",
+  "subtitle": "Från höger till vänster, men bara tiden: vad en studie med cirka 1 200 personer visade, vilka delar som byter sida och hur du vänder ett diagram i Excel.",
+  "short": [
+    "Vårt råd för en sida på kurdiska eller arabiska: låt tiden gå från höger till vänster i alla diagram i publikationen. Samma linje stiger för den ena läsaren och faller för den andra.",
+    "Bara tiden följer skrivriktningen. Mängder växer fortfarande uppåt, och liggande staplar växer bort från sina namn, alltid från noll.",
+    "Läsare möter båda riktningarna, så visa vilken du har valt: första och sista datum helt utskrivna, en pil, sista värdet på linjen och värdeaxeln till höger."
+  ],
+  "body": [
+    {
+      "p": "Rita en linje som klättrar från det nedre vänstra hörnet till det övre högra och täck över årtalen under den. En läsare som börjar från vänster ser tillväxt. En läsare som börjar från höger ser ett fall. Trycket är detsamma, men nyheten är den rakt motsatta. På kurdiska kan de två till och med vara samma person, som läser sin roman åt ena hållet och sitt kalkylark åt det andra."
+    },
+    {
+      "h": "Bara tiden följer skrivriktningen"
+    },
+    {
+      "p": "År 1991 redovisade Barbara Tversky, Sol Kugelmass och Atalia Winter en studie av cirka 1 200 barn och vuxna som talade engelska, hebreiska eller arabiska. Barnen arbetade med klistermärken på ett tomt, kvadratiskt papper. Forskaren satte dit ett märke för lunchen, och barnet lade till ett för frukosten och ett för middagen. De engelsktalande satte för det mesta frukosten till vänster. De arabisktalande satte den oftast till höger, tätt följt av papperets överkant, och de hebreisktalande hamnade däremellan."
+    },
+    {
+      "p": "Sedan kom sanden: en sked sand, en hink och ett lastbilslass. Här spelade skrivriktningen ingen roll. Barnen lät mängderna växa åt vänster, åt höger eller uppåt ungefär lika ofta, men nästan aldrig nedåt. De vuxna, som alla var studenter, valde oftast uppåt. Tidsaxeln får alltså vändas, men mängdernas axel fortsätter att växa uppåt."
+    },
+    {
+      "p": "Studien har sina begränsningar: kurdiska fanns inte bland språken, alla arabisktalande var barn och tonåringar, och ingen fick se en färdig linje. I ett experiment som [publicerades 2025](https://doi.org/10.1145/3759155) fick engelsk- och hebreiskspråkiga läsare, och en liten grupp arabiskspråkiga, avgöra om en naken linje, utan datum eller siffror, steg eller föll. Vänster till höger räknades som rätt, och då svarade de som läser från höger oftare fel. En linje utan vägvisare är en gissning."
+    },
+    {
+      "h": "Arabiska redaktioner gör både och, ibland i samma artikel"
+    },
+    {
+      "p": "En [studie från 2024](https://discovery.ucl.ac.uk/10194127/1/Alebri_accessible-2024_VIS_RTL_short_paper.pdf) samlade 128 diagram och kartor från sju arabiska nyhetsmedier. Av dem som hade tal eller datum på den nedre axeln gick 58 % från vänster till höger och 33 % från höger till vänster, och en del artiklar innehöll båda. Inte heller skolan avgör saken. En jordansk lärobok i matematisk analys som [Boris Gorelik har granskat](https://gorelik.net/2019/05/19/x-axis-direction-in-right-to-left-languages-part-two) skriver sina formler från höger till vänster men numrerar den vågräta axeln från vänster till höger."
+    },
+    {
+      "p": "Även programmen börjar från vänster. När forskare [2026](https://arxiv.org/pdf/2607.24571) gav en arabisk tabell till sju diagramprogram, bland dem Excel, Tableau och Google Kalkylark, ritade inget av dem ett diagram från höger till vänster som standard. [Googles riktlinjer](https://m1.material.io/usability/bidirectionality.html) säger att tiden går från höger till vänster på de här språken och räknar på samma sida upp diagram bland det som inte ska spegelvändas. Din läsare kan inte gissa vilken regel du har följt, så diagrammet måste säga det."
+    },
+    {
+      "h": "Välj riktning en gång och visa vilken du valde"
+    },
+    {
+      "p": "Det är inte alla läsare som vill ha ett vänt diagram. I en [enkät som publicerades 2021](https://arxiv.org/pdf/2101.08070) tyckte 91 % av 234 personer, nästan alla med hebreiska som modersmål, att en trendkurva var bekvämare att läsa från vänster till höger. Författarna hänvisar till matematiken, som även på hebreiska skrivs åt det hållet. Vi känner inte till någon sådan enkät bland kurdiska läsare."
+    },
+    {
+      "p": "Vi rekommenderar ändå att tiden får börja till höger på en sida på kurdiska eller arabiska, för där börjar rubriken, texten och tabellen. Bestäm en gång för hela publikationen, aldrig diagram för diagram. Ge sedan varje diagram samma fyra vägvisare, så att den som är van vid den andra riktningen hinner tänka om."
+    },
+    {
+      "ol": [
+        "Skriv ut det första och det sista datumet helt: januari 2024, inte 24.",
+        "Rita en pil under axeln i tidens riktning.",
+        "Skriv det sista värdet bredvid linjens sista punkt.",
+        "Sätt värdeaxeln där läsningen börjar, intill det första datumet."
+      ]
+    },
+    {
+      "fig": "time-axis",
+      "caption": "Samma påhittade siffror, ritade en gång i varje riktning.",
+      "legend": [
+        "Första året",
+        "Sista året",
+        "Den lodräta axeln står där läsningen börjar"
+      ]
+    },
+    {
+      "h": "Två årtal med bindestreck kan byta plats"
+    },
+    {
+      "p": "Inuti ett tal vänds ingenting: tusentalen står till vänster med kurdiska siffror precis som med europeiska. Två årtal med bindestreck är mindre pålitliga. Vi skrev `2019-2027` ensamt i en textram med skrivriktning från höger till vänster, och 2019 hamnade till vänster. Efter ett kurdiskt ord hamnade det till höger, och med kurdiska siffror hamnade det alltid där. Orsaken är [Unicodes regler](https://www.unicode.org/reports/tr9/) för text i två riktningar. I en rubrik skriver du ”från 2019 till 2027” med ord. Håll dig också till [en sorts siffror](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "En stapel börjar intill sitt namn"
+    },
+    {
+      "p": "En liggande stapel visar en mängd, så studien från 1991 ger den ingen riktning. Det är namnet som avgör. På en sida som läses från höger till vänster står namnen till höger, och varje stapel börjar intill sitt namn och växer åt vänster. Den [börjar på noll](https://data.europa.eu/apps/data-visualisation-guide/starting-bars-at-zero), för ögat jämför längder. Stående staplar för månader följer tiden, med januari till höger. Ett punktdiagram ställer mängd mot mängd, utan tid, så låt axlarna behålla sin riktning."
+    },
+    {
+      "h": "Före och efter byter också plats"
+    },
+    {
+      "p": "Resten av sidan prövas med samma fråga: finns det ett först och ett sist? Tabellens första kolumn flyttar till höger. Av två foton står det som togs först till höger. Byter de plats förfaller ett renoverat hus till ruin igen. En förloppsindikator fylls från höger. Undantaget är uppspelningsreglaget i en video. Google låter det gå från vänster till höger, eftersom det följer inspelningen och inte klockan."
+    },
+    {
+      "table": {
+        "head": [
+          "Del",
+          "Sida från vänster till höger",
+          "Sida från höger till vänster"
+        ],
+        "rows": [
+          [
+            "Första datum",
+            "Längst till vänster",
+            "Längst till höger"
+          ],
+          [
+            "Tidspilen",
+            "Pekar åt höger",
+            "Pekar åt vänster"
+          ],
+          [
+            "Värdeaxeln",
+            "Vänster sida",
+            "Höger sida"
+          ],
+          [
+            "Mängderna på den",
+            "Växer uppåt",
+            "Växer uppåt"
+          ],
+          [
+            "Liggande staplar",
+            "Växer åt höger",
+            "Växer åt vänster"
+          ],
+          [
+            "Första kolumnen",
+            "Till vänster",
+            "Till höger"
+          ],
+          [
+            "Bilden som togs först",
+            "Till vänster",
+            "Till höger"
+          ],
+          [
+            "Förloppsindikatorn fylls",
+            "Från vänster",
+            "Från höger"
+          ],
+          [
+            "Videons uppspelningsreglage",
+            "Från vänster",
+            "Från vänster"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "Tiden har en riktning. En mängd har bara en storlek."
+    },
+    {
+      "h": "Vänd på data, inte på bilden"
+    },
+    {
+      "p": "Spegelvänder du en bild följer bokstäverna med. Vänder du i stället på ordningen i data förblir de som de är. Se i [Excel](https://support.microsoft.com/en-us/office/change-the-scale-of-the-horizontal-category-axis-in-a-chart) först efter var det tidigaste året står. Står det till vänster markerar du den vågräta axeln, öppnar `Format Axis` (Formatera axel) och sedan `Axis Options` (Alternativ för axel) och kryssar i `Categories in reverse order` (Kategorier i omvänd ordning). Läser Excel årtalen som datum heter rutan `Dates in reverse order` (Datum i omvänd ordning). Värdeaxeln flyttar till höger av sig själv. För liggande staplar kryssar du i `Values in reverse order` (Värden i omvänd ordning) på värdeaxeln."
+    },
+    {
+      "p": "I Illustrator fyller du i diagrammets tabell från sista året till det första, öppnar sedan `Object > Graph > Type` och lägger värdeaxeln till höger. Finns bara en färdig teckning kvar spegelvänder du hela, markerar enbart texten och använder `Object > Transform > Transform Each` med `Reflect X` ikryssat. Varje etikett vänds då tillbaka på sin egen plats. Byt sedan etiketternas justering till andra sidan, annars glider de iväg så fort ett ord ändras."
+    },
+    {
+      "h": "Täck över årtalen och fråga en person"
+    },
+    {
+      "p": "Ta det senaste diagrammet du publicerade på kurdiska eller arabiska, täck årtalen med tummen och fråga en kollega om det blev bättre eller sämre. Är svaret fel, eller dröjer det, lägger du till pilen och de två fullständiga datumen i dag. De tar mindre plats än en rättelse i nästa nummer."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ritas arabiska diagram från höger till vänster?",
+      "a": "Åt båda hållen. I en studie från 2024 av diagram från sju arabiska nyhetsmedier gick 58 % av dem som hade tal eller datum på den nedre axeln från vänster till höger och 33 % från höger till vänster."
+    },
+    {
+      "q": "Hur får du ett Exceldiagram att gå från höger till vänster?",
+      "a": "Markera den vågräta axeln, öppna `Format Axis` (Formatera axel) och sedan `Axis Options` (Alternativ för axel), och kryssa i `Categories in reverse order` (Kategorier i omvänd ordning). Bara ordningen ändras, så bokstäverna går fortfarande att läsa."
+    },
+    {
+      "q": "Ska en matematisk graf också vändas?",
+      "a": "Nej. Till och med en arabisk skolbok som skriver sina formler från höger till vänster låter talen på den vågräta axeln gå från vänster till höger."
+    }
+  ]
+}

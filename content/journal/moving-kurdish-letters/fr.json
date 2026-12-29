@@ -1,0 +1,147 @@
+{
+  "title": "Animer un texte kurde sans casser les mots",
+  "subtitle": "Comment animer des lettres arabes ou kurdes sans les séparer : ce que font After Effects et les navigateurs, six mouvements sûrs, les durées et trois défauts à repérer.",
+  "short": [
+    "Les lettres kurdes sont liées : un effet qui les déplace une à une montre des formes brisées. Animez la ligne entière, le mot entier ou, dans le mot, les groupes de lettres liées.",
+    "« کوردستان » (Kurdistan) a huit lettres, mais seulement cinq de ces groupes. Les vides qui les séparent existent dans l’écriture normale : le mot peut s’ouvrir là, et nulle part ailleurs.",
+    "À 25 images par seconde, faites entrer un titre en 12 à 20 images, un mot toutes les 2 à 4 images. Laissez-le ensuite immobile une seconde, plus une autre par tranche de trois mots."
+  ],
+  "body": [
+    {
+      "p": "Écrivez « کوردستان » (Kurdistan) au stylo. Le mot compte huit lettres mais, points et barre du kaf mis à part, la pointe ne quitte le papier que quatre fois et laisse cinq groupes de lettres liées : `کو | ر | د | ستا | ن`. Lancez maintenant un effet tout prêt qui fait entrer les lettres une à une. Chacune arrive soit sous sa forme isolée, parce que le logiciel a oublié ses voisines, soit coupée net d’un côté, parce que la voisine est encore en chemin. L’effet a été conçu pour les lettres latines, qui ne se touchent pas."
+    },
+    {
+      "fig": "joined",
+      "caption": "Le mot « کوردستان » entre deux fois à l’écran : une fois mal, une fois bien.",
+      "legend": [
+        "Lettre par lettre : les liaisons se rompent",
+        "Le mot entier derrière un masque : il reste d’un seul tenant"
+      ]
+    },
+    {
+      "h": "Le mot ne tient qu’à trois liaisons"
+    },
+    {
+      "p": "Dans « کوردستان », trois paires seulement sont liées : le kaf et le waw, le sin et le ta, le ta et l’alif. Le sorani compte neuf lettres qui ne se lient jamais à la suivante : `ا د ر ڕ ز ژ و ۆ ە`. L’arabe en a six : `ا د ذ ر ز و`. Unicode, le standard sur lequel repose le texte numérique, [consigne la façon dont chaque lettre se lie](https://www.unicode.org/Public/UCD/latest/ucd/ArabicShaping.txt). Dans un logiciel de graphisme, il suffit d’augmenter l’interlettrage pour ouvrir ces trois liaisons, même quand rien ne bouge."
+    },
+    {
+      "q": "Une rupture après l’une des neuf lettres, c’est de l’écriture. Partout ailleurs, c’est de la casse."
+    },
+    {
+      "h": "After Effects ouvre les liaisons, le navigateur les oublie"
+    },
+    {
+      "p": "After Effects lie nos lettres grâce à son [moteur de texte unifié](https://blog.adobe.com/en/publish/2021/12/14/put-more-character-into-your-video-content-new-tools-for-titles-graphics-animation), intégré depuis décembre 2021. Dans le panneau « Paragraphe », un bouton oriente la ligne de droite à gauche. Le mouvement, c’est une autre affaire. Le « Sélecteur de plage » travaille par caractères, par mots ou par lignes et, [depuis 2022, il compte une ligne kurde en partant de la droite](https://community.adobe.com/questions-534/feature-focus-text-animator-support-for-bidirectional-text-314106). Réglé sur les caractères, il continue de disjoindre les lettres, si bonne que soit la police. Dans tout effet prêt à l’emploi, vérifiez d’abord le réglage « Basé sur »."
+    },
+    {
+      "p": "Un navigateur lie les lettres de lui-même tant que le mot reste d’un seul tenant. Si un script range chaque lettre dans sa propre boîte, chaque boîte est mise en forme à part et la lettre reprend sa forme isolée. Nous avons mesuré les dégâts avec SF Arabic, la police d’Apple : ainsi morcelé, « کوردستان » s’élargit de 36 % ; découpé en ses cinq groupes, de moins de 1 %."
+    },
+    {
+      "note": "La bibliothèque d’animation GSAP propose [une fonction utilitaire pour l’arabe](https://gsap.com/docs/v3/HelperFunctions/helpers/splitArabicText/) qui rétablit les formes. Quand nous avons lu son code, en décembre 2026, sa liste des lettres qui ne se lient pas oubliait `ڕ ژ ۆ ە` : dans « ڕەنگ » (couleur), le `ە` et le `ن` recevraient tous deux une liaison qui ne mène nulle part. Ajoutez ces quatre lettres avant d’employer la fonction pour le sorani."
+    },
+    {
+      "h": "Entre la lettre et le mot, il y a le groupe"
+    },
+    {
+      "p": "Le groupe est la plus petite unité que l’écriture kurde permette de déplacer. En décembre 2026, nous avons compté environ 16 000 mots dans l’introduction de 320 pages de Wikipédia en sorani prises au hasard, en laissant de côté les mots d’une seule lettre comme « و » (et). En moyenne, un mot a 5,8 lettres, mais 3,3 groupes seulement, et près d’un mot sur cinq tient en un seul groupe. Un mot moyen offre donc trois étapes à l’animation."
+    },
+    {
+      "p": "Les groupes de « کوردستان » finissent aux lettres 2, 3, 4, 7 et 8. Dans After Effects, choisissez « Caractères sans espace » pour « Basé sur » et « Index » pour « Unités », mettez « Opacité » à 0, puis faites passer « Début » par ces nombres avec la commande « Maintien des images clés » : le mot arrive groupe par groupe. Dans un navigateur, donnez à chaque groupe sa propre boîte. Les groupes peuvent monter ou apparaître en fondu, mais ne les décalez pas sur le côté : un vide au milieu d’un mot se lit comme une espace."
+    },
+    {
+      "h": "Six mouvements qui ne cassent pas le mot"
+    },
+    {
+      "ul": [
+        "Ligne par ligne : la ligne entière monte de derrière un masque. C’est le choix le plus calme pour une longue phrase.",
+        "Mot par mot, en commençant par la droite : chaque mot est complet dès sa première image.",
+        "Un masque qui s’ouvre de droite à gauche : le mot reste immobile et se découvre dans le sens de la lecture.",
+        "Un trait qui écrit : dessinez un tracé au milieu des lettres, dans l’ordre où passe le stylo, et laissez-le découvrir le mot, les points en dernier.",
+        "Une liaison étirée : la kashida, `U+0640`, ne peut s’allonger que là où deux lettres se lient. « کوردستان » lui offre donc trois places. N’en utilisez qu’une.",
+        "La graisse : une police variable passe du maigre au gras sans ouvrir une seule liaison. Le mot s’élargit aussi : en SF Arabic, « کوردستان » est, d’après nos mesures, 18 % plus large en graisse 900 qu’en graisse 400. Laissez-lui cette place."
+      ]
+    },
+    {
+      "h": "Un nombre s’ouvre par le mauvais bout"
+    },
+    {
+      "p": "Même dans une ligne kurde, un nombre se lit de gauche à droite. Un masque qui s’ouvre par la droite découvre donc l’année 2027, écrite « ٢٠٢٧ », en commençant par le dernier chiffre : d’abord « ٧ », puis « ٢٧ ». Pendant quelques images, le spectateur lit ce que vous n’avez pas écrit. Faites entrer le nombre d’un bloc, ou donnez-lui son propre masque, qui s’ouvre par la gauche. Quant à savoir quels chiffres employer, c’est [une décision à part](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "Douze à vingt images pour entrer, puis ne bougez plus"
+    },
+    {
+      "p": "Voici des valeurs de départ pour 25 images par seconde ; à [une autre cadence](/blog/frames-per-second), le nombre d’images change, la durée reste la même. Un titre court entre en 12 images, soit environ une demi-seconde, un titre long en 20 au plus. Les mots se suivent à un intervalle de 2 à 4 images. Ensuite, le texte ne bouge plus. Comptez les mots, divisez par trois, ajoutez une seconde et ne descendez jamais sous deux secondes."
+    },
+    {
+      "table": {
+        "head": [
+          "Mots",
+          "À l’arrêt",
+          "Images à 25 i/s"
+        ],
+        "rows": [
+          [
+            "3",
+            "2 secondes",
+            "50"
+          ],
+          [
+            "6",
+            "3 secondes",
+            "75"
+          ],
+          [
+            "9",
+            "4 secondes",
+            "100"
+          ],
+          [
+            "12",
+            "5 secondes",
+            "125"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Pour les sous-titres arabes destinés aux adultes, Netflix autorise jusqu’à [20 caractères par seconde](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947). Compté comme dans un sous-titre, espaces, ponctuation et mots d’une lettre compris, un mot sorani prend en moyenne 6,7 caractères dans ces mêmes pages de Wikipédia : trois mots par seconde, c’est donc tout juste la limite. La seconde de plus laisse à l’œil le temps de trouver d’abord le titre."
+    },
+    {
+      "h": "Coupez la ligne après « و » et restez loin des bords"
+    },
+    {
+      "p": "Une ligne ne commence jamais par « و ». Dites « نان و چا » (du pain et du thé) à voix haute, et vous entendrez pourquoi : le « و » s’appuie sur le mot qui le précède. Laissez-le là, même si la ligne s’allonge un peu. Surveillez ensuite les bords. Pour les publicités dans les reels, le guide de Meta demande de laisser sans texte [14 % en haut, 35 % en bas et 6 % de chaque côté](https://www.facebook.com/business/ads-guide/update/video/instagram-reels). Dans une image de `1080 × 1920`, il reste environ `950 × 979` pixels, presque un carré. Essayez-y votre ligne la plus longue avant d’animer."
+    },
+    {
+      "h": "Trois défauts à chercher, image par image"
+    },
+    {
+      "p": "Avant d’exporter, parcourez chaque entrée image par image, puis chaque sortie, qui n’est souvent que le même effet joué à l’envers. Arrêtez-vous dès que vous voyez l’un de ces défauts."
+    },
+    {
+      "ol": [
+        "Une lettre sous sa forme isolée, ou coupée net d’un côté : l’effet travaille encore lettre par lettre.",
+        "Une tache sombre sur une liaison : deux lettres à demi transparentes s’y superposent. Appliquez plutôt le fondu au mot entier.",
+        "Une ligne qui commence par « و », ou un nombre qui en montre un autre pendant qu’il entre."
+      ]
+    },
+    {
+      "p": "Commencez par votre propre nom. Écrivez-le à la main, en lettres kurdes, tracez un trait après chacune des neuf lettres qui ne se lient pas et comptez les groupes. C’est le nombre d’étapes auquel son animation a droit."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Pourquoi les lettres arabes et kurdes se séparent-elles quand je les anime dans After Effects ?",
+      "a": "Le plus souvent parce que l’animation est basée sur les caractères. Dans le « Sélecteur de plage », choisissez les mots ou les lignes, et orientez le paragraphe de droite à gauche. Pour des étapes plus fines, réglez « Unités » sur « Index » et avancez par groupes de lettres liées."
+    },
+    {
+      "q": "Peut-on augmenter l’interlettrage d’un texte kurde ?",
+      "a": "Non. La [spécification CSS](https://www.w3.org/TR/css-text-3/) interdit tout espacement qui rompt les liaisons d’une écriture comme la nôtre, et Chrome [l’ignore dans ce cas](https://developer.chrome.com/release-notes/137) depuis la version 137, sortie en mai 2025. Pour élargir un mot, étirez une liaison avec une kashida ou choisissez une police plus large."
+    },
+    {
+      "q": "Combien de temps un titre kurde doit-il rester à l’écran ?",
+      "a": "Divisez le nombre de mots par trois, ajoutez une seconde et ne descendez jamais sous deux secondes : un titre de 6 mots reste 3 secondes, soit 75 images à 25 images par seconde."
+    }
+  ]
+}

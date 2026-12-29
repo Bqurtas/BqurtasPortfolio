@@ -1,0 +1,62 @@
+{
+  "title": "AI kurdiya bi tîpên erebî şaş dinivîse: em çi bikin?",
+  "subtitle": "Modelên wêneyan tîpan xêz dikin, lê wan nas nakin: di çar gavan de wêne ji makîneyê bistîne û nivîsê bi fonteke kurdî ya rastîn bi xwe lê zêde bike.",
+  "short": [
+    "Modela wêneyan tîpan wek şiklan xêz dike. Ti fontê venake, rastnivîsê kontrol nake û kurdiya bi tîpên erebî wê pir kêm dîtiye; lewma girêdan û nîşanên tîpan xera dibin.",
+    "Wêneyekî bê nivîs bixwaze, tê de cihekî aram diyar bike û peyvên kurdî bi xwe lê binivîse: bi fonteke rastîn û wek nivîsa ku tê guhertin.",
+    "Bila kesekî ku soranî dixwîne nivîsa dosyeya derxistî (export) rast bike. Mirovên rastîn nexe nav wêneyên ku AI çêdike, û binivîse ku wêne bi AIyê hatiye çêkirin."
+  ],
+  "body": [
+    { "p": "Di Common Crawlê de, ku arşîveke vekirî ya înternetê ye, ji her 15.000 rûpelan bi texmînî yek bi kurdiya bi tîpên erebî hatiye nivîsandin. Li gorî hejmartina Kanûna 2026an para wê ji sedî 0,0067 e, ya erebiyê ji sedî 0,69 û ya îngilîziyê ji sedî 44. Kurdiya bi tîpên latînî di vê hejmarê de tune, ji ber ku bernameya ku zimanan ji hev derdixe wê [nas nake](https://github.com/CLD2Owners/cld2/blob/master/internal/cld2_unittest_full.cc). Modelên wêneyan ji wêne û binwêneyan (ango ji nivîsên bin wêneyan) fêr dibin ku ji heman înternetê hatine berhevkirin. Lewma makîneya ku hinareke bêkêmasî xêz dike, dikare wan çar peyvên kurdî yên ku te li kêleka wê dixwestin xera bike." },
+    { "h": "Makîne ti carî fontekê venake" },
+    { "p": "Bernameya rûpelsaziyê her tîpê ji dosyeya fontê distîne û li gorî rêgezên sabît bi tîpên li kêleka wê ve girê dide. Di destê modela wêneyan de dosyeya fontê tune. Wê gelek û gelek wêneyên nivîsan dîtine, û ew tiştekî xêz dike ku dişibe nivîsê. Di 2022yan de lêkolînerên Googleê kêmasiyeke kûrtir diyar kir: beşa ku prompta te (ango daxwaza ku tu dinivîsî) dixwîne, peyvan parçe parçe werdigire û kes jê re nabêje ka ew ji kîjan tîpan pêk tên. Wan ji modelên wisa re got «tîpkor» (character-blind). Tîpên xêzkirî winda dibûn, dubare dibûn, tevlî hev dibûn an jî xwar dibûn." },
+    { "h": "Kes nizane wê çiqas soranî dîtiye" },
+    { "p": "Modelên nû îngilîzî baş dinivîsin. Lê derdekî duyem ê kurdiyê heye, û ew di daneyan de ye. `LAION-5B` berhevokeke vekirî ya 5,85 milyar wêneyan e, her yek bi binwêneyê xwe. Ew ji Common Crawlê hatiye berhevkirin, û [Stable Diffusiona yekem](https://huggingface.co/CompVis/stable-diffusion-v1-4) bi piranî ji beşa wê ya îngilîzî fêr bûye. Çêkerên berhevokê binwêne bi bernameyeke bi navê `CLD3` li gorî zimanan ji hev veqetandin; ew bername kurdî tenê bi tîpên latînî nas dike. Ango her binwêneyê soranî yan di bin navê zimanekî din de hatiye tomarkirin, yan jî bê ziman maye, û kes nikare bibêje ka ew çend in." },
+    { "p": "Erebî bi heman alfabeyê tê nivîsandin, hejmara rûpelên wê sed qatê yên kurdî ye, û dîsa jî xera dibe. Di ceribandineke berawirdî ya Gulana 2026an de ji 12 pergalan hat xwestin ku nivîsa di wêneyan de bi 12 zimanan biguherînin. Kalîteya îbranî û erebî herî zêde ket, ya holendî û spanî herî kêm. Belgeyên Googleê, wek ku me di Kanûna 2026an de xwendin, navê 15 zimanan didin ku modelên wê yên wêneyan ên herî nû bi wan herî baş dixebitin. Erebî di wê lîsteyê de heye. Kurdî tune." },
+    { "h": "Nîşanek winda bibe, şêr dibe şîr" },
+    { "ul": [
+      "**Girêdanên ku tune ne.** Tîpên ە û و [ti carî bi tîpa piştî xwe ve nayên girêdan](https://r12a.github.io/scripts/arab/ckb). Di peyveke xêzkirî de dibe ku bên girêdan, an jî ک di nîvê peyvê de qut bimîne.",
+      "**Nîşanên windabûyî.** Gava «شێر» (şêr) nîşana xwe winda dike, wek «شیر» (şîr) tê xwendin. Bi heman awayî «بڕین» (qutkirin) dibe «برین» (birîna laş).",
+      "**Tîpên xeyalî.** Makîne xal û çengelan datîne ser şiklên ku di ti alfabeyê de tune ne.",
+      "**Her carê peyveke nû.** Yek prompt, çar wêne, çar awayên nivîsandinê."
+    ] },
+    { "p": "Em bibêjin ku rojekê modelek her tiştî rast binivîse. Peyv dîsa jî pîksel in. Tu nikarî dîroka li ser wêne rast bikî, sernav ji bo bîlbordekê mezin bikî an fonta taybet a mişterî bi kar bînî. Di çapa ofset de tîpên xêzkirî dibin xalên her çar hibiran û keviyên wan şêlî dibin, lê tîpên rastîn ên reş bi yek hibira tijî tên çapkirin. Makîne çiqas baş bibin jî, parvekirina kar wek xwe dimîne." },
+    { "h": "Çar gav ji promptê heta posterê" },
+    { "fig": "steps", "caption": "Karê makîneyê li wir diqede ku peyva yekem dest pê dike.", "legend": [
+      "Wêneyekî bê nivîs bixwaze",
+      "Cihekî aram bihêle",
+      "Peyvan bi fonteke rastîn rêz bike",
+      "Bila mirovek nivîsê rast bike"
+    ] },
+    { "ol": [
+      "Wêneyekî bê nivîs bixwaze. Cih, ronahiyê û tiştên tê de binivîse. Peyvên wek poster, belavok û banner nenivîse: di wan wêneyan de ku model ji wan fêr bûye, li ser tiştên wisa nivîs heye.",
+      "Ji bo sernav cihekî aram bihêle. Ji bo soranî sêyeka bilindahiya wêne veqetîne, ji ber ku rêzên wê ji yên latînî bêtir cih dixwazin. Ev rêgeza me ya pratîk e.",
+      "Peyvan di bernameya rûpelsaziyê de bi fonteke rastîn rêz bike û wek nivîsa ku tê guhertin bihêle. [Pêşî fontê biceribîne](/blog/kurdish-font-test): gelek font erebî dizanin, lê ڵ an ێ di wan de tune.",
+      "Bila mirovek nivîsê rast bike. Kesekî ku soranî dixwîne dosyeya derxistî û nivîsa pejirandî tîp bi tîp dide ber hev, dîrok û hejmarên telefonê jî di nav de."
+    ] },
+    { "p": "Gava duyem ji hemûyan bêtir baldariyê dixwaze. Heke tu bibêjî «ji bo sernav cih bihêle», makîne bi xwe biryarê dide ka çi bikeve wî cihî. Navê rûyekî binivîse ku ji xwe aram e, wek mij, dîwarekî sewaxkirî, ava bêpêl an qumaşekî di siyê de, û jê re cihekî û yek tonê diyar bike. Binivîse `plain evening sky, upper third` (esmanê sade yê êvarê, sêyeka jorîn), û tu dê tiştekî bistînî ku dikare tîpan hilgire. Gotara [Prompt çawa tê nivîsandin?](/blog/a-prompt-is-a-brief) tevahiya rêbazê nîşan dide." },
+    { "q": "Esman bixwaze, dîwar bixwaze, ava bêpêl bixwaze. Makîne nikare valahiyê xêz bike." },
+    { "h": "Tîrêjên rojê bihejmêre" },
+    { "p": "Tiştê ku di wêneyên perwerdeyê de kêm be, ji cihekî din tê dagirtin. [Lêkolîneke li ser deh welatan](https://arxiv.org/abs/2502.08914) nîşan da ku model avahî, cil û xwarinên cihên ku wan kêm dîtine gelek caran şaş çêdikin. Her hûrgiliya kurdî bi wêneyekî rastîn re bide ber hev. Roja li ser alaya Kurdistanê bi 21 tîrêjan e: wan bihejmêre. Sûrên Keleha Hewlêrê êdî nemane; keviya wê [xelekeke ji rûyên bilind ên xaniyan e](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). Di cilên mêran de li şûtikê binêre, û binêre ka şalwar çawa dadikeve. Tiştê ku tu nikarî piştrast bikî, ji wêne derxe." },
+    { "h": "Çi bidî makîneyê, çi li cem xwe bihêlî" },
+    { "table": { "head": ["Kar", "Makîne", "Para te"], "rows": [
+      ["Ronahî, hewa, tekstur", "xurt e", "yekê hilbijêre, promptê tomar bike"],
+      ["Di saetekê de deh fikir", "xurt e", "nehan bavêje"],
+      ["Paşxaneyeke aram", "baş e", "binêre ka bi rastî aram e"],
+      ["Heman tişt di pênc wêneyan de", "her carê diguherîne", "wêneyekî nimûne pê ve bike"],
+      ["Peyvên kurdî, hejmar, logo", "ne pêbawer e", "di rûpelsaziyê de rêz bike"],
+      ["Cil, avahî, ala", "hûrgiliyan ji ber xwe ve çêdike", "bi wêneyekî rastîn re bide ber hev"],
+      ["Kes an bûyereke rastîn", "ti carî", "gazî wênekêşekî bike"]
+    ] } },
+    { "h": "Binivîse ka wêne çawa hatiye çêkirin" },
+    { "p": "Heke wêneyê ku AIyê çêkiriye bişibe yê kamerayê, xelk dê bawer bike ku ew bi kamerayê hatiye kişandin. Lewma bi AIyê wêneyên mirovên rastîn çêneke, ne jî yên bûyerên ku neqewimîne; [kontrolkirina wêneyekî](/blog/is-this-photo-real) jixwe têra xwe zehmet e. Li bin wêneyê ku AIyê çêkiriye rêzeke kurt binivîse, wek «Ev wêne bi AIyê hatiye çêkirin» (bi soranî: «وێنەکە بە زیرەکیی دەستکرد دروست کراوە»). Heman tiştî ji mişterî re jî bibêje, berî ku ew reşnivîsa pêşîn bibîne." },
+    { "note": "Li Amerîkayê mafê telîfê yê wêneyekî ku tenê makîneyê çêkiriye tune, û prompt bi tena serê xwe vê yekê naguherînin: rapora Ofîsa Telîfê ya 29ê Çileya 2025an wisa dibêje. Di 2yê Adara 2026an de Dadgeha Bilind [qebûl nekir ku li doza Thaler v. Perlmutter binêre](https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html), ew doza ku ev rêgez pê hatibû ceribandin. Li Çînê di Mijdara 2023yan de dadgehekê wêneyekî ku AIyê çêkiribû parast. Berî ku tu kampanyayekê bispêrî wêneyekî wisa, bi parêzerekî re bişêwire." },
+    { "h": "Çar peyvan bide makîneya xwe" },
+    { "p": "Berî ku tu dest bi postera xwe ya nû bikî, çar caran ji makîneya xwe tabelayeke dikanê bixwaze ku li ser wê «ڕۆژی گوڵ لە هەولێر» (Roja Gulê li Hewlêrê) nivîsandî be. Di vê rêzê de her çar tîpên bi nîşan hene: ڕ ۆ ڵ ێ. Heman rêzê bi fonteke rastîn binivîse, her çar tabelayan deyne kêleka wê û wan tîp bi tîp bide ber hev. Di pênc deqîqeyan de tu dê bizanibî ka çi ji makîneyê bixwazî û çi di destê xwe de bihêlî." }
+  ],
+  "faq": [
+    { "q": "Hişê çêkirî (AI) dikare di wêneyan de bi kurdî binivîse?", "a": "Carinan peyveke kurt rast derdikeve, lê mirov nikare xwe bispêre wê. Di Kanûna 2026an de kurdî ne di nav wan zimanan de ye ku Google ji bo modelên xwe yên wêneyan bi nav dike. Kurdiya ku makîne dinivîse wek skêçekê bibîne û ji nû ve bi fontekê rêz bike." },
+    { "q": "Wêneyê ku AIyê çêkiriye têra çapkirina posterekê dike?", "a": "Pîkselên wî bihejmêre. Postera `A3` bi 300 pîkselan di înçekê de `3508 × 4961` pîkselan dixwaze. Ji bo postereke ku ji dûrahiya metreyekê tê xwendin, li her aliyî nîvê van pîkselan jî dikare bes be: `1754 × 2480`." },
+    { "q": "Dikarim wêneyê ku AIyê çêkiriye di karê mişterî de bi kar bînim?", "a": "Erê, heke mercên xizmetê destûra bikaranîna bazirganî bidin û mişterî pê zanibe. Li hin welatan wêneyê ku tenê ji makîneyê derketiye bêxwedî ye, lewma hevrikek jî dikare wî bi kar bîne. Bila reseniya kar di tîp, rûpelsazî û retûşa te de be, û dosyeya bi qatan biparêze." }
+  ]
+}

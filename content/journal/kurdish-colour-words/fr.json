@@ -1,0 +1,216 @@
+{
+  "title": "Les couleurs en kurde : de quel henné parlez-vous ?",
+  "subtitle": "Seize noms de couleurs en sorani, une valeur HEX de départ pour chacun, les désaccords entre dictionnaires et cinq étapes pour convenir d’un seul code.",
+  "short": [
+    "Le mot « خەنەیی » désigne la couleur du henné, et le henné va de l’orange roux au brun-rouge foncé. Nous partons de `#A0452E`, un henné qui a eu le temps de foncer.",
+    "En kurde, la plupart des couleurs portent le nom d’une chose. Demandez laquelle, et dans quel état : olive verte ou noire, café vert ou torréfié.",
+    "Regardez la chose avec le client, à la lumière du jour, choisissez un échantillon imprimé, inscrivez son code dans le brief et gardez l’échantillon."
+  ],
+  "body": [
+    {
+      "p": "Un client veut son nouveau logo en « خەنەیی », couleur henné. Le henné se pose sur la main sous la forme d’une [pâte gris verdâtre](https://www.webmd.com/skin-problems-and-treatments/what-is-henna). La trace qu’il laisse est d’abord orange, puis elle fonce pendant deux à quatre jours. Quand la FDA, l’autorité sanitaire américaine, décrit le résultat, il lui faut trois noms : brun, brun orangé ou brun-rouge. Le brief, lui, n’a qu’un mot pour les trois."
+    },
+    {
+      "h": "Un mot en sorani, six couleurs en anglais"
+    },
+    {
+      "p": "VejinLex interroge dix-neuf dictionnaires kurdes à la fois. Cherchez « خەنەیی » dans les définitions : le mot y sert à traduire « henna », « russet », « ginger », « sandy », « fawn » et « strawberry blonde », soit le henné, le brun roux, le roux, le sable, le fauve et le blond vénitien. Côte à côte, ces six couleurs vont du brun foncé au sable pâle. Aucune de ces traductions n’est fausse. Le mot fait ce que font beaucoup de noms de couleurs en kurde : il désigne une chose que tout le monde connaît et vous laisse deviner le reste."
+    },
+    {
+      "h": "Après le bleu, les couleurs sont des choses"
+    },
+    {
+      "p": "Dans leur livre de 1969 sur les noms de couleurs, Brent Berlin et Paul Kay soutiennent que les langues les acquièrent à peu près dans le même ordre : blanc et noir, rouge, vert et jaune, bleu, brun, et pour finir violet, rose, orange et gris."
+    },
+    {
+      "p": "Mettez le sorani en regard de cette liste ; la comparaison est de nous, pas d’eux. « سپی » (blanc), « ڕەش » (noir), « سوور » (rouge), « سەوز » (vert), « زەرد » (jaune) et « شین » (bleu) ne nomment aucun objet. À partir du brun, les mots sortent de la cuisine, de l’âtre et du jardin : « قاوەیی » vient du café, « خۆڵەمێشی » de la cendre, « نارنجی » de l’orange amère, « ئەرخەوانی » de l’arbre de Judée. Même « مۆر », le violet, emprunté au turc ottoman, [a peut-être d’abord désigné une baie](https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B1#Ottoman_Turkish)."
+    },
+    {
+      "p": "Les deux auteurs se méfiaient de ces mots-là. Dans le document de travail qui a précédé le livre, un nom de couleur qui est aussi celui d’un objet est dit suspect ; ils citent en exemple l’or, l’argent et la cendre. À ce compte, la plupart des mots de cet article sont suspects, « خۆڵەمێشی » en tête. Un graphiste peut s’en réjouir. Personne ne peut poser un mot sur la table, mais n’importe qui peut apporter une poignée de cendre."
+    },
+    {
+      "h": "Le dictionnaire ne tranchera pas"
+    },
+    {
+      "table": {
+        "head": [
+          "Mot",
+          "Deux dictionnaires disent",
+          "Demandez donc"
+        ],
+        "rows": [
+          [
+            "زەیتوونی",
+            "vert jaunâtre / noir profond",
+            "Olive verte ou noire ?"
+          ],
+          [
+            "بۆر",
+            "gris cendré / brun",
+            "Cendre ou terre ?"
+          ],
+          [
+            "ئاڵ",
+            "rouge clair / écarlate",
+            "Coquelicot ou grenade ?"
+          ],
+          [
+            "نارنجی",
+            "orange / jaune foncé",
+            "L’écorce ou le jus ?"
+          ],
+          [
+            "مۆر",
+            "violet / bleu foncé",
+            "Plus rouge ou plus bleu ?"
+          ],
+          [
+            "شین",
+            "bleu ciel / vert pré",
+            "Ciel ou prairie ?"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Les deux olives viennent de Kurdistanica et du Ferhenga Destî, un dictionnaire kurmandji ; le reste vient de Xaḷ, de Hejar, de Merdox, de Şêxanî, ainsi que de Wahby et Edmonds. Tous se consultent sur VejinLex. L’une de leurs entrées montre aussi comment s’en sortir. Xaḷ ne définit pas « قاوەیی » comme la couleur du café. Il écrit : la couleur du café **torréfié**. Les grains crus sont verts ; il a donc nommé la chose, puis son état. C’est cette seconde moitié qui manque au brief de notre exemple."
+    },
+    {
+      "h": "Le bleu qui pousse"
+    },
+    {
+      "p": "Le mot « شین » veut dire bleu. Pourtant, Wahby et Edmonds le traduisent par bleu, et aussi par le vert de la nature. Chez eux, « شین بوونەوە » signifie bleuir, se couvrir de bleus et commencer à germer, et « شینایی » désigne un coin de verdure. Un mot qui couvre exactement ces deux couleurs, les linguistes l’appellent « grue », formé sur « green » et « blue » ; le World Atlas of Language Structures en trouve un dans 68 langues sur 120. Le sorani a « سەوز » pour le vert et n’en fait donc pas partie, mais le sens ancien a tenu bon partout où quelque chose pousse."
+    },
+    {
+      "p": "Ce double sens est un héritage. L’ancêtre iranien du mot, tel que les linguistes le reconstruisent, voulait dire vert ou bleu, et dans [l’inscription de Darius à Suse](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/), une forme du même mot désigne une pierre, la turquoise. Si votre client est une banque, « شین » est le bleu du ciel. S’il vend des semences, posez la question."
+    },
+    {
+      "h": "Seize mots, seize valeurs de départ"
+    },
+    {
+      "p": "Ces valeurs sont nos propres points de départ, pas une norme. Nous avons choisi des couleurs qui survivent à l’impression : une fois converties avec le profil `Coated FOGRA39`, aucune des seize ne bouge de plus de `ΔE 3`, d’après nos calculs. ΔE est la distance entre deux couleurs, et celle-là est courte. Les couleurs les plus vives de l’écran n’ont pas cette chance ; [l’article sur le vert fluo](/blog/neon-green-on-paper) explique pourquoi."
+    },
+    {
+      "chips": [
+        {
+          "w": "خەنەیی",
+          "t": "henné",
+          "hex": "#A0452E"
+        },
+        {
+          "w": "نارنجی",
+          "t": "orange amère",
+          "hex": "#EA6A16"
+        },
+        {
+          "w": "پرتەقاڵی",
+          "t": "orange",
+          "hex": "#F7931E"
+        },
+        {
+          "w": "لیمۆیی",
+          "t": "citron",
+          "hex": "#F5E14B"
+        },
+        {
+          "w": "گەنمی",
+          "t": "blé",
+          "hex": "#D8B167"
+        },
+        {
+          "w": "شیری",
+          "t": "lait",
+          "hex": "#F8F3E6"
+        },
+        {
+          "w": "قاوەیی",
+          "t": "café : brun",
+          "hex": "#6B4226"
+        },
+        {
+          "w": "خۆڵەمێشی",
+          "t": "cendre : gris",
+          "hex": "#8F8C87"
+        },
+        {
+          "w": "زەیتوونی",
+          "t": "olive verte",
+          "hex": "#6F7030"
+        },
+        {
+          "w": "پیرۆزەیی",
+          "t": "turquoise",
+          "hex": "#2BA8A2"
+        },
+        {
+          "w": "ئاسمانی",
+          "t": "ciel : bleu clair",
+          "hex": "#74B3E3"
+        },
+        {
+          "w": "شین",
+          "t": "bleu",
+          "hex": "#1E5AA8"
+        },
+        {
+          "w": "مۆر",
+          "t": "violet",
+          "hex": "#6B3F8E"
+        },
+        {
+          "w": "ئەرخەوانی",
+          "t": "arbre de Judée : violet pourpré",
+          "hex": "#A83C86"
+        },
+        {
+          "w": "پەمەیی",
+          "t": "coton : rose",
+          "hex": "#F3A6B8"
+        },
+        {
+          "w": "ئاڵ",
+          "t": "rouge vif",
+          "hex": "#E2323A"
+        }
+      ]
+    },
+    {
+      "note": "Le piège, c’est le coton. Le mot « پەمەیی » vient du nom du coton et veut dire rose. Certes, les [fleurs du cotonnier](https://labs.plb.ucdavis.edu/rost/cotton/Reproduction/fanat.html) s’ouvrent blanc crème et ont viré au rose foncé à la fin du premier jour, mais nous n’avons trouvé aucune preuve que le nom vienne de là. Prenez une boule de coton pour modèle, et vous imprimerez du blanc."
+    },
+    {
+      "h": "Du mot au code en cinq étapes"
+    },
+    {
+      "ol": [
+        "Faites préciser la chose et son état. Le henné dont la pâte vient d’être retirée, ou celui du troisième jour ?",
+        "Posez la chose elle-même, ou une bonne photo, sur une table à la lumière du jour, près d’une fenêtre et à l’abri du soleil direct. Une ampoule à lumière chaude tire toutes les couleurs vers le jaune.",
+        "Ouvrez à côté un nuancier imprimé et laissez le client poser le doigt sur un échantillon.",
+        "Notez le code et l’univers auquel il appartient : HEX pour l’écran, CMJN avec le papier sur lequel il a été testé, ou un numéro Pantone avec sa lettre, C pour le papier couché et U pour le non couché.",
+        "Coupez en deux l’échantillon ou l’essai imprimé, datez les deux moitiés et gardez-en une chacun."
+      ]
+    },
+    {
+      "p": "D’autres travaillent ainsi depuis longtemps. Les botanistes qualifient de violet pourpré les fleurs de l’arbre de Judée ‘Bodnant’ et, comme cela ne suffit pas, précisent : [`74B` dans le nuancier de la Royal Horticultural Society](https://www.treesandshrubsonline.org/articles/cercis/cercis-siliquastrum/). L’Institut kurde de Paris indique `Pantone 032` pour le rouge du drapeau du Kurdistan, `354` pour le vert et `116` pour le jaune."
+    },
+    {
+      "h": "Envoyez une seule question, dès aujourd’hui"
+    },
+    {
+      "p": "Reprenez le dernier brief où une couleur n’est qu’un mot. Trouvez la chose qui se cache derrière, envoyez au client deux photos de cette chose dans deux états et demandez-lui de choisir. Puis écrivez un code à côté du mot, et travaillez à partir du code. Si un texte doit se poser sur cette couleur, il reste un nombre à vérifier : [son contraste](/blog/contrast-is-a-number)."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quel est le code HEX de la couleur henné ?",
+      "a": "Il n’y en a pas d’officiel. Nous partons de `#A0452E`, un brun-rouge. Pour un henné tout frais, encore orange, essayez `#C8641E`, et pour un henné très foncé `#6E2C1E`. Ces trois valeurs sont nos propositions, à vérifier sur du vrai henné."
+    },
+    {
+      "q": "Le mot « شین » veut-il dire bleu ou vert en kurde ?",
+      "a": "Dans le sorani d’aujourd’hui, il veut dire bleu. Le sens ancien, le vert des plantes, survit dans « شینایی » (verdure) et dans le verbe qui veut dire germer. Posez donc la question dès qu’il s’agit de terre, d’agriculture ou de jardins."
+    },
+    {
+      "q": "Comment dit-on les couleurs en kurde sorani ?",
+      "a": "En kurde sorani, blanc se dit « سپی », noir « ڕەش », rouge « سوور », vert « سەوز », jaune « زەرد », bleu « شین », brun « قاوەیی », gris « خۆڵەمێشی », violet « مۆر », rose « پەمەیی » et orange « نارنجی » ou « پرتەقاڵی ». À partir du brun, la plupart de ces couleurs doivent leur nom à une chose : le café, la cendre, le coton, l’orange amère."
+    }
+  ]
+}

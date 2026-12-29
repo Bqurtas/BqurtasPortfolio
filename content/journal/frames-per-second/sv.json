@@ -1,0 +1,139 @@
+{
+  "title": "Välj 24, 25, 30 eller 60 fps efter lampa och skärm",
+  "subtitle": "Varifrån de fyra bildfrekvenserna kommer, vilken slutartid som stoppar lampornas flimmer vid 50 hertz och vad du väljer för mobil, tv och film.",
+  "short": [
+    "Filma och klipp i 30 för mobilen: skärmen ritar om bilden 60, 90 eller 120 gånger per sekund, och 30 går jämnt upp i alla tre. Välj 25 för tv där elnätet har 50 hertz och 24 för biokänsla.",
+    "Ställ slutartiden efter lamporna. Med 50 hertz i elnätet, som i Irak, kan de pulsera 100 gånger per sekund: `1/50 s` och `1/100 s` är säkra, `1/60 s` kan ge mörka band över bilden.",
+    "Håll samma bildfrekvens från kamera till export. Material i 30 på en tidslinje i 25 förlorar var sjätte bildruta, och varje jämn rörelse hackar."
+  ],
+  "body": [
+    {
+      "p": "Den 2 november 1936 invigde BBC sin televisionstjänst i Alexandra Palace i London. Lamporna i den ena studion gick på vanlig nätström, som får ljuset att pulsera, men bilden flimrade ändå inte. Det berodde främst på rytmen, [skrev BBC:s ingenjörer](https://www3.eng.cam.ac.uk/~hemh1/logiebaird/The%20London%20Television%20Service.pdf): kameran avsökte scenen 50 gånger per sekund, i takt med elnätets 50 perioder. Två avsökningar gav en hel bild, alltså 25 per sekund. Det konkurrerande systemet i den andra studion avsökte scenen 25 gånger per sekund, och dess lampor krävde likström (DC)."
+    },
+    {
+      "p": "I den första studion gick lampan, kameran och skärmen i samma takt. I dag har de glidit isär. Lamporna omkring oss följer fortfarande elnätet, som i Irak har [50 hertz](https://www.worldstandards.eu/electricity/plug-voltage-by-country/iraq/), men en mobil ritar om sin bild 60, 90 eller 120 gånger per sekund, var den än är köpt. Den gamla frågan har alltså två svar, och här är regeln för arbete i ett land med 50 hertz."
+    },
+    {
+      "q": "Låt slutaren följa lampan och bildfrekvensen följa skärmen."
+    },
+    {
+      "fig": "frames",
+      "caption": "En sekund av samma rörelse, i fyra olika bildfrekvenser.",
+      "legend": [
+        "24 bildrutor",
+        "25 bildrutor",
+        "30 bildrutor",
+        "60 bildrutor"
+      ]
+    },
+    {
+      "h": "25 och 30 är samma idé på två elnät"
+    },
+    {
+      "p": "Ljudfilmen kom först. Ett ljudspår kräver en jämn hastighet, så i slutet av 1920-talet frågade Stanley Watkins på Western Electric hur fort biograferna körde filmen och [valde 90 fot film i minuten](https://www.sportsvideo.org/2002/02/04/where-did-we-come-from/) som ett behändigt tal. En fot 35 mm-film rymmer 16 bilder, vilket ger 24 per sekund. En tv-apparat måste anslutas till vägguttaget, så den hämtade sin takt därifrån: hälften av 50 i Storbritannien, hälften av 60 i USA. Det blir 25 och 30."
+    },
+    {
+      "p": "Färgen rubbade det andra talet. I juni 1953 sänktes det till 29,97, `30 × 1000/1001`, på en enda sida i den amerikanska färgstandarden, för att dölja en störning som ljud och färg tillsammans orsakade på vissa svartvita tv-apparater. Kameror spelar fortfarande in i båda. Ställ tidslinjen på exakt det som filen anger, för på en timme glider 29,97 och 30 isär med 3,6 sekunder."
+    },
+    {
+      "h": "Ju färre bildrutor, desto mer oskärpa behövs"
+    },
+    {
+      "p": "Låt en rubrik korsa en 1080 pixlar bred skärm på en sekund. Den hoppar 45 pixlar mellan bildrutorna vid 24, 43 vid 25, 36 vid 30 och bara 18 vid 60. Ögat godtar hoppet när den rörliga kanten smetas ut längs vägen. Därav filmkamerans gamla regel: håll slutaren öppen halva tiden för varje bildruta, alltså 180 grader, vilket ger `1/48 s` vid 24 och `1/50 s` vid 25. En mycket kortare slutartid gör rörelsen skarp och ryckig."
+    },
+    {
+      "p": "Vid 60 är hoppen så små att rörelsen flyter. Det passar sport, spel och allt som rullar över skärmen, men ett drama i 60 kan kännas som en direktsändning. I motion graphics (rörlig grafik) finns det ingen som öppnar slutaren åt dig, så slå på rörelseoskärpan (motion blur) och låt slutarvinkeln stå på 180 grader."
+    },
+    {
+      "h": "Ställ slutartiden efter lampan"
+    },
+    {
+      "p": "Ljuset från många lampor tilltar och avtar två gånger under varje period i elnätet, [100 gånger per sekund vid 50 hertz](https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial). En slutartid på `1/50 s` rymmer två hela pulser och `1/100 s` rymmer en, så varje bildruta får lika mycket ljus. `1/60 s` rymmer en puls och två tredjedelar av nästa. Då fångar olika rader i bilden olika delar av pulsen, och mörka band vandrar över väggen. Filmar du med 30 bildrutor i lampljus låser du slutartiden på `1/50 s`. I dagsljus går du tillbaka till en halv bildruta, `1/60 s`."
+    },
+    {
+      "note": "En del LED-lampor har en egen rytm, och en generator håller inte alltid 50 hertz. Filma en vit vägg i samma rum i tio sekunder innan evenemanget börjar och leta efter mörka band. Finns de kvar både vid `1/50 s` och vid `1/100 s` släcker du den lampan."
+    },
+    {
+      "h": "Mobilen har ingen plats för 25"
+    },
+    {
+      "p": "Mobilskärmar låg länge på 60 hertz; [många når nu 90 eller 120](https://developer.android.com/media/optimize/performance/frame-rate). Talet 30 går jämnt upp i alla tre, 25 i inget av dem och 24 bara i 120. På en skärm i 60 hertz visas varje bildruta två gånger när filmen går i 30. Går den i 25 blir det 2, 2, 3, 2, 3, så en långsam panorering darrar en aning. Apples lista över [vad en snabb iPhone-skärm kan visa](https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays) lyder 120, 80, 60, 48, 40, 30, 24 och lägre; 25 saknas. Video för mobilen blir bäst i 30; 25 hör hemma i tv."
+    },
+    {
+      "table": {
+        "head": [
+          "Bildfrekvens",
+          "Kommer från",
+          "Passar för",
+          "Slutartid med våra lampor"
+        ],
+        "rows": [
+          [
+            "24",
+            "ljudfilmen, slutet av 1920-talet",
+            "biokänsla",
+            "`1/50 s`"
+          ],
+          [
+            "25",
+            "tv på elnät med 50 hertz",
+            "tv, tv-sända evenemang",
+            "`1/50 s`"
+          ],
+          [
+            "30",
+            "tv på elnät med 60 hertz",
+            "mobil, video i sociala medier",
+            "`1/50 s`"
+          ],
+          [
+            "60",
+            "skärmens takt",
+            "sport, spel, slow motion",
+            "`1/100 s`"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Blandade bildfrekvenser kostar hela bildrutor"
+    },
+    {
+      "p": "Välj bildfrekvens innan du filmar. Finns materialet redan är det materialet som bestämmer. Film som är inspelad i 24 och spelas upp i 25 går ungefär 4 % fortare och låter lite ljusare. Material i 30 på en tidslinje i 25 förlorar 5 av 30 bildrutor, och en jämn rörelse hackar fem gånger per sekund. Åt andra hållet visas 5 bildrutor per sekund två gånger. Klipp som är lagda på [musikens slag](/blog/sound-of-a-silent-video) förskjuts också."
+    },
+    {
+      "p": "Det finns ett bra skäl att blanda: slow motion. Filma i 50 och spela upp i 25, så varar rörelsen dubbelt så länge utan att något behöver hittas på mellan bildrutorna. Material i 60 går dubbelt så långsamt på en tidslinje i 30 och 2,4 gånger så långsamt på en i 25. Med våra lampor använder du `1/100 s`. Vid 60 finns inget val, för `1/50 s` är längre än själva bildrutan."
+    },
+    {
+      "h": "Dubbelt så många bildrutor ger inte dubbelt så stor fil"
+    },
+    {
+      "p": "För `1080p` [rekommenderar YouTube 8 megabit per sekund](https://support.google.com/youtube/answer/1722171?hl=en) vid 24, 25 eller 30 bildrutor och 12 vid 48, 50 eller 60: dubbelt så många bildrutor för en och en halv gång så mycket data. Tecknad animation är en annan sak, för där måste någon rita varje bildruta. Animatörer sparar hälften genom att animera på tvåor, en teckning för två bildrutor, alltså 12 teckningar per sekund vid 24 och 15 vid 30. Vid 25 går det inte jämnt upp, så en gång per sekund får en teckning stå kvar i tre."
+    },
+    {
+      "h": "Låt din egen mobil avgöra"
+    },
+    {
+      "ol": [
+        "Animera fem sekunder där [en rubrik](/blog/moving-kurdish-letters) korsar hela skärmen i jämn fart.",
+        "Exportera klippet två gånger, i 25 och i 30, från var sin tidslinje.",
+        "Spela upp båda på mobilen, i den app där dina videor ska visas.",
+        "Titta bara på rubrikens kant. Behåll den bildfrekvens där kanten glider."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Är 60 fps bättre än 30 fps?",
+      "a": "Det är mjukare, inte bättre. Använd 60 till sport, till spel och till tagningar som du vill sakta ner. En person som talar till kameran vinner inte mycket på det och kräver dubbelt så många bildrutor."
+    },
+    {
+      "q": "Vilken slutartid tar bort lampflimmer i video?",
+      "a": "På elnät med 50 hertz, som i Irak och Sverige, använder du `1/50 s` eller `1/100 s`. På elnät med 60 hertz, som i USA, använder du `1/60 s` eller `1/120 s`. Finns banden kvar har lampan en egen rytm: byt den eller filma i dagsljus."
+    },
+    {
+      "q": "Ska jag välja 25 eller 30 fps för Instagram Reels?",
+      "a": "Välj 30 fps. Mobilskärmar ritar om bilden 60, 90 eller 120 gånger per sekund, och alla tre talen är jämnt delbara med 30 men inget av dem med 25. En Reel i 25 fps går ändå att lägga upp, eftersom Metas specifikation [tillåter allt från 23 till 60](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)."
+    }
+  ]
+}

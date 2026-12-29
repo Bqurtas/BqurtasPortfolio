@@ -79,6 +79,22 @@ const FOLDER_TO_KEY = Object.fromEntries(Object.entries(COLLECTIONS).map(([key, 
 
 export const pad2 = (n) => String(n).padStart(2, '0');
 export const displayTitle = (coll, index) => `${COLLECTIONS[coll].title} ${pad2(index)}`;
+
+/* A work's own name, once its designer has confirmed it: its manifest record carries
+   "name": [Sorani, English] and "named", the day it was given. The Sorani and Arabic pages
+   read the first, every other page the second. A work without one keeps its collection's
+   title and its number, so names can be added a few at a time.
+   scripts/set-work-names.mjs writes them; Studio and the build carry them along. */
+const NAME_MOST = 160;
+export function namesOf(record) {
+  const name = record && record.name;
+  return Array.isArray(name) && name.length === 2
+    && name.every((part) => typeof part === 'string' && part.trim() && part.length <= NAME_MOST) ? name : null;
+}
+export const nameIn = (item, lang) => (item.names ? item.names[lang === 'ku' || lang === 'ar' ? 0 : 1] : '');
+export const titleOf = (item) => nameIn(item, 'en') || displayTitle(item.coll, item.index);
+/* The day a visitor last found something new on a work's page: its first day, or its name's. */
+export const changedOn = (item) => [item.date.slice(0, 10), item.named].sort().pop();
 export const extensionOf = (path) => (String(path).match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
 export const mediaType = (path) => MEDIA_TYPES[extensionOf(path)] || '';
 export const isVideoPath = (path) => /^video\//.test(mediaType(path));
@@ -120,8 +136,10 @@ export function catalogFromManifest(manifest) {
     const index = record.index === undefined ? list.length + 1 : record.index;
     if (!Number.isSafeInteger(index) || index < 1 || indices[coll].has(index)) continue;
     indices[coll].add(index);
+    const names = namesOf(record);
     const item = {
       coll, index, path: record.path, folder, file,
+      names, named: names && /^\d{4}-\d{2}-\d{2}$/.test(record.named) ? record.named : '',
       width: record.width, height: record.height,
       hash: typeof record.hash === 'string' && /^[0-9a-f]{16}$/.test(record.hash) ? record.hash : '',
       canonical: null,
@@ -142,7 +160,8 @@ export function catalogFromManifest(manifest) {
     for (const item of byColl[coll]) {
       if (!item.hash) continue;
       const first = seen.get(item.hash);
-      if (first) item.canonical = first;
+      // The copy is the same work, so it carries the same name.
+      if (first) Object.assign(item, { canonical: first, names: first.names, named: first.named });
       else seen.set(item.hash, item);
     }
   }
@@ -174,17 +193,37 @@ export function isoDuration(seconds) {
   return 'PT' + (h ? h + 'H' : '') + (m ? m + 'M' : '') + (s || (!h && !m) ? s + 'S' : '');
 }
 
+/* What a named work is, beside its name in a tab, a search result or a shared link. */
+const KINDS = {
+  general: 'Graphic Design', official: 'Official Design', social: 'Social Media Design', tickerlogo: 'Logo',
+  events: 'Event Design', invoices: 'Stationery', image: 'Photograph', other: 'Graphic Design', flex: 'Banner'
+};
+
 /* Human copy shared by the page, its JSON-LD and the sitemap. */
 export function describe(item) {
   const c = COLLECTIONS[item.coll];
-  const title = displayTitle(item.coll, item.index);
+  const title = titleOf(item);
   const relation = c.rel === 'archive' ? 'from the archive of' : 'by';
   const article = /^[aeiou]/i.test(c.noun) ? 'an' : 'a';
   const phrase = c.noun === 'photography' ? 'a photograph' : `${article} ${c.noun}`;
+  const more = `${c.tab ? `See the full ${collectionLabel(item.coll)} collection` : 'See all of his work'} or start a project.`;
+  const alt = `${title} — ${c.noun} ${relation} ${AUTHOR}, Kurdish graphic designer in ${PLACE}`;
+  if (item.names) {
+    /* The Sorani name goes with the English one: a search in either finds the page. */
+    const own = item.names[0] === title ? '' : ` («${item.names[0]}»)`;
+    return {
+      title, alt,
+      // A result shows about seventy characters: a long name keeps its words and gives up the rest.
+      pageTitle: [`${title} — ${KINDS[item.coll] || c.title} ${relation} ${AUTHOR}, Erbil`, `${title} — ${AUTHOR}, Erbil`]
+        .find((text) => text.length <= 70) || `${title} — ${AUTHOR}`,
+      sentence: `“${title}” is ${phrase} ${relation} ${AUTHOR}, a Kurdish graphic designer based in ${PLACE} Region of Iraq.`,
+      description: `${title}${own} — ${c.noun} ${relation} ${AUTHOR}, Kurdish graphic designer in ${PLACE}. ${more}`
+    };
+  }
   return {
-    title,
-    alt: `${title} — ${c.noun} ${relation} ${AUTHOR}, Kurdish graphic designer in ${PLACE}`,
+    title, alt,
+    pageTitle: `${title} — ${AUTHOR}, Graphic Designer in Erbil`,
     sentence: `${title} is ${phrase} ${relation} ${AUTHOR}, a Kurdish graphic designer based in ${PLACE} Region of Iraq.`,
-    description: `${title}: ${c.noun} ${relation} ${AUTHOR}, Kurdish graphic designer in ${PLACE}. ${c.tab ? `See the full ${collectionLabel(item.coll)} collection` : 'See all of his work'} or start a project.`
+    description: `${title}: ${c.noun} ${relation} ${AUTHOR}, Kurdish graphic designer in ${PLACE}. ${more}`
   };
 }

@@ -1,5 +1,6 @@
 import { SITE_SCHEMA } from './_site-schema-data.js';
 import { LOCALIZED_IDENTITY, LOCALIZED_TAB_META } from './_localized-copy.js';
+import { journalNode, journalPosts } from './_journal.js';
 
 const SITE = 'https://bqurtas.com';
 const PERSON = SITE + '/#person';
@@ -48,8 +49,22 @@ export function pageSchema(route, meta, copy = {}) {
   });
   delete page.dateModified;
   if (profile) page.mainEntity = { '@id': PERSON };
-  else if (route.key === 'blogpost') page.mainEntity = { '@id': route.canon + '#article' };
+  else if (route.key === 'blogpost') {
+    // An article's page is about its subject, which the article's own data names, and shows its cover.
+    page.mainEntity = { '@id': route.canon + '#article' };
+    delete page.about;
+    if (meta.cover) page.primaryImageOfPage = { '@type': 'ImageObject', url: meta.cover };
+    else delete page.primaryImageOfPage;
+  }
   else if (route.key === 'behanceproject') page.mainEntity = { '@id': route.canon + '#work' };
+  else if (route.key === 'blog') {
+    // This page is the journal itself.
+    const journal = journalNode(route.lang, copy['nav.blog']), by = { '@id': PERSON };
+    page.mainEntity = { '@id': journal['@id'] };
+    delete page.about;
+    page.primaryImageOfPage = { '@type': 'ImageObject', url: `${SITE}/assets/covers/${route.lang}-blog.jpg?v=7` };
+    graph.push({ ...journal, description: meta.d, inLanguage: LANGUAGES[route.lang] || 'en', author: by, publisher: by, isPartOf: { '@id': SITE + '/#website' }, blogPost: journalPosts(route.lang, by) });
+  }
   else delete page.mainEntity;
   const prefix = route.lang === 'en' ? '' : '/' + route.lang;
   const trail = breadcrumb(route, meta, copy, prefix);

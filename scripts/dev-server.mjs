@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fork } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadCatalog, mediaType } from '../functions/_gallery-catalog.js';
+import { journalArticle } from '../functions/_journal.js';
 import { parseWorkPath, serveWorkPage } from '../functions/_work-page.js';
 import { mediaKeyFromPath } from '../functions/media/[[path]].js';
 
@@ -52,7 +53,8 @@ export function isSpaRoute(pathname) {
   if (parts.length === 2 && parts[0] === 'design' && DESIGN_TABS.has(parts[1])) return true;
   // Behance projects: /behance/<id>-<slug>, the shape the edge router accepts.
   if (parts.length === 2 && parts[0] === 'behance' && /^[1-9]\d{5,11}(?:-[A-Za-z0-9-]*)?$/.test(parts[1])) return true;
-  return parts.length === 2 && parts[0] === 'blog' && /^[1-9]\d{0,17}$/.test(parts[1]);
+  // A note from the Studio by its number, the journal's own articles by their names.
+  return parts.length === 2 && parts[0] === 'blog' && (/^[1-9]\d{0,17}$/.test(parts[1]) || Boolean(journalArticle(parts[1])));
 }
 
 /* Resolve a URL without trusting URL/path normalization. Encoded separators,

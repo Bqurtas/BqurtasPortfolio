@@ -1,0 +1,79 @@
+{
+  "title": "An AI image prompt is a brief in seven parts",
+  "subtitle": "Write to an image model as an art director writes to a photographer: a full example in seven lines, words to drop, and a table of light and lenses.",
+  "short": [
+    "Answer seven questions: subject, place, light, camera, material, composition with its empty space, and what must stay out of the picture.",
+    "Drop words that nobody can photograph, such as beautiful, `8k` and masterpiece. Name things, directions, distances and numbers.",
+    "Change one part at a time, make several pictures of each version, keep a log, and check hands, shadows and writing before you use the result."
+  ],
+  "body": [
+    { "p": "Send a photographer the words “beautiful pomegranate, `8k`, masterpiece” and the telephone will ring. Which table, what time of day, and how much room for the title? A brief exists to answer such questions before the work begins. An image model never rings. Whatever you leave open it decides alone, and it takes what was most common in the pictures it learned from." },
+    { "h": "What the machine decides when you stay silent" },
+    { "p": "Apart from the fruit itself, nothing in that short prompt can be pointed at in a picture. We do not know whether the fruit is whole or cut, what it lies on or where the light comes from. `8k` is a picture size, and size is chosen in the settings. What comes back is an average pomegranate, because nothing more exact was ordered." },
+    { "p": "The word `masterpiece` has a real origin. In some models for anime pictures, such as Animagine XL, it was the label of the best-rated five per cent. Elsewhere it is an empty word, and Black Forest Labs, the makers of FLUX, advise leaving it out. Their test is a good one: strike every sentence that does not describe something visible." },
+    { "h": "Seven lines for one fruit" },
+    { "p": "Here is the same wish written as a brief. Each line answers one question. The example is ours, and it is in English because these models have seen more English than any other language. Copy it, then exchange the parts one by one." },
+    { "prompt": [
+      "A ripe pomegranate cut in half: one half open to the camera, the other resting on its cut side, six loose seeds in front.",
+      "An old grey limestone table on an open terrace, nothing behind it but clear evening sky.",
+      "Late sun from the left and a little behind the fruit, twenty minutes before sunset: low, hard and warm, the only light, with long shadows to the right.",
+      "A photograph with an 85 mm lens, the camera just above table height, sharp on the front row of seeds, the background soft.",
+      "Seeds like wet glass with the sun glowing through them, dry leathery rind with brown scars, rough stone, one dark drop of juice.",
+      "Upright format 4:5. The fruit low in the left third; the whole upper half is sky in one even, pale gold tone.",
+      "The table is bare except for the fruit. No text, no logo, no watermark, no hands."
+    ] },
+    { "ol": [
+      "**Subject:** what it is, in which state, and how many.",
+      "**Place:** what it stands on and what lies behind it.",
+      "**Light:** one source, with its side, height, hardness and colour.",
+      "**Camera:** the lens, the height of the camera, the point of focus.",
+      "**Material:** what your fingers would feel, wet, dry or rough.",
+      "**Composition:** the format, the place of the subject, and what fills the empty part.",
+      "**Left out:** one short line at the end."
+    ] },
+    { "p": "The numbers do the work. Six seeds can be counted, and twenty minutes before sunset fixes the height of the sun. The light comes from a little behind because seeds glow only when the sun shines through them. The fruit lies on the left because a Kurdish title begins on the right. The upper half is sky because sky can carry letters, which [you set yourself in a real font](/blog/ask-ai-for-the-picture)." },
+    { "h": "“No” is a weak word" },
+    { "p": "Write “a person without glasses” and you may well get the glasses. Black Forest Labs [warns of exactly this](https://docs.bfl.ai/guides/prompting_guide_t2i_negative): its FLUX models take no negative instructions, and image models in general handle them badly. In December 2026 Google and OpenAI accept a short list of exclusions, such as lettering, logos and watermarks. Describe what you would see instead. “The table is bare” is safer than “no clutter”, and “dry asphalt” is safer than “no puddles”. Save the word no for the last line, and with FLUX strike it there too." },
+    { "h": "Hard light is not bright light" },
+    { "table": { "head": ["In the prompt", "What you see", "Good for"], "rows": [
+      ["`hard light`", "sharp shadow edges, strong contrast", "graphic shapes, metal"],
+      ["`soft light`", "shadows without an edge", "faces, fabric"],
+      ["`side light`", "every bump throws its own shadow", "stone, bread, weaving"],
+      ["`backlight`", "a bright rim; thin things glow", "leaves, glass, seeds"],
+      ["`golden hour`", "low, warm sun and long shadows", "landscape, people outdoors"],
+      ["`35 mm lens`", "the subject and the room around it", "workshops, streets"],
+      ["`85 mm lens`", "one subject, the background soft and near", "portraits, single objects"],
+      ["`macro lens`", "life-size detail, a thin layer in focus", "seeds, paper, thread"]
+    ] } },
+    { "p": "What makes light hard or soft is the size of its source, seen from where the subject stands. The sun is a small disc and draws sharp edges; an overcast sky lights from all sides and draws almost none. The hours of low sun differ through the year, and [we have worked them out for Erbil](/blog/golden-hour-in-erbil). A lens number is only a hint: OpenAI’s own guide treats camera data as cues for a look, without exact optics behind them." },
+    { "p": "What no word covers, show. Attach a photograph and say what it is for: “take the light from the first picture and the stone from the second, nothing else”. Use your own pictures. One found on the internet belongs to somebody, and the machine may take more from it than the light." },
+    { "h": "Change one part, keep a log" },
+    { "p": "One picture says little about a prompt. Vivian Liu and Lydia Chilton, who examined 5,493 generated pictures for a study of 2022, recommend making three to nine before you judge it. Then change a single part, the light for example, and leave the other six alone. Write down a number, the change and the name of the file. Google adds a warning: a picture that is edited again and again grows softer, so go back to a sharp early version instead of extending the chain." },
+    { "h": "Five places where mistakes hide" },
+    { "ul": [
+      "**Hands.** Count the fingers and look at the point where they touch something.",
+      "**Shadows.** One sun means one direction. Two directions mean two suns.",
+      "**Reflections.** Glass, water and eyes must show what stands in front of them.",
+      "**Writing.** Enlarge every label, key and shop sign.",
+      "**Patterns.** Follow a row of tiles or the border of a kilim from end to end. Its step must not change."
+    ] },
+    { "h": "Names that do not belong in a prompt" },
+    { "p": "Write no living artist’s name into a prompt: it asks for a person’s manner without asking the person. Name the thing you admire instead: flat colour, a thin line, deep shadow. Name no real person as a subject either, famous or not. And tell the client before the first draft that the picture is generated." },
+    { "h": "Write the next one on paper first" },
+    { "p": "Take the next picture you need and write its seven lines by hand, before you open the program. If a line stays empty, you have found the question the photographer would have asked on the telephone. Answer it now. Nobody else is going to ask." }
+  ],
+  "faq": [
+    { "q": "Can I write the prompt in Kurdish?", "a": "You can, but the result is less certain. In December 2026 Kurdish is not on [Google’s list of recommended languages](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/gemini-image-generation-limitations) for its image models. Write the brief in Sorani for yourself and the client, then put the seven lines into English." },
+    { "q": "How long should a prompt be?", "a": "Long enough to name what can be seen, and no longer. Black Forest Labs suggests starting with one sentence and adding detail after you have looked at the result. Seven full lines are for a picture whose title, format and place are already decided." },
+    { "q": "Why does the same prompt give a different picture each time?", "a": "Each run starts from new random numbers. Some programs let you keep the starting number, called the seed, and others do not. When you like a picture, save the file at once and work on from it." }
+  ],
+  "sources": [
+    { "t": "The ultimate Nano Banana 3 prompting guide", "by": "Google Cloud Blog, 9 December 2026", "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana" },
+    { "t": "GPT Image prompting guide", "by": "OpenAI", "url": "https://developers.openai.com/api/docs/guides/image-prompting" },
+    { "t": "Building a Good Prompt", "by": "Black Forest Labs", "url": "https://docs.bfl.ai/guides/prompting_unified_building" },
+    { "t": "Design Guidelines for Prompt Engineering Text-to-Image Generative Models", "by": "Vivian Liu and Lydia B. Chilton, CHI 2022", "url": "https://arxiv.org/abs/2109.06977" },
+    { "t": "Animagine XL 3.1: model card with quality tags", "by": "Cagliostro Research Lab, Hugging Face", "url": "https://huggingface.co/cagliostrolab/animagine-xl-3.1" },
+    { "t": "Light Quality 101", "by": "Jay Holben, American Society of Cinematographers", "url": "https://theasc.com/post/shot-craft/light-quality-101/" },
+    { "t": "Understanding Focal Length", "by": "Nikon USA", "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-focal-length" }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "title": "Baskıda taşma payı: kimsenin görmediği üç milimetre",
+  "subtitle": "Dosyayı matbaaya göndermeden önce nelere bakılır: taşma payı, güvenli alan, katlama, sayfa kayması, görseller, fontlar ve on maddelik kontrol listesi.",
+  "short": [
+    "Kenara değen renk ve görselleri kesim çizgisinin 3 mm dışına taşırın (ABD’de 1/8 inç, yani 3,175 mm); metni çizgiden 5 mm içeride tutun.",
+    "Bıçak 0,1 mm hassasiyetle keser. Fazladan verilen 3 mm, kesimden önce olup bitenler içindir: nem alınca genişleyen kâğıt, katlama, tel dikiş, selofan.",
+    "Sonra katlamaya, iç sayfaların dışa kaymasına (creep), fontlara ve baskı boyutunda `300 ppi` çözünürlüğe bakın; matbaanızın isteğine göre `PDF/X-4` ya da `PDF/X-1a` olarak dışa aktarın."
+  ],
+  "body": [
+    {
+      "p": "Bir A4 kâğıdın eni 210 mm’dir. Yine de eni 208 mm olan bir kâğıt A4 diye satılabilir, çünkü A boyutlarının dayandığı ISO 216 standardı artı eksi 2 mm oynamaya izin verir. Dosyanızdaki sayılar kesindir; kâğıdın, katlama makinesinin ve bıçağın ise hep bir toleransı vardır. Baskıya dosya hazırlamak, bu toleransa pay bırakmak demektir."
+    },
+    {
+      "h": "Suç bıçakta değil"
+    },
+    {
+      "p": "İyi bir giyotin neredeyse hiç şaşmaz: [Avusturya matbaacılar birliğinin kılavuzu](https://druckmedien.at/download/60138) tek bir kesime 0,1 mm sapma payı tanır. Hatalar kesimden önce doğar ve üst üste biner: iki kırım 0,7 mm; ardından tel dikiş, pilyaj ya da özel kesim ve selofan, her biri 1 mm."
+    },
+    {
+      "p": "Selofan kaplanan, pilyaj yapılan, iki kez katlanan ve sonunda kesilen bir kapak düşünün. Her adım aynı yöne saparsa kenar 2,8 mm oynar. Bu, en kötü durum için kendi hesabımız; kılavuz, bitmiş ölçüde en çok 1 mm sapmaya izin verir. Ama matbaaların neden üç milimetre istediği buradan anlaşılıyor."
+    },
+    {
+      "p": "Kâğıt kendiliğinden de oynar: nem alınca genişler; su yönüne dik doğrultuda, su yönündekinden daha çok. ABD Ulusal Standartlar Bürosu 1934’te sekiz ofset kâğıdını denedi; bağıl nem 15 puan yükselince kâğıtlar su yönünde %0,056’ya kadar uzadı. Bir metrelik tabakada bu bile yarım milimetreyi geçer."
+    },
+    {
+      "h": "Bir sayfanın çevresindeki dört çizgi"
+    },
+    {
+      "fig": "bleed",
+      "caption": "Kesim çizgisinin (2) dışında kalan çöpe gider; 2 ile 3 arasında kalan risk altındadır.",
+      "legend": [
+        "Taşma payı: kesim çizgisinin 3 mm ötesi",
+        "Kesim çizgisi",
+        "Güvenli alan",
+        "Kesim işaretleri"
+      ]
+    },
+    {
+      "p": "Taşma payı, kesim çizgisini aşıp kırpıntıyla birlikte atılan 3 mm’lik renk ya da görsel şerididir. Belgeyi bitmiş ölçüsünde açın, A4 için `210 × 297 mm`; taşma payını program eklesin. Sayfa o zaman `216 × 303 mm` olur."
+    },
+    {
+      "p": "Güvenli alan içeride kalır. Metni, logoları ve yüzleri kesim çizgisinden 3 ila 5 mm uzak tutun; 5 daha iyidir. İnce çerçeve daha fazlasını ister, çünkü her hatayı ele verir: çerçeveyi kenardan 4 mm içeri koyun, kesim 1 mm kaysın, okur bir yanda 3 mm, öbür yanda 5 mm görür."
+    },
+    {
+      "p": "Kesim işaretleri (InDesign’da Kırpma İşaretleri), nereden kesileceğini köşelerde gösteren ince çizgilerdir. InDesign bunları kesim çizgisinden 6 punto, yani yaklaşık 2,1 mm uzakta başlatır; bu da hâlâ 3 mm’lik taşma payının içidir. Dışa aktarırken Kenardan Uzaklık (Offset) değerini 3 mm’ye ya da daha yukarıya çıkarın; renkli alanda siyah çizgi kalmaz."
+    },
+    {
+      "h": "Kitap kalınlaştıkça iç kenar boşluğu genişler"
+    },
+    {
+      "p": "Amerikan ciltli kitap dümdüz açılmaz, iç kenar boşluğunun bir bölümü sırtta kaybolur. [Amazon’un basılı kitap tablosu](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) iç kenarda 150 sayfaya kadar 9,6 mm, 701 sayfadan itibaren 22,3 mm ister. Soranice kitapta [sırt sağdadır](/blog/spine-of-a-kurdish-book), dolayısıyla kenar boşlukları da taraf değiştirir."
+    },
+    {
+      "table": {
+        "head": [
+          "Ürün",
+          "Taşma payı",
+          "Güvenli alan",
+          "Not"
+        ],
+        "rows": [
+          [
+            "Kartvizit",
+            "3 mm",
+            "4 mm",
+            "Kenarda ince çerçeve olmasın"
+          ],
+          [
+            "Kırımlı A4 broşür",
+            "3 mm",
+            "5 mm, kırımlarda da",
+            "Paneller 100, 100 ve 97 mm"
+          ],
+          [
+            "Tel dikişli kitapçık",
+            "3 mm",
+            "5 mm, dış kenarda daha çok",
+            "Sayfa sayısı dördün katı"
+          ],
+          [
+            "Amerikan ciltli kitap",
+            "3 mm",
+            "Sırtta 10–22 mm",
+            "Sayfa arttıkça boşluk genişler"
+          ],
+          [
+            "Sert kapak",
+            "Yaklaşık 15 mm",
+            "Sırtın yanında 10 mm",
+            "Mukavvanın üstüne kıvrılır"
+          ],
+          [
+            "Roll-up",
+            "3–10 mm",
+            "10 mm ya da fazlası",
+            "Altta 150–250 mm gizli kalır"
+          ]
+        ]
+      }
+    },
+    {
+      "note": "Bunlar başlangıç değerleridir, standart değil. Matbaanın kendi şablonu hepsinden önce gelir; yeni belge açmadan isteyin."
+    },
+    {
+      "h": "A4’ün üçte biri tam üçte bir değildir"
+    },
+    {
+      "p": "A4’ü üçe katladığınızda panellerden biri öbür ikisinin arasına girmek zorundadır. Onlar kadar geniş olursa kırıma dayanır ve bombe yapar. Bu yüzden paneller genellikle 100, 100 ve 97 mm olur; dar olan, önce katlanıp içe giren paneldir."
+    },
+    {
+      "p": "Soranice broşür sağdan açıldığı için bu düzen aynadaki gibi ters döner. Açık tabakanın dış yüzünde soldan sağa ön kapak (100 mm), arka kapak (100 mm) ve içe giren panel (97 mm) sıralanır; iç yüzde dar panel soldadır. Latin alfabesine göre hazırlanmış bir şablonda Soranice ön kapak 97 mm’lik panele denk gelir."
+    },
+    {
+      "p": "Yaklaşık 200 g/m² ve üzeri gramajlarda katlamadan önce pilyaj isteyin; yoksa kâğıdın yüzeyi çatlayabilir. Renk değişimini de tam kırıma denk getirmeyin. Ön kapak koyu, arka kapak beyazsa koyu rengi 1 mm arkaya taşırın: önde görünen beyaz bir çizgi hata gibi durur."
+    },
+    {
+      "h": "Kitapçığın orta sayfaları dışa kayar"
+    },
+    {
+      "p": "Tel dikişli kitapçıkta tabakalar iç içe geçer; kâğıdın kalınlığı içteki sayfaları dışarı iter, hepsi aynı hizadan kesilince de ortadakiler dar kalır. Bu kayma (creep) için [Kodak’ın hızlı bir hesabı var](https://workflowhelp.kodak.com/display/PREPS11/Shingling+the+page+images+for+creep+compensation): sayfa sayısının dörtte birini kâğıdın kalınlığıyla çarpın. Kâğıt 0,1 mm, kitapçık 48 sayfaysa sonuç 1,2 mm’dir. Bunu normalde matbaa düzeltir; kendiniz düzeltmeden önce sorun ve sayfa numaralarını dış kenardan uzak tutun."
+    },
+    {
+      "h": "Çözünürlük baskı boyutunda ölçülür: 300 ppi"
+    },
+    {
+      "p": "Çözünürlüğü `300 ppi` olan bir görseli sayfada %200’e büyütürseniz geriye 150 ppi kalır. Önemli olan, bitmiş ölçüdeki piksel sayısıdır: taşma payıyla birlikte bir A4 sayfa `2551 × 3579` piksel ister. Bu 300 sayısı, yaygın tram sıklığından gelir: santimetrede 60 çizgi, her çizgiye iki piksel."
+    },
+    {
+      "p": "Bütün fontları gömün; yoksa yerlerini, içinde ne ڕ ne ڵ ne de ێ harfi bulunan bir font alabilir. Yazıyı anahatlara çevirmek son çaredir: artık metin olarak düzeltilemez. İki standarttan `PDF/X-1a` daha eski ve daha katı olanıdır: yalnızca CMYK ve spot renk alır, saydamlıklar düzleştirilmiş olur. `PDF/X-4` saydamlığı korur, RGB görselleri de profilleriyle birlikte kabul eder."
+    },
+    {
+      "h": "Fotoğraf tam kesim çizgisinde bitiyorsa"
+    },
+    {
+      "p": "Fotoğraf çoğu zaman tam kâğıdın kesileceği yerde biter ve taşma payına bir şey kalmaz. Dört çıkış yolu var; bunları şu sırayla deneyin:"
+    },
+    {
+      "ul": [
+        "Fotoğrafı merkezinden %3 büyütün; A4’te bu, taşma payını karşılar.",
+        "Gökyüzünü, duvarı ya da bulanık alanı programınızın genişletme aracıyla uzatın, ama haber fotoğrafında asla.",
+        "Son 3 mm’nin ayna görüntüsünü dışarıya ekleyin; bu kopya yalnızca bir milimetrelik kaymayı gizleyecek.",
+        "Fotoğrafın çevresinde en az 8 mm beyaz kenar bırakın; bilerek yapıldığı belli olsun."
+      ]
+    },
+    {
+      "h": "Dosyayı göndermeden önce on kontrol"
+    },
+    {
+      "ol": [
+        "Belge bitmiş ölçüsünde, taşma payı bunun dışına eklenmiş.",
+        "Kenara değen renk ve görseller her kesim çizgisini 3 mm aşıyor.",
+        "Metin ve logolar 5 mm içeride, Amerikan ciltte sırttan daha da uzakta.",
+        "Tel dikişli kitapçığın sayfa sayısı dörde bölünüyor.",
+        "Broşürün dar paneli, dilinizin gerektirdiği yerde.",
+        "Görseller baskı boyutunda `300 ppi` çözünürlükte.",
+        "Küçük metin tek siyah: [siyahın birden çok karışımı var](/blog/black-is-not-one-colour).",
+        "PDF’nin özelliklerinde bütün fontlar gömülü görünüyor.",
+        "Kesim işaretleri taşma payının dışında duruyor.",
+        "Bir başkası okudu, hem de sayfa düzenini değil, dışa aktarılan PDF’yi."
+      ]
+    },
+    {
+      "p": "Sonra sayfayı işaretleriyle birlikte %100 ölçekte yazdırın (A4 için A3 kâğıt gerekir), maket bıçağı ve cetvelle kesin, katlayın, elinize alın. Şimdi sıkışık gelen ne varsa, basılan her nüshada da sıkışık gelecektir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Baskıda taşma payı kaç mm olmalı?",
+      "a": "Kesilen her kenarda 3 mm; ABD’de 1/8 inç (3,175 mm). Sert kapak ve ambalaj daha fazlasını ister."
+    },
+    {
+      "q": "Kenara değen bir şey yoksa taşma payı gerekir mi?",
+      "a": "Hayır. Kâğıt dört yanda da beyaz kalıyorsa kesim çizgisini aşması gereken bir şey yoktur. Dosyayı bitmiş ölçüsünde, metni güvenli alanın içinde bırakarak gönderin."
+    },
+    {
+      "q": "Matbaaya `PDF/X-1a` mı, `PDF/X-4` mü göndermeliyim?",
+      "a": "Matbaanız hangisini istiyorsa onu. Tercihi yoksa ve programlar güncelse `PDF/X-4` seçin; eski donanımda `PDF/X-1a` daha güvenlidir, çünkü saydamlıkları önceden düzleştirilmiş, renkleri CMYK’ye çevrilmiştir."
+    }
+  ]
+}

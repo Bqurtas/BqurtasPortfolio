@@ -1,0 +1,150 @@
+{
+  "title": "Neongrönt på skärmen, salladsgrönt i tryck",
+  "subtitle": "Varför starka RGB-färger blir matta i CMYK-tryck, hur mycket varje färg tappar, vad du ska fråga tryckeriet och fyra sätt att få tillbaka lystern.",
+  "short": [
+    "Skärmen skapar färg genom att sända ut ljus, tryckfärgen genom att sluka det. `#39FF14` är ljusare än något grönt som cyan och gul tryckfärg kan skicka tillbaka från papper.",
+    "Granska trycket på skärmen (skärmkorrektur, soft proof) med tryckeriets profil innan någon hinner förälska sig i färgen. På bestruket papper utgår du från `C50 M0 Y100 K0`.",
+    "Välj den gröna profilfärgen på ett tryckt färgprov och gör skärmversionen efter det. Måste färgen lysa får du betala för neonfärg, neontoner eller neonpapper."
+  ],
+  "body": [
+    {
+      "p": "Flygbladet är tillbaka från tryckeriet. På mobilen var det gröna `#39FF14`, en färg som tycks ha eget batteri. På papperet är det grönt som ett salladsblad. Ingen vid pressen har gjort fel: räkna om färgen med de vanliga europeiska mätvärdena för bestruket papper, så hamnar den nära `#70B62C`. Alla färger som en skärm eller en tryckfärg klarar av kallas dess färgomfång, och ditt neongröna ligger utanför tryckfärgens."
+    },
+    {
+      "h": "Skärmen lägger till ljus, tryckfärgen tar bort det"
+    },
+    {
+      "p": "Vitt på mobilen är hela lampan tänd. Rent grönt i full styrka har kvar ungefär 72 % av det ljuset, för det gröna väger tyngst för ögat. Vitt på papper är det tomma arket, och varje tryckfärg på det är ett filter: cyan slukar rött ljus, gult slukar blått, och grönt är det som blir kvar. Två heltäckande lager, `C100 M0 Y100 K0`, skickar tillbaka ungefär 21 % av papperets ljus. Den siffran och de som följer har vi själva räknat fram med profilen `Coated FOGRA39`."
+    },
+    {
+      "p": "Mer tryckfärg hjälper alltså inte. Gult i full styrka med 20 % cyan skickar fortfarande tillbaka 68 % av ljuset, men ögat kallar det gult. Vid 50 % cyan är färgen friskt grön, men ljuset är nere på 46 %. Inget steg på vägen är grönt och ljusstarkt på samma gång."
+    },
+    {
+      "q": "På skärmen blir grönt ljusare ju starkare det är. I tryck blir det mörkare."
+    },
+    {
+      "h": "Ett hörn av kartan saknar tryckfärg"
+    },
+    {
+      "p": "Rita en karta över alla färger som ögat kan se, så får du en hästsko. En skärm klipper ut en triangel ur den, och i standarden sRGB ligger triangelns gröna hörn vid `x 0.30, y 0.60`. Offsettryck på bestruket papper fyller en mindre och knöligare yta, och neonhörnet blir utanför. På ett annat ställe vinner trycket lite: cyan i fullton är en blå färg som en sRGB-skärm inte riktigt når. Och eftersom kartan är platt kan den inte visa hur mycket ljus som går förlorat på vägen."
+    },
+    {
+      "fig": "gamut",
+      "caption": "CIE:s färgdiagram från 1931, förenklat: under neonhörnet i skärmens triangel finns ingen tryckfärg.",
+      "legend": [
+        "Alla färger som ögat kan se",
+        "Det som en sRGB-skärm kan visa",
+        "Det som offsettryck på bestruket papper kan visa",
+        "Neongrönt, utanför det tryckbara området"
+      ]
+    },
+    {
+      "p": "Vi skickade en miljon slumpvis valda skärmfärger genom samma profil, och 43 av 100 flyttade sig mer än `ΔE 3`. ΔE, här enligt formeln `CIEDE2000`, är avståndet mellan två färger, och 3 är vår egen gräns för att kalla en färg oförändrad."
+    },
+    {
+      "h": "Grönt får klagomålen, blått förlorar mer"
+    },
+    {
+      "p": "Papperet tar ljus, och det tar också kroma, alltså färgens styrka. Varje recept i tabellen är vårt eget utgångsvärde för bestruket papper, och provtrycket har sista ordet."
+    },
+    {
+      "table": {
+        "head": [
+          "På skärmen",
+          "Utgå från",
+          "Räkna med på papper"
+        ],
+        "rows": [
+          [
+            "`#39FF14` neongrönt",
+            "`C50 M0 Y100 K0`",
+            "Ungefär `#95C11F`, 64 % av styrkan"
+          ],
+          [
+            "`#0047FF` elblått",
+            "`C100 M70 Y0 K0`",
+            "Ungefär `#004F9F`, 45 %"
+          ],
+          [
+            "`#7B2CFF` violett",
+            "`C75 M85 Y0 K0`",
+            "Ungefär `#633D91`, 42 %"
+          ],
+          [
+            "`#FF5F1F` knallorange",
+            "`C0 M70 Y95 K0`",
+            "Ungefär `#EC671A`, 86 %"
+          ],
+          [
+            "`#FFD400` gult",
+            "`C0 M15 Y95 K0`",
+            "Ungefär `#FFD500`, hela styrkan"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Gult, rött och orange klarar resan bra: ett varumärke som bygger på dem ser nästan likadant ut på mobilen och på affischen. Obestruket papper tar mer av varje färg i tabellen. Med Adobes profil `Uncoated FOGRA29` och samma recept har neongrönt bara 49 % av sin styrka kvar."
+    },
+    {
+      "h": "Låt skärmen visa förlusten först"
+    },
+    {
+      "ol": [
+        "Fråga vilken profil tryckeriet arbetar med: en liten fil som beskriver ett visst sätt att trycka på ett visst slags papper. För bestruket papper har [European Color Initiative](https://eci.org/doku.php_id=en_downloads.html) en äldre, `ISO Coated v2`, byggd på mätdata från 2006 (`FOGRA39`), och en nyare, `PSO Coated v3`, byggd på mätdata från 2015 (`FOGRA51`).",
+        "Välj den profilen i Photoshop under `View > Proof Setup > Custom` (Visa > Korrekturinställningar > Anpassad). Kontrollera vad som redan är inställt: Adobes standardval för Nordamerika är `U.S. Web Coated (SWOP) v2`, som gäller amerikanska tidskriftspressar.",
+        "Slå `Proof Colors` (Korrekturfärger) av och på medan du tittar på din starkaste färg. Skillnaden du ser är det som papperet kommer att ta.",
+        "Konvertera logotyper och enfärgade ytor med `Relative Colorimetric` (Relativ kolorimetri) och foton med `Perceptual` (Perceptuell)."
+      ]
+    },
+    {
+      "p": "Båda är återgivningsmetoder, alltså sätt att hantera färger som inte får plats. `Perceptual` pressar ihop hela färgomfånget tills det ryms och bevarar förhållandet mellan färgerna. `Relative Colorimetric` rör inte de färger som går att trycka men flyttar resten till gränsen för vad papperet kan visa. För vårt neongröna spelade det ingen roll: i Adobes profil `Coated FOGRA39` gav båda `C62 M0 Y100 K0`. För det gula gjorde det skillnad: `Perceptual` smutsade ner det med 6 % cyan, `Relative Colorimetric` höll det rent."
+    },
+    {
+      "note": "En skärmkorrektur är fortfarande gjord av ljus. Innan du litar på den sänker du skärmens ljusstyrka tills det vita ser ut som ett vitt pappersark som du håller bredvid."
+    },
+    {
+      "h": "Måste det lysa, köp en färg som lyser"
+    },
+    {
+      "p": "En neonfärg tar upp ljus med en våglängd och ger tillbaka det med en längre, utöver den vanliga reflexionen. Ett mätinstrument kan då visa mer än 100 %, vilket aldrig händer med cyan och gult. Men när konservatorer testade tolv fluorescerande akvarellfärger uteblev lystern i glödlampsljus, och de flesta av färgerna bleknade snabbt. Spara neon till sådant som lever ett kort liv inomhus."
+    },
+    {
+      "ul": [
+        "Neonfärg i pressen. `Pantone 802 C` är en neongrön tryckfärg med egen plåt, som trycks i ett femte tryckverk eller i en andra omgång i en fyrfärgspress. Be om pris både med och utan.",
+        "Neontoner, för små upplagor. Xerox säljer [fluorescerande cyan, magenta och gult](https://www.xerox.com/en-us/digital-printing/insights/fluorescent-colors) till några av sina digitalpressar, och cyan blandat med det gula ger en ny grön färg.",
+        "Neonpapper. Här är det arket som lyser, så det räcker att trycka med [enbart svart](https://www.onlineprinters.ie/c/material-guide/neon-paper).",
+        "En mörk granne, helt gratis. Vitt papper får allt grönt intill att se mörkare ut. Prova samma gröna färg på svart och [mät kontrasten](/blog/contrast-is-a-number)."
+      ]
+    },
+    {
+      "h": "Bedöm trycket i rätt ljus"
+    },
+    {
+      "p": "En grön färg som stämde mitt på dagen ser gulare ut på kvällen under en varm lampa. Tryckare bedömer färg i `D50`, ett standardiserat dagsljus, under de förhållanden som anges i [`ISO 3664`](https://committee.iso.org/standard/83759.html?browse=ics), senast reviderad 2025. Har du ingen sådan lampa bedömer du provtrycket och det färdiga arket vid samma fönster och samma tid på dagen."
+    },
+    {
+      "p": "Inför en stor upplaga beställer du ett färgbindande provtryck (contract proof): en digital utskrift enligt `ISO 12647-7`, med en remsa av färgfält att mäta på. Både du och tryckaren skriver under det, och uppstår det en tvist lägger du arket bredvid. För en neonfärg ber du om ett utstryk av själva tryckfärgen på det papper du har valt."
+    },
+    {
+      "h": "Välj den gröna färgen på papper först"
+    },
+    {
+      "p": "Öppna filen med din grafiska profil i dag, leta upp den starkaste färgen och slå på skärmkorrekturen. Faller färgen ihop letar du i en tryckt Pantoneguide efter ett grönt som du fortfarande tycker om, skriver upp receptet och gör skärmvärdet först därefter. Det säkraste gröna i offset är två fulltoner utan rasterpunkter, `C100 M0 Y100 K0`, ungefär `#009640` på skärmen. Skärmen får gärna behålla ett ljusare grönt, med ett eget värde. [Turkos och henna](/blog/kurdish-colour-words) väljs på samma sätt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vilken CMYK-kod har neongrönt?",
+      "a": "Det finns ingen: neongrönt ligger utanför det som de fyra tryckfärgerna klarar. På bestruket papper utgår du från `C50 M0 Y100 K0`, som i tryck blir ungefär `#95C11F`, eller beställer en neonfärg som `Pantone 802 C`."
+    },
+    {
+      "q": "Varför blir blått lila i tryck?",
+      "a": "Färgen innehåller för mycket magenta. `C100 M100 Y0 K0` blir i tryck ungefär `#312783`, som är violett. Vår tumregel: håll magenta minst 30 procentenheter under cyan, som i `C100 M70 Y0 K0`."
+    },
+    {
+      "q": "Blir det gröna starkare om filen skickas i RGB?",
+      "a": "Inte i en fyrfärgspress. Filen konverteras ändå till samma tryckfärger, bara senare och av någon annan. Konvertera den själv med tryckeriets profil, så ser du förlusten innan du betalar för den."
+    }
+  ]
+}

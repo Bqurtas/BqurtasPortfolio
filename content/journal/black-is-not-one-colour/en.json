@@ -1,0 +1,230 @@
+{
+  "title": "Why your black prints grey, and which one to use",
+  "subtitle": "Rich black, registration, small text and the black Photoshop mixes by itself: what each one is for, with recipes and ink limits.",
+  "short": [
+    "A full layer of black ink still reflects 2 % of the light on coated paper and more than 9 % on newsprint. On a large area the eye reads that as dark grey.",
+    "For large areas on coated paper, put colour under the black, for example `C60 M40 Y40 K100` (240 % of ink in all), but ask your print shop first.",
+    "Keep small text, thin lines and newspaper pages in `K100` alone, and leave the registration colour to the crop marks."
+  ],
+  "body": [
+    {
+      "p": "Put a photograph of a street at night on a page, draw a black box beside it and print the page. On the screen the two blacks were one. On paper there is a seam: the night in the picture is deep, and the box next to it is dark grey. The shadows of the photograph hold four inks. The box holds one."
+    },
+    {
+      "h": "One ink cannot swallow all the light"
+    },
+    {
+      "p": "Black ink is a thin film, and a little light always comes back from it. The reference measurements in the [registry of the International Color Consortium](https://registry.color.org/cmyk-registry/) show how much: a solid area of `K100` reflects 2.1 % of the light on coated paper, gloss or matt, and 9.4 % on newsprint. With the other three inks underneath, as in `C60 M45 Y45 K100`, the coated paper returns only 1.3 %."
+    },
+    {
+      "p": "Printers write this as `L*`, a scale on which 0 is perfect black and 100 perfect white. Here are three papers from that registry, with black alone, with that same colour under it (250 %) and with every ink at full strength (400 %)."
+    },
+    {
+      "table": {
+        "head": [
+          "Paper",
+          "`K100`",
+          "250 % of ink",
+          "400 % of ink"
+        ],
+        "rows": [
+          [
+            "Coated",
+            "16.0",
+            "11.0",
+            "8.7"
+          ],
+          [
+            "Uncoated",
+            "32.7",
+            "29.5",
+            "26.4"
+          ],
+          [
+            "Newsprint",
+            "36.8",
+            "34.5",
+            "31.9"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Compare two of the cells. All four inks at full strength on uncoated paper, 26.4, are still lighter than a single black ink on coated paper, 16.0. The paper decides more than any recipe. If a cover has to be truly black, settle the paper first."
+    },
+    {
+      "h": "Rich black puts colour under the black"
+    },
+    {
+      "p": "Rich black is `K100` with the other inks printed beneath it. A common recipe is `C60 M40 Y40 K100`, 240 % of ink in all, which brings `L*` on coated paper from 16 down to about 11: easy to see when the two lie side by side. Adobe’s InDesign help names a lighter one, `C40 M30 Y30 K100`. Cyan leads in both, because equal parts of the three inks turn brown."
+    },
+    {
+      "p": "The mixture can also lean to one side. With cyan alone, `C50 K100`, black turns cool and needs only 150 % of ink; the [German print federation](https://www.bvdm-online.de/fileadmin/user_upload/01_Global/Downloads_PDF_DOC/Downloads_Technik/MedienStandard_Druck_2018.pdf) describes about that much cyan under black solids. With magenta and yellow, `M50 Y50 K100`, it turns warm. That one is our own suggestion, for pages with wood, leather or skin."
+    },
+    {
+      "note": "Keep one rich black in the whole document, saved as a swatch, and ask the print shop for its recipe before you choose one. Its press and its paper come first."
+    },
+    {
+      "h": "Every paper has a ceiling for ink"
+    },
+    {
+      "p": "Add the four percentages and you have the total ink. With too much of it, the sheet cannot dry in time and marks the one on top. For sheet-fed offset, [ISO 12647-2](https://cdn.standards.iteh.ai/samples/57833/7916acb7ee6546419936f95a56cc9f36/ISO-12647-2-2013.pdf) recommends less than 330 % on coated paper and allows at most 350 %; on other papers it stops at 300 %. The widely used profile `ISO Coated v2 300 %` carries its limit in its name. Newspapers stop earlier: 220 % is recommended and 240 % the maximum, so `C60 M40 Y40 K100` already touches the ceiling."
+    },
+    {
+      "h": "Registration belongs to the crop marks"
+    },
+    {
+      "p": "The swatch called Registration looks like a perfect black. It is 100 % of every ink, 400 % in all, and it exists so that crop marks appear on every printing plate. In artwork it breaks every limit above, and for little: on coated paper, going from 250 % to 400 % lowers `L*` from 11.0 to 8.7."
+    },
+    {
+      "fig": "blacks",
+      "caption": "Four things that are all called black on the screen, with the ink each one needs on paper.",
+      "legend": [
+        "`K100` alone: 100 %",
+        "Rich black, `C60 M40 Y40 K100`: 240 %",
+        "Registration: 400 %, never for artwork",
+        "Small text in four inks: the edges drift apart"
+      ]
+    },
+    {
+      "h": "Small text wants one plate"
+    },
+    {
+      "p": "Each ink has its own plate, and the plates never meet perfectly. The [2004 edition of ISO 12647-2](https://law.resource.org/pub/in/bis/S01/is.15963.2.2012.pdf) allows two colours to drift apart by 0.08 mm on medium-sized presses and 0.12 mm elsewhere. We measured two fonts at 8 points: an upright stroke is 0.25 mm wide in Helvetica and about 0.18 mm in Noto Naskh Arabic. A drift of 0.12 mm is half of the first and two thirds of the second."
+    },
+    {
+      "p": "So set small text and thin lines in `K100` and let them print on top of the colours below. InDesign does this by itself for the Black swatch at 100 %, but not for tints or for a black you mixed yourself. A wide black bar across a photograph is the opposite case: printed on top, it lets the picture show through, so it needs rich black."
+    },
+    {
+      "p": "White text on rich black is the same problem turned inside out: four plates with the same small holes in them. When one plate slips, colour runs into the hole and thin letters fill in. Below about 9 points, our own rule of thumb, put white text on `K100` alone or make it bolder."
+    },
+    {
+      "h": "What Photoshop makes of `#000000`"
+    },
+    {
+      "p": "In an RGB picture, black is `#000000`. When you convert it to CMYK, the profile writes the recipe. Photoshop’s European setting, `Coated FOGRA39`, makes [`C91 M79 Y62 K97`](https://community.adobe.com/questions-671/black-vs-registration-838512) of it, 329 % of ink and one point under the recommended limit. `ISO Coated v2 300 %` holds it at [`C78 M68 Y58 K94`](https://community.adobe.com/questions-712/what-does-full-black-mean-in-cmyk-1058720), the American `SWOP v2` at `C75 M68 Y67 K90`. All three suit the shadows of a photograph and none suits small text, so keep text out of the picture file."
+    },
+    {
+      "p": "Grey text falls into the same trap. With `Coated FOGRA39`, `#666666` turns into about `C55 M46 Y45 K33`, four inks for one thin letter (our own calculation with Adobe’s profile). Use a tint of black instead, and stay dark: at small sizes take `K70` or more, because a tint is made of dots, and the dots fray the edges."
+    },
+    {
+      "h": "On a screen, choose by eye"
+    },
+    {
+      "p": "A screen has no ink to dry, so there a softer black is a matter of taste. `#111111` on white has a contrast of `18.88:1`, and `#000000` has `21:1`; both are far above the `4.5:1` that the [accessibility guideline of the web](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) requires for small text. [Contrast is a number](/blog/contrast-is-a-number) you can check. Keep these soft blacks on the screen, because in print each of them becomes four inks."
+    },
+    {
+      "h": "Which black goes where"
+    },
+    {
+      "table": {
+        "head": [
+          "Use",
+          "Recipe",
+          "Why"
+        ],
+        "rows": [
+          [
+            "Body text, thin lines",
+            "`K100`",
+            "One plate, nothing drifts"
+          ],
+          [
+            "Large area, coated paper",
+            "`C60 M40 Y40 K100`",
+            "Deep and neutral"
+          ],
+          [
+            "Large area, uncoated paper",
+            "`C40 M30 Y30 K100`",
+            "More ink hardly shows"
+          ],
+          [
+            "Cool black",
+            "`C50 K100`",
+            "Beside blue, snow, metal"
+          ],
+          [
+            "Warm black",
+            "`M50 Y50 K100`",
+            "Beside wood and skin"
+          ],
+          [
+            "Newspaper",
+            "`K100`",
+            "The ink limit is low"
+          ],
+          [
+            "Small white text",
+            "On `K100`",
+            "The letters stay open"
+          ],
+          [
+            "Grey text",
+            "`K70`",
+            "One ink, no colour cast"
+          ],
+          [
+            "Crop marks",
+            "Registration",
+            "They show on every plate"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Now let the program show you the difference. In the preferences of InDesign or Illustrator, under Appearance of Black, choose to display all blacks accurately. Until you do, `K100` is drawn on the screen as if it were perfect black. Afterwards it looks as grey as it will on paper, and you will find the seam before the print shop does."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the best rich black recipe?",
+      "a": "There is no single one. `C60 M40 Y40 K100` is a common start for coated paper, and uncoated paper needs less ink, because more of it hardly shows. The print shop’s own recipe comes first."
+    },
+    {
+      "q": "Can I use rich black for text?",
+      "a": "For large headlines, yes. For body text use `K100`: four plates cannot stay in line on thin strokes, and the letters get coloured edges."
+    },
+    {
+      "q": "Why does black look different on screen and in print?",
+      "a": "InDesign and Illustrator draw `K100` as perfect black unless you change the Appearance of Black setting, while on paper a single ink still reflects a few per cent of the light."
+    }
+  ],
+  "sources": [
+    {
+      "t": "CMYK characterization data registry (FOGRA39, FOGRA52, IFRA26)",
+      "by": "International Color Consortium",
+      "url": "https://registry.color.org/cmyk-registry/"
+    },
+    {
+      "t": "ISO 12647-2:2004 in its public Indian edition, IS 15963-2",
+      "by": "Bureau of Indian Standards",
+      "url": "https://law.resource.org/pub/in/bis/S01/is.15963.2.2012.pdf"
+    },
+    {
+      "t": "ISO 12647-3:2013, newspaper printing (preview)",
+      "by": "ISO",
+      "url": "https://cdn.standards.iteh.ai/samples/57840/c8726a71ded0402585f4279ad99db664/ISO-12647-3-2013.pdf"
+    },
+    {
+      "t": "MedienStandard Druck 2018",
+      "by": "Bundesverband Druck und Medien",
+      "url": "https://www.bvdm-online.de/fileadmin/user_upload/01_Global/Downloads_PDF_DOC/Downloads_Technik/MedienStandard_Druck_2018.pdf"
+    },
+    {
+      "t": "About overprinting and rich black in InDesign",
+      "by": "Adobe",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/color-output-and-separations/about-overprinting.html"
+    },
+    {
+      "t": "Trap preset options in InDesign",
+      "by": "Adobe",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/color-output-and-separations/trap-preset-options.html"
+    },
+    {
+      "t": "Managing colours for print",
+      "by": "University of Melbourne",
+      "url": "https://ms-kb.msd.unimelb.edu.au/print-room/file-preperation/managing-colours"
+    }
+  ]
+}

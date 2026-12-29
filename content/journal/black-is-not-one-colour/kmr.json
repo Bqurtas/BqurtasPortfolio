@@ -1,0 +1,193 @@
+{
+  "title": "Çima reş di çapê de gewr derdikeve û kîjan reş divê?",
+  "subtitle": "Reşê dewlemend (rich black), Registration, nivîsa biçûk û reşê ku Photoshop bi xwe çêdike: kîjan ji bo çi ye, bi reçete û sînorên hibirê.",
+  "short": [
+    "Qateke tijî ya hibira reş li ser kaxeza kuşe hê jî ji sedî 2yê ronahiyê vedigerîne, li ser kaxeza rojnameyê zêdetirî ji sedî 9. Li ser qadeke mezin çav vê wek gewrê tarî dibîne.",
+    "Ji bo qadên mezin li ser kaxeza kuşe rengan bixe binê reş, wek mînak `C60 M40 Y40 K100` (bi tevahî ji sedî 240 hibir), lê pêşî ji çapxaneya xwe bipirse.",
+    "Nivîsa biçûk, xêzên zirav û rûpelên rojnameyê tenê bi `K100` çap bike, û rengê Registration ji nîşanên birînê re bihêle."
+  ],
+  "body": [
+    {
+      "p": "Wêneyekî ku bi şev li kolanekê hatiye kişandin deyne ser rûpelekê, li kêleka wî çargoşeyeke reş xêz bike û rûpelê çap bike. Li ser ekranê herdu reş yek bûn. Li ser kaxezê sînorek di navbera wan de xuya dike: şeva di wêne de kûr e, lê çargoşeya li kêleka wî gewrê tarî ye. Di siyên wêne de çar hibir hene. Di çargoşeyê de yek heye."
+    },
+    {
+      "h": "Hibirek bi tenê nikare hemû ronahiyê daqurtîne"
+    },
+    {
+      "p": "Hibira reş qateke zirav e, û her tim hinek ronahî jê vedigere. Pîvandinên referansê yên di [tomara Konsorsiyûma Navneteweyî ya Rengan](https://registry.color.org/cmyk-registry/) de nîşan didin ka çiqas: li ser kaxeza kuşe, biriqok be an mat, qadeke tijî ya `K100` ji sedî 2,1ê ronahiyê vedigerîne, li ser kaxeza rojnameyê ji sedî 9,4. Dema ku her sê hibirên din li binê wê bin, wek `C60 M45 Y45 K100`, kaxeza kuşe tenê ji sedî 1,3yê vedigerîne."
+    },
+    {
+      "p": "Çapker vê bi `L*` dinivîsin: pîvaneke ku tê de 0 reşê temam û 100 spiyê temam e. Li jêr sê kaxezên ji heman tomarê hene: carekê bi reşê tenê, carekê bi heman rengan li binê wî (ji sedî 250), carekê jî bi hemû hibiran bi hêza tam (ji sedî 400)."
+    },
+    {
+      "table": {
+        "head": [
+          "Kaxez",
+          "`K100`",
+          "%250 hibir",
+          "%400 hibir"
+        ],
+        "rows": [
+          [
+            "Kuşe",
+            "16,0",
+            "11,0",
+            "8,7"
+          ],
+          [
+            "Bê kuşe",
+            "32,7",
+            "29,5",
+            "26,4"
+          ],
+          [
+            "Kaxeza rojnameyê",
+            "36,8",
+            "34,5",
+            "31,9"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Du xaneyên tabloyê bide ber hev. Li ser kaxeza bê kuşe her çar hibir bi hêza tam (26,4) hê jî ji reşê tenê yê li ser kaxeza kuşe (16,0) vekirîtir in. Kaxez ji her reçeteyê bêtir biryarê dide. Heke divê bergek bi rastî reş be, pêşî kaxezê diyar bike."
+    },
+    {
+      "h": "Reşê dewlemend rengan dixe binê reş"
+    },
+    {
+      "p": "Reşê dewlemend (rich black) `K100` e ku hibirên din li binê wî hatine çapkirin. Reçeteyeke berbelav `C60 M40 Y40 K100` e, bi tevahî ji sedî 240 hibir. Ew li ser kaxeza kuşe `L*` ji 16 dadixe nêzîkî 11: dema ku herdu li kêleka hev bin, ferq bi hêsanî tê dîtin. Rûpelên alîkariyê yên Adobeyê ji bo InDesignê reçeteyeke siviktir didin, `C40 M30 Y30 K100`. Di herduyan de cyan ji magenta û zer zêdetir e, ji ber ku ev her sê hibir bi rêjeyên wekhev dibin qehweyî."
+    },
+    {
+      "p": "Reş dikare hinekî sar an germ jî be. Tenê bi cyan, `C50 K100`, reş sar dibe û ji sedî 150 hibir têra wî dike; [yekîtiya çapxaneyan a Almanyayê](https://www.bvdm-online.de/fileadmin/user_upload/01_Global/Downloads_PDF_DOC/Downloads_Technik/MedienStandard_Druck_2018.pdf) ji bo binê qadên reş ên tijî qala nêzîkî ewqas cyan dike. Bi magenta û zer, `M50 Y50 K100`, reş germ dibe. Ya dawî pêşniyara me bi xwe ye, ji bo rûpelên ku dar, çerm an çermê mirov tê de hene."
+    },
+    {
+      "note": "Di tevahiya dosyeyê de tenê reşekî dewlemend bi kar bîne û wî wek nimûneya reng (swatch) tomar bike. Berî ku tu yekî hilbijêrî, reçeteya çapxaneyê bixwaze: makîne û kaxeza wan berî her tiştî tên."
+    },
+    {
+      "h": "Her kaxezê sînorê xwe yê hibirê heye"
+    },
+    {
+      "p": "Rêjeyên ji sedî yên her çar hibiran bide ser hev, tevahiya hibirê derdikeve. Heke hibir pir zêde be, tebeqe di wextê xwe de ziwa nabe û ya li ser xwe qirêj dike. Ji bo çapa ofset a bi tebeqeyan [ISO 12647-2](https://cdn.standards.iteh.ai/samples/57833/7916acb7ee6546419936f95a56cc9f36/ISO-12647-2-2013.pdf) li ser kaxeza kuşe kêmtirî ji sedî 330 pêşniyar dike û herî zêde destûra ji sedî 350 dide; li ser kaxezên din sînor ji sedî 300 ye. Navê profîla berbelav `ISO Coated v2 300 %` bi xwe sînorê wê dibêje. Ji bo rojnameyan sînor nizmtir e: ji sedî 220 tê pêşniyarkirin û herî zêde ji sedî 240 tê qebûlkirin, lewma `C60 M40 Y40 K100` li wir jixwe digihîje sînor."
+    },
+    {
+      "h": "Rengê Registration yê nîşanên birînê ye"
+    },
+    {
+      "p": "Nimûneya reng a bi navê Registration wek reşekî temam xuya dike. Ew ji sedî 100ê her hibirê ye, bi tevahî ji sedî 400, û armanca wê ew e ku nîşanên birînê li ser her qalibê çapê derkevin. Di sêwiranê de ew hemû sînorên jorîn derbas dike, û sûda wê jî hindik e: li ser kaxeza kuşe, heke ji sedî 250 hibir bibe ji sedî 400, `L*` tenê ji 11,0 dadikeve 8,7."
+    },
+    {
+      "fig": "blacks",
+      "caption": "Çar tiştên ku li ser ekranê ji hemûyan re reş tê gotin, û hibira ku her yek ji wan li ser kaxezê dixwaze.",
+      "legend": [
+        "`K100` bi tenê: ji sedî 100",
+        "Reşê dewlemend, `C60 M40 Y40 K100`: ji sedî 240",
+        "Registration: ji sedî 400, ji bo sêwiranê ti carî nabe",
+        "Nivîsa biçûk bi çar hibiran: kevî ji hev dişemitin"
+      ]
+    },
+    {
+      "h": "Nivîsa biçûk tenê qalibekî dixwaze"
+    },
+    {
+      "p": "Her hibirê qalibê xwe heye, û qalib ti carî tam nakevin ser hev. [Weşana 2004an a ISO 12647-2](https://law.resource.org/pub/in/bis/S01/is.15963.2.2012.pdf) destûrê dide ku du reng di makîneyên çapê yên bi mezinahiya navîn de 0,08 mm, di yên din de 0,12 mm ji hev bişemitin. Me du font bi 8 pûntoyan pîvan: xêza tîk a tîpê di Helveticayê de 0,25 mm fireh e, di Noto Naskh Arabic de nêzîkî 0,18 mm. Şemitîneke 0,12 mm nîvê ya yekem e û ji sê paran du parên ya duyem e."
+    },
+    {
+      "p": "Lewma ji bo nivîsa biçûk û xêzên zirav `K100` hilbijêre, û bila ew li ser rengên binê xwe bên çapkirin (overprint). InDesign ji bo nimûneya Black a ji sedî 100 vê bi xwe dike, lê ne ji bo tonên wê yên vekirî û ne jî ji bo reşê ku te bi xwe çêkiriye. Şerîteke reş a fireh li ser wêneyekî berevajiyê vê ye: heke ew li ser wêne bê çapkirin, wêne ji bin ve xuya dike, lewma reşê dewlemend jê re divê."
+    },
+    {
+      "p": "Nivîsa spî li ser reşê dewlemend heman pirsgirêk e, lê berevajî: çar qalib hene, û di her yekî de heman qulên biçûk. Dema ku qalibek bişemite, reng dikeve qulê û tîpên zirav tijî dibin. Rêgeza me ya pratîk ev e: nivîsa spî ya ji nêzîkî 9 pûntoyan biçûktir deyne ser `K100` bi tenê, an jî wê stûrtir bike."
+    },
+    {
+      "h": "Photoshop ji `#000000` çi çêdike"
+    },
+    {
+      "p": "Di wêneyekî RGB de reş `#000000` e. Dema ku tu wêne vediguherînî CMYKê, reçeteyê profîl dinivîse. Eyara ewropî ya Photoshopê, `Coated FOGRA39`, jê [`C91 M79 Y62 K97`](https://community.adobe.com/questions-671/black-vs-registration-838512) çêdike: ji sedî 329 hibir, xalekê di bin sînorê pêşniyarkirî de. `ISO Coated v2 300 %` wê li [`C78 M68 Y58 K94`](https://community.adobe.com/questions-712/what-does-full-black-mean-in-cmyk-1058720) radiwestîne, `SWOP v2` ya amerîkî li `C75 M68 Y67 K90`. Her sê ji bo siyên wêne baş in, lê ti yek ji wan ji bo nivîsa biçûk nabe; lewma nivîsê nexe nav dosyeya wêne."
+    },
+    {
+      "p": "Nivîsa gewr jî dikeve heman dafikê. Bi `Coated FOGRA39` rengê `#666666` dibe nêzîkî `C55 M46 Y45 K33`, ango çar hibir ji bo tîpeke zirav (hesabê me bi xwe ye, bi profîla Adobeyê). Li şûna wê toneke vekirî ya reş bi kar bîne, lê bila zêde vekirî nebe: ji bo tîpên biçûk `K70` an zêdetir hilbijêre, ji ber ku ev ton ji xalan pêk tê, û xal keviyên tîpan zivir dikin."
+    },
+    {
+      "h": "Li ser ekranê çavê te biryarê dide"
+    },
+    {
+      "p": "Li ser ekranê hibir tune ku ziwa bibe, lewma reşekî nermtir li wir meseleya zewqê ye. Kontrasta `#111111` li ser spî `18.88:1` e, ya `#000000` jî `21:1`; herdu gelek ji wê `4.5:1` bilindtir in ku [rêbernameya webê ya gihîştina hemû kesan](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ji bo nivîsa biçûk dixwaze. [Kontrast hejmarek e](/blog/contrast-is-a-number) û tu dikarî wê bipîvî. Van reşên nerm li ser ekranê bihêle, ji ber ku di çapê de her yek ji wan dibe çar hibir."
+    },
+    {
+      "h": "Kîjan reş bi kêrî çi tê"
+    },
+    {
+      "table": {
+        "head": [
+          "Bikaranîn",
+          "Reçete",
+          "Çima"
+        ],
+        "rows": [
+          [
+            "Nivîsa sereke, xêzên zirav",
+            "`K100`",
+            "Yek qalib e, tiştek naşemite"
+          ],
+          [
+            "Qada mezin, kaxeza kuşe",
+            "`C60 M40 Y40 K100`",
+            "Kûr e, bê meyla reng"
+          ],
+          [
+            "Qada mezin, kaxeza bê kuşe",
+            "`C40 M30 Y30 K100`",
+            "Hibira zêdetir hema hema xuya nake"
+          ],
+          [
+            "Reşê sar",
+            "`C50 K100`",
+            "Li kêleka şîn, berf û metal"
+          ],
+          [
+            "Reşê germ",
+            "`M50 Y50 K100`",
+            "Li kêleka dar û çermê mirov"
+          ],
+          [
+            "Rojname",
+            "`K100`",
+            "Sînorê hibirê nizm e"
+          ],
+          [
+            "Nivîsa spî ya biçûk",
+            "Li ser `K100`",
+            "Tîp tijî nabin"
+          ],
+          [
+            "Nivîsa gewr",
+            "`K70`",
+            "Yek hibir e, bê meyla reng"
+          ],
+          [
+            "Nîşanên birînê",
+            "Registration",
+            "Li ser hemû qaliban derdikevin"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Niha bila bername ferqê nîşanî te bide. Di InDesignê an Illustratorê de Preferences (eyar) veke, here beşa Appearance of Black (xuyabûna reş) û Display All Blacks Accurately (hemû reşan wek xwe nîşan bide) hilbijêre. Heta ku tu vê nekî, `K100` li ser ekranê wek reşê temam xuya dike. Paşê ew wek li ser kaxezê gewr dibe, û tu wî sînorî berî çapxaneyê dibînî."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reçeteya herî baş a reşê dewlemend (rich black) kîjan e?",
+      "a": "Reçeteyeke tenê tune. Ji bo kaxeza kuşe `C60 M40 Y40 K100` destpêkeke berbelav e; kaxeza bê kuşe kêmtir hibirê dixwaze, ji ber ku li wir hibira zêdetir hema hema xuya nake. Reçeteya çapxaneyê bi xwe berî hemûyan tê."
+    },
+    {
+      "q": "Reşê dewlemend ji bo nivîsê jî dibe?",
+      "a": "Ji bo sernavên mezin, erê. Ji bo nivîsa sereke `K100` bi kar bîne: çar qalib li ser xêzên zirav tam nakevin ser hev û keviyên tîpan rengîn dibin."
+    },
+    {
+      "q": "Çima reş li ser ekranê û di çapê de ne wek hev e?",
+      "a": "Heta ku tu eyara Appearance of Black neguherînî, InDesign û Illustrator `K100` wek reşê temam nîşan didin; lê li ser kaxezê hibirek bi tenê hê jî beşeke biçûk a ronahiyê, çend ji sedî, vedigerîne."
+    }
+  ]
+}

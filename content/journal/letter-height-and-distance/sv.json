@@ -1,0 +1,134 @@
+{
+  "title": "Hur stora bokstäver ska en skylt ha? Avståndet avgör",
+  "subtitle": "Bokstavshöjd för affischer, skyltar och stortavlor på 3, 10, 30 och 100 meters håll, i latinsk skrift och på sorani, och hur många pixlar bilden behöver.",
+  "short": [
+    "Räkna med 1 cm bokstavshöjd per 3 m avstånd och lägg till en tredjedel för sorani. På 10 m blir det 33 mm för latinska bokstäver och 44 mm för sorani.",
+    "I 60 km/h har du 6 sekunder på dig att läsa en tavla som är läsbar från 100 m. Sju ord är taket, och en säker blick rymmer fyra.",
+    "På 3 m slutar ögat se pixlar vid ungefär `29 ppi` och på 10 m vid `9 ppi`. Stortavelföretagen ber om 18 till 30 ppi i full storlek."
+  ],
+  "body": [
+    {
+      "p": "På en syntavla är bokstäverna på raden för normal syn 8,7 mm höga, och du läser dem från 6 m. Flytta tavlan till 60 m, så måste bokstäverna vara 87 mm höga, fast för dig ser de exakt likadana ut. Det ögat mäter är en vinkel, och från den utgår måtten på varje affisch, butiksskylt och stortavla."
+    },
+    {
+      "h": "Syntavlan är den nedre gränsen"
+    },
+    {
+      "p": "Vinkeln är försvinnande liten. En bokstav på raden `20/20` (visus 1,0) är [5 bågminuter hög, och varje streck är 1 bågminut brett](https://eyewiki.org/Visual_Acuity_Testing_in_Adults), där en bågminut är en sextiondels grad. På en vägg ger det 1,45 mm höjd per meter avstånd. I den storleken kan ett friskt öga, i bra ljus och med tid att titta, nätt och jämnt skilja ett E från ett F. Det är en gräns, aldrig ett mål."
+    },
+    {
+      "p": "Skyltmakare håller sig gott och väl över den. [Handboken från United States Sign Council](https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf) räknar med 30 fots avstånd för varje tum bokstavshöjd, alltså 2,8 mm per meter, och varnar för att det bara är ett genomsnitt, uppmätt på en testbana med få distraktioner. För livliga gator går den ner till 25 och 20 fot, vilket är 3,3 och 4,2 mm per meter. Ett ord helt i versaler behöver 15 % mer."
+    },
+    {
+      "h": "En centimeter för var tredje meter"
+    },
+    {
+      "p": "Ett värde som är lätt att komma ihåg är 1 cm bokstavshöjd per 3 m avstånd. Det är 3,3 mm per meter, samma siffra som Sign Council anger för en måttligt trafikerad gata. Utgå från avståndet där folk ska börja läsa, inte från platsen där de står framför dörren. I ett ord med latinska bokstäver mäter du versalen, i ett kurdiskt ord bokstaven alef."
+    },
+    {
+      "fig": "distance",
+      "caption": "Fyra bokstäver på fyra avstånd: var och en är högre än den förra, och ögat ser alla i samma storlek.",
+      "legend": [
+        "3 m",
+        "10 m",
+        "30 m",
+        "100 m: samma vinkel, alltså samma storlek för ögat"
+      ]
+    },
+    {
+      "h": "Den lilla haken kräver mer"
+    },
+    {
+      "p": "Sorani behöver större bokstäver än regeln säger. Vi mätte den lilla v-formade haken under ڕ i fyra typsnitt, alla i normal vikt. Dess höjd är 17 % av höjden på ett alef i NRT, 18 % i Arial, 24 % i Noto Naskh Arabic och 26 % i Noto Kufi Arabic. På syntavlan tar redan ett enda streck 20 % av bokstaven. Vid gränsen är alltså hela haken knappt större än ett streck, och ڕ blir till ر."
+    },
+    {
+      "p": "Därför lägger vi till en tredjedel, vilket ger 4 cm per 9 m. Det är vårt förslag och ingen standard. Har skylten båda skrifterna ger du båda höjden för sorani, så ser ingen av dem mindre ut. Ett typsnitt med öppen hake och tydliga prickar klarar sig med mindre, ett tunt med trånga hakar och prickar behöver mer, och [tre bokstäver avslöjar](/blog/kurdish-font-test) om typsnittet alls har hakarna. Tabellen förutsätter dagsljus, [stark kontrast](/blog/contrast-is-a-number) och en läsare som står rakt framför."
+    },
+    {
+      "table": {
+        "head": [
+          "Avstånd",
+          "Sign Councils genomsnitt",
+          "Bekvämt",
+          "För sorani"
+        ],
+        "rows": [
+          [
+            "3 m",
+            "8 mm",
+            "10 mm",
+            "13 mm"
+          ],
+          [
+            "10 m",
+            "28 mm",
+            "33 mm",
+            "44 mm"
+          ],
+          [
+            "30 m",
+            "83 mm",
+            "100 mm",
+            "133 mm"
+          ],
+          [
+            "100 m",
+            "278 mm",
+            "333 mm",
+            "444 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Ange höjderna i millimeter, inte i punkter. Teckenstorleken i punkter mäter en osynlig ruta runt bokstäverna, och varje typsnitt fyller sin ruta på sitt sätt: för ett alef på 44 mm behöver vi `204 pt` i Arial men bara `164 pt` i Noto Kufi Arabic. Rita en rektangel med den höjd du vill ha och förstora ordet tills bokstaven alef fyller rektangeln."
+    },
+    {
+      "h": "Sex sekunder rymmer färre ord än du tror"
+    },
+    {
+      "p": "Farten krymper avståndet. I 60 km/h kör en bil 16,7 m på en sekund, så en tavla som går att läsa från 100 m är läsbar i 6 sekunder. Sign Council räknar med en halv sekund för varje ord och lika mycket för en logotyp, sedan upp till en sekund har gått åt bara för att upptäcka skylten. Adams Outdoor, ett amerikanskt stortavelföretag, [ber om högst sju ord](https://www.adamsoutdoor.com/services/creative-services/)."
+    },
+    {
+      "p": "Färre är bättre, för alla de sekunderna är inte dina. [Trafiksäkerhetsforskning från USA](https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm) kopplar blickar som lämnar vägen i mer än 2 sekunder till en högre olycksrisk. Med en halv sekund per ord rymmer en säker blick fyra ord. Skriv budskapet för den blicken och låt telefonnumret stå på webbplatsen."
+    },
+    {
+      "h": "På avstånd räcker det med färre pixlar"
+    },
+    {
+      "p": "Samma vinkel ger svaret även för bilder. Detaljer som är finare än 1 bågminut går förlorade, och det motsvarar 0,29 mm per meter. På 3 m slutar ögat därför se pixlar vid ungefär `29 ppi`, på 10 m vid ungefär `9 ppi`, och på 100 m kan en enda pixel vara 29 mm bred utan att någon märker det."
+    },
+    {
+      "p": "Tryckerierna ber om mer, och det av goda skäl. Folk går ända fram till en affisch, liten text inne i en bild kräver skarpare kanter än ett ansikte, och ingen styr var betraktaren ställer sig. [Den amerikanska branschorganisationen för utomhusreklam](https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf) anger 18 till 20 ppi i full storlek för stortavlor och 80 till 100 ppi för busskurer, där läsaren står intill glaset."
+    },
+    {
+      "h": "Rita stortavlan i skala 1:10"
+    },
+    {
+      "p": "En sex meter bred tavla ritas inte sex meter bred. För den brittiska stortavlan 48-sheet, 6,1 × 3 m, ber [specifikationen](https://www.bauermediaoutdoor.co.uk/resources/specifications/48-sheet-billboards-specification) om en fil i skala 1:10, `609.6 × 304.8 mm`, med minst `300 ppi`. På väggen blir det 30 ppi, nästan exakt gränsen för ett öga på 3 meters håll. Allt annat krymper också: en bokstav på 333 mm ritas 33 mm hög, och en hårlinje på 0,1 mm blir 1 mm bred på den färdiga tavlan."
+    },
+    {
+      "note": "Skriv skalan i filnamnet, till exempel `1-10`, och behåll all text som vektorer. Då förblir bokstäverna skarpa oavsett vilken upplösning bilden har."
+    },
+    {
+      "h": "Skriv ut en rad och gå därifrån"
+    },
+    {
+      "p": "Testa vinkeln innan du beställer något. Skriv ut en rad av din text i verklig höjd, tejpa upp den på en vägg och backa till platsen där läsaren ska stå. En stortavla testar du i skala 1:10, eftersom en bokstav på 33 mm sedd från 10 m ser exakt ut som en på 333 mm sedd från 100 m. Be sedan någon som inte känner till texten att läsa den högt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur höga ska bokstäver vara för att gå att läsa på 10 meters håll?",
+      "a": "Ungefär 33 mm för latinsk skrift och 44 mm för sorani, mätt på versalen eller på alef. Sign Councils genomsnitt, för en väg med få distraktioner, är 28 mm."
+    },
+    {
+      "q": "Vilken upplösning behöver en stortavla?",
+      "a": "Oftast 18 till 30 ppi i full storlek, alltså 180 till 300 ppi i en fil i skala 1:10. Fråga företaget som trycker den, för en del vill ha mer."
+    },
+    {
+      "q": "Hur många ord får plats på en stortavla?",
+      "a": "Högst sju för den som kör förbi, och fyra går att läsa med en enda blick. En logotyp räknas som ett ord."
+    }
+  ]
+}

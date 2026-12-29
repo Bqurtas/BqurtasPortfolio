@@ -1,0 +1,212 @@
+{
+  "title": "Klarar ditt typsnitt kurdiska? Testa tre bokstäver",
+  "subtitle": "Ett test på en minut för sorani: vilka bokstäver som brukar saknas, hur en lånad bokstav bryter sönder ordet och vilka typsnitt på en Mac som klarar sig.",
+  "short": [
+    "Skriv ڕ ڵ ێ i typsnittet du vill använda. Om en av dem ser fetare eller magrare ut, eller verkar ritad av en annan hand, saknas den i typsnittet och programmet har lånat den från ett annat.",
+    "Skriv sedan en mening med alla 33 bokstäver i sorani och några korta ord där de är sammanbundna. Ett typsnitt kan ha en bokstav utan att kunna binda den till grannarna.",
+    "Av de 26 typsnittsfamiljer i `macOS 27.2.1` som har ett komplett arabiskt alfabet är det fem som skriver hela ord på sorani rätt: Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro och Damascus."
+  ],
+  "body": [
+    {
+      "p": "Skriv «شێر», det kurdiska ordet för lejon, i Baghdad, ett arabiskt typsnitt som följer med macOS. I stället för ett sammanbundet ord får du tre lösa bitar, och den mittersta är fetare än sina grannar, eftersom den är hämtad från ett annat typsnitt. Ingen varning dyker upp. Den första som märker felet är kanske en läsare framför den tryckta affischen."
+    },
+    {
+      "h": "”Stöder arabiska” lovar 28 bokstäver, men sorani har 33"
+    },
+    {
+      "p": "Ett typsnitt som säljs som arabiskt måste innehålla de 28 arabiska bokstäverna. Sorani använder 33, enligt [Unicodes lista för programutvecklare](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml). En del av de extra bokstäverna, som پ och گ, delar sorani med persiskan, och de finns i varje bra persiskt typsnitt. Men det gäller inte alla: enligt Unicodestandarden används ڕ och ڵ bara för sorani. En typsnittsformgivare som aldrig sätter ett kurdiskt ord har ingen anledning att sakna dem."
+    },
+    {
+      "p": "Vi ville ha siffror på det, så vi lät ett skript läsa de 369 typsnittsfilerna i `macOS 27.2.1`. Av familjerna som syns i en typsnittsmeny har 26 ett komplett arabiskt alfabet. Arton av dem saknar minst en av soranis bokstäver. Tabellen visar vilka bokstäver det gäller."
+    },
+    {
+      "table": {
+        "head": [
+          "Bokstav",
+          "Kodpunkt",
+          "Saknas i (av 26)",
+          "Vad som går fel"
+        ],
+        "rows": [
+          [
+            "ڕ",
+            "`U+0695`",
+            "18",
+            "Lånas; «پڕ» bryts i två"
+          ],
+          [
+            "ڵ",
+            "`U+06B5`",
+            "18",
+            "Lånas; «سڵاو» faller isär i fyra bitar"
+          ],
+          [
+            "ێ",
+            "`U+06CE`",
+            "18",
+            "Lånas; «شێر» faller isär i tre bitar"
+          ],
+          [
+            "ۆ",
+            "`U+06C6`",
+            "17",
+            "Lånas; «بۆ» går isär"
+          ],
+          [
+            "ە",
+            "`U+06D5`",
+            "17",
+            "Lånas, eller fuskas fram med ه och ett dolt tecken"
+          ],
+          [
+            "ک",
+            "`U+06A9`",
+            "12",
+            "Lånas, eller skrivs som arabiskt `ك U+0643`"
+          ],
+          [
+            "ی",
+            "`U+06CC`",
+            "12",
+            "Lånas, eller skrivs som arabiskt `ي U+064A`"
+          ],
+          [
+            "ڤ",
+            "`U+06A4`",
+            "5",
+            "Finns i de flesta typsnitt och säger därför inte mycket"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Samtliga arton saknar samma tre bokstäver, ڕ ڵ ێ. På den här datorn räcker alltså de tre för att avslöja dem alla, och därför börjar testet där. Att ett typsnitt är bra på persiska hjälper inte: sex av de arton har alla persiska bokstäver."
+    },
+    {
+      "h": "En lånad bokstav bryter sönder hela ordet"
+    },
+    {
+      "p": "När ett typsnitt saknar en bokstav hämtar macOS, webbläsare och Photoshop den från ett annat typsnitt, ett så kallat reservtypsnitt (fallback). I Photoshop heter funktionen skydd mot saknade tecken (glyph protection) och är påslagen från början. Den lånade bokstaven tar med sig sin egen vikt och stil. Värre är att bindningen försvinner där typsnittet byts. I macOS får båda grannarna samma form som när de står ensamma. Chrome kan behålla de sammanbundna formerna, men i vårt test möttes inte strecken."
+    },
+    {
+      "p": "En del ord döljer felet. I Baghdad håller «کوڕ» (pojke) ihop, eftersom و aldrig binder till bokstaven efter. Bara vikten på ڕ ändras. I samma typsnitt bryts «پڕ» (full) i två. Ett enda ord, valt på måfå, kan få ett dåligt typsnitt att se bra ut."
+    },
+    {
+      "h": "En bokstav kan finnas och ändå inte binda"
+    },
+    {
+      "p": "Av de 33 bokstäverna finns 24 i fyra former: fristående form och, i en sammanbunden grupp, begynnelse-, mitt- och slutform. De andra nio, bland dem ڕ, finns bara i två. Åtta familjer har alla 33, men tre av de åtta kan ändå inte skriva hela ord rätt. Arial Unicode MS har inga sammanbundna former för ڕ ڵ ۆ ێ. Courier New Regular ritar ێ mitt i ett ord som om ordet slutade där, och dess ە binder aldrig. Tahoma använder begynnelseformen av ێ även i mitten, så det uppstår en lucka i «شێر»."
+    },
+    {
+      "h": "En mening med alla bokstäver i sorani"
+    },
+    {
+      "p": "Dåliga bindningar syns inte när du bara radar upp alfabetet. Därför skrev vi en mening på 20 ord med alla 33 bokstäver och dessutom وو, och ett litet skript har bekräftat att alla är med. Meningen handlar om en glad gammal kvinna som varje höstkväll sitter över en kopp te på citadellets gård, läser en tidskrift och skriver dikter till sina barnbarn."
+    },
+    {
+      "specimen": "هەموو ئێوارەیەکی پایز، پیرەژنێکی ڕووخۆش لە حەوشەی قەڵا بەدیار فنجانێک چاوە گۆڤار دەخوێنێتەوە و لەسەر کاغەز شیعر بۆ نەوەکانی دەنووسێت."
+    },
+    {
+      "p": "Fem korta ord ger de former av ڕ ڵ ێ som saknas i meningen."
+    },
+    {
+      "table": {
+        "head": [
+          "Ord",
+          "Vad det visar"
+        ],
+        "rows": [
+          [
+            "«پڕ» (full)",
+            "ڕ i slutform"
+          ],
+          [
+            "«بڵێ» (säg det)",
+            "ڵ i mittform, ێ i slutform"
+          ],
+          [
+            "«گڵ» (jord)",
+            "ڵ i slutform"
+          ],
+          [
+            "«ماڵ» (hem)",
+            "ڵ i fristående form"
+          ],
+          [
+            "«ڕێ» (väg)",
+            "ێ i fristående form"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Så gör du testet: sex steg i ditt eget program"
+    },
+    {
+      "ol": [
+        "Arbeta i programmet där typsnittet ska användas. Godkänt i ett program garanterar inte godkänt i ett annat.",
+        "Skriv ڕ ڵ ێ bredvid ب س i 100 punkter eller mer. Jämför strecken och hur hakarna är ritade.",
+        "Klistra in meningen och läs den långsamt. Leta efter lösa bokstäver och skiftande vikt.",
+        "Klistra in de fem orden och sedan «سڵاو» (hej), där ڵ och ا ska smälta ihop till en enda form.",
+        "Sätt tre rader med det radavstånd du tänker använda och leta efter hakar som stöter ihop eller försvinner.",
+        "Upprepa med varje vikt du behöver. Varje vikt är ritad för sig och kan bli underkänd även om de andra håller, som Courier New visar."
+      ]
+    },
+    {
+      "ul": [
+        "**InDesign:** välj Adobe World-Ready Styckedisposition i menyn på panelen Stycke.",
+        "**Illustrator:** slå på Show Indic Options i textinställningarna och välj sedan en Middle Eastern & South Asian composer.",
+        "**Photoshop** `23.0` eller senare och **After Effects:** här finns ingen särskild composer att välja. Ange [styckets skrivriktning](https://helpx.adobe.com/photoshop/desktop/effects-filters/blur-sharpen-filters/work-with-arabic-and-hebrew-type.html): från höger till vänster.",
+        "**Webbläsare:** [fliken Typsnitt i Firefox](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/edit_fonts/index.html) visar namnet på varje typsnitt som faktiskt används i en text."
+      ]
+    },
+    {
+      "h": "Hakarna behöver plats över och under raden"
+    },
+    {
+      "p": "Bokstaven ڕ har sin hake under raden, medan ڵ och ێ har sina ovanför. Från den högsta haken till den lägsta mätte vi upp 1,09 till 1,27 gånger teckenstorleken i de fem typsnitt som blev godkända, i normal vikt, och 1,55 i Noto Kufi Arabic. Latinsk text, från H till p, behöver ungefär 0,9. Vid det vanliga förvalda radavståndet 1,2 hamnar två raders hakar tätt ihop eller krockar, och en trång knapp, mask eller undertextruta skär av dem. Utgå från 1,6; skälen står i artikeln om [kurdisk och latinsk text på samma sida](/blog/kurdish-and-latin-on-one-page)."
+    },
+    {
+      "fig": "kurdish-marks",
+      "caption": "Överst ڕ ڵ ێ med den plats som hakarna behöver, nederst samma bokstäver med för tätt radavstånd.",
+      "legend": [
+        "Haken under ڕ behöver plats under raden",
+        "Hakarna över ڵ och ێ behöver plats ovanför",
+        "Ett för tätt radavstånd skär av båda"
+      ]
+    },
+    {
+      "h": "Fel bokstav kan se rätt ut"
+    },
+    {
+      "p": "Ibland är det tangentbordet det är fel på, inte typsnittet. Ett arabiskt tangentbord skriver `ي U+064A` och `ك U+0643` där sorani ska ha ی och ک. Mitt i ett ord syns ingen skillnad. I slutet av ett ord behåller den första sina två prickar, och en sökning kan missa ordet, eftersom en dator jämför koder och inte former. Samma sak händer när ە är hopsatt av ه och det dolda tecknet `U+200C`. Byt ut sådana tecken innan du bedömer ett typsnitt."
+    },
+    {
+      "h": "Typsnitten på en Mac: godkända och underkända"
+    },
+    {
+      "ul": [
+        "**Alla bokstäver, rätt bindningar:** Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro, Damascus.",
+        "**Alla bokstäver, trasiga bindningar:** Arial Unicode MS, Courier New, Tahoma.",
+        "**Bokstäver saknas:** 18 familjer, bland dem Al Nile, Baghdad, Beirut, DecoType Naskh, Muna och Waseem."
+      ]
+    },
+    {
+      "p": "Resultaten gäller `macOS 27.2.1`. Ett annat system har andra versioner av samma typsnitt. Testa typsnittet i ditt senaste kurdiska arbete redan nu. Spara meningen och de fem orden i en liten fil, och öppna den innan du köper eller installerar nästa typsnitt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Har Arial stöd för kurdiska?",
+      "a": "Ja, versionen som följer med `macOS 27.2.1` har alla 33 bokstäver i sorani och binder dem rätt. Arial Unicode MS, ett annat typsnitt i samma meny, har också bokstäverna men binder inte ڕ ڵ ۆ ێ."
+    },
+    {
+      "q": "Vilka gratis typsnitt fungerar för kurdiska (sorani)?",
+      "a": "Noto Naskh Arabic och Noto Kufi Arabic är båda gratis och har öppen licens. Vi testade de gamla versionerna `1.01` och `1.02` och de senare `2.021` och `2.109`, i normal och fet vikt: alla bokstäver finns och alla bindningar håller."
+    },
+    {
+      "q": "Varför är vissa bokstäver i min kurdiska text tjockare än andra?",
+      "a": "Typsnittet saknar de bokstäverna, så programmet har hämtat dem från ett annat. Det hjälper inte att ändra storlek eller avstånd. Välj ett typsnitt som har ڕ ڵ ێ."
+    }
+  ]
+}

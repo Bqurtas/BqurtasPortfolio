@@ -1,0 +1,231 @@
+{
+  "title": "A professional portrait: one window, three distances",
+  "subtitle": "Where to put the person, the white sheet and the camera, with settings for camera and phone and a plan for ten minutes.",
+  "short": [
+    "Switch off every lamp. Seat the person about 1 m from the window, level with its far edge, and turn the face until the light arrives from about 45°.",
+    "Hold a white sheet on the dark side, as near as the frame allows. The nearer it is, the lighter the shadow; a black cloth does the opposite.",
+    "Stand at least 1.5 m away with 50 to 85 mm, or with the 2× or 3× camera of a phone. Focus on the nearer eye and keep the original file."
+  ],
+  "body": [
+    {
+      "p": "Around 1654 Rembrandt drew a model in the corner of his Amsterdam studio, beside a window. The room had four windows, [all of them facing north](https://www.rembrandthuis.nl/en/rembrandt-van-rijn/): without direct sun, light stays even and changes little during the day. You need only one. The portrait then depends on three distances you can measure with a tape: from the face to the glass, to a white sheet, and to the camera."
+    },
+    {
+      "fig": "window-plan",
+      "caption": "The room from above: light from one side, a sheet that sends part of it back, and a camera that keeps its distance.",
+      "legend": [
+        "Window",
+        "Person",
+        "White sheet",
+        "Camera"
+      ]
+    },
+    {
+      "h": "First switch off the lamp"
+    },
+    {
+      "p": "The colour of light is measured in kelvin: daylight is around `5500 K`, about `6000 K` under cloud, a warm household bulb `2700 K` to `3000 K`. Let both fall on one face and one cheek turns blue, the other orange, and white balance can repair only one. So every lamp goes off, the television too. If the sun comes straight in, hang a thin white curtain: it becomes the light, and the hard shadow beside the nose softens."
+    },
+    {
+      "h": "Sit at the edge of the window, not the middle"
+    },
+    {
+      "p": "Opposite the middle of the window the light comes exactly from the side and cuts the face in two. Put the chair about 1 m from the glass, level with the edge farther from the camera, so that the window is ahead of the person and to one side. If the window reaches the floor, cover its lower half: the light should come from above the eyes."
+    },
+    {
+      "p": "Then ask the person to turn the head slowly towards the glass. Stop when a small triangle of light appears on the dark cheek, just under the eye. The light now comes from about 45°, a pattern photographers call Rembrandt light. Each eye should hold a small bright window, at ten or two o’clock. That is the catchlight; eyes without it look lifeless."
+    },
+    {
+      "h": "A window does not fade like a bulb"
+    },
+    {
+      "p": "The light of a bare bulb falls with the square of the distance: twice as far, a quarter of the light. A window close by is too large for that rule. [Tests by American cinematographers](https://theasc.com/article/revisiting-and-updating-inverse-square-law/) found that a soft source follows it closely only from a distance equal to its own diagonal. For a window of 1 × 1.5 m that is 1.8 m."
+    },
+    {
+      "table": {
+        "head": [
+          "Distance",
+          "Light from a bulb",
+          "From a 1 × 1.5 m window"
+        ],
+        "rows": [
+          [
+            "0.5 m",
+            "400%",
+            "200%"
+          ],
+          [
+            "1 m",
+            "100%",
+            "100%"
+          ],
+          [
+            "2 m",
+            "25%",
+            "34%"
+          ],
+          [
+            "3 m",
+            "11%",
+            "16%"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The last column is our own arithmetic, for evenly bright glass. With the person at 1 m, a wall opposite the window, 3 m from it, gets about one sixth of the light on the face. A side wall, which the light only grazes, gets less still, and the background goes dark by itself. Move the person back to 2 m and the opposite wall gets almost half: the room appears. The first distance chooses the background."
+    },
+    {
+      "h": "The sheet decides how dark the shadow is"
+    },
+    {
+      "p": "Hang a white bed sheet on the dark side of the face, opposite the window. Moved from 1 m to 0.5 m, it sends about two and a half times as much light back (our arithmetic, for a sheet of 1.5 × 2 m). It must be white: a coloured cloth lends its colour to the skin. Even a tablecloth will do; [Nikon’s magazine](https://www.nikon.ie/en_IE/learn-and-explore/magazine/tips-and-tricks/how-to-photograph-with-indoor-light) describes sitters who held one under the chin. For more drama hang a black cloth, which returns almost nothing."
+    },
+    {
+      "h": "At 1.5 m the nose is its own size again"
+    },
+    {
+      "p": "A selfie from 30 cm makes the base of the nose look about 30 percent wider than a picture from 1.5 m, [researchers at Rutgers and Stanford calculated](https://www.rutgers.edu/news/selfies-drive-self-image-and-may-lead-many-seek-plastic-surgery). The lens is innocent. At 30 cm the nose is much closer than the ears, and a wide lens tempts you to come that near. Choose your place first, 1.5 to 2 m from the face at eye height, then the lens that fills the frame from there."
+    },
+    {
+      "note": "A phone can change cameras without telling you. In weak light, or when the face is too near for the 3× lens, you may get an enlarged piece of the main camera’s picture ([Apple describes the switch](https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum)). The cure is light and distance: chair closer to the window, phone farther from the face."
+    },
+    {
+      "h": "Ten minutes with someone who is not a model"
+    },
+    {
+      "p": "Set the camera or phone before the person sits down; the ten minutes are for talking, not for buttons. The table holds our starting points. At 85 mm, `f/2.8` and 1.5 m the sharp zone is only about 5 cm deep (our arithmetic, full-frame camera), so the focus belongs on the eye nearer to you. A soft far eye looks natural; a soft near eye looks like a mistake."
+    },
+    {
+      "table": {
+        "head": [
+          "Setting",
+          "Camera",
+          "Phone"
+        ],
+        "rows": [
+          [
+            "Lens",
+            "50 to 85 mm",
+            "2× or 3×"
+          ],
+          [
+            "Aperture",
+            "`f/2.8` to `f/4`",
+            "fixed; artificial blur off"
+          ],
+          [
+            "Shutter",
+            "`1/125 s` or faster",
+            "automatic; hold still"
+          ],
+          [
+            "ISO",
+            "automatic, up to `3200`",
+            "automatic"
+          ],
+          [
+            "White balance",
+            "daylight, `5500 K`",
+            "automatic; no filters"
+          ],
+          [
+            "Focus",
+            "the nearer eye",
+            "press on the nearer eye until it locks"
+          ],
+          [
+            "Brightness",
+            "skin texture visible in the bright cheek",
+            "slide down a little after the lock"
+          ],
+          [
+            "File",
+            "RAW and JPEG",
+            "largest size, RAW if offered"
+          ]
+        ]
+      }
+    },
+    {
+      "ol": [
+        "Before the person sits: lamps off, lens wiped, cables cleared, the wall at least 2 m behind the chair.",
+        "Minute 1: say how long it will take. Nobody relaxes without knowing the end.",
+        "Minute 2: one test frame. Check the eyes, the bright cheek and the edges, then move the sheet.",
+        "Minutes 3 to 5: ask about their work and shoot in the second after each answer. Do not ask for a smile; ask for a long breath out.",
+        "Minute 6: show the best frame so far. It helps more than praise.",
+        "Minute 7: the black cloth instead of the sheet, five frames.",
+        "Minute 8: step back to 2.5 m for the designer’s wide frame.",
+        "Minutes 9 and 10: choose three frames together and save the originals."
+      ]
+    },
+    {
+      "p": "Glasses are mirrors. If the window shows in them, lower the chin a little, lift the arms of the glasses above the ears, or turn the head until the reflection slides out. Do it now: removing a reflection afterwards means painting an eye."
+    },
+    {
+      "h": "What the designer needs from the picture"
+    },
+    {
+      "ul": [
+        "**Room** above the head and on one side, at least one head wide, for a title and crops to `4:5` and `9:16`.",
+        "**Whole shoulders.** A designer can cut them later but cannot grow them back.",
+        "**A plain background** far behind the person: easy to cut out, and calm enough for words.",
+        "**Light from one side**, the same side for everybody in a series, so a team page looks like one page.",
+        "**The original file**, sent as a document, because chat apps shrink photos. What may be changed in it afterwards is [a subject of its own](/blog/what-you-may-not-move)."
+      ]
+    },
+    {
+      "h": "Take the same face three times today"
+    },
+    {
+      "p": "Same window, same person: from 30 cm with the 1× camera, from 60 cm with 2×, from about 90 cm with 3×. The face is the same size in all three; the nose is not. Put them side by side and ask the person which one looks like them."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I take a professional headshot at home with a phone?",
+      "a": "Yes, in good window light. Stand at least 1.5 m away, use the 2× or 3× camera and lock the focus on the nearer eye. A phone falls behind in dark rooms and very large prints."
+    },
+    {
+      "q": "Which window is best for a portrait?",
+      "a": "One without direct sun at that hour. In the northern hemisphere that is a north window for almost the whole day, a west window in the morning and an east window in the afternoon. If the sun is on the glass, hang a thin white curtain."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Museum guide in English: the large studio, p. 58–59 (PDF)",
+      "by": "Rembrandt House Museum, Amsterdam",
+      "url": "https://www.rembrandthuis.nl/wp-content/uploads/2026/06/Rembrandthuis-gids_EN_LR.pdf"
+    },
+    {
+      "t": "The beginner’s guide to White Balance",
+      "by": "Nikon",
+      "url": "https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/tips-and-tricks/the-beginners-guide-to-white-balance"
+    },
+    {
+      "t": "How to Shop for Lightbulbs",
+      "by": "Office of the Ohio Consumers’ Counsel",
+      "url": "https://occ.ohio.gov/factsheet/how-shop-lightbulbs"
+    },
+    {
+      "t": "Revisiting — and Updating — Inverse-Square Law",
+      "by": "American Society of Cinematographers",
+      "url": "https://theasc.com/article/revisiting-and-updating-inverse-square-law/"
+    },
+    {
+      "t": "Selfies Drive Self-Image and May Lead Many to Seek Plastic Surgery",
+      "by": "Rutgers University",
+      "url": "https://www.rutgers.edu/news/selfies-drive-self-image-and-may-lead-many-seek-plastic-surgery"
+    },
+    {
+      "t": "How to photograph with indoor light",
+      "by": "Nikon",
+      "url": "https://www.nikon.ie/en_IE/learn-and-explore/magazine/tips-and-tricks/how-to-photograph-with-indoor-light"
+    },
+    {
+      "t": "Shooting window-light portraits",
+      "by": "Fujifilm",
+      "url": "https://www.fujifilm-x.com/en-gb/stories/shooting-window-light-portraits/"
+    }
+  ]
+}

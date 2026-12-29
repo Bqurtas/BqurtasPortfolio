@@ -1,0 +1,233 @@
+{
+ "title": "Reqemên soranî: ٤ ji bo xwendinê, 4 ji bo telefonê",
+ "subtitle": "Sê cureyên reqeman û tevgera wan: ji bo pirtûk, poster, lîsteya bihayan û vîdyoya soranî kîjan baş e, û çima hejmara telefonê berevajî dibe.",
+ "short": [
+  "Ji bo soraniya ku mirov dixwînin ٤ bi kar bîne; di tabloya Unicode a Hikûmeta Herêma Kurdistanê de ev cure heye. `۴` forma farisî ye, û cudahî tenê di 4, 5 û 6an de xuya dibe.",
+  "Ji bo hejmara telefonê, mezinahî, kod û vîdyoyê 4 bi kar bîne. Eyara ji çepê ber bi rastê ve komên van reqeman bi rêz dihêle, lê komên bi ٠ heta ٩ dîsa ji rastê ve rêz dibin.",
+  "Hemû reqemên ku çav bi carekê dibîne bila ji heman cure bin. Li ser postera bi hejmara telefonê 4 ji bo hemûyan biryarê dide; du zimanên li kêleka hev dikarin her yek cureyê xwe biparêzin."
+ ],
+ "body": [
+  {
+   "p": "Banknoteke Iraqê ya 25.000 dînarî ji cizdana xwe derxe. Li rûyê pêşîn di du goşeyan de ٢٥٠٠٠ heye, û dîrok û hejmara seriyê jî bi heman reqeman in. Li pişta wê, di nav peyvên îngilîzî de, sê caran `25000` heye. [Banka Navendî ya Iraqê](https://cbi.iq/page/89) ji bo her rû yek ziman û yek cureyê reqeman daniye. Ji bo sêwirana bi soranî ev nîvê bersivê ye. Nîvê din ew e ka kî pêşî rastî hejmarê tê: xwendevanek an makîneyek."
+  },
+  {
+   "h": "Cure tenê di 4, 5 û 6an de eşkere dibe"
+  },
+  {
+   "p": "Di karê bi soranî de sê cureyên reqeman digihîjin hev. Şiklê 0, 1, 2, 3, 7, 8 û 9an di reqemên erebî-hindî û yên farisî de yek e. Ji 26 malbatên fontên erebî yên `macOS 27.2.1`, di 18an de herdu cure temam in, û di 17 ji van de ew heft reqem tam wek hev in. Lewma sala li ser salnameyeke 2027an nabêje ka bi kîjan cure hatiye nivîsandin. Ya 2026an digot, bi reqema xwe ya dawî."
+  },
+  {
+   "table": {
+    "head": [
+     "Cure",
+     "Unicode",
+     "4, 5, 6",
+     "Li ku tê bikaranîn"
+    ],
+    "rows": [
+     [
+      "Erebî-hindî",
+      "`U+0660–U+0669`",
+      "`٤٥٦`",
+      "Iraq, piraniya Rojhilata Erebî; soranî"
+     ],
+     [
+      "Erebî-hindî yê berfireh (farisî)",
+      "`U+06F0–U+06F9`",
+      "`۴۵۶`",
+      "Îran, Efxanistan, Pakistan"
+     ],
+     [
+      "Ewropî",
+      "`U+0030–U+0039`",
+      "`456`",
+      "Mexrib; hemû nivîsên bi tîpên latînî"
+     ]
+    ]
+   }
+  },
+  {
+   "fig": "numerals",
+   "caption": "Reqemên 4, 5 û 6 bi her sê cureyan. Heft reqemên din di herdu cureyên pêşîn de wek hev in.",
+   "legend": [
+    "Erebî-hindî",
+    "Erebî-hindî yê berfireh, forma farisî",
+    "Ewropî"
+   ]
+  },
+  {
+   "p": "Ya ku xwendevanan şaş dike xelek e. Di ٤٥٦ de ew pênc e, di `406` de sifir e, û ٥ bi tena serê xwe dikare wek tîpa ە bê xwendin. Lewma hemû reqemên ku çav bi carekê dibîne, li ser posterekê, kartekê an ekranekê, bila ji heman cure bin."
+  },
+  {
+   "h": "Tabloya fermî ٤ dibêje, navendên nûçeyan 4 dinivîsin"
+  },
+  {
+   "p": "Di [tabloya Unicode a kurdî](https://web.archive.org/web/20201117194216/http://unicode.ekrg.org/ku_unicodes.html) de, ku ya beşa teknolojiya agahiyê ya Hikûmeta Herêma Kurdistanê ye, ji bo soranî tenê ٠ heta ٩ hene. [Daneyên Unicodeê yên ji bo soranî](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml) jî heman cure wek eyara destpêkê datînin, ji bo Îranê jî, û klavyeya soranî ya Macê wî cureyî dinivîse."
+  },
+  {
+   "p": "Di pratîkê de du adet hene. Di 29ê Kanûna 2026an de me hejmart. Di destpêka 160 gotarên rasthatî yên Wîkîpediyaya soranî de 1.608 ji 1.662 reqeman ٠ heta ٩ bûn. Di rûpelên sereke yên pênc malperên nûçeyan ên soranî de 2.603 ji 2.605 reqeman 0 heta 9 bûn. Di sê rûpelên nûçeyan ên kurdî de, ku bi tîpên erebî li Îranê tên amadekirin, 1.375 ji 1.528 reqeman 0 heta 9 bûn û tenê 17 farisî bûn. Ev hejmartineke biçûk e û pirtûk tê de tune ne, lê eşkere ye ku xwendevanên soranî hînî herdu cureyan in, hem ٤ hem jî 4."
+  },
+  {
+   "h": "Di InDesignê de Arabic tê wateya 0 heta 9"
+  },
+  {
+   "p": "Di van navan de dafikek heye ku dîrokê vedaye. Koka her sê cureyan li Hindistanê ye. Di sala 662yan de Severus Sebokht, metranekî li Keneshrayê, li ber çemê Firatê, pesnê [hesabkirina bi neh nîşanan](https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/) da. Paşê Erebên rojhilat û yên rojava ew bi awayên cuda xêz kirin, û Ewropayê formên rojavayî bi rêya Spanyayê girtin; li wir ew di destnivîseke sala 976an de hene."
+  },
+  {
+   "p": "Lewma Ewropî ji 4 re dibêjin reqema erebî, û di erebiya fermî de ٤ reqema hindî ye. InDesign 2027 jî wisa dike: li cem wê Arabic `0123456789` e û Hindi ٠١٢٣٤٥٦٧٨٩ e. Di brîfê de, ango di kurteya kar de, reqemê bi xwe binivîse, ne navê wê."
+  },
+  {
+   "h": "Di pirtûkên dibistanê yên soranî de ٢ bi goşe ye"
+  },
+  {
+   "p": "Di nav cureyekî de jî şikil diguhere. Reqema ٢ ya pirtûkên dibistanê yên soranî ji xêzeke asoyî û yeke tîk pêk tê, ku di yek goşeyê de digihîjin hev; wêneyên wê di [daxwazeke vekirî ya ji bo projeya Noto Arabic](https://github.com/notofonts/arabic/issues/273) de hene. Ji 26 malbatan tenê çar wê wisa xêz dikin, lê Noto Kufi Arabic a belaş jî wisa dike. Noto Naskh Arabic, Arial û Times New Roman taseke kûr didin ٢, wek ٣ ya ku diranekî wê ketiye. Ji bo pirtûka zarokan ya bi goşe hilbijêre."
+  },
+  {
+   "h": "Reqem li cihê xwe dimînin, nîşanên navbera wan dilivin"
+  },
+  {
+   "p": "Di nav hejmarê de xaneya herî mezin li çepê ye, di soranî de jî wek di îngilîzî de. Tiştê ku dikeve navbera du hejmaran li gorî rêgezeke din tevdigere, û piştî peyveke soranî [Unicode](https://www.unicode.org/reports/tr9/) her sê cureyan wek hev dibîne. Tablo nîşan dide ka me di `macOS 27.2.1` de çi nivîsand û çi xuya bû; herduyan ji çepê ve bixwîne."
+  },
+  {
+   "table": {
+    "head": [
+     "Hejmar",
+     "Me nivîsand",
+     "Xuya bû"
+    ],
+    "rows": [
+     [
+      "Navbera salan",
+      "`2010-2020`",
+      "`2020-2010`"
+     ],
+     [
+      "Dîrok, bi bendikan",
+      "`28-12-2026`",
+      "`2026-12-28`"
+     ],
+     [
+      "Dîrok, bi xêzên xwar",
+      "`28/12/2026`",
+      "`28/12/2026`"
+     ],
+     [
+      "Ji sedî",
+      "`50%`",
+      "`%50`"
+     ],
+     [
+      "Di bin sifirê de",
+      "`-5`",
+      "`5-`"
+     ],
+     [
+      "Mezinahî",
+      "`1080 × 1920`",
+      "`1920 × 1080`"
+     ],
+     [
+      "Telefon",
+      "`0750 000 0000`",
+      "`0000 000 0750`"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Xêza xwar, xal, du xal û valahiya neqetandî du hejmaran bi hev ve digirin; bendik, xêza dirêj, `×` û valahiya asayî wan berdidin. Hin ji van guherînan bê zirar in: [di alfabeya erebî de nîşana ji sedî li çepê ye](https://www.w3.org/TR/alreq/), navbera salan jixwe ji rastê tê xwendin, û dîroka zivirî heman roj e. Nîşana minusê dişibe xêzekê, lewma bi peyvan binivîse: «5 di bin sifirê de». Lê vîdyoya tîk bûye asoyî, û kes nikare telefonî wê hejmarê bike."
+  },
+  {
+   "p": "Çareya asayî ew e ku tu hejmarê veqetînî: `U+2066` li pêşiya wê û `U+2069` li pey wê, li ser webê `dir=ltr`, an qutiyeke nivîsê ya serbixwe ku ji çepê ber bi rastê ve ye. Ev yek 0 heta 9 û cureyê farisî rast dike. Komên bi ٠ heta ٩ berevajî dimînin, ji ber ku valahiya asayî di navbera du hejmarên wisa de her tim ji rastê ber bi çepê ve diçe. Li wir valahiya neqetandî bi kar bîne, `U+00A0` (li ser Macê Option û Space); di ceribandina me de wê her sê cure bi rêz hiştin."
+  },
+  {
+   "note": "Me motorên nivîsê yên `macOS 27.2.1` û Chrome 159 ceribandin, ne yên InDesign, Illustrator an After Effects. Tu di kîjan bernameyê de bixebitî jî, hejmarê di dosyeya qediyayî de reqem bi reqem bixwîne."
+  },
+  {
+   "h": "Lîsteya bihayan bi `11111` û `22222` biceribîne"
+  },
+  {
+   "p": "Mirov bihayan bi hêsanî dide ber hev heke firehiya hemû reqeman yek be û stûn li aliyê rastê rêzkirî be, ji ber ku xaneya yekan di her cure de li rastê ye. Bi stûrahiya asayî 19 ji 26 malbatan hemû reqemên ٠ heta ٩ bi yek firehiyê xêz dikin. Ji bo 0 heta 9 tenê heşt wisa dikin; di heftan de ev reqem qet tune ne û ji Helveticayê tên deynkirin. Arial 1ên li kêleka hev nêzîkî hev dike, lewma `11111` ji `22222` ji sedî 11 kurttir e. Di stûnên bihayan de kerningê neçalak bike."
+  },
+  {
+   "h": "Telefon û vîdyo reqema 4 dixwazin"
+  },
+  {
+   "p": "Hejmara telefonê di dawiyê de digihîje makîneyekê, û lînka webê ya ku telefon dike [ji bilî 0 heta 9 ti reqemê qebûl nake](https://www.rfc-editor.org/rfc/rfc3966). Di vîdyoyê de jî 4 hilbijêre. Di cureyê ٠ heta ٩ de sifir xalek e; di 26 malbatan de bilindahiya wê ji sedî 14 heta 42yê bilindahiya ١ ye, û dema ku hejmar bi lez derbas dibe, xal bi hêsanî wek xala dawiya hevokê tê dîtin. Heke hejmar bi maskeyekê vebe, binêre ka [kîjan reqem pêşî xuya dibe](/blog/moving-kurdish-letters)."
+  },
+  {
+   "h": "Yek rêgez: kî pêşî rastî hejmarê tê?"
+  },
+  {
+   "p": "Ev tablo pêşniyara me ye, ne standard e. Dema ku xwendevan û makîne li ser heman posterê rastî hejmarê tên, makîne biryarê dide: xwendevanê soranî 4 nas dike, lê lînka telefonê ٤ nas nake."
+  },
+  {
+   "table": {
+    "head": [
+     "Kar",
+     "Reqem",
+     "Çawa"
+    ],
+    "rows": [
+     [
+      "Pirtûk, kovar an rapora soranî",
+      "٤",
+      "Navbera salan bi peyvan: ji ٢٠١٠ heta ٢٠٢٠"
+     ],
+     [
+      "Soranî ji bo xwendevanên li Îranê",
+      "٤",
+      "`۴` tenê di nivîsa farisî de"
+     ],
+     [
+      "Kurmanciya bi tîpên latînî",
+      "`4`",
+      "Wek her nivîsa latînî"
+     ],
+     [
+      "Poster an karta bi hejmara telefonê",
+      "`4`",
+      "Ji bo hemû hejmarên li ser wê"
+     ],
+     [
+      "Lîsteya bihayan, menu",
+      "٤ an `4`",
+      "Yek cure, firehiya wekhev"
+     ],
+     [
+      "Mezinahî, encama maçê, kod",
+      "`4`",
+      "Veqetandî, an di qutiya xwe de"
+     ],
+     [
+      "Vîdyo, hejmara ku diguhere",
+      "`4`",
+      "Li ser telefonê lê binêre"
+     ],
+     [
+      "Du ziman li kêleka hev",
+      "Her ziman yên xwe",
+      "Ji bo her ziman yek cure"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Dosyeya herî dawî ya ku te bi soranî şandiye veke û tê de li ٤ û `۴` û 4an bigere. Heke li ser rûpelekê du ji wan hebin, yekê hilbijêre. Paşê PDFa qediyayî veke, ne notên xwe, û telefonî hejmarê bike, tam wek ku li wir hatiye nivîsandin."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Di kurdî de kîjan reqem tên bikaranîn?",
+   "a": "Di soranî de hem ٠ heta ٩ hem jî 0 heta 9 tên bikaranîn. Dema ku me di Kanûna 2026an de hejmart, di destpêka 160 gotarên Wîkîpediyaya soranî de 1.608 ji 1.662 reqeman ٠ heta ٩ bûn, ango cureyê ku di tabloya Unicode a Hikûmeta Herêma Kurdistanê de heye; di rûpelên sereke yên pênc malperên nûçeyan ên soranî de 2.603 ji 2.605 reqeman 0 heta 9 bûn. Kurmanciya bi tîpên latînî 0 heta 9 bi kar tîne."
+  },
+  {
+   "q": "Cudahiya di navbera ٤ û `۴` de çi ye?",
+   "a": "Herdu jî tên wateya çar. Soranî û Iraq ٤ (`U+0664`) bi kar tînin; Îran, Efxanistan û Pakistan `۴` (`U+06F4`). Ji bo komputerê ew du karakterên cuda ne."
+  },
+  {
+   "q": "Çima hejmara telefonê di nivîsa soranî de berevajî dibe?",
+   "a": "Valahiya asayî dihêle ku rêz ji rastê ber bi çepê ve bidome, lewma cihên komên hejmarê diguherin. Valahiyên neqetandî têxe navbera koman, an hejmarê bê valahî binivîse."
+  }
+ ]
+}

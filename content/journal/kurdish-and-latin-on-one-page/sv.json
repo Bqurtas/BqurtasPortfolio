@@ -1,0 +1,192 @@
+{
+  "title": "Kurdisk text ser liten ut bredvid engelsk: så gör du",
+  "subtitle": "Hur mycket större arabiska bokstäver behöver vara bredvid latinska: två snabba mätningar för storlek och vikt samt utgångsvärden för radavstånd och spalter.",
+  "short": [
+    "Samma teckenstorlek är inte samma storlek för ögat. Dela höjden på ett latinskt x med höjden på ett kurdiskt ە, så får du kurdiskans storlek, oftast 105 till 120 % av den latinska textens.",
+    "Ge sorani ett radavstånd på 1,6 till 1,9 där latinsk text får 1,4 till 1,5. Lägg ingen extra luft mellan sammanbundna bokstäver, och betona ord med vikt, färg eller storlek.",
+    "Låt varje språk börja från sitt eget håll. Parenteser vänder sig av sig själva, pilar gör det inte, och spalternas ordning bestämmer du."
+  ],
+  "body": [
+    {
+      "p": "Sätt ett kurdiskt ord i Arial och sedan en gång till i Times New Roman, i versionerna som följer med `macOS 27.2.1`. I normal vikt blir de två identiska: alla 33 bokstäver i sorani är ritade exakt likadant i båda typsnitten, punkt för punkt. Bredvid engelsk text i Times ser ordet nästan lagom stort ut. Bredvid engelsk text i Arial ser det för litet ut. Ingenting har hänt med kurdiskan, bara grannen är en annan."
+    },
+    {
+      "h": "Teckenstorleken mäter rutan, inte bokstaven"
+    },
+    {
+      "p": "Teckenstorleken är höjden på en osynlig ruta, och den som ritar typsnittet bestämmer hur mycket av rutan en bokstav fyller. I latinsk text bedömer ögat storleken efter x-höjden, alltså höjden på ett litet x. På sorani har ە den rollen. Vi räknade omkring 140 000 bokstäver i de kurdiska artiklarna på den här webbplatsen: 18 av 100 är ە, ungefär dubbelt så många som av den näst vanligaste bokstaven. När x och ە är lika höga ser inget av språken ut att vara på besök."
+    },
+    {
+      "h": "Dela x med ە"
+    },
+    {
+      "p": "Skriv x och ە i 100 punkter i de två typsnitten, konvertera bokstäverna till konturer och läs av hur högt var och en når över baslinjen. Dela höjden på x med höjden på ە, så har du kurdiskans storlek i förhållande till den latinska texten. Metoden är vår egen. Här är den prövad på sex par, i normal vikt och med ە i fristående form. För arabisk text tar du i stället ett fristående ه: det är exakt lika högt som ە i alla sex typsnitten nedan."
+    },
+    {
+      "table": {
+        "head": [
+          "Par",
+          "x",
+          "ە",
+          "Kurdisk storlek"
+        ],
+        "rows": [
+          [
+            "Noto Sans, Noto Kufi Arabic",
+            "53,6",
+            "49,5",
+            "108 %"
+          ],
+          [
+            "Noto Serif, Noto Naskh Arabic `1.01`",
+            "53,6",
+            "45,7",
+            "117 %"
+          ],
+          [
+            "Arial",
+            "51,9",
+            "43,0",
+            "121 %"
+          ],
+          [
+            "Times New Roman",
+            "44,7",
+            "43,0",
+            "104 %"
+          ],
+          [
+            "Vazirmatn",
+            "52,8",
+            "44,5",
+            "119 %"
+          ],
+          [
+            "Microsoft Sans Serif",
+            "51,8",
+            "45,4",
+            "114 %"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Riktvärdet att börja från, omkring 105 till 120 %, bygger på par som de här. Det latinska typsnittet betyder lika mycket som det kurdiska, och det gör versionen också: i den senare utgåvan `2.021` av Noto Naskh Arabic är ە bara 40,8 högt, och paret hamnar på 131 %. Kvoten är en utgångspunkt, men ögat avgör: även Geeza Pro bredvid Helvetica Neue ger 131 %, och det tycker vi ser för stort ut. Typsnittsformgivare vill ha samma balans inom ett enda typsnitt. Edo Smitshuijzen skriver för Khatt Foundation att [den latinska x-höjden och höjden på de arabiska öglorna](https://www.khtt.net/en/page/1562/letter-proportions-in-dual-script-fonts.) måste vara lika. När typsnittet inte har löst det får den som formger sidan göra det."
+    },
+    {
+      "fig": "two-scripts",
+      "caption": "Överst har båda orden samma teckenstorlek, nederst är det kurdiska ordet satt i 120 %.",
+      "legend": [
+        "Den gemensamma baslinjen",
+        "Den latinska x-höjden",
+        "De kurdiska bokstävernas kropp efter förstoringen"
+      ]
+    },
+    {
+      "h": "Regular är inte lika mörkt i alla typsnitt"
+    },
+    {
+      "p": "Efter storleken kommer svärtan. Vi satte samma texter på båda språken och mätte hur stor del bokstäverna täcker av en remsa som är lika hög som teckenstorleken. Noto Sans och Noto Kufi Arabic täcker båda omkring 19 %, så de är jämbördiga sida vid sida. Noto Serif täcker också omkring 19 %, men Noto Naskh Arabic bara omkring 14 %. Inte ens naskh i fet vikt, med 18 till 19 %, är mörkare än Noto Serif i normal vikt."
+    },
+    {
+      "p": "Para därför ihop typsnitten efter strecken. En kufi, vars streck är nästan jämntjocka, hör ihop med en sanserif. En naskh, som växlar mellan tjockt och tunt, hör ihop med en antikva och får en kraftigare vikt än den latinska texten, om familjen har en sådan. Titta sedan på sidan från två meters håll och kisa. Om ett av språken sticker ut som en blek eller mörk fläck ändrar du vikten, inte storleken."
+    },
+    {
+      "h": "Ge sorani luft mellan raderna, inte mellan bokstäverna"
+    },
+    {
+      "p": "Sorani har hakar och prickar över och under bokstäverna, och svansarna når långt ner. Börja med ett radavstånd på 1,4 till 1,5 för latinsk text och 1,6 till 1,9 för sorani. Noto-typsnitten pekar åt samma håll: i versionerna vi har är det inbyggda radavståndet 1,36 i Noto Sans, 1,70 i Noto Naskh Arabic och 1,91 i Noto Kufi Arabic. Ge varje språk sitt eget värde, även på samma sida. En kompromiss för båda klämmer ihop kurdiskan eller drar isär den latinska texten."
+    },
+    {
+      "p": "Extra luft mellan bokstäverna, så kallad spärrning, delar ett sammanbundet ord i bitar. [CSS-specifikationen](https://www.w3.org/TR/css-text-3/) säger åt webbläsare att inte spärra där det skulle bryta en bindning, men ett layoutprogram gör kanske bara som du säger. För sorani är värdet noll. Måste en rubrik fylla en viss bredd väljer du en större teckenstorlek eller andra ord."
+    },
+    {
+      "h": "Sorani saknar versaler och kursiv, även i en logotyp"
+    },
+    {
+      "p": "Arabisk skrift, som sorani skrivs med, har inga versaler och ingen tradition av kursiv. Ett lutande kurdiskt ord är oftast ett upprätt ord som programmet har tvingat på sned. Där engelskan har kursiv eller ett ord i versaler ger du kurdiskan en kraftigare vikt, en färg eller en större storlek. Håll dig sedan till samma markering genom hela arbetet."
+    },
+    {
+      "p": "I en tvåspråkig logotyp står de två namnen ensamma och stora, så ögat mäter dem mot varandra. Latinska versaler har ingen x-höjd. Jämför i stället H med ا. I våra sex par ligger de nära varandra i höjd: i samma teckenstorlek är ا allt från 5 % lägre till 12 % högre. Här behåller kurdiskan alltså sin storlek eller ändras bara lite. Gör sedan strecken lika tjocka och ställ båda namnen på samma baslinje."
+    },
+    {
+      "h": "Varje språk börjar från sitt eget håll"
+    },
+    {
+      "p": "Kurdiska börjar vid högerkanten, latinsk text vid vänsterkanten. I två spalter sätter du kurdiskan till höger och den latinska texten till vänster. Då hamnar de raka kanterna ytterst, och de ojämna möts i mitten. Parenteser och citattecken som «» vänder sig av sig själva, eftersom Unicode har märkt dem som speglade tecken. Pilar är inte märkta, så dem får du vända själv. Kurdiska har också egna former av komma, semikolon och frågetecken (، ؛ ؟), och siffrorna följer [sina egna regler](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "Kurdiska skrivs också med latinska bokstäver"
+    },
+    {
+      "p": "Kurmanji med latinska bokstäver har engelskans 26 och fem till: ê î û ş ç, med versalerna Ê Î Û Ş Ç. Av de 140 typsnittsfamiljer i `macOS 27.2.1` som har hela alfabetet från a till z har 96 också alla de extra bokstäverna. De andra 44 saknar ş, i en vikt eller i alla. Gill Sans har ş i fet vikt men inte i normal, så en rubrik kan vara rätt och texten under den fel. Börja med att skriva ş. För sorani finns [ett eget test](/blog/kurdish-font-test)."
+    },
+    {
+      "h": "Utgångsvärden för din nästa sida"
+    },
+    {
+      "table": {
+        "head": [
+          "Vad",
+          "Latinsk text",
+          "Sorani"
+        ],
+        "rows": [
+          [
+            "Storlek",
+            "100 %",
+            "105–120 %"
+          ],
+          [
+            "Radavstånd",
+            "1,4–1,5",
+            "1,6–1,9"
+          ],
+          [
+            "Spärrning",
+            "Noll",
+            "Alltid noll"
+          ],
+          [
+            "Betoning",
+            "Kursiv, fet",
+            "Vikt, färg, storlek"
+          ],
+          [
+            "Typsnittspar",
+            "Sanserif eller antikva",
+            "Kufi eller naskh"
+          ],
+          [
+            "Börjar från",
+            "Vänster",
+            "Höger"
+          ]
+        ]
+      }
+    },
+    {
+      "ul": [
+        "**CSS:** `size-adjust` i regeln `@font-face` för det kurdiska typsnittet bygger in kvoten i själva typsnittet. Radavståndet lägger du i `:lang(ckb)`, och `font-synthesis: none` stoppar falsk kursiv.",
+        "**InDesign:** skapa ett styckeformat för varje språk. I ett stycke med latinsk text förstorar ett [GREP-format](https://helpx.adobe.com/indesign/desktop/format-and-style-text/text-styles/create-grep-styles.html) med `[\\x{0600}-\\x{06FF}]+` varje kurdiskt ord automatiskt."
+      ]
+    },
+    {
+      "p": "Värdena är våra egna och tänkta som en början. Ta en sida som du redan har satt på två språk, mät x och ە och ändra bara kurdiskans storlek. Lägg sedan den gamla och den nya sidan bredvid varandra."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur stor ska kurdisk text vara bredvid engelsk?",
+      "a": "Oftast 105 till 120 % av den engelska textens storlek, beroende på vilka två typsnitt du använder. Bredvid engelska i 10 punkter börjar du med kurdiska i 11 och jämför sedan höjden på ە med höjden på x."
+    },
+    {
+      "q": "Finns det kursiv på kurdiska?",
+      "a": "Inte i arabisk skrift. Där använder du en kraftigare vikt, en färg eller en större storlek. Kurmanji med latinska bokstäver kan ha äkta kursiv."
+    },
+    {
+      "q": "Ska kurdiskan stå till höger eller vänster på en tvåspråkig sida?",
+      "a": "I två spalter står den till höger, så att båda språken börjar i ytterkanten. Står språken över varandra lägger du det språk överst som de flesta av dina läsare använder."
+    }
+  ]
+}

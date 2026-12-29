@@ -1,0 +1,190 @@
+{
+  "title": "À Erbil, l’heure dorée dure de 50 à 57 minutes",
+  "subtitle": "Heure dorée et coucher du soleil à Erbil, mois par mois en 2027 : les horaires, les minutes que prennent montagnes et toits, et comment employer celles qui restent.",
+  "short": [
+    "Le 15 du mois, la lumière dorée du soir commence à Erbil entre 16 h 11 en décembre et 18 h 45 en juin. Elle dure de 50 à 57 minutes, dont environ deux tiers avant le coucher du soleil.",
+    "Ces heures valent pour un horizon plat : c’est le cas à l’ouest d’Erbil, mais à l’est, les montagnes retardent le soleil de 5 à 13 minutes. Un toit en prend environ 6 par degré de hauteur.",
+    "L’air pur avive les couleurs ; de mai à août, la poussière les pâlit. Réglez la balance des blancs sur lumière du jour, exposez pour la zone la plus claire et restez pour la lumière bleue."
+  ],
+  "body": [
+    {
+      "p": "Le 15 décembre 2027, à Erbil (Hewlêr), le soleil se couche à 16 h 50. La lumière dorée dure alors depuis 40 minutes environ, et il lui en reste 18 : qui vient pour le coucher du soleil en a déjà manqué les deux tiers. En juin, la même lumière commence à 18 h 45, deux heures et demie plus tard."
+    },
+    {
+      "h": "Elle dure moins d’une heure et survit au coucher du soleil"
+    },
+    {
+      "p": "« Heure dorée » est une expression de photographes, pas une norme. Pour nous, elle dure le temps que le soleil descende de 6° au-dessus de l’horizon à 4° au-dessous ; de là jusqu’à 6° au-dessous, c’est l’heure bleue. [Dans une comparaison de cinq applications photo](https://photoephemeris.com/en-GB/articles/magical-gold-and-blue-confusion-in-the-twilight-zone/), trois retenaient ces limites pour l’heure dorée ; les deux autres n’étaient même pas d’accord entre elles. À Erbil, le soleil met de 50 à 57 minutes à parcourir ces dix degrés."
+    },
+    {
+      "p": "Le tableau donne le 15 de chaque mois de 2027 pour le centre-ville. Nous l’avons calculé avec [les équations du calculateur solaire de la NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html), l’agence océanique et atmosphérique américaine ; il est exact à environ une minute près. D’un jour à l’autre, les heures du soir se décalent d’une minute et demie au plus. L’horloge reste à `UTC+3` toute l’année. Le matin, la lumière chaude commence de 16 à 18 minutes avant le lever du soleil."
+    },
+    {
+      "table": {
+        "head": [
+          "Mois",
+          "Matin, dès le lever",
+          "Soir, jusqu’au coucher",
+          "Doré jusqu’à"
+        ],
+        "rows": [
+          [
+            "Janvier",
+            "07:14 à 07:53",
+            "16:34 à 17:12",
+            "17:30"
+          ],
+          [
+            "Février",
+            "06:52 à 07:28",
+            "17:09 à 17:45",
+            "18:01"
+          ],
+          [
+            "Mars",
+            "06:16 à 06:49",
+            "17:37 à 18:11",
+            "18:27"
+          ],
+          [
+            "Avril",
+            "05:31 à 06:06",
+            "18:03 à 18:37",
+            "18:54"
+          ],
+          [
+            "Mai",
+            "04:58 à 05:35",
+            "18:26 à 19:03",
+            "19:20"
+          ],
+          [
+            "Juin",
+            "04:46 à 05:24",
+            "18:45 à 19:23",
+            "19:41"
+          ],
+          [
+            "Juillet",
+            "04:58 à 05:35",
+            "18:44 à 19:22",
+            "19:40"
+          ],
+          [
+            "Août",
+            "05:22 à 05:57",
+            "18:20 à 18:55",
+            "19:11"
+          ],
+          [
+            "Septembre",
+            "05:46 à 06:20",
+            "17:38 à 18:12",
+            "18:28"
+          ],
+          [
+            "Octobre",
+            "06:10 à 06:45",
+            "16:54 à 17:29",
+            "17:45"
+          ],
+          [
+            "Novembre",
+            "06:40 à 07:18",
+            "16:19 à 16:56",
+            "17:13"
+          ],
+          [
+            "Décembre",
+            "07:07 à 07:47",
+            "16:11 à 16:50",
+            "17:08"
+          ]
+        ]
+      }
+    },
+    {
+      "fig": "sun-year",
+      "caption": "Mois par mois, de quatre heures du matin à plus de huit heures du soir ; dans chaque bande dorée, la ligne marque le lever ou le coucher du soleil.",
+      "legend": [
+        "Heure dorée du matin",
+        "Jour",
+        "Heure dorée du soir",
+        "Nuit"
+      ]
+    },
+    {
+      "h": "Le soir suit le tableau, pas le matin"
+    },
+    {
+      "p": "Le tableau suppose un horizon plat ; nous l’avons comparé à l’horizon réel avec [les données d’altitude SRTM](https://www.opentopodata.org/datasets/srtm/). Erbil est bâtie dans une plaine, et là où le soleil se couche, le relief prend à peine une minute. Là où il se lève, les montagnes dépassent l’horizon de 0,7° à 2,2°. D’après nos calculs, elles le retardent de 5 minutes en janvier et d’environ 13 en juin, quand il se lève à côté du sommet du mont Safeen : des 38 minutes dorées qui suivent le lever du soleil en juin, il en reste environ 25."
+    },
+    {
+      "h": "Chaque degré de toit coûte 6 minutes"
+    },
+    {
+      "p": "Les toits prennent plus que les montagnes, et votre main suffit à les mesurer. À bout de bras, [l’auriculaire couvre environ 1° et les trois doigts du milieu environ 5,5°](https://nightsky.jpl.nasa.gov/news/236/). Comptez depuis la hauteur de vos yeux, où se trouve l’horizon plat, jusqu’au toit d’en face. Près de l’horizon, le soleil descend d’un degré en 6 minutes environ : un toit haut de deux auriculaires prend les 11 à 13 dernières minutes avant le coucher indiqué au tableau, et un toit haut de ces trois doigts ne laisse que 5 minutes environ de soleil doré direct."
+    },
+    {
+      "p": "Le même angle vous dit où vous placer. Quand le soleil est à 6°, une ombre mesure 9,5 fois la hauteur de ce qui la projette. Pour avoir la lumière dès la première minute, laissez entre vous et les immeubles situés à l’ouest dix fois leur hauteur : 150 mètres pour un immeuble de 15."
+    },
+    {
+      "q": "Le tableau vous donne les minutes ; le toit d’en face vous les reprend."
+    },
+    {
+      "h": "La poussière rend le couchant plus pâle, pas plus rouge"
+    },
+    {
+      "p": "La lumière rasante est chaude parce qu’elle traverse plus d’air : à 6°, environ 9 fois plus que si le soleil était au zénith, et à l’horizon environ 38 fois (notre calcul, avec [la formule de la masse d’air](https://www.pveducation.org/pvcdrom/properties-of-sunlight/air-mass)). L’air diffuse le violet et le bleu hors du faisceau ; le jaune, l’orange et le rouge arrivent jusqu’à nous. Ce bleu diffusé éclaire les ombres : elles prennent des tons froids, et les murs des tons chauds."
+    },
+    {
+      "p": "[L’air pur donne les couleurs les plus vives](https://www.spc.noaa.gov/publications/corfidi/sunset/), écrit Stephen Corfidi, du service météorologique national des États-Unis ; la brume sèche et la poussière les réduisent à du jaune pâle et à du rose. De 1992 à 2009, [la station météo d’Erbil](https://www.ijs.uobaghdad.edu.iq/index.php/eijs/article/view/13158) a relevé de la poussière 146 fois en mai et 7 fois en janvier. De mai à août, les pires mois, commencez tôt, avant que le soleil ne s’enfonce dans la brume, et comptez sur un soir d’hiver bien clair pour le rouge profond."
+    },
+    {
+      "h": "De juin à décembre, le couchant se déplace de près de 60°"
+    },
+    {
+      "p": "En juin, le soleil se couche à l’ouest-nord-ouest, à 300° environ sur une boussole réglée sur le nord géographique ; en décembre à l’ouest-sud-ouest, à 241° ; aux équinoxes plein ouest, à 270°. Un objectif de `35 mm` sur un plein format n’embrasse pas les deux extrêmes. Un mur exposé au nord ne reçoit le soleil du soir que de l’équinoxe de mars à celui de septembre environ, un mur exposé au sud pendant l’autre moitié de l’année."
+    },
+    {
+      "p": "C’est la citadelle d’Erbil qui le montre le mieux. Elle est bordée d’[un mur continu de façades](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf) tournées dans toutes les directions, sur une butte haute de 20 à 30 mètres. Un soir de juin, les maisons orientées à l’ouest-nord-ouest prennent la lumière de face ; en décembre, ce sont celles qui regardent l’ouest-sud-ouest. Pour refaire une photo que vous avez vue, cherchez d’abord en quel mois elle a été prise."
+    },
+    {
+      "h": "Arrivez 20 minutes en avance et restez pour le bleu"
+    },
+    {
+      "ol": [
+        "Soyez sur place 20 minutes avant l’heure du tableau et choisissez le cadrage tant que la lumière est encore ordinaire.",
+        "Réglez la balance des blancs sur lumière du jour (`5200 K` sur un Canon). Le réglage automatique est fait [pour corriger la couleur de la lumière](https://asia.canon/en/support/8201031500), et cette couleur est justement ce que vous venez chercher.",
+        "Exposez pour la zone la plus claire que vous voulez garder : activez l’alerte de surexposition et descendez par tiers d’IL jusqu’à ce que le ciel ou le mur cesse de clignoter.",
+        "Jusqu’au coucher, le soleil est une petite lampe à lumière dure. Servez-vous-en pour les bâtiments : là où il ne fait qu’effleurer un mur, la brique et l’enduit prennent du relief.",
+        "Pour un portrait avant le coucher, mettez le soleil derrière la personne et, devant elle, un mur clair ou un carton blanc.",
+        "Pendant 16 à 18 minutes après le coucher, c’est le ciel entier qui sert de lampe. Votre modèle peut regarder vers l’ouest sans plisser les yeux, et ce qui brille, verre, montre ou voiture, ne renvoie aucun reflet dur.",
+        "Restez, avec un trépied. Après l’heure de la dernière colonne viennent 10 à 12 minutes de lumière bleue, pendant lesquelles une seule exposition suffit pour le ciel et les lumières de la ville."
+      ]
+    },
+    {
+      "note": "Le 20 mars, soir des feux de Newroz : arrivée à 17 h 21, lumière dorée dès 17 h 41, coucher du soleil à 18 h 15, doré jusqu’à 18 h 31, bleu jusqu’à 18 h 41 environ. Pendant ces dix dernières minutes, les flammes et le ciel tiennent dans une seule exposition."
+    },
+    {
+      "h": "Cette semaine, mesurez un horizon"
+    },
+    {
+      "p": "Allez à l’endroit que vous photographiez le plus souvent : une vitrine, une cour d’école, votre propre toit. Tournez-vous vers l’ouest, comptez les doigts entre le niveau de vos yeux et les toits, et notez les minutes perdues à côté du tableau. À partir de là, le tableau est le vôtre. Les soirs où la poussière ou une tour l’emporte, [une fenêtre](/blog/one-window-portrait) suffit pour un portrait."
+    }
+  ],
+  "faq": [
+    {
+      "q": "À quelle heure commence l’heure dorée à Erbil ?",
+      "a": "Le 15 du mois, la lumière dorée du soir commence entre 16 h 11 en décembre et 18 h 45 en juin, et finit entre 17 h 08 et 19 h 41. De 2024 à 2031, les heures restent à deux minutes près celles de ce tableau."
+    },
+    {
+      "q": "L’Irak passe-t-il à l’heure d’été ?",
+      "a": "Non. [Le Conseil des ministres a supprimé l’heure d’été](https://data.iana.org/time-zones/tzdb/asia) en mars 2008, [la Région du Kurdistan a fait de même](https://www.timeanddate.com/news/time/iraq-dumps-daylight-saving.html), et l’horloge est restée à `UTC+3` depuis. Une application qui affiche en été un coucher du soleil plus tardif d’une heure suit une règle périmée."
+    },
+    {
+      "q": "Ces heures valent-elles pour Souleimaniye et Dohouk ?",
+      "a": "Presque. D’après nos calculs, la lumière dorée du soir commence de 4 à 7 minutes plus tôt à Souleimaniye qu’à Erbil, et de 2 à 6 minutes plus tard à Dohouk. Les montagnes sont proches des deux villes : mesurez-y aussi l’horizon."
+    }
+  ]
+}

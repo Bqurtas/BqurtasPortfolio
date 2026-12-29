@@ -1,0 +1,180 @@
+{
+  "title": "Utfall i tryck: tre millimeter som ingen ser",
+  "subtitle": "Det här ska stämma i filen innan den går till tryckeriet: utfall, säkerhetsmarginal, falsar, krypning, bilder och typsnitt, med tio punkter att bocka av.",
+  "short": [
+    "Låt färg och bilder som når kanten fortsätta 3 mm utanför skärlinjen (1/8 tum, alltså 3,175 mm, i USA) och håll texten 5 mm innanför den.",
+    "Kniven skär på 0,1 mm när. De 3 extra millimetrarna fångar upp det som händer innan dess: papper som växer i fuktig luft, falsning, klammerhäftning och laminering.",
+    "Kontrollera sedan falsar, krypning, typsnitt och `300 ppi` i tryckt storlek, och exportera `PDF/X-4` eller `PDF/X-1a`, beroende på vad tryckeriet vill ha."
+  ],
+  "body": [
+    {
+      "p": "Ett A4-ark är 210 mm brett. Ändå får ett ark på 208 mm säljas som A4, eftersom ISO 216, standarden bakom A-formaten, tillåter 2 mm åt vardera hållet. Måtten i din fil är exakta, men papper, falsmaskiner och knivar har alla en tolerans. Att förbereda en fil för tryck är att lämna plats åt den."
+    },
+    {
+      "h": "Det är inte knivens fel"
+    },
+    {
+      "p": "En bra skärmaskin missar nästan aldrig: [riktlinjerna från Österrikes grafiska branschförbund](https://druckmedien.at/download/60138) tillåter 0,1 mm för ett enskilt snitt. Felen uppstår tidigare, och de läggs på varandra: 0,7 mm för två falsar och sedan 1 mm vardera för klammerhäftning, för bigning eller stansning och för laminering."
+    },
+    {
+      "p": "Ta ett omslag som lamineras, bigas, falsas två gånger och renskärs. Blir det fel åt samma håll i varje steg flyttar sig kanten 2,8 mm. Det är vår egen summa för det värsta fallet. Enligt riktlinjerna får det färdiga formatet avvika högst 1 mm, men summan visar varför tryckerierna ber om tre."
+    },
+    {
+      "p": "Papper rör sig också av sig självt. I fuktig luft växer det, och mer tvärs fiberriktningen än längs med den. Åtta offsetpapper som amerikanska National Bureau of Standards provade 1934 blev upp till 0,056 % längre i fiberriktningen när den relativa luftfuktigheten steg med 15 procentenheter. På ett meterlångt ark är det redan mer än en halv millimeter."
+    },
+    {
+      "h": "Fyra linjer runt en sida"
+    },
+    {
+      "fig": "bleed",
+      "caption": "Allt utanför linje 2 hamnar i papperskorgen. Allt mellan linje 2 och 3 ligger i riskzonen.",
+      "legend": [
+        "Utfall: 3 mm utanför skärlinjen",
+        "Skärlinjen",
+        "Säkerhetsmarginalen",
+        "Skärmärken"
+      ]
+    },
+    {
+      "p": "Utfallet är en 3 mm bred remsa av färg eller bild som fortsätter förbi skärlinjen och försvinner med spillet. Ge dokumentet dess färdiga format, `210 × 297 mm` för A4, och låt programmet lägga till utfallet. Då mäter sidan `216 × 303 mm`."
+    },
+    {
+      "p": "Innanför ligger säkerhetsmarginalen. Håll text, logotyper och ansikten 3 till 5 mm från skärlinjen, helst 5. Tunna ramar behöver mer, för de avslöjar varje fel: lägg en ram 4 mm från kanten och låt snittet glida 1 mm, så ser läsaren 3 mm på ena sidan och 5 mm på den andra."
+    },
+    {
+      "p": "Skärmärken är de hårfina linjerna i hörnen som visar var arket ska skäras. I InDesign börjar de 6 punkter från skärlinjen, ungefär 2,1 mm, alltså fortfarande inne i ett utfall på 3 mm. Öka förskjutningen till 3 mm eller mer när du exporterar, så blir ingen svart linje kvar i färgytan."
+    },
+    {
+      "h": "Ju tjockare bok, desto bredare innermarginal"
+    },
+    {
+      "p": "En limbunden bok går inte att slå upp helt plant, och en del av innermarginalen försvinner in mot bokryggen. Amazons [tabell för tryckta böcker](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) kräver där 9,6 mm för upp till 150 sidor och 22,3 mm från 701 sidor. I en kurdisk bok [sitter ryggen till höger](/blog/spine-of-a-kurdish-book), så där byter marginalerna sida."
+    },
+    {
+      "table": {
+        "head": [
+          "Trycksak",
+          "Utfall",
+          "Säkerhetsmarginal",
+          "Att tänka på"
+        ],
+        "rows": [
+          [
+            "Visitkort",
+            "3 mm",
+            "4 mm",
+            "Ingen tunn ram vid kanten"
+          ],
+          [
+            "Falsad A4-folder",
+            "3 mm",
+            "5 mm, även vid falsarna",
+            "Sidor på 100, 100 och 97 mm"
+          ],
+          [
+            "Klammerhäftat häfte",
+            "3 mm",
+            "5 mm, mer i ytterkant",
+            "Sidantal delbart med fyra"
+          ],
+          [
+            "Limbunden bok",
+            "3 mm",
+            "10–22 mm vid ryggen",
+            "Fler sidor, bredare marginal"
+          ],
+          [
+            "Inbunden bok",
+            "Cirka 15 mm",
+            "10 mm bredvid ryggen",
+            "Viks in runt pärmen"
+          ],
+          [
+            "Roll-up",
+            "3–10 mm",
+            "10 mm eller mer",
+            "150–250 mm döljs i foten"
+          ]
+        ]
+      }
+    },
+    {
+      "note": "Det här är utgångsvärden, ingen standard. Tryckeriets egen mall går före, så be om den innan du skapar ett nytt dokument."
+    },
+    {
+      "h": "En tredjedel av A4 är ingen tredjedel"
+    },
+    {
+      "p": "Falsar du ett A4 i tre delar måste en av sidorna ligga innanför de två andra. Är den lika bred stöter den mot falsen och bucklar sig. Därför är måtten oftast 100, 100 och 97 mm, och den smala sidan är fliken som viks in först."
+    },
+    {
+      "p": "En kurdisk folder byggs spegelvänt, eftersom den öppnas från höger. Fäll ut arket med utsidan uppåt: från vänster till höger ligger framsidan (100 mm), baksidan (100 mm) och fliken (97 mm). På insidan finns den smala sidan till vänster. I en engelsk mall hamnar soraniversionens framsida på sidan som bara är 97 mm bred."
+    },
+    {
+      "p": "Från ungefär 200 g/m² bör arket bigas före falsningen, annars kan ytan spricka. Lägg inte heller ett färgbyte i falsen. Är framsidan mörk och baksidan vit drar du den mörka färgen 1 mm in på baksidan, för en vit linje på framsidan ser ut som ett misstag."
+    },
+    {
+      "h": "Häftets mittsidor kryper utåt"
+    },
+    {
+      "p": "I ett klammerhäftat häfte ligger varje ark inuti ett annat. Papperets tjocklek trycker de inre bladen utåt, och när häftet renskärs blir de smalare än de yttre. För den här krypningen [ger Kodak ett snabbt överslag](https://workflowhelp.kodak.com/display/PREPS11/Shingling+the+page+images+for+creep+compensation): en fjärdedel av sidantalet gånger papperets tjocklek. För 48 sidor på 0,1 mm tjockt papper blir det 1,2 mm. Tryckeriet brukar kompensera för krypningen, så fråga innan du gör det själv, och håll sidnumren borta från ytterkanten."
+    },
+    {
+      "h": "300 ppi gäller i tryckt storlek"
+    },
+    {
+      "p": "En bild på `300 ppi` som förstoras till 200 % på sidan har bara 150 kvar. Det som räknas är antalet pixlar i den färdiga storleken: en A4-sida med utfall behöver `2551 × 3579`. Talet 300 kommer från den vanliga rastertätheten i tryck, 60 linjer per centimeter, med två pixlar för varje linje."
+    },
+    {
+      "p": "Bädda in alla typsnitt, annars hoppar ett annat in som kanske helt saknar ڕ, ڵ eller ێ. Att göra om texten till konturer är sista utvägen, för då går den inte längre att rätta som text. `PDF/X-1a` är den äldre och strängare av de två standarderna: bara CMYK och dekorfärger, och all genomskinlighet förenklad till täckande ytor. `PDF/X-4` behåller genomskinligheten och godtar RGB-bilder med tillhörande profil."
+    },
+    {
+      "h": "När bilden slutar vid skärlinjen"
+    },
+    {
+      "p": "Ofta slutar bilden precis där papperet ska skäras, och det finns inget kvar till utfallet. Då har du fyra utvägar. Pröva dem i den här ordningen."
+    },
+    {
+      "ul": [
+        "Förstora bilden med 3 % utifrån mitten. På A4 räcker det till utfallet.",
+        "Förläng himmel, vägg eller oskarp bakgrund med programmets verktyg för att utöka bilder, men aldrig i en nyhetsbild.",
+        "Spegla de sista 3 mm utåt. Kopian behöver bara dölja att snittet glider en millimeter.",
+        "Ge bilden en vit kant på 8 mm eller mer, så att det ser ut som ett medvetet val."
+      ]
+    },
+    {
+      "h": "Tio kontroller innan du skickar filen"
+    },
+    {
+      "ol": [
+        "Dokumentet har det färdiga formatet, och utfallet ligger utanför det.",
+        "Färg och bilder vid kanten går 3 mm utanför varje snitt.",
+        "Text och logotyper ligger 5 mm innanför, och längre från en limmad rygg.",
+        "Sidantalet i ett klammerhäftat häfte är delbart med fyra.",
+        "Folderns smala sida ligger där ditt språk kräver det.",
+        "Bilderna har `300 ppi` i tryckt storlek.",
+        "Liten text trycks i enbart svart: [svart har flera recept](/blog/black-is-not-one-colour).",
+        "I PDF-filen står alla typsnitt som inbäddade.",
+        "Skärmärkena ligger utanför utfallet.",
+        "Någon annan har läst den exporterade PDF-filen, inte layouten."
+      ]
+    },
+    {
+      "p": "Skriv sedan ut sidan i 100 % med skärmärken (A4 kräver ett A3-ark), skär ut den med kniv och linjal, vik den och håll den i handen. Det som känns trångt nu kommer att kännas trångt i varje exemplar."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur mycket utfall behövs för tryck?",
+      "a": "3 mm på varje sida som skärs, eller 1/8 tum (3,175 mm) i USA. Inbundna böcker och förpackningar behöver mer."
+    },
+    {
+      "q": "Behövs utfall om ingenting når kanten?",
+      "a": "Nej. Är papperet vitt hela vägen runt behöver ingenting fortsätta förbi skärlinjen. Skicka filen i färdigt format, med texten innanför säkerhetsmarginalen."
+    },
+    {
+      "q": "Ska filen vara `PDF/X-1a` eller `PDF/X-4`?",
+      "a": "Den variant som tryckeriet ber om. Har de inget önskemål och använder aktuella program väljer du `PDF/X-4`. För äldre utrustning är `PDF/X-1a` säkrare, eftersom allt redan är omräknat till CMYK, utan genomskinlighet."
+    }
+  ]
+}

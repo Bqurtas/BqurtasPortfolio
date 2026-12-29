@@ -1,0 +1,62 @@
+{
+  "title": "Yapay zekâ Kürtçeyi neden yanlış yazar, ne yapmalı?",
+  "subtitle": "Görsel modeli harfi tanımaz, yalnızca resmini çizer. Dört adımda görseli makineden, kelimeleri gerçek bir Kürtçe fonttan alın.",
+  "short": [
+    "Görsel modeli harfi bir şekil olarak çizer. Font açmaz, yazım denetimi yapmaz, Kürtçeyi de çok az görmüştür; bu yüzden bitişme yerleri ve işaretler bozulur.",
+    "Yazısız bir görsel isteyin, içinde sakin bir alan tarif edin ve Kürtçeyi gerçek bir fontla, düzenlenebilir metin olarak kendiniz dizin.",
+    "Dışa aktarılan dosyanın son okumasını Soranice okuyabilen biri yapsın. Gerçek kişileri yapay zekâ görsellerine koymayın ve görselin yapay zekâyla yapıldığını söyleyin."
+  ],
+  "body": [
+    { "p": "Açık web arşivi Common Crawl’da yaklaşık her 15.000 sayfadan biri Arap harfli Kürtçedir. Aralık 2026 sayımına göre oran %0,0067; Arapçada %0,69, İngilizcede %44. Sayımda kullanılan dil algılayıcı, Latin harfli Kürtçeyi [tanımıyor](https://github.com/CLD2Owners/cld2/blob/master/internal/cld2_unittest_full.cc). Görsel üreten araçlar da aynı webden toplanmış görsellerden ve açıklamalarından öğrenir. Kusursuz bir nar çizen makinenin, narın yanına istediğiniz dört Kürtçe kelimeyi berbat edebilmesi bundandır." },
+    { "h": "Makine hiç font açmaz" },
+    { "p": "Sayfa düzeni programı her harfi bir font dosyasından alır ve değişmez kurallarla bitiştirir. Görsel modelinin font dosyası yoktur. Yazı içeren pek çok görsel görmüştür ve yazı çoğunlukla neye benziyorsa onu çizer. Google araştırmacıları 2022’de daha derindeki bir eksiği ortaya koydu: yazdığınız promptu (istem) okuyan bölüme kelimeler parça parça gelir, hangi harflerden oluştuklarını ona kimse söylemez. Araştırmacılar bu modellere “harf körü” dedi. Çizilen harfler eksik kalıyor, ikileniyor, birbirine yapışıyor ya da yamuluyordu." },
+    { "h": "Ne kadar Soranice gördüğünü kimse bilmiyor" },
+    { "p": "Yeni modeller İngilizceyi doğru yazıyor. Kürtçenin ikinci bir sorunu var, o da verinin içinde. `LAION-5B`, açıklamalı 5,85 milyar görselden oluşan açık bir derlemedir. Common Crawl’dan çıkarılmıştır ve [ilk Stable Diffusion](https://huggingface.co/CompVis/stable-diffusion-v1-4) en çok bu derlemenin İngilizce bölümünden öğrenmiştir. Derlemeyi hazırlayanlar açıklamaları `CLD3` adlı bir dil algılayıcıyla dillere ayırdı; bu araç Kürtçeyi yalnızca Latin harfleriyle tanır. Soranice yazılmış her açıklama bu yüzden ya başka bir dilin hanesine yazıldı ya da dili belirsiz kaldı. Bunların kaç tane olduğunu kimse söyleyemez." },
+    { "p": "Arapça da aynı alfabeyle yazılır, yüz kat fazla sayfası vardır, yine de bozuk çıkar. Mayıs 2026 tarihli bir karşılaştırma testinde 12 sistemden, görsellerdeki yazıyı 12 dilde değiştirmesi istendi. Kalite en çok İbranice ile Arapçada, en az Felemenkçe ile İspanyolcada düştü. Google’ın Aralık 2026’da okuduğumuz belgeleri, en yeni görsel modellerinin en iyi çalıştığı 15 dili sayıyor. Arapça bu listede var. Kürtçe yok." },
+    { "h": "Bir işaret düşer, aslan süt olur" },
+    { "ul": [
+      "**Olmayan bitişmeler.** ە ile و harfleri [kendilerinden sonraki harfe hiç bitişmez](https://r12a.github.io/scripts/arab/ckb). Makinenin çizdiği kelimede bitişebilirler ya da ک harfi kelimenin ortasında kopuk kalabilir.",
+      "**Eksik işaretler.** İşareti düşen «شێر» (aslan), «شیر» (süt) diye okunur. Aynı şekilde «بڕین» (kesmek) kelimesi de «برین» (yara) olur.",
+      "**Uydurma harfler.** Noktalar ve çengeller, hiçbir alfabede olmayan şekillerin üstüne konar.",
+      "**Her seferinde yeni bir kelime.** Tek prompt, dört görsel, dört ayrı yazım."
+    ] },
+    { "p": "Diyelim ki gelecekteki bir model her şeyi doğru yazdı. Kelimeler yine de pikselden ibarettir. Tarihi düzeltemez, başlığı billboard için büyütemez, müşterinin kendi fontunu kullanamazsınız. Ofset baskıda makinenin çizdiği harfler dört mürekkebin noktalarına bölünür, kenarları yumuşar; gerçek siyah yazı ise tek mürekkeple, tramsız basılır. Makineler ne kadar iyileşirse iyileşsin, iş bölümü değişmez." },
+    { "h": "Prompttan afişe dört adım" },
+    { "fig": "steps", "caption": "Makinenin işi, ilk kelimenin başladığı yerde biter.", "legend": [
+      "Yazısız bir görsel isteyin",
+      "Sakin bir alan bırakın",
+      "Kelimeleri gerçek bir fontla dizin",
+      "Son okumayı bir insan yapsın"
+    ] },
+    { "ol": [
+      "Yazısız bir görsel isteyin. Yeri, ışığı ve içindeki şeyleri anlatın. Afiş, el ilanı ve banner kelimelerini kullanmayın: modelin öğrendiği görsellerde bunların üstünde yazı vardır.",
+      "Başlık için sakin bir alan bırakın. Soranice metne görselin yüksekliğinin üçte birini ayırın, çünkü satırları Latin harfli satırlardan daha çok yer ister. Bu, kendi pratik kuralımız.",
+      "Kelimeleri sayfa düzeni programında, gerçek bir fontla ve düzenlenebilir metin olarak dizin. [Önce fontu deneyin](/blog/kurdish-font-test): Arapçayı destekleyen pek çok fontta ڵ ya da ێ harfi yoktur.",
+      "Son okumayı bir insan yapsın. Soranice okuyabilen biri, dışa aktarılan dosyayı onaylanmış metinle harf harf karşılaştırsın; tarihlere ve telefon numaralarına da baksın."
+    ] },
+    { "p": "En çok özeni ikinci adım ister. “Başlığa yer bırak” derseniz o yeri neyin dolduracağına makine karar verir. Kendiliğinden sakin olan bir yüzeyin adını verin: sis, sıvalı bir duvar, durgun su, gölgede bir kumaş. Yerini söyleyin ve ona tek bir ton verin. İngilizce `plain evening sky, upper third` (düz akşam göğü, üst üçte bir) yazarsanız üstüne yazı konabilecek bir yüzey alırsınız. Yöntemin tamamı [Prompt yazmak brief yazmaktır](/blog/a-prompt-is-a-brief) yazısında." },
+    { "q": "Gökyüzü isteyin, duvar isteyin, durgun su isteyin. Boşluk, makinenin çizebileceği bir şey değildir." },
+    { "h": "Güneşin ışınlarını sayın" },
+    { "p": "Eğitim verisinde az bulunan şey başka bir yerden tamamlanır. [On ülkeyi kapsayan bir araştırma](https://arxiv.org/abs/2502.08914), modellerin az gördükleri yerlerin yapılarında, giysilerinde ve yemeklerinde sık sık yanıldığını ortaya koydu. Kürt kültürüne ait her ayrıntıyı gerçek bir fotoğrafla karşılaştırın. Kürdistan bayrağındaki güneşin 21 ışını vardır: sayın. Erbil Kalesi’nin artık suru yok; kenarını [yüksek ev cephelerinden bir halka](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf) çevirir. Erkek giysisinde kuşağa ve şalvarın dökümüne bakın. Doğrulayamadığınız şeyi görselden çıkarın." },
+    { "h": "Makineye verecekleriniz, elinizde tutacaklarınız" },
+    { "table": { "head": ["İş", "Makine", "Size düşen"], "rows": [
+      ["Işık, hava, doku", "güçlü", "birini seçin, promptu saklayın"],
+      ["Bir saatte on fikir", "güçlü", "dokuzunu çöpe atın"],
+      ["Sakin bir arka plan", "iyi", "gerçekten sakin mi, kontrol edin"],
+      ["Beş görselde aynı nesne", "her seferinde biraz değişir", "referans görsel ekleyin"],
+      ["Kürtçe kelimeler, sayılar, logo", "güvenilmez", "sayfa düzeninde dizin"],
+      ["Giysi, yapı, bayrak", "ayrıntı uydurur", "fotoğrafla karşılaştırın"],
+      ["Gerçek bir kişi ya da olay", "asla", "fotoğrafçı çağırın"]
+    ] } },
+    { "h": "Nasıl yapıldığını söyleyin" },
+    { "p": "Fotoğrafa benzeyen yapay zekâ görselini herkes fotoğraf sanır. Bu yüzden gerçek kişilerin ya da yaşanmamış olayların görselini üretmeyin; [bir fotoğrafı doğrulamak](/blog/is-this-photo-real) zaten yeterince zor. Yapay zekâ görselinin altına kısa bir satır koyun, örneğin «وێنەکە بە زیرەکیی دەستکرد دروست کراوە» (bu görsel yapay zekâyla yapıldı). Aynı şeyi müşteriye de ilk taslaktan önce söyleyin." },
+    { "note": "Amerika Birleşik Devletleri’nde tümüyle makine yapımı bir görselin telif hakkı yoktur, yalnızca prompt yazmak da bunu değiştirmez: ABD Telif Hakları Ofisi’nin 29 Ocak 2025 tarihli raporu böyle diyor. Yüksek Mahkeme, bu kuralı sınamış olan [Thaler v. Perlmutter davasını görüşmeyi](https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html) 2 Mart 2026’da reddetti. Çin’de ise bir mahkeme Kasım 2023’te yapay zekâyla üretilmiş bir görsele telif koruması tanıdı. Bir kampanyayı böyle bir görsele dayandırmadan önce avukata danışın." },
+    { "h": "Makinenize dört kelime verin" },
+    { "p": "Bir sonraki afişinizden önce, görsel ürettiğiniz araçtan dört kez, üstünde «ڕۆژی گوڵ لە هەولێر» (Erbil’de Çiçek Günü) yazan bir dükkân tabelası isteyin. Bu satırda işaretli dört harfin dördü de var: ڕ ۆ ڵ ێ. Aynı satırı gerçek bir fontla dizin, dört tabelayı yanına koyun ve harf harf karşılaştırın. Makineden ne isteyeceğinizi, neyi kendi elinizde tutacağınızı beş dakikada öğrenirsiniz." }
+  ],
+  "faq": [
+    { "q": "Yapay zekâ görsele Kürtçe yazı yazabilir mi?", "a": "Kısa bir kelime bazen doğru çıkar, ama buna güvenemezsiniz. Aralık 2026’da Kürtçe, Google’ın görsel modelleri için adını verdiği diller arasında değil. Makinenin yazdığı Kürtçeyi eskiz sayın ve fontla yeniden dizin." },
+    { "q": "Yapay zekâ görseli afiş baskısı için yeterince büyük mü?", "a": "Piksellerini sayın. İnç başına 300 piksel için bir `A3` afiş `3508 × 4961` piksel ister. Afiş bir metre öteden okunacaksa her kenarda bunun yarısı yetebilir: `1754 × 2480`." },
+    { "q": "Müşteri işinde yapay zekâ görseli kullanabilir miyim?", "a": "Evet, hizmetin koşulları ticari kullanıma izin veriyorsa ve müşterinin haberi varsa. Bazı ülkelerde makineden çıktığı hâliyle görselin sahibi yoktur, yani rakip bir firma da onu kullanabilir. Özgünlüğü yazıyla, sayfa düzeniyle ve rötuşla siz katın, katmanlı dosyayı saklayın." }
+  ]
+}

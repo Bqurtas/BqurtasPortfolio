@@ -4688,8 +4688,8 @@ html:has(> * > .dash.is-open) { overflow: hidden; }
 .reader-text { color: var(--ink-2); font-size: 16px; line-height: 1.8; }
 .reader-text p { margin-bottom: 18px; }
 /* a large first letter for the Latin alphabet; a Sorani or Arabic word keeps its letters joined */
-:root:not([dir="rtl"]) .reader-text p:first-child::first-letter { font-family: 'Fraunces', serif; font-size: 58px; font-weight: 500; float: left; line-height: 0.8; padding: 6px 10px 0 0; color: var(--ember); }
-:root[data-theme="dark"]:not([dir="rtl"]) .reader-text p:first-child::first-letter { color: var(--gold); }
+:root:not([dir="rtl"]) .reader-text > p:first-child::first-letter { font-family: 'Fraunces', serif; font-size: 58px; font-weight: 500; float: left; line-height: 0.8; padding: 6px 10px 0 0; color: var(--ember); }
+:root[data-theme="dark"]:not([dir="rtl"]) .reader-text > p:first-child::first-letter { color: var(--gold); }
 
 .reader-engage { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 32px 0 20px; padding-top: 24px; border-top: 1px solid var(--line); }
 .reader-like {

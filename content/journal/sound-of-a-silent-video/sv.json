@@ -1,0 +1,142 @@
+{
+  "title": "En video som fungerar utan ljud och låter rätt",
+  "subtitle": "Gör den tysta versionen först och justera sedan ljudstyrka, musik och klipp, så att den som slår på ljudet får mer än den som låter bli.",
+  "short": [
+    "Gör den tysta versionen först: varje talat ord som undertext, en rytm som syns i rörelsen och en första bildruta som säger vad videon handlar om.",
+    "Sedan ljudet: omkring `−14 LUFS` på nätet, `−23 LUFS` för europeisk tv, toppnivån (true peak) aldrig över `−1 dBTP` och musiken minst 12 dB under talrösten.",
+    "Klipp på slaget eller en bildruta före, aldrig efter. Ljud som kommer för tidigt märks från omkring 45 millisekunder, ljud som kommer för sent först från omkring 125."
+  ],
+  "body": [
+    {
+      "p": "I april 2019 lät Verizon Media och Publicis Media fråga 5 616 amerikaner mellan 18 och 54 år hur de tittar på video. [69 % svarade](https://www.streamingmedia.com/Articles/News/Online-Video-News/80-of-Video-Caption-Users-Arent-Hearing-Impaired-Finds-Verizon-131860.aspx) att de har ljudet avstängt på offentliga platser, och 25 % har det även i enrum. Siffrorna är amerikanska och några år gamla, men de beskriver två publiker som varje video fortfarande har: den ena läser, den andra lyssnar. Bygg videon för den första och lägg sedan till det som den andra kan höra. Gör du tvärtom upptäcker du sista dagen att filmen inte säger någonting utan rösten."
+    },
+    {
+      "h": "YouTube textar inte på kurdiska åt dig"
+    },
+    {
+      "p": "En engelsk video har ord även med ljudet av, för YouTube textar den. [Listan över språk](https://support.google.com/youtube/answer/6373554?hl=en) rymmer 66 namn, bland dem arabiska, persiska och turkiska. I december 2026 finns kurdiska inte med. En kurdisk video utan ljud säger alltså bara det som du själv har lagt in. Skriv undertexterna själv och granska dem lika noga som en rubrik. Ladda upp dem som en fil där plattformen tar emot en sådan. I video för sociala medier lägger du dem i bilden, i [en takt som folk hinner med](/blog/moving-kurdish-letters), omkring tre ord per sekund."
+    },
+    {
+      "h": "Gör rytmen synlig"
+    },
+    {
+      "p": "Undertexten ersätter orden, inte musiken. Rytmen måste synas: låt rubriker, klipp och små rörelser landa på slaget, så känner även den som inget hör att filmen har puls. Där musiken tar paus låter du bilden stå still ett ögonblick. Och behandla den första bildrutan som en affisch. Den ska säga vem eller vad videon handlar om innan någon har bestämt sig för att lyssna, för det är den enda bildruta som alla ser."
+    },
+    {
+      "h": "LUFS mäter helheten, toppnivån ett enda ögonblick"
+    },
+    {
+      "p": "LUFS anger den upplevda ljudstyrkan för en hel video. Mätaren räknar fram ett medelvärde från början till slut, det värde som den kallar Integrated. Den hoppar över tysta partier och ger djup bas mindre vikt, precis som örat gör. `dBTP`, toppnivån, är den högsta punkt som ljudvågen når i något ögonblick. Två videor kan ha samma toppnivå och ändå låta helt olika starkt, och det är därför ljud inte längre jämnas ut efter topparna. Ett steg i LUFS är en decibel: en mix på `−17 LUFS` behöver 3 dB till för att nå `−14 LUFS`."
+    },
+    {
+      "fig": "loudness",
+      "caption": "Var de tre nivåerna ligger, från den starkaste och nedåt.",
+      "legend": [
+        "Gräns för toppnivån, `−1 dBTP`",
+        "Video på nätet, omkring `−14 LUFS`",
+        "Europeisk tv, `−23 LUFS`"
+      ]
+    },
+    {
+      "p": "Europeisk tv siktar på [`−23 LUFS`, med toppar på högst `−1 dBTP`](https://tech.ebu.ch/docs/r/r128.pdf). Spotify [spelar upp på `−14 LUFS`](https://support.spotify.com/us/artists/article/loudness-normalization/) i normalläget och råder musiker att leverera på den nivån, med toppar under `−1 dBTP`. Från YouTube självt hittade vi ingen siffra; [en tillverkare av ljudmätare](https://www.meterplugs.com/blog/master-to-14-lufs.html) rapporterar samma nivå där: starka videor sänks, svaga höjs aldrig. Meta [jämnar ut ljudet i Reels](https://engineering.fb.com/2023/04/11/video-engineering/high-quality-audio-xhe-aac-codec-meta/) men anger ingen siffra. Alltså är `−14 LUFS` en uppspelningsnivå och ett rimligt mål, inte ett krav för att få ladda upp."
+    },
+    {
+      "h": "Håll musiken 12 decibel under rösten"
+    },
+    {
+      "p": "Börja här: låt musiken ligga minst 12 dB lägre så länge någon talar. För inspelat tal utan bild är kravet i riktlinjerna för tillgänglighet på webben, på den strängaste nivån, [20 dB](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio), så att även den som har nedsatt hörsel kan följa med. Håll inte musiken låg hela tiden. Låt den sjunka strax innan rösten börjar och stiga när den slutar. Klippare kallar det ducking, och många program kan göra det åt dig. Mät ljudstyrkan sist, när röst, musik och effekter är på plats."
+    },
+    {
+      "h": "Låt bilden gå före, aldrig ljudet"
+    },
+    {
+      "p": "Ljuset är snabbare än ljudet: på långt håll ser du hammaren slå innan du hör den. Den ordningen är vi vana vid, och motsatsen märker vi snabbt. Internationella teleunionen (ITU) [har satt siffror på det](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf). Ljud som kommer för tidigt märks från omkring 45 millisekunder, ljud som kommer för sent först från omkring 125. Vid 25 bildrutor per sekund varar en bildruta i 40 millisekunder, så ljud som ligger en bildruta för tidigt är redan på gränsen, medan tre bildrutor för sent fortfarande går bra."
+    },
+    {
+      "q": "Ljudet får komma lite för sent. Det får aldrig komma för tidigt."
+    },
+    {
+      "p": "Siffrorna kommer från försök med en nyhetsuppläsare. De ger god vägledning även för klipp till musik. Hamnar slaget mellan två bildrutor klipper du på den första av dem, så ligger bilden mindre än en bildruta före. Räkna varje klipp från det första slaget, inte från det förra klippet. Vid 120 slag per minut och 25 bildrutor per sekund varar ett slag i 12,5 bildrutor. Avrundar du varje gång ner till 12 har bilden efter tio slag fem bildrutors försprång: 200 millisekunder, medan tittarna bara godtar omkring 185."
+    },
+    {
+      "table": {
+        "head": [
+          "Slag per minut",
+          "Bildrutor per slag vid 25",
+          "Bildrutor per slag vid 30"
+        ],
+        "rows": [
+          [
+            "60",
+            "25",
+            "30"
+          ],
+          [
+            "75",
+            "20",
+            "24"
+          ],
+          [
+            "100",
+            "15",
+            "18"
+          ],
+          [
+            "120",
+            "12,5",
+            "15"
+          ],
+          [
+            "125",
+            "12",
+            "14,4"
+          ],
+          [
+            "150",
+            "10",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Så räknar du: 60 delat med antalet slag per minut, gånger bildfrekvensen. Vid 60, 75, 100 och 150 landar varje slag på en hel bildruta i både [25 och 30](/blog/frames-per-second). Ska samma film till både tv och mobil väljer du musik i något av de tempona, så behöver inget klipp flyttas."
+    },
+    {
+      "h": "Använd riktig tystnad, inte svag musik"
+    },
+    {
+      "p": "Före den rubrik som betyder mest tar du bort allt ljud i 12 till 15 bildrutor, ungefär en halv sekund, och låter rubriken och nästa ton komma samtidigt. Det finns ett tekniskt skäl att välja total tystnad framför svag musik. YouTubes funktion [Jämn volym](https://support.google.com/youtube/answer/14106294?hl=en), som är påslagen från början, justerar hela tiden ljudet så att svagt och starkt närmar sig varandra. Ett svagt parti kan höjas, men i tystnad finns inget att höja. Stannar rörelsen under samma halva sekund får även den som tittar utan ljud sin paus."
+    },
+    {
+      "h": "Exportera en gång, lyssna tre"
+    },
+    {
+      "p": "Exportera ljudet som AAC, 48 kHz, stereo; YouTube [rekommenderar 384 kilobit per sekund](https://support.google.com/youtube/answer/1722171?hl=en). Spara en okomprimerad kopia av mixen för tv: `−23 LUFS`, om inte kanalen begär en annan nivå. Lyssna sedan på den färdiga filen, inte på tidslinjen, på tre ställen."
+    },
+    {
+      "ul": [
+        "I mobilens egen högtalare: hörs varje ord tydligt? Den återger nästan ingen bas, så ett slag som bara kommer från bastrumman försvinner.",
+        "I hörlurar: lyssna efter knäppar vid klippen, efter andetag och efter musik som tar slut som om någon hade dragit ur sladden.",
+        "I en bil: basen är tillbaka, och nu kan den dränka rösten."
+      ]
+    },
+    {
+      "p": "Spela sedan upp den en fjärde gång utan ljud. Skriv upp den första sekund då du önskar att ljudet var på, och laga den sekunden i bilden."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur många LUFS ska en video för Instagram eller YouTube ha?",
+      "a": "Omkring `−14 LUFS`, med en toppnivå på högst `−1 dBTP`. Vi hittade ingen siffra från YouTube eller Meta. En tillverkare av ljudmätare anger den här nivån för YouTube, och den är en rimlig utgångspunkt även för Instagram."
+    },
+    {
+      "q": "Hur hög ska bakgrundsmusiken vara när någon talar?",
+      "a": "Minst 12 dB under rösten är ett bra riktvärde att börja från, och 20 dB om många lyssnare har nedsatt hörsel. Sänk musiken bara medan någon talar."
+    },
+    {
+      "q": "Har YouTube automatisk textning på kurdiska?",
+      "a": "Inte i december 2026: kurdiska saknas i YouTubes lista över språk. Ladda upp en egen undertextfil eller lägg orden i bilden."
+    }
+  ]
+}

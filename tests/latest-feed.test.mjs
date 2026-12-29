@@ -7,7 +7,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import vm from 'node:vm';
 import { ensureCms } from '../functions/api/_cms.js';
-import { latestFeed, freshLatestRows, LATEST_WEEK } from '../functions/api/_latest-feed.js';
+import { latestFeed, freshLatestRows, LATEST_ARTICLES, LATEST_WEEK } from '../functions/api/_latest-feed.js';
+import { JOURNAL } from '../functions/_journal-index.js';
 import { onRequestGet } from '../functions/api/latest.js';
 import { withImagePublicationDates } from '../scripts/generate-gallery-manifest.mjs';
 import { updateGalleryManifest } from '../functions/_gallery-update.js';
@@ -65,6 +66,19 @@ test('one same-origin feed includes recent canonical images, films, pins and pos
   assert.equal(result.posts[0].i18n.ku.title, 'تێبینی');
   assert.doesNotMatch(JSON.stringify(result.posts), /Large article|Private-to-detail/);
   assert.equal((await latestFeed(env, 'https://bqurtas.com', NOW + LATEST_WEEK + 1001)).works.length, 0);
+});
+
+test('a whole set of articles on one day gives the panel its first six, with their small covers, for one week', async t => {
+  const env = environment(t, { images: [], videos: [] });
+  await ensureCms(env.DB);
+  const day = Date.parse(JOURNAL[0].created_at) + 20 * 36e5;
+  const { posts } = await latestFeed(env, 'https://bqurtas.com', day);
+  assert.deepEqual(posts.map(post => post.id), JOURNAL.slice(0, LATEST_ARTICLES).map(({ id }) => id));
+  for (const post of posts) {
+    assert.match(post.cover, /^\/assets\/journal\/[a-z0-9-]+-800\.webp$/);
+    assert.ok(post.i18n.ku.title && !post.body && !post.i18n.ku.body, 'names only, never the words');
+  }
+  assert.deepEqual((await latestFeed(env, 'https://bqurtas.com', day + LATEST_WEEK)).posts, []);
 });
 
 test('legacy Latest API cannot keep an old pin alive with an earlier since parameter', async t => {

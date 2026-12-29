@@ -1,0 +1,164 @@
+{
+  "title": "En prompt är en brief: sju delar och ett granatäpple",
+  "subtitle": "Skriv till en bildmodell som en art director till en fotograf: ett helt exempel på sju rader, ord att stryka och en tabell över ljus och objektiv.",
+  "short": [
+    "Svara på sju frågor: motiv, plats, ljus, kamera, material, komposition med dess tomma yta och vad som ska hållas utanför bilden.",
+    "Stryk ord som ingen kan fotografera, som vackert, `8k` och mästerverk. Nämn saker, riktningar, avstånd och siffror.",
+    "Ändra en del i taget, gör flera bilder av varje version, för logg och kontrollera händer, skuggor och text innan du använder resultatet."
+  ],
+  "body": [
+    {
+      "p": "Skicka orden ”vackert granatäpple, `8k`, mästerverk” till en fotograf, så ringer fotografen upp. Vilket bord, vilken tid på dagen och hur mycket plats till rubriken? En brief, en skriftlig uppdragsbeskrivning, finns till för att svara på sådana frågor innan arbetet börjar. En bildmodell ringer aldrig upp. Det du lämnar öppet bestämmer den på egen hand, och då tar den det som var vanligast i bilderna den lärde sig av."
+    },
+    {
+      "h": "Det du inte säger bestämmer maskinen"
+    },
+    {
+      "p": "Bortsett från själva frukten finns det inget i den korta prompten som går att peka på i en bild. Vi vet inte om granatäpplet är helt eller delat, vad det ligger på eller var ljuset kommer ifrån. `8k` är en bildstorlek, och storleken väljs i inställningarna. Tillbaka kommer ett genomsnittligt granatäpple, eftersom inget mer exakt var beställt."
+    },
+    {
+      "p": "Ordet `masterpiece` (mästerverk) kommer faktiskt någonstans ifrån. I vissa modeller för animebilder, som Animagine XL, var det etiketten på de fem procent som hade fått högst betyg. På andra håll är det ett tomt ord, och Black Forest Labs, som gör FLUX, råder dig att utelämna det. Deras test är bra: stryk varje mening som inte beskriver något synligt."
+    },
+    {
+      "h": "Sju rader för en enda frukt"
+    },
+    {
+      "p": "Här är samma önskemål skrivet som en brief. Varje rad svarar på en fråga. Exemplet är vårt eget, och det står på engelska eftersom modellerna har sett mer engelska än något annat språk. Kopiera det och byt sedan ut delarna en efter en."
+    },
+    {
+      "prompt": [
+        "A ripe pomegranate cut in half: one half open to the camera, the other resting on its cut side, six loose seeds in front.",
+        "An old grey limestone table on an open terrace, nothing behind it but clear evening sky.",
+        "Late sun from the left and a little behind the fruit, twenty minutes before sunset: low, hard and warm, the only light, with long shadows to the right.",
+        "A photograph with an 85 mm lens, the camera just above table height, sharp on the front row of seeds, the background soft.",
+        "Seeds like wet glass with the sun glowing through them, dry leathery rind with brown scars, rough stone, one dark drop of juice.",
+        "Upright format 4:5. The fruit low in the left third; the whole upper half is sky in one even, pale gold tone.",
+        "The table is bare except for the fruit. No text, no logo, no watermark, no hands."
+      ]
+    },
+    {
+      "ol": [
+        "**Motiv:** vad det är, i vilket skick och hur många.",
+        "**Plats:** vad det står på och vad som finns bakom.",
+        "**Ljus:** en enda ljuskälla, med riktning, höjd, hårdhet och färg.",
+        "**Kamera:** objektivet, kamerahöjden och var skärpan ligger.",
+        "**Material:** det som fingrarna skulle känna, vått, torrt eller strävt.",
+        "**Komposition:** formatet, motivets plats och vad som fyller den tomma delen.",
+        "**Utelämnat:** en kort rad på slutet."
+      ]
+    },
+    {
+      "p": "Det är siffrorna som gör jobbet. Sex kärnor går att räkna, och ”tjugo minuter före solnedgången” bestämmer hur högt solen står. Ljuset kommer lite bakifrån, eftersom kärnor bara glöder när solen lyser igenom dem. Frukten ligger till vänster, eftersom en kurdisk rubrik börjar till höger. Den övre halvan är himmel, eftersom himmel kan bära bokstäver, och dem [sätter du själv i ett riktigt typsnitt](/blog/ask-ai-for-the-picture)."
+    },
+    {
+      "h": "”Utan” är ett svagt ord"
+    },
+    {
+      "p": "Skriv ”en person utan glasögon”, så kan du mycket väl få glasögonen på köpet. Black Forest Labs [varnar för just det](https://docs.bfl.ai/guides/prompting_guide_t2i_negative): deras FLUX-modeller tar inte emot negativa instruktioner, och bildmodeller i allmänhet hanterar dem dåligt. I december 2026 godtar Google och OpenAI en kort lista över sådant som inte ska vara med, till exempel text, logotyper och vattenstämplar. Beskriv i stället det som ska synas. ”Bordet är tomt” är säkrare än ”utan skräp”, och ”torr asfalt” är säkrare än ”utan vattenpölar”. Spara ordet ”utan” till sista raden, och med FLUX stryker du det även där."
+    },
+    {
+      "h": "Hårt ljus är inte samma sak som starkt ljus"
+    },
+    {
+      "table": {
+        "head": [
+          "I prompten",
+          "Det du ser",
+          "Passar för"
+        ],
+        "rows": [
+          [
+            "`hard light` (hårt ljus)",
+            "skarpa skuggkanter, stark kontrast",
+            "grafiska former, metall"
+          ],
+          [
+            "`soft light` (mjukt ljus)",
+            "skuggor utan kant",
+            "ansikten, tyg"
+          ],
+          [
+            "`side light` (sidoljus)",
+            "varje ojämnhet kastar sin egen skugga",
+            "sten, bröd, vävnader"
+          ],
+          [
+            "`backlight` (motljus)",
+            "en ljus kontur; tunna saker glöder",
+            "löv, glas, kärnor"
+          ],
+          [
+            "`golden hour` (den gyllene timmen)",
+            "låg, varm sol och långa skuggor",
+            "landskap, människor utomhus"
+          ],
+          [
+            "`35 mm lens`",
+            "motivet och rummet omkring",
+            "verkstäder, gator"
+          ],
+          [
+            "`85 mm lens`",
+            "ett enda motiv, bakgrunden mjuk och nära",
+            "porträtt, enstaka föremål"
+          ],
+          [
+            "`macro lens` (makroobjektiv)",
+            "detaljer i naturlig storlek, ett tunt skikt i skärpa",
+            "kärnor, papper, tråd"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Det som gör ljuset hårt eller mjukt är ljuskällans storlek, sedd från motivets plats. Solen är en liten skiva och ritar skarpa kanter; en mulen himmel lyser från alla håll och ritar nästan inga. Timmarna med låg sol växlar över året, och för Erbil (Hewlêr) [har vi räknat ut dem](/blog/golden-hour-in-erbil). Siffran på objektivet är bara en vink: OpenAI:s egen guide ser kameradata som ledtrådar till hur bilden ska se ut, inte som exakt optik."
+    },
+    {
+      "p": "Där orden inte räcker till får du visa. Bifoga ett foto och säg vad det är till för: ”ta ljuset från den första bilden och stenen från den andra, inget annat”. Använd egna bilder. En bild från internet tillhör någon, och maskinen kan ta mer från den än ljuset."
+    },
+    {
+      "h": "Ändra en del i taget och för logg"
+    },
+    {
+      "p": "En enda bild säger inte mycket om en prompt. Vivian Liu och Lydia Chilton, som granskade 5 493 genererade bilder i en studie från 2022, rekommenderar tre till nio bilder innan du bedömer prompten. Ändra sedan en enda del, till exempel ljuset, och låt de andra sex vara. Skriv upp ett nummer, ändringen och filens namn. Google har också en varning: en bild som redigeras om och om igen blir allt suddigare, så gå tillbaka till en tidig, skarp version i stället för att förlänga kedjan."
+    },
+    {
+      "h": "Fem ställen där felen gömmer sig"
+    },
+    {
+      "ul": [
+        "**Händer.** Räkna fingrarna och titta på stället där de rör vid något.",
+        "**Skuggor.** En sol betyder en riktning. Två riktningar betyder två solar.",
+        "**Speglingar.** Glas, vatten och ögon måste visa det som finns framför dem.",
+        "**Text.** Förstora varje etikett, tangent och butiksskylt.",
+        "**Mönster.** Följ en rad kakelplattor eller bården på en kelim från ena änden till den andra. Avståndet mellan upprepningarna får inte ändras."
+      ]
+    },
+    {
+      "h": "Namn som inte hör hemma i en prompt"
+    },
+    {
+      "p": "Skriv aldrig en levande konstnärs namn i en prompt, för då ber du om en persons manér utan att fråga personen. Nämn i stället det du beundrar: enfärgade ytor, en tunn linje, djup skugga. Ange inte heller någon verklig person som motiv, vare sig känd eller okänd. Och berätta för kunden redan före det första utkastet att bilden är genererad."
+    },
+    {
+      "h": "Skriv nästa prompt på papper först"
+    },
+    {
+      "p": "Tänk på nästa bild du behöver och skriv de sju raderna för hand innan du öppnar programmet. Blir en rad tom har du hittat frågan som fotografen skulle ha ställt på telefon. Svara på den nu. Ingen annan kommer att fråga."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Går det att skriva prompten på kurdiska?",
+      "a": "Det går, men resultatet blir osäkrare. I december 2026 finns kurdiska inte på [Googles lista över rekommenderade språk](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/gemini-image-generation-limitations) för bildmodellerna. Skriv briefen på sorani för dig själv och kunden och översätt sedan de sju raderna till engelska."
+    },
+    {
+      "q": "Hur lång ska en prompt vara?",
+      "a": "Så lång att den nämner det som ska synas, och inte längre. Black Forest Labs föreslår att du börjar med en mening och lägger till detaljer när du har sett resultatet. Sju hela rader är till för en bild vars rubrik, format och plats redan är bestämda."
+    },
+    {
+      "q": "Varför ger samma prompt en ny bild varje gång?",
+      "a": "Varje körning börjar med nya slumptal. Vissa program låter dig behålla startvärdet, som kallas seed, andra gör det inte. När du gillar en bild sparar du filen direkt och arbetar vidare från den."
+    }
+  ]
+}

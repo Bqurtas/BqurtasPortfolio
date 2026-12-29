@@ -1,0 +1,233 @@
+{
+  "title": "٤ för läsaren, 4 för telefonen: siffror på kurdiska",
+  "subtitle": "Tre sorters siffror och hur de beter sig: vad som passar i en kurdisk bok, affisch, prislista eller video, och varför telefonnummer kan bli bakvända.",
+  "short": [
+    "Använd ٤ i sorani som människor läser. Den sorten står i den kurdiska Unicodetabellen från Kurdistans regionala regering. `۴` är den persiska formen, och bara 4, 5 och 6 visar skillnaden.",
+    "Använd 4 i telefonnummer, mått, koder och video. Med skrivriktningen från vänster till höger behåller grupperna sin ordning, men grupper av ٠ till ٩ löper ändå från höger.",
+    "Använd samma sorts siffror i allt som ögat ser på en gång. På en affisch med telefonnummer blir det 4 rakt igenom, men två språk sida vid sida får behålla var sin sort."
+  ],
+  "body": [
+    {
+      "p": "Ta fram en sedel på 25 000 dinarer ur plånboken. På framsidan står det ٢٥٠٠٠ i två hörn, och datumet och serienumret har samma sorts siffror. På baksidan står det `25000`, tre gånger, bland engelska ord. [Iraks centralbank](https://cbi.iq/page/89) har gett varje sida ett språk och en sorts siffror. För kurdisk formgivning är det halva svaret. Den andra halvan handlar om vem som möter siffrorna först, en läsare eller en maskin."
+    },
+    {
+      "h": "Bara 4, 5 och 6 avslöjar vilken sort det är"
+    },
+    {
+      "p": "Tre sorters siffror möts i kurdisk formgivning. Arabisk-indiska och persiska siffror har samma form för 0, 1, 2, 3, 7, 8 och 9. Av de 26 arabiska typsnittsfamiljerna i `macOS 27.2.1` har 18 båda sorterna kompletta, och 17 av dem ritar de sju siffrorna exakt likadant. Årtalet på en kalender för 2027 avslöjar alltså inte vilken sort som har använts. Det gjorde däremot 2026 med sin sista siffra."
+    },
+    {
+      "table": {
+        "head": [
+          "Sort",
+          "Unicode",
+          "4, 5, 6",
+          "Hör hemma i"
+        ],
+        "rows": [
+          [
+            "Arabisk-indiska",
+            "`U+0660–U+0669`",
+            "`٤٥٦`",
+            "Irak, större delen av östra arabvärlden; sorani"
+          ],
+          [
+            "Persiska (Extended Arabic-Indic)",
+            "`U+06F0–U+06F9`",
+            "`۴۵۶`",
+            "Iran, Afghanistan, Pakistan"
+          ],
+          [
+            "Europeiska",
+            "`U+0030–U+0039`",
+            "`456`",
+            "Maghreb; all latinsk skrift"
+          ]
+        ]
+      }
+    },
+    {
+      "fig": "numerals",
+      "caption": "4, 5 och 6 i de tre sorterna. De andra sju siffrorna ser likadana ut i de två första.",
+      "legend": [
+        "Arabisk-indiska siffror",
+        "Persiska siffror (Extended Arabic-Indic i Unicode)",
+        "Europeiska siffror"
+      ]
+    },
+    {
+      "p": "Det är ringen som läsaren snubblar på. I ٤٥٦ är den en femma, i `406` en nolla, och en ensam ٥ kan tas för bokstaven ە. Använd därför samma sorts siffror i allt som ögat ser på en gång: en affisch, ett kort, en skärm."
+    },
+    {
+      "h": "Den officiella tabellen säger ٤, redaktionerna skriver 4"
+    },
+    {
+      "p": "För sorani tar [den kurdiska Unicodetabellen](https://web.archive.org/web/20201117194216/http://unicode.ekrg.org/ku_unicodes.html) från regionregeringens it-avdelning bara upp ٠ till ٩. [Unicodes egna data för sorani](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml) har samma sort förvald, även för Iran, och det är den som soranitangentbordet på en Mac skriver."
+    },
+    {
+      "p": "I praktiken går bruket isär. Den 29 december 2026 räknade vi. I inledningarna till 160 slumpvis valda artiklar på soranispråkiga Wikipedia var 1 608 av 1 662 siffror ٠ till ٩. På startsidorna hos fem nyhetssajter på sorani var 2 603 av 2 605 siffror 0 till 9. På tre kurdiska nyhetssidor som görs i Iran var 1 375 av 1 528 siffror 0 till 9 och bara 17 persiska. Underlaget är litet och saknar böcker, men den som läser sorani lever uppenbarligen med både ٤ och 4."
+    },
+    {
+      "h": "Be InDesign om arabiska siffror, så får du 0 till 9"
+    },
+    {
+      "p": "Namnen är en fälla som historien har gillrat. Alla tre sorterna har sina rötter i Indien. År 662 prisade Severus Sebokht, biskop i Keneshra vid Eufrat, konsten att [räkna med nio tecken](https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/). Araber i öst och väst ritade sedan tecknen på olika sätt, och Europa fick de västliga formerna via Spanien, där de finns i en handskrift från 976."
+    },
+    {
+      "p": "Därför kallar européer 4 för en arabisk siffra, medan ٤ på formell arabiska är en indisk. InDesign 2027 gör likadant: där är ”Arabiska siffror” `0123456789` och ”Siffror på hindi” ٠١٢٣٤٥٦٧٨٩. I en brief, alltså en skriftlig uppdragsbeskrivning, skriver du själva siffran, inte vad den heter."
+    },
+    {
+      "h": "Skolbokens ٢ har ett enda hörn"
+    },
+    {
+      "p": "Formen varierar också inom samma sort. I kurdiska skolböcker består ٢ av ett vågrätt streck och en stapel som möts i ett enda hörn. Det visar bilderna i [ett öppet ärende hos projektet Noto Arabic](https://github.com/notofonts/arabic/issues/273). Av de 26 familjerna ritar bara fyra siffran så, men det gör också Noto Kufi Arabic, som är gratis. Noto Naskh Arabic, Arial och Times New Roman ger ٢ en djup skål, likt en ٣ som har tappat en tand. Till en barnbok väljer du tvåan med hörn."
+    },
+    {
+      "h": "Siffrorna står still, tecknen mellan dem flyttar sig"
+    },
+    {
+      "p": "Inuti ett tal står den siffra som är värd mest längst till vänster, på kurdiska precis som på engelska. Det som står mellan två tal följer en annan regel, och efter ett kurdiskt ord behandlar [Unicode](https://www.unicode.org/reports/tr9/) alla tre sorterna lika. Tabellen visar vad vi skrev i `macOS 27.2.1` och vad vi fick, läst från vänster."
+    },
+    {
+      "table": {
+        "head": [
+          "Exempel",
+          "Vi skrev",
+          "Vi fick"
+        ],
+        "rows": [
+          [
+            "Intervall",
+            "`2010-2020`",
+            "`2020-2010`"
+          ],
+          [
+            "Datum med bindestreck",
+            "`28-12-2026`",
+            "`2026-12-28`"
+          ],
+          [
+            "Datum med snedstreck",
+            "`28/12/2026`",
+            "`28/12/2026`"
+          ],
+          [
+            "Procent",
+            "`50%`",
+            "`%50`"
+          ],
+          [
+            "Under noll",
+            "`-5`",
+            "`5-`"
+          ],
+          [
+            "Mått",
+            "`1080 × 1920`",
+            "`1920 × 1080`"
+          ],
+          [
+            "Telefonnummer",
+            "`0750 000 0000`",
+            "`0000 000 0750`"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Snedstreck, punkt, kolon och fast mellanslag håller ihop två tal. Bindestreck, tankstreck, `×` och vanligt mellanslag släpper taget. En del av det är ofarligt: [i arabisk skrift står procenttecknet till vänster](https://www.w3.org/TR/alreq/), ett intervall läses ändå från höger, och det omkastade datumet är samma dag. Minustecknet ser ut som ett tankstreck, så skriv ”5 under noll”. Men en stående video har blivit liggande, och telefonnumret går inte att ringa."
+    },
+    {
+      "p": "Den vanliga lösningen är att isolera talet: `U+2066` före och `U+2069` efter, `dir=ltr` på webben eller en egen textram med skrivriktning från vänster till höger. Det räcker för 0 till 9 och för de persiska siffrorna. Grupper av ٠ till ٩ förblir omkastade, eftersom ett vanligt mellanslag mellan två sådana tal alltid löper från höger. Använd ett fast mellanslag där, `U+00A0` (Alternativ + mellanslag på en Mac). I vårt test höll det alla tre sorterna i ordning."
+    },
+    {
+      "note": "Vi testade textmotorerna i `macOS 27.2.1` och Chrome 159, inte InDesign, Illustrator eller After Effects. Läs talet siffra för siffra i den färdiga filen, vilket program du än använder."
+    },
+    {
+      "h": "Testa en prislista med `11111` och `22222`"
+    },
+    {
+      "p": "Priser är lätta att jämföra när alla siffror är lika breda (tabellsiffror) och kolumnen är högerställd, för där står entalen i alla tre sorterna. I normal vikt ger 19 av de 26 familjerna ٠ till ٩ samma bredd. För 0 till 9 gör bara åtta det. Sju saknar dem helt och lånar dem från Helvetica. Arial drar ihop ettor som står intill varandra, så `11111` blir 11 % kortare än `22222`. Stäng av kerningen i priskolumner."
+    },
+    {
+      "h": "Skriv 4 i telefonnummer och video"
+    },
+    {
+      "p": "Ett telefonnummer hamnar till sist i en maskin, och en webblänk som ringer upp [godtar inga andra siffror än 0 till 9](https://www.rfc-editor.org/rfc/rfc3966). Välj 4 även i video. Nollan i ٠ till ٩ är en prick, och i de 26 familjerna når den 14 till 42 % av höjden på ١. När ett tal blixtrar förbi tas den lätt för en punkt. Om talet avtäcks med en mask kontrollerar du [vilken siffra som syns först](/blog/moving-kurdish-letters)."
+    },
+    {
+      "h": "En regel: vem möter siffrorna först?"
+    },
+    {
+      "p": "Tabellen är vår rekommendation, inte en standard. När både en läsare och en maskin möter siffrorna på samma affisch bestämmer maskinen: en kurdisk läsare förstår 4, men en telefonlänk förstår inte ٤."
+    },
+    {
+      "table": {
+        "head": [
+          "Arbete",
+          "Siffror",
+          "Så gör du"
+        ],
+        "rows": [
+          [
+            "Bok, tidskrift, rapport på sorani",
+            "٤",
+            "Intervall med ord: från ٢٠١٠ till ٢٠٢٠"
+          ],
+          [
+            "Sorani för läsare i Iran",
+            "٤",
+            "`۴` bara i persisk text"
+          ],
+          [
+            "Kurmanji i latinsk skrift",
+            "`4`",
+            "Som i all latinsk text"
+          ],
+          [
+            "Affisch eller kort med telefonnummer",
+            "`4`",
+            "I alla tal som står där"
+          ],
+          [
+            "Prislista, meny",
+            "٤ eller `4`",
+            "En sort, lika breda siffror"
+          ],
+          [
+            "Mått, matchresultat, kod",
+            "`4`",
+            "Isolerat eller i egen textram"
+          ],
+          [
+            "Video, räknare",
+            "`4`",
+            "Kontrollera i mobilen"
+          ],
+          [
+            "Två språk sida vid sida",
+            "Var sin sort",
+            "En sort per språk"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Öppna den senaste kurdiska filen du skickade i väg och sök efter ٤, `۴` och 4. Finns två av dem på samma sida väljer du en. Ta sedan den färdiga PDF-filen, inte dina anteckningar, och slå telefonnumret precis som det står där."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vilka siffror används på kurdiska?",
+      "a": "På sorani används både ٠ till ٩ och 0 till 9. I december 2026 räknade vi: i inledningarna till 160 artiklar på soranispråkiga Wikipedia var 1 608 av 1 662 siffror ٠ till ٩, den sort som står i Unicodetabellen från Kurdistans regionala regering; på startsidorna hos fem nyhetssajter på sorani var 2 603 av 2 605 siffror 0 till 9. Kurmanji i latinsk skrift använder 0 till 9."
+    },
+    {
+      "q": "Vad är skillnaden mellan ٤ och `۴`?",
+      "a": "Båda betyder fyra. På sorani och i Irak används ٤ (`U+0664`), i Iran, Afghanistan och Pakistan `۴` (`U+06F4`). För en dator är de två olika tecken."
+    },
+    {
+      "q": "Varför blir telefonnummer bakvända i kurdisk text?",
+      "a": "Vid ett vanligt mellanslag fortsätter raden från höger till vänster, så grupperna byter plats. Sätt fasta mellanslag mellan grupperna, eller skriv numret utan mellanslag."
+    }
+  ]
+}

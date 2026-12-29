@@ -1,0 +1,233 @@
+{
+  "title": "Chiffres en kurde : ٤ pour lire, 4 pour appeler",
+  "subtitle": "Trois jeux de chiffres et leurs manies : lequel choisir pour un livre, une affiche, des prix ou une vidéo, et pourquoi un numéro de téléphone se retourne.",
+  "short": [
+    "Pour un texte à lire en sorani, écrivez ٤ : c’est le jeu de la table Unicode kurde du gouvernement régional. `۴` est la forme persane ; seuls 4, 5 et 6 montrent la différence.",
+    "Pour un numéro de téléphone, des dimensions, un code ou une vidéo, écrivez 4. Un réglage de gauche à droite garde les groupes dans l’ordre ; avec ٠ à ٩, ils partent toujours de la droite.",
+    "Un seul jeu de chiffres pour tout ce que l’œil voit d’un coup. Sur une affiche avec un numéro de téléphone, le 4 l’emporte partout ; deux langues côte à côte peuvent garder chacune le sien."
+  ],
+  "body": [
+    {
+      "p": "Sortez de votre portefeuille un billet de 25 000 dinars irakiens. Au recto, ٢٥٠٠٠ figure dans deux coins ; la date et le numéro de série sont écrits avec les mêmes chiffres. Au verso, `25000` apparaît trois fois, parmi des mots anglais. La [Banque centrale d’Irak](https://cbi.iq/page/89) a donné à chaque face sa langue et son jeu de chiffres. Pour un travail en kurde, c’est la moitié de la réponse. L’autre moitié, c’est de savoir à qui le nombre s’adresse d’abord : à un lecteur ou à une machine."
+    },
+    {
+      "h": "Seuls 4, 5 et 6 dévoilent le jeu"
+    },
+    {
+      "p": "Trois jeux de chiffres se croisent dans les travaux en kurde. Les chiffres arabo-indiens et les chiffres persans ont en commun les formes de 0, 1, 2, 3, 7, 8 et 9. Sur les 26 familles de polices arabes de `macOS 27.2.1`, 18 ont les deux jeux au complet, et 17 d’entre elles y dessinent ces sept chiffres exactement de la même façon. Le millésime d’un calendrier 2027 ne dit donc pas quel jeu a été tapé. Celui de 2026 le disait, par son dernier chiffre."
+    },
+    {
+      "table": {
+        "head": [
+          "Jeu",
+          "Unicode",
+          "4, 5, 6",
+          "Où il a cours"
+        ],
+        "rows": [
+          [
+            "Arabo-indien",
+            "`U+0660–U+0669`",
+            "`٤٥٦`",
+            "Irak, la plupart des pays arabes d’Orient ; sorani"
+          ],
+          [
+            "Arabo-indien étendu (persan)",
+            "`U+06F0–U+06F9`",
+            "`۴۵۶`",
+            "Iran, Afghanistan, Pakistan"
+          ],
+          [
+            "Européen",
+            "`U+0030–U+0039`",
+            "`456`",
+            "Maghreb ; tout texte en lettres latines"
+          ]
+        ]
+      }
+    },
+    {
+      "fig": "numerals",
+      "caption": "4, 5 et 6 dans les trois jeux. Les sept autres chiffres se ressemblent dans les deux premiers.",
+      "legend": [
+        "Arabo-indien",
+        "Arabo-indien étendu, la forme persane",
+        "Européen"
+      ]
+    },
+    {
+      "p": "C’est le rond qui fait trébucher le lecteur. Dans ٤٥٦, c’est un cinq ; dans `406`, un zéro ; et un ٥ isolé peut passer pour la lettre ە. Gardez donc un seul jeu pour tout ce que l’œil voit d’un coup : une affiche, une carte de visite, un écran."
+    },
+    {
+      "h": "La table officielle dit ٤, les rédactions tapent 4"
+    },
+    {
+      "p": "Pour le sorani, la [table Unicode kurde](https://web.archive.org/web/20201117194216/http://unicode.ekrg.org/ku_unicodes.html) du service informatique du gouvernement régional du Kurdistan ne contient que les chiffres ٠ à ٩. [Les données d’Unicode pour le sorani](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml) retiennent ce même jeu par défaut, y compris pour l’Iran, et c’est aussi celui que donne le clavier sorani d’un Mac."
+    },
+    {
+      "p": "L’usage, lui, est partagé. Le 29 décembre 2026, nous avons compté. Dans l’introduction de 160 articles de Wikipédia en sorani, pris au hasard, 1 608 chiffres sur 1 662 appartenaient au jeu ٠ à ٩. Sur la page d’accueil de cinq sites d’information en sorani, 2 603 sur 2 605 étaient des chiffres 0 à 9. Sur trois pages d’actualité en kurde réalisées en Iran, 1 375 sur 1 528 étaient aussi des chiffres 0 à 9, et 17 seulement étaient persans. Le comptage est modeste et ne comprend aucun livre, mais les lecteurs du sorani vivent à l’évidence avec le ٤ comme avec le 4."
+    },
+    {
+      "h": "Dites « chiffres arabes » et InDesign vous donne 0 à 9"
+    },
+    {
+      "p": "Les noms sont un piège tendu par l’histoire. Les trois jeux viennent de l’Inde. En 662, Sévère Sebokht, évêque à Qenneshré, sur l’Euphrate, fait l’éloge du [calcul avec neuf signes](https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/). Les Arabes d’Orient et ceux d’Occident dessinent ensuite ces signes chacun à leur manière, et l’Europe reçoit les formes occidentales par l’Espagne, où un manuscrit de 976 les contient déjà."
+    },
+    {
+      "p": "Pour l’Europe, 4 est donc un chiffre arabe ; en arabe littéral, ٤ est un chiffre indien. InDesign 2027 suit cet usage : ses chiffres « Arabe » sont `0123456789`, ses chiffres « Hindi » ٠١٢٣٤٥٦٧٨٩. Dans un brief, écrivez le chiffre lui-même, pas son nom."
+    },
+    {
+      "h": "Le ٢ des manuels scolaires n’a qu’un angle"
+    },
+    {
+      "p": "La forme varie aussi à l’intérieur d’un même jeu. Le ٢ des manuels scolaires kurdes se compose d’une barre et d’une hampe qui se rejoignent en un seul angle, comme le montrent les images d’[une demande encore ouverte auprès du projet Noto Arabic](https://github.com/notofonts/arabic/issues/273). Seules quatre des 26 familles le dessinent ainsi, mais Noto Kufi Arabic, qui est gratuite, le fait aussi. Noto Naskh Arabic, Arial et Times New Roman donnent au ٢ un creux profond, comme à un ٣ qui aurait perdu une dent. Dans un livre pour enfants, choisissez l’angle."
+    },
+    {
+      "h": "Les chiffres ne bougent pas ; les signes entre eux, si"
+    },
+    {
+      "p": "À l’intérieur d’un nombre, le rang le plus élevé est à gauche, en kurde comme en français. Ce qui se trouve entre deux nombres obéit à une autre règle et, après un mot kurde, [Unicode](https://www.unicode.org/reports/tr9/) traite les trois jeux de la même manière. Voici ce que nous avons tapé dans `macOS 27.2.1` et ce qui s’est affiché, le tout lu de gauche à droite."
+    },
+    {
+      "table": {
+        "head": [
+          "Nombre",
+          "Tapé",
+          "Affiché"
+        ],
+        "rows": [
+          [
+            "Période",
+            "`2010-2020`",
+            "`2020-2010`"
+          ],
+          [
+            "Date, traits d’union",
+            "`28-12-2026`",
+            "`2026-12-28`"
+          ],
+          [
+            "Date, barres obliques",
+            "`28/12/2026`",
+            "`28/12/2026`"
+          ],
+          [
+            "Pourcentage",
+            "`50%`",
+            "`%50`"
+          ],
+          [
+            "Au-dessous de zéro",
+            "`-5`",
+            "`5-`"
+          ],
+          [
+            "Dimensions",
+            "`1080 × 1920`",
+            "`1920 × 1080`"
+          ],
+          [
+            "Téléphone",
+            "`0750 000 0000`",
+            "`0000 000 0750`"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "La barre oblique, le point, le deux-points et l’espace insécable tiennent deux nombres ensemble ; le trait d’union, le tiret, `×` et l’espace ordinaire les lâchent. C’est parfois sans gravité : [en écriture arabe, le signe pour cent se place à gauche](https://www.w3.org/TR/alreq/), une période se lit de toute façon à partir de la droite, et la date retournée désigne le même jour. Le signe moins ressemble à un tiret : écrivez plutôt « 5 degrés au-dessous de zéro ». Mais une vidéo verticale est devenue horizontale, et personne ne peut composer ce numéro de téléphone."
+    },
+    {
+      "p": "Le remède habituel consiste à isoler le nombre : `U+2066` avant et `U+2069` après, `dir=ltr` sur le web, ou un bloc de texte à part, réglé de gauche à droite. Cela guérit les chiffres 0 à 9 et le jeu persan. Les groupes de ٠ à ٩ restent retournés, parce qu’entre deux nombres de ce jeu, l’espace ordinaire suit toujours le sens de droite à gauche. Dans ce cas, mettez une espace insécable, `U+00A0` (Option et Espace sur un Mac) ; elle a gardé les trois jeux dans l’ordre."
+    },
+    {
+      "note": "Nous avons testé les moteurs de texte de `macOS 27.2.1` et de Chrome 159, pas ceux d’InDesign, d’Illustrator ni d’After Effects. Quel que soit le logiciel, relisez le nombre chiffre par chiffre dans le fichier final."
+    },
+    {
+      "h": "Testez une liste de prix avec `11111` et `22222`"
+    },
+    {
+      "p": "Les prix se comparent bien quand tous les chiffres ont la même chasse, c’est-à-dire la même largeur, et que la colonne est alignée à droite, là où se trouvent les unités dans tous les jeux. En graisse normale, 19 des 26 familles donnent une même chasse aux chiffres ٠ à ٩. Pour 0 à 9, huit seulement le font ; sept n’ont pas ces chiffres et les empruntent à Helvetica. Arial rapproche les 1 qui se suivent, si bien que `11111` est 11 % plus court que `22222`. Dans les colonnes de prix, désactivez le crénage."
+    },
+    {
+      "h": "Pour le téléphone et la vidéo, écrivez 4"
+    },
+    {
+      "p": "Un numéro de téléphone finit dans une machine, et un lien web qui lance l’appel [n’accepte que les chiffres 0 à 9](https://www.rfc-editor.org/rfc/rfc3966). En vidéo aussi, choisissez le 4. Le zéro du jeu ٠ à ٩ est un point, dont la hauteur fait de 14 à 42 % de celle du ١ dans les 26 familles ; dans un nombre qui passe en un éclair, l’œil le prend vite pour un point final. Si un masque découvre le nombre, vérifiez [quel chiffre apparaît en premier](/blog/moving-kurdish-letters)."
+    },
+    {
+      "h": "Une seule règle : à qui s’adresse d’abord le nombre ?"
+    },
+    {
+      "p": "Ce tableau est notre recommandation, pas une norme. Quand, sur une même affiche, le nombre s’adresse à la fois à un lecteur et à une machine, c’est la machine qui décide : un lecteur kurde connaît le 4, mais un lien téléphonique ne connaît pas le ٤."
+    },
+    {
+      "table": {
+        "head": [
+          "Cas",
+          "Chiffres",
+          "Comment"
+        ],
+        "rows": [
+          [
+            "Livre, magazine, rapport en sorani",
+            "٤",
+            "Périodes sans tiret : de ٢٠١٠ à ٢٠٢٠"
+          ],
+          [
+            "Sorani pour des lecteurs en Iran",
+            "٤",
+            "`۴` seulement dans un texte persan"
+          ],
+          [
+            "Kurmandji en lettres latines",
+            "`4`",
+            "Comme dans tout texte en lettres latines"
+          ],
+          [
+            "Affiche ou carte de visite avec téléphone",
+            "`4`",
+            "Pour tous les nombres qui y figurent"
+          ],
+          [
+            "Liste de prix, carte de restaurant",
+            "٤ ou `4`",
+            "Un seul jeu, une même chasse"
+          ],
+          [
+            "Dimensions, score, code",
+            "`4`",
+            "À isoler, ou à mettre dans un bloc à part"
+          ],
+          [
+            "Vidéo, compteur",
+            "`4`",
+            "À regarder sur un téléphone"
+          ],
+          [
+            "Deux langues côte à côte",
+            "À chacune les siens",
+            "Un jeu par langue"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Ouvrez le dernier fichier en kurde que vous avez envoyé et cherchez-y ٤, puis `۴`, puis 4. Si une page en contient deux, gardez-en un seul. Prenez ensuite le PDF définitif, pas vos notes, et composez le numéro de téléphone tel qu’il y est écrit."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quels chiffres utilise-t-on en kurde ?",
+      "a": "Le sorani emploie aussi bien ٠ à ٩ que 0 à 9. En décembre 2026, nous avons compté : dans l’introduction de 160 articles de Wikipédia en sorani, 1 608 chiffres sur 1 662 appartenaient au jeu ٠ à ٩, celui de la table Unicode kurde du gouvernement régional ; sur la page d’accueil de cinq sites d’information en sorani, 2 603 sur 2 605 étaient des chiffres 0 à 9. Le kurmandji en lettres latines emploie 0 à 9."
+    },
+    {
+      "q": "Quelle est la différence entre ٤ et `۴` ?",
+      "a": "Les deux veulent dire quatre. Le sorani et l’Irak emploient ٤ (`U+0664`) ; l’Iran, l’Afghanistan et le Pakistan, `۴` (`U+06F4`). Pour un ordinateur, ce sont deux caractères différents."
+    },
+    {
+      "q": "Pourquoi un numéro de téléphone s’inverse-t-il dans un texte kurde ?",
+      "a": "Parce qu’une espace ordinaire laisse la ligne continuer de droite à gauche : les groupes changent de place. Mettez des espaces insécables entre les groupes, ou écrivez le numéro sans espaces."
+    }
+  ]
+}

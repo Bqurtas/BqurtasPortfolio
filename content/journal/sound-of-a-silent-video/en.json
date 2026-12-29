@@ -1,0 +1,179 @@
+{
+  "title": "A video that works on mute and sounds right",
+  "subtitle": "Build the silent version first, then set the loudness, the music and the cuts, so that whoever turns the sound on gets more than whoever does not.",
+  "short": [
+    "Make the silent version first: every spoken word as a subtitle, a rhythm you can see in the movement, and a first frame that says what the video is about.",
+    "Then the sound: about `−14 LUFS` online, `−23 LUFS` for European television, true peaks never above `−1 dBTP`, and music at least 12 dB under a speaking voice.",
+    "Cut on the beat or a frame before it, never after. People notice sound that comes early from about 45 milliseconds, and sound that comes late only from about 125."
+  ],
+  "body": [
+    {
+      "p": "In April 2019 Verizon Media and Publicis Media asked 5,616 Americans aged 18 to 54 how they watch video. [69% said](https://www.streamingmedia.com/Articles/News/Online-Video-News/80-of-Video-Caption-Users-Arent-Hearing-Impaired-Finds-Verizon-131860.aspx) they keep the sound off in public places, and 25% do so even in private. The figures are American and some years old, but they describe two audiences every video still has: one reads, the other listens. Build the video for the first, then add what the second can hear. In the other order you find out on the last day that the film says nothing without its voice."
+    },
+    {
+      "h": "YouTube will not write Kurdish subtitles for you"
+    },
+    {
+      "p": "An English video on mute still has words, because YouTube writes captions for it. [Its list of languages](https://support.google.com/youtube/answer/6373554?hl=en) holds 66 names, Arabic, Farsi and Turkish among them. In December 2026 Kurdish is not there. A muted Kurdish video therefore says only what you put into it. Write the subtitles yourself and check them as carefully as a headline. Upload them as a file where the platform takes one. In social video set them in the picture, at [a speed people can read](/blog/moving-kurdish-letters), about three words a second."
+    },
+    {
+      "h": "Make the rhythm visible"
+    },
+    {
+      "p": "Subtitles replace the words, not the music. The rhythm has to be seen: let titles, cuts and small movements fall on the beat, and a person who hears nothing still feels that the film has a pulse. Where the music pauses, let the picture stand still for a moment. And treat the first frame as a poster. It should say who or what the video is about before anybody has decided to listen, because it is the only frame that everyone sees."
+    },
+    {
+      "h": "LUFS measures the whole, the peak one instant"
+    },
+    {
+      "p": "LUFS tells you how loud a whole video feels. The meter averages from beginning to end, the value it calls Integrated; it leaves out silent stretches and counts deep bass less, as the ear does. `dBTP`, the true peak, is the highest point the wave reaches in any instant. Two videos can share a peak and feel very different, which is why sound is no longer levelled by its peaks. One step in LUFS is one decibel: a mix at `−17 LUFS` needs 3 dB more to reach `−14 LUFS`."
+    },
+    {
+      "fig": "loudness",
+      "caption": "Where the three levels stand, from the loudest down.",
+      "legend": [
+        "True peak limit, `−1 dBTP`",
+        "Online video, about `−14 LUFS`",
+        "European television, `−23 LUFS`"
+      ]
+    },
+    {
+      "p": "European television aims at [`−23 LUFS`, with peaks no higher than `−1 dBTP`](https://tech.ebu.ch/docs/r/r128.pdf). Spotify [plays at `−14 LUFS`](https://support.spotify.com/us/artists/article/loudness-normalization/) in its normal setting and advises musicians to deliver at that level, with peaks below `−1 dBTP`. We found no figure from YouTube itself; [a maker of loudness meters](https://www.meterplugs.com/blog/master-to-14-lufs.html) reports the same level there, with loud videos turned down and quiet ones never up. Meta [evens out the sound of Reels](https://engineering.fb.com/2023/04/11/video-engineering/high-quality-audio-xhe-aac-codec-meta/) and gives no number. So `−14 LUFS` is a playback level and a sensible target, not a condition for uploading."
+    },
+    {
+      "h": "Keep the music 12 decibels under the voice"
+    },
+    {
+      "p": "Start here: while somebody speaks, keep the music at least 12 dB lower. For recordings of speech without a picture, the web accessibility standard at its strictest level [asks for 20](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio), so that people who are hard of hearing can follow. Do not keep the music low all through. Let it sink just before the voice begins and rise when it ends. Editors call this ducking, and many programs can do it for you. Measure the loudness last, with voice, music and effects in place."
+    },
+    {
+      "h": "Let the picture lead, never the sound"
+    },
+    {
+      "p": "Light is faster than sound: a hammer far away strikes first and is heard later. We are used to that order and quickly notice the opposite. The International Telecommunication Union [gives figures for it](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf). Sound that comes too early is noticed from about 45 milliseconds, sound that comes too late only from about 125. At 25 frames a second one frame lasts 40 milliseconds, so sound one frame early is already at the edge, and three frames late still passes."
+    },
+    {
+      "q": "Sound may arrive a little late. It may never arrive early."
+    },
+    {
+      "p": "These figures come from tests with a newsreader. They are a good guide for cuts to music as well. If the beat falls between two frames, cut on the frame before it, and the picture leads by less than a frame. Count every cut from the first beat, not from the last cut. At 120 beats a minute and 25 frames a second, a beat lasts 12.5 frames. Round each one down to 12, and after ten beats the picture is five frames ahead: 200 milliseconds, where viewers accept only about 185."
+    },
+    {
+      "table": {
+        "head": [
+          "Beats a minute",
+          "Frames a beat at 25",
+          "Frames a beat at 30"
+        ],
+        "rows": [
+          [
+            "60",
+            "25",
+            "30"
+          ],
+          [
+            "75",
+            "20",
+            "24"
+          ],
+          [
+            "100",
+            "15",
+            "18"
+          ],
+          [
+            "120",
+            "12.5",
+            "15"
+          ],
+          [
+            "125",
+            "12",
+            "14.4"
+          ],
+          [
+            "150",
+            "10",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The sum is 60 divided by the beats a minute, times the frame rate. At 60, 75, 100 and 150 every beat lands on a whole frame at both [25 and 30](/blog/frames-per-second). When one film goes to television and to phones, choose music at one of these tempos and no cut has to move."
+    },
+    {
+      "h": "Use real silence, not quiet music"
+    },
+    {
+      "p": "Before the title that matters most, take every sound away for 12 to 15 frames, about half a second, and let the title and the next note arrive together. There is a technical reason to prefer full silence to soft music. YouTube's [stable volume](https://support.google.com/youtube/answer/14106294?hl=en), switched on by default, keeps adjusting the sound to bring quiet and loud closer. A soft passage may be lifted; silence has nothing to lift. If the movement stops for the same half second, the viewer on mute gets the pause as well."
+    },
+    {
+      "h": "Export once, listen three times"
+    },
+    {
+      "p": "Export the sound as AAC, 48 kHz, stereo; YouTube [recommends 384 kilobits a second](https://support.google.com/youtube/answer/1722171?hl=en). Keep an uncompressed copy of the mix for television: `−23 LUFS`, unless the station asks for another level. Then listen to the finished file, not to the timeline, in three places."
+    },
+    {
+      "ul": [
+        "On the phone's own speaker: is every word clear? It plays almost no bass, so a beat made only by a bass drum is gone.",
+        "In earphones: listen for clicks at the cuts, for breaths, and for music that stops as if somebody had pulled the plug.",
+        "In a car: the bass is back, and now it may cover the voice."
+      ]
+    },
+    {
+      "p": "Then play it a fourth time with the sound off. Write down the first second at which you wish you could hear it, and repair that second in the picture."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What LUFS should a video for Instagram or YouTube have?",
+      "a": "About `−14 LUFS`, with true peaks no higher than `−1 dBTP`. We found no figure published by YouTube or Meta. A maker of loudness meters reports this level for YouTube, and it is a sensible start for Instagram too."
+    },
+    {
+      "q": "How loud should background music be under a voice?",
+      "a": "At least 12 dB below the voice is a good starting value, and 20 dB if many listeners are hard of hearing. Lower the music only while somebody speaks."
+    },
+    {
+      "q": "Does YouTube make automatic captions in Kurdish?",
+      "a": "Not in December 2026: Kurdish is missing from YouTube's list of languages. Upload a subtitle file of your own, or put the words in the picture."
+    }
+  ],
+  "sources": [
+    {
+      "t": "80% of Video Caption Users Aren't Hearing Impaired, Finds Verizon (2019)",
+      "by": "Streaming Media",
+      "url": "https://www.streamingmedia.com/Articles/News/Online-Video-News/80-of-Video-Caption-Users-Arent-Hearing-Impaired-Finds-Verizon-131860.aspx"
+    },
+    {
+      "t": "Use automatic captioning",
+      "by": "YouTube Help",
+      "url": "https://support.google.com/youtube/answer/6373554?hl=en"
+    },
+    {
+      "t": "R 128: Loudness normalisation and permitted maximum level of audio signals (version 5, 2023)",
+      "by": "European Broadcasting Union",
+      "url": "https://tech.ebu.ch/docs/r/r128.pdf"
+    },
+    {
+      "t": "Loudness normalization on Spotify",
+      "by": "Spotify for Artists",
+      "url": "https://support.spotify.com/us/artists/article/loudness-normalization/"
+    },
+    {
+      "t": "Should You Master to -14 LUFS? (2026)",
+      "by": "MeterPlugs",
+      "url": "https://www.meterplugs.com/blog/master-to-14-lufs.html"
+    },
+    {
+      "t": "Recommendation BT.1359-1: Relative timing of sound and vision for broadcasting",
+      "by": "International Telecommunication Union",
+      "url": "https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf"
+    },
+    {
+      "t": "Control video volume on your device",
+      "by": "YouTube Help",
+      "url": "https://support.google.com/youtube/answer/14106294?hl=en"
+    }
+  ]
+}

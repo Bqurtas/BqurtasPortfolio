@@ -1,0 +1,167 @@
+{
+  "title": "Dans quel sens va le temps sur un graphique kurde ?",
+  "subtitle": "Le temps va de droite à gauche, et lui seul : ce que montre une étude auprès d’environ 1 200 personnes, ce qui change de côté et comment faire dans Excel.",
+  "short": [
+    "Notre conseil pour une page en kurde ou en arabe : le temps va de droite à gauche, dans tous les graphiques de la publication. La même ligne monte pour un lecteur et baisse pour l’autre.",
+    "Seul le temps suit le sens de l’écriture. Les quantités continuent de croître vers le haut, et les barres horizontales partent de leur nom, toujours de zéro.",
+    "Les lecteurs rencontrent les deux sens ; montrez le vôtre : première et dernière date en entier, une flèche, la dernière valeur sur la ligne, l’axe des valeurs à droite."
+  ],
+  "body": [
+    {
+      "p": "Tracez une ligne qui monte du coin inférieur gauche au coin supérieur droit, et cachez les années en dessous. Le lecteur qui commence à gauche voit une hausse. Celui qui commence à droite voit une chute. L’encre est la même, le message est inverse. En kurde, les deux lecteurs peuvent même n’en faire qu’un : son roman va dans un sens, sa feuille de calcul dans l’autre."
+    },
+    {
+      "h": "Seul le temps suit le sens de l’écriture"
+    },
+    {
+      "p": "En 1991, Barbara Tversky, Sol Kugelmass et Atalia Winter ont rendu compte d’une étude menée auprès d’environ 1 200 enfants et adultes qui parlaient anglais, hébreu ou arabe. Les enfants travaillaient avec des gommettes sur une feuille de papier carrée et vierge. Le chercheur en collait une pour le déjeuner, et l’enfant ajoutait le petit déjeuner et le dîner. Les anglophones ont le plus souvent mis le petit déjeuner à gauche. Les arabophones l’ont surtout mis à droite, le haut de la feuille suivant de très près, et les hébréophones se sont situés entre les deux."
+    },
+    {
+      "p": "Puis est venu le sable : une cuillerée, un seau, un plein camion. Cette fois, le sens de l’écriture n’a rien changé : les enfants ont fait croître les quantités à peu près aussi souvent vers la gauche que vers la droite ou vers le haut, et presque jamais vers le bas ; les adultes, tous étudiants, ont le plus souvent choisi le haut. L’axe du temps peut donc changer de sens ; celui des quantités continue de monter."
+    },
+    {
+      "p": "L’étude a ses limites : le kurde ne figurait pas parmi les langues, les arabophones étaient tous des enfants et des adolescents, et personne n’a eu sous les yeux une ligne déjà tracée. Dans une expérience [publiée en 2025](https://doi.org/10.1145/3759155), des lecteurs d’anglais et d’hébreu, ainsi qu’un petit groupe de lecteurs d’arabe, devaient dire si une ligne nue, sans dates ni nombres, montait ou descendait. La lecture de gauche à droite étant comptée comme la bonne, ceux qui lisent à partir de la droite se sont trompés plus souvent. Sans repères, une ligne ne se lit pas, elle se devine."
+    },
+    {
+      "h": "La presse arabe fait les deux, parfois dans un même article"
+    },
+    {
+      "p": "Une [étude de 2024](https://discovery.ucl.ac.uk/10194127/1/Alebri_accessible-2024_VIS_RTL_short_paper.pdf) a réuni 128 graphiques et cartes de sept médias d’information arabes. Quand l’axe du bas portait des nombres ou des dates, il allait de gauche à droite dans 58 % des cas et de droite à gauche dans 33 %, et certains articles contenaient les deux. L’école ne tranche pas non plus. Un manuel jordanien d’analyse mathématique, [examiné par Boris Gorelik](https://gorelik.net/2019/05/19/x-axis-direction-in-right-to-left-languages-part-two), écrit ses formules de droite à gauche, mais numérote son axe horizontal de gauche à droite."
+    },
+    {
+      "p": "Les logiciels partent eux aussi de la gauche. En [2026](https://arxiv.org/pdf/2607.24571), des chercheurs ont soumis un tableau de données en arabe à sept logiciels de graphiques, dont Excel, Tableau et Google Sheets : aucun n’a tracé par défaut un graphique de droite à gauche. [Les recommandations de Google](https://m1.material.io/usability/bidirectionality.html) disent que, dans ces langues, le temps va de droite à gauche ; la même page range pourtant les graphiques parmi ce qui ne se met pas en miroir. Votre lecteur ne peut pas deviner quelle règle vous avez suivie : c’est au graphique de le dire."
+    },
+    {
+      "h": "Choisissez une fois, puis montrez votre choix"
+    },
+    {
+      "p": "Tout le monde ne veut pas du graphique inversé. Dans une [enquête publiée en 2021](https://arxiv.org/pdf/2101.08070), 91 % des 234 personnes interrogées, presque toutes de langue maternelle hébraïque, trouvaient plus commode une courbe d’évolution tracée de gauche à droite. Les auteurs invoquent les mathématiques, que l’hébreu écrit aussi dans ce sens. Nous ne connaissons aucune enquête de ce genre auprès de lecteurs kurdes."
+    },
+    {
+      "p": "Nous conseillons tout de même de faire partir le temps de la droite sur une page en kurde ou en arabe, parce que le titre, le texte et le tableau partent de là. Décidez une fois pour toute la publication, jamais graphique par graphique. Donnez ensuite à chaque graphique les quatre mêmes repères, pour que le lecteur qui a l’autre habitude se corrige à temps."
+    },
+    {
+      "ol": [
+        "Écrivez la première et la dernière date en entier : janvier 2024, pas 24.",
+        "Tracez sous l’axe une flèche dans le sens du temps.",
+        "Écrivez la dernière valeur à côté du dernier point de la ligne.",
+        "Placez l’axe des valeurs là où commence la lecture, à côté de la première date."
+      ]
+    },
+    {
+      "fig": "time-axis",
+      "caption": "Les mêmes chiffres inventés, tracés une fois dans chaque sens.",
+      "legend": [
+        "La première année",
+        "La dernière année",
+        "L’axe vertical se place là où commence la lecture"
+      ]
+    },
+    {
+      "h": "Un trait d’union peut intervertir deux années"
+    },
+    {
+      "p": "À l’intérieur d’un nombre, rien ne bouge : les milliers sont à gauche, en chiffres kurdes comme en chiffres européens. Une paire d’années est moins sûre. Nous avons tapé `2019-2027`, sans rien d’autre, dans une zone de texte orientée de droite à gauche : 2019 s’est placé à gauche. Après un mot kurde, il s’est placé à droite ; en chiffres kurdes, il s’y plaçait toujours. C’est l’effet des [règles d’Unicode](https://www.unicode.org/reports/tr9/) pour les textes bidirectionnels. Dans un titre, remplacez le trait par des mots, « de 2019 à 2027 », et tenez-vous à [un seul jeu de chiffres](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "Une barre part de son nom"
+    },
+    {
+      "p": "Une barre horizontale montre une quantité : l’étude de 1991 ne lui impose donc aucune direction. C’est son nom qui décide. Sur une page de droite à gauche, les noms sont à droite, et chaque barre part de son nom et s’allonge vers la gauche. Elle [commence à zéro](https://data.europa.eu/apps/data-visualisation-guide/starting-bars-at-zero), car l’œil compare des longueurs. Les colonnes qui représentent des mois suivent le temps : janvier à droite. Un nuage de points confronte deux quantités, et le temps n’y intervient pas : laissez ses axes tels quels."
+    },
+    {
+      "h": "L’avant et l’après changent aussi de côté"
+    },
+    {
+      "p": "Pour le reste de la page, posez la même question : y a-t-il un premier et un dernier ? La première colonne d’un tableau passe à droite. De deux photos, celle d’avant se place à droite ; intervertissez-les, et une maison restaurée retombe en ruine. Une barre de progression se remplit à partir de la droite. La barre de lecture d’une vidéo fait exception : Google la laisse courir de gauche à droite, car elle suit l’enregistrement, pas l’horloge."
+    },
+    {
+      "table": {
+        "head": [
+          "Élément",
+          "Page de gauche à droite",
+          "Page de droite à gauche"
+        ],
+        "rows": [
+          [
+            "Première date",
+            "À gauche",
+            "À droite"
+          ],
+          [
+            "Flèche du temps",
+            "Vers la droite",
+            "Vers la gauche"
+          ],
+          [
+            "Axe des valeurs",
+            "À gauche",
+            "À droite"
+          ],
+          [
+            "Quantités sur cet axe",
+            "Vers le haut",
+            "Vers le haut"
+          ],
+          [
+            "Barres horizontales",
+            "Vers la droite",
+            "Vers la gauche"
+          ],
+          [
+            "Première colonne",
+            "À gauche",
+            "À droite"
+          ],
+          [
+            "Photo d’avant",
+            "À gauche",
+            "À droite"
+          ],
+          [
+            "Barre de progression",
+            "À partir de la gauche",
+            "À partir de la droite"
+          ],
+          [
+            "Barre de lecture vidéo",
+            "À partir de la gauche",
+            "À partir de la gauche"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "Le temps a une direction. Une quantité n’a qu’une taille."
+    },
+    {
+      "h": "Inversez les données, pas le dessin"
+    },
+    {
+      "p": "Mettez une image en miroir, et ses lettres s’inversent avec elle. Inversez l’ordre des données, et les lettres ne bougent pas. Dans [Excel](https://support.microsoft.com/en-us/office/change-the-scale-of-the-horizontal-category-axis-in-a-chart), repérez d’abord l’année la plus ancienne. Si elle est à gauche, sélectionnez l’axe horizontal, ouvrez « Format de l’axe » (`Format Axis`), puis « Options d’axe » (`Axis Options`), et cochez « Abscisses en ordre inverse » (`Categories in reverse order`) ; si Excel prend les années pour des dates, la case s’appelle « Dates en ordre inverse » (`Dates in reverse order`). L’axe des valeurs passe à droite de lui-même. Pour des barres horizontales, cochez « Valeurs en ordre inverse » (`Values in reverse order`) sur l’axe des valeurs."
+    },
+    {
+      "p": "Dans Illustrator, remplissez le tableau du graphe de la dernière année à la première, puis ouvrez « Objet > Graphe > Attributs » (`Object > Graph > Type`) et mettez l’axe des valeurs à droite. S’il ne vous reste qu’un dessin fini, mettez-le tout entier en miroir, sélectionnez ensuite le texte seul et passez par « Objet > Transformation > Transformation répartie » (`Object > Transform > Transform Each`) en cochant la symétrie horizontale (`Reflect X`). Chaque étiquette se remet à l’endroit sans changer de place. Basculez enfin l’alignement des étiquettes de l’autre côté, sinon elles se décaleront dès qu’un mot changera."
+    },
+    {
+      "h": "Cachez les années et interrogez quelqu’un"
+    },
+    {
+      "p": "Prenez le dernier graphique que vous avez publié en kurde ou en arabe, cachez les années avec le pouce et demandez à un collègue si les choses se sont améliorées ou aggravées. Si la réponse est fausse, ou tarde à venir, ajoutez dès aujourd’hui la flèche et les deux dates en entier. Elles prennent moins de place qu’un rectificatif dans le prochain numéro."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Un graphique en arabe se lit-il de droite à gauche ?",
+      "a": "Les deux sens existent. Dans une étude de 2024 sur les graphiques de sept médias d’information arabes, 58 % de ceux dont l’axe du bas portait des nombres ou des dates allaient de gauche à droite, et 33 % de droite à gauche."
+    },
+    {
+      "q": "Comment faire un graphique de droite à gauche dans Excel ?",
+      "a": "Sélectionnez l’axe horizontal, ouvrez « Format de l’axe » (`Format Axis`), puis « Options d’axe » (`Axis Options`), et cochez « Abscisses en ordre inverse » (`Categories in reverse order`). Seul l’ordre change ; les lettres restent donc lisibles."
+    },
+    {
+      "q": "Faut-il aussi inverser une courbe mathématique ?",
+      "a": "Non. Même un manuel scolaire arabe qui écrit ses formules de droite à gauche numérote son axe horizontal de gauche à droite."
+    }
+  ]
+}

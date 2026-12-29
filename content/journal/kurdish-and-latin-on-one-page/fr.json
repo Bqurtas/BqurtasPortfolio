@@ -1,0 +1,192 @@
+{
+  "title": "Quand le kurde paraît plus petit que l’anglais",
+  "subtitle": "De combien agrandir les lettres arabes à côté des latines : deux mesures rapides pour la taille et la graisse, et des valeurs de départ pour l’interligne et les colonnes.",
+  "short": [
+    "À corps égal, la taille perçue diffère. Divisez la hauteur du x latin par celle du ە kurde : c’est la taille à donner au kurde, en général de 105 à 120 % de celle des lettres latines.",
+    "Donnez au sorani un interligne de 1,6 à 1,9, contre 1,4 à 1,5 pour les lettres latines. N’espacez jamais les lettres liées, et mettez un mot en valeur par la graisse, la couleur ou le corps.",
+    "Laissez chaque langue commencer de son côté. Les parenthèses se retournent toutes seules, pas les flèches ; quant à l’ordre des colonnes, c’est à vous d’en décider."
+  ],
+  "body": [
+    {
+      "p": "Composez un mot kurde en Arial, puis en Times New Roman, dans les versions livrées avec `macOS 27.2.1`. En graisse normale, les deux sont identiques : les 33 lettres du sorani y ont le même dessin, trait pour trait. À côté d’un texte anglais en Times, le mot semble presque à la bonne taille. À côté d’un texte anglais en Arial, il paraît trop petit. Le kurde n’a pas changé ; seul son voisin est différent."
+    },
+    {
+      "h": "Le corps mesure la boîte, pas la lettre"
+    },
+    {
+      "p": "Le corps d’une police est la hauteur d’une boîte invisible, et c’est le dessinateur de la police qui décide de la place qu’y prend chaque lettre. Dans un texte en lettres latines, l’œil juge la taille d’après la hauteur d’x, celle d’un x minuscule. En sorani, ce rôle revient au ە. Nous avons compté environ 140 000 lettres dans les articles kurdes de ce site : 18 sur 100 sont des ە, soit à peu près deux fois plus que la deuxième lettre la plus fréquente. Quand le x et le ە ont la même hauteur, aucune des deux langues n’a l’air de passage sur la page."
+    },
+    {
+      "h": "Divisez le x par le ە"
+    },
+    {
+      "p": "Tapez un x et un ە à 100 points dans les deux polices, vectorisez-les et relevez jusqu’où chacun monte au-dessus de la ligne de base. Divisez la hauteur du x par celle du ە : vous avez la taille du kurde par rapport aux lettres latines. Cette méthode est la nôtre. La voici appliquée à six paires de polices, en graisse normale, avec le ە isolé. Pour l’arabe, prenez le ه isolé : dans chacune des six paires ci-dessous, il monte exactement aussi haut que le ە."
+    },
+    {
+      "table": {
+        "head": [
+          "Paire",
+          "x",
+          "ە",
+          "Taille du kurde"
+        ],
+        "rows": [
+          [
+            "Noto Sans, Noto Kufi Arabic",
+            "53,6",
+            "49,5",
+            "108 %"
+          ],
+          [
+            "Noto Serif, Noto Naskh Arabic `1.01`",
+            "53,6",
+            "45,7",
+            "117 %"
+          ],
+          [
+            "Arial",
+            "51,9",
+            "43,0",
+            "121 %"
+          ],
+          [
+            "Times New Roman",
+            "44,7",
+            "43,0",
+            "104 %"
+          ],
+          [
+            "Vazirmatn",
+            "52,8",
+            "44,5",
+            "119 %"
+          ],
+          [
+            "Microsoft Sans Serif",
+            "51,8",
+            "45,4",
+            "114 %"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "De telles paires donnent une fourchette de départ d’environ 105 à 120 %. La police latine y compte autant que la kurde, et la version aussi : avec Noto Naskh Arabic `2.021`, plus récente, le ە ne monte qu’à 40,8 et la paire atteint 131 %. Le calcul n’est qu’un début, c’est l’œil qui tranche : Geeza Pro à côté d’Helvetica Neue donne aussi 131 %, trop grand à nos yeux. Les dessinateurs de caractères cherchent cet équilibre à l’intérieur d’une police. Edo Smitshuijzen écrit pour la fondation Khatt que [la hauteur d’x et celle des boucles](https://www.khtt.net/en/page/1562/letter-proportions-in-dual-script-fonts.) des deux écritures doivent être égales. Si la police n’y veille pas, c’est au graphiste de le faire."
+    },
+    {
+      "fig": "two-scripts",
+      "caption": "En haut, les deux mots dans le même corps ; en bas, le mot kurde à 120 %.",
+      "legend": [
+        "La ligne de base commune",
+        "La hauteur d’x des lettres latines",
+        "La partie centrale des lettres kurdes, une fois agrandies"
+      ]
+    },
+    {
+      "h": "À graisse égale, une ligne peut être plus pâle"
+    },
+    {
+      "p": "Après la taille vient la noirceur, que les typographes appellent le gris. Nous avons composé les mêmes textes dans les deux langues et mesuré la part d’encre dans une bande haute comme le corps. Noto Sans et Noto Kufi Arabic la remplissent toutes deux à 19 % environ : côte à côte, elles font jeu égal. Noto Serif atteint elle aussi 19 % environ, mais Noto Naskh Arabic seulement 14 % environ. Même le naskh gras, à 18 ou 19 %, n’est pas plus foncé que Noto Serif en graisse normale."
+    },
+    {
+      "p": "Mariez donc les polices d’après leur trait. Un coufique, aux traits presque réguliers, va avec une police sans empattement. Un naskh, avec ses pleins et ses déliés, va avec une police à empattements ; prenez-le dans une graisse plus forte que celle des lettres latines, si sa famille en offre une. Regardez ensuite la page à deux mètres, les yeux mi-clos. Si l’une des langues ressort comme une tache pâle ou sombre, changez sa graisse, pas sa taille."
+    },
+    {
+      "h": "En sorani, de l’air entre les lignes, rien entre les lettres"
+    },
+    {
+      "p": "Le sorani porte des signes au-dessus et au-dessous de ses lettres, dont les queues descendent bas. Partez d’un interligne de 1,4 à 1,5 pour les lettres latines et de 1,6 à 1,9 pour le sorani. Les polices Noto vont dans le même sens : dans les fichiers que nous avons, l’interligne inscrit dans la police est de 1,36 pour Noto Sans, de 1,70 pour Noto Naskh Arabic et de 1,91 pour Noto Kufi Arabic. Dans une même page, donnez à chaque langue sa propre valeur. Un compromis entre les deux étouffe le kurde ou disloque le texte voisin."
+    },
+    {
+      "p": "Ajouter de l’espace entre les lettres, c’est casser en morceaux un mot lié. [La spécification CSS](https://www.w3.org/TR/css-text-3/) demande aux navigateurs de ne pas en ajouter là où une liaison se romprait ; un logiciel de mise en page, lui, vous obéira peut-être sans broncher. Pour le sorani, la valeur est zéro. Un titre qui doit occuper toute une largeur demande un corps plus grand, ou d’autres mots."
+    },
+    {
+      "h": "Ni capitales ni italique, dans le texte comme dans le logo"
+    },
+    {
+      "p": "L’écriture arabe, celle du sorani, n’a ni capitales ni tradition de l’italique. Un mot kurde penché n’est le plus souvent que le mot droit, couché de force par le logiciel. Là où l’anglais a un italique ou un mot en capitales, donnez au kurde une graisse plus forte, une couleur ou un corps plus grand, et tenez-vous-en à ce seul signal d’un bout à l’autre du document."
+    },
+    {
+      "p": "Dans un logo, deux noms se retrouvent seuls, en grand, et l’œil les mesure l’un à l’aune de l’autre. Les capitales latines n’ont pas de hauteur d’x : comparez plutôt le H au ا. Dans nos six paires, les deux sont proches : à corps égal, le ا va de 5 % plus court à 12 % plus haut. Ici, le kurde garde donc sa taille, à peu de chose près. Donnez ensuite la même épaisseur aux traits et posez les deux noms sur une seule ligne de base."
+    },
+    {
+      "h": "Chaque langue commence de son côté"
+    },
+    {
+      "p": "Le kurde commence au bord droit, les lettres latines au bord gauche. Sur deux colonnes, placez le kurde à droite et l’autre langue à gauche : les bords nets se retrouvent à l’extérieur, et les bords en drapeau se rejoignent au milieu. Les parenthèses et les guillemets comme « » se retournent tout seuls, parce qu’Unicode les signale comme des caractères en miroir. Les flèches n’ont pas cette marque : c’est à vous de les retourner. Le kurde a aussi sa virgule (،), son point-virgule (؛) et son point d’interrogation (؟), et ses chiffres suivent [leurs propres règles](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "L’alphabet latin peut être kurde, lui aussi"
+    },
+    {
+      "p": "Écrit en lettres latines, le kurmandji emploie les 26 lettres de l’anglais et cinq de plus : ê î û ş ç, avec les capitales Ê Î Û Ş Ç. Sur les 140 familles de polices de `macOS 27.2.1` qui vont de a à z sans lacune, 96 les ont toutes ; il manque le ş aux 44 autres, dans une graisse ou dans toutes. Gill Sans a le ş en gras, mais pas en normal : un titre peut donc être juste, et le texte en dessous faux. Commencez par taper un ş. Pour le sorani, il existe [un test à part](/blog/kurdish-font-test)."
+    },
+    {
+      "h": "Des valeurs de départ pour votre prochaine page"
+    },
+    {
+      "table": {
+        "head": [
+          "Réglage",
+          "Lettres latines",
+          "Sorani"
+        ],
+        "rows": [
+          [
+            "Taille",
+            "100 %",
+            "De 105 à 120 %"
+          ],
+          [
+            "Interligne",
+            "De 1,4 à 1,5",
+            "De 1,6 à 1,9"
+          ],
+          [
+            "Interlettrage",
+            "Zéro",
+            "Toujours zéro"
+          ],
+          [
+            "Mise en valeur",
+            "Italique, gras",
+            "Graisse, couleur, corps"
+          ],
+          [
+            "Paire de polices",
+            "Sans ou avec empattements",
+            "Coufique ou naskh"
+          ],
+          [
+            "Départ",
+            "À gauche",
+            "À droite"
+          ]
+        ]
+      }
+    },
+    {
+      "ul": [
+        "**CSS :** `size-adjust`, dans la règle `@font-face` de la police kurde, inscrit le rapport dans la police elle-même ; `:lang(ckb)` porte l’interligne, et `font-synthesis: none` empêche le navigateur de pencher les lettres de force.",
+        "**InDesign :** créez un style de paragraphe par langue. Dans un paragraphe en lettres latines, un [style GREP](https://helpx.adobe.com/indesign/desktop/format-and-style-text/text-styles/create-grep-styles.html) avec `[\\x{0600}-\\x{06FF}]+` agrandit automatiquement chaque mot kurde."
+      ]
+    },
+    {
+      "p": "Ces valeurs sont les nôtres, un simple point de départ. Prenez une page que vous avez déjà composée en deux langues, mesurez le x et le ە, et ne changez que la taille du kurde. Posez ensuite l’ancienne page et la nouvelle côte à côte."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quelle taille donner au texte kurde à côté de l’anglais ?",
+      "a": "En général, de 105 à 120 % de la taille de l’anglais, selon les deux polices. À côté d’un texte anglais en corps 10, commencez par composer le kurde en corps 11, puis comparez la hauteur du ە à celle du x."
+    },
+    {
+      "q": "L’italique existe-t-il en kurde ?",
+      "a": "Pas en écriture arabe : prenez une graisse plus forte, une couleur ou un corps plus grand. Le kurmandji écrit en lettres latines, lui, peut employer un véritable italique."
+    },
+    {
+      "q": "De quel côté placer le kurde dans une page bilingue ?",
+      "a": "Sur deux colonnes, à droite, pour que les deux langues commencent au bord extérieur. Si l’une est placée au-dessus de l’autre, mettez en haut celle de la plupart de vos lecteurs."
+    }
+  ]
+}

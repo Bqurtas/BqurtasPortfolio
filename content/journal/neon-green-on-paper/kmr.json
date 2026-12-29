@@ -1,0 +1,60 @@
+{
+  "title": "Çima keskê neon li ser kaxezê vedimire?",
+  "subtitle": "Çima rengên geş ên RGB di çapa CMYK de çilmisî xuya dikin, her yek çiqas winda dike, ji çapxaneyê çi bipirsî, û çar rê ji bo vegerandina geşiyê.",
+  "short": [
+    "Ekran bi şandina ronahiyê reng çêdike, hibir bi daqurtandina wê. `#39FF14` ji her keskê ku hibira cyan û ya zer dikarin ji kaxezê vegerînin geştir e.",
+    "Berî ku kesek dil bide rengekî, bi profîla çapxaneya xwe provaya li ser ekranê (soft proof) çêbike. Li ser kaxeza kuşe ji `C50 M0 Y100 K0` dest pê bike.",
+    "Keskê branda xwe li ser nimûneyeke çapkirî hilbijêre û rengê ekranê ji wê çêbike. Heke divê şewqê bide, pereyê hibira neon, tonera neon an kaxeza neon bide."
+  ],
+  "body": [
+    {"p": "Belavok ji çapxaneyê hat. Li ser telefonê keskê wê `#39FF14` bû, rengekî ku tu dibêjî qey pîla xwe pê re ye. Li ser kaxezê ew bûye keskê pelê xesê (marol). Li çapxaneyê kesî şaşî nekiriye: heke tu wî keskî bi daneyên ewropî yên asayî yên kaxeza kuşe biguherînî, nêzîkî `#70B62C` derdikeve. Qada rengan (gamut) hemû ew reng in ku ekranek an hibirek dikare nîşan bide, û keskê te li derveyî qada hibirê ye."},
+    {"h": "Ekran ronahiyê zêde dike, hibir kêm dike"},
+    {"p": "Li ser telefonê spî lambeya bi temamî vêketî ye. Keskê tam nêzîkî ji sedî 72yê wê ronahiyê diparêze, ji ber ku çavê me ji hemû beşên ronahiyê herî zêde kesk dibîne. Spiyê kaxezê kaxez bi xwe ye, û her hibira li ser wê fîltreyek e: cyan ronahiya sor dadiqurtîne, zer ya şîn, û ya ku dimîne kesk e. Du qatên tijî, `C100 M0 Y100 K0`, nêzîkî ji sedî 21ê ronahiya kaxezê vedigerînin. Ev hejmar û yên li jêr hesabê me bi xwe ne, bi profîla `Coated FOGRA39`."},
+    {"p": "Lewma hibira zêdetir bi kêr nayê. Zerê tijî digel ji sedî 20 cyan hê jî ji sedî 68ê ronahiyê vedigerîne, lê çav jê re dibêje zer. Dema ku cyan digihîje ji sedî 50, kesk teze û zindî ye, lê ronahî daketiye ji sedî 46. Li ser vê rêyê gaveke ku hem kesk hem geş be tune."},
+    {"q": "Li ser ekranê kesk çiqas xurt bibe, ewqas geş dibe. Bi hibirê çiqas xurt bibe, ewqas tarî dibe."},
+    {"h": "Hibir nagihîje goşeyeke nexşeyê"},
+    {"p": "Heke tu hemû rengên ku çav dikare bibîne wek nexşeyekê xêz bikî, şiklê nala hespekî derdikeve. Ekran sêgoşeyekê jê dibire; di standarda sRGB de goşeya wê ya kesk li `x 0.30, y 0.60` ye. Çapa ofset li ser kaxeza kuşe qadeke biçûktir û ne rêkûpêk digire, û goşeya neon li derve dimîne. Li cihekî din çap hinekî li pêş e: hibira cyan a tijî şînek e ku ekrana sRGB tam nagihîjê. Û ji ber ku nexşe pehn e, nikare nîşan bide ka di rê de çiqas ronahî winda dibe."},
+    {"fig": "gamut", "caption": "Diyagrama rengan a CIE 1931, sadekirî: di bin goşeya neon a sêgoşeya ekranê de hibir tune.", "legend": ["Hemû rengên ku çav dikare bibîne", "Rengên ku ekrana sRGB dikare nîşan bide", "Rengên ku ofset li ser kaxeza kuşe dikare çap bike", "Keskê neon, li derveyî qada çapê"]},
+    {"p": "Me milyonek rengên ekranê bi awayekî rasthatinî hilbijartin û di heman profîlê re derbas kirin: ji her 100 rengan 43 ji `ΔE 3` zêdetir guherîn. ΔE dûrahiya navbera du rengan e, li vir bi formula `CIEDE2000`; 3 jî sînorê me bi xwe ye: heta wir em dibêjin reng neguheriye."},
+    {"h": "Gazin ji kesk tên kirin, lê şîn bêtir winda dike"},
+    {"p": "Kaxez ronahiyê ji reng distîne, û têrbûna wî jî, ango hêza wî. Reçeteyên li jêr ji bo kaxeza kuşe pêşniyarên me bi xwe ne, tenê ji bo destpêkê; gotina dawî çapa ceribandinê dibêje."},
+    {"table": {
+      "head": ["Li ser ekranê", "Ji vê dest pê bike", "Li ser kaxezê"],
+      "rows": [
+        ["`#39FF14` keskê neon", "`C50 M0 Y100 K0`", "Nêzîkî `#95C11F`, %64ê hêza wî"],
+        ["`#0047FF` şînê geş", "`C100 M70 Y0 K0`", "Nêzîkî `#004F9F`, %45"],
+        ["`#7B2CFF` binefşî", "`C75 M85 Y0 K0`", "Nêzîkî `#633D91`, %42"],
+        ["`#FF5F1F` pirteqaliyê geş", "`C0 M70 Y95 K0`", "Nêzîkî `#EC671A`, %86"],
+        ["`#FFD400` zer", "`C0 M15 Y95 K0`", "Nêzîkî `#FFD500`, hemû hêza wî"]
+      ]
+    }},
+    {"p": "Zer, sor û pirteqalî di çapê de baş dimînin: branda ku li ser wan hatiye avakirin, li ser telefonê û li ser posterê hema wek hev xuya dike. Kaxeza bê kuşe ji her rengê tabloyê bêtir distîne: bi profîla `Uncoated FOGRA29` a Adobeyê, heman reçete ji keskê neon re tenê ji sedî 49ê hêza wî dihêle."},
+    {"h": "Bila ekran windahiyê berî çapxaneyê nîşan bide"},
+    {"ol": [
+      "Ji çapxaneyê bipirse ka bi kîjan profîlê dixebite. Profîl dosyeyeke biçûk e ku awayekî çapê li ser cureyekî kaxezê dide nasîn. Ji bo kaxeza kuşe du profîlên [Înîsiyatîfa Rengan a Ewropayê (ECI)](https://eci.org/doku.php_id=en_downloads.html) hene: ya kevintir `ISO Coated v2` ye, li ser daneyên `FOGRA39` ên 2006an, ya nûtir `PSO Coated v3` ye, li ser `FOGRA51` a 2015an.",
+      "Di Photoshopê de wê profîlê di `View > Proof Setup > Custom` (eyarên provayê) de hilbijêre. Binêre ka berê çi hatiye danîn: eyara destpêkê ya Adobeyê ji bo Amerîkaya Bakur `U.S. Web Coated (SWOP) v2` ye, ku ji bo makîneyên çapê yên kovarên amerîkî ye.",
+      "Li rengê xwe yê herî geş binêre û `Proof Colors` (provaya rengan) çend caran veke û bigire. Ferqa ku tu dibînî windahiya li ser kaxezê ye.",
+      "Logo û rengên sade bi `Relative Colorimetric` biguherîne, wêneyan bi `Perceptual`."
+    ]},
+    {"p": "Ev herdu rê ji bo wan rengan in ku di qada çapê de cih nabin. `Perceptual` hemû rengan bi hev re diguvêşe heta ku cih bibin, û têkiliya navbera wan diparêze. `Relative Colorimetric` dest nade rengên ku cih dibin û yên din dibe keviya qada ku kaxez dikare nîşan bide. Ji bo keskê me yê neon ferq nekir: di profîla `Coated FOGRA39` a Adobeyê de herduyan `C62 M0 Y100 K0` da. Ji bo zer ferq kir: `Perceptual` ji sedî 6 cyan tevlî wî kir û ew qirêj kir, `Relative Colorimetric` ew paqij hişt."},
+    {"note": "Provaya li ser ekranê hê jî ji ronahiyê ye. Berî ku tu jê bawer bikî, geşiya ekranê kêm bike heta ku spiyê wê û tebeqeyeke kaxeza spî ya li kêleka wê wek hev xuya bikin."},
+    {"h": "Heke divê şewqê bide, pereyê hibira neon bide"},
+    {"p": "Rengê neon ronahiyê bi dirêjahiyeke pêlê distîne û bi yeke dirêjtir vedigerîne, û ev li ser şewqvedana asayî zêde dibe. Hingê amûra pîvanê dikare ji sedî 100 zêdetir bixwîne; cyan û zer ti carî nagihîjin vê. Lê dema ku pisporên parastina berhemên hunerî donzdeh boyaxên avî yên floresan ceribandin, di bin ampûleke klasîk a bi têl de şewq nema, û piraniya rengan zû çilmisîn. Neon ji bo karên ku temenê wan kurt e û li hundir dimînin hilîne."},
+    {"ul": [
+      "Hibira neon. `Pantone 802 C` keskekî neon e û qalibê wî yê taybet heye; an di yekîneya pêncem a makîneyê de tê çapkirin, an jî kaxez cara duyem dikeve makîneya çar rengan. Bihayê bi wê û bê wê bipirse.",
+      "Tonera neon, ji bo tîrajên kêm. Xerox ji bo hin makîneyên xwe yên dîjîtal [cyan, magenta û zerê floresan](https://www.xerox.com/en-us/digital-printing/insights/fluorescent-colors) difiroşe, û cyan bi wî zerî re keskekî nû dide.",
+      "Kaxeza neon. Li vir kaxez bi xwe şewqê dide, lewma [hibira reş bi tenê](https://www.onlineprinters.ie/c/material-guide/neon-paper) bes e.",
+      "Cîranekî tarî, bê pere. Li kêleka kaxeza spî her kesk tarîtir xuya dike. Heman kesk li ser reş biceribîne û [kontrastê bipîve](/blog/contrast-is-a-number)."
+    ]},
+    {"h": "Çapê di bin lambeya rast de binirxîne"},
+    {"p": "Keskê ku nîvro rast bû, êvarê di bin ampûla bi ronahiya germ de zertir xuya dike. Çapker rengan di bin `D50` de dinirxînin, ku ronahiyeke rojê ya standard e, li gorî mercên [`ISO 3664`](https://committee.iso.org/standard/83759.html?browse=ics), ku cara dawî di 2025an de hatine nûkirin. Heke lambeyeke wiha li cem te tune be, provayê û çapa dawî li ber heman paceyê û di heman saetê de binirxîne."},
+    {"p": "Berî tîrajeke mezin provaya peymanê (contract proof) bixwaze: ew çapeke dîjîtal e ku li gorî `ISO 12647-7` tê çêkirin, û li ser wê şerîteke xaneyên rengan heye ku tên pîvan. Tu û çapker herdu wê îmze dikin, û heke paşê hûn li hev nekin, tebeqeya çapkirî li kêleka wê tê danîn. Ji bo hibireke neon jî bixwaze ku hinek ji hibirê bi xwe li ser kaxeza te bê kişandin."},
+    {"h": "Keskê xwe pêşî li ser kaxezê hilbijêre"},
+    {"p": "Îro dosyeya branda xwe veke, rengê wê yê herî geş bibîne û provaya li ser ekranê çalak bike. Heke reng vemire, di katalogeke rengan a çapkirî de keskê ku hê jî bi dilê te ye bibîne, reçeteya wî binivîse, û tenê hingê nirxê ekranê ji wî çêbike. Keskê herî ewle yê ofsetê du hibirên tijî û bê xal in, `C100 M0 Y100 K0`, ku li ser ekranê nêzîkî `#009640` e. Ekran dikare keskekî geştir ji xwe re bihêle, bi hejmara wî. [Pîrozeyî û hineyî](/blog/kurdish-colour-words) jî bi heman awayî tên hilbijartin."}
+  ],
+  "faq": [
+    {"q": "Koda CMYK a keskê neon çi ye?", "a": "Kodeke wiha tune, ji ber ku keskê neon li derveyî wan rengan e ku çar hibir dikarin çap bikin. Li ser kaxeza kuşe ji `C50 M0 Y100 K0` dest pê bike, ku nêzîkî `#95C11F` derdikeve, an jî hibireke neon wek `Pantone 802 C` bixwaze."},
+    {"q": "Çima şînê min di çapê de mor derdikeve?", "a": "Ji ber ku magenta tê de zêde ye. `C100 M100 Y0 K0` nêzîkî `#312783` derdikeve, ku binefşî ye. Rêgeza me ya pratîk: bila magenta herî kêm 30 xalan ji cyan kêmtir be, wek `C100 M70 Y0 K0`."},
+    {"q": "Heke dosyeyê bi RGB bişînim, kesk dê geştir be?", "a": "Di makîneya çar rengan de na. Dosye dîsa jî ji bo heman hibiran tê guhertin, tenê derengtir û bi destê kesekî din. Tu bi xwe wê bi profîla çapxaneyê biguherîne; wisa tu windahiyê dibînî berî ku pereyê wê bidî."}
+  ]
+}

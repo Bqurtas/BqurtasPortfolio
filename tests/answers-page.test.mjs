@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import vm from 'node:vm';
 import { onRequest } from '../functions/[[route]].js';
 import { ANSWERS, ANSWERS_UPDATED } from '../functions/_answers-data.js';
@@ -96,6 +96,9 @@ test('all seven answer pages are whole, linked to each other and readable withou
       assert.ok(html.includes(`<a href="${answersPath(other)}" hreflang="${TAGS[other]}"`), `${lang} shows a link to ${other}`);
     }
     assert.ok(html.includes('hreflang="x-default" href="https://bqurtas.com/answers"'));
+    const [, cover] = html.match(/<meta property="og:image" content="https:\/\/bqurtas\.com\/([^"?]+)/);
+    assert.equal(cover, `assets/covers/${lang}-answers.jpg`, 'the page has a share cover of its own');
+    assert.ok((await stat(new URL('../preview_site/' + cover, import.meta.url))).size > 4000, cover);
     titles.add(html.match(/<title>([^<]*)<\/title>/)[1]);
     assert.ok([...ANSWERS[lang].title].length <= 62 && [...ANSWERS[lang].description].length <= 160, lang);
     // Freelance material does not name his employer.

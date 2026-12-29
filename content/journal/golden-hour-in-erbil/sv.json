@@ -1,0 +1,190 @@
+{
+  "title": "Den gyllene timmen i Erbil varar 50 till 57 minuter",
+  "subtitle": "Tider för den gyllene timmen och solnedgången i Erbil månad för månad 2027, vad berg och hustak tar av ljuset och hur du använder minuterna som blir kvar.",
+  "short": [
+    "Den 15 i månaden börjar kvällens gyllene timme i Erbil tidigast 16:11, i december, och senast 18:45, i juni. Den varar 50 till 57 minuter, varav ungefär två tredjedelar före solnedgången.",
+    "Tiderna gäller vid fri horisont. Väster om Erbil är det platt, men i öster fördröjer bergen solen med 5 till 13 minuter. Varje grad som ett tak når över horisonten kostar ungefär 6 minuter.",
+    "Ren luft ger starkast färger, så de dammiga månaderna maj till augusti är blekare. Ställ vitbalansen på dagsljus, exponera för det ljusaste partiet och stanna kvar till det blå ljuset."
+  ],
+  "body": [
+    {
+      "p": "Den 15 december 2027 går solen ner klockan 16:50 i Erbil (Hewlêr). Det gyllene ljuset har då redan varat i ungefär 40 minuter och har 18 kvar, så den som kommer lagom till solnedgången har missat två tredjedelar. I juni börjar samma ljus 18:45, två och en halv timme senare på dagen."
+    },
+    {
+      "h": "Kortare än en timme, men inte slut vid solnedgången"
+    },
+    {
+      "p": "”Den gyllene timmen” (golden hour) är ett uttryck bland fotografer, inte en standard. Vi räknar den från det att solen står 6° över horisonten tills den har sjunkit till 4° under, och den blå timmen därifrån till 6° under. [I en jämförelse av fem fotoappar](https://photoephemeris.com/en-GB/articles/magical-gold-and-blue-confusion-in-the-twilight-zone/) använde tre av dem just de gränserna för den gyllene timmen. De två andra var inte ens överens med varandra. I Erbil behöver solen 50 till 57 minuter för de tio graderna."
+    },
+    {
+      "p": "Tabellen gäller den 15 i varje månad 2027 för centrala Erbil. Vi har räknat fram tiderna med [ekvationerna bakom solkalkylatorn från NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html), USA:s väder- och havsmyndighet, och de stämmer på ungefär en minut när. Från en dag till nästa flyttar sig kvällstiderna högst en och en halv minut. Klockan följer `UTC+3` året om. På morgonen börjar det varma ljuset redan 16 till 18 minuter före soluppgången."
+    },
+    {
+      "table": {
+        "head": [
+          "Månad",
+          "Morgon, från soluppgång",
+          "Kväll, till solnedgång",
+          "Gyllene ljus till"
+        ],
+        "rows": [
+          [
+            "Januari",
+            "07:14–07:53",
+            "16:34–17:12",
+            "17:30"
+          ],
+          [
+            "Februari",
+            "06:52–07:28",
+            "17:09–17:45",
+            "18:01"
+          ],
+          [
+            "Mars",
+            "06:16–06:49",
+            "17:37–18:11",
+            "18:27"
+          ],
+          [
+            "April",
+            "05:31–06:06",
+            "18:03–18:37",
+            "18:54"
+          ],
+          [
+            "Maj",
+            "04:58–05:35",
+            "18:26–19:03",
+            "19:20"
+          ],
+          [
+            "Juni",
+            "04:46–05:24",
+            "18:45–19:23",
+            "19:41"
+          ],
+          [
+            "Juli",
+            "04:58–05:35",
+            "18:44–19:22",
+            "19:40"
+          ],
+          [
+            "Augusti",
+            "05:22–05:57",
+            "18:20–18:55",
+            "19:11"
+          ],
+          [
+            "September",
+            "05:46–06:20",
+            "17:38–18:12",
+            "18:28"
+          ],
+          [
+            "Oktober",
+            "06:10–06:45",
+            "16:54–17:29",
+            "17:45"
+          ],
+          [
+            "November",
+            "06:40–07:18",
+            "16:19–16:56",
+            "17:13"
+          ],
+          [
+            "December",
+            "07:07–07:47",
+            "16:11–16:50",
+            "17:08"
+          ]
+        ]
+      }
+    },
+    {
+      "fig": "sun-year",
+      "caption": "Året månad för månad, från fyra på morgonen till efter åtta på kvällen; linjerna inuti de gyllene banden är soluppgång och solnedgång.",
+      "legend": [
+        "Morgonens gyllene timme",
+        "Dag",
+        "Kvällens gyllene timme",
+        "Natt"
+      ]
+    },
+    {
+      "h": "Kvällarna följer tabellen, morgnarna gör det inte"
+    },
+    {
+      "p": "Tabellen förutsätter fri horisont. Vi har jämfört den med den verkliga horisonten i [höjddata från SRTM](https://www.opentopodata.org/datasets/srtm/). Erbil ligger på en slätt, och där solen går ner kostar terrängen knappt en minut. Där den går upp reser sig berg 0,7° till 2,2° över horisonten. Enligt vår egen beräkning fördröjer de solen med 5 minuter i januari och med omkring 13 i juni, när den går upp intill toppen av berget Safeen: av de 38 gyllene minuterna efter soluppgången i juni blir ungefär 25 kvar."
+    },
+    {
+      "h": "Varje grad som taket sticker upp kostar 6 minuter"
+    },
+    {
+      "p": "Hustaken tar mer än bergen, men de går att mäta med handen. Med utsträckt arm [täcker lillfingret ungefär 1° och de tre mellersta fingrarna ungefär 5,5°](https://nightsky.jpl.nasa.gov/news/236/). Räkna fingrar från din egen ögonhöjd, där en fri horisont skulle ligga, upp till taket mitt emot. Nära horisonten sjunker solen en grad på ungefär 6 minuter. Ett tak på två lillfingrars höjd tar de sista 11 till 13 minuterna före tabellens solnedgång. Når det lika högt som de tre mellersta fingrarna återstår ungefär 5 minuter med direkt gyllene sol."
+    },
+    {
+      "p": "Samma vinkel talar om var du ska stå. När solen står på 6° blir skuggan 9,5 gånger så lång som föremålet är högt. Vill du ha ljuset från första minuten ställer du dig tio gånger så långt från husen i väster som de är höga: 150 meter från ett 15 meter högt hus."
+    },
+    {
+      "q": "Tabellen ger dig minuterna. Taket mitt emot tar tillbaka dem."
+    },
+    {
+      "h": "Damm gör solnedgången blekare, inte rödare"
+    },
+    {
+      "p": "Ljuset från en låg sol är varmt eftersom det passerar mer luft: vid 6° ungefär 9 gånger så mycket som när solen står rakt över huvudet, vid horisonten ungefär 38 gånger (vår egen beräkning, med [formeln för luftmassa](https://www.pveducation.org/pvcdrom/properties-of-sunlight/air-mass)). Luften sprider bort det violetta och det blå, och det som når fram är gult, orange och rött. Det spridda blå ljuset lyser upp skuggorna, som blir kalla medan väggarna blir varma."
+    },
+    {
+      "p": "[Ren luft ger de starkaste färgerna](https://www.spc.noaa.gov/publications/corfidi/sunset/), skriver Stephen Corfidi vid den amerikanska vädertjänsten National Weather Service, medan dis och damm gör dem blekt gula och rosa. Från 1992 till 2009 registrerade [väderstationen i Erbil](https://www.ijs.uobaghdad.edu.iq/index.php/eijs/article/view/13158) damm 146 gånger i maj och 7 gånger i januari. Under de värsta månaderna, maj till augusti, börjar du tidigt, innan solen sjunker ner i diset. Djupt rött kan du vänta dig en klar vinterkväll."
+    },
+    {
+      "h": "Solnedgången flyttar sig nästan 60° från december till juni"
+    },
+    {
+      "p": "I juni går solen ner i västnordväst, vid ungefär 300° på en kompass inställd på geografisk nord. I december går den ner i västsydväst, vid 241°, och vid dagjämningarna rakt i väster, vid 270°. Ett `35 mm`-objektiv på fullformat får inte med båda ytterlägena. En vägg mot norr får kvällssol bara ungefär från vårdagjämningen till höstdagjämningen, en vägg mot söder under resten av året."
+    },
+    {
+      "p": "Tydligast syns det på Erbils citadell. Runt dess kant löper [en obruten vägg av husfasader](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf) som vetter åt alla håll, på en kulle som är 20 till 30 meter hög. En junikväll får husen som vetter mot västnordväst ljuset rakt på sig, i december de som vetter mot västsydväst. Vill du återskapa en bild som du har sett tar du först reda på vilken månad den togs."
+    },
+    {
+      "h": "Kom 20 minuter i förväg och stanna tills det blir blått"
+    },
+    {
+      "ol": [
+        "Var på plats 20 minuter före tabellens klockslag och välj bildutsnitt medan ljuset fortfarande är som vanligt.",
+        "Ställ vitbalansen på dagsljus (`5200 K` på en Canon). Automatiken är gjord för att [korrigera ljusets färg](https://asia.canon/en/support/8201031500), och det är just den färgen du har kommit för.",
+        "Exponera för det ljusaste partiet som du vill ha teckning i: slå på högdagervarningen och sänk exponeringen en tredjedels steg i taget tills himlen eller väggen slutar blinka.",
+        "Fram till solnedgången är solen en liten, hård lampa. Använd den på byggnader: där ljuset bara stryker längs en vägg träder tegel och puts fram.",
+        "Vill du ta ett porträtt före solnedgången ställer du personen med solen i ryggen och en ljus vägg eller en vit kartong framför sig.",
+        "De första 16 till 18 minuterna efter solnedgången är det hela himlen som är lampan. Den du fotograferar kan nu titta mot väster utan att kisa, och det som annars blänker, glas, en klocka eller en bil, får inga hårda reflexer.",
+        "Stanna kvar, med stativ. Efter tabellens sista klockslag kommer 10 till 12 minuter med blått ljus, då himlen och stadens lampor ryms i en och samma exponering."
+      ]
+    },
+    {
+      "note": "På kvällen den 20 mars tänds eldarna inför newroz, det kurdiska nyåret. Var på plats 17:21. Gyllene ljus från 17:41, solnedgång 18:15, gyllene till 18:31 och blått till ungefär 18:41. Under de sista tio minuterna ryms lågorna och himlen i samma exponering."
+    },
+    {
+      "h": "Mät en enda horisont den här veckan"
+    },
+    {
+      "p": "Gå till den plats där du oftast fotograferar: en butiksfasad, en skolgård, ditt eget tak. Vänd dig mot väster, räkna hur många fingrar det är från ögonhöjd upp till hustaken och skriv de förlorade minuterna bredvid tabellen. Sedan är tabellen din egen. De kvällar då dammet eller ett höghus vinner räcker [ett enda fönster](/blog/one-window-portrait) till ett porträtt."
+    }
+  ],
+  "faq": [
+    {
+      "q": "När är den gyllene timmen i Erbil?",
+      "a": "Den 15 i månaden börjar det gyllene kvällsljuset tidigast 16:11, i december, och senast 18:45, i juni. Det slutar mellan 17:08 och 19:41. Från 2024 till 2031 avviker tiderna högst två minuter från tabellen här."
+    },
+    {
+      "q": "Har Irak sommartid?",
+      "a": "Nej. [Regeringen avskaffade sommartiden](https://data.iana.org/time-zones/tzdb/asia) i mars 2008, [Kurdistanregionen gjorde likadant](https://www.timeanddate.com/news/time/iraq-dumps-daylight-saving.html), och sedan dess följer klockan `UTC+3` året om. En app som visar sommarens solnedgång en timme för sent använder en gammal regel."
+    },
+    {
+      "q": "Gäller tiderna även i Sulaimani och Duhok?",
+      "a": "Nästan. Enligt vår egen beräkning börjar det gyllene kvällsljuset 4 till 7 minuter tidigare i Sulaimani än i Erbil och 2 till 6 minuter senare i Duhok. Båda städerna har berg nära inpå sig, så mät horisonten där också."
+    }
+  ]
+}

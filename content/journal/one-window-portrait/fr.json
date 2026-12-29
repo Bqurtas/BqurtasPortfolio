@@ -1,0 +1,194 @@
+{
+  "title": "Un portrait professionnel avec une seule fenêtre",
+  "subtitle": "Où placer la personne, le drap blanc et l’appareil photo, avec les réglages de l’appareil ou du téléphone et le déroulé d’une séance de dix minutes.",
+  "short": [
+    "Éteignez toutes les lampes. Asseyez la personne à 1 m environ de la fenêtre, au niveau du bord le plus éloigné de l’appareil, et orientez le visage pour que la lumière arrive à 45° environ.",
+    "Tendez un drap blanc du côté sombre, aussi près que le cadre le permet. Plus il est près, plus l’ombre s’éclaircit ; un tissu noir fait le contraire.",
+    "Placez-vous à 1,5 m au moins, avec un objectif de 50 à 85 mm, ou le 2× ou le 3× d’un téléphone. Faites la mise au point sur l’œil le plus proche et gardez le fichier d’origine."
+  ],
+  "body": [
+    {
+      "p": "Vers 1654, Rembrandt dessine un modèle dans un coin de son atelier d’Amsterdam, près d’une fenêtre. La pièce en compte quatre, [toutes orientées au nord](https://www.rembrandthuis.nl/en/rembrandt-van-rijn/) : sans soleil direct, la lumière reste égale et change peu au cours de la journée. Une seule fenêtre vous suffit. Le portrait dépend alors de trois distances, qui se mesurent au mètre ruban : du visage à la vitre, du visage au drap blanc, du visage à l’appareil."
+    },
+    {
+      "fig": "window-plan",
+      "caption": "La pièce vue de dessus : une lumière qui vient d’un côté, un drap qui en renvoie une partie, un appareil qui garde ses distances.",
+      "legend": [
+        "La fenêtre",
+        "La personne",
+        "Le drap blanc",
+        "L’appareil photo"
+      ]
+    },
+    {
+      "h": "Commencez par éteindre les lampes"
+    },
+    {
+      "p": "La couleur de la lumière se mesure en kelvins : environ `5500 K` pour la lumière du jour, environ `6000 K` sous les nuages, de `2700 K` à `3000 K` pour une ampoule domestique « blanc chaud ». Si le jour et l’ampoule éclairent un même visage, une joue vire au bleu, l’autre à l’orange, et la balance des blancs n’en rattrape qu’une. Éteignez donc toutes les lampes, et la télévision aussi. Si le soleil entre directement, accrochez un léger voilage blanc : c’est lui qui devient la source de lumière, et l’ombre dure à côté du nez s’adoucit."
+    },
+    {
+      "h": "Au bord de la fenêtre, pas au milieu"
+    },
+    {
+      "p": "Devant le milieu de la fenêtre, la lumière arrive exactement de côté et coupe le visage en deux. Placez la chaise à 1 m environ de la vitre, dans l’alignement du bord le plus éloigné de l’appareil : la fenêtre se trouve alors devant la personne, et sur le côté. Si la vitre descend jusqu’au sol, couvrez-en la moitié basse : la lumière doit venir de plus haut que les yeux."
+    },
+    {
+      "p": "Demandez ensuite à la personne de tourner lentement la tête vers la vitre. Arrêtez-la quand un petit triangle de lumière apparaît sur la joue sombre, juste sous l’œil. La lumière arrive maintenant à 45° environ ; les photographes parlent d’éclairage Rembrandt. Dans chaque œil doit briller une petite fenêtre, à dix heures ou à deux heures. C’est le « catchlight », l’étincelle du regard : sans elle, les yeux paraissent éteints."
+    },
+    {
+      "h": "Une fenêtre ne faiblit pas comme une ampoule"
+    },
+    {
+      "p": "La lumière d’une ampoule nue diminue avec le carré de la distance : deux fois plus loin, quatre fois moins de lumière. Une fenêtre toute proche est trop grande pour cette règle. [Des essais de directeurs de la photographie américains](https://theasc.com/article/revisiting-and-updating-inverse-square-law/) ont montré qu’une source douce ne la suit de près qu’à partir d’une distance égale à sa propre diagonale. Pour une fenêtre de 1 × 1,5 m, cela fait 1,8 m."
+    },
+    {
+      "table": {
+        "head": [
+          "Distance",
+          "Lumière d’une ampoule",
+          "Lumière d’une fenêtre de 1 × 1,5 m"
+        ],
+        "rows": [
+          [
+            "0,5 m",
+            "400 %",
+            "200 %"
+          ],
+          [
+            "1 m",
+            "100 %",
+            "100 %"
+          ],
+          [
+            "2 m",
+            "25 %",
+            "34 %"
+          ],
+          [
+            "3 m",
+            "11 %",
+            "16 %"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "La dernière colonne est notre propre calcul, pour une vitre uniformément lumineuse. Quand la personne est à 1 m, un mur situé en face de la fenêtre, à 3 m de la vitre, reçoit environ un sixième de la lumière qui tombe sur le visage. Un mur latéral, que la lumière ne fait qu’effleurer, en reçoit moins encore, et l’arrière-plan s’assombrit de lui-même. Reculez la personne à 2 m, et le mur d’en face en reçoit presque la moitié : la pièce apparaît. C’est la première distance qui décide de l’arrière-plan."
+    },
+    {
+      "h": "C’est le drap qui règle l’ombre"
+    },
+    {
+      "p": "Suspendez un drap blanc du côté sombre du visage, en face de la fenêtre. Rapproché de 1 m à 0,5 m, il renvoie environ deux fois et demie plus de lumière (notre calcul, pour un drap de 1,5 × 2 m). Il doit être blanc : un tissu coloré prête sa couleur à la peau. Même une nappe fait l’affaire ; [le magazine de Nikon](https://www.nikon.ie/en_IE/learn-and-explore/magazine/tips-and-tricks/how-to-photograph-with-indoor-light) parle de modèles qui en tenaient une sous le menton. Pour plus d’intensité dramatique, suspendez un tissu noir, qui ne renvoie presque rien."
+    },
+    {
+      "h": "À 1,5 m, le nez retrouve sa vraie taille"
+    },
+    {
+      "p": "Un selfie pris à 30 cm fait paraître la base du nez environ 30 % plus large qu’une photo prise à 1,5 m, [d’après les calculs de chercheurs de Rutgers et de Stanford](https://www.rutgers.edu/news/selfies-drive-self-image-and-may-lead-many-seek-plastic-surgery). L’objectif n’y est pour rien. À 30 cm, le nez est bien plus près que les oreilles, et un grand-angle vous pousse à venir aussi près. Choisissez d’abord votre place, entre 1,5 et 2 m du visage, à hauteur des yeux, puis l’objectif qui, de là, remplit le cadre."
+    },
+    {
+      "note": "Un téléphone peut changer d’objectif sans vous prévenir. Quand la lumière est faible, ou le visage trop près pour l’objectif 3×, il vous livre parfois un morceau agrandi de l’image de l’objectif principal ([Apple décrit cette bascule](https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum)). Le remède tient à la lumière et à la distance : la chaise plus près de la fenêtre, le téléphone plus loin du visage."
+    },
+    {
+      "h": "Dix minutes avec quelqu’un qui n’est pas modèle"
+    },
+    {
+      "p": "Réglez l’appareil ou le téléphone avant que la personne ne s’assoie : les dix minutes servent à parler, pas à chercher des boutons. Le tableau donne nos points de départ. À 85 mm, `f/2.8` et 1,5 m, la zone de netteté n’a qu’environ 5 cm de profondeur (notre calcul, pour un plein format) : la mise au point va donc sur l’œil le plus proche de vous. Un léger flou sur l’œil le plus éloigné paraît naturel ; sur l’œil le plus proche, il passe pour une erreur."
+    },
+    {
+      "table": {
+        "head": [
+          "Réglage",
+          "Appareil photo",
+          "Téléphone"
+        ],
+        "rows": [
+          [
+            "Objectif",
+            "De 50 à 85 mm",
+            "2× ou 3×"
+          ],
+          [
+            "Ouverture",
+            "De `f/2.8` à `f/4`",
+            "Fixe ; flou artificiel désactivé"
+          ],
+          [
+            "Vitesse d’obturation",
+            "`1/125 s` ou plus rapide",
+            "Automatique ; ne bougez pas"
+          ],
+          [
+            "ISO",
+            "Automatique, jusqu’à `3200`",
+            "Automatique"
+          ],
+          [
+            "Balance des blancs",
+            "Lumière du jour, `5500 K`",
+            "Automatique ; aucun filtre"
+          ],
+          [
+            "Mise au point",
+            "L’œil le plus proche",
+            "Doigt posé sur l’œil le plus proche jusqu’au verrouillage"
+          ],
+          [
+            "Luminosité",
+            "Grain de peau visible sur la joue claire",
+            "Glissez un peu vers le bas après le verrouillage"
+          ],
+          [
+            "Fichier",
+            "RAW et JPEG",
+            "La plus grande taille, RAW si proposé"
+          ]
+        ]
+      }
+    },
+    {
+      "ol": [
+        "Avant que la personne ne s’assoie : lampes éteintes, objectif essuyé, câbles rangés, mur à 2 m au moins derrière la chaise.",
+        "Minute 1 : dites combien de temps cela va durer. Personne ne se détend sans savoir quand cela finira.",
+        "Minute 2 : une photo d’essai. Vérifiez les yeux, la joue claire et les bords, puis déplacez le drap.",
+        "Minutes 3 à 5 : faites parler la personne de son métier et déclenchez dans la seconde qui suit chaque réponse. Ne demandez pas de sourire, demandez une longue expiration.",
+        "Minute 6 : montrez-lui la meilleure image obtenue jusque-là. Cela aide plus que les compliments.",
+        "Minute 7 : le tissu noir à la place du drap, cinq images.",
+        "Minute 8 : reculez à 2,5 m pour l’image large que voudra le graphiste.",
+        "Minutes 9 et 10 : choisissez trois images ensemble et enregistrez les originaux."
+      ]
+    },
+    {
+      "p": "Les lunettes sont des miroirs. Si la fenêtre s’y voit, faites baisser un peu le menton, relever les branches au-dessus des oreilles ou tourner la tête jusqu’à ce que le reflet sorte des verres. C’est maintenant qu’il faut le faire : effacer un reflet après coup, c’est repeindre un œil."
+    },
+    {
+      "h": "Ce que le graphiste attend de la photo"
+    },
+    {
+      "ul": [
+        "**De l’air** au-dessus de la tête et sur un côté, au moins la largeur d’une tête, pour un titre et pour des recadrages en `4:5` et en `9:16`.",
+        "**Des épaules entières.** Le graphiste peut les couper plus tard, il ne peut pas les faire repousser.",
+        "**Un arrière-plan uni**, loin derrière la personne : elle se détoure sans peine, et les mots y restent lisibles.",
+        "**Une lumière latérale**, du même côté pour tous dans une série : la page de l’équipe a alors l’air d’une seule page.",
+        "**Le fichier d’origine**, envoyé comme document, car les messageries réduisent les photos. Ce qu’il est permis d’y changer ensuite est [un sujet à part](/blog/what-you-may-not-move)."
+      ]
+    },
+    {
+      "h": "Aujourd’hui, photographiez trois fois le même visage"
+    },
+    {
+      "p": "Même fenêtre, même personne : à 30 cm avec l’objectif 1×, à 60 cm avec le 2×, à 90 cm environ avec le 3×. Le visage a la même taille sur les trois photos ; le nez, non. Mettez-les côte à côte et demandez à la personne laquelle lui ressemble."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Peut-on faire un portrait professionnel chez soi, avec son téléphone ?",
+      "a": "Oui, avec une bonne lumière de fenêtre. Placez-vous à 1,5 m au moins, prenez l’objectif 2× ou 3× et verrouillez la mise au point sur l’œil le plus proche. Le téléphone montre ses limites dans une pièce sombre et sur de très grands tirages."
+    },
+    {
+      "q": "Quelle fenêtre choisir pour un portrait ?",
+      "a": "Une fenêtre sans soleil direct à cette heure-là. Dans l’hémisphère Nord, c’est une fenêtre au nord pendant presque toute la journée, à l’ouest le matin, à l’est l’après-midi. Si le soleil donne sur la vitre, accrochez un léger voilage blanc."
+    }
+  ]
+}

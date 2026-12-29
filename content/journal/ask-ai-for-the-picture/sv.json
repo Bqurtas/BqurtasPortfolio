@@ -1,0 +1,154 @@
+{
+  "title": "Varför AI stavar fel på kurdiska, och vad du gör då",
+  "subtitle": "Bildmodeller målar bokstäver utan att kunna dem, så låt maskinen göra bilden och sätt orden själv i ett riktigt kurdiskt typsnitt, i fyra steg.",
+  "short": [
+    "En bildmodell målar bokstäver som former. Den öppnar inget typsnitt, kontrollerar ingen stavning och har sett väldigt lite kurdiska, så bindningar och hakar blir fel.",
+    "Be om en bild utan ord, beskriv en lugn yta i den och sätt sedan kurdiskan själv som redigerbar text i ett riktigt typsnitt.",
+    "Låt någon som läser sorani korrekturläsa den exporterade filen, håll verkliga personer borta från genererade bilder och tala om att bilden är gjord med AI."
+  ],
+  "body": [
+    {
+      "p": "I det öppna webbarkivet Common Crawl är ungefär en sida av 15 000 skriven på kurdiska med arabiska bokstäver. Räkningen från december 2026 ger 0,0067 %, mot 0,69 % för arabiska och 44 % för engelska; språkdetektorn [känner inte igen](https://github.com/CLD2Owners/cld2/blob/master/internal/cld2_unittest_full.cc) kurdiska med latinska bokstäver. Bildmodeller lär sig av bilder och bildtexter som är hämtade från samma webb. Det är därför en maskin som målar ett felfritt granatäpple kan förstöra de fyra kurdiska ord som du ville ha bredvid."
+    },
+    {
+      "h": "Maskinen öppnar aldrig ett typsnitt"
+    },
+    {
+      "p": "Ett layoutprogram hämtar varje bokstav ur en typsnittsfil och binder den enligt fasta regler. En bildmodell har ingen typsnittsfil. Den har sett väldigt många bilder av skrift och målar så som skrift brukar se ut. År 2022 beskrev forskare på Google en djupare brist: den del som läser din prompt får orden i färdiga block och får därför aldrig veta vilka bokstäver de består av. Forskarna kallade sådana modeller ”teckenblinda” (character-blind). Målade bokstäver föll bort, dubblerades, smälte ihop eller blev krokiga."
+    },
+    {
+      "h": "Ingen vet hur mycket sorani maskinen har sett"
+    },
+    {
+      "p": "Nyare modeller stavar bra på engelska. Kurdiskan har ett problem till, och det ligger i träningsmaterialet. `LAION-5B` är en öppen samling av 5,85 miljarder bilder med bildtext. Den är hämtad ur Common Crawl, och [den första Stable Diffusion](https://huggingface.co/CompVis/stable-diffusion-v1-4) lärde sig mest av den engelska delen. Samlingens skapare sorterade bildtexterna efter språk med en detektor som heter `CLD3` och som bara kan kurdiska i latinsk skrift. Varje bildtext på sorani hamnade därför under ett annat språk eller under inget alls, och ingen kan säga hur många de är."
+    },
+    {
+      "p": "Arabiskan använder samma skrift, har hundra gånger så många sidor och blir ändå fel. I ett jämförande test från maj 2026 skulle 12 system ändra texten i bilder på 12 språk. Hebreiska och arabiska tappade mest i kvalitet, nederländska och spanska minst. Googles dokumentation, så som vi läste den i december 2026, anger 15 språk som de nyaste bildmodellerna fungerar bäst på. Arabiska finns på listan. Kurdiska saknas."
+    },
+    {
+      "h": "En tappad hake gör ett lejon till mjölk"
+    },
+    {
+      "ul": [
+        "**Bindningar som inte finns.** Bokstäverna «ە» och «و» [binder aldrig till bokstaven efter](https://r12a.github.io/scripts/arab/ckb). I ett målat ord kan de göra det, eller så står ett «ک» avskuret mitt i ordet.",
+        "**Hakar som saknas.** När «شێر» (lejon) tappar sin hake läses det som «شیر» (mjölk). På samma sätt blir «بڕین» (att skära) till «برین» (sår).",
+        "**Påhittade bokstäver.** Prickar och krokar sitter på former som inte hör till något alfabet.",
+        "**Ett nytt ord varje gång.** En prompt, fyra bilder, fyra stavningar."
+      ]
+    },
+    {
+      "p": "Anta att en framtida modell stavar allt rätt. Orden är fortfarande pixlar. Du kan inte rätta datumet, förstora rubriken till en stortavla eller använda kundens eget typsnitt. I offsettryck löses målade bokstäver upp i rasterpunkter i alla fyra tryckfärgerna och får oskarpa kanter, medan riktig svart text trycks i fullton med en enda färg. Arbetsfördelningen består, hur bra maskinerna än blir."
+    },
+    {
+      "h": "Fyra steg från prompt till affisch"
+    },
+    {
+      "fig": "steps",
+      "caption": "Maskinens arbete slutar där det första ordet börjar.",
+      "legend": [
+        "Be om en bild utan ord",
+        "Håll en lugn yta fri",
+        "Sätt orden i ett riktigt typsnitt",
+        "Låt en människa korrekturläsa"
+      ]
+    },
+    {
+      "ol": [
+        "Be om en bild utan ord. Beskriv platsen, ljuset och föremålen. Utelämna orden affisch, flygblad och banderoll: i de bilder som en modell har lärt sig av står det text på sådana saker.",
+        "Håll en lugn yta fri för rubriken. För sorani räknar du med en tredjedel av höjden, eftersom raderna behöver mer plats än i latinsk skrift. Det är vår egen tumregel.",
+        "Sätt orden i ett layoutprogram, som redigerbar text i ett riktigt typsnitt. [Testa typsnittet först](/blog/kurdish-font-test): många som klarar arabiska saknar «ڵ» eller «ێ».",
+        "Låt en människa korrekturläsa. Någon som läser sorani jämför den exporterade filen med den godkända texten, bokstav för bokstav, även datum och telefonnummer."
+      ]
+    },
+    {
+      "p": "Det andra steget kräver mest omsorg. ”Lämna plats för en rubrik” låter maskinen bestämma vad som fyller platsen. Nämn en yta som av naturen är lugn, till exempel dimma, en putsad vägg, stilla vatten eller tyg i skugga, och ange dess plats i bilden och en enda ton. Skriv `plain evening sky, upper third` (slät kvällshimmel, övre tredjedelen), så får du något som kan bära bokstäver. [En prompt är en brief](/blog/a-prompt-is-a-brief) visar hela metoden."
+    },
+    {
+      "q": "Be om himmel, om en vägg, om stilla vatten. Tomrum är inget som en maskin kan måla."
+    },
+    {
+      "h": "Räkna solens strålar"
+    },
+    {
+      "p": "Det som är ovanligt i träningsbilderna fylls i från annat håll. [En studie av tio länder](https://arxiv.org/abs/2502.08914) visade att modeller ofta misslyckas med byggnader, kläder och mat från platser de sällan har sett. Jämför varje kurdisk detalj med ett riktigt foto. Solen i Kurdistans flagga har 21 strålar: räkna dem. Citadellet i Erbil (Hewlêr) har inga försvarsmurar kvar; längs kanten står i stället [en ring av höga husfasader](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). På mansdräkten granskar du skärpet och hur byxorna faller. Det du inte kan kontrollera tar du inte med."
+    },
+    {
+      "h": "Vad du ger maskinen och vad du behåller"
+    },
+    {
+      "table": {
+        "head": [
+          "Uppgift",
+          "Maskinen",
+          "Din del"
+        ],
+        "rows": [
+          [
+            "Ljus, väder, struktur",
+            "stark",
+            "välj en bild, spara prompten"
+          ],
+          [
+            "Tio idéer på en timme",
+            "stark",
+            "kasta nio"
+          ],
+          [
+            "En lugn bakgrund",
+            "bra",
+            "kontrollera att den verkligen är lugn"
+          ],
+          [
+            "Ett föremål i fem bilder",
+            "ändrar det varje gång",
+            "bifoga en referensbild"
+          ],
+          [
+            "Kurdiska ord, siffror, logotyp",
+            "opålitlig",
+            "sätt dem i layouten"
+          ],
+          [
+            "Kläder, byggnader, flagga",
+            "hittar på detaljer",
+            "jämför med ett foto"
+          ],
+          [
+            "En verklig person eller händelse",
+            "aldrig",
+            "ring en fotograf"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Berätta hur bilden är gjord"
+    },
+    {
+      "p": "En AI-genererad bild som ser ut som ett foto kommer att uppfattas som ett. Generera därför inga bilder av verkliga personer eller av händelser som aldrig har inträffat; [att kontrollera ett foto](/blog/is-this-photo-real) är svårt nog som det är. Sätt en kort rad under en genererad bild, till exempel «وێنەکە بە زیرەکیی دەستکرد دروست کراوە» (bilden är gjord med AI). Säg samma sak till kunden före det första utkastet."
+    },
+    {
+      "note": "I USA får en bild som är helt och hållet gjord av en maskin inget upphovsrättsligt skydd, och promptar i sig ändrar inte på det, enligt rapporten från upphovsrättsmyndigheten Copyright Office den 29 januari 2025. Den 2 mars 2026 [avböjde USA:s högsta domstol att pröva Thaler v. Perlmutter](https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html), målet som hade satt regeln på prov. I Kina gav en domstol en genererad bild skydd i november 2023. Fråga en jurist innan en kampanj hänger på en sådan bild."
+    },
+    {
+      "h": "Ge din bildmodell fyra ord"
+    },
+    {
+      "p": "Be din bildmodell fyra gånger om en butiksskylt med texten «ڕۆژی گوڵ لە هەولێر» (Blomsterdagen i Erbil) innan du gör nästa affisch. Raden innehåller alla fyra bokstäverna med hake: ڕ ۆ ڵ ێ. Sätt samma rad i ett riktigt typsnitt, lägg de fyra skyltarna bredvid och jämför bokstav för bokstav. På fem minuter vet du vad du kan be maskinen om och vad du ska behålla i egna händer."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kan AI skriva kurdiska i en bild?",
+      "a": "Ett kort ord blir ibland rätt, men du kan inte lita på det. I december 2026 finns kurdiska inte bland de språk som Google anger för sina bildmodeller. Se genererad kurdiska som en skiss och sätt om den i ett typsnitt."
+    },
+    {
+      "q": "Räcker en AI-bild till en tryckt affisch?",
+      "a": "Räkna pixlarna. En affisch i `A3` med 300 pixlar per tum kräver `3508 × 4961`. För en affisch som läses på en meters håll kan det räcka med hälften på både bredden och höjden, `1754 × 2480`."
+    },
+    {
+      "q": "Får AI-bilder användas i uppdrag åt kunder?",
+      "a": "Ja, om tjänstens villkor tillåter kommersiell användning och kunden känner till det. I vissa länder äger ingen själva bilden, så en konkurrent kan också använda den. Låt det originella ligga i typografin, layouten och retuschen, och spara filen med alla lager."
+    }
+  ]
+}

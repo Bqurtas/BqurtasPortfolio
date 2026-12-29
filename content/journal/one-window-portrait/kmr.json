@@ -1,0 +1,194 @@
+{
+  "title": "Portreya profesyonel bi yek paceyê û sê dûrahiyan",
+  "subtitle": "Kesê li ber kamerayê li ku rûne, çarşefa spî û kamera li ku bên danîn, eyarên kamerayê û telefonê û planeke deh deqîqeyî.",
+  "short": [
+    "Hemû lambeyan vemirîne. Bila kesê li ber kamerayê bi qasî 1 m dûrî paceyê, li asta keviya wê ya dûr, rûne û rûyê xwe bizivirîne heta ku ronahî ji goşeyeke nêzîkî 45° bê.",
+    "Li aliyê tarî yê rû çarşefeke spî bigire û heta ku dibe nêzîk bike, lê bila di wêne de xuya neke. Çiqas nêzîktir be, sî ewqas vekirîtir dibe; qumaşê reş, berevajî, wê tarîtir dike.",
+    "Herî kêm 1,5 m dûr bisekine, bi lensa 50 heta 85 mm an bi kameraya telefonê ya 2× an 3×. Fokusê bide ser çavê nêzîktir û dosyeya resen biparêze."
+  ],
+  "body": [
+    {
+      "p": "Li dora sala 1654an Rembrandt li goşeyeke atolyeya xwe ya li Amsterdamê, li ber paceyekê, modelek xêz kir. Di odeyê de çar pace hebûn û [berê hemûyan li bakur bû](https://www.rembrandthuis.nl/en/rembrandt-van-rijn/): bêyî tava rasterast ronahî yeksan dimîne û di nava rojê de kêm diguhere. Ji te re yek pace bes e. Ji wir û pê ve portre bi sê dûrahiyan ve girêdayî ye ku tu dikarî wan bi metreyê bipîvî: ji rû heta camê, heta çarşefeke spî û heta kamerayê."
+    },
+    {
+      "fig": "window-plan",
+      "caption": "Ode ji jor ve: ronahî ji aliyekî tê, çarşef beşeke wê vedigerîne û kamera dûr disekine.",
+      "legend": [
+        "Pace",
+        "Kesê rûniştî",
+        "Çarşefa spî",
+        "Kamera"
+      ]
+    },
+    {
+      "h": "Pêşî lambeyan vemirîne"
+    },
+    {
+      "p": "Rengê ronahiyê bi kelvînan tê pîvan: ronahiya rojê nêzîkî `5500 K` ye, gava hewa ewrî be nêzîkî `6000 K`, ampûla germ a malê `2700 K` heta `3000 K`. Heke ronahiya rojê û ya ampûlê bi hev re bikevin ser rûyekî, gepek şîn dibe û ya din pirteqalî, û hevsengiya spî (white balance) dikare tenê yekê ji wan rast bike. Lewma hemû lambe tên vemirandin, televîzyon jî. Heke tav rasterast bikeve hundir, perdeyeke zirav a spî daliqîne: êdî çavkaniya ronahiyê ew e, û siya hişk a li kêleka poz nerm dibe."
+    },
+    {
+      "h": "Kursiyê deyne ber keviya paceyê, ne ber nîveka wê"
+    },
+    {
+      "p": "Li ber nîveka paceyê ronahî tam ji kêlekê tê û rû dike du nîv. Kursiyê bi qasî 1 m dûrî camê deyne, li asta keviya ku ji kamerayê dûrtir e, da ku pace hem li pêşiya kesê rûniştî be hem jî li kêleka wî. Heke pace heta erdê bê, nîvê wê yê jêrîn binixumîne: divê ronahî ji jora çavan bê."
+    },
+    {
+      "p": "Paşê jê bixwaze ku serê xwe hêdî hêdî ber bi camê ve bizivirîne. Gava li ser gepa tarî, tam di bin çav de, sêgoşeyeke biçûk a ronahiyê xuya bû, bêje bila raweste. Niha ronahî ji goşeyeke nêzîkî 45° tê; wênekêş ji vê re dibêjin «ronahiya Rembrandt». Divê di herdu çavan de jî paceyeke biçûk a geş xuya bike, li cihê ku li ser saetê deh an du ye. Ev biriqîna çav e (catchlight); çavên bê biriqîn bêcan xuya dikin."
+    },
+    {
+      "h": "Ronahiya paceyê wek ya ampûlê kêm nabe"
+    },
+    {
+      "p": "Ronahiya ampûleke tazî li gorî çargoşeya dûrahiyê kêm dibe: dûrahî bibe du qat, ronahî dadikeve çaryekê. Paceyeke nêzîk ji bo vê rêgezê pir mezin e. [Ceribandinên kameramanên sînemaya amerîkî](https://theasc.com/article/revisiting-and-updating-inverse-square-law/) nîşan daye ku ronahiya çavkaniyeke nerm tenê ji dûrahiyeke bi qasî diyagonala wê (ji goşeyekê heta goşeya hember) û pê ve hema bêje li gorî vê rêgezê kêm dibe. Ji bo paceyeke 1 × 1,5 m ev 1,8 m ye."
+    },
+    {
+      "table": {
+        "head": [
+          "Dûrahî",
+          "Ronahiya ampûlê",
+          "Ronahiya paceya 1 × 1,5 m"
+        ],
+        "rows": [
+          [
+            "0,5 m",
+            "%400",
+            "%200"
+          ],
+          [
+            "1 m",
+            "%100",
+            "%100"
+          ],
+          [
+            "2 m",
+            "%25",
+            "%34"
+          ],
+          [
+            "3 m",
+            "%11",
+            "%16"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Stûna dawî hesabê me bi xwe ye, ji bo cameke ku her derê wê wek hev ronî ye. Gava kesê rûniştî li 1 m be, dîwarê hember paceyê, ku 3 m jê dûr e, nêzîkî ji şeşan yekê ronahiya li ser rû distîne. Dîwarê kêlekê, ku ronahî tenê di ser re dişemite, hê kêmtir distîne û paşxane ji ber xwe ve tarî dibe. Kursiyê bibe dûrahiya 2 m, dîwarê hember êdî hema bêje nîvê wê distîne: ode xuya dibe. Ango tu bi dûrahiya yekem paşxaneyê hildibijêrî."
+    },
+    {
+      "h": "Tarîtiya siyê di destê çarşefê de ye"
+    },
+    {
+      "p": "Çarşefeke spî li aliyê tarî yê rû, li hember paceyê, daliqîne. Gava tu wê ji 1 m bînî 0,5 m, ew nêzîkî du qat û nîvê ronahiya berê vedigerîne (hesabê me bi xwe, ji bo çarşefeke 1,5 × 2 m). Divê spî be: qumaşê rengîn rengê xwe dide çermê rû. Sifreyek jî bes e; [kovara Nikonê](https://www.nikon.ie/en_IE/learn-and-explore/magazine/tips-and-tricks/how-to-photograph-with-indoor-light) behsa wan kesan dike ku di dema wênekişandinê de sifreyekê di bin çeneya xwe de digirin. Heke tu wêneyekî dramatîktir bixwazî, qumaşekî reş daliqîne; ew hema bêje ti ronahiyê venagerîne."
+    },
+    {
+      "h": "Ji 1,5 m poz vedigere mezinahiya xwe"
+    },
+    {
+      "p": "Selfiyeke ji 30 cm binê poz nêzîkî ji sedî 30 firehtir nîşan dide ji wêneyekî ku ji 1,5 m hatiye kişandin. Ev [hesabê lêkolînerên zanîngehên Rutgers û Stanfordê](https://www.rutgers.edu/news/selfies-drive-self-image-and-may-lead-many-seek-plastic-surgery) ye. Sûc ne yê lensê ye. Ji 30 cm poz ji guhan pir nêzîktirî kamerayê ye, û lensa goşefireh te han dide ku ewqas nêzîk bibî. Pêşî cihê xwe hilbijêre, 1,5 heta 2 m dûrî rû û di asta çavan de, paşê lensa ku ji wir kadrajê tijî dike."
+    },
+    {
+      "note": "Telefon dikare bêyî ku ji te re bêje kamerayê biguherîne. Di ronahiya kêm de, an gava rû ji bo lensa 3× pir nêzîk be, dibe ku tu parçeyekî mezinkirî yê wêneyê kameraya sereke bistînî ([Apple vê guhertinê rave dike](https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum)). Çareya wê ronahî û dûrahî ye: kursiyê nêzîktirî paceyê bike û telefonê ji rû dûrtir bigire."
+    },
+    {
+      "h": "Deh deqîqe bi kesekî re ku ne model e"
+    },
+    {
+      "p": "Kamerayê an telefonê berî ku ew kes rûne eyar bike; deh deqîqe ji bo axaftinê ne, ne ji bo bişkokan. Di tabloyê de ew nirx hene ku em bi wan dest pê dikin. Bi 85 mm û `f/2.8`, ji 1,5 m, qada zelal tenê bi qasî 5 cm kûr e (hesabê me bi xwe, ji bo kameraya full frame), lewma cihê fokusê çavê nêzîktirî te ye. Çavê dûr şêlî be, asayî ye; çavê nêzîk şêlî be, wek şaşiyekê xuya dike."
+    },
+    {
+      "table": {
+        "head": [
+          "Eyar",
+          "Kamera",
+          "Telefon"
+        ],
+        "rows": [
+          [
+            "Lens",
+            "50 heta 85 mm",
+            "2× an 3×"
+          ],
+          [
+            "Diyafram",
+            "`f/2.8` heta `f/4`",
+            "sabît; bê şêlîbûna çêkirî"
+          ],
+          [
+            "Leza perdeyê (shutter)",
+            "`1/125 s` an bileztir",
+            "otomatîk; destê xwe nelivîne"
+          ],
+          [
+            "ISO",
+            "otomatîk, heta `3200`",
+            "otomatîk"
+          ],
+          [
+            "Hevsengiya spî",
+            "ronahiya rojê, `5500 K`",
+            "otomatîk; bê fîltre"
+          ],
+          [
+            "Fokus",
+            "çavê nêzîktir",
+            "tiliya xwe li ser çavê nêzîktir bigire heta ku kilît bibe"
+          ],
+          [
+            "Geşî",
+            "hûrgiliyên çerm li gepa ronî xuya bikin",
+            "piştî kilîtkirinê hinekî ber bi jêr ve bikişîne"
+          ],
+          [
+            "Dosye",
+            "RAW û JPEG",
+            "mezinahiya herî mezin; heke hebe, RAW"
+          ]
+        ]
+      }
+    },
+    {
+      "ol": [
+        "Berî rûniştinê: lambeyan vemirîne, lensê paqij bike, kabloyan rake; bila dîwar herî kêm 2 m li pişt kursiyê be.",
+        "Deqîqeya 1ê: bêje ka dê çiqas dom bike. Kes rehet nabe heta ku nizanibe kengî diqede.",
+        "Deqîqeya 2yan: wêneyekî ceribandinê. Li çavan, li gepa ronî û li keviyên wêne binêre, paşê cihê çarşefê biguherîne.",
+        "Deqîqeyên 3 heta 5: li ser karê ku dike bipirse û di saniyeya piştî her bersivê de wêne bikişîne. Nebêje «bikene»; bêje bila bêhna xwe bi dirêjî berde.",
+        "Deqîqeya 6an: wêneyê herî baş ê heta niha nîşan bide. Ev ji pesindanê bêtir alîkariyê dike.",
+        "Deqîqeya 7an: li şûna çarşefê qumaşê reş, pênc wêne.",
+        "Deqîqeya 8an: heta 2,5 m bi paş de here û ji bo sêwirmend wêneyekî fireh bikişîne.",
+        "Deqîqeyên 9 û 10: bi hev re sê wêneyan hilbijêrin û dosyeyên resen tomar bike."
+      ]
+    },
+    {
+      "p": "Berçavk wek neynikê ne. Heke pace di wan de xuya bike, bila xwediyê wan çeneya xwe hinekî daxe, an destikên berçavkan ji ser guhan hinekî bilind bike, an serê xwe bizivirîne heta ku şewqvedan ji camê derkeve. Vê yekê niha bike: paşê rakirina şewqvedanê tê wê wateyê ku tu çavekî ji nû ve xêz bikî."
+    },
+    {
+      "h": "Sêwirmend ji wêne çi dixwaze"
+    },
+    {
+      "ul": [
+        "**Valahî** li jora serî û li aliyekî, herî kêm bi qasî firehiya serekî, ji bo sernav û ji bo birîna `4:5` û `9:16`.",
+        "**Milên temam.** Sêwirmend dikare paşê wan jê bibire, lê nikare wan vegerîne.",
+        "**Paşxaneyeke sade** ku pir li pişt kesê rûniştî be: ew bi hêsanî jê tê veqetandin, û nivîs li ser paşxaneyê rehet tê xwendin.",
+        "**Ronahî ji yek alî ve**, ji bo her kesê rêzeyekê heman alî, da ku rûpela tîmê wek yek rûpelê xuya bike.",
+        "**Dosyeya resen**, ku wek belge bê şandin, ji ber ku sepanên peyaman wêneyan biçûk dikin. Ka paşê çi tê de dikare bê guhertin, [mijareke din e](/blog/what-you-may-not-move)."
+      ]
+    },
+    {
+      "h": "Îro sê wêneyên heman rû bikişîne"
+    },
+    {
+      "p": "Heman pace, heman kes: ji 30 cm bi kameraya 1×, ji 60 cm bi 2×, ji nêzîkî 90 cm bi 3×. Rû di her sê wêneyan de bi heman mezinahiyê ye; poz na. Wan li kêleka hev deyne û ji xwediyê rû bipirse ka xwe di kîjan wêne de nas dike."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Li malê bi telefonê portreyeke profesyonel tê kişandin?",
+      "a": "Erê, heke ronahiya paceyê baş be. Herî kêm 1,5 m dûr bisekine, kameraya 2× an 3× bi kar bîne û fokusê li ser çavê nêzîktir kilît bike. Telefon di odeyên tarî û di çapên pir mezin de li paş dimîne."
+    },
+    {
+      "q": "Ji bo portreyê kîjan pace çêtir e?",
+      "a": "Paceya ku di wê saetê de tava rasterast lê nade. Li nîvkada bakur, paceya ku berê wê li bakur e hema bêje tevahiya rojê wisa ye, ya rojava sibehê, ya rojhilat jî piştî nîvro. Heke tav li camê bide, perdeyeke zirav a spî daliqîne."
+    }
+  ]
+}

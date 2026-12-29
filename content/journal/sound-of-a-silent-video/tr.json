@@ -1,0 +1,142 @@
+{
+  "title": "Sesi kapalıyken anlaşılan, açıkken iyi duyulan video",
+  "subtitle": "Önce sessiz sürümü kurun, sonra ses yüksekliğini, müziği ve kesmeleri ayarlayın; sesi açan izleyici, açmayandan fazlasını bulsun.",
+  "short": [
+    "Önce sessiz sürümü yapın: söylenen her kelime altyazıda yer alsın, ritim harekette görülsün, ilk kare videonun ne anlattığını söylesin.",
+    "Sonra ses: internette yaklaşık `−14 LUFS`, Avrupa televizyonunda `−23 LUFS`. Gerçek tepe `−1 dBTP` değerini hiç aşmasın, müzik konuşmanın en az 12 dB altında kalsın.",
+    "Kesmeyi vuruşun üstüne ya da bir kare öncesine koyun, asla sonrasına değil. Erken gelen ses yaklaşık 45 milisaniyeden, geç gelen ses ancak yaklaşık 125 milisaniyeden sonra fark edilir."
+  ],
+  "body": [
+    {
+      "p": "Verizon Media ile Publicis Media, Nisan 2019’da 18–54 yaş arası 5.616 Amerikalıya videoyu nasıl izlediklerini sordu. Katılımcıların [%69’u kamuya açık yerlerde sesi kapalı tuttuğunu söyledi](https://www.streamingmedia.com/Articles/News/Online-Video-News/80-of-Video-Caption-Users-Arent-Hearing-Impaired-Finds-Verizon-131860.aspx); %25’i ev gibi özel yerlerde bile öyle yapıyor. Rakamlar Amerika’ya ait ve birkaç yıllık, ama her videonun bugün de iki izleyicisi olduğunu anlatıyor: biri okur, öbürü dinler. Videoyu birincisi için kurun, sonra ikincisinin duyacaklarını ekleyin. Sırayı tersine çevirirseniz, filmin konuşma olmadan hiçbir şey anlatmadığını son gün öğrenirsiniz."
+    },
+    {
+      "h": "YouTube sizin yerinize Kürtçe altyazı yazmaz"
+    },
+    {
+      "p": "İngilizce bir video sesi kapalıyken de kelimesiz kalmaz, çünkü altyazısını YouTube yazar. [Dil listesinde](https://support.google.com/youtube/answer/6373554?hl=en) 66 ad var; Arapça, Farsça ve Türkçe de aralarında. Aralık 2026’da Kürtçe bu listede yok. Yani sesi kapalı bir Kürtçe video ancak sizin içine koyduğunuz kadarını söyler. Altyazıyı kendiniz yazın ve bir başlık kadar özenle kontrol edin. Platform dosya kabul ediyorsa altyazıyı dosya olarak yükleyin. Sosyal medya videosunda ise [okunabilecek bir hızda](/blog/moving-kurdish-letters), saniyede yaklaşık üç kelimeyle görüntünün içine yerleştirin."
+    },
+    {
+      "h": "Ritmi görünür kılın"
+    },
+    {
+      "p": "Altyazı kelimelerin yerini tutar, müziğin değil. Ritim gözle görülmelidir: başlıklar, kesmeler ve küçük hareketler vuruşa denk gelsin; hiçbir şey duymayan biri bile filmin nabzının attığını hissetsin. Müziğin durduğu yerde görüntü de bir an dursun. İlk kareyi bir afiş gibi düşünün. Daha kimse dinlemeye karar vermeden, o kare videonun kimi ya da neyi anlattığını söylemelidir, çünkü herkesin gördüğü tek kare odur."
+    },
+    {
+      "h": "LUFS bütünü ölçer, tepe tek bir anı"
+    },
+    {
+      "p": "LUFS size bütün bir videonun kulağa ne kadar yüksek geldiğini söyler. Ölçüm aracı baştan sona ortalama alır ve bu değere Birleşik (Integrated) der; sessiz bölümleri dışarıda bırakır, derin basları da kulağın yaptığı gibi daha az hesaba katar. Gerçek tepe, yani `dBTP`, dalganın herhangi bir anda çıktığı en yüksek noktadır. İki videonun tepesi aynı olduğu hâlde biri kulağa çok daha yüksek gelebilir; ses bu yüzden artık tepelere göre eşitlenmiyor. LUFS ölçeğinde bir adım bir desibeldir: `−17 LUFS` olan bir miks, `−14 LUFS` düzeyine ulaşmak için 3 dB daha ister."
+    },
+    {
+      "fig": "loudness",
+      "caption": "Üç düzeyin yeri, en yüksekten aşağıya doğru.",
+      "legend": [
+        "Gerçek tepe sınırı, `−1 dBTP`",
+        "İnternet videosu, yaklaşık `−14 LUFS`",
+        "Avrupa televizyonu, `−23 LUFS`"
+      ]
+    },
+    {
+      "p": "Avrupa televizyonunda hedef [`−23 LUFS`, tepe ise en çok `−1 dBTP`](https://tech.ebu.ch/docs/r/r128.pdf). Spotify normal ayarında [`−14 LUFS` ile çalar](https://support.spotify.com/us/artists/article/loudness-normalization/) ve müzisyenlere kayıtlarını bu düzeyde, tepeleri `−1 dBTP` değerinin altında tutarak teslim etmelerini önerir. YouTube’un kendi açıkladığı bir rakam bulamadık; [ses yüksekliği ölçerleri yapan bir firma](https://www.meterplugs.com/blog/master-to-14-lufs.html) orada da aynı düzeyi bildiriyor: yüksek videolar kısılıyor, kısık olanlar hiç yükseltilmiyor. Meta [Reels’in sesini eşitliyor](https://engineering.fb.com/2023/04/11/video-engineering/high-quality-audio-xhe-aac-codec-meta/), ama sayı vermiyor. Demek ki `−14 LUFS` bir oynatma düzeyi ve makul bir hedeftir, yükleme şartı değil."
+    },
+    {
+      "h": "Müziği konuşmanın 12 desibel altında tutun"
+    },
+    {
+      "p": "Şuradan başlayın: biri konuşurken müziği en az 12 dB aşağıda tutun. Görüntüsüz konuşma kayıtlarında web erişilebilirlik kılavuzu, en katı düzeyinde [20 dB istiyor](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio) ki işitme güçlüğü çekenler de konuşmayı takip edebilsin. Müziği baştan sona kısık tutmayın. Konuşma başlamadan hemen önce insin, konuşma bitince yükselsin. Kurgucular buna ses kısma (ducking) der ve birçok program bunu sizin yerinize yapabilir. Ses yüksekliğini en sonda, konuşma, müzik ve efektler yerine oturduktan sonra ölçün."
+    },
+    {
+      "h": "Önden görüntü gitsin, ses değil"
+    },
+    {
+      "p": "Işık sesten hızlıdır: uzakta inen bir çekici önce görür, sonra duyarsınız. Bu sıraya alışkınız, tersini hemen fark ederiz. Uluslararası Telekomünikasyon Birliği [bunun rakamlarını veriyor](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf). Erken gelen ses yaklaşık 45 milisaniyeden, geç gelen ses ancak yaklaşık 125 milisaniyeden sonra fark edilir. Saniyede 25 karede bir kare 40 milisaniye sürer; demek ki bir kare erken gelen ses zaten sınırdadır, üç kare geç gelen ise hâlâ geçer not alır."
+    },
+    {
+      "q": "Ses biraz geç kalabilir. Erken gelmesi ise affedilmez."
+    },
+    {
+      "p": "Bu rakamlar bir haber spikeriyle yapılan denemelerden geliyor, ama müziğe göre kurgu yaparken de iyi bir kılavuzdur. Vuruş iki karenin arasına düşüyorsa önceki karede kesin; görüntü bir kareden az öne geçmiş olur. Her kesmeyi bir önceki kesmeden değil, ilk vuruştan başlayarak sayın. Müzik dakikada 120 vuruş, kurgu saniyede 25 kareyse bir vuruş 12,5 kare sürer. Hepsini aşağıya, 12’ye yuvarlarsanız on vuruş sonra görüntü beş kare öndedir: 200 milisaniye. İzleyici ise ancak 185 kadarını kabul eder."
+    },
+    {
+      "table": {
+        "head": [
+          "Dakikada vuruş",
+          "Vuruş başına kare, 25’te",
+          "Vuruş başına kare, 30’da"
+        ],
+        "rows": [
+          [
+            "60",
+            "25",
+            "30"
+          ],
+          [
+            "75",
+            "20",
+            "24"
+          ],
+          [
+            "100",
+            "15",
+            "18"
+          ],
+          [
+            "120",
+            "12,5",
+            "15"
+          ],
+          [
+            "125",
+            "12",
+            "14,4"
+          ],
+          [
+            "150",
+            "10",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Hesap şöyle: 60’ı dakikadaki vuruş sayısına bölün, kare hızıyla çarpın. Vuruş sayısı 60, 75, 100 ya da 150 olduğunda her vuruş [hem 25’te hem 30’da](/blog/frames-per-second) tam bir kareye denk gelir. Aynı film hem televizyona hem telefona gidecekse müziği bu tempolardan birinde seçin; hiçbir kesmeyi yerinden oynatmanız gerekmez."
+    },
+    {
+      "h": "Kısık müzik değil, gerçek sessizlik kullanın"
+    },
+    {
+      "p": "En önemli başlıktan önce bütün sesleri 12 ila 15 kare, yani yaklaşık yarım saniye susturun; başlık, bir sonraki notayla birlikte gelsin. Tam sessizliği kısık müziğe tercih etmenin teknik bir nedeni de var. YouTube’da varsayılan olarak açık gelen [Sabit ses düzeyi](https://support.google.com/youtube/answer/14106294?hl=en) özelliği, kısık ile yükseği birbirine yaklaştırmak için sesi sürekli ayarlar. Kısık bir bölümü yükseltebilir; sessizlikte ise yükseltecek bir şey yoktur. Hareket de aynı yarım saniye boyunca durursa, sesi kapalı izleyen de bu duraklamayı hisseder."
+    },
+    {
+      "h": "Bir kez dışa aktarın, üç kez dinleyin"
+    },
+    {
+      "p": "Sesi AAC, 48 kHz ve stereo olarak dışa aktarın; YouTube [saniyede 384 kilobit öneriyor](https://support.google.com/youtube/answer/1722171?hl=en). Televizyon için miksin sıkıştırılmamış bir kopyasını saklayın: kanal başka bir düzey istemedikçe `−23 LUFS`. Sonra zaman çizelgesini değil, bitmiş dosyayı üç ayrı yerde dinleyin."
+    },
+    {
+      "ul": [
+        "Telefonun kendi hoparlöründe: her kelime anlaşılıyor mu? Bu hoparlör bası neredeyse hiç vermez, yalnızca bas davula dayanan bir vuruş bu yüzden kaybolur.",
+        "Kulaklıkta: kesme yerlerindeki çıtlamaları, nefesleri ve fişi çekilmiş gibi birden susan müziği arayın.",
+        "Arabada: bas geri gelir, bu kez de konuşmayı bastırabilir."
+      ]
+    },
+    {
+      "p": "Sonra dosyayı dördüncü kez, bu defa sesi kapalı oynatın. “Keşke duysaydım” dediğiniz ilk saniyeyi not edin ve o saniyeyi görüntüde düzeltin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Instagram ya da YouTube videosu kaç LUFS olmalı?",
+      "a": "Yaklaşık `−14 LUFS`; gerçek tepe de `−1 dBTP` değerini aşmasın. YouTube’un ya da Meta’nın yayımladığı bir rakam bulamadık. Ses yüksekliği ölçerleri yapan bir firma YouTube için bu düzeyi bildiriyor; aynı düzey Instagram için de makul bir başlangıçtır."
+    },
+    {
+      "q": "Konuşmanın altındaki fon müziği ne kadar kısık olmalı?",
+      "a": "Konuşmanın en az 12 dB altı iyi bir başlangıç değeridir; dinleyenler arasında işitme güçlüğü çekenler çoksa 20 dB. Müziği yalnızca biri konuşurken kısın."
+    },
+    {
+      "q": "YouTube’da Kürtçe otomatik altyazı var mı?",
+      "a": "Aralık 2026’da yok: Kürtçe, YouTube’un dil listesinde yer almıyor. Kendi altyazı dosyanızı yükleyin ya da kelimeleri görüntünün içine yazın."
+    }
+  ]
+}

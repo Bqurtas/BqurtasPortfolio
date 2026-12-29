@@ -57,6 +57,9 @@ function click(element, init = {}) {
 }
 
 /* A fresh page per case: the helper installs itself once per window. */
+/* The works as they read without names of their own: a collection's title and a number. */
+const numbered = async () => ({ ok: true, json: async () => JSON.parse(JSON.stringify(manifest, (key, value) => (key === 'name' || key === 'named' ? undefined : value))) });
+
 function page({ lang = 'en', desired, recent, film, fetchImpl, nodes = [] } = {}) {
   const calls = { fetch: [], lightbox: [], init: 0 };
   const docListeners = new Map();
@@ -109,7 +112,7 @@ test('every work is the canonical owner, once, with the edge catalogue numbering
     assert.equal(work.w, item.width);
     assert.equal(work.h, item.height);
     assert.equal(work.type, item.type);
-    assert.equal(work.en, `${COLLECTIONS[work.coll].title} ${String(work.index).padStart(2, '0')}`);
+    assert.equal(work.en, item.names ? item.names[1] : `${COLLECTIONS[work.coll].title} ${String(work.index).padStart(2, '0')}`);
   }
   // newest first, by the manifest's publication dates
   const times = all.map((work) => Date.parse(catalog.byColl[work.coll].find((entry) => entry.index === work.index).date) || -Infinity);
@@ -239,7 +242,7 @@ test('every thumbnail and poster the helper names exists on disk', async () => {
 });
 
 test('titles and alt text follow the language, with Eastern digits in Sorani and Arabic', async () => {
-  const ku = page({ lang: 'ku' });
+  const ku = page({ lang: 'ku', fetchImpl: numbered });
   await ku.works.ready();
   const book = ku.works.get({ coll: 'book', index: 7 });
   assert.equal(book.title, `${GAL_I18N.ku.book.title} ٠٧`);
@@ -247,14 +250,14 @@ test('titles and alt text follow the language, with Eastern digits in Sorani and
   assert.equal(book.en, 'Book Cover 07');
 
   for (const [lang, title] of [['tr', 'Kitap Kapağı 07'], ['sv', 'Bokomslag 07']]) {
-    const { works } = page({ lang });
+    const { works } = page({ lang, fetchImpl: numbered });
     await works.ready();
     assert.equal(works.get({ coll: 'book', index: 7 }).title, title, `${lang} has titles of its own`);
   }
 
   // a language switch re-labels what the helper made, in place
   const nodes = [];
-  const fr = page({ lang: 'en', nodes });
+  const fr = page({ lang: 'en', nodes, fetchImpl: numbered });
   await fr.works.ready();
   const work = fr.works.get({ coll: 'posters', index: 3 });
   const image = fr.works.img(work);

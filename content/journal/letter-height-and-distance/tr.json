@@ -1,0 +1,134 @@
+{
+  "title": "Tabelada harf ne kadar büyük olmalı? Mesafeye sorun",
+  "subtitle": "Afiş, tabela ve billboardda 3, 10, 30 ve 100 metreden okunacak harfin yüksekliği, hem Latin hem Sorani yazı için; bir de görsele kaç piksel gerektiği.",
+  "short": [
+    "Her 3 m mesafe için 1 cm harf yüksekliği hesaplayın, Soranicede buna üçte bir ekleyin. Böylece 10 m’den okunacak Latin harfi 33 mm, Sorani harfi 44 mm olur.",
+    "Araba 60 km/sa hızla giderken, 100 m’den okunabilen bir pano yalnızca 6 saniye okunur. Üst sınır yedi kelimedir; güvenli tek bir bakışa dördü sığar.",
+    "Göz, 3 m’den yaklaşık `29 ppi`, 10 m’den `9 ppi` çözünürlükte pikselleri görmez olur. Billboard şirketleri gerçek boyutta 18 ila 30 ppi ister."
+  ],
+  "body": [
+    {
+      "p": "Göz tablosunda normal görmeyi gösteren satırın harfleri 8,7 mm yüksekliğindedir ve 6 m’den okunur. Tabloyu 60 m’ye götürseniz harflerin 87 mm olması gerekirdi, ama gözünüze tıpatıp aynı görünürdü. Gözün ölçtüğü şey açıdır; her afişin, her tabelanın, her billboardun ölçüsü oradan başlar."
+    },
+    {
+      "h": "Göz tablosu alt sınırdır"
+    },
+    {
+      "p": "Bu açı çok küçüktür. Tam görmenin ölçüsü olan `20/20` satırında bir harf [5 yay dakikası yüksekliğinde, her çizgisi 1 dakika kalınlığındadır](https://eyewiki.org/Visual_Acuity_Testing_in_Adults); dakika, derecenin altmışta biridir. Duvarda bu, her metre mesafe için 1,45 mm yükseklik eder. Sağlıklı bir göz, iyi ışıkta ve bakacak vakti varken, bu boyutta E ile F harfini ancak ayırt eder. Bu bir sınırdır, asla hedef değil."
+    },
+    {
+      "p": "Tabelacılar bunun epey üstünde kalır. [Amerikan Tabela Konseyi’nin uygulama kılavuzu](https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf) harfin her inçi için 30 fit mesafe hesaplar, yani metre başına 2,8 mm; bunun yalnızca bir ortalama olduğu, dikkat dağıtan şeylerin az olduğu bir test pistinde ölçüldüğü konusunda da uyarır. Kalabalık caddelerde mesafeyi 25 ve 20 fite indirir, bu da metre başına 3,3 ve 4,2 mm eder. Tamamı büyük harfle dizilmiş bir kelime %15 daha fazlasını ister."
+    },
+    {
+      "h": "Her üç metreye bir santimetre"
+    },
+    {
+      "p": "Akılda tutması kolay bir değer var: her 3 m mesafeye 1 cm harf. Metre başına 3,3 mm eder; Tabela Konseyi’nin orta yoğunlukta bir cadde için verdiği sayı da budur. Mesafeyi insanların kapının önünde durduğu yerden değil, okumaya başlaması gereken yerden alın. Latin harfli kelimede büyük harfi, Soranice kelimede elifi ölçün."
+    },
+    {
+      "fig": "distance",
+      "caption": "Dört mesafede dört harf: her biri bir öncekinden büyüktür, göz ise hepsini aynı boyda görür.",
+      "legend": [
+        "3 m",
+        "10 m",
+        "30 m",
+        "100 m: aynı açı, yani göze aynı boyda görünür"
+      ]
+    },
+    {
+      "h": "Küçük v daha fazlasını ister"
+    },
+    {
+      "p": "Sorani yazı, kuralın söylediğinden büyük harf ister. Dört fontun normal kalınlığında ڕ harfinin altındaki küçük v işaretini ölçtük. Yüksekliği NRT’de elifin %17’si, Arial’de %18’i, Noto Naskh Arabic’te %24’ü, Noto Kufi Arabic’te %26’sı kadar. Göz tablosunda ise tek bir çizgi bile harfin %20’sini tutar. Demek ki alt sınırda v’nin tamamı bir çizgiden pek büyük değildir; ڕ harfi ر harfine dönüşür."
+    },
+    {
+      "p": "Bu yüzden üçte bir ekliyoruz; her 9 m’ye 4 cm eder. Bu bir standart değil, bizim önerimiz. İki yazı aynı tabeladaysa ikisine de Soranicenin yüksekliğini verin; böylece hiçbiri ötekinden küçük durmaz. Küçük v’si açık, noktaları belirgin bir font daha azıyla yetinir; işaretleri sıkışık, ince bir font daha çoğunu ister. Bir fontta bu işaretlerin bulunup bulunmadığını [üç harf söyler](/blog/kurdish-font-test). Tablo gün ışığını, [güçlü kontrastı](/blog/contrast-is-a-number) ve tam karşıda duran bir okuru esas alır."
+    },
+    {
+      "table": {
+        "head": [
+          "Mesafe",
+          "Tabela Konseyi ortalaması",
+          "Rahat okunan",
+          "Soranice için"
+        ],
+        "rows": [
+          [
+            "3 m",
+            "8 mm",
+            "10 mm",
+            "13 mm"
+          ],
+          [
+            "10 m",
+            "28 mm",
+            "33 mm",
+            "44 mm"
+          ],
+          [
+            "30 m",
+            "83 mm",
+            "100 mm",
+            "133 mm"
+          ],
+          [
+            "100 m",
+            "278 mm",
+            "333 mm",
+            "444 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Bu yükseklikleri puntoyla değil, milimetreyle belirleyin. Punto, harflerin çevresindeki görünmez bir kutuyu ölçer ve her font kutusunu başka türlü doldurur: 44 mm’lik bir elif için Arial’de `204 pt` gerekiyor, Noto Kufi Arabic’te yalnızca `164 pt`. İstediğiniz yükseklikte bir dikdörtgen çizin ve kelimeyi büyütün; elif dikdörtgeni doldurunca durun."
+    },
+    {
+      "h": "Altı saniyeye sandığınızdan az kelime sığar"
+    },
+    {
+      "p": "Hız mesafeyi yutar. Hızı 60 km/sa olan bir araba saniyede 16,7 m yol alır; 100 m’den okunabilen bir pano da ancak 6 saniye okunabilir kalır. Tabela Konseyi her kelime için yarım saniye hesaplar, logo için de o kadar; bundan önce, sırf tabelayı fark etmek bir saniyeyi bulabilir. Amerikan billboard şirketi Adams Outdoor [en çok yedi kelime istiyor](https://www.adamsoutdoor.com/services/creative-services/)."
+    },
+    {
+      "p": "Daha azı daha iyidir, çünkü o saniyelerin hepsi sizin değil. [ABD’deki yol güvenliği araştırmaları](https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm), gözün yoldan 2 saniyeden uzun süre ayrılmasını daha yüksek kaza riskiyle ilişkilendiriyor. Kelime başına yarım saniyeden, güvenli bir bakışa dört kelime sığar. Mesajı o bakış için yazın, telefon numarasını web sitenize bırakın."
+    },
+    {
+      "h": "Uzaktan bakılan görsel daha az piksel ister"
+    },
+    {
+      "p": "Görsellerle ilgili soruyu da aynı açı yanıtlar. Göz, 1 yay dakikasından ince ayrıntıyı seçemez; bu, metre başına 0,29 mm demektir. Bu yüzden 3 m’den yaklaşık `29 ppi`, 10 m’den yaklaşık `9 ppi` çözünürlükte pikseller görünmez olur; 100 m’den bakan biri, 29 mm genişliğindeki tek bir pikseli bile fark etmez."
+    },
+    {
+      "p": "Matbaalar daha fazlasını ister, haklıdırlar da. İnsanlar afişin dibine kadar gelir; görselin içindeki küçük yazı bir insan yüzüne göre daha keskin kenar ister; kimin nerede duracağına da kimse karışamaz. [Amerikan açık hava reklamcılığı birliği](https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf) gerçek boyutta billboard için 18–20 ppi, okurun camın yanı başında durduğu otobüs durakları için 80–100 ppi veriyor."
+    },
+    {
+      "h": "Billboardu onda bir ölçekte çizin"
+    },
+    {
+      "p": "Altı metre genişliğindeki bir pano altı metre genişliğinde çizilmez. Britanya’da “48-sheet” denen 6,1 × 3 m’lik pano için [teknik şartname](https://www.bauermediaoutdoor.co.uk/resources/specifications/48-sheet-billboards-specification) onda bir ölçekte bir dosya ister: `609.6 × 304.8 mm`, en az `300 ppi`. Duvarda bu 30 ppi olur; 3 m öteden bakan gözün sınırı da neredeyse tam budur. Geri kalan her şey de küçülür: 333 mm’lik harf 33 mm çizilir, 0,1 mm’lik kılcal çizgi dışarıda 1 mm kalınlığında olur."
+    },
+    {
+      "note": "Ölçeği dosya adına yazın, örneğin `1-10`; bütün metinler de vektörel kalsın. O zaman görselin çözünürlüğü ne olursa olsun harfler keskin çıkar."
+    },
+    {
+      "h": "Bir satır yazdırın ve uzaklaşın"
+    },
+    {
+      "p": "Bir şey sipariş etmeden önce açıyı sınayın. Metninizin bir satırını gerçek yüksekliğinde yazdırın, duvara bantlayın ve okurun duracağı yere kadar geri gidin. Billboard için onda bir ölçek yeter: 10 m’den bakılan 33 mm’lik harf, 100 m’den bakılan 333 mm’lik harfle tıpatıp aynı görünür. Sonra metni bilmeyen birinden yüksek sesle okumasını isteyin."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Tabelada 10 metreden okunacak harf kaç mm olmalı?",
+      "a": "Latin harfli metinde yaklaşık 33 mm, Soranicede 44 mm; büyük harfin ya da elifin boyu ölçülür. Amerikan Tabela Konseyi’nin, dikkat dağıtan şeylerin az olduğu bir yol için verdiği ortalama 28 mm’dir."
+    },
+    {
+      "q": "Billboard görseli kaç ppi olmalı?",
+      "a": "Genellikle gerçek boyutta 18 ila 30 ppi, yani onda bir ölçekli dosyada 180 ila 300 ppi. Baskıyı yapacak şirkete sorun, çünkü bazıları daha fazlasını ister."
+    },
+    {
+      "q": "Bir billboarda kaç kelime sığar?",
+      "a": "Arabayla geçenler için en çok yedi; dördü tek bakışta okunur. Logo da bir kelime sayılır."
+    }
+  ]
+}

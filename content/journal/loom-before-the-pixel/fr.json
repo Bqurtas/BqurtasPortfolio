@@ -1,0 +1,141 @@
+{
+  "title": "Le pixel d’un kilim kurde n’est pas carré",
+  "subtitle": "Pourquoi le dessin d’un kilim monte en escalier, quelle finesse atteint un métier à tisser et comment tracer une icône ou un motif sur votre propre grille.",
+  "short": [
+    "Dans un kilim à fentes, chaque couleur fait demi-tour au bord de sa zone. Un bord vertical laisse une fente, une longue fente affaiblit le tissu : les formes montent par petites marches.",
+    "Le métier à tisser est aussi une grille. Le kilim de Hakkâri, au nom protégé, a environ 40 fils de chaîne et 230 de trame sur 10 cm : une case y est près de six fois plus large que haute.",
+    "Pour une icône ou un motif répétitif : fixez d’abord la grille, tenez-vous-en à deux pentes, soignez le fond autant que la figure, testez en petit et nommez le lieu d’où vient le motif."
+  ],
+  "body": [
+    {
+      "p": "Tenez un kilim fin de Sanandadj (Sinne) à contre-jour : vous y verrez peut-être un treillis de petites ouvertures. C’est ainsi que les marchands du bazar de la ville font valoir la finesse du tissage. Ces ouvertures ne sont pas des accrocs mais des fentes, laissées là où deux plages de couleur font demi-tour le long du même bord vertical. C’est à cause de ce petit vide que les motifs des kilims montent en escalier."
+    },
+    {
+      "h": "Un bord vertical laisse une fente"
+    },
+    {
+      "p": "La chaîne, ce sont les fils solides tendus sur le métier à tisser. La trame, c’est le fil de couleur qui passe tour à tour dessus et dessous, et que la tisserande tasse jusqu’à ce qu’il cache la chaîne. Dans un tissage à fentes, chaque couleur ne travaille que dans sa zone : elle va jusqu’au bord, contourne le dernier fil de chaîne et revient. Si la couleur voisine fait demi-tour au même endroit, rang après rang, rien ne relie les deux, et une fente s’ouvre."
+    },
+    {
+      "fig": "stepped",
+      "caption": "Un losange en escalier sur le métier à tisser, et le même losange dessiné en pixels.",
+      "legend": [
+        "Chaîne",
+        "Trame",
+        "Une courte fente, là où deux couleurs se rencontrent",
+        "Le même losange en pixels"
+      ]
+    },
+    {
+      "p": "Une longue fente est un point faible ; la tisserande décale donc le bord sur le côté avant que l’ouverture ne grandisse. Dans son [étude des tissages plats kurdes](https://udspace.udel.edu/items/99f3db47-d95e-4ad0-bf75-321ab66bc036), Reyhane Mirabootalebi situe la limite à un centimètre environ ; une ligne plus longue doit se construire par petites marches. De là viennent les losanges, les triangles et les bords dentés. On les trouve dans l’ancien Pérou comme en Anatolie, note la tisserande [Marla Mallett](https://web.archive.org/web/20151223045030/http://www.marlamallett.com/techniques.htm), parce que la technique les réclame."
+    },
+    {
+      "h": "La grille est plus fine en hauteur qu’en largeur"
+    },
+    {
+      "p": "Comptez les fils, et un kilim se lit comme un écran. Au registre officiel, la fiche du [kilim de Hakkâri](https://ci.turkpatent.gov.tr/files/legacy/GeographicalSigns/8e84210c-6bca-452c-9cf8-17e8df9da440.pdf) donne de 38 à 42 fils de chaîne et 230 fils de trame sur 10 cm. À Londres, le Victoria and Albert Museum (V&A) a compté les fils de ses propres pièces. Nous avons divisé 100 mm par chacun de ces nombres pour trouver la taille d’une case, large d’un fil de chaîne et haute d’un fil de trame."
+    },
+    {
+      "table": {
+        "head": [
+          "Textile",
+          "Grille sur 10 cm",
+          "Une case",
+          "Largeur sur hauteur"
+        ],
+        "rows": [
+          [
+            "Kilim, Hakkâri",
+            "40 × 230",
+            "2,5 × 0,43 mm",
+            "5,8 pour 1"
+          ],
+          [
+            "Kilim, peut-être de Sanandadj, V&A `321-1896`",
+            "74 × 400",
+            "1,4 × 0,25 mm",
+            "5,4 pour 1"
+          ],
+          [
+            "Kilim, peut-être du Kurdistan, V&A `857-1876`",
+            "110 × 480",
+            "0,9 × 0,21 mm",
+            "4,4 pour 1"
+          ],
+          [
+            "Tapis noué, peut-être du Kurdistan, V&A `390-1880`",
+            "33 × 43 nœuds",
+            "3,0 × 2,3 mm",
+            "1,3 pour 1"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Les cases sont larges et basses, et chaque passage de trame se voit sur un fil de chaîne, puis se cache sous le suivant. Sur la grille de Hakkâri, la ligne continue la plus fine demande donc deux passages, 0,9 mm d’après nos calculs, alors qu’un bord vertical ne peut se décaler que d’un fil de chaîne entier, soit 2,5 mm. Le [kilim le plus fin du tableau](https://collections.vam.ac.uk/item/O138434/carpet-unknown/) serre 120 fils de trame dans un pouce, plus que les [96 pixels par pouce](https://www.w3.org/TR/css-values-3/) qui servent de référence aux pages web. En largeur, il n’a que 28 fils de chaîne au pouce."
+    },
+    {
+      "q": "Un kilim a une résolution, et elle n’est pas la même dans les deux sens."
+    },
+    {
+      "p": "Les kilims de ville les plus connus sortaient des ateliers de Sanandadj, de Bidjar et de Sauj-Bulagh, l’actuelle Mahabad. À Sanandadj, une laine fine et une trame qui s’incurve dessinent feuilles et fleurs, dans ce même tissage à fentes qui donne à Hakkâri ses losanges et ses crochets. Qui dessine une icône fait face au même choix : à `16 px`, accepter la grille ; à `512 px`, tracer la courbe."
+    },
+    {
+      "h": "Le métier à tisser recevait des ordres avant l’ordinateur"
+    },
+    {
+      "p": "Joseph-Marie Jacquard [a breveté son métier à tisser en 1804](https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom) : un trou dans une carte levait un fil de chaîne, l’absence de trou le laissait en bas. Charles Babbage prévoyait lui aussi d’alimenter sa machine analytique en cartes perforées. Le mot pixel, abrégé de l’anglais « picture element », est bien plus jeune. Fred Billingsley, du Jet Propulsion Laboratory, [a été le premier à l’employer dans un texte imprimé, en 1965](https://dicklyon.com/tech/Photography/Pixel-SPIE06-Lyon.pdf)."
+    },
+    {
+      "p": "Aujourd’hui, les nombres sont revenus sur le métier à tisser. En janvier 2019, Reyhane Mirabootalebi a rendu visite à une tisserande de Naysar, aux abords de Sanandadj, qui nouait une image en soie d’après des feuilles de chiffres imprimés. Chaque nombre désignait une couleur et une place : 585 rangs de 800 nœuds, en 57 couleurs. Cela fait, d’après nos calculs, 468 000 nœuds, moins d’un demi-mégapixel, pour un travail qui peut prendre jusqu’à cinq mois. Les tisserandes appellent cela un « tapis d’ordinateur »."
+    },
+    {
+      "h": "Les noms sont plus sûrs que les significations"
+    },
+    {
+      "p": "En 1989, un livre dirigé par l’archéologue James Mellaart a fait remonter les motifs des kilims d’Anatolie à 8 000 ans, jusqu’à des peintures murales dont beaucoup ne sont connues que par ses propres dessins. Marla Mallett [a confronté ces dessins au métier à tisser](https://web.archive.org/web/20160304031622/http://www.marlamallett.com/ch.htm) : dans bon nombre d’entre eux, les lignes verticales étaient trop longues pour un tissage à fentes."
+    },
+    {
+      "p": "La fiche de Hakkâri donne aussi des significations, le mariage pour l’étoile à six branches par exemple, mais sans indiquer de source. Les noms sont mieux documentés. Un kilim [porte le nom](https://dergipark.org.tr/tr/download/article-file/1145546) de son motif, d’une fleur de la région ou de la tribu qui le tisse. Deux noms disent la peine que coûte l’ouvrage : Canbezar, celui qui use l’âme, et Kesneker, celui que personne ne sait faire. Notez donc le nom et le lieu. À côté d’une signification, dites qui la donne ou, à défaut, que vous l’ignorez."
+    },
+    {
+      "h": "D’abord la grille, ensuite le dessin"
+    },
+    {
+      "ol": [
+        "Prenez `24 × 24` carrés pour une icône et, pour un motif répétitif, un nombre entier de carrés. Une marche vaut un carré ou plus, jamais un demi. Ces dimensions sont notre repère.",
+        "Tenez-vous-en à deux pentes : un carré en largeur pour un en hauteur donne 45°, deux en largeur pour un en hauteur, environ 27°. Écartez tout autre angle.",
+        "Limitez les couleurs. La fiche de Hakkâri en nomme six courantes (rouge, bordeaux, bleu marine, brun, noir et blanc) et trois secondaires. Deux couleurs voisines doivent différer [par leur clarté](/blog/contrast-is-a-number), pas seulement par leur teinte.",
+        "Dessinez aussi le fond. Dans un kilim, il n’est jamais vide : il est tissé avec les mêmes passages de trame que le motif. Regardez la forme qui reste entre deux losanges et corrigez-la jusqu’à ce qu’elle puisse, elle aussi, servir de motif.",
+        "Répétez le motif en le décalant et en le mettant en miroir. Dans le [`322-1896`](https://collections.vam.ac.uk/item/O115769/carpet-unknown/) du V&A, des bandes de trois rameaux alternent avec des bandes de deux rameaux et deux moitiés. Dans le `321-1896`, les motifs changent de sens d’une rangée à l’autre.",
+        "Regardez l’icône à `16 px` et le motif imprimé sur 2 cm. Si un losange devient une tache, retirez une marche et gardez la pente."
+      ]
+    },
+    {
+      "note": "Si vous convertissez un vrai kilim en pixels, ne comptez pas un carré par case : sur la grille de Hakkâri, un losange sortirait presque six fois trop haut. Un carré vaut un fil de chaîne et environ six fils de trame."
+    },
+    {
+      "h": "Avant d’emprunter un motif, écrivez son cartel"
+    },
+    {
+      "p": "Au musée du Textile kurde, fondé en 2004 par Lolan Sipan dans la citadelle d’Erbil (Hewlêr), le cartel de chaque pièce indique le type, la tribu et la date, en kurde, en arabe et en anglais : un bon modèle pour qui emprunte un motif. Soyez aussi honnête que le V&A, dont la notice du [`321-1896`](https://collections.vam.ac.uk/item/O67201/carpet-unknown/) dit « peut-être du Kurdistan ». Et un nom peut être protégé : depuis 2023, le kilim de Hakkâri est une indication géographique enregistrée en Turquie."
+    },
+    {
+      "p": "Commencez chez vous : posez une règle en travers d’un kilim et comptez les côtes sur un centimètre. Chaque côte est un fil de chaîne, et leur nombre donne la résolution dans laquelle le motif a été dessiné. Cherchez le bord vertical le plus long et mesurez-le. Puis tenez le kilim à contre-jour."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Pourquoi les motifs des kilims sont-ils géométriques ?",
+      "a": "La plupart des kilims sont tissés à fentes : chaque couleur fait demi-tour au bord de sa zone, et un bord vertical laisse une fente. Losanges, triangles et marches gardent les fentes courtes et le tissu solide. Avec un fil fin et une trame qui s’incurve, les tisserandes font aussi des feuilles et des fleurs tout en courbes."
+    },
+    {
+      "q": "Quelle est la différence entre un kilim et un tapis ?",
+      "a": "Dans un kilim, c’est la trame elle-même qui forme l’image, et le tissu est plat. Un tapis noué a du velours : de courts brins de fil sont noués autour des fils de chaîne, rang après rang."
+    },
+    {
+      "q": "Que signifient les symboles des tapis et des kilims kurdes ?",
+      "a": "Le sens des motifs kurdes est moins bien documenté que leur nom. Au registre officiel turc, la fiche du kilim de Hakkâri indique que l’étoile à six branches symbolise le mariage, mais ne cite aucune source. Le losange en escalier n’est pas kurde en soi : le tissage à fentes le favorise dans bien des régions du monde."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Kürtçe renk adları: kına rengi dediniz, hangisi?",
+  "subtitle": "On altı Soranice renk adı, her biri için bir başlangıç HEX kodu, sözlüklerin birbirini tutmadığı yerler ve tek bir kodda anlaşmak için beş adım.",
+  "short": [
+    "خەنەیی kına rengi demektir; kınanın rengi ise kızıla çalan turuncudan koyu kızıl kahverengiye kadar gider. Biz başlangıç olarak `#A0452E` kodunu alıyoruz: koyulaşıp rengi oturmuş bir kına.",
+    "Kürtçe renk adlarının çoğu aslında bir nesnenin adıdır. Hangi nesnenin hangi hâli olduğunu sorun: yeşil zeytin mi, siyah zeytin mi; çiğ kahve mi, kavrulmuş kahve mi?",
+    "Nesneye gün ışığında müşteriyle birlikte bakın, basılı bir renk örneği seçin, numarasını briefe yazın, örneği de saklayın."
+  ],
+  "body": [
+    {"p": "Müşteri yeni logoyu خەنەیی istiyor, yani kına renginde. Kına, ele [yeşile çalan gri bir hamur](https://www.webmd.com/skin-problems-and-treatments/what-is-henna) olarak yakılır. Altında bıraktığı iz önce turuncudur, sonra iki ila dört gün boyunca koyulaşır; ABD Gıda ve İlaç Dairesi (FDA) sonucu anlatmak için üç ada birden başvurur: kahverengi, turuncuya çalan kahverengi ya da kızıl kahverengi. Briefte ise hepsinin yerine tek bir kelime yazıyor."},
+    {"h": "Soranicede tek kelime, İngilizcede altı renk"},
+    {"p": "VejinLex, on dokuz Kürtçe sözlüğü aynı anda tarar. خەنەیی kelimesini tanımların içinde arayın, altı İngilizce renk adının karşılığı olarak çıkar: “henna” (kına), “russet” (kızıl kahverengi), “ginger” (havuç kızılı), “sandy” (kum rengi), “fawn” (açık kahverengi) ve “strawberry blonde” (kızıla çalan sarı). Altısını yan yana koyduğunuzda koyu kahverengiden soluk kum rengine uzanan bir sıra çıkar. Hiçbiri yanlış değil. Kelime, birçok Kürtçe renk adının yaptığını yapıyor: herkesin bildiği bir nesneyi gösterip gerisini size bırakıyor."},
+    {"h": "Maviden sonra renklerin adı nesnelerden gelir"},
+    {"p": "Brent Berlin ile Paul Kay, renk adlarını konu alan 1969 tarihli kitaplarında, dillerin bu adları aşağı yukarı belli bir sırayla edindiğini savundu: beyaz ile siyah, kırmızı, yeşil ile sarı, mavi, kahverengi, en son da mor, pembe, turuncu ve gri."},
+    {"p": "Soraniceyi bu listeyle karşılaştıralım; karşılaştırma onların değil, bizim. سپی (beyaz), ڕەش (siyah), سوور (kırmızı), سەوز (yeşil), زەرد (sarı) ve شین (mavi) hiçbir nesnenin adı değil. Kahverengiden itibaren kelimeler mutfaktan, ocaktan ve bahçeden çıkıyor: قاوەیی kahveden, خۆڵەمێشی külden, نارنجی turunçtan, ئەرخەوانی erguvandan geliyor. Osmanlı Türkçesinden alınma مۆر (mor) bile [belki bir zamanlar dut ya da böğürtlen gibi bir meyvenin adıydı](https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B1#Ottoman_Turkish)."},
+    {"p": "İki yazar böyle kelimelere güvenmiyordu. Kitaptan önce yazdıkları çalışma metninde, aynı zamanda bir nesnenin adı olan renk terimi şüpheli sayılır; verdikleri örnekler altın, gümüş ve küldür. Bu ölçüye göre, okuduğunuz yazıdaki kelimelerin çoğu şüpheli, خۆڵەمێشی de başı çekiyor. Tasarımcı ise buna sevinebilir. Kimse masaya bir kelime koyamaz, ama herkes bir avuç kül getirebilir."},
+    {"h": "Sözlük bu tartışmayı bitirmez"},
+    {"table": {
+      "head": ["Kelime", "İki sözlük diyor ki", "Siz şunu sorun"],
+      "rows": [
+        ["زەیتوونی", "sarımsı yeşil / koyu siyah", "Yeşil zeytin mi, siyah mı?"],
+        ["بۆر", "kül grisi / kahverengi", "Kül mü, toprak mı?"],
+        ["ئاڵ", "açık kırmızı / parlak kırmızı", "Gelincik mi, nar mı?"],
+        ["نارنجی", "turuncu / koyu sarı", "Kabuğu mu, suyu mu?"],
+        ["مۆر", "menekşe / koyu mavi", "Kırmızıya mı yakın, maviye mi?"],
+        ["شین", "gök mavisi / çimen yeşili", "Gökyüzü mü, tarla mı?"]
+      ]
+    }},
+    {"p": "Zeytinin iki karşılığı Kurdistanica’dan ve Kurmanci sözlük Ferhenga Destî’den, ötekiler Xaḷ, Hejar, Merdox, Şêxanî ile Wahby ve Edmonds sözlüklerinden; hepsi VejinLex’te var. Maddelerden biri çıkış yolunu da gösteriyor. Xaḷ, قاوەیی için “kahvenin rengi” deyip geçmiyor, “**kavrulmuş** kahvenin rengi” diyor. Çiğ çekirdek yeşil olduğu için Xaḷ nesneyi söylemekle yetinmemiş, hâlini de yazmış. Örneğimizdeki briefte eksik olan da işte bu ikinci yarı."},
+    {"h": "Filizlenen mavi"},
+    {"p": "شین mavidir. Ama Wahby ile Edmonds onu hem “mavi” hem de “doğanın yeşili” diye çevirir. Onların sözlüğünde شین بوونەوە mavileşmek, morarmak ve filizlenmeye başlamak demektir; شینایی ise yeşillik bir yerdir. Dilbilimciler tam da bu iki rengi birden anlatan kelimeye, İngilizce green ile blue’yu birleştirerek “grue” der; Dünya Dil Yapıları Atlası (WALS) böyle bir kelimeye 120 dilin 68’inde rastlamış. Soranicede yeşil için سەوز bulunduğundan bu dil onlardan biri değil; ama eski anlam, bir şeylerin yeşerdiği her yerde tutunmuş."},
+    {"p": "Bu çifte anlam kelimeye miras kalmış. Ana İrancada varsayılan atası “yeşil ya da mavi” demektir; [Darius’un Susa yazıtında](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/) da aynı kelimenin bir biçimi turkuaz taşının adıdır. Müşteriniz bir bankaysa شین gökyüzü demektir. Tohum satıyorsa hangisini istediğini sorun."},
+    {"h": "On altı renk adı ve ilk HEX kodları"},
+    {"p": "Bu değerler standart değil, bizim önerdiğimiz başlangıç noktaları. Baskıda bozulmayan renkler seçtik: hesabımıza göre, `Coated FOGRA39` profiliyle dönüştürüldüklerinde on altısının hiçbiri `ΔE 3` değerinden fazla kaymıyor. ΔE iki renk arasındaki mesafedir, bu da kısa bir mesafe. Ekranın en parlak renkleri o kadar şanslı değil; nedenini [neon yeşilini anlatan yazımızda](/blog/neon-green-on-paper) bulabilirsiniz."},
+    {"chips": [
+      {"w": "خەنەیی", "t": "kına rengi", "hex": "#A0452E"},
+      {"w": "نارنجی", "t": "turunç: turuncu", "hex": "#EA6A16"},
+      {"w": "پرتەقاڵی", "t": "portakal: turuncu", "hex": "#F7931E"},
+      {"w": "لیمۆیی", "t": "limon sarısı", "hex": "#F5E14B"},
+      {"w": "گەنمی", "t": "buğday rengi", "hex": "#D8B167"},
+      {"w": "شیری", "t": "süt beyazı", "hex": "#F8F3E6"},
+      {"w": "قاوەیی", "t": "kahve: kahverengi", "hex": "#6B4226"},
+      {"w": "خۆڵەمێشی", "t": "kül: gri", "hex": "#8F8C87"},
+      {"w": "زەیتوونی", "t": "zeytin yeşili", "hex": "#6F7030"},
+      {"w": "پیرۆزەیی", "t": "turkuaz", "hex": "#2BA8A2"},
+      {"w": "ئاسمانی", "t": "gök: açık mavi", "hex": "#74B3E3"},
+      {"w": "شین", "t": "mavi", "hex": "#1E5AA8"},
+      {"w": "مۆر", "t": "mor", "hex": "#6B3F8E"},
+      {"w": "ئەرخەوانی", "t": "erguvan: kızıla çalan mor", "hex": "#A83C86"},
+      {"w": "پەمەیی", "t": "pamuk: pembe", "hex": "#F3A6B8"},
+      {"w": "ئاڵ", "t": "parlak kırmızı", "hex": "#E2323A"}
+    ]},
+    {"note": "Asıl tuzak pamukta. پەمەیی, “pamuk” anlamına gelen kelimeden türemiştir ama pembe demektir. [Pamuk çiçekleri](https://labs.plb.ucdavis.edu/rost/cotton/Reproduction/fanat.html) gerçekten de krem beyazı açar ve ilk günün sonunda koyu pembe olur; yine de adın oradan geldiğine dair bir kanıt bulamadık. Bu renk için masaya bir parça pamuk getirirseniz beyaz basarsınız."},
+    {"h": "Beş adımda kelimeden renk koduna"},
+    {"ol": [
+      "Nesneyi ve hâlini sorun. Hamuru yeni sıyrılmış kına mı, üçüncü günündeki kına mı?",
+      "Nesnenin kendisini ya da iyi bir fotoğrafını gün ışığı alan bir masaya koyun: pencereye yakın, doğrudan güneşten uzak. Sıcak ışıklı ampul her rengi sarıya çeker.",
+      "Yanına basılı bir renk kartelası açın, müşteri parmağını tek bir örneğin üstüne koysun.",
+      "Numarayı, geçerli olduğu yerle birlikte yazın: ekran için HEX; baskı için, denendiği kâğıdı da belirterek CMYK ya da sonundaki harfi atlamadan Pantone numarası (C kuşe, U kaplamasız kâğıt demektir).",
+      "Renk örneğini ya da deneme baskısını ikiye kesin, iki yarıya da tarih atın; biri sizde kalsın, biri müşteride."
+    ]},
+    {"p": "Başkaları uzun zamandır böyle çalışıyor. Botanikçiler “Bodnant” adlı erguvanın çiçeklerine kızıla çalan mor der, bu yetmediği için bir de [Kraliyet Bahçecilik Derneği’nin (RHS) renk kartelasındaki `74B`](https://www.treesandshrubsonline.org/articles/cercis/cercis-siliquastrum/) numarasını verir. Paris Kürt Enstitüsü de Kürdistan bayrağının kırmızısını `Pantone 032`, yeşilini `354`, sarısını `116` olarak veriyor."},
+    {"h": "Bugün tek bir soru gönderin"},
+    {"p": "Rengi yalnızca bir kelimeyle anlatan son briefi açın. Kelimenin arkasındaki nesneyi bulun, müşteriye o nesnenin iki ayrı hâlini gösteren iki fotoğraf gönderin ve birini seçmesini isteyin. Sonra kelimenin yanına tek bir kod yazın, işi o kodla sürdürün. Bu rengin üstüne metin gelecekse bakılacak bir sonraki sayı [kontrast oranıdır](/blog/contrast-is-a-number)."}
+  ],
+  "faq": [
+    {"q": "Kına renginin HEX kodu nedir?", "a": "Resmî bir kodu yok. Biz başlangıç olarak kızıl bir kahverengiyi, `#A0452E` kodunu alıyoruz. Yeni yakılmış, turuncu kına için `#C8641E`, çok koyusu için `#6E2C1E` kodunu deneyin. Üçü de kendi önerimiz; gerçeğiyle karşılaştırmadan kullanmayın."},
+    {"q": "Kürtçede شین mavi mi, yeşil mi?", "a": "Bugünkü Soranicede mavidir. Eski anlamı, yani bitkilerin yeşili, شینایی (yeşillik) kelimesinde ve filizlenmek anlamındaki fiilde yaşıyor; konu toprak, tarım ya da bahçeyse müşteriye sorun."},
+    {"q": "Kürtçe (Soranice) renk adları nelerdir?", "a": "Soranicede beyaza سپی, siyaha ڕەش, kırmızıya سوور, yeşile سەوز, sarıya زەرد, maviye شین, kahverengiye قاوەیی, griye خۆڵەمێشی, mora مۆر, pembeye پەمەیی, turuncuya ise نارنجی ya da پرتەقاڵی denir. Kahverengiden itibaren adların çoğu bir nesneden gelir: kahve, kül, pamuk, turunç."}
+  ]
+}

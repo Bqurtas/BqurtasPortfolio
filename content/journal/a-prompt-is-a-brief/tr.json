@@ -1,0 +1,164 @@
+{
+  "title": "Prompt yazmak brief yazmaktır: yedi bölüm, bir nar",
+  "subtitle": "Görsel modeline, sanat yönetmeninin fotoğrafçıya yazdığı gibi yazın: yedi satırlık tam bir örnek, atılacak kelimeler, ışık ve objektif tablosu.",
+  "short": [
+    "Yedi soruyu cevaplayın: konu, yer, ışık, fotoğraf makinesi, malzeme, boş alanıyla birlikte kompozisyon ve görselde bulunmaması gerekenler.",
+    "Kimsenin fotoğrafını çekemeyeceği kelimeleri atın: güzel, `8k`, şaheser. Nesnelerin adını, yönleri, uzaklıkları ve sayıları yazın.",
+    "Her seferinde tek bir bölümü değiştirin, her sürümden birkaç görsel üretin, kayıt tutun. Sonucu kullanmadan önce ellere, gölgelere ve yazılara bakın."
+  ],
+  "body": [
+    {
+      "p": "Bir fotoğrafçıya “güzel nar, `8k`, şaheser” yazıp gönderin, telefonunuz çalar. Hangi masada, günün hangi saatinde, başlığa ne kadar yer kalacak? Brief, bu soruları iş başlamadan cevaplamak için vardır. Görsel modeli telefon açıp sormaz. Açık bıraktığınız her şeye tek başına karar verir ve öğrendiği görsellerde en sık gördüğünü seçer."
+    },
+    {
+      "h": "Siz susarsanız makine karar verir"
+    },
+    {
+      "p": "O kısa promptta (istem), meyvenin kendisi dışında, bir görselin üstünde parmakla gösterebileceğiniz hiçbir şey yok. Meyve bütün mü kesilmiş mi, neyin üstünde duruyor, ışık nereden geliyor, bilmiyoruz. `8k` bir görsel boyutudur, boyut da ayarlardan seçilir. Karşınıza ortalama bir nar çıkar, çünkü daha kesin bir şey ısmarlanmamıştır."
+    },
+    {
+      "p": "`masterpiece` (şaheser) kelimesinin gerçek bir geçmişi var. Animagine XL gibi, anime görseli üreten bazı modellerde en yüksek puanı alan yüzde beşin etiketiydi. Başka yerde içi boş bir kelimedir; FLUX modellerini yapan Black Forest Labs da onu atmanızı öneriyor. Önerdikleri ölçüt iyi: gözle görülen bir şeyi anlatmayan her cümlenin üstünü çizin."
+    },
+    {
+      "h": "Bir meyve için yedi satır"
+    },
+    {
+      "p": "İşte aynı istek, bu kez brief olarak yazılmış hâliyle. Her satır bir soruyu cevaplıyor. Örnek bizim; İngilizce yazdık, çünkü bu modeller İngilizceyi bütün öbür dillerden daha çok görmüştür. Kopyalayın, sonra bölümleri birer birer değiştirin."
+    },
+    {
+      "prompt": [
+        "A ripe pomegranate cut in half: one half open to the camera, the other resting on its cut side, six loose seeds in front.",
+        "An old grey limestone table on an open terrace, nothing behind it but clear evening sky.",
+        "Late sun from the left and a little behind the fruit, twenty minutes before sunset: low, hard and warm, the only light, with long shadows to the right.",
+        "A photograph with an 85 mm lens, the camera just above table height, sharp on the front row of seeds, the background soft.",
+        "Seeds like wet glass with the sun glowing through them, dry leathery rind with brown scars, rough stone, one dark drop of juice.",
+        "Upright format 4:5. The fruit low in the left third; the whole upper half is sky in one even, pale gold tone.",
+        "The table is bare except for the fruit. No text, no logo, no watermark, no hands."
+      ]
+    },
+    {
+      "ol": [
+        "**Konu:** ne olduğu, durumu ve sayısı.",
+        "**Yer:** altında ve arkasında ne olduğu.",
+        "**Işık:** tek bir kaynak; yönü, yüksekliği, sertliği ve rengiyle.",
+        "**Fotoğraf makinesi:** objektif, makinenin yüksekliği, netlenen nokta.",
+        "**Malzeme:** parmaklarınızın hissedeceği şey; ıslak, kuru ya da pürüzlü.",
+        "**Kompozisyon:** kadrajın biçimi, konunun yeri, boş bölümü neyin doldurduğu.",
+        "**Dışarıda kalanlar:** en sonda tek bir kısa satır."
+      ]
+    },
+    {
+      "p": "İşi sayılar görür. Altı nar tanesi sayılabilir, gün batımına yirmi dakika kalması da güneşin yüksekliğini belirler. Işık biraz arkadan gelir, çünkü taneler ancak güneş içlerinden geçtiğinde parlar. Meyve solda durur, çünkü Kürtçe başlık sağdan başlar. Üst yarı gökyüzüdür, çünkü gökyüzü yazı taşıyabilir; o yazıyı da [gerçek bir fontla kendiniz dizersiniz](/blog/ask-ai-for-the-picture)."
+    },
+    {
+      "h": "“Olmasın” zayıf bir kelimedir"
+    },
+    {
+      "p": "“Gözlüksüz bir insan” yazın, karşınıza pekâlâ gözlüklü biri çıkabilir. Black Forest Labs [tam da bu konuda uyarıyor](https://docs.bfl.ai/guides/prompting_guide_t2i_negative): FLUX modelleri olumsuz komut almaz, görsel modelleri de genelde böyle komutları iyi anlamaz. Aralık 2026’da Google ile OpenAI yazı, logo ve filigran gibi istenmeyenlerin kısa bir listesini kabul ediyor. Siz bunun yerine ne görmek istediğinizi anlatın. “Masa boş” demek “dağınıklık olmasın” demekten, “kuru asfalt” demek “su birikintisi olmasın” demekten daha güvenlidir. “Olmasın” kelimesini (İngilizce promptta “no”) son satıra saklayın; FLUX kullanıyorsanız oradan da silin."
+    },
+    {
+      "h": "Sert ışık, parlak ışık demek değildir"
+    },
+    {
+      "table": {
+        "head": [
+          "Promptta",
+          "Ne görürsünüz",
+          "Neye uygun"
+        ],
+        "rows": [
+          [
+            "`hard light` (sert ışık)",
+            "keskin gölge kenarları, güçlü kontrast",
+            "grafik biçimler, metal"
+          ],
+          [
+            "`soft light` (yumuşak ışık)",
+            "kenarı belirsiz gölgeler",
+            "yüz, kumaş"
+          ],
+          [
+            "`side light` (yan ışık)",
+            "her çıkıntının kendi gölgesi",
+            "taş, ekmek, dokuma"
+          ],
+          [
+            "`backlight` (ters ışık)",
+            "parlak bir kenar; ince şeyler ışıldar",
+            "yaprak, cam, nar tanesi"
+          ],
+          [
+            "`golden hour` (altın saat)",
+            "alçak, sıcak güneş ve uzun gölgeler",
+            "manzara, açık havada insan"
+          ],
+          [
+            "`35 mm lens` (35 mm objektif)",
+            "konu ve çevresindeki mekân",
+            "atölye, sokak"
+          ],
+          [
+            "`85 mm lens` (85 mm objektif)",
+            "tek konu; arka plan yumuşak ve yakın",
+            "portre, tek nesne"
+          ],
+          [
+            "`macro lens` (makro objektif)",
+            "gerçek boyutunda ayrıntı, ince bir netlik alanı",
+            "nar tanesi, kâğıt, iplik"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Işığı sert ya da yumuşak yapan, konunun durduğu yerden bakınca kaynağın ne kadar büyük göründüğüdür. Güneş küçük bir disktir ve keskin kenar çizer; bulutla kaplı gökyüzü her yandan aydınlatır, neredeyse hiç kenar çizmez. Güneşin alçakta olduğu saatler yıl boyunca değişir, [Erbil için bu saatleri hesapladık](/blog/golden-hour-in-erbil). Objektif değeri ise yalnızca bir ipucudur: OpenAI’ın kendi kılavuzu da fotoğraf makinesi verilerini, arkasında kesin bir optik hesap bulunmayan görünüm ipuçları sayıyor."
+    },
+    {
+      "p": "Kelimelerin yetmediği yerde gösterin. Bir fotoğraf ekleyin ve ne işe yarayacağını söyleyin: “ışığı birinci fotoğraftan, taşı ikincisinden al, başka hiçbir şey alma”. Kendi fotoğraflarınızı kullanın. İnternette bulduğunuz fotoğrafın bir sahibi vardır, üstelik makine ondan ışıktan fazlasını da alabilir."
+    },
+    {
+      "h": "Tek bir bölümü değiştirin, kaydını tutun"
+    },
+    {
+      "p": "Tek bir görsel, prompt hakkında az şey söyler. Vivian Liu ile Lydia Chilton, 5.493 yapay zekâ görselini inceledikleri 2022 tarihli araştırmalarında, karar vermeden önce üç ila dokuz görsel üretmeyi öneriyor. Sonra yalnızca bir bölümü, örneğin ışığı değiştirin, öbür altısına dokunmayın. Sıra numarasını, yaptığınız değişikliği ve dosyanın adını not edin. Google bir uyarı ekliyor: üst üste düzenlenen görsel netliğini yitirir; zinciri uzatmak yerine net olan eski bir sürüme dönün."
+    },
+    {
+      "h": "Hataların saklandığı beş yer"
+    },
+    {
+      "ul": [
+        "**Eller.** Parmakları sayın, bir şeye dokundukları noktaya bakın.",
+        "**Gölgeler.** Tek güneş, tek yön demektir. İki yön, iki güneş demektir.",
+        "**Yansımalar.** Cam, su ve gözler, karşılarında ne varsa onu göstermelidir.",
+        "**Yazılar.** Her etiketi, her tuşu, her dükkân tabelasını büyütün.",
+        "**Desenler.** Bir sıra fayansı ya da bir kilimin bordürünü baştan sona izleyin. Tekrar aralığı değişmemelidir."
+      ]
+    },
+    {
+      "h": "Promptta yeri olmayan adlar"
+    },
+    {
+      "p": "Yaşayan bir sanatçının adını prompta yazmayın; bu, birinin tarzını ona sormadan istemek olur. Bunun yerine beğendiğiniz şeyin adını söyleyin: düz renk, ince çizgi, derin gölge. Ünlü olsun olmasın, gerçek bir kişiyi konu olarak da yazmayın. Müşteri de görselin yapay zekâyla üretildiğini ilk taslaktan önce sizden duysun."
+    },
+    {
+      "h": "Bir sonrakini önce kâğıda yazın"
+    },
+    {
+      "p": "Size gereken bir sonraki görseli düşünün ve yedi satırını, programı açmadan önce elle yazın. Satırlardan biri boş kalıyorsa, fotoğrafçının telefonda soracağı soruyu bulmuşsunuz demektir. Onu şimdi cevaplayın. Başka soran olmayacak."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Promptu Kürtçe yazabilir miyim?",
+      "a": "Yazabilirsiniz, ama sonuçtan o kadar emin olamazsınız. Aralık 2026’da Kürtçe, Google’ın görsel modelleri için [önerdiği diller listesinde](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/gemini-image-generation-limitations) yok. Briefi kendiniz ve müşteri için Soranice yazın, sonra yedi satırı İngilizceye çevirin."
+    },
+    {
+      "q": "Prompt ne kadar uzun olmalı?",
+      "a": "Görülecek her şeyin adını söyleyecek kadar uzun, daha fazlası değil. Black Forest Labs tek cümleyle başlamayı, sonuca baktıktan sonra ayrıntı eklemeyi öneriyor. Yedi dolu satır, başlığı, boyutu ve kullanılacağı yer önceden belli olan bir görsel içindir."
+    },
+    {
+      "q": "Aynı prompt neden her seferinde farklı görsel veriyor?",
+      "a": "Çünkü her üretim yeni rastgele sayılardan başlar. Bazı programlar seed denen başlangıç sayısını korumanıza izin verir, bazıları vermez. Bir görseli beğendiğinizde dosyayı hemen kaydedin ve oradan devam edin."
+    }
+  ]
+}

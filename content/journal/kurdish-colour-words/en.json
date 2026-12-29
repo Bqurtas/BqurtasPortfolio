@@ -1,0 +1,80 @@
+{
+  "title": "Kurdish colour words: which henna do you mean?",
+  "subtitle": "Sixteen Sorani colour words with a first HEX value for each, the places where dictionaries disagree, and five steps to one agreed number.",
+  "short": [
+    "خەنەیی means henna-coloured, and henna runs from ginger orange to dark reddish brown. We start from `#A0452E`, a stain that has had time to darken.",
+    "Most Kurdish colour words are the names of things. Ask which thing, and in which state: green olive or black olive, raw coffee or roasted.",
+    "Look at the thing together in daylight, choose a printed swatch, write its number into the brief, and keep the swatch."
+  ],
+  "body": [
+    {"p": "A client wants the new logo in خەنەیی, henna-coloured. Henna goes onto the hand as a [greenish-grey paste](https://www.webmd.com/skin-problems-and-treatments/what-is-henna). The stain under it starts out orange and keeps darkening for two to four days, and when the US Food and Drug Administration describes the result it needs three names: brown, orange-brown or reddish-brown. The brief has one word for all of them."},
+    {"h": "One Sorani word, six English colours"},
+    {"p": "VejinLex searches nineteen Kurdish dictionaries at once. Look for خەنەیی inside the definitions and it comes back as the translation of henna, russet, ginger, sandy, fawn and strawberry blonde. Side by side, those six run from dark brown to pale sand. None of them is wrong. The word does what many Kurdish colour words do: it points at a thing everybody knows and leaves the rest to you."},
+    {"h": "After blue, the colours are things"},
+    {"p": "In their 1969 book on colour terms, Brent Berlin and Paul Kay argued that languages gain them in a rough order: white and black, red, green and yellow, blue, brown, and last purple, pink, orange and grey."},
+    {"p": "Lay Sorani over that list; the comparison is ours, not theirs. سپی white, ڕەش black, سوور red, سەوز green, زەرد yellow and شین blue name no object. From brown on, the words come out of the kitchen, the hearth and the garden: قاوەیی is coffee, خۆڵەمێشی ash, نارنجی bitter orange, ئەرخەوانی the Judas tree. Even مۆر, purple, a loan from Ottoman Turkish, [may once have been a berry](https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B1#Ottoman_Turkish)."},
+    {"p": "The two authors distrusted such words. In the working paper that came before the book, a colour term that is also the name of an object is called suspect, and their examples are gold, silver and ash. By that rule most of the words in this article are under suspicion, with خۆڵەمێشی at the front. A designer can be glad of it. Nobody can lay a word on the table, but anybody can bring a handful of ash."},
+    {"h": "The dictionary will not settle it"},
+    {"table": {
+      "head": ["Word", "Two dictionaries say", "So ask"],
+      "rows": [
+        ["زەیتوونی", "yellowish green / dark black", "Green olive or black?"],
+        ["بۆر", "ash grey / brown", "Ash or soil?"],
+        ["ئاڵ", "light red / scarlet", "Poppy or pomegranate?"],
+        ["نارنجی", "orange / deep yellow", "The peel or the juice?"],
+        ["مۆر", "violet / deep blue", "More red or more blue?"],
+        ["شین", "sky blue / grass green", "Sky or field?"]
+      ]
+    }},
+    {"p": "The two olives come from Kurdistanica and from the Kurmanji Ferhenga Destî, the rest from Xaḷ, Hejar, Merdox, Şêxanî, and Wahby and Edmonds, all of them on VejinLex. One entry also shows the way out. Xaḷ does not define قاوەیی as the colour of coffee. He writes: the colour of **roasted** coffee. Raw beans are green, so he named the thing and then its state. The second half is what the brief in our example left out."},
+    {"h": "The blue that sprouts"},
+    {"p": "شین is blue. Yet Wahby and Edmonds translate it as blue and also as the green of nature. Their شین بوونەوە means to turn blue, to bruise and to begin to sprout, and شینایی is a patch of green. Linguists call one word for exactly these two colours “grue”, and the World Atlas of Language Structures finds it in 68 of 120 languages. Sorani has سەوز for green, so it is not one of them, but the older meaning held on wherever something grows."},
+    {"p": "The double meaning is inherited. The word’s Iranian ancestor is reconstructed as green or blue, and in [the inscription of Darius at Susa](https://www.livius.org/sources/content/achaemenid-royal-inscriptions/dsf/) a form of the same word names the stone turquoise. If your client is a bank, شین means the sky. If the client sells seed, ask."},
+    {"h": "Sixteen words and a first number"},
+    {"p": "These values are our own starting points, not a standard. We chose colours that survive printing: converted with the `Coated FOGRA39` profile, none of the sixteen moves by more than `ΔE 3` in our calculation. ΔE is the distance between two colours, and that is a short one. The brightest screen colours have no such luck; [neon green on paper](/blog/neon-green-on-paper) explains why."},
+    {"chips": [
+      {"w": "خەنەیی", "t": "henna", "hex": "#A0452E"},
+      {"w": "نارنجی", "t": "bitter orange", "hex": "#EA6A16"},
+      {"w": "پرتەقاڵی", "t": "orange", "hex": "#F7931E"},
+      {"w": "لیمۆیی", "t": "lemon", "hex": "#F5E14B"},
+      {"w": "گەنمی", "t": "wheat", "hex": "#D8B167"},
+      {"w": "شیری", "t": "milk", "hex": "#F8F3E6"},
+      {"w": "قاوەیی", "t": "coffee: brown", "hex": "#6B4226"},
+      {"w": "خۆڵەمێشی", "t": "ash: grey", "hex": "#8F8C87"},
+      {"w": "زەیتوونی", "t": "green olive", "hex": "#6F7030"},
+      {"w": "پیرۆزەیی", "t": "turquoise", "hex": "#2BA8A2"},
+      {"w": "ئاسمانی", "t": "sky: light blue", "hex": "#74B3E3"},
+      {"w": "شین", "t": "blue", "hex": "#1E5AA8"},
+      {"w": "مۆر", "t": "purple", "hex": "#6B3F8E"},
+      {"w": "ئەرخەوانی", "t": "Judas tree: reddish purple", "hex": "#A83C86"},
+      {"w": "پەمەیی", "t": "cotton: pink", "hex": "#F3A6B8"},
+      {"w": "ئاڵ", "t": "bright red", "hex": "#E2323A"}
+    ]},
+    {"note": "Cotton is the trap. پەمەیی comes from the word for cotton and means pink. [Cotton flowers](https://labs.plb.ucdavis.edu/rost/cotton/Reproduction/fanat.html) do open creamy white and turn dark pink by the end of the first day, but we found no proof that the name comes from there. Fetch a cotton ball for this one and you will print white."},
+    {"h": "From the word to the number in five steps"},
+    {"ol": [
+      "Ask for the thing and its state. Henna when the paste has just come off, or henna on the third day?",
+      "Put the thing itself, or a good photograph of it, on a table in daylight, near a window and out of direct sun. A warm bulb pulls every colour towards yellow.",
+      "Open a printed swatch book beside it and let the client put a finger on one swatch.",
+      "Write the number together with the world it belongs to: HEX for the screen, CMYK with the paper it was tested on, or a Pantone number with its letter, C for coated paper and U for uncoated.",
+      "Cut the swatch or the test print in two, write the date on both halves, and keep one each."
+    ]},
+    {"p": "Others have worked this way for a long time. Botanists describe the flowers of a Judas tree called ‘Bodnant’ as reddish purple and then, because that is not enough, as [`74B` in the Royal Horticultural Society’s colour chart](https://www.treesandshrubsonline.org/articles/cercis/cercis-siliquastrum/). The Kurdish Institute of Paris gives the red of the flag of Kurdistan as `Pantone 032`, the green as `354` and the yellow as `116`."},
+    {"h": "Send one question today"},
+    {"p": "Take the last brief in which a colour is only a word. Find the thing behind it, send the client two photographs of that thing in two states, and ask them to pick. Then write one number beside the word and work from the number. If text will sit on that colour, the next number to check is [its contrast](/blog/contrast-is-a-number)."}
+  ],
+  "faq": [
+    {"q": "What is the HEX code for henna colour?", "a": "There is no official one. We start from `#A0452E`, a reddish brown. For a fresh orange stain try `#C8641E`, and for a very deep one `#6E2C1E`. All three are our own proposals, to be checked against the real thing."},
+    {"q": "Is شین blue or green in Kurdish?", "a": "In today’s Sorani it is blue. The older sense, the green of plants, survives in شینایی, greenery, and in the verb for sprouting, so ask when the subject is land, farming or gardens."},
+    {"q": "What are the colours called in Kurdish (Sorani)?", "a": "White is سپی, black ڕەش, red سوور, green سەوز, yellow زەرد, blue شین, brown قاوەیی, grey خۆڵەمێشی, purple مۆر, pink پەمەیی, and orange نارنجی or پرتەقاڵی. From brown on, most of the words come from things: coffee, ash, cotton, bitter orange."}
+  ],
+  "sources": [
+    {"t": "Search for خەنەیی in the definitions of nineteen Kurdish dictionaries", "by": "VejinLex, Vejin Center", "url": "https://lex.vejin.net/ck/search?t=%D8%AE%DB%95%D9%86%DB%95%DB%8C%DB%8C&f=1"},
+    {"t": "شین: entries in Xaḷ, Hejar, Wahby and Edmonds and others", "by": "VejinLex, Vejin Center", "url": "https://lex.vejin.net/ck/search?t=%D8%B4%DB%8C%D9%86&f=0"},
+    {"t": "Temporary Tattoos, Henna/Mehndi, and “Black Henna”: Fact Sheet", "by": "U.S. Food and Drug Administration", "url": "https://www.fda.gov/cosmetics/cosmetic-products/temporary-tattoos-hennamehndi-and-black-henna-fact-sheet"},
+    {"t": "Universality and Evolution of Basic Color Terms, Working Paper 1 (Brent Berlin, Paul Kay)", "by": "University of California, Berkeley, via ERIC", "url": "https://files.eric.ed.gov/fulltext/ED019655.pdf"},
+    {"t": "Chapter 134: Green and Blue (Paul Kay, Luisa Maffi)", "by": "The World Atlas of Language Structures Online", "url": "https://wals.info/chapter/134"},
+    {"t": "Proto-Iranian *axšáyHnah, the ancestor of شین", "by": "Wiktionary", "url": "https://en.wiktionary.org/wiki/Reconstruction:Proto-Iranian/ax%C5%A1%C3%A1yHnah"},
+    {"t": "The National Flag of Kurdistan: regulation colours", "by": "Kurdish Institute of Paris", "url": "https://www.institutkurde.org/en/kurdorama/the_national_flag_of_kurdistan.php"}
+  ]
+}

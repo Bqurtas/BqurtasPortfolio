@@ -1,0 +1,73 @@
+{
+  "title": "Text contrast is a number, and the sun lowers it",
+  "subtitle": "How to measure whether a text can be read, which ratio to choose for a room and for the street, and three tests with your eyes and a phone.",
+  "short": [
+    "Measure the two colours. A contrast checker answers from `1:1` to `21:1`: ordinary text needs `4.5:1`, large text and icons need `3:1`.",
+    "That number assumes a room. On a phone at a cloudy noon `4.54:1` falls to about `2.75:1` by our arithmetic, so choose `7:1` or more for anything read outdoors.",
+    "White text is safe on any photograph that lies under a black layer of 54 %. Small Kurdish text needs a dark grey such as `#333333`, because its marks come out paler than its letters."
+  ],
+  "body": [
+    {"p": "In February 2026 a program went through the home pages of one million websites for [WebAIM’s yearly report](https://webaim.org/projects/million/). On 83.9 % of them it found text too pale for its background, on average 34 times a page. No eye took part: it divided one number by another. You can do the same, before anybody complains."},
+    {"h": "Contrast measures light, not colour"},
+    {"p": "To our eyes the white of a screen is 72 % green light, 21 % red and 7 % blue. The yellow `#FFD400` lacks only the blue and some of the green, so it keeps 68 % of that light and melts into a white page. [The formula](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) of WCAG, the accessibility guidelines for the web, adds 5 % to each of the two colours and divides the larger sum by the smaller. The result runs from `1:1` to `21:1`, black on white."},
+    {"ul": [
+      "`4.5:1` for ordinary text.",
+      "`3:1` for large text, from `24 px` up or from `18.66 px` in bold, and for buttons, icons and the lines of a chart.",
+      "`7:1` for ordinary text at AAA, the strictest level."
+    ]},
+    {"p": "Why 4.5? An older screen standard asked `3:1` for good eyes. WCAG [added a reserve](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) for eyes half as sharp, as is common at eighty: they need one and a half times the contrast, and 3 × 1.5 is 4.5. Nothing is rounded up: `#777777` on white has `4.48:1` and fails, `#767676` has `4.54:1` and passes."},
+    {"fig": "contrast", "caption": "The first and the last word have the same yellow; only the background has changed.", "legend": ["Yellow `#FFD400` on white, `1.43:1`", "Grey `#949494` on white, `3.03:1`", "Grey `#767676` on white, `4.54:1`", "The same yellow on `#111111`, `13.19:1`"]},
+    {"h": "Every colour passes with black letters or with white"},
+    {"p": "Multiply a colour’s contrast with white by its contrast with pure black and you always get 21, so one measurement gives two answers. The green `#009640` has `3.86:1` with white, too little for small letters. 21 divided by 3.86 is 5.44: black letters on that green pass. As 4.5 × 4.5 is only 20.25, no flat colour can fail with both. The brand colour stays; at most its letters change."},
+    {"h": "Red on green keeps the colour and loses the light"},
+    {"p": "The red `#E30613` is safe on white, with `4.88:1`. On that green it has `1.26:1`: the red gives 17 % of white’s light and the green 22 %, so only the hue separates them, too little for small letters even with full colour vision. In a [2025 study](https://doi.org/10.1167/iovs.66.4.3) 94 people read Arabic in red on an equally light green as fast as in black on white, but needed letters about one and a half times as large, partly because the green sheet was darker."},
+    {"p": "In red-green colour blindness the hue fades too. [About 8 % of men and 0.5 % of women](https://medlineplus.gov/genetics/condition/color-vision-deficiency/) of Northern European descent have it. In Erbil [a study from 2013](https://jjbs.hu.edu.jo/files/v6n3/Paper%20Number11m.pdf) tested 1,856 students and found it in 8.47 % of the males and 1.37 % of the females. The flag of Kurdistan shows the remedy: a white stripe between the red and the green."},
+    {"h": "The 5 % in the formula is an office"},
+    {"p": "Those 5 % are the light of the room, reflected in the screen. WCAG took them from the [sRGB standard](https://www.w3.org/Graphics/Color/sRGB), which pictures an office with 200 lux. Under a cloudy sky there are [about 20,000](https://learn.microsoft.com/en-us/previous-versions/windows/win32/sensorsapi/understanding-and-interpreting-lux-values). The glass lays part of that light over letters and background alike, so the true ratio is `(Lw + Lr) / (Lb + Lr)`: the lighter and the darker colour, each with the reflection added."},
+    {"p": "Take an [iPhone 16](https://support.apple.com/en-us/121029), whose white normally reaches `1000 cd/m²`. Phone glass reflects [about 4.5 %](https://api.creol.ucf.edu/Publications/12305.pdf): 20,000 lux, divided by π and multiplied by 4.5 %, adds 286. The grey `#767676` gives 181 of its own, and `(1000 + 286) / (181 + 286)` is `2.75:1`. At the phone’s outdoor peak of 2,000 it would be `3.52:1`, on an older one with 500 only `2.09:1`. The arithmetic is ours; in no case does the text keep its 4.5."},
+    {"table": {
+      "head": ["Text on background", "In the checker", "Cloudy noon, `1000 cd/m²`"],
+      "rows": [
+        ["`#111111` on white", "`18.88:1`", "`4.40:1`"],
+        ["`#FFD400` on `#111111`", "`13.19:1`", "`3.32:1`"],
+        ["`#E30613` on white", "`4.88:1`", "`2.85:1`"],
+        ["`#767676` on white", "`4.54:1`", "`2.75:1`"],
+        ["`#009640` on white", "`3.86:1`", "`2.53:1`"],
+        ["`#949494` on white", "`3.03:1`", "`2.21:1`"],
+        ["`#FFD400` on white", "`1.43:1`", "`1.33:1`"],
+        ["`#E30613` on `#009640`", "`1.26:1`", "`1.13:1`"]
+      ]
+    }},
+    {"p": "Even `#111111` on white ends below the 4.5 that a room asks for. Outdoors there is no contrast to give away, so for screens in the street make `7:1` the floor, which leaves `3.33:1`. [The US road authority](https://www.fhwa.dot.gov/publications/research/safety/03065/03.cfm) names the same two numbers for symbols on screens in cars: `3:1` at least, `7:1` preferred."},
+    {"q": "The checker sits in an office. Your reader may be standing in the sun."},
+    {"p": "Matt paper is spared. The sun multiplies the light of paper and ink alike, so a poster keeps at noon the contrast it had indoors. Gloss lamination brings the mirror back: where it catches the sky, the reflection covers everything. For a poster in the street, ask for matt."},
+    {"h": "A photograph has a number for every spot"},
+    {"p": "On a photo the background changes under every letter. Measure at the worst spot: for white letters, the lightest place behind them. Or put a black layer between the two: at 54 % even pure white becomes `#757575`, and white letters get `4.61:1`. For a large headline 42 % is enough, `3.03:1` (our arithmetic, for a layer in `Normal` mode). To spare the picture, use a gradient: full strength behind the words, nothing beyond them."},
+    {"h": "The small v is paler than its letter"},
+    {"p": "The checker reads the colour code, not the pixels. We wrote ڕ in Noto Naskh Arabic at `16 px` in `#767676`, for a screen of ordinary density, and measured the result. The letter had its `4.54:1`. The small v below it, thinner than a pixel and mixed with the white around it, stopped near `3:1`. In `#333333` the v keeps about `5:1`; there we propose to start small Kurdish text."},
+    {"p": "Dense phone screens and heavier letters cure most of this. But contrast cannot replace size, which [follows the distance](/blog/letter-height-and-distance), or repair a font that [borrows its ڕ from another](/blog/kurdish-font-test)."},
+    {"h": "Three tests with your eyes and a phone"},
+    {"ol": [
+      "Half close your eyes until the letters blur. What disappears first has the weakest contrast and should matter least.",
+      "Turn the phone grey. [On an iPhone](https://support.apple.com/111773): `Settings > Accessibility > Display & Text Size > Color Filters > Grayscale`. [On Android](https://support.google.com/accessibility/android/answer/11183305): `Settings > Accessibility > Color & motion > Color correction > Grayscale`. A text that disappears was held up by its hue alone.",
+      "Outside at noon, let somebody who has not seen the text read it aloud from the phone. Where they stop is your weak pair."
+    ]},
+    {"note": "Do not use Desaturate for the grey test. [In lightness mode](https://docs.gimp.org/3.0/en/gimp-filter-desaturate.html) it takes the middle of the strongest and weakest channels: the yellow `#FFD400` becomes `#808080` and seems to have `3.95:1` on white."},
+    {"h": "Write the number beside the colour"},
+    {"p": "Open the last thing you published and find its palest text. Put the two colours into [WebAIM’s checker](https://webaim.org/resources/contrastchecker/), or pick them from anything on your screen with the free [Colour Contrast Analyser](https://vispero.com/colour-contrast-analyser/). If the pair falls short, darken the text first. Then write the result beside the colour in the brand file: `#767676`, `4.54:1`, ordinary text, indoors only."}
+  ],
+  "faq": [
+    {"q": "What is a good contrast ratio for text?", "a": "At least `4.5:1` for ordinary text and `3:1` for large text. Aim at `7:1` or more for long reading and for screens outdoors."},
+    {"q": "Does a logo have to pass the contrast rules?", "a": "No, WCAG exempts logos, but only the logo itself: a heading, price or button in the brand colour needs the usual number."},
+    {"q": "Will `WCAG 3` change these numbers?", "a": "It may. The draft of 10 September 2026 leaves its contrast formula undecided and expects it to count size and weight. Until then `WCAG 2.2` and its `4.5:1` stand."}
+  ],
+  "sources": [
+    {"t": "Understanding Success Criterion 1.4.3: Contrast (Minimum)", "by": "World Wide Web Consortium", "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"},
+    {"t": "A Standard Default Color Space for the Internet: sRGB (Stokes, Anderson, Chandrasekar, Motta, 1996)", "by": "World Wide Web Consortium", "url": "https://www.w3.org/Graphics/Color/sRGB"},
+    {"t": "The WebAIM Million: the 2026 report on the accessibility of the top 1,000,000 home pages", "by": "WebAIM", "url": "https://webaim.org/projects/million/"},
+    {"t": "Ambient contrast ratio of LCDs and OLED displays (Chen, Tan, Wu, 2017)", "by": "Optics Express", "url": "https://api.creol.ucf.edu/Publications/12305.pdf"},
+    {"t": "Arabic Reading Performance With a Chromatic Acuity Chart (Alabdulkader and others, 2025)", "by": "Investigative Ophthalmology & Visual Science, via PubMed Central", "url": "https://doi.org/10.1167/iovs.66.4.3"},
+    {"t": "Prevalence of Congenital Red-Green Color Vision Defects among Various Ethnic Groups of Students in Erbil City (Karim, Saleem, 2013)", "by": "Jordan Journal of Biological Sciences", "url": "https://jjbs.hu.edu.jo/files/v6n3/Paper%20Number11m.pdf"},
+    {"t": "Color vision deficiency", "by": "MedlinePlus, US National Library of Medicine", "url": "https://medlineplus.gov/genetics/condition/color-vision-deficiency/"}
+  ]
+}

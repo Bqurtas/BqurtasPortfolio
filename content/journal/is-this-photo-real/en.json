@@ -1,0 +1,75 @@
+{
+  "title": "Is this photo real? Five checks before you use it",
+  "subtitle": "Made by AI, or real with the wrong caption? How to trace a picture, read its file and know what a digital signature proves.",
+  "short": [
+    "Write down the claim, find the oldest copy, compare place, light and weather, open the file, and ask the person who took the picture.",
+    "Content Credentials (`C2PA`) show where a file comes from and what was done to it. They do not show that the scene is true, and their absence proves nothing.",
+    "Put source, place and date under every news picture, label what a machine has made, and keep the original file. No source, no picture."
+  ],
+  "body": [
+    { "p": "In September 2025 a Nikon camera put its digital signature on a picture of a pug flying a jet. The signature was genuine. The pug was made by AI. A Nikon user known as Horshack had found that the camera would sign a foreign file fed to it through the multiple-exposure mode. Nikon stopped the service and announced that the certificates would be withdrawn." },
+    { "p": "Most false pictures need far less work. [A study of 135,838 fact checks](https://arxiv.org/abs/2405.11697), published in 2024, found that the commonest trick often leaves the picture as it is and changes the words beside it: another year, another city, other people. So the question has two halves. Did a camera make this picture, and does it show what the caption says? The second half catches more." },
+    { "h": "Five steps, and the first is to stop" },
+    { "ol": [
+      "**Stop.** Do not place the picture yet. Write one line: who says it shows what, where and when. That line is what you test.",
+      "**Find the oldest copy.** Search with Google Lens, under Exact matches, and with TinEye, sorted by Oldest. One copy older than the event ends the matter.",
+      "**Compare the scene.** Place, weather of that day, shadows, clothes, number plates. Read every sign: [machines still misspell Kurdish](/blog/ask-ai-for-the-picture), so a shop sign with each letter in its place is a point in favour of a camera, though no proof.",
+      "**Open the file.** Look at its size, date and camera, then check it at `verify.contentauthenticity.org`.",
+      "**Ask the source.** Who took it, where and when? Ask for the frames before and after. The photographer has them; somebody who found the picture does not."
+    ] },
+    { "p": "Step two has a trap. TinEye dates a picture by the day its crawler first met it. In [the company’s own example](https://help.tineye.com/article/248-what-does-tineye-first-found-on-mean), a photograph taken in July 2008 was first found in October 2009. An early date therefore proves that the picture is at least that old. A late date proves nothing." },
+    { "h": "The gate of the Citadel tells the time" },
+    { "p": "An example of our own. The old south gate of the Erbil Citadel was [pulled down in the late 1950s](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). [A gate in a Babylonian style](https://www.euronews.com/2021/08/20/why-preserving-iraq-cultural-heritage-is-crucial-post-isis) stood there from 1979 and later gave way to one modelled on the old. So the gate in a picture gives you its period." },
+    { "p": "The shadows tell you whether it was morning or afternoon. When you face a gate that looks south, east is on your right: before noon the shadows fall to the left, after noon to the right. If the caption says “this morning” and they fall to the right, either the caption is wrong or the picture has been flipped. The shop signs will tell you which." },
+    { "h": "A file remembers until it is shared" },
+    { "p": "A camera writes notes into every file: date, hour, model, lens and sometimes the place. The format is called `Exif`. Treat the notes as a witness who can be mistaken: the camera’s clock may never have been set, and anybody can rewrite them. Often they are gone, because many platforms remove them on upload, partly to protect privacy. A file without notes is therefore not suspicious." },
+    { "note": "Ask the sender for the original as an attached document. The picture inside a chat is usually a smaller copy." },
+    { "h": "A signature that travels with the picture" },
+    { "p": "Content Credentials are a signed record kept with the file. The coalition behind the open standard, `C2PA`, was founded in February 2021 by Adobe, Arm, the BBC, Intel, Microsoft and Truepic; Google, Meta, OpenAI and Sony now sit on its steering committee. Every program that knows the standard can add an entry and sign it. If the picture is changed outside that chain, the check shows it." },
+    { "fig": "provenance", "caption": "A chain of four links. Where one is missing, the reader has to ask.", "legend": [
+      "The camera signs the picture",
+      "The editing is written down",
+      "The publisher adds its name",
+      "The reader can check"
+    ] },
+    { "p": "The first camera with this built in was the Leica `M11-P`, [announced on 26 October 2023](https://contentauthenticity.org/blog/leica-launches-worlds-first-camera-with-content-credentials). In 2025 Google’s `Pixel 10` became, by the company’s account, the first phone whose own camera app signs pictures. In May 2026 [Canon followed](https://global.canon/en/news/2026/20260511.html) with a paid service for newsrooms that works with two cameras, the `EOS R1` and the `EOS R5 Mark II`." },
+    { "h": "What the signature does not say" },
+    { "p": "It says who signed, and whether the file has been changed since. It does not say whether the scene is true, and the authors of the standard write so themselves. A camera signs a staged scene, or a photograph of a screen, as calmly as a wedding. The record is also easily lost on the way. A valid signature is a good beginning, a broken one is a reason to ask, and none at all is the normal case." },
+    { "q": "A signature tells you who is speaking, not whether the words are true." },
+    { "h": "Watermarks and detectors deal in probability" },
+    { "p": "Some generators hide a mark in the pixels that no eye can see. Google calls its mark SynthID and said in May 2026 that more than 100 billion pictures and videos carry it. [OpenAI has used the same mark since that month](https://openai.com/index/advancing-content-provenance/) and checks its own pictures at `openai.com/verify`; the Gemini app checks Google’s. Each knows only its own family. “Nothing found” can mean another machine, an older picture or a heavy crop." },
+    { "p": "Detectors that work without a mark give a percentage. [OpenAI’s figures for its own](https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online/), from May 2024, show the limit: it recognised about 98 per cent of the pictures from one of its own models, and only 5 to 10 per cent of those from other models. Let such a number tell you where to look next, never what to print." },
+    { "h": "Every sign has a second explanation" },
+    { "table": { "head": ["What you see", "It can mean", "It can also be"], "rows": [
+      ["Six fingers, a merged hand", "made by AI", "one hand behind another; some people have six"],
+      ["Skin like wax", "made by AI", "retouching, or a beauty filter"],
+      ["Shadows in two directions", "AI or a montage", "two lamps, or a window reflecting the sun"],
+      ["Letters nobody can read", "made by AI", "blur, or a file saved too often"],
+      ["An arm too long at the edge", "AI or stretching", "a wide-angle lens, very close"],
+      ["No date, no camera", "something is hidden", "it came through a social network"],
+      ["A broken signature", "the file was changed", "an old program saved it again"]
+    ] } },
+    { "h": "No source, no picture" },
+    { "ul": [
+      "**Under a news picture:** photographer or agency, place and date.",
+      "**Under an archive picture:** the year as well, in the same size as the rest of the line.",
+      "**Under a generated picture:** “Made with AI”. For deepfakes [the law of the European Union](https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations) has required a notice since 2 August 2026.",
+      "**In the project folder:** the original file, the address where you found it, and the day."
+    ] },
+    { "p": "Now open the last poster you finished and look for a picture whose maker you cannot name. Give it ten minutes and the five steps. If no name turns up, take the picture out. A photograph of your own, a map, a drawing or a good line of type will serve the reader better." }
+  ],
+  "faq": [
+    { "q": "How can I tell if a photo is AI-generated?", "a": "No single sign proves it. Check the file at `verify.contentauthenticity.org`, look for Google’s SynthID mark in the Gemini app and for OpenAI’s pictures at `openai.com/verify`, then trace the oldest copy and ask who took it. A check that finds nothing proves nothing. For a real photo that was retouched, see [where forgery begins](/blog/what-you-may-not-move)." },
+    { "q": "Does a screenshot keep the Content Credentials?", "a": "No. A screenshot is a new file without the old record. Ask for the original and keep it untouched beside your working copy." },
+    { "q": "May I use a photo from social media if I name the account?", "a": "No. A name says where the picture came from and gives no permission. The account is often not the photographer’s, so find the person who took the picture and ask in writing." }
+  ],
+  "sources": [
+    { "t": "C2PA and Content Credentials Explainer", "by": "Coalition for Content Provenance and Authenticity", "url": "https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html" },
+    { "t": "Reducing Risks Posed by Synthetic Content (NIST AI 100-4)", "by": "National Institute of Standards and Technology, November 2024", "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf" },
+    { "t": "Making it easier to understand how content was created and edited", "by": "Google, 19 May 2026", "url": "https://blog.google/innovation-and-ai/products/identifying-ai-generated-media-online/" },
+    { "t": "Provenance signals in content processed by OpenAI tools", "by": "OpenAI Help Center", "url": "https://help.openai.com/en/articles/8912793-provenance-signals-in-content-processed-by-openai-tools" },
+    { "t": "Nikon revokes all C2PA image authenticity certificates", "by": "Digital Camera World, 24 September 2025", "url": "https://www.digitalcameraworld.com/photography/photojournalism/nikon-revokes-all-c2pa-image-authenticity-certificates-after-major-vulnerability-exposed" },
+    { "t": "5 Telltale Signs That a Photo Is AI-generated", "by": "Kellogg Insight, Northwestern University, 9 September 2024", "url": "https://insight.kellogg.northwestern.edu/article/ai-photos-identification" },
+    { "t": "A Beginner’s Guide to Social Media Verification", "by": "Bellingcat, 1 November 2021", "url": "https://www.bellingcat.com/resources/how-tos/2021/11/01/a-beginners-guide-to-social-media-verification/" }
+  ]
+}

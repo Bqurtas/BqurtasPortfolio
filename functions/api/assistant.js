@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
     }) });
     return json({
       ok: true,
-      text: 'سڵاو! من یاریدەدەری ستۆدیۆی بەرەکاتم. بۆ چالاککردنی تەواوی ژیری دەستکرد لە سێرڤەر، تکایە پەیوەندیی Workers AI بە ناوی AI لە پڕۆژەی Cloudflare زیاد بکە.'
+      text: 'سڵاو! من یاریدەدەری ستۆدیۆی بەرەکاتم. بۆ چالاککردنی تەواوی زیرەکیی دەستکرد لە سێرڤەر، تکایە پەیوەندیی Workers AI بە ناوی AI لە پڕۆژەی Cloudflare زیاد بکە.'
     });
   } catch (error) {
     return json({ ok: false, error: 'ai-upstream-failed' }, 502);

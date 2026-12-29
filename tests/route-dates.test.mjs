@@ -19,6 +19,8 @@ test('every page of the sitemap carries one honest date', async () => {
   const pages = entries(await read('preview_site/sitemap.xml'));
   const store = JSON.parse(await read('scripts/route-dates.json'));
   const newest = newestWorks(JSON.parse(await read('preview_site/assets/gallery-manifest.json')));
+  /* the journal's page is as new as its newest article */
+  const written = JSON.parse(await read('content/journal/index.json')).flatMap(({ date, updated }) => [date, ...(updated ? [updated] : [])]).sort().at(-1);
   assert.ok(pages.length > 100);
   for (const { path: page, dates } of pages) {
     assert.equal(dates.length, 1, page);
@@ -26,7 +28,7 @@ test('every page of the sitemap carries one honest date', async () => {
     assert.ok(dates[0] <= today(), `${page} is not dated tomorrow`);
     const route = parseRoute(page);
     if (route.authored) { assert.equal(dates[0], page.endsWith('/answers') ? UPDATED : WEBSITES_UPDATED, page); continue; }
-    const work = (route.tab && newest[route.tab]) || '';
+    const work = (route.tab && newest[route.tab]) || (route.key === 'blog' && written) || '';
     assert.equal(dates[0], work > store[page].date ? work : store[page].date, page);
   }
   const fingerprints = await routeFingerprints(pages.map((page) => page.path), root);
@@ -53,8 +55,8 @@ test('a page keeps its day until its own words change', () => {
 test('an edit dates the pages it touches and no other', async (t) => {
   const copy = await mkdtemp(path.join(os.tmpdir(), 'bq-route-dates-'));
   t.after(() => rm(copy, { recursive: true, force: true }));
-  for (const folder of ['preview_site/js', 'preview_site/assets', 'functions', 'scripts']) await mkdir(path.join(copy, folder), { recursive: true });
-  await Promise.all(['preview_site/index.html', 'preview_site/js/i18n.js', 'preview_site/js/i18n-more.js', 'preview_site/assets/gallery-manifest.json', 'functions/[[route]].js', 'scripts/route-dates.json']
+  for (const folder of ['preview_site/js', 'preview_site/assets', 'functions', 'scripts', 'content/journal']) await mkdir(path.join(copy, folder), { recursive: true });
+  await Promise.all(['preview_site/index.html', 'preview_site/js/i18n.js', 'preview_site/js/i18n-more.js', 'preview_site/assets/gallery-manifest.json', 'functions/[[route]].js', 'scripts/route-dates.json', 'content/journal/index.json']
     .map((file) => cp(path.join(root, file), path.join(copy, file))));
   const plain = (await read('preview_site/sitemap.xml')).replace(/\n[ \t]*<lastmod>[^<]*<\/lastmod>/g, '');
   const before = await dateSitemap(plain, { root: copy, day: '2031-01-01' });

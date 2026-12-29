@@ -1,0 +1,180 @@
+{
+  "title": "Zêdeya birînê (bleed): sê mîlîmetreyên ku kes nabîne",
+  "subtitle": "Berî ku dosye here çapxaneyê, divê çi tê de rast be: zêdeya birînê, qada ewle, qatkirin, derketina rûpelên hundir, wêne û font, bi lîsteya deh kontrolan.",
+  "short": [
+    "Bila reng û wêneyên ku digihîjin keviyê 3 mm ji xêza birînê derbas bibin (li Amerîkayê 1/8 înç, ango 3,175 mm), û nivîsê 5 mm li hundirê wê xêzê bihêle.",
+    "Şaşiya kêrê ji 0,1 mm zêdetir nabe. Ew 3 mm ji bo tiştên berî birînê ne: kaxeza ku di hewaya şil de fireh dibe, qatkirin, dirûtina bi têlê û lamînasyon.",
+    "Paşê cihên qatkirinê, derketina rûpelên hundir (creep), fontan û `300 ppi` di mezinahiya çapê de kontrol bike. Çapxaneya te kîjanê dixwaze, wê derxe: `PDF/X-4` an `PDF/X-1a`."
+  ],
+  "body": [
+    {
+      "p": "Firehiya kaxeza A4 210 mm ye. Lê tebeqeyeke 208 mm jî dikare wek A4 bê firotin, ji ber ku ISO 216, standarda mezinahiyên A, destûra 2 mm zêde an kêm dide. Hejmarên di dosyeya te de tam in, lê toleransa kaxezê, ya makîneya qatkirinê û ya kêrê heye. Amadekirina dosyeyê ji bo çapê ew e ku tu ji van toleransan re cih bihêlî."
+    },
+    {
+      "h": "Sûc ne yê kêrê ye"
+    },
+    {
+      "p": "Giyotîneke baş hema hema qet şaş nabire: [rêbernameya yekîtiya çapxaneyan a Awistiryayê](https://druckmedien.at/download/60138) ji bo birînekê tenê destûra 0,1 mm dide. Şaşî berî birînê çêdibin û li ser hev kom dibin: ji du qatkirinan 0,7 mm, paşê ji dirûtina bi têlê, ji çêkirina şopa qatkirinê an birîna bi qalib û ji lamînasyonê, ji her yekê 1 mm."
+    },
+    {
+      "p": "Bergekî bîne ber çavên xwe: lamînasyon lê tê kirin, şopa qatkirinê lê tê çêkirin, du caran tê qatkirin û di dawiyê de tê birîn. Heke di her gavê de şaşî ber bi heman alî ve be, kevî 2,8 mm dişemite. Ev hesabê me bi xwe ye, ji bo rewşa herî xirab; li gorî rêbernameyê divê mezinahiya dawî ji 1 mm zêdetir neguhere. Lê ji vir diyar dibe ka çima çapxane sê mîlîmetreyan dixwazin."
+    },
+    {
+      "p": "Kaxez ji ber xwe ve jî dilive: di hewaya şil de fireh dibe, li dijî aliyê lîfan bêtir, bi aliyê lîfan re kêmtir. Di sala 1934an de Buroya Neteweyî ya Standardan a Amerîkayê heşt kaxezên ofsetê ceribandin: dema ku rêjeya nema hewayê (nema relatîf) bi 15 xalan bilind bû, kaxez bi aliyê lîfan re heta ji sedî 0,056 dirêj bûn. Di tebeqeyeke yek metreyî de ev jixwe ji nîv mîlîmetreyê zêdetir e."
+    },
+    {
+      "h": "Çar xêz li dora rûpelekê"
+    },
+    {
+      "fig": "bleed",
+      "caption": "Tiştê li derveyî xêza 2 tê avêtin; tiştê di navbera xêzên 2 û 3 de di xeterê de ye.",
+      "legend": [
+        "Zêdeya birînê: 3 mm li derveyî xêza birînê",
+        "Xêza birînê",
+        "Qada ewle",
+        "Nîşanên birînê"
+      ]
+    },
+    {
+      "p": "Zêdeya birînê (bleed) şerîteke reng an wêne ye, 3 mm fireh: ji xêza birînê derbas dibe û bi parçeyên birî re tê avêtin. Dosyeyê bi mezinahiya dawî veke, ji bo A4 `210 × 297 mm`, û bila bername zêdeya birînê li dora wê deyne. Hingê rûpel dibe `216 × 303 mm`."
+    },
+    {
+      "p": "Qada ewle li hundir e. Nivîsê, logoyan û rûyên mirovan 3 heta 5 mm ji xêza birînê dûr bigire; 5 çêtir e. Ji bo çarçoveyên zirav dûrahiyeke mezintir divê, ji ber ku ew her şaşiyê eşkere dikin: çarçoveyekê 4 mm ji keviyê dûr deyne; heke birîn 1 mm bişemite, xwendevan li aliyekî 3 mm û li aliyê din 5 mm dibîne."
+    },
+    {
+      "p": "Nîşanên birînê ew xêzên pir zirav ên li goşeyan in ku diyar dikin divê kaxez li ku bê birîn. InDesign wan 6 pûntoyan ji xêza birînê dûr datîne, ango nêzîkî 2,1 mm, lewma ew hê jî di nav zêdeya birînê ya 3 mm de ne. Dema ku tu dosyeyê derdixî, nirxê Offset (dûrahiya nîşanên birînê) bike 3 mm an zêdetir, û di nav rengê te de ti xêzeke reş namîne."
+    },
+    {
+      "h": "Pirtûk çiqas stûr be, valahiya hundir ewqas fireh dibe"
+    },
+    {
+      "p": "Pirtûka zeliqandî bi temamî venabe, û beşek ji valahiya hundir li ber pişta pirtûkê, ango li ber aliyê teng ê ku li ser refikê xuya dike, winda dibe. [Tabloya Amazonê ya ji bo pirtûkên çapkirî](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) li wir heta 150 rûpelan 9,6 mm dixwaze, ji 701 rûpelan û pê ve 22,3 mm. Di pirtûkeke kurdî ya bi tîpên erebî de [pişt li aliyê rastê ye](/blog/spine-of-a-kurdish-book), lewma valahî jî aliyê xwe diguherînin."
+    },
+    {
+      "table": {
+        "head": [
+          "Berhem",
+          "Zêdeya birînê",
+          "Qada ewle",
+          "Nîşe"
+        ],
+        "rows": [
+          [
+            "Karta karsaziyê",
+            "3 mm",
+            "4 mm",
+            "Li keviyê çarçoveya zirav nabe"
+          ],
+          [
+            "Broşûra A4 ya qatkirî",
+            "3 mm",
+            "5 mm, li cihên qatkirinê jî",
+            "Panelên 100, 100 û 97 mm"
+          ],
+          [
+            "Pirtûkoka bi têlê dirûtî",
+            "3 mm",
+            "5 mm, li keviya derve zêdetir",
+            "Rûpel çar bi çar zêde dibin"
+          ],
+          [
+            "Pirtûka zeliqandî",
+            "3 mm",
+            "10 heta 22 mm li ber piştê",
+            "Rûpel bêtir, valahî firehtir"
+          ],
+          [
+            "Pirtûka bi bergê hişk",
+            "Nêzîkî 15 mm",
+            "10 mm li kêleka piştê",
+            "Berg li dora kartonê tê qatkirin"
+          ],
+          [
+            "Roll-up",
+            "3 heta 10 mm",
+            "10 mm an zêdetir",
+            "Li jêr 150 heta 250 mm nayê dîtin"
+          ]
+        ]
+      }
+    },
+    {
+      "note": "Ev nirxên destpêkê ne; ew ne standard in. Şablona çapxaneyê berî her tiştî tê, lewma berî ku tu dosyeyeke nû vekî, wê ji çapxaneyê bixwaze."
+    },
+    {
+      "h": "Sêyeka A4 ne tam sêyek e"
+    },
+    {
+      "p": "Dema ku tu tebeqeyeke A4 bi qatkirinê dikî sê panel, divê yek ji wan bikeve nav herduyên din. Heke ew jî bi qasî wan fireh be, li cihê qatkirinê dikeve û diqermiçe. Lewma panel bi gelemperî 100, 100 û 97 mm ne; ya teng guhê broşûrê ye, yê ku pêşî ber bi hundir ve tê qatkirin."
+    },
+    {
+      "p": "Broşûra kurdî ya bi tîpên erebî ji rastê vedibe, lewma ev rêz wek di neynikê de dizivire. Li rûyê derve yê tebeqeya vekirî, ji çepê ber bi rastê ve, bergê pêşîn (100 mm), bergê dawî (100 mm) û guh (97 mm) li pey hev in; li rûyê hundir panela teng li aliyê çepê ye. Di şablona îngilîzî de, ku ji bo tîpên latînî ye, bergê pêşîn ê soranî dikeve ser panela 97 mm."
+    },
+    {
+      "p": "Ji nêzîkî 200 g/m² û bi jor ve bixwaze ku berî qatkirinê şopa qatkirinê li kaxezê bê çêkirin, an na dibe ku rûyê wê biqelişe. Sînorê di navbera du rengan de jî neyne ser cihê qatkirinê. Heke bergê pêşîn tarî û yê dawî spî be, rengê tarî 1 mm derbasî bergê dawî bike: xêzeke spî li pêş wek şaşiyekê xuya dike."
+    },
+    {
+      "h": "Rûpelên navîn ên pirtûkokê ber bi derve ve derdikevin"
+    },
+    {
+      "p": "Di pirtûkoka bi têlê dirûtî de her tebeqe di nav yeke din de ye, lewma stûrahiya kaxezê rûpelên hundir ber bi derve ve dehf dide; dema ku hemû bi hev re tên birîn, ew tengtir dimînin. Ji bo vê derketina rûpelên hundir (creep) [Kodak hesabekî bilez û texmînî dide](https://workflowhelp.kodak.com/display/PREPS11/Shingling+the+page+images+for+creep+compensation): çaryeka hejmara rûpelan bi stûrahiya kaxezê bicarîne. Ji bo 48 rûpelan li ser kaxeza 0,1 mm ev dibe 1,2 mm. Çapxane bi gelemperî vê bi xwe rast dike, lewma berî ku tu dest lê bidî bipirse, û hejmarên rûpelan ji keviya derve dûr bigire."
+    },
+    {
+      "h": "Di mezinahiya çapê de 300 ppi divê"
+    },
+    {
+      "p": "Heke wêneyekî `300 ppi` li ser rûpelê heta ji sedî 200 bê mezinkirin, tenê 150 ppi jê dimîne. Ya girîng hejmara pîkselan a di mezinahiya dawî de ye: rûpeleke A4 bi zêdeya birînê ve `2551 × 3579` pîkselan dixwaze. Hejmara 300 ji trama asayî ya çapê tê: 60 xêz di santîmetreyekê de, û ji bo her xêzê du pîksel."
+    },
+    {
+      "p": "Her fontê di dosyeyê de bi cih bike (embed), an na fonteke cîgir dikeve şûna wê, û dibe ku tîpên soranî qet tê de tune bin: ne ڕ, ne ڵ û ne jî ێ. Çareya dawî ew e ku tu tîpan bikî xêzên vektorî (outlines): êdî ew wek nivîs nayên rastkirin. `PDF/X-1a` ji herduyan ya kevintir û hişktir e: tenê CMYK û rengên spot qebûl dike, û her tiştê şefaf tê de dibe yek qat. `PDF/X-4` şefafiyê wek xwe diparêze û wêneyên RGB jî bi profîla wan re qebûl dike."
+    },
+    {
+      "h": "Dema ku wêne li xêza birînê diqede"
+    },
+    {
+      "p": "Gelek caran wêne tam li wî cihî diqede ku dê kaxez lê bê birîn, û ji bo zêdeya birînê tiştek namîne. Çar çare hene; wan bi vê rêzê biceribîne."
+    },
+    {
+      "ul": [
+        "Wêne ji navenda wî ve ji sedî 3 mezin bike; li ser A4 ev têra zêdeya birînê dike.",
+        "Esman, dîwar an paşxaneya şêlî bi amûra firehkirinê ya bernameya xwe fireh bike, lê di wêneyê nûçeyê de ti carî vê neke.",
+        "Şerîta dawî ya 3 mm wek di neynikê de ber bi derve ve bizivirîne; divê ev kopî tenê şemitîna mîlîmetreyekê veşêre.",
+        "Li dora wêne keviyeke spî ya 8 mm an zêdetir bihêle, da ku diyar be ku bi zanebûn hatiye kirin."
+      ]
+    },
+    {
+      "h": "Deh kontrol berî şandina dosyeyê"
+    },
+    {
+      "ol": [
+        "Dosye bi mezinahiya dawî ye, û zêdeya birînê li derveyî wê ye.",
+        "Reng û wêneyên li keviyê ji her xêza birînê 3 mm derbas dibin.",
+        "Nivîs û logo 5 mm li hundir in, li ber pişta zeliqandî hê bêtir.",
+        "Hejmara rûpelên pirtûkoka bi têlê dirûtî li çaran dabeş dibe.",
+        "Panela teng a broşûrê li wî aliyî ye ku alfabeya te dixwaze.",
+        "Wêne di mezinahiya çapê de `300 ppi` ne.",
+        "Nivîsa biçûk tenê bi hibira reş e: [ji bo reş çend reçete hene](/blog/black-is-not-one-colour).",
+        "Di taybetmendiyên PDFê de li kêleka her fontê peyva Embedded (bicihkirî) heye.",
+        "Nîşanên birînê li derveyî zêdeya birînê ne.",
+        "Kesekî din PDFa derxistî xwendiye, ne dosyeya rûpelsaziyê."
+      ]
+    },
+    {
+      "p": "Paşê rûpelê bi nîşanên birînê re û bi mezinahiya ji sedî 100 çap bike (ji bo A4 tebeqeyeke A3 divê), bi kêrê û xetkêşê bibire, qat bike û bigire destê xwe. Tiştê ku niha teng xuya dike, dê di her nusxeyê de teng be."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ji bo çapê zêdeya birînê (bleed) divê çend mm be?",
+      "a": "Li her aliyê ku tê birîn 3 mm; li Amerîkayê 1/8 înç (3,175 mm). Bergê hişk û pakêtên berheman zêdetir dixwazin."
+    },
+    {
+      "q": "Heke tiştek negihîje keviyê, dîsa jî zêdeya birînê divê?",
+      "a": "Na. Heke kaxez li her çar aliyan spî bimîne, ne hewce ye ku tiştek ji xêza birînê derbas bibe. Dosyeyê bi mezinahiya dawî bişîne û nivîsê di nav qada ewle de bihêle."
+    },
+    {
+      "q": "`PDF/X-1a` bişînim an `PDF/X-4`?",
+      "a": "Ya ku çapxaneya te dixwaze. Heke ji wan re ferq neke û bernameyên wan nû bin, `PDF/X-4` hilbijêre; ji bo alavên kevn `PDF/X-1a` ewletir e, ji ber ku tê de her tişt jixwe bûye CMYK û yek qat."
+    }
+  ]
+}

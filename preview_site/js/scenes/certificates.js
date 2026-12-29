@@ -46,7 +46,7 @@
       ? W.byTab('certificate').filter((work) => work.coll === 'certificate').sort((a, b) => a.index - b.index)
       : [];
     list.forEach((work) => {
-      const item = { full: W.full(work), type: work.type };
+      const item = { full: W.full(work), type: work.type, named: !!work.name };
       Object.defineProperty(item, 'title', { enumerable: true, get: () => W.title(work) });
       if (work.index === n) at = items.length;
       items.push(item);

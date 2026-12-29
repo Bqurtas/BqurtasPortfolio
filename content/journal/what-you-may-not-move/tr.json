@@ -1,0 +1,173 @@
+{
+  "title": "Haber fotoğrafında rötuş: sahtecilik nerede başlar?",
+  "subtitle": "Haber ajansları neye izin verir, neyi önce sormak gerekir, ne asla yapılmaz ve fotoğrafa dokunmadan başlığa nasıl yer açılır.",
+  "short": [
+    "Fotoğrafı kırpabilir, ışığı ve rengi gerçekte olana doğru düzeltebilir, sensörün üstündeki tozu silebilirsiniz. Büyük ajanslar bu konuda hemfikir.",
+    "Hiçbir şey ekleyemezsiniz. Objektifin önünde duran hiçbir şeyi de silemez, yerinden oynatamaz, yatay çeviremezsiniz: ne bir eli, ne madalyayı, ne bayrağı, ne bir kelimeyi, ne kalabalığı.",
+    "Afişte kişileri dekupe edip birleştirebilirsiniz; yeter ki ilk bakışta tasarım olduğu anlaşılsın, kimse onu hiç yaşanmamış bir olayın fotoğrafı sanmasın."
+  ],
+  "body": [
+    {
+      "p": "Associated Press, Reuters, AFP ve Getty Images, 10 Mart 2024’te [aynı aile fotoğrafını daha yayımlandığı gün geri çekti](https://pressgazette.co.uk/news/four-news-agencies-withdraw-manipulated-kate-family-photo/). Fotoğrafta Galler Prensesi üç çocuğuyla birlikteydi; çocuklardan birinin hırkasının kolunda bir parça yerine oturmuyordu. Prenses ertesi gün özür diledi ve birçok amatör fotoğrafçı gibi ara sıra düzenleme denemeleri yaptığını yazdı. AP de fotoğrafın sahte olduğuna dair bir işaret bulunmadığını yazdı. Ama fotoğraf değiştirilmişti; haber fotoğrafı için bu kadarı yeter."
+    },
+    {
+      "fig": "allowed",
+      "caption": "Aynı fotoğraf üç kez: olaya dokunmayan iki düzeltme ve olayı baştan yazan bir değişiklik.",
+      "legend": [
+        "Kırpılmış: serbest",
+        "Aydınlatılmış: serbest",
+        "Bir kişi silinmiş: asla"
+      ]
+    },
+    {
+      "h": "Dört kurum, tek kural"
+    },
+    {
+      "p": "Ajanslar ve meslek örgütleri bunu farklı sözlerle anlatır, ama kural aynıdır. Işık ve renk düzeltilebilir, çünkü her fotoğraf makinesi onları biraz yanlış aktarır. Objektifin önünde durana ise dokunulmaz, çünkü haber odur."
+    },
+    {
+      "ul": [
+        "**Associated Press.** [Ajansın ilkeleri](https://www.ap.org/about/news-values-and-principles/telling-the-story/) küçük düzeltmeleri kabul ediyor: kırpmak, bir bölümü açmak ya da koyulaştırmak, gri tonlamaya çevirmek, olağan ton ayarı yapmak, sensör tozunu silmek. Arka plan bulanıklaştırılamaz, kırmızı göz bile düzeltilemez.",
+        "**Reuters.** [El kitabının 2008 tarihli fotoğraf bölümü](https://www.mediareform.org.uk/wp-content/uploads/2015/12/Reuters_Handbook_of_Journalism.pdf) kırpmaya, Düzeyler (Levels) ayarında histogramın uçlarına kadar gitmeye ve küçük renk düzeltmelerine izin veriyor. Klonlama aracı yalnızca sensör tozu içindir; bir fotoğrafı esaslı biçimde değiştirmenin bedeli işten çıkarılmaktır.",
+        "**NPPA**, Amerikan foto muhabirleri derneği: [düzenleme, içeriğin de bağlamın da bütünlüğünü korur](https://nppa.org/resources/code-ethics); izleyeni yanıltacak ya da görünen kişileri olduğundan farklı gösterecek hiçbir şey yapılmaz.",
+        "**World Press Photo.** İnsanlar ve nesneler [eklenemez, yerleri değiştirilemez, yatay çevrilemez, biçimleri bozulamaz, silinemez](https://www.worldpressphoto.org/contest/verification-process/what-counts-as-manipulation)."
+      ]
+    },
+    {
+      "p": "World Press Photo 2015’te, sondan bir önceki tura kalan [fotoğrafların %20’sini](https://time.com/3706626/world-press-photo-processing-manipulation-disqualified) eledi. Gerekçeler arasında, görüntü daha temiz dursun diye silinmiş küçük ayrıntılar ve içeriği değiştirecek kadar ağır ton ayarları vardı. Fotoğrafçılar ham dosyalarını (RAW) teslim etmek zorundaydı; bağımsız uzmanlar gördükleri tutarsızlıkları jüriye bildirdi."
+    },
+    {
+      "h": "Düzeltme gerçeğe yaklaştırsın, uzaklaştırmasın"
+    },
+    {
+      "p": "Işığı ve rengi ne kadar değiştirmek makul sayılır? Bizce değişikliğin yönü, miktarından daha çok yol gösterir. Düzeltme, fotoğrafı makinenin önünde durana yaklaştırır: beyaz gömlek yeniden beyaz olur, yüz odada ne kadar aydınlıksa o kadar aydınlık. Manipülasyon ise uzaklaştırır: gündüz akşama döner, gri gökyüzü mavi olur. Reuters buna gözle denetlenebilen bir ölçüt ekliyor: koyulaştırdığınız gölgelerde, ham dosyada görünen her şey görünür kalmalı."
+    },
+    {
+      "h": "Neler serbest, neler önce sorulur, neler asla yapılmaz"
+    },
+    {
+      "table": {
+        "head": [
+          "Değişiklik",
+          "Karar",
+          "Neden"
+        ],
+        "rows": [
+          [
+            "Kırpma, eğikliği düzeltme",
+            "Serbest",
+            "Kesilen yalnızca önemsiz ayrıntıysa"
+          ],
+          [
+            "Pozlama, kontrast, beyaz dengesi",
+            "Serbest",
+            "Gerçekte olana doğru"
+          ],
+          [
+            "Sensördeki toz",
+            "Serbest",
+            "Zaten odada değildi"
+          ],
+          [
+            "Olayla ilgisiz birini bulanıklaştırma",
+            "Önce sorulur",
+            "Haberde olmaz; başka yerde fotoğraf altına yazın"
+          ],
+          [
+            "Kablo ya da leke silme",
+            "Önce sorulur",
+            "Haberde yanıt hayır"
+          ],
+          [
+            "Portreyi yatay çevirme",
+            "Asla",
+            "Madalyalar ve yazılar öbür tarafa geçer"
+          ],
+          [
+            "Kenarı uzatma",
+            "Asla",
+            "Orada ne olduğunu uydurmuş olursunuz"
+          ],
+          [
+            "Yüzler, eller, madalyalar, bayraklar, yazılar",
+            "Asla",
+            "İçeriğin kendisi bunlardır"
+          ],
+          [
+            "Kalabalığın büyüklüğü",
+            "Asla",
+            "Fotoğrafla söylenmiş bir sayıdır"
+          ],
+          [
+            "İki fotoğrafı bir görüşme gibi birleştirme",
+            "Asla",
+            "Öyle bir görüşme olmadı"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "Toz sensördeydi. Kablo odadaydı."
+    },
+    {
+      "h": "Resmî fotoğraf da haber fotoğrafı gibi değerlendirilir"
+    },
+    {
+      "p": "Geri çekilen 2024 tarihli aile fotoğrafı bir haber ajansından çıkmamıştı. Basına dağıtılan bir fotoğraftı, yani onu medyaya bir kurum vermişti; İngiliz haber ajansı PA Media fotoğrafı iyi niyetle ilettiğini söyledi. Olay bu yüzden her bakanlığı, üniversiteyi ve şirketi ilgilendirir: fotoğrafınız basına gittiği andan itibaren basının kurallarına tabidir. Kurumunuz bir şeyi bulanıklaştırdıysa ya da sildiyse, başkası bulmadan önce fotoğraf altında siz söyleyin."
+    },
+    {
+      "h": "Afiş daha fazlasını yapabilir, yeter ki afişe benzesin"
+    },
+    {
+      "p": "Afiş kanıt değildir. Afişte bir kişiyi dekupe edebilir, arka planı değiştirebilir, arşivden bir fotoğrafı yenisinin yanına koyabilirsiniz. Associated Press de grafik çalışmalarında fotoğrafları birleştiriyor, ama [sonuç açıkça bir grafik çalışma olmalı](https://www.ap.org/about/news-values-and-principles/telling-the-story/), fotoğraf gibi durmamalı ve gerçekleri çarpıtmamalı. Afişin fotoğraf sanılabildiği yerde sınır aşılır: hiç karşılaşmamış iki kişi, aynı zeminde, aynı ışıkta, birbirini tutan gölgelerle. Fotomontajda ne kadar ustaysanız yanılsamayı o kadar açıkça bozmalısınız:"
+    },
+    {
+      "ul": [
+        "Dekupe ettiğiniz kişileri düz bir rengin ya da grafik bir biçimin üstüne yerleştirin, gerçek sanılacak bir odaya değil.",
+        "Kişiler gerçekte yapmadıysa birbirine dokunmasın, tokalaşmasın, göz göze gelmesin.",
+        "Ek yeri görünsün: başka bir ölçek, renklinin yanında siyah beyaz, temiz kesilmiş bir kenar.",
+        "Künyede belirtin: her fotoğrafı kim çekti, hepsini kim birleştirdi. Dosyanın içinde de belirtin: IPTC meta veri standardında tam da bunun için bir değer var, `compositeCapture`, yani [çekilmiş görüntülerden oluşan fotomontaj](https://cv.iptc.org/newscodes/digitalsourcetype/compositeCapture)."
+      ]
+    },
+    {
+      "h": "Fotoğrafa dokunmadan başlığa yer açın"
+    },
+    {
+      "p": "Tasarımcıların farkında olmadan yaptığı küçük bir sahtecilik vardır: duvarı uzatmak. Fotoğraf başlığa dar gelir; arka plan esnetilir, klonlanır ya da yapay zekâyla üretilir. World Press Photo kenardaki görüntünün kopyalanarak çoğaltılmasını da üretken dolguyu (generative fill) da yasaklıyor. Şu yollar ise fotoğrafa dokunmaz:"
+    },
+    {
+      "ul": [
+        "**Renk alanı.** Gönderi `1080 × 1350` ise `3:2` oranındaki bir fotoğraf tam genişlikte 720 piksel yüksekliğinde olur. Başlığa 630 piksel kalır, fotoğrafın tek bir pikseli bile değişmez.",
+        "**Kırpma.** Kişiyi bir yana alın, odanın sakin bölümü başlığın altında kalsın.",
+        "**Degrade.** Kişinin bittiği yerde başlar, hiçbir yüzün üstünden geçmez, [yazının istediği kontrastı](/blog/contrast-is-a-number) verecek kadar koyudur.",
+        "**Başka bir kare.** Fotoğrafçıdan bu karenin öncesini ve sonrasını isteyin; birinde daha çok boşluk olabilir."
+      ]
+    },
+    {
+      "h": "El değmemiş dosyayı saklayın, gerisini yazın"
+    },
+    {
+      "p": "Üç dosya saklayın: makinenin kaydettiği hâliyle orijinal, katmanlı çalışma dosyası ve dışa aktarılan sürüm. Seçilen karenin öncesindeki ve sonrasındaki kareleri de atmayın; biri soracak olursa en iyi tanık onlardır. Fotoğrafın altına fotoğrafçının adını, yeri, tarihi ve ışık ile kırpmanın ötesindeki her değişikliği yazın. Başkalarının fotoğrafınızı nasıl sınayacağı [ayrı bir yazının konusu](/blog/is-this-photo-real)."
+    },
+    {
+      "h": "Bugün yeni sürümü eskisinin üstüne koyun"
+    },
+    {
+      "p": "Son yayımladığınız fotoğrafı ve orijinalini tek dosyada açın, yenisi üstte kalacak biçimde tam olarak hizalayın ve üst katmanı `Difference` (Fark) moduna alın. Hiçbir şeyin değişmediği yerde ekran siyahtır. Her yer siyahsa en üste bir Düzeyler katmanı ekleyip görüntüyü aydınlatın. Işık düzeltmesi, bütün fotoğrafın silik bir hayaleti gibi görünür. Silinmiş bir kablo, pürüzsüzleştirilmiş bir yanak ya da yerinden oynatılmış bir bayrak ise kendi biçimi olan bir leke olarak belirir. O biçimin adını koyabiliyorsanız değişikliği geri alın ya da fotoğraf altına yazın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Fotoğrafı siyah beyaza çevirmek manipülasyon sayılır mı?",
+      "a": "Hayır. World Press Photo, içerik değişmedikçe gri tonlamaya çevirmeye izin veriyor. Haber için önemli olan bir renk varsa orijinalin renkli olduğunu fotoğraf altında belirtin."
+    },
+    {
+      "q": "Haber fotoğrafının arka planını yapay zekâyla uzatabilir miyim?",
+      "a": "Hayır. Üretken dolgu, makinenin önünde hiç bulunmamış şeyler ekler; World Press Photo bunu kabul etmiyor. Fotoğrafın yanına bir renk alanı koyun ya da tasarım olduğu açıkça belli olan bir afiş yapın."
+    },
+    {
+      "q": "Resmî fotoğraftan kablo silebilir miyim?",
+      "a": "Fotoğraf basına gidecekse hayır, çünkü ajanslar silmeyi içerik değişikliği sayar. Kendi yayınınız içinse önce fotoğrafçıya sorun ve mümkün olan her yerde silmek yerine kırpın."
+    }
+  ]
+}

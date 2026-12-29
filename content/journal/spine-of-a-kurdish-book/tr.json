@@ -1,0 +1,179 @@
+{
+  "title": "Sağdan açılan Kürtçe kitapta sırt yazısı sola döner",
+  "subtitle": "Sağdan açılan Arapça ya da Kürtçe kitabın kapağı nasıl hazırlanır: ön kapak nereye gelir, sırt kalınlığı nasıl hesaplanır, sırttaki yazı hangi yöne döner.",
+  "short": [
+    "Dıştan bakıldığında Soranice kitabın açık kapağı, İngilizce kitabınkinin ayna görüntüsüdür: solda ön kapak, ortada sırt, sağda arka kapak.",
+    "Sırt kalınlığı için yaprak sayısını bir yaprağın kalınlığıyla çarpın, üstüne kapağı ekleyin. Kâğıt 0,1 mm ise 240 sayfa 12 mm, kapakla birlikte yaklaşık 12,6 mm eder.",
+    "Soranice sırt yazısını sola döndürün; harflerin tepesi ön kapağa baksın. Yazı böylece sırtın başından başlar, kitap ön kapağı üstte yatarken de düz durur."
+  ],
+  "body": [
+    {
+      "p": "Soranice bir kitabı, ön kapağı üste gelecek biçimde masaya koyun, sonra sağ yanına, sırtının olduğu tarafa geçin. Kitabın adı karşınızda düz duruyorsa biri yazının yönünü düşünmüş demektir. Baş aşağı duruyorsa yön büyük olasılıkla İngilizce bir kitabın sırtından kopyalanmıştır."
+    },
+    {
+      "h": "Ön kapak soldadır"
+    },
+    {
+      "p": "Kapak, kitabın sayfalarını saran tek parça, düz bir tabakadır. Dıştan bakıldığında İngilizce bir kitabın açık kapağında solda arka kapak, ortada sırt, sağda ön kapak durur. Soranice kitap sağ kenarından ciltlenir, bu yüzden sıra tersine döner: ön kapak, sırt, arka kapak. Kitabın içinde de 1. sayfa sol sayfadır. [Bu sitedeki kitap kapaklarında](/design) sırtın hangi yanda olduğunu bulun."
+    },
+    {
+      "fig": "book-wrap",
+      "caption": "Kapağın açık hâli, dıştan bakınca: üstte Kürtçe, altta İngilizce bir kitap.",
+      "legend": [
+        "Ön kapak",
+        "Sırt",
+        "Arka kapak"
+      ]
+    },
+    {
+      "p": "Pahalıya patlayan hata, dosyayı İngilizce kitap şablonuyla hazırlamaktır. Ekranda göze batan bir şey yoktur, ama ciltten çıkan her nüshanın ön kapağı arkada kalır. Amazon’un yayıncılık hizmeti KDP’nin [sağdan sola okunan kitaplar için hazırladığı şablon](https://kdp.amazon.com/help/topic/G201953020) ön kapağı sırtın soluna koyar."
+    },
+    {
+      "note": "Kâğıtla yarım dakikalık bir deneme: `A4` bir kâğıdı ikiye katlayın, kat yeri sağınızda kalacak biçimde tutun ve ön yüzüne «بەرگ» (kapak) yazın. Kâğıdı açıp dış yüzüne bakın: ön kapak sol yarıdır."
+    },
+    {
+      "h": "Sayfaları değil, yaprakları sayın"
+    },
+    {
+      "p": "Bir yaprak iki sayfadır, öyleyse 240 sayfa 120 yaprak eder. Yaprak sayısını bir yaprağın kalınlığıyla çarpın: 0,1 mm’lik kâğıtta iç sayfalar 12 mm tutar. Kapak iki kez sayılır, bir önde bir arkada; 300 g/m² kuşe kâğıt yaklaşık 0,3 mm kalınlığındadır, böylece sırt 12,6 mm’ye çıkar. Yaprak yerine sayfa sayısıyla çarparsanız sırt kalınlığı neredeyse iki katına çıkar."
+    },
+    {
+      "p": "Sayfalar büyük tabakalara basılıp forma forma katlanır; bu yüzden sayıları 4’e, ofset baskıda genellikle 16’ya tam bölünmelidir. Bizim örneğimizde 16 sayfalık 15 forma var. Sırtı son sayfa kesinleşince çizin, çünkü fazladan bir forma 0,8 mm ekler."
+    },
+    {
+      "h": "Gramaj aynı, sırt 6 mm daha kalın"
+    },
+    {
+      "p": "Kâğıt gramajına göre satılır, ama gramaj kalınlık demek değildir. İkisini birbirine bağlayan hacimliliktir (bulk): mikrometre cinsinden kalınlığın gramaja bölümü. Arctic Paper’ın krem rengi kitap kâğıdı [Munken Premium Cream](https://www.arcticpaper.com/our-products/our-brands/munken/munken-book-papers/munken-premium-cream/) aynı 80 g/m² gramajda dört ayrı hacimlilikte üretiliyor. Bu kalınlıklarda 240 sayfanın kaç milimetre tuttuğunu biz hesapladık, kapak hariç."
+    },
+    {
+      "table": {
+        "head": [
+          "Kâğıt",
+          "Bir yaprak",
+          "240 sayfa"
+        ],
+        "rows": [
+          [
+            "80 g/m², hacimlilik 1,3",
+            "0,104 mm",
+            "12,5 mm"
+          ],
+          [
+            "80 g/m², hacimlilik 1,5",
+            "0,120 mm",
+            "14,4 mm"
+          ],
+          [
+            "80 g/m², hacimlilik 1,75",
+            "0,140 mm",
+            "16,8 mm"
+          ],
+          [
+            "80 g/m², hacimlilik 1,95",
+            "0,156 mm",
+            "18,7 mm"
+          ],
+          [
+            "115 g/m², mat kuşe",
+            "0,113 mm",
+            "13,6 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Birinci satırla dördüncü satır arasında 6 mm fark var, oysa iki kâğıdın gramajı aynı. Son satırdaki kuşe kâğıt, [G-Print](https://www.arcticpaper.com/our-products/our-brands/g/g-print/), hepsinden ağır, yine de üçünden ince. Bu yüzden kalınlığı hiçbir zaman ezberden yazmayın: matbaaya, gerçekten kullanacağı kâğıdın kaç mikron olduğunu, yani ölçülmüş kalınlığını sorun ya da o kâğıttan 100 yaprağı üst üste koyup bastırarak ölçün. Pahalı bir kitap için o kâğıttan boş bir maket isteyin."
+    },
+    {
+      "q": "Kâğıdı gramajına göre alırsınız, sırtı ise kalınlığına göre çizersiniz."
+    },
+    {
+      "h": "Kitabın adı sola döner"
+    },
+    {
+      "p": "İngilizce kitaplarda yazı sırtın başından eteğine, yani yukarıdan aşağıya iner; kitap ön kapağı üstte yatarken okunabilir. Fransa, İtalya ve İspanya’da ise [gelenek bunun tersidir](https://www.guichetdusavoir.org/question/voir/5717). Sırt yazısının uluslararası standardı [`ISO 6357`](https://www.iso.org/standard/12665.html) yalnızca Latin, Yunan ve Kiril harflerini kapsar. Web standartlarını belirleyen [`W3C`](https://www.w3.org/TR/alreq/), Arap alfabesi için iki yönü de kaydediyor ve seçimin bölgeye ya da yazara göre değişebileceğini söylüyor."
+    },
+    {
+      "p": "Bu yüzden kitabın kendisinden yola çıkıyoruz; buradan sonrası kendi çıkarımımız. Kitap ön kapağı üstte yatarken harflerin tepesi yukarıya, yani ön kapağa bakıyorsa yazı düz durur. Rafta ön kapak, Soranice kitabın sırtının solunda kalır; öyleyse harfler sola yatar: InDesign’da dönüş açısı `90°` olur, `−90°` değil. Soranice sağdan başladığı için de döndürülen yazı sırtın başından başlar ve aşağı iner."
+    },
+    {
+      "table": {
+        "head": [
+          "Soranice kitapta",
+          "Yazının akışı",
+          "Ön kapak üstteyken"
+        ],
+        "rows": [
+          [
+            "Soranice ad, sola `90°`",
+            "baştan eteğe",
+            "düz"
+          ],
+          [
+            "Soranice ad, sağa `−90°`",
+            "etekten başa",
+            "baş aşağı"
+          ],
+          [
+            "Latin harfli ad, sola `90°`",
+            "etekten başa",
+            "düz"
+          ],
+          [
+            "Latin harfli ad, sağa `−90°`",
+            "baştan eteğe",
+            "baş aşağı"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Soranice adla Latin harfli ad aynı sırtta birlikte düz durabilir, ama karşıt uçlardan başlar: Soranice ad baştan, Latin harfli ad ise Fransız kitaplarındaki gibi etekten. Okur başını bir kez yana eğer, ikisini de okur. İngilizce ad da baştan başlasın derseniz ikisinden biri baş aşağı kalır."
+    },
+    {
+      "h": "Sırt 8 mm’den inceyse boş bırakın"
+    },
+    {
+      "p": "Katlama ve yapıştırma hiçbir zaman milimi milimine tutmaz: KDP sırtın her iki yanında 1,6 mm kayma payı bırakır; böylece 6 mm’lik sırtta yazıya 2,8 mm kalır. Soranice yükseklik ister: ücretsiz Vazirmatn yazı tipinde, sonraki harfe bitişen ڵ harfinin üstündeki işaretten ڕ harfinin altındaki işarete kadar puntonun 1,38 katını ölçtük. Buna göre 6 mm’lik sırt 6 puntoyu bile almaz; 8 mm’lik sırt neredeyse 10 punto, 12 mm’lik sırt 18 punto alır."
+    },
+    {
+      "p": "Bu yüzden Soranice ad için 8 mm, Latin harfli kısa bir ad için yaklaşık 6 mm makul bir sınırdır. Sırt daha inceyse ön kapağın rengi sırtı dönüp arka kapağa kadar sürsün; tam kat yerinde değişen renk, kaymanın her milimetresini ele verir."
+    },
+    {
+      "h": "Barkod sırtın yanında kalır"
+    },
+    {
+      "p": "Kitabın barkodu, ISBN’yi taşıyan bir `EAN-13` kodudur. Boş kenarlarıyla birlikte [nominal ölçüsü](https://www.gs1.at/sites/default/files/2020-05/Kurzinfo-GS1-Austria-EAN-UPC.pdf) `37.29 × 25.93 mm`; %80’e kadar küçültülebilir, o zaman `29.83 × 20.74 mm` olur. Kenarları beyaz bırakın, çünkü barkod okuyucunun onlara ihtiyacı var; ISBN’yi çizgilerin yukarısına yazın ve barkodu hiçbir zaman ayna görüntüsüne çevirmeyin."
+    },
+    {
+      "p": "[ISBN kılavuzu](https://www.nb.no/content/uploads/2018/04/ISBN-International-Users-Manual-7th-edition_absolutely_final.pdf) arka kapağın sağ alt bölümünü, sırtın yakınını önerir. Sağdan açılan kitapta bunlar iki ayrı köşedir, çünkü orada sırt arka kapağın sol kenarındadır. KDP’nin şablonu sol alt köşeyi, sırtın yanını seçer; siz de aynısını yapabilirsiniz."
+    },
+    {
+      "h": "Hepsini alt alta toplayın"
+    },
+    {
+      "p": "Bir `A5` kitap `148 × 210 mm` ölçüsündedir. Örneğimizdeki sırtla açık kapağın eni `148 + 12.6 + 148 = 308.6 mm` eder; dört kenara 3 mm [taşma payı](/blog/three-millimetres) ekleyince sayfanız `314.6 × 216 mm` olur. Kapak kulakları bu ölçüye ayrıca eklenir, ön kapağınki solda; genişliklerini matbaaya sorun."
+    },
+    {
+      "h": "Sonra masanın çevresini dolaşın"
+    },
+    {
+      "p": "Dosyayı %100 ölçekte yazdırın, kesin ve makete ya da aynı kalınlıkta herhangi bir kitaba sarın. Masaya koyun: ön kapak üstte, sırt sağınızda. O yana geçin; kitabın adı düz durmalı. Sonra kapak sarılı maketi dosyayla birlikte matbaaya götürün."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kitabın sırt kalınlığı nasıl hesaplanır?",
+      "a": "Sayfa sayısını ikiye bölün, bir yaprağın kalınlığıyla çarpın ve kapağın kalınlığını iki kez ekleyin. Kâğıt 0,12 mm, kapak 0,3 mm ise 320 sayfa için: 160 × 0,12 + 0,6 = 19,8 mm. Sert kapakta mukavvaların kalınlığı da eklenir; bunu ciltçiye sorun."
+    },
+    {
+      "q": "Her Kürtçe kitap sağdan mı açılır?",
+      "a": "Hayır. Buna dil değil, alfabe karar verir. Arap harfli Soranice kitap sağdan açılır. Latin harfli Kurmanci kitap ise soldan sağa okunur, bu yüzden kapağı İngilizce kitabınki gibi hazırlanır."
+    },
+    {
+      "q": "Irak’tan alınan bir ISBN nasıl görünür?",
+      "a": "Numara 13 hanelidir ve `978-9922` ile başlar; bu ön ek Irak için 2017’de duyuruldu. [Irak’ın ISBN ajansını](https://isbn-international.org/node/295) Irak Yayıncılar Birliği yürütüyor."
+    }
+  ]
+}

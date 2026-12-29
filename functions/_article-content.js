@@ -1,5 +1,7 @@
 /* Render a published journal row into the existing reader. The client fills
    these same elements after /api/journal loads; no crawler-only copy is added. */
+import { coverOf, nextCards, readNext, tagKey } from './_journal.js';
+
 const SITE = 'https://bqurtas.com';
 const LANGS = new Set(['en', 'ku', 'kmr', 'ar', 'fr', 'tr', 'sv']);
 const text = value => typeof value === 'string' ? value : '';
@@ -22,14 +24,16 @@ function coverUrl(value) {
 }
 
 /* "Jun 2026", as the journal keeps it: the month and the digits as the page's language writes
-   them, the same as dateIn in enhance.js. The names come from the dictionaries (blog.months). */
+   them, the same as dateIn in enhance.js. The names come from the dictionaries (blog.months).
+   An opened article says the day too, when the day it went out lies in that month. */
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const digitsIn = (value, language) => /^(?:ku|ar)$/.test(language)
   ? String(value).replace(/[0-9]/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]) : String(value);
-function dateIn(value, names, language) {
+function dateIn(value, names, language, day) {
   const found = /^\s*([a-z]{3,9})\.?\s+(\d{4})\s*$/i.exec(value);
-  const month = found && text(names).split('|')[MONTHS.indexOf(found[1].slice(0, 3).toLowerCase())];
-  return (month ? month + ' ' + digitsIn(found[2], language) : value).toLocaleUpperCase(language === 'tr' ? 'tr' : 'en');
+  const at = found ? MONTHS.indexOf(found[1].slice(0, 3).toLowerCase()) : -1, month = text(names).split('|')[at];
+  const first = day.startsWith(found?.[2] + '-' + String(at + 1).padStart(2, '0') + '-') ? Number(day.slice(8)) + ' ' : '';
+  return (month ? digitsIn(first, language) + month + ' ' + digitsIn(found[2], language) : value).toLocaleUpperCase(language === 'tr' ? 'tr' : 'en');
 }
 
 export function articleContent(post, lang = 'en', dictionary = {}) {
@@ -43,14 +47,16 @@ export function articleContent(post, lang = 'en', dictionary = {}) {
   const title = field('title');
   const date = text(post.date) || (text(post.created_at) && Number.isFinite(Date.parse(post.created_at))
     ? new Date(post.created_at).toLocaleDateString('en', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : '');
+  const day = Number.isFinite(Date.parse(text(post.created_at))) ? new Date(post.created_at).toISOString().slice(0, 10) : '';
   const minutes = Number.isInteger(post.read_minutes) && post.read_minutes > 0 ? post.read_minutes : 4;
   return {
     id: String(post.id ?? ''),
     title,
     subtitle: field('subtitle'),
     paragraphs: field('body').split(/\n\s*\n/).map(value => value.trim()).filter(Boolean),
-    tag: text(post.tag) || 'Note',
-    date: dateIn(date, dictionary['blog.months'], language),
+    tag: text(dictionary[tagKey(post.tag)]) || text(post.tag) || 'Note',
+    date: dateIn(date, dictionary['blog.months'], language, day),
+    day,
     read: (text(dictionary['blog.minRead']) || '{n} MIN READ').replace('{n}', digitsIn(minutes, language)),
     cover: coverUrl(post.cover),
     back: text(dictionary['rd.back']) || 'Back',
@@ -58,7 +64,9 @@ export function articleContent(post, lang = 'en', dictionary = {}) {
   };
 }
 
-export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '', dictionary = {} } = {}) {
+/* html: the words of one of the journal's own articles, written by the build (scripts/journal-format.mjs).
+   A note from the Studio never has it: its text is escaped here, paragraph by paragraph. */
+export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '', dictionary = {}, html = '' } = {}) {
   const article = articleContent(post, lang, dictionary);
   /* the lone Sorani «و» stays with the word before it, as the reader writes it (keepWaw, enhance.js) */
   if (lang === 'ku') {
@@ -70,26 +78,47 @@ export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '',
     const classes = new Set((el.getAttribute('class') || '').split(/\s+/).filter(Boolean));
     classes.add('is-open');
     el.setAttribute('class', [...classes].join(' '));
-    el.setAttribute('aria-hidden', 'false');
+    /* On its own page the article is the page, not a window over it: programs that take the text out
+       of a page (Mozilla's Readability and the many AI tools built on it) throw a modal dialog away. */
+    el.removeAttribute('aria-hidden');
     el.removeAttribute('inert');
-    el.setAttribute('role', 'dialog');
-    el.setAttribute('aria-modal', 'true');
-    el.setAttribute('aria-labelledby', 'rdTitle');
     el.setAttribute('data-server-post', article.id);
+  } });
+  /* The rooms behind the article stay in the page, closed to keyboards, screen readers and to
+     programs that look for the main text; Google takes no snippet from them. The reader opens
+     them again when it closes (siteBehind, enhance.js). */
+  rewriter.on('#bqPageStage', { element(el) {
+    el.setAttribute('aria-hidden', 'true');
+    el.setAttribute('inert', '');
+    el.setAttribute('data-nosnippet', '');
   } });
   rewriter.on('#rdTitle', { element(el) {
     el.tagName = 'h1';
     el.setInnerContent(article.title);
   } });
-  for (const [id, value] of Object.entries({ rdTag: article.tag, rdDate: article.date,
+  for (const [id, value] of Object.entries({ rdTag: article.tag,
     rdRead: article.read, rdHighlight: article.subtitle })) rewriter.on('#' + id, setText(value));
+  rewriter.on('#rdDate', { element(el) {
+    if (article.day) el.setAttribute('datetime', article.day);
+    el.setInnerContent(article.date);
+  } });
+  /* the words' name (slug.language) tells the browser that they are here already: it keeps them */
   rewriter.on('#rdText', { element(el) {
-    el.setInnerContent(article.paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join(''), { html: true });
+    if (html) el.setAttribute('data-words', post.slug + '.' + lang);
+    el.setInnerContent(html || article.paragraphs.map(paragraph => '<p>' + escape(paragraph) + '</p>').join(''), { html: true });
+  } });
+  rewriter.on('#rdMoreGrid', { element(el) {
+    el.setInnerContent(nextCards(readNext(post.slug, post.tag), lang, dictionary), { html: true });
   } });
   rewriter.on('#rdImg', { element(el) {
-    el.setAttribute('alt', article.title);
+    /* the journal's own cover is a drawing under a title that says it already; a note's picture may be anything */
+    el.setAttribute('alt', html ? '' : article.title);
     if (article.cover) {
       el.setAttribute('src', article.cover);
+      if (html) {
+        el.setAttribute('srcset', coverOf(post.slug, '-800.webp') + ' 800w, ' + coverOf(post.slug) + ' 1600w');
+        el.setAttribute('sizes', '(max-width: 760px) 92vw, 720px');
+      }
       el.removeAttribute('hidden');
     } else {
       el.removeAttribute('src');

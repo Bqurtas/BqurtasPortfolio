@@ -332,13 +332,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const URL_LANGS = ['ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];   // en has no prefix
   const setDocTitle = () => {
     const d = window.BQ_DICT || {};
-    const room = document.body.dataset.room || 'design';
+    /* The language is set before the router has opened a room: the server's own word stands until then. */
+    const room = document.body.dataset.room || document.documentElement.dataset.room || 'design';
+    /* An open article names the page (writeReader, enhance.js). Its list may come late or not at all. */
+    if (room === 'blog' && document.getElementById('reader')?.classList.contains('is-open')) return;
     /* An open Design Room tab keeps the title the server sent for
        /design/<tab>; the room's own title belongs to All Work. */
     const tab = room === 'portfolio' ? document.querySelector('#portfolio .tab.is-active[data-filter]') : null;
     const t = (tab && d['meta.title.tab.' + tab.dataset.filter]) || d['meta.title.' + room];
     if (t) document.title = t;
   };
+  window.__bqRoomTitle = setDocTitle;
   /* Home (#design, '/') is the front door, named Home under the rail mark; the
      rail's 01 is the Design Room (#portfolio, '/design'). */
   const roomLabelKeys = {
@@ -898,7 +902,9 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (menuStageHidden !== null) {
       menuPageState.forEach((inert, element) => { element.inert = inert; });
       menuPageState.clear();
-      if (menuStageHidden.value === null) menuStage.removeAttribute('aria-hidden');
+      /* The article that had closed the page may have been left through the menu (siteBehind, enhance.js). */
+      const articleLeft = menuStageHidden.value === 'true' && !document.getElementById('reader')?.classList.contains('is-open');
+      if (menuStageHidden.value === null || articleLeft) menuStage.removeAttribute('aria-hidden');
       else menuStage.setAttribute('aria-hidden', menuStageHidden.value);
       menuStageHidden = null;
     }
@@ -1610,6 +1616,14 @@ document.addEventListener('DOMContentLoaded', () => {
   let mHeights = [];   // tracked heights from exact manifest aspect ratios
   const CARD_GAP = 16;
   const CAPTION_EST = 48;
+  /* A work's own name may take several lines, with its category under them. An estimate is
+     enough here: it only keeps the columns level (13 px letters are about 6.6 px wide). */
+  const captionHeight = (item, colWidth) => {
+    const name = window.BQ_GALLERY?.nameIn?.(item.name, document.documentElement.dataset.lang);
+    if (!name) return CAPTION_EST;
+    const width = name.length * 6.6;
+    return width + 60 < colWidth ? CAPTION_EST : CAPTION_EST + 14 + (Math.ceil(width / colWidth) - 1) * 17;
+  };
 
   /* The gallery's own share of the growth every other card has (viewportContentScale): only
      beside the rail, and never more than the width carries on a monitor turned on its side. */
@@ -1697,7 +1711,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const source = entry.item || {};
     const mediaWidth = Number(source.width) || Number(media && media.getAttribute('width')) || 4;
     const mediaHeight = Number(source.height) || Number(media && media.getAttribute('height')) || 5;
-    heights[i] += Math.round(colWidth * mediaHeight / mediaWidth) + (CAPTION_EST + CARD_GAP) * grow;
+    heights[i] += Math.round(colWidth * mediaHeight / mediaWidth) + (captionHeight(source, colWidth / grow) + CARD_GAP) * grow;
     /* The small picture is 320 px wide. On a very large screen a column is wider than that, and
        there the card takes its original, which still loads only when it comes near. */
     if (media && media.tagName === 'IMG' && source.url && colWidth > 340 && !media.dataset.original) {
@@ -2361,6 +2375,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = pool[cur];
         const title = item.sourceEl?.dataset.title || item.title || '';
         caption.textContent = title;
+        // A work's own name is read as it is written; a numbered title keeps the label's capitals.
+        if (item.sourceEl ? 'named' in item.sourceEl.dataset : item.named) caption.dataset.named = '';
+        else delete caption.dataset.named;
         if (lbMedia?.tagName === 'IMG') lbMedia.alt = title;
         const position = `${cur + 1} / ${pool.length}`;
         counter.textContent = /^(ku|ar)$/.test(locale())

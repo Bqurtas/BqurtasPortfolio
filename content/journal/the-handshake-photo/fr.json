@@ -1,0 +1,142 @@
+{
+  "title": "Deux secondes pour photographier une poignée de main",
+  "subtitle": "Ce qu’il faut préparer, où se placer, quels instants guetter et comment choisir une photo officielle qui soit juste envers les deux personnes.",
+  "short": [
+    "Préparez tout avant que la porte ne s’ouvre : convenez de la place des deux personnes, testez la lumière sur un collègue, dégagez l’arrière-plan et laissez les drapeaux au protocole.",
+    "L’appareil principal, en 24-70 mm et à `1/250 s` ou plus vite, vise droit entre les deux personnes. Un second, de côté, en 70-200 mm, guette les visages et les mains.",
+    "Choisissez l’image où chacun garde sa dignité, écrivez qui, où, quand et quoi, et laissez de l’air sur les bords pour les formats `4:5` et `9:16`."
+  ],
+  "body": [
+    {
+      "p": "Le document le plus demandé aux Archives nationales des États-Unis n’est pas la Constitution. C’est [la photo d’une poignée de main](https://nsarchive2.gwu.edu/nsa/elvis/elnix.html) : Elvis Presley et le président Nixon, le 21 décembre 1970. Ollie Atkins, photographe de la Maison-Blanche, [a pris 28 images](https://www.nixonlibrary.gov/research/research-frequently-asked-questions-faqs) de cette visite, et le monde en a retenu une. S’assurer qu’une telle image existe prend bien plus de temps que la poignée de main."
+    },
+    {
+      "h": "Une poignée de main dure moins qu’on ne le croit"
+    },
+    {
+      "p": "Les ingénieurs qui apprennent aux robots à serrer la main ont mesuré le geste humain. Dans [les études qu’ils comparent](https://arxiv.org/abs/2102.07193), un salut dure en moyenne de 0,7 à 2 secondes, et les mains vont et viennent deux à quatre fois par seconde. Devant les appareils, les gens tiennent parfois plus longtemps, mais personne ne vous le promet. À 10 images par seconde, deux secondes vous en donnent 20, et il vous en faut une avec quatre yeux ouverts."
+    },
+    {
+      "p": "C’est le mouvement qui décide de la vitesse d’obturation. Une main qui oscille sur 8 cm, trois fois par seconde, parcourt jusqu’à 13 mm en `1/60 s`, et seulement 3 mm en `1/250 s`. Avec un 35 mm à `f/4` sur un plein format, à 4,2 m, tout est net entre 3 et 7 m. Ces calculs sont les nôtres. Commencez donc à `1/250 s` et `f/4`, et laissez monter les ISO : le bruit se pardonne, une main floue, non."
+    },
+    {
+      "h": "La photo se fait avant l’arrivée des invités"
+    },
+    {
+      "ul": [
+        "**L’emplacement.** Convenez avec le responsable du protocole de l’endroit où les deux personnes s’arrêteront, et marquez-le d’un petit bout d’adhésif.",
+        "**La lumière.** Placez un collègue sur la marque et mesurez sur son visage. Une fenêtre et des lampes jaunes donnent ensemble [une peau de deux couleurs](/blog/one-window-portrait) ; demandez quelles lampes peuvent être éteintes.",
+        "**Les drapeaux.** Leur ordre suit le protocole de celui qui reçoit. [Au Canada](https://www.canada.ca/en/canadian-heritage/services/flag-canada-etiquette/position-honour.html), par exemple, la place d’honneur est à la gauche du spectateur quand il y a deux drapeaux, et au centre quand il y en a trois. Votre hôte suit peut-être d’autres règles. Demandez, et ne déplacez jamais un drapeau vous-même.",
+        "**L’arrière-plan.** Regardez derrière les têtes : des câbles, un panneau de sortie, une lampe qui semble pousser dans les cheveux de quelqu’un. Si quelque chose gêne, demandez que la marque soit déplacée.",
+        "**Le déroulé.** Quelle porte, qui parle, ce qui se signe, à quel moment la presse doit sortir."
+      ]
+    },
+    {
+      "h": "Deux appareils, deux missions"
+    },
+    {
+      "fig": "handshake-plan",
+      "caption": "La salle vue de dessus : l’appareil principal vise droit entre les deux personnes, le second travaille de côté.",
+      "legend": [
+        "Les drapeaux",
+        "Les deux personnes",
+        "L’appareil principal",
+        "Le second appareil"
+      ]
+    },
+    {
+      "p": "L’appareil principal se place dans l’axe, c’est-à-dire sur la ligne qui passe entre les deux personnes, à hauteur des yeux et avec un 24-70 mm. De là, toutes deux ont la même taille. À 45° sur le côté, et à une distance de 4,2 m, la plus proche paraît environ 16 % plus grande (notre calcul, pour deux personnes à 90 cm l’une de l’autre), et une photo officielle ne doit grandir personne."
+    },
+    {
+      "p": "Le second appareil, lui, peut s’y placer, car sa mission est autre. Avec un 70-200 mm, il cherche les visages, les mains qui se serrent, une main posée sur un bras. Convenez d’avance des deux emplacements, pour qu’aucun photographe ne se retrouve sur l’image de l’autre."
+    },
+    {
+      "h": "Reculez pour que la photo tienne sur un téléphone"
+    },
+    {
+      "p": "Une image `3:2` recadrée en `4:5` garde 53 % de sa largeur ; en `9:16`, elle n’en garde que 37,5 %. Deux personnes qui se serrent la main occupent environ 1,6 m de large, selon notre estimation. Pour que toutes deux survivent au recadrage vertical, l’image entière doit couvrir environ 4,3 m. Voici où vous placer pour cela :"
+    },
+    {
+      "table": {
+        "head": [
+          "Objectif (plein format)",
+          "Distance"
+        ],
+        "rows": [
+          [
+            "24 mm",
+            "2,9 m"
+          ],
+          [
+            "35 mm",
+            "4,2 m"
+          ],
+          [
+            "50 mm",
+            "6 m"
+          ],
+          [
+            "70 mm",
+            "8,4 m"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Le graphiste qui fera de votre photo une publication ou une page a encore besoin de deux choses. La première est la poignée de main entière, car une main coupée [ne se rajoute pas après coup](/blog/what-you-may-not-move). La seconde est le fichier d’origine, avec sa date et sa légende à l’intérieur, et non une copie sortie d’une messagerie."
+    },
+    {
+      "note": "Si la salle est trop petite pour ces distances, tournez le second appareil à la verticale pour le format story. Ne compensez pas en avançant avec une focale plus courte : sur les bords d’une image très large, les silhouettes s’étirent."
+    },
+    {
+      "h": "Six instants, dont un seul est la poignée de main"
+    },
+    {
+      "ol": [
+        "**L’arrivée.** Le premier regard entre eux, souvent plus libre que tout ce qui suit.",
+        "**La poignée de main.** Commencez à déclencher dès que les mains se tendent, pas quand elles se rejoignent.",
+        "**Face aux photographes.** Tous deux se tournent vers vous, mais pas longtemps. Dites un mot, assez fort pour les deux.",
+        "**Le moment de s’asseoir.** Attendez que les vestes et les chaises aient fini de bouger.",
+        "**La signature.** Une image des stylos et des visages, une autre des dossiers qui changent de mains.",
+        "**L’au revoir.** Le programme est fini et les visages se détendent. Ne rangez pas trop tôt."
+      ]
+    },
+    {
+      "p": "Le premier et le dernier appartiennent au photographe qui a le droit de rester dans la pièce. [Cecil Stoughton](https://time.com/archive/7044626/behind-the-scenes-with-jfk-newly-released-photos), premier photographe officiellement nommé à la Maison-Blanche, a commencé en 1961. Sous Lyndon Johnson, Yoichi Okamoto [arrivait tôt dans le Bureau ovale](https://slate.com/culture/2011/11/say-cheese-mr-president.html) et laissait exprès sans réponse le bonjour du président ; au bout de trois semaines environ, Johnson ne le saluait plus. Un jour, pendant une réunion du cabinet, il a pris ses photos à quelques centimètres du visage de Johnson, puis il est sorti. Quelques minutes plus tard, Johnson le rappelait pour qu’il prenne la photo."
+    },
+    {
+      "h": "Choisissez une photo juste envers les deux"
+    },
+    {
+      "p": "Devant l’ordinateur, demandez-vous d’abord quelles images sont justes, et ensuite seulement laquelle est la plus forte. Les deux visages visibles, les yeux ouverts, les mains entières, personne de coupé par un drapeau ou par une hampe. Puis un test : cachez de la main la moitié gauche de l’image, puis la moitié droite. Chacun doit pouvoir accepter celle où il figure. Écartez toute image qui ridiculise l’un des deux, par un clignement d’yeux ou une main restée en l’air, même si elle devait circuler davantage."
+    },
+    {
+      "h": "En kurde, la légende part de la droite"
+    },
+    {
+      "p": "Une légende dit qui, quoi, où, quand et pourquoi ; [World Press Photo](https://www.worldpressphoto.org/contest/what-is-required-in-captions) demande exactement ces cinq réponses à ses candidats, et veut savoir si quelqu’un a été prié de poser. Les noms suivent l’ordre de l’image, et c’est ici que les langues se séparent. En français comme en anglais, le lecteur part du bord gauche, et la légende dit « de gauche à droite ». Un lecteur kurde ou arabe part de la droite : écrivez donc « de droite à gauche »."
+    },
+    {
+      "p": "Le protocole en fait plus qu’un détail. [La place d’honneur est à la droite de celui qui reçoit](https://www.protocol.dubai.ae/en/about/protocol-activities/), soit, vue de l’appareil, à gauche de l’image. La légende d’une même photo commence donc d’ordinaire par l’invité en français et en anglais, et par l’hôte en kurde. Quand vous traduisez une légende, inversez aussi l’ordre des noms."
+    },
+    {
+      "note": "Un modèle à copier : « De droite à gauche : nom et fonction, nom et fonction. Ce qu’ils font. Salle, ville, date. Photo : nom du photographe. »"
+    },
+    {
+      "h": "Répétez la scène cette semaine avec deux collègues"
+    },
+    {
+      "p": "Collez un bout d’adhésif au sol, placez-vous à 4,2 m avec un 35 mm, et demandez à deux collègues d’entrer et de se serrer la main dix fois, sans vous prévenir du moment. Comptez les images où les quatre yeux sont ouverts et les deux mains entières, puis recadrez la meilleure en `9:16`. Si les deux personnes y sont encore, la vraie porte peut s’ouvrir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quel objectif pour une poignée de main officielle ?",
+      "a": "Un zoom 24-70 mm sur l’appareil principal, réglé vers 35 mm à quatre mètres, et un 70-200 mm sur le second. Si vous n’avez qu’un appareil, prenez le 24-70 mm et restez dans l’axe qui passe entre les deux personnes."
+    },
+    {
+      "q": "Peut-on demander de refaire la poignée de main ?",
+      "a": "Si vous êtes le photographe officiel, adressez-vous au responsable du protocole, pas aux invités, et précisez dans la légende que le geste a été répété pour les photographes. Si vous travaillez pour un média, ne le demandez pas : une photo de presse ne se met pas en scène."
+    }
+  ]
+}

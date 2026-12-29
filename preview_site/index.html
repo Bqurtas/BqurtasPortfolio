@@ -9,20 +9,20 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=c692fa45c735" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=3db6e4e68671" />
   <link rel="preload" as="style" href="css/fonts.css?v=ea1924c4a69b" />
   <link rel="preload" as="style" href="css/experience.min.css?v=904b6a5e2342" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=e7170d450a70" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=17d60aeb6cf1" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=8b000ff8361a" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=f7360f4beb96" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=b51206b990c0" />
-  <link rel="preload" as="script" href="js/gallery.v420.min.js?v=4c30cec9d088" />
-  <link rel="modulepreload" href="js/recent-work.min.js?v=af0ee3748474" />
-  <link rel="modulepreload" href="js/recent-publications.js?v=bf2ad4155a3c" />
-  <link rel="preload" as="script" href="js/film.min.js?v=18977603f199" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=f0d7e4f20b22" />
+  <link rel="preload" as="script" href="js/gallery.v420.min.js?v=ee0cb9886bce" />
+  <link rel="modulepreload" href="js/recent-work.min.js?v=04ec538ac01b" />
+  <link rel="modulepreload" href="js/recent-publications.js?v=d3ac44cb74ab" />
+  <link rel="preload" as="script" href="js/film.min.js?v=19a69b357bb3" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
   <link rel="preload" as="script" href="js/motion.01ac3ac59465.min.js?v=01ac3ac59465" />
@@ -64,6 +64,7 @@
   <!-- Language alternates (hreflang) — every language is its own link -->
   <link rel="alternate" hreflang="en" href="https://bqurtas.com/" data-alt-lang="en" />
   <link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" data-alt-lang="ku" />
+  <link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" data-alt-lang="ku" />
   <link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" data-alt-lang="kmr" />
   <link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" data-alt-lang="ar" />
   <link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" data-alt-lang="fr" />
@@ -85,7 +86,7 @@
   <meta property="og:site_name" content="Barakat Qurtas" />
   <meta property="og:title" content="Barakat Qurtas — Kurdish Designer &amp; Creative Technologist" />
   <meta property="og:description" content="Identity, editorial, photography, motion, content, AI-assisted production and web experiences — one multidisciplinary practice based in Hewlêr, Kurdistan." />
-  <meta property="og:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=6" />
+  <meta property="og:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=7" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -103,7 +104,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Barakat Qurtas — Kurdish Designer &amp; Creative Technologist" />
   <meta name="twitter:description" content="A multidisciplinary creative practice in Hewlêr spanning identity, print, photography, motion, content, AI and the web." />
-  <meta name="twitter:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=6" />
+  <meta name="twitter:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=7" />
   <meta name="twitter:creator" content="@bqurtas" />
 
   <!-- Structured data: Person -->
@@ -961,9 +962,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=965fafe8f9cc" data-href="css/style.v417.min.css?v=965fafe8f9cc" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=c692fa45c735">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=965fafe8f9cc"></noscript>
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=fce282973c80" data-href="css/style.v417.min.css?v=fce282973c80" fetchpriority="high" id="bqFullCss">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=3db6e4e68671">
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=fce282973c80"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -1043,7 +1044,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=ea1924c4a69b">
   <link rel="stylesheet" href="css/experience.min.css?v=904b6a5e2342">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=e7170d450a70">
+  <link rel="stylesheet" href="css/polish.min.css?v=17d60aeb6cf1">
   <link rel="stylesheet" href="css/recent-work.min.css?v=4edfd0432833">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=6a2eaaaabe28">
@@ -1354,10 +1355,73 @@
     </div>
   </div>
 
+  <!-- ===== BLOG POST READER =====
+       It stands before the rooms: a reader that runs no scripts (most AI assistants, a search
+       engine's first pass) then meets the article first on an article's page, not the home page. -->
+  <div class="reader" id="reader" aria-hidden="true" inert>
+    <article class="reader-panel" role="article">
+      <div class="reader-bar">
+        <button class="reader-back" id="readerBack" aria-label="Back" data-i18n-aria="rd.back"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="rd.back">Back</span></button>
+        <button class="reader-close" id="readerClose" aria-label="Close" data-i18n-aria="a11y.close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="reader-scroll" id="rdScroll">
+        <div class="reader-body">
+          <span class="reader-tag mono" id="rdTag"></span>
+          <h2 class="reader-title" id="rdTitle"></h2>
+          <div class="reader-meta">
+            <a class="reader-author" href="/bio" data-route="bio" rel="author">
+              <img src="assets/avatar.webp" alt="" width="124" height="124" />
+              <span><strong id="rdAuthor" data-i18n="name.full">Barakat Qurtas</strong><small class="mono" data-i18n="float.designer">Designer · Hewlêr</small></span>
+            </a>
+            <span class="reader-meta-dot" aria-hidden="true">·</span>
+            <time class="mono reader-date" id="rdDate"></time>
+            <span class="reader-meta-dot" aria-hidden="true">·</span>
+            <span class="mono reader-read" id="rdRead"></span>
+          </div>
+          <figure class="reader-cover"><img id="rdImg" alt="" /></figure>
+          <p class="reader-highlight" id="rdHighlight"></p>
+          <div class="reader-text" id="rdText"></div>
+
+          <!-- Like · comments · share -->
+          <div class="reader-engage">
+            <button class="reader-like" id="rdLike" aria-pressed="false">
+              <i class="fa-solid fa-heart"></i> <span id="rdLikeCount">0</span> <small data-i18n="rd.likes">likes</small>
+            </button>
+            <span class="reader-engage-count mono" id="rdCommentCount">0 comments</span>
+            <button class="reader-share" id="rdShare" aria-label="Share" data-i18n-aria="rd.share" title="Share this post">
+              <i class="fa-solid fa-arrow-up-from-bracket"></i> <small data-i18n="rd.share">Share</small>
+            </button>
+          </div>
+
+          <div class="reader-comments" id="rdComments"></div>
+
+          <form class="reader-comment-form" id="rdCommentForm">
+            <div class="reader-comment-row">
+              <input type="text" id="rdCommentName" aria-label="Your name" data-i18n-aria="a11y.yourName" placeholder="Your name" data-i18n-ph="cf.name.ph" autocomplete="name" />
+              <button type="submit" aria-label="Post comment" data-i18n-aria="a11y.postComment"><span data-i18n="rd.post">Post</span> <i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+            <textarea id="rdCommentText" aria-label="Comment" data-i18n-aria="a11y.comment" placeholder="Share a thought…" data-i18n-ph="rd.cmt" rows="2"></textarea>
+          </form>
+        </div>
+
+        <!-- More posts (instead of a footer) -->
+        <nav class="reader-more" id="readerMore" aria-label="More posts" data-i18n-aria="a11y.morePosts">
+          <div class="reader-more-head">
+            <button class="reader-more-nav" id="rdPrev" aria-label="Previous post" data-i18n-aria="a11y.previousPost"><i class="fa-solid fa-arrow-left"></i></button>
+            <span class="reader-more-title" data-i18n="rd.more">More from the journal</span>
+            <button class="reader-more-nav" id="rdNext" aria-label="Next post" data-i18n-aria="a11y.nextPost"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="reader-more-grid" id="rdMoreGrid"></div>
+        </nav>
+      </div>
+      <button class="reader-top" id="rdTop" aria-label="Back to top" data-i18n-aria="footer.backtop"><i class="fa-solid fa-arrow-up"></i></button>
+    </article>
+  </div>
+
   <!-- The visible site becomes the moving editorial card while the menu opens. -->
   <div class="bq-page-stage" id="bqPageStage">
   <!-- ===== MAIN ===== -->
-  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=1cb95ac0d561">
+  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=b9ab08c32eb4">
 
     <!-- ============================================================
          HOME — the front door (/): the story in cards, "From pencil to Illustrator"
@@ -2672,7 +2736,7 @@
     <!-- ============================================================
          ROOM 03 — BIOGRAPHY
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=58220a258aeb">
+    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=b86c82406129">
       <div class="room-hero paper-sheet" data-paper="bio-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3558,67 +3622,6 @@
     </div>
   </div>
 
-  <!-- ===== BLOG POST READER ===== -->
-  <div class="reader" id="reader" aria-hidden="true" inert>
-    <article class="reader-panel" role="article">
-      <div class="reader-bar">
-        <button class="reader-back" id="readerBack" aria-label="Back" data-i18n-aria="rd.back"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="rd.back">Back</span></button>
-        <button class="reader-close" id="readerClose" aria-label="Close" data-i18n-aria="a11y.close"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <div class="reader-scroll" id="rdScroll">
-        <div class="reader-body">
-          <span class="reader-tag mono" id="rdTag"></span>
-          <h2 class="reader-title" id="rdTitle"></h2>
-          <div class="reader-meta">
-            <span class="reader-author">
-              <img src="assets/avatar.webp" alt="" width="124" height="124" />
-              <span><strong id="rdAuthor" data-i18n="name.full">Barakat Qurtas</strong><small class="mono" data-i18n="float.designer">Designer · Hewlêr</small></span>
-            </span>
-            <span class="reader-meta-dot" aria-hidden="true">·</span>
-            <span class="mono reader-date" id="rdDate"></span>
-            <span class="reader-meta-dot" aria-hidden="true">·</span>
-            <span class="mono reader-read" id="rdRead"></span>
-          </div>
-          <figure class="reader-cover"><img id="rdImg" alt="" /></figure>
-          <p class="reader-highlight" id="rdHighlight"></p>
-          <div class="reader-text" id="rdText"></div>
-
-          <!-- Like · comments · share -->
-          <div class="reader-engage">
-            <button class="reader-like" id="rdLike" aria-pressed="false">
-              <i class="fa-solid fa-heart"></i> <span id="rdLikeCount">0</span> <small data-i18n="rd.likes">likes</small>
-            </button>
-            <span class="reader-engage-count mono" id="rdCommentCount">0 comments</span>
-            <button class="reader-share" id="rdShare" aria-label="Share" data-i18n-aria="rd.share" title="Share this post">
-              <i class="fa-solid fa-arrow-up-from-bracket"></i> <small data-i18n="rd.share">Share</small>
-            </button>
-          </div>
-
-          <div class="reader-comments" id="rdComments"></div>
-
-          <form class="reader-comment-form" id="rdCommentForm">
-            <div class="reader-comment-row">
-              <input type="text" id="rdCommentName" aria-label="Your name" data-i18n-aria="a11y.yourName" placeholder="Your name" data-i18n-ph="cf.name.ph" autocomplete="name" />
-              <button type="submit" aria-label="Post comment" data-i18n-aria="a11y.postComment"><span data-i18n="rd.post">Post</span> <i class="fa-solid fa-paper-plane"></i></button>
-            </div>
-            <textarea id="rdCommentText" aria-label="Comment" data-i18n-aria="a11y.comment" placeholder="Share a thought…" data-i18n-ph="rd.cmt" rows="2"></textarea>
-          </form>
-        </div>
-
-        <!-- More posts (instead of a footer) -->
-        <nav class="reader-more" id="readerMore" aria-label="More posts" data-i18n-aria="a11y.morePosts">
-          <div class="reader-more-head">
-            <button class="reader-more-nav" id="rdPrev" aria-label="Previous post" data-i18n-aria="a11y.previousPost"><i class="fa-solid fa-arrow-left"></i></button>
-            <span class="reader-more-title" data-i18n="rd.more">More from the journal</span>
-            <button class="reader-more-nav" id="rdNext" aria-label="Next post" data-i18n-aria="a11y.nextPost"><i class="fa-solid fa-arrow-right"></i></button>
-          </div>
-          <div class="reader-more-grid" id="rdMoreGrid"></div>
-        </nav>
-      </div>
-      <button class="reader-top" id="rdTop" aria-label="Back to top" data-i18n-aria="footer.backtop"><i class="fa-solid fa-arrow-up"></i></button>
-    </article>
-  </div>
-
   <!-- ===== BEHANCE PROJECT VIEWER ===== -->
   <div class="bh-viewer" id="bhViewer" role="dialog" aria-modal="true" aria-labelledby="bhvTitle" aria-hidden="true" hidden>
     <div class="bhv-bar">
@@ -3662,7 +3665,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=8b000ff8361a"></script>
+  <script defer src="js/i18n.v420.min.js?v=f7360f4beb96"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3679,7 +3682,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=d4c8e95b01ed'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=d27c19a63c50'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -3691,10 +3694,10 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=b51206b990c0"></script>
-  <script defer src="js/gallery.v420.min.js?v=4c30cec9d088"></script>
-  <script type="module" src="js/recent-work.min.js?v=af0ee3748474"></script>
-  <script defer src="js/film.min.js?v=18977603f199"></script>
+  <script defer src="js/main.v420.min.js?v=f0d7e4f20b22"></script>
+  <script defer src="js/gallery.v420.min.js?v=ee0cb9886bce"></script>
+  <script type="module" src="js/recent-work.min.js?v=04ec538ac01b"></script>
+  <script defer src="js/film.min.js?v=19a69b357bb3"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3714,7 +3717,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=8e962f0078cd';
+        s.src = 'js/enhance.v420.min.js?v=fd13f9548a35';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3885,7 +3888,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=9bab8a9ffeca', { updateViaCache: 'none' })
+            .register('/sw.js?v=0049d5cdf687', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

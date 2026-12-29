@@ -1,6 +1,9 @@
 import { ensureCms, getPublishedPost, validCmsId } from './_cms.js';
 import { hasSession, json, returnRateUnit, takeDailyBudget } from './_session.js';
 import { publicMutation, spendPublicDaily } from './_public-cms.js';
+import { isJournalId } from '../_journal.js';
+/* The journal's own articles are part of the release; the Studio's notes are rows. */
+const published = async (DB, id) => isJournalId(id) ? (await ensureCms(DB), true) : Boolean(await getPublishedPost(DB, id));
 const validToken = token => typeof token === 'string' && /^[A-Za-z0-9_-]{8,128}$/.test(token);
 
 /* New likes one post may gain in a day. Like tokens are chosen by the browser,
@@ -121,7 +124,7 @@ export async function onRequestGet({ request, env }) {
   if (!validCmsId(postId)) return json({ ok: false, error: 'invalid-post' }, 400);
   const id = Number(postId);
   try {
-    if (!(await getPublishedPost(env.DB, id))) return json({ ok: false, error: 'post-not-found' }, 404);
+    if (!(await published(env.DB, id))) return json({ ok: false, error: 'post-not-found' }, 404);
     return json(await engagement(env.DB, id, params.get('token')));
   } catch { return json({ ok: false, error: 'content-unavailable' }, 503); }
 }
@@ -132,7 +135,7 @@ export async function onRequestPost({ request, env }) {
   const id = Number(body.post_id);
   try {
     await ensureCms(env.DB);
-    if (!(await getPublishedPost(env.DB, id))) return json({ ok: false, error: 'post-not-found' }, 404);
+    if (!(await published(env.DB, id))) return json({ ok: false, error: 'post-not-found' }, 404);
     if (body.action === 'comment') {
       const name = clean(body.name, true);
       const content = clean(body.body, false);

@@ -1,0 +1,65 @@
+{
+  "title": "Okunacaksa ٤, aranacaksa 4: Kürtçede hangi rakam?",
+  "subtitle": "Üç rakam takımı nasıl davranır: Kürtçe kitap, afiş, fiyat listesi ve videoya hangisi uyar, telefon numarası neden ters döner.",
+  "short": [
+    "Okunacak Soranice metinde ٤ kullanın; Kürdistan Bölgesi hükûmetinin Kürtçe Unicode tablosundaki rakam takımı budur. Fars takımındaki karşılığı `۴`; iki takım yalnızca 4, 5 ve 6’da ayrılır.",
+    "Telefon numarası, ölçü, kod ve video için 4 kullanın. Soldan sağa yön ayarı bu rakamlarla yazılan grupları sırasında tutar; ٠’dan ٩’a rakamlarla yazılanlar ise sağdan dizilmeye devam eder.",
+    "Gözün bir bakışta gördüğü her şeyde tek takım kullanın. Afişte telefon numarası varsa bütün sayılarda 4 kullanılır; yan yana duran iki dilden her biri kendi takımını koruyabilir."
+  ],
+  "body": [
+    {"p": "Cüzdanınızdan 25.000 dinarlık bir banknot çıkarın. Ön yüzün iki köşesinde ٢٥٠٠٠ yazar; tarih de seri numarası da aynı rakamlarla basılmıştır. Arka yüzde, İngilizce kelimelerin arasında, üç kez `25000` geçer. [Irak Merkez Bankası](https://cbi.iq/page/89) her yüze tek bir dil ve tek bir rakam takımı vermiş. Kürtçe bir tasarım için cevabın yarısı budur. Öteki yarısı, sayıyla önce kimin karşılaşacağıdır: okurun mu, makinenin mi?"},
+    {"h": "Takımı yalnızca 4, 5 ve 6 ele verir"},
+    {"p": "Kürtçe işlerde karşımıza üç rakam takımı çıkar. Hint-Arap rakamlarıyla Fars rakamlarında 0, 1, 2, 3, 7, 8 ve 9 aynı biçimdedir. İncelediğimiz `macOS 27.2.1` sürümündeki 26 Arapça font ailesinin 18’inde iki takım da eksiksiz; bunların 17’si bu yedi rakamı tıpatıp aynı çiziyor. Bu yüzden 2027 takvimindeki yıla bakıp hangi takımla yazıldığını söyleyemezsiniz. Oysa 2026, son rakamıyla kendini ele veriyordu."},
+    {"table": {"head": ["Takım", "Unicode", "4, 5, 6", "Kullanıldığı yer"], "rows": [
+      ["Hint-Arap", "`U+0660–U+0669`", "`٤٥٦`", "Irak, doğudaki Arap ülkelerinin çoğu; Soranice"],
+      ["Genişletilmiş Hint-Arap (Fars)", "`U+06F0–U+06F9`", "`۴۵۶`", "İran, Afganistan, Pakistan"],
+      ["Batı", "`U+0030–U+0039`", "`456`", "Mağrip; Latin harfli bütün yazılar"]
+    ]}},
+    {"fig": "numerals", "caption": "Üç takımda 4, 5 ve 6. Öteki yedi rakam ilk iki takımda aynı görünür.", "legend": ["Hint-Arap", "Genişletilmiş Hint-Arap, yani Fars biçimi", "Batı"]},
+    {"p": "Okurun takıldığı yer halkadır. Halka, ٤٥٦ sayısında beştir, `406` sayısında sıfır; tek başına duran ٥ ise ە harfi sanılabilir. Bu yüzden gözün bir bakışta gördüğü her şeye tek bir takım verin: bir afişe, bir karta, bir ekrana."},
+    {"h": "Resmî tablo ٤ diyor, haber siteleri 4 yazıyor"},
+    {"p": "Kürdistan Bölgesi hükûmetine bağlı bilgi teknolojileri dairesinin [Kürtçe Unicode tablosunda](https://web.archive.org/web/20201117194216/http://unicode.ekrg.org/ku_unicodes.html) Soranice için yalnızca ٠’dan ٩’a kadar olan rakamlar yer alır. [Unicode’un Soranice için tuttuğu veriler](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml) de aynı takımı, İran için bile, varsayılan sayar; Mac’in Sorani klavyesi de bu rakamları yazar."},
+    {"p": "Uygulama ise ikiye bölünmüş. Bunu görmek için 29 Aralık 2026’da rakam saydık. Soranice Vikipedi’den rastgele aldığımız 160 maddenin giriş bölümlerindeki 1.662 rakamın 1.608’i ٠’dan ٩’a uzanan takımdandı. Beş Soranice haber sitesinin ana sayfasındaki 2.605 rakamın 2.603’ü 0’dan 9’a uzanan takımdandı. İran’da hazırlanan üç Kürtçe haber sayfasındaki 1.528 rakamın 1.375’i yine 0–9 takımından, yalnızca 17’si Fars rakamıydı. Küçük bir sayım bu, içinde kitap da yok; ama Soranice okuyanların hem ٤ hem 4 ile yaşadığı açık."},
+    {"h": "InDesign’da “Arapça” rakam seçerseniz 0–9 çıkar"},
+    {"p": "Adlar, tarihin kurduğu bir tuzaktır. Üç takımın da kökü Hindistan’dadır. Fırat kıyısındaki Kenneşre’de piskopos olan Severus Sebokht, 662’de [dokuz işaretle hesap yapmayı](https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/) övdü. Sonra doğudaki Araplarla batıdakiler bu işaretleri farklı çizdi. Avrupa, batıdaki biçimleri İspanya üzerinden aldı; bunlar orada, 976 tarihli bir el yazmasında görülür."},
+    {"p": "Bu yüzden Avrupalılar 4 için “Arap rakamı” der; resmî Arapçada ise ٤ “Hint rakamı”dır. InDesign 2027 de aynısını yapar: Arapça Rakamlar (Arabic) seçeneği `0123456789` verir, Hintçe Rakamlar (Hindi) seçeneği ٠١٢٣٤٥٦٧٨٩. Brief yazarken rakamın adını değil, kendisini yazın."},
+    {"h": "Ders kitabındaki ٢ tek köşelidir"},
+    {"p": "Biçim aynı takımın içinde de değişir. Kürtçe ders kitaplarının ٢ rakamı, tek köşede birleşen yatay bir çizgiyle bir gövdeden oluşur; [Noto Arabic projesindeki açık bir talebin](https://github.com/notofonts/arabic/issues/273) görselleri bunu gösteriyor. İncelediğimiz 26 ailenin yalnızca dördü onu böyle çiziyor, ama ücretsiz Noto Kufi Arabic de öyle. Noto Naskh Arabic, Arial ve Times New Roman ise ٢ rakamına derin bir çanak veriyor, dişi düşmüş bir ٣ gibi. Çocuk kitabı için köşeli olanı seçin."},
+    {"h": "Rakamlar yerinde durur, aralarındaki işaretler oynar"},
+    {"p": "Kürtçede de İngilizcede de sayının en büyük basamağı soldadır. İki sayının arasında duran işaret ise başka bir kurala uyar; Kürtçe bir kelimeden sonra [Unicode](https://www.unicode.org/reports/tr9/) üç takıma da aynı davranır. Aşağıda `macOS 27.2.1` üzerinde yazdıklarımız ve ekranda görünenler var; ikisini de soldan okuyun."},
+    {"table": {"head": ["Sayı", "Yazılan", "Görünen"], "rows": [
+      ["Yıl aralığı", "`2010-2020`", "`2020-2010`"],
+      ["Tarih, kısa çizgiyle", "`28-12-2026`", "`2026-12-28`"],
+      ["Tarih, eğik çizgiyle", "`28/12/2026`", "`28/12/2026`"],
+      ["Yüzde", "`50%`", "`%50`"],
+      ["Sıfırın altı", "`-5`", "`5-`"],
+      ["Ölçü", "`1080 × 1920`", "`1920 × 1080`"],
+      ["Telefon", "`0750 000 0000`", "`0000 000 0750`"]
+    ]}},
+    {"p": "Eğik çizgi, nokta, iki nokta ve bölünmez boşluk iki sayıyı bir arada tutar; kısa çizgi, uzun çizgi, `×` ve normal boşluk ise bırakır. Bunların bir kısmı zararsızdır: [Arap alfabesinde de yüzde işareti solda durur](https://www.w3.org/TR/alreq/), yıl aralığı zaten sağdan okunur, ters dönen tarih de aynı günü gösterir. Eksi işareti çizgi sanılabilir, bu yüzden “sıfırın altında 5” yazın. Ama dikey video yatay olup çıkmış, telefon numarasını da artık kimse çeviremez."},
+    {"p": "Alışılmış çare, sayıyı çevresinden yalıtmaktır: önüne `U+2066`, arkasına `U+2069` koymak, webde `dir=ltr` yazmak ya da sayıya soldan sağa akan ayrı bir metin kutusu vermek. Böylece 0’dan 9’a rakamlar ve Fars takımı düzelir. Ama ٠’dan ٩’a rakamlarla yazılmış gruplar ters kalır, çünkü böyle iki sayının arasındaki normal boşluk her zaman sağdan sola akar. Orada bölünmez boşluk, yani `U+00A0` kullanın (Mac’te Option ile boşluk tuşu); denememizde üç takımı da sırasında tuttu."},
+    {"note": "Yalnızca `macOS 27.2.1` ile Chrome 159’un metin motorlarını denedik; InDesign, Illustrator ve After Effects’i denemedik. Hangi programda çalışırsanız çalışın, sayıyı bitmiş dosyada rakam rakam okuyun."},
+    {"h": "Fiyat listesini `11111` ve `22222` ile deneyin"},
+    {"p": "Bütün rakamlar eş genişlikteyse ve sütun sağa hizalıysa fiyatlar kolayca karşılaştırılır, çünkü birler basamağı her takımda sağdadır. Normal kalınlıkta 26 ailenin 19’u ٠’dan ٩’a rakamları eş genişlikte çiziyor. Aynısını 0’dan 9’a rakamlarda yalnızca sekizi yapıyor; yedisinde bu rakamlar hiç yok, Helvetica’dan ödünç alınıyor. Arial yan yana gelen 1’leri birbirine yaklaştırır, bu yüzden `11111` dizisi `22222` dizisinden %11 kısa çıkar. Fiyat sütunlarında kerningi kapatın."},
+    {"h": "Telefon numarası da video da 4 ister"},
+    {"p": "Telefon numarasının son durağı bir makinedir; webde tıklanınca arama başlatan bağlantı [0–9 dışında rakam kabul etmez](https://www.rfc-editor.org/rfc/rfc3966). Videoda da 4 seçin. Öteki takımda, yani ٠’dan ٩’a rakamlarda sıfır bir noktadır; 26 ailede boyu ١ rakamının %14–42’si kadardır ve hızla geçip giden bir sayıda kolayca noktalama işareti sanılır. Sayı bir maskeyle açılıyorsa [önce hangi rakamın göründüğüne](/blog/moving-kurdish-letters) bakın."},
+    {"h": "Tek kural: sayıyla önce kim karşılaşıyor?"},
+    {"p": "Bu tablo bir standart değil, bizim önerimizdir. Aynı afişteki sayıyla hem okur hem makine karşılaşıyorsa kararı makine verir: Kürt okur 4 rakamını tanır, telefon bağlantısı ise ٤ rakamını tanımaz."},
+    {"table": {"head": ["İş", "Rakam", "Nasıl"], "rows": [
+      ["Soranice kitap, dergi, rapor", "٤", "Yıl aralığı kelimeyle: ٢٠١٠’dan ٢٠٢٠’ye"],
+      ["İran’daki okur için Soranice", "٤", "`۴` yalnızca Farsça metinde"],
+      ["Latin harfli Kurmanci", "`4`", "Latin harfli her metindeki gibi"],
+      ["Telefon numaralı afiş ya da kart", "`4`", "Üzerindeki bütün sayılarda"],
+      ["Fiyat listesi, menü", "٤ ya da `4`", "Tek takım, eş genişlik"],
+      ["Ölçü, skor, kod", "`4`", "Yalıtılmış ya da kendi kutusunda"],
+      ["Video, sayaç", "`4`", "Telefon ekranında bakın"],
+      ["Yan yana iki dil", "Kendi rakamları", "Dil başına tek takım"]
+    ]}},
+    {"p": "Gönderdiğiniz son Kürtçe dosyayı açın, içinde ٤, `۴` ve 4 arayın. Aynı sayfada ikisi birden varsa birini seçin. Sonra notlarınızı değil, bitmiş PDF’yi açın ve telefon numarasını orada nasıl yazıyorsa öyle çevirin."}
+  ],
+  "faq": [
+    {"q": "Kürtçede hangi rakamlar kullanılır?", "a": "Soranicede hem ٠’dan ٩’a hem de 0’dan 9’a kadar olan rakamlar kullanılır. Aralık 2026’da saydık: Soranice Vikipedi’den aldığımız 160 maddenin giriş bölümlerindeki 1.662 rakamın 1.608’i ٠’dan ٩’a uzanan takımdandı, yani Kürdistan Bölgesi hükûmetinin Unicode tablosundaki takımdan; beş Soranice haber sitesinin ana sayfasındaki 2.605 rakamın 2.603’ü ise 0–9 takımındandı. Latin harfli Kurmanci’de 0–9 kullanılır."},
+    {"q": "Kürtçede ٤ ile `۴` arasındaki fark nedir?", "a": "İkisi de dört demektir. Soranicede ve Irak’ta ٤ (`U+0664`), İran, Afganistan ve Pakistan’da `۴` (`U+06F4`) kullanılır. Bilgisayar için bunlar iki ayrı karakterdir."},
+    {"q": "Kürtçe metinde telefon numarası neden ters dönüyor?", "a": "Normal boşluk, satırın sağdan sola akışını kesmez; gruplar bu yüzden yer değiştirir. Grupların arasına bölünmez boşluk koyun ya da numarayı boşluksuz yazın."}
+  ]
+}

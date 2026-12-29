@@ -1,0 +1,141 @@
+{
+  "title": "Pixlarna i en kurdisk kelim är inte kvadratiska",
+  "subtitle": "Varför kelimens mönster klättrar i trappsteg, hur tätt vävstolens rutnät egentligen är och hur du ritar ikoner och mönster i ett eget rutnät.",
+  "short": [
+    "I en slitsvävd kelim vänder varje färg vid sin egen kant. En lodrät kant lämnar en slits, långa slitsar försvagar väven, och därför klättrar formerna i korta trappsteg.",
+    "Vävstolen är också ett rutnät. En registrerad kelim från Hakkâri har ungefär 40 varptrådar och 230 inslag på 10 cm, så en ruta är nästan sex gånger så bred som hög.",
+    "För en ikon eller ett mönster som upprepas: bestäm rutnätet först, håll dig till två lutningar, rita bottnen lika noga som motivet, testa i litet format och ange var motivet kommer ifrån."
+  ],
+  "body": [
+    {
+      "p": "Håll en finvävd kelim från Sanandaj mot ljuset, så kan du få se ett galler av små öppningar. Handlarna i stadens basar gör så för att visa hur skir väven är. Öppningarna är inga skador utan slitsar, och de uppstår där garnet i två färgfält vänder vid samma lodräta kant. Det lilla mellanrummet är anledningen till att mönstren i en kelim klättrar i trappsteg."
+    },
+    {
+      "h": "En lodrät kant lämnar en slits"
+    },
+    {
+      "p": "Varpen är de starka trådar som är uppspända i vävstolen. Inslaget är det färgade garn som går över och under dem och packas så tätt att det döljer dem. I en slitsväv arbetar varje färg bara inom sitt eget fält: den går fram till kanten, vänder runt den sista varptråden och går tillbaka. Vänder nästa färg på samma ställe, varv efter varv, finns det ingenting som håller ihop de två, och en slits öppnar sig."
+    },
+    {
+      "fig": "stepped",
+      "caption": "En romb med trappstegskanter i vävstolen och samma romb ritad med pixlar.",
+      "legend": [
+        "Varp",
+        "Inslag",
+        "En kort slits där två färger möts",
+        "Samma romb i pixlar"
+      ]
+    },
+    {
+      "p": "En lång slits är en svag punkt, så vävaren flyttar kanten i sidled innan slitsen hinner växa. I sin [studie av kurdiska flatvävda textilier](https://udspace.udel.edu/items/99f3db47-d95e-4ad0-bf75-321ab66bc036) sätter Reyhane Mirabootalebi gränsen vid ungefär en centimeter. En längre linje måste byggas av små trappsteg. Därav romberna, trianglarna och de tandade kanterna. De förekommer i det forntida Peru likaväl som i Anatolien, påpekar väverskan [Marla Mallett](https://web.archive.org/web/20151223045030/http://www.marlamallett.com/techniques.htm), eftersom tekniken kräver dem."
+    },
+    {
+      "h": "Rutnätet är tätare på höjden än på bredden"
+    },
+    {
+      "p": "Räkna trådarna, så kan du läsa en kelim som en skärm. Den officiella registerposten för [kelimen från Hakkâri](https://ci.turkpatent.gov.tr/files/legacy/GeographicalSigns/8e84210c-6bca-452c-9cf8-17e8df9da440.pdf) anger 38 till 42 varptrådar och 230 inslag på 10 cm. Victoria and Albert Museum (V&A) i London har räknat trådarna i sina egna textilier. Vi delade 100 mm med vart och ett av talen och fick fram storleken på en ruta, en varptråd bred och ett inslag hög."
+    },
+    {
+      "table": {
+        "head": [
+          "Textil",
+          "Rutnät på 10 cm",
+          "En ruta",
+          "Bredd till höjd"
+        ],
+        "rows": [
+          [
+            "Kelim, Hakkâri",
+            "40 × 230",
+            "2,5 × 0,43 mm",
+            "5,8:1"
+          ],
+          [
+            "Kelim, möjligen från Sanandaj, V&A `321-1896`",
+            "74 × 400",
+            "1,4 × 0,25 mm",
+            "5,4:1"
+          ],
+          [
+            "Kelim, möjligen från Kurdistan, V&A `857-1876`",
+            "110 × 480",
+            "0,9 × 0,21 mm",
+            "4,4:1"
+          ],
+          [
+            "Knuten matta, möjligen från Kurdistan, V&A `390-1880`",
+            "33 × 43 knutar",
+            "3,0 × 2,3 mm",
+            "1,3:1"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Rutorna är breda och låga, och varje inslag syns över en varptråd och försvinner under nästa. I Hakkârikelimens rutnät är den tunnaste obrutna linjen därför två inslag hög, 0,9 mm enligt vår egen beräkning, medan en lodrät kant bara kan hoppa en hel varptråd åt gången, 2,5 mm. Den [tätaste kelimen i tabellen](https://collections.vam.ac.uk/item/O138434/carpet-unknown/) har 120 inslag på en tum, fler än de [96 pixlar per tum](https://www.w3.org/TR/css-values-3/) som webbsidor räknar med. På bredden har den bara 28 varptrådar per tum."
+    },
+    {
+      "q": "En kelim har en upplösning, men den är inte densamma åt båda hållen."
+    },
+    {
+      "p": "De mest kända stadskelimerna kom från verkstäder i Sanandaj, Bijar och Sauj-Bulagh, dagens Mahabad. I Sanandaj tecknar tunn ull och böjda inslag blad och blommor i samma slitsväv som ger Hakkâri dess romber och hakar. Den som formger ikoner står inför samma val: i `16 px` böjer du dig för rutnätet, i `512 px` ritar du kurvan."
+    },
+    {
+      "h": "Vävstolen lydde order före datorn"
+    },
+    {
+      "p": "Joseph-Marie Jacquard [tog patent på sin vävstol 1804](https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom): ett hål i ett kort lyfte en varptråd, och utan hål låg tråden kvar. Även Charles Babbage tänkte mata sin analytiska maskin med hålkort. Ordet pixel, en förkortning av engelskans picture element (bildelement), är mycket yngre. Fred Billingsley vid Jet Propulsion Laboratory [var först med att använda det i tryck, 1965](https://dicklyon.com/tech/Photography/Pixel-SPIE06-Lyon.pdf)."
+    },
+    {
+      "p": "Nu har siffrorna kommit tillbaka till vävstolen. I januari 2019 besökte Mirabootalebi en vävare i Naysar, i utkanten av Sanandaj, som knöt en bild i silke efter ark med tryckta siffror. Varje tal stod för en färg och en plats: 800 knutar på var och en av de 585 raderna, i 57 färger. Enligt vår egen beräkning blir det 468 000 knutar, mindre än en halv megapixel, för upp till fem månaders arbete. Vävarna kallar det för en datormatta."
+    },
+    {
+      "h": "Namnen är säkrare än betydelserna"
+    },
+    {
+      "p": "I en bok från 1989, med arkeologen James Mellaart som huvudförfattare, fördes de anatoliska kelimmotiven 8 000 år tillbaka i tiden, till väggmålningar som i många fall bara är kända genom hans egna teckningar. Mallett [prövade teckningarna mot vävstolen](https://web.archive.org/web/20160304031622/http://www.marlamallett.com/ch.htm): i många av dem var de lodräta linjerna för långa för en slitsväv."
+    },
+    {
+      "p": "Registret anger också betydelser för motiven från Hakkâri, till exempel äktenskap för en sexuddig stjärna, men ingen källa till dem. Namnen är bättre belagda. En kelim [får sitt namn](https://dergipark.org.tr/tr/download/article-file/1145546) efter motivet, en blomma från trakten eller stammen som väver den. Två namn berättar hur svårt arbetet är: Canbezar sliter ut själen, och Kesneker är den som ingen kan göra. Anteckna därför namnet och platsen, och skriv vid varje betydelse vem den kommer från, eller att det är okänt."
+    },
+    {
+      "h": "Bestäm rutnätet först, rita sedan"
+    },
+    {
+      "ol": [
+        "Ta `24 × 24` rutor till en ikon, eller en mönsterrapport med ett helt antal rutor. Ett trappsteg är en eller flera rutor, aldrig en halv. Måtten är vår egen tumregel.",
+        "Håll dig till två lutningar: en ruta åt sidan och en uppåt ger 45°, två åt sidan och en uppåt ungefär 27°. Låt bli alla andra vinklar.",
+        "Använd få färger. Registret nämner sex vanliga för Hakkâri (rött, vinrött, marinblått, brunt, svart och vitt) och tre sekundära. Färger som ligger intill varandra behöver [olika ljushet](/blog/contrast-is-a-number), inte bara olika kulörton.",
+        "Rita bottnen också. En kelim har ingen tom bakgrund: bottnen vävs med samma inslag som motivet. Titta på formen mellan två romber och justera den tills den själv skulle kunna vara ett motiv.",
+        "Upprepa genom att förskjuta och spegla. I V&A [`322-1896`](https://collections.vam.ac.uk/item/O115769/carpet-unknown/) har vartannat band tre kvistar och vartannat två hela och två halva. I `321-1896` byter motiven riktning från rad till rad.",
+        "Titta på ikonen i `16 px` och på det tryckta mönstret i storleken 2 cm. Blir en romb till en klump tar du bort ett trappsteg och behåller lutningen."
+      ]
+    },
+    {
+      "note": "Gör du om en riktig kelim till pixlar ska du inte ge varje ruta i väven en egen kvadrat: i Hakkârikelimens rutnät skulle en romb bli nästan sex gånger för hög. Låt en kvadrat motsvara en varptråd och ungefär sex inslag."
+    },
+    {
+      "h": "Skriv etiketten innan du lånar mönstret"
+    },
+    {
+      "p": "På Kurdiska textilmuseet, som Lolan Sipan grundade 2004 i citadellet i Erbil (Hewlêr), anger etiketterna typ, stam och datering på kurdiska, arabiska och engelska: en bra förebild för alla som lånar ett mönster. Var lika ärlig som V&A, vars katalogpost för [`321-1896`](https://collections.vam.ac.uk/item/O67201/carpet-unknown/) säger ”möjligen Kurdistan”. Och ett namn kan vara skyddat: Hakkârikelim är sedan 2023 en registrerad geografisk beteckning i Turkiet."
+    },
+    {
+      "p": "Börja hemma: lägg en linjal tvärs över en kelim och räkna de smala, upphöjda ränderna på en centimeter. Varje sådan rand är en varptråd, och antalet är den upplösning som mönstret är ritat i. Leta upp den längsta lodräta kanten och mät den. Håll sedan kelimen mot ljuset."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Varför har kelimmattor geometriska mönster?",
+      "a": "De flesta kelimer är slitsvävda: varje färg vänder vid sin egen kant, och en lodrät kant lämnar en slits. Romber, trianglar och trappsteg håller slitsarna korta och väven stark. Med tunt garn och böjda inslag gör vävarna också rundade blad och blommor."
+    },
+    {
+      "q": "Vad är skillnaden mellan en kelim och en knuten matta?",
+      "a": "I en kelim är det själva inslaget som bildar mönstret, så väven är slät. En knuten matta har lugg: korta garnbitar knyts runt varptrådarna, rad för rad."
+    },
+    {
+      "q": "Vad betyder symbolerna i en kurdisk matta eller kelim?",
+      "a": "Symbolernas namn är bättre belagda än betydelserna. Enligt den turkiska registerposten för kelimen från Hakkâri står en sexuddig stjärna för äktenskap, men någon källa anges inte. Romben med trappstegskanter är inte i sig kurdisk: den finns i slitsvävda textilier från många delar av världen, eftersom formen passar tekniken."
+    }
+  ]
+}

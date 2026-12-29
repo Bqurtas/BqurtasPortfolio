@@ -1,0 +1,71 @@
+{
+  "title": "Why AI misspells Kurdish, and how to use it anyway",
+  "subtitle": "Image models paint letters without knowing them, so take the picture from the machine and the words from a real Kurdish font, in four steps.",
+  "short": [
+    "An image model paints letters as shapes. It opens no font, checks no spelling and has seen very little Kurdish, so joins and marks go wrong.",
+    "Ask for a picture without words, describe a calm area inside it, and set the Kurdish yourself as live text in a real font.",
+    "Let somebody who reads Sorani proofread the exported file, keep real people out of generated pictures, and say that the picture was made with AI."
+  ],
+  "body": [
+    { "p": "In the open web archive Common Crawl, about one page in 15,000 is in Kurdish written in Arabic letters. The count of December 2026 says 0.0067%, against 0.69% for Arabic and 44% for English; its detector [does not recognise](https://github.com/CLD2Owners/cld2/blob/master/internal/cld2_unittest_full.cc) Kurdish in Latin letters. Image generators learn from pictures and captions gathered on that same web. This is why a machine that paints a flawless pomegranate can ruin the four Kurdish words you wanted beside it." },
+    { "h": "The machine never opens a font" },
+    { "p": "A layout program fetches every letter from a font file and joins it by fixed rules. An image model has no font file. It has seen a great many pictures of writing, and it paints what writing usually looks like. In 2022 researchers at Google described a deeper gap: the part that reads your prompt receives words in chunks, so it is never told which letters they are made of. They called such models “character-blind”. The painted letters were dropped, doubled, merged or bent." },
+    { "h": "Nobody can count the Sorani it has seen" },
+    { "p": "Newer models spell English well. Kurdish has a second problem, and it sits in the data. `LAION-5B` is an open collection of 5.85 billion captioned pictures. It was drawn from Common Crawl, and [the first Stable Diffusion](https://huggingface.co/CompVis/stable-diffusion-v1-4) learned mostly from its English part. Its makers sorted the captions by language with a detector called `CLD3`, which knows Kurdish in Latin script only. Any Sorani caption was therefore filed under another language or under none, and nobody can say how many there are." },
+    { "p": "Arabic uses the same script, has a hundred times as many pages, and still breaks. In a benchmark of May 2026, 12 systems had to change the writing in pictures in 12 languages. Hebrew and Arabic lost the most quality, Dutch and Spanish the least. Google’s documentation, as we read it in December 2026, names 15 languages in which its newest image models work best. Arabic is on that list. Kurdish is not." },
+    { "h": "One lost mark turns a lion into milk" },
+    { "ul": [
+      "**Joins that do not exist.** The letters «ە» and «و» [never connect to the letter after them](https://r12a.github.io/scripts/arab/ckb). In a painted word they may, or a «ک» may stand cut off in the middle.",
+      "**Missing marks.** Once «شێر» (a lion) loses its mark, it reads «شیر» (milk). In the same way «بڕین» (to cut) becomes «برین» (a wound).",
+      "**Invented letters.** Dots and hooks sit on shapes that belong to no alphabet.",
+      "**A new word every time.** One prompt, four pictures, four spellings."
+    ] },
+    { "p": "Suppose a future model spells everything right. The words are still pixels. You cannot correct the date, enlarge the title for a billboard or use the client’s own font. On an offset press painted letters break up into dots of all four inks and their edges go soft, while real black type prints as one solid ink. The division of work stays the same, however good the machines become." },
+    { "h": "Four steps from prompt to poster" },
+    { "fig": "steps", "caption": "The machine’s work ends where the first word begins.", "legend": [
+      "Ask for a picture without words",
+      "Keep a calm area",
+      "Set the words in a real font",
+      "Let a person proofread"
+    ] },
+    { "ol": [
+      "Ask for a picture without words. Describe the place, the light and the things in it. Leave out the words poster, flyer and banner: in the pictures a model has learned from, such things carry lettering.",
+      "Keep a calm area for the title. For Sorani plan a third of the height, because its lines need more room than Latin ones. That is our own rule of thumb.",
+      "Set the words in a layout program, as live text in a real font. [Test the font first](/blog/kurdish-font-test): many that know Arabic have no «ڵ» or «ێ».",
+      "Let a person proofread. Somebody who reads Sorani compares the exported file with the approved text, letter by letter, dates and telephone numbers included."
+    ] },
+    { "p": "The second step needs the most care. “Leave space for a title” lets the machine decide what fills that space. Name a surface that is calm by nature, such as fog, a plastered wall, still water or cloth in shadow, and give it a place and a single tone. Write `plain evening sky, upper third`, and you get something that can carry letters. [A prompt is a brief](/blog/a-prompt-is-a-brief) shows the whole method." },
+    { "q": "Ask for sky, for a wall, for still water. Space is not a thing a machine can paint." },
+    { "h": "Count the rays of the sun" },
+    { "p": "What is rare in the training pictures gets filled in from somewhere else. [A study of ten countries](https://arxiv.org/abs/2502.08914) found that models often fail at the buildings, clothes and food of places they have seldom seen. Compare every Kurdish detail with a real photograph. The sun on the flag of Kurdistan has 21 rays: count them. The Erbil Citadel no longer has ramparts; its edge is [a ring of tall house fronts](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). In men’s dress look at the sash and the fall of the trousers. What you cannot check, leave out." },
+    { "h": "What to give the machine and what to keep" },
+    { "table": { "head": ["Job", "The machine", "Your part"], "rows": [
+      ["Light, weather, texture", "strong", "choose one, save the prompt"],
+      ["Ten ideas in an hour", "strong", "throw nine away"],
+      ["A calm background", "good", "check that it really is calm"],
+      ["One object in five pictures", "drifts", "attach a reference picture"],
+      ["Kurdish words, numbers, logo", "unreliable", "set them in the layout"],
+      ["Dress, buildings, flag", "invents details", "compare with a photograph"],
+      ["A real person or event", "never", "call a photographer"]
+    ] } },
+    { "h": "Say how it was made" },
+    { "p": "A generated picture that looks like a photograph will be taken for one. So generate neither real persons nor events that did not happen; [checking a photograph](/blog/is-this-photo-real) is hard enough already. Under a generated picture put one short line, for example «وێنەکە بە زیرەکیی دەستکرد دروست کراوە» (this picture was made with AI). Tell the client the same thing before the first draft." },
+    { "note": "In the United States a purely machine-made picture has no copyright, and prompts alone do not change that: so says the Copyright Office report of 29 January 2025. On 2 March 2026 the Supreme Court [refused to hear Thaler v. Perlmutter](https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html), the case that had tested the rule. In China a court protected a generated picture in November 2023. Ask a lawyer before a campaign depends on one." },
+    { "h": "Give your generator four words" },
+    { "p": "Before your next poster, ask your generator four times for a shop sign that says «ڕۆژی گوڵ لە هەولێر» (Flower Day in Erbil). The line contains all four marked letters: ڕ ۆ ڵ ێ. Set the same line in a real font, lay the four signs beside it and compare them letter by letter. In five minutes you will know what to ask of the machine and what to keep in your own hands." }
+  ],
+  "faq": [
+    { "q": "Can AI write Kurdish inside a picture?", "a": "A short word sometimes comes out right, but you cannot rely on it. In December 2026 Kurdish is not among the languages Google names for its image models. Treat generated Kurdish as a sketch and set it again in a font." },
+    { "q": "Is a generated picture big enough for a printed poster?", "a": "Count its pixels. An `A3` poster at 300 pixels per inch needs `3508 × 4961`. For a poster that is read from a metre away half of that on each side can be enough, `1754 × 2480`." },
+    { "q": "May I use a generated picture in work for a client?", "a": "Yes, if the terms of the service allow commercial use and the client knows about it. In some countries nobody owns the bare picture, so a competitor could use it too. Put the originality into your lettering, layout and retouching, and keep the layered file." }
+  ],
+  "sources": [
+    { "t": "Common Crawl statistics: distribution of languages", "by": "Common Crawl Foundation", "url": "https://commoncrawl.github.io/cc-crawl-statistics/plots/languages" },
+    { "t": "LAION-5B: An open large-scale dataset for training next generation image-text models", "by": "Schuhmann et al., NeurIPS 2022", "url": "https://arxiv.org/abs/2210.08402" },
+    { "t": "Compact Language Detector v3: supported languages", "by": "Google, GitHub", "url": "https://github.com/google/cld3" },
+    { "t": "Character-Aware Models Improve Visual Text Rendering", "by": "Liu et al., Google Research", "url": "https://arxiv.org/abs/2212.10562" },
+    { "t": "MultiTextEdit: Benchmarking Cross-Lingual Degradation in Text-in-Image Editing", "by": "Cheng et al., Harbin Institute of Technology", "url": "https://arxiv.org/abs/2605.08163" },
+    { "t": "Gemini image generation limitations", "by": "Google Cloud", "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/gemini-image-generation-limitations" },
+    { "t": "Copyright and Artificial Intelligence, Part 2: Copyrightability", "by": "United States Copyright Office", "url": "https://www.copyright.gov/ai/" }
+  ]
+}

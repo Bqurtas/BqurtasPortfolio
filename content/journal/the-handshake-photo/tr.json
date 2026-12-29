@@ -1,0 +1,142 @@
+{
+  "title": "İki saniyelik tokalaşma nasıl fotoğraflanır?",
+  "subtitle": "Neyi hazırlamalı, nerede durmalı, hangi anları beklemeli ve iki kişinin de hakkını veren resmî fotoğrafı nasıl seçmeli.",
+  "short": [
+    "İşi kapı açılmadan bitirin: iki kişinin nerede duracağını kararlaştırın, ışığı bir iş arkadaşınızın üzerinde deneyin, arka planı temizleyin, bayrakları protokol birimine bırakın.",
+    "Ana makine iki kişinin tam ortasının karşısında: 24–70 mm, `1/250 s` ya da daha hızlı. Yandaki ikinci makine 70–200 mm ile yüzleri ve elleri izler.",
+    "İki kişinin de saygınlığını koruyan kareyi seçin; kimin, nerede, ne zaman, ne yaptığını yazın; kenarlarda `4:5` ve `9:16` kırpmalar için yer bırakın."
+  ],
+  "body": [
+    {
+      "p": "Amerikan Ulusal Arşivi’nden en çok istenen parça Anayasa değil, [bir tokalaşma fotoğrafı](https://nsarchive2.gwu.edu/nsa/elvis/elnix.html): Elvis Presley ile Başkan Nixon, 21 Aralık 1970. Beyaz Saray fotoğrafçısı Ollie Atkins o ziyarette [28 kare çekti](https://www.nixonlibrary.gov/research/research-frequently-asked-questions-faqs), dünya yalnızca birini hatırlıyor. Böyle bir karenin ortaya çıkmasını sağlamak, tokalaşmanın kendisinden çok daha uzun sürer."
+    },
+    {
+      "h": "Tokalaşma sandığınızdan kısadır"
+    },
+    {
+      "p": "Robotlara tokalaşmayı öğreten mühendisler insanlarınkini de ölçtü. [Karşılaştırdıkları çalışmalarda](https://arxiv.org/abs/2102.07193) selamlaşma ortalama 0,7 ile 2 saniye arasında sürüyor, eller saniyede iki ila dört kez inip kalkıyor. Kameraların önünde eller daha uzun tutulabilir, ama bunun sözünü kimse vermez. Saniyede 10 kareyle iki saniye size 20 kare verir; gereken, dört gözün de açık olduğu tek bir karedir."
+    },
+    {
+      "p": "Enstantaneyi hareket belirler. Saniyede üç kez, 8 cm’lik bir aralıkta inip kalkan bir el, `1/60 s` içinde 13 mm’ye kadar, `1/250 s` içinde yalnızca 3 mm yol alır. Tam kare makinede 35 mm ve `f/4` ile 4,2 m’den çekerseniz 3 ile 7 m arasındaki her şey nettir. Bu hesaplar bizim. Öyleyse `1/250 s` ve `f/4` ile başlayın, ISO varsın yükselsin: kumlanma affedilir, bulanık el affedilmez."
+    },
+    {
+      "h": "Fotoğraf konuklar gelmeden hazırlanır"
+    },
+    {
+      "ul": [
+        "**Yer.** İki kişinin nerede duracağını protokol görevlisiyle kararlaştırın ve orayı küçük bir bant parçasıyla işaretleyin.",
+        "**Işık.** Bir iş arkadaşınız işaretin üstünde dursun, ışığı onun yüzünde ölçün. Pencere ile sarı lambalar bir arada [iki ayrı ten rengi](/blog/one-window-portrait) verir; hangi lambaların söndürülebileceğini sorun.",
+        "**Bayraklar.** Sıraları ev sahibinin protokolüne göredir. Örneğin [Kanada’da](https://www.canada.ca/en/canadian-heritage/services/flag-canada-etiquette/position-honour.html) şeref yeri, iki bayrak varsa karşıdan bakınca solda, üç bayrak varsa ortadadır. Sizin ev sahibinizin kuralları başka olabilir. Sorun ve hiçbir bayrağı kendiniz oynatmayın.",
+        "**Arka plan.** Başların arkasına bakın: kablolar, çıkış levhası, birinin saçından çıkıyormuş gibi duran lamba. Engel olan bir şey varsa işaretin kaydırılmasını isteyin.",
+        "**Program.** Hangi kapı, kim konuşacak, ne imzalanacak, basın ne zaman çıkacak."
+      ]
+    },
+    {
+      "h": "İki makine, iki ayrı iş"
+    },
+    {
+      "fig": "handshake-plan",
+      "caption": "Odanın üstten görünüşü: ana makine iki kişinin tam ortasına bakar, ikincisi yandan çalışır.",
+      "legend": [
+        "Bayraklar",
+        "İki kişi",
+        "Ana makine",
+        "İkinci makine"
+      ]
+    },
+    {
+      "p": "Ana makine eksende, yani iki kişinin arasından geçen çizgide, göz hizasında ve 24–70 mm objektifle durur. Oradan ikisi de aynı büyüklüktedir. Yana doğru 45° kayıp 4,2 m’den bakarsanız yakındaki kişi yaklaşık %16 daha büyük görünür (kendi hesabımız, aralarında 90 cm olan iki kişi için); oysa resmî fotoğraf kimseyi büyütmemeli."
+    },
+    {
+      "p": "İkinci makine orada durabilir, çünkü işi başkadır: 70–200 mm objektifle yüzleri, birbirini kavrayan elleri, bir kola konan eli arar. İki yeri de önceden kararlaştırın ki fotoğrafçılardan hiçbiri ötekinin kadrajına girmesin."
+    },
+    {
+      "h": "Telefon ekranı için daha geride durun"
+    },
+    {
+      "p": "Oranı `3:2` olan bir fotoğraf `4:5` kırpılınca genişliğinin %53’ünü, `9:16` kırpılınca %37,5’ini korur. Tokalaşan iki kişi, bizim tahminimize göre, yaklaşık 1,6 m yer tutar. Dikey kırpmada ikisi de kalsın istiyorsanız bütün kadrajın genişliği yaklaşık 4,3 m olmalı. Bunun için durmanız gereken mesafe:"
+    },
+    {
+      "table": {
+        "head": [
+          "Objektif (tam kare)",
+          "Mesafe"
+        ],
+        "rows": [
+          [
+            "24 mm",
+            "2,9 m"
+          ],
+          [
+            "35 mm",
+            "4,2 m"
+          ],
+          [
+            "50 mm",
+            "6 m"
+          ],
+          [
+            "70 mm",
+            "8,4 m"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Fotoğrafınızı gönderiye ya da sayfaya dönüştürecek tasarımcıya iki şey daha gerekir. Birincisi tokalaşmanın tamamı, çünkü kadrajın dışında kalan bir el [sonradan eklenemez](/blog/what-you-may-not-move). İkincisi, tarihi ve fotoğraf altı içinde duran orijinal dosya; mesajlaşma uygulamasından alınmış bir kopya değil."
+    },
+    {
+      "note": "Oda bu mesafelere yetmiyorsa hikâye formatı için ikinci makineyi dikey tutun. Sorunu daha geniş açılı bir objektifle yaklaşarak çözmeye kalkmayın: çok geniş açıda kenardaki insanlar yana doğru esner."
+    },
+    {
+      "h": "Altı an var, tokalaşma yalnızca biri"
+    },
+    {
+      "ol": [
+        "**Geliş.** Aralarındaki ilk bakış; çoğu kez ardından gelen her şeyden daha rahattır.",
+        "**Tokalaşma.** Çekmeye eller buluşunca değil, yanlardan kalkınca başlayın.",
+        "**Kameralara dönüş.** İkisi de size bakar, ama uzun sürmez. Tek bir kelime söyleyin, ikisinin de duyacağı kadar yüksek sesle.",
+        "**Oturma.** Ceketler düzelip koltuklar durulana kadar bekleyin.",
+        "**İmza.** Bir kare kalemlerle yüzler, bir kare el değiştiren dosyalar.",
+        "**Vedalaşma.** Program biter, yüzler gevşer. Erken toplanmayın."
+      ]
+    },
+    {
+      "p": "İlk ve son an, odada kalmasına izin verilen fotoğrafçınındır. Resmen atanan ilk Beyaz Saray fotoğrafçısı [Cecil Stoughton](https://time.com/archive/7044626/behind-the-scenes-with-jfk-newly-released-photos) göreve 1961’de başladı. Lyndon Johnson döneminde Yoichi Okamoto [Oval Ofis’e erkenden gelir](https://slate.com/culture/2011/11/say-cheese-mr-president.html), Johnson’ın günaydınını bilerek yanıtsız bırakırdı; yaklaşık üç hafta sonra Başkan artık ona selam vermiyordu. Bir kabine toplantısında Johnson’ın burnunun dibinde fotoğraflarını çekip çıktı. Birkaç dakika sonra Johnson, fotoğrafı çeksin diye onu yeniden içeri çağırdı."
+    },
+    {
+      "h": "İkisinin de hakkını veren fotoğrafı seçin"
+    },
+    {
+      "p": "Bilgisayar başında önce hangi karelerin adil olduğuna, ancak ondan sonra hangisinin güçlü olduğuna bakın. İki yüz de görünmeli, gözler açık, eller tam olmalı; kimsenin önüne bayrak ya da direk girmemeli. Ardından bir deneme: elinizle önce fotoğrafın sol yarısını, sonra sağ yarısını kapatın. İkisi de kendi yarısına razı olabilmeli. Kapalı bir göz ya da havada kalmış bir elle taraflardan birini gülünç düşüren kare elenir, daha çok paylaşılacak olsa bile."
+    },
+    {
+      "h": "Soranicede fotoğraf altı sağdan başlar"
+    },
+    {
+      "p": "Fotoğraf altı kim, ne, nerede, ne zaman ve neden sorularını yanıtlar; [World Press Photo](https://www.worldpressphoto.org/contest/what-is-required-in-captions) yarışmacılardan tam olarak bu beşini ister, birinden poz vermesi istenmişse bunu da bilmek ister. Adlar fotoğraftaki sırayı izler; dillerin yolu da burada ayrılır. İngilizce okuyan, Türkçe okuyan gibi, sol kenardan başlar; o yüzden “soldan sağa” yazılır. Soranice ya da Arapça okuyan sağdan başlar; onun için “sağdan sola” yazın."
+    },
+    {
+      "p": "Protokol bunu ayrıntı olmaktan çıkarır. [Şeref yeri ev sahibinin sağıdır](https://www.protocol.dubai.ae/en/about/protocol-activities/), makineden bakınca da bu, fotoğrafın sol yanıdır. Bu yüzden aynı fotoğrafın altında İngilizcede genellikle önce konuk, Soranicede önce ev sahibi yazılır. Bir fotoğraf altını çevirirken adların sırasını da çevirin."
+    },
+    {
+      "note": "Soranice fotoğraf altı için hazır kalıp: “Sağdan sola: ad ve görev, ad ve görev. Ne yapıyorlar. Salon, şehir, tarih. Fotoğraf: fotoğrafçının adı.”"
+    },
+    {
+      "h": "Bu hafta iki iş arkadaşınızla prova yapın"
+    },
+    {
+      "p": "Yere bant yapıştırın, 35 mm objektifle 4,2 m uzakta durun; iki iş arkadaşınız içeri girsin ve ne zaman olacağını söylemeden on kez tokalaşsın. Dört gözün açık, iki elin tam olduğu kareleri sayın, sonra en iyisini `9:16` kırpın. İkisi de hâlâ kadrajdaysa gerçek kapıya hazırsınız."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Resmî tokalaşma için en iyi objektif hangisi?",
+      "a": "Ana makinede 24–70 mm zoom, dört metreden yaklaşık 35 mm’de; ikinci makinede 70–200 mm. Tek makineniz varsa 24–70 mm’yi alın ve iki kişinin arasından geçen eksende kalın."
+    },
+    {
+      "q": "Tokalaşmayı tekrarlamalarını isteyebilir miyim?",
+      "a": "Resmî fotoğrafçıysanız konuklardan değil, protokol görevlisinden isteyin ve fotoğraf altına tokalaşmanın kameralar için tekrarlandığını yazın. Bir haber kuruluşu için çekiyorsanız istemeyin: haber fotoğrafı mizansen kaldırmaz."
+    }
+  ]
+}

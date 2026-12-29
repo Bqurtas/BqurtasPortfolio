@@ -1,0 +1,163 @@
+{
+  "title": "Den första kurdiska tidningen tappade en bokstav",
+  "subtitle": "Hur tidningen Kurdistan såg ut 1898–1902, varför en av bokstäverna kom och gick med tryckerierna och vad du som formgivare kan lära dig av den.",
+  "short": [
+    "Den första kurdiska tidningen hette Kurdistan och grundades i Kairo i april 1898 av Miqdad Midhat Bedir Khan. Det blev 31 nummer på fyra sidor vardera, och det sista kända är daterat 14 april 1902.",
+    "Bokstaven `ڤ` hängde på tryckeriet. I Kairo fanns den, i Genève inte, och när tidningen flyttade tillbaka till Kairo kom även bokstaven tillbaka, under samma redaktör.",
+    "I dina egna jobb: behåll det tecknade namnet, testa varje kurdisk bokstav innan du sätter texten och avsluta med en rad som säger vem som gjorde sidan, var och när."
+  ],
+  "body": [
+    {
+      "p": "Förstasidan på den första kurdiska tidningen har ingen bild och ingen rubrik. Överst fylls sidan av ett enda tecknat ord, `كردستان`, med årtalet 1315 under. Finstilt text på var sida om ordet anger ägare och pris och lovar 2 000 gratisexemplar av varje nummer till Kurdistan. Under datumraden börjar texten, i två spalter på kurmanji med arabiska bokstäver. Tidningen heter Kurdistan, och det här numret trycktes i Kairo i april 1898."
+    },
+    {
+      "h": "Trettioett nummer och fem flyttar"
+    },
+    {
+      "p": "Miqdad Midhat Bedir Khan grundade tidningen och var redaktör för de fem första numren. Hans bror Abdurrahman tog över i Genève med nr 6 och flyttade vidare till Kairo, London, Folkestone på den engelska kusten och till sist tillbaka till Genève. Tidningen var förbjuden i Osmanska riket. Det sista nummer vi känner till är daterat 14 april 1902. Den kurdiska journalistikens dag, 22 april, firas till minne av det första numret."
+    },
+    {
+      "fig": "issues",
+      "caption": "De 31 numren som små sidor. En siffra markerar den första sidan från varje ort.",
+      "legend": [
+        "Kairo, nr 1–5, 1898",
+        "Genève, nr 6–19, 1898–1899",
+        "Kairo, nr 20–23, 1899–1900",
+        "London, nr 24, 1900",
+        "Folkestone, nr 25–29, 1900–1901",
+        "Genève, nr 30–31, 1902"
+      ]
+    },
+    {
+      "p": "Listan har två lösa trådar. När [Murat Issı](https://dergipark.org.tr/tr/download/article-file/116013) undersökte tidningen 2013 hade alla nummer utom nr 19 återfunnits. I sin text räknar han det till Genève, men i tabellen lämnar han raden tom. Och en adress är inget tryckeri. Nr 28 till 31 anger alla tryckeriet İntikam på sista raden, men två har en adress i Folkestone och två i Genève, och nr 24 till 27 anger inget tryckeri alls. Tidningshuvudet talar om vart breven ska skickas, sista raden vem som har tryckt tidningen."
+    },
+    {
+      "h": "Namnet tecknades en gång och höll till nr 27"
+    },
+    {
+      "p": "På skärmen lade vi tidningshuvudena från 26 nummer ovanpå varandra, hämtade ur [faksimilutgåvan som M. Emîn Bozarslan har redigerat](https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf). I alla de 22 som vi har från nr 1 till 27 är namnet en och samma teckning, i fyra städer: ett långt s utan tänder, rombformade prickar och streck som sväller och smalnar av, som dragna med en vasspenna. För nr 28 till 31 skars namnet om, i en trogen kopia med `د` lite lägre och `ن` lite högre."
+    },
+    {
+      "p": "Årtalet blev också kvar: 1315, det första numrets år i den islamiska kalendern, står fortfarande under namnet på nr 31, trots att datumraden där säger 1320. Ingen av de källor vi har öppnat nämner vem som tecknade ordet."
+    },
+    {
+      "h": "Det kurdiska ordet för ”skriva” tappade sitt v"
+    },
+    {
+      "p": "Från nr 3 till nr 24 står en kurdisk mening under namnet: en kurdisk tidning som skrivs en gång var femtonde dag. Ordet för ”skriva”, nivîsandin, kräver bokstaven `ڤ`, som inte finns i det arabiska alfabetet. Numren från Kairo har `نڤيساندن`. Nr 6, det första från Genève, har `نفيساندن` med ett vanligt `ف`, och det gäller även de senare numren från Genève som vi har kunnat se, till och med nr 16. I nr 20, från Kairo, är de tre prickarna tillbaka."
+    },
+    {
+      "q": "I Genève kunde tryckeriet inte skriva ordet ”skriva”."
+    },
+    {
+      "p": "Redaktören var densamma i Genève som under den andra perioden i Kairo, så vi tolkar det här som en fråga om blytyper, inte om stavning. Även `گ` blev `ك` och kom inte tillbaka tillsammans med `ڤ`: gelek (många) är `گلك` i nr 1 och `كلك` i nr 9 och 24. Bokstäverna `پ`, `چ` och `ژ` blev kvar, för de behövs i osmansk turkiska, och enligt nr 16 var alla andra tidningar och böcker där på turkiska. Sättaren, som ställer samman texten av lösa typer, kan bara använda det som ligger i typkasten."
+    },
+    {
+      "table": {
+        "head": [
+          "Nummer",
+          "Bokstav för v",
+          "Spalter"
+        ],
+        "rows": [
+          [
+            "1–5, Kairo",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "6–16, Genève",
+            "`ف`",
+            "2"
+          ],
+          [
+            "20–23, Kairo",
+            "`ڤ`",
+            "3"
+          ],
+          [
+            "24, London",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "25–27, Folkestone",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "28–29, Folkestone",
+            "`ف`",
+            "2"
+          ],
+          [
+            "30–31, Genève",
+            "`ف`",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Tabellen bygger på vår egen läsning av faksimilutgåvan, där nr 10, 12 och 17 till 19 saknas. I nr 24 finns bokstaven i texten men inte i tidningshuvudet."
+    },
+    {
+      "h": "Det fanns bara en sättare"
+    },
+    {
+      "p": "En sådan här sida byggdes för hand, spegelvänd och av metall. De flesta arabiska bokstäver ändrar form efter sina grannar, så en uppsättning blytyper för handsättning rymde ofta [upp till 470 olika tecken](https://typography.network/wp-content/uploads/2023/08/Nemeth_TypPp_9_Simplified_Arabic_a_new_form_of_Arabic_type_for_hot_metal_composition.pdf). Sättaren plockade dem ur typkasten ett i taget, fyllde ut varje rad med mellanrum tills den satt stadigt och staplade raderna till spalter."
+    },
+    {
+      "p": "Nr 2 rättar en hadith som blev felsatt i nr 1. Nr 16, från sommaren 1899, ber om ursäkt för förseningen: sättaren var upptagen med böcker, och det fanns ingen annan i landet. Numret från London är nr 24 men är märkt 25, gör Bayswater till Bagswater och tappar v:et i `نڤيساندن`."
+    },
+    {
+      "h": "En smal spalt gör versen till en trappa"
+    },
+    {
+      "p": "Texten är satt i naskh i två eller tre storlekar, med tunna linjer mellan artiklarna. Från och med nr 2 tryckte tidningen Ehmedê Xanîs långa kärleksdikt Mem û Zîn, och i de breda spalterna får versens båda halvor plats bredvid varandra. Nr 20 har tre spalter, som är för smala för det. Där faller den andra halvan ner på nästa rad och flyttas åt vänster, och dikten går nedåt som en trappa."
+    },
+    {
+      "h": "Två språk delar på tidningshuvudet"
+    },
+    {
+      "p": "Till och med nr 24 står uppgifterna till höger om namnet på kurdiska och de till vänster på osmansk turkiska. Från och med nr 3 talar den kurdiska sidan också om för läsarna vad de ska skriva på kuvertet. I nr 16 tillkommer latinska bokstäver: KURDISTAN i versaler, med adressen på franska. Upplägget fungerar än i dag för [kurdisk och latinsk text på samma sida](/blog/kurdish-and-latin-on-one-page): ett namn för alla, en fast plats för varje språk."
+    },
+    {
+      "h": "Bokstäverna fick vänta på Unicode till 1991"
+    },
+    {
+      "p": "Bristen på bokstäver överlevde tidningen. Linotypemaskinerna skar ner de 470 tecknen till omkring 180, och typsnitten som förenklades för dem följde med in i fotosättningen och sedan in i datorerna. De kurdiska bokstäverna fick sina kodpunkter i oktober 1991, alltså 93 år efter det första numret: i [teckentabellen för Unicode 1.0](https://www.unicode.org/versions/Unicode1.0.0/CodeCharts1.pdf) ligger `ڤ` på `U+06A4`, och där finns också bokstäver som du inte hittar i tidningen, `ڕ` `U+0695`, `ڵ` `U+06B5`, `ۆ` `U+06C6` och `ێ` `U+06CE`."
+    },
+    {
+      "p": "Men en kodpunkt är ännu ingen tecknad bokstav i typsnittet. Saknas teckningen visar programmet en tom ruta eller lånar i tysthet bokstaven från ett annat typsnitt. [Testa därför de kurdiska bokstäverna](/blog/kurdish-font-test), sammanbundna och i varje vikt, innan du sätter texten."
+    },
+    {
+      "h": "Behåll namnet och signera sista raden"
+    },
+    {
+      "ul": [
+        "Teckna namnet en gång och låt det sedan vara, hur ofta adressen än ändras.",
+        "Ett enda typsnitt för texten, i två eller tre storlekar, kan räcka. Låt texten bestämma hur bred spalten ska vara.",
+        "Låt någon som kan språket läsa korrekturet, och kontrollera sedan numret och adressen.",
+        "Avsluta med en kolofon: nummer, datum, ort och tryckeri."
+      ]
+    },
+    {
+      "p": "Öppna PDF-filen med [det första bandet](https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf), visa sidorna 374 och 370, förstasidorna på nr 5 och 6, bredvid varandra och jämför en bokstav i meningen under årtalet. Skriv sedan `نڤيساندن` i det typsnitt du arbetar med just nu. Står det en tom ruta eller en främmande bokstav mitt i ordet är det typkasten från Genève du har."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vilken var den första kurdiska tidningen?",
+      "a": "Tidningen Kurdistan, som grundades i Kairo i april 1898 av Miqdad Midhat Bedir Khan. Den skrevs på kurmanji med arabisk skrift, och från och med nr 4 har de flesta nummer även artiklar på osmansk turkiska."
+    },
+    {
+      "q": "Kom det första numret ut den 21 eller 22 april 1898?",
+      "a": "Sidan har två datum. Det osmanska, 9 april 1314, motsvarar torsdagen den 21 april, och på sidan står det mycket riktigt torsdag, som Farhad Shakely påpekar. Det islamiska, 30 dhu al-qa’da 1315, motsvarar enligt de vanliga tabellerna den 22 april, den dag som firas."
+    },
+    {
+      "q": "Varför gavs den första kurdiska tidningen inte ut i Kurdistan?",
+      "a": "Tidningens grundare, Miqdad Midhat Bedir Khan, befann sig i Egypten, och tidningen var förbjuden i Osmanska riket redan från första numret. Det finns två uppgifter om varför han var i Egypten: enligt många publikationer var han i exil; enligt ett osmanskt dokument från mars 1898, som [Murat Issı](https://dergipark.org.tr/tr/download/article-file/116013) hänvisar till, hade han rest dit för luftombyte eftersom han var sjuk. Efter det femte numret fortsatte hans bror utgivningen från Genève."
+    }
+  ]
+}

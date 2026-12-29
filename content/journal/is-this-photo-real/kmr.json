@@ -1,0 +1,66 @@
+{
+  "title": "Ev wêne rast e an sexte ye? Pênc gav berî bikaranînê",
+  "subtitle": "Karê AIyê ye, an wêneyekî rastîn e bi nivîseke şaş? Çavkaniya wêne çawa tê dîtin, dosyeya wî çi dibêje û îmzeya dîjîtal çi îspat dike.",
+  "short": [
+    "Îdiayê binivîse, kopiya herî kevn bibîne, cih, ronahî û hewayê bide ber hev, dosyeyê veke û ji kesê ku wêne kişandiye bipirse.",
+    "Content Credentials (`C2PA`) nîşan dide ka dosye ji ku tê û çi lê hatiye kirin. Nîşan nade ku dîmen rast e, û nebûna wê tiştekî îspat nake.",
+    "Li bin her wêneyê nûçeyê çavkanî, cih û dîrokê binivîse, karê makîneyê diyar bike û dosyeya resen biparêze. Çavkanî tune be, wêne jî tune."
+  ],
+  "body": [
+    { "p": "Di Îlona 2025an de kamerayeke Nikonê îmzeya xwe ya dîjîtal danî ser wêneyê kûçikekî pug ku balafireke jet diajot. Îmze rastîn bû. Kûçik karê AIyê bû. Bikarhênerekî Nikonê, ku bi navê Horshack tê nasîn, dîtibû ku kamera dosyeyeke biyanî jî îmze dike, heke ew bi moda «multiple exposure» (çend wêne li ser hev) jê re bê dayîn. Nikonê xizmet rawestand û ragihand ku sertîfîka dê bên betalkirin." },
+    { "p": "Piraniya wêneyên derewîn ewqas kedê naxwazin. [Lêkolîneke li ser 135.838 raporên piştrastkirina agahiyan](https://arxiv.org/abs/2405.11697), ku di 2024an de hat weşandin, nîşan da ku hîleya herî berbelav gelek caran dest nade wêne û tenê gotinên li kêleka wî diguherîne: saleke din, bajarekî din, mirovên din. Lewma pirs ji du beşan pêk tê. Ev wêne bi kamerayê hatiye kişandin? Û ew wê yekê nîşan dide ku binwêne (ango nivîsa bin wêne) dibêje? Beşa duyem bêtir derewan digire." },
+    { "h": "Pênc gav, û ya yekem rawestan e" },
+    { "ol": [
+      "**Raweste.** Wêne hê nexe nav rûpelê. Rêzekê binivîse: kî dibêje ku ew çi nîşan dide, li ku û kengî. Tiştê ku tu dê kontrol bikî ev rêz e.",
+      "**Kopiya herî kevn bibîne.** Bi Google Lens lê bigere, di beşa Exact matches (heman wêne) de, û bi TinEye, li gorî Oldest (ya herî kevn) rêzkirî. Kopiyeke ji bûyerê kevintir meseleyê diqedîne.",
+      "**Dîmenê bi rastiyê re bide ber hev.** Cih, hewaya wê rojê, sî, cil, plaqeyên wesayîtan. Her tabelayê bixwîne: [makîne hê jî kurdiya bi tîpên erebî şaş dinivîsin](/blog/ask-ai-for-the-picture), lewma tabelayeke dikanê ku her tîpa wê di cihê xwe de ye xalekê dide kamerayê, lê ne delîl e.",
+      "**Dosyeyê veke.** Li mezinahî, dîrok û kameraya wê binêre, paşê wê li `verify.contentauthenticity.org` kontrol bike.",
+      "**Ji çavkaniyê bipirse.** Kê kişandiye, li ku û kengî? Wêneyên berî wî û piştî wî jî bixwaze. Ew li cem wênekêş hene, lê li cem kesê ku wêne tenê dîtiye tune ne."
+    ] },
+    { "p": "Di gava duyem de dafikek heye. TinEye dîroka wê rojê dide ku robota wê cara pêşîn rastî wêne hatiye. Di [nimûneya ku şîrket bi xwe dide](https://help.tineye.com/article/248-what-does-tineye-first-found-on-mean) de wêneyekî ku di Tîrmeha 2008an de hatibû kişandin, cara pêşîn di Cotmeha 2009an de hat dîtin. Ango dîrokeke kevn îspat dike ku wêne herî kêm ewqas kevn e. Dîrokeke dereng tiştekî îspat nake." },
+    { "h": "Dergehê Kelehê demê nîşan dide" },
+    { "p": "Ev nimûne ya me ye. Dergehê kevn ê başûr ê Keleha Hewlêrê [di dawiya salên 1950î de hat hilweşandin](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). Ji 1979an ve [dergehekî bi şêwaza babîlî](https://www.euronews.com/2021/08/20/why-preserving-iraq-cultural-heritage-is-crucial-post-isis) li wir bû, û paşê dergehekî ku li gorî yê kevn hatiye çêkirin cihê wî girt. Lewma dergehê di wêne de serdema wêne ji te re dibêje." },
+    { "p": "Sî jî dibêjin ka berî nîvro bû an piştî nîvro. Gava tu li pêşberî dergehekî bî ku berê wî li başûr e, rojhilat li aliyê te yê rastê ye: berî nîvro sî ber bi çepê ve dikevin, piştî nîvro ber bi rastê ve. Heke binwêne bibêje «îro serê sibê» û sî ber bi rastê ve ketibin, yan binwêne şaş e, yan jî wêne wek di neynikê de hatiye zivirandin. Tabelayên dikanan dê ji te re bibêjin ka kîjan e." },
+    { "h": "Dosye heta parvekirinê tiştekî ji bîr nake" },
+    { "p": "Kamera di her dosyeyê de têbiniyan dinivîse: dîrok, saet, model, lens û carinan cih jî. Navê vê formatê `Exif` e. Li van têbiniyan wek şahidekî binêre ku dikare şaş bibe: dibe ku saeta kamerayê ti carî nehatibe eyarkirin, û her kes dikare wan ji nû ve binivîse. Gelek caran ew nemane, ji ber ku gelek platform di dema barkirinê de wan jê dibin, hinekî jî ji bo parastina agahiyên kesane. Lewma dosyeya bê têbinî ne cihê gumanê ye." },
+    { "note": "Ji kesê ku wêne dişîne bixwaze ku dosyeya resen wek belge bişîne. Wêneyê di nav sohbetê de bi piranî kopiyeke biçûkkirî ye." },
+    { "h": "Îmzeyeke ku bi wêne re digere" },
+    { "p": "Content Credentials tomareke îmzekirî ya çavkanî û guhertinên dosyeyê ye, û bi dosyeyê re tê parastin. Koalîsyona li pişt standarda vekirî `C2PA` di Sibata 2021ê de ji aliyê Adobe, Arm, BBC, Intel, Microsoft û Truepicê ve hat damezrandin; îro Google, Meta, OpenAI û Sony jî di komîteya wê ya rêvebir de ne. Her bernameya ku standardê nas dike, dikare qeydekê lê zêde bike û îmze bike. Heke wêne li derveyî vê zincîrê bê guhertin, kontrol vê yekê eşkere dike." },
+    { "fig": "provenance", "caption": "Zincîreke ji çar xelekan. Li cihê ku xelekek kêm be, divê xwendevan bipirse.", "legend": [
+      "Kamera wêne îmze dike",
+      "Guhertin tên nivîsandin",
+      "Weşanger navê xwe lê zêde dike",
+      "Xwendevan dikare kontrol bike"
+    ] },
+    { "p": "Kameraya yekem a bi vê taybetiyê Leica `M11-P` bû, ku [di 26ê Cotmeha 2023yan de hat ragihandin](https://contentauthenticity.org/blog/leica-launches-worlds-first-camera-with-content-credentials). Di 2025an de telefona Googleê `Pixel 10`, li gorî gotina şîrketê, bû ya yekem a ku sepana kameraya wê bi xwe wêneyan îmze dike. Di Gulana 2026an de [Canon jî li pey wan hat](https://global.canon/en/news/2026/20260511.html), bi xizmeteke bi pere ji bo navendên nûçeyan ku bi du kamerayan re dixebite: `EOS R1` û `EOS R5 Mark II`." },
+    { "h": "Tiştê ku îmze nabêje" },
+    { "p": "Îmze dibêje ka kê îmze kiriye û ka dosye ji hingê ve hatiye guhertin an na. Nabêje ka dîmen rast e; nivîskarên standardê bi xwe jî wisa dinivîsin. Kamera dîmeneke wek şanoyê amadekirî, an wêneyê ekranekê, bi heman aramiyê îmze dike ku dawetekê îmze dike. Tomar di rê de jî bi hêsanî winda dibe. Îmzeyeke derbasdar destpêkeke baş e, ya xerabûyî sedemek e ku tu bipirsî, û nebûna îmzeyê rewşa asayî ye." },
+    { "q": "Îmze ji te re dibêje ka kî diaxive, lê nabêje ka gotin rast in." },
+    { "h": "Filîgran û amûrên tespîtê bi îhtîmalan dixebitin" },
+    { "p": "Hin modelên wêneyan nîşanekê di nav pîkselan de vedişêrin ku çav nabîne. Google ji nîşana xwe re SynthID dibêje, û wê di Gulana 2026an de ragihand ku zêdetirî 100 milyar wêne û vîdyo wê nîşanê hildigirin. [OpenAI ji wê mehê ve heman nîşanê bi kar tîne](https://openai.com/index/advancing-content-provenance/) û wêneyên xwe li `openai.com/verify` kontrol dike; sepana Gemini jî yên Googleê kontrol dike. Her yek tenê malbata xwe nas dike. «Tiştek nehat dîtin» dikare bê wateya makîneyeke din, wêneyekî kevintir an wêneyekî pir birî." },
+    { "p": "Amûrên tespîtê yên ku bê nîşan dixebitin rêjeyeke ji sedî didin. [Hejmarên OpenAIyê yên li ser amûra xwe](https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online/), ji Gulana 2024an, sînor nîşan didin: amûrê nêzîkî ji sedî 98ê wêneyên modeleke OpenAIyê nas kirin, lê ji yên modelên din tenê ji sedî 5 heta 10. Bila hejmareke wisa ji te re bibêje ka li ku bêtir bigerî, lê bila ti carî nebêje ka çi çap bikî." },
+    { "h": "Şîroveyeke duyem a her nîşanê heye" },
+    { "table": { "head": ["Tu çi dibînî", "Dibe ku ev be", "Dibe ku ev jî be"], "rows": [
+      ["Şeş tilî, destekî tevlihev", "karê AIyê", "destek li pişt destekî din; şeş tiliyên hin mirovan hene"],
+      ["Çermê wek mûmê", "karê AIyê", "retûş, an fîltreya bedewiyê"],
+      ["Siyên ber bi du aliyan ve", "AI an fotomontaj", "du lambe, an paceyeke ku şewqa rojê vedide"],
+      ["Tîpên ku kes nikare bixwîne", "karê AIyê", "şêlîbûn, an dosyeyeke ku pir caran hatiye tomarkirin"],
+      ["Milekî zêde dirêj li keviyê", "AI an dirêjkirina wêne", "lensa goşefireh, ji pir nêzîk ve"],
+      ["Bê dîrok, bê kamera", "tiştek tê veşartin", "ji medyaya civakî hatiye"],
+      ["Îmzeya xerabûyî", "dosye hatiye guhertin", "bernameyeke kevn ew dîsa tomar kiriye"]
+    ] } },
+    { "h": "Çavkanî tune be, wêne jî tune" },
+    { "ul": [
+      "**Li bin wêneyê nûçeyê:** wênekêş an ajans, cih û dîrok.",
+      "**Li bin wêneyê arşîvê:** sal jî, bi heman mezinahiya tîpên din ên rêzê.",
+      "**Li bin wêneyê ku AIyê çêkiriye:** «Bi AIyê hatiye çêkirin». Ji bo deepfakeyan [qanûna Yekîtiya Ewropayê](https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations) ji 2yê Tebaxa 2026an ve ferz dike ku ev yek bê diyarkirin.",
+      "**Di peldanka projeyê de:** dosyeya resen, navnîşana ku te ew lê dîtiye û roja dîtinê."
+    ] },
+    { "p": "Niha postera dawî ya ku te qedandiye veke û li wêneyekî bigere ku tu navê çêkerê wî nizanî. Deh deqîqeyan û her pênc gavan bide wî. Heke nav dernekeve, wêne jê derxe. Wêneyekî ku te bi xwe kişandiye, nexşeyek, xêzkariyek an rêzeke baş a tîpan dê bêtir bi kêrî xwendevan bê." }
+  ],
+  "faq": [
+    { "q": "Ez çawa dikarim bizanim ka wêneyek bi AIyê hatiye çêkirin?", "a": "Ti nîşan bi tena serê xwe vê yekê îspat nake. Dosyeyê li `verify.contentauthenticity.org` kontrol bike, di sepana Gemini de li nîşana SynthID ya Googleê bigere û li `openai.com/verify` binêre ka wêne ji OpenAIyê ye; paşê kopiya herî kevn bibîne û bipirse ka kê ew kişandiye. Kontrola ku tiştekî nabîne, tiştekî îspat nake. Heke wêne rastîn be lê hatibe retûşkirin, binêre ka [sextekarî li ku dest pê dike](/blog/what-you-may-not-move)." },
+    { "q": "Screenshot (wêneyê ekranê) Content Credentials diparêze?", "a": "Na. Screenshot dosyeyeke nû ye û tomara kevn tê de tune. Dosyeya resen bixwaze û wê, bêyî ku dest lê bidî, li kêleka kopiya xwe ya xebatê biparêze." },
+    { "q": "Heke navê hesab binivîsim, dikarim wêneyekî ji medyaya civakî bi kar bînim?", "a": "Na. Nav dibêje ka wêne ji ku hatiye, lê destûrê nade. Gelek caran hesab ne yê wênekêş e; lewma kesê ku wêne kişandiye bibîne û bi nivîskî destûrê jê bixwaze." }
+  ]
+}

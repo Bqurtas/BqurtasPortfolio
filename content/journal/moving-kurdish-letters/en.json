@@ -1,0 +1,184 @@
+{
+  "title": "Animate Kurdish by the piece, not the letter",
+  "subtitle": "How to animate Kurdish and Arabic text without breaking its joins: what After Effects and browsers do, six safe moves, timings and three faults to find.",
+  "short": [
+    "Kurdish letters join, so an effect that moves each letter alone shows broken shapes. Move the whole line, the whole word, or the joined pieces inside the word.",
+    "«کوردستان» has eight letters but only five joined pieces. The gaps between those pieces exist in normal writing, so a word may come apart there and nowhere else.",
+    "At 25 frames a second, bring a title in over 12 to 20 frames and start each word 2 to 4 frames after the one before. Then hold it for one second, plus one more for every three words."
+  ],
+  "body": [
+    {
+      "p": "Write «کوردستان» with a pen. It has eight letters, but apart from the dots and the bar of the kaf the pen lifts only four times, leaving five joined pieces: `کو | ر | د | ستا | ن`. Now let a ready-made effect bring the letters in one by one. Each arrives in its isolated form, because the program has forgotten its neighbours, or with a straight cut at its side, because the neighbour is still on its way. The effect was made for Latin letters, which stand apart."
+    },
+    {
+      "fig": "joined",
+      "caption": "The word «کوردستان» comes on screen twice: once wrongly, once rightly.",
+      "legend": [
+        "Letter by letter: the joins break",
+        "The whole word behind a mask: the word stays whole"
+      ]
+    },
+    {
+      "h": "Three joints hold the word together"
+    },
+    {
+      "p": "In «کوردستان» only three pairs are joined: kaf with waw, seen with te, te with alef. Sorani has nine letters that never join to the one after them: `ا د ر ڕ ز ژ و ۆ ە`. Arabic has six: `ا د ذ ر ز و`. Unicode, the standard behind digital text, [records how every letter joins](https://www.unicode.org/Public/UCD/latest/ucd/ArabicShaping.txt). In a design program, extra letter-spacing pulls the same three joints open, even when nothing moves."
+    },
+    {
+      "q": "A break after one of the nine letters is writing. A break anywhere else is damage."
+    },
+    {
+      "h": "After Effects opens the joints and a browser forgets them"
+    },
+    {
+      "p": "After Effects joins our letters with its [Universal Text Engine](https://blog.adobe.com/en/publish/2021/12/14/put-more-character-into-your-video-content-new-tools-for-titles-graphics-animation), built in since December 2021. A button in the Paragraph panel sets the line from right to left. Movement is another matter. A Range Selector works by characters, words or lines, and [since 2022 it counts a Kurdish line from the right](https://community.adobe.com/questions-534/feature-focus-text-animator-support-for-bidirectional-text-314106). Based on characters, it still pulls the joints apart, however good the font is. In every ready-made effect, check the Based On setting first."
+    },
+    {
+      "p": "A browser joins the letters by itself as long as the word is one run of text. When a script puts every letter in a box of its own, each box is shaped alone and the letter falls back to its isolated form. We measured the damage in Apple's SF Arabic: broken up like this, «کوردستان» comes out 36% wider; cut into its five pieces, less than 1%."
+    },
+    {
+      "note": "The animation library GSAP has [a helper for Arabic](https://gsap.com/docs/v3/HelperFunctions/helpers/splitArabicText/) that restores the forms. When we read its code in December 2026, its list of letters that do not join lacked `ڕ ژ ۆ ە`, so in «ڕەنگ» both `ە` and `ن` would get a joint that leads nowhere. Add the four letters before you use it for Sorani."
+    },
+    {
+      "h": "Between the letter and the word there is the piece"
+    },
+    {
+      "p": "The piece is the smallest step Kurdish writing allows. In December 2026 we counted about 16,000 words in the introductions of 320 random pages of the Sorani Wikipedia, leaving out one-letter words such as «و». On average a word has 5.8 letters but only 3.3 pieces, and almost one word in five is a single piece. An average word therefore gives an animation three steps."
+    },
+    {
+      "p": "The pieces of «کوردستان» end at letters 2, 3, 4, 7 and 8. In After Effects, set Based On to Characters Excluding Spaces, Units to Index and Opacity to 0, then step Start through those numbers with Hold keyframes: the word arrives piece by piece. In a browser, give each piece a box of its own. Let the pieces rise or fade, but do not push them sideways; a gap inside a word reads as a space."
+    },
+    {
+      "h": "Six moves that do not break the word"
+    },
+    {
+      "ul": [
+        "Line by line: the whole line rises from behind a mask, the calmest choice for a long sentence.",
+        "Word by word, beginning on the right: every word is complete from its first frame.",
+        "A mask that opens from right to left: the word stands still and is uncovered in reading order.",
+        "A stroke that writes: draw a path through the middle of the letters, in the order of the pen, and let it uncover the word, dots last.",
+        "A stretched joint: the kashida, `U+0640`, can grow only where two letters join, so «کوردستان» has three places for it. Use one.",
+        "Weight: a variable font can go from light to bold with every joint closed. The word grows too: in SF Arabic we measured «کوردستان» 18% wider at weight 900 than at 400. Leave it that room."
+      ]
+    },
+    {
+      "h": "A number opens from the wrong end"
+    },
+    {
+      "p": "Inside a Kurdish line a number still runs from left to right, so a mask that opens from the right uncovers «٢٠٢٧» from its last digit: first «٧», then «٢٧». For a few frames the viewer reads something you did not write. Bring the number in whole, or give it its own mask, opening from the left. Which digits to use is [a separate decision](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "Twelve to twenty frames in, then leave it still"
+    },
+    {
+      "p": "These are starting values at 25 frames a second; at [another rate](/blog/frames-per-second) the number of frames changes and the time does not. A short title enters in 12 frames, about half a second, a long one in up to 20. Words follow each other at 2 to 4 frames. After that the text stands still. Count the words, divide by three, add one second, and never go below two seconds."
+    },
+    {
+      "table": {
+        "head": [
+          "Words",
+          "Stands still",
+          "Frames at 25 fps"
+        ],
+        "rows": [
+          [
+            "3",
+            "2 seconds",
+            "50"
+          ],
+          [
+            "6",
+            "3 seconds",
+            "75"
+          ],
+          [
+            "9",
+            "4 seconds",
+            "100"
+          ],
+          [
+            "12",
+            "5 seconds",
+            "125"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Netflix allows Arabic subtitles for adults up to [20 characters a second](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947). Counted as a subtitle is, with spaces, punctuation and one-letter words, a Sorani word took 6.7 characters on the same pages, so three words a second sits right at that limit. The extra second lets the eye find the title first."
+    },
+    {
+      "h": "Break the line after «و», and keep clear of the edges"
+    },
+    {
+      "p": "A line never starts with «و». Say «نان و چا» aloud and you hear why: the «و» leans on the word before it. Keep it there, even if the line grows a little. Then mind the edges. Meta's guide for ads in Reels keeps text out of [the top 14%, the bottom 35% and 6% on each side](https://www.facebook.com/business/ads-guide/update/video/instagram-reels). On a `1080 × 1920` frame that leaves about `950 × 979` pixels, nearly a square. Try your longest line inside it before you animate."
+    },
+    {
+      "h": "Three faults to look for, one frame at a time"
+    },
+    {
+      "p": "Before you export, step through every entrance one frame at a time, then through every exit, which is often the same effect played backwards. Stop when you see one of these."
+    },
+    {
+      "ol": [
+        "A letter in its isolated form, or with a straight cut at its side: the effect is still working letter by letter.",
+        "A dark spot at a joint: two half-transparent letters overlap there. Fade the whole word instead.",
+        "A line that begins with «و», or a number that shows a different number on its way in."
+      ]
+    },
+    {
+      "p": "Begin with your own name. Write it by hand, draw a line after each of the nine letters and count the pieces. That is the number of steps its animation may have."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why do Arabic and Kurdish letters come apart when I animate them in After Effects?",
+      "a": "Usually because the animator is based on characters. Base the Range Selector on words or lines and set the paragraph from right to left. For smaller steps, set Units to Index and move by joined pieces."
+    },
+    {
+      "q": "Can I use letter-spacing on Kurdish text?",
+      "a": "No. The [CSS specification](https://www.w3.org/TR/css-text-3/) forbids space that breaks the joins of a script like ours, and Chrome [has ignored it there](https://developer.chrome.com/release-notes/137) since version 137, in May 2025. To make a word wider, stretch one joint with a kashida or choose a wider font."
+    },
+    {
+      "q": "How long should a Kurdish title stay on screen?",
+      "a": "Divide its words by three, add one second, and never go below two seconds: a title of 6 words stays for 3 seconds, or 75 frames at 25 frames a second."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Put more character into your video content: New tools for titles, graphics and animation (2021)",
+      "by": "Adobe Blog",
+      "url": "https://blog.adobe.com/en/publish/2021/12/14/put-more-character-into-your-video-content-new-tools-for-titles-graphics-animation"
+    },
+    {
+      "t": "Feature Focus: Text animator support for bidirectional text (2022)",
+      "by": "After Effects Engineering, Adobe Community",
+      "url": "https://community.adobe.com/questions-534/feature-focus-text-animator-support-for-bidirectional-text-314106"
+    },
+    {
+      "t": "CSS Text Module Level 3",
+      "by": "W3C",
+      "url": "https://www.w3.org/TR/css-text-3/"
+    },
+    {
+      "t": "ArabicShaping.txt, Unicode Character Database",
+      "by": "Unicode Consortium",
+      "url": "https://www.unicode.org/Public/UCD/latest/ucd/ArabicShaping.txt"
+    },
+    {
+      "t": "Split Arabic letters respecting their shape",
+      "by": "GSAP",
+      "url": "https://gsap.com/docs/v3/HelperFunctions/helpers/splitArabicText/"
+    },
+    {
+      "t": "Arabic Timed Text Style Guide",
+      "by": "Netflix",
+      "url": "https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947"
+    },
+    {
+      "t": "Ads Guide: Instagram Reels video ads",
+      "by": "Meta",
+      "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels"
+    }
+  ]
+}

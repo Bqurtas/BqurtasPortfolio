@@ -1,0 +1,142 @@
+{
+  "title": "Vîdyoya ku bê deng jî diaxive û dengê wê baş e",
+  "subtitle": "Pêşî guhertoya bê deng çêbike, paşê asta deng, muzîkê û birînan eyar bike, da ku kesê ku deng vedike ji kesê ku venake zêdetir bistîne.",
+  "short": [
+    "Pêşî guhertoya bê deng çêbike: bila her peyva gotî bibe jêrnivîs, rîtm di tevgerê de bê dîtin û freyma yekem bi xwe bibêje ka vîdyo li ser çi ye.",
+    "Paşê deng: ji bo înternetê nêzîkî `−14 LUFS`, ji bo televîzyona Ewropayê `−23 LUFS`; bila lûtke ti carî ji `−1 dBTP` bilindtir nebe û muzîk herî kêm 12 dB di bin dengê axaftinê de be.",
+    "Li ser lêdana muzîkê an freymekê berî wê bibire, ti carî ne piştî wê. Dengê ku zû tê ji nêzîkî 45 mîlîsaniyeyan ve tê ferqkirin, yê ku dereng tê tenê ji nêzîkî 125an ve."
+  ],
+  "body": [
+    {
+      "p": "Di Nîsana 2019an de Verizon Media û Publicis Mediayê ji 5.616 Amerîkiyên 18 heta 54 salî pirsî ka çawa li vîdyoyan temaşe dikin. [Ji sedî 69ê wan got](https://www.streamingmedia.com/Articles/News/Online-Video-News/80-of-Video-Caption-Users-Arent-Hearing-Impaired-Finds-Verizon-131860.aspx) ku li cihên giştî deng girtî dihêlin; ji sedî 25 li cihên ne giştî jî wisa dikin. Hejmar yên Amerîkayê ne û çend sal di ser wan re derbas bûne, lê du cure temaşevanan nîşan didin ku hê jî li ber her vîdyoyê ne: yek dixwîne, yê din guhdarî dike. Vîdyoyê ji bo yê pêşî çêbike, paşê tiştê ku yê duyem dikare bibihîze lê zêde bike. Heke tu rêzê berevajî bikî, di roja dawî de tu dê fêm bikî ku fîlm bêyî dengê axaftinê tiştekî nabêje."
+    },
+    {
+      "h": "YouTube jêrnivîsên kurdî ji te re nanivîse"
+    },
+    {
+      "p": "Di vîdyoyeke îngilîzî de bi dengê girtî jî peyv hene, ji ber ku YouTube jêrnivîsan jê re dinivîse. [Lîsteya zimanên wê](https://support.google.com/youtube/answer/6373554?hl=en) ji 66 navan pêk tê; erebî, farisî û tirkî jî di nav wan de ne. Di Kanûna 2026an de kurdî tê de tune. Ji ber vê yekê vîdyoya kurdî ya bê deng tenê wî tiştî dibêje ku te xistiye nav. Jêrnivîsan bi xwe binivîse û wan wek sernavekî bi baldarî kontrol bike. Heke platform dosyeyê qebûl bike, wan wek dosye bar bike. Di vîdyoyên medyaya civakî de wan bixe nav wêne, bi [lezeke ku mirov bikaribe bixwîne](/blog/moving-kurdish-letters), nêzîkî sê peyvan di saniyeyê de."
+    },
+    {
+      "h": "Bila rîtm bê dîtin"
+    },
+    {
+      "p": "Jêrnivîs cihê peyvan digirin, ne cihê muzîkê. Divê rîtm bi çavan bê dîtin: bila sernav, birîn û tevgerên biçûk bikevin ser lêdanê, da ku kesê ku tiştekî nabihîze jî hîs bike ku dilê vîdyoyê lê dide. Li cihê ku muzîk radiweste, bila wêne jî kêliyekê raweste. Freyma yekem jî, ango wêneyê yekem ê vîdyoyê, wek posterekê bihesibîne. Berî ku kesek biryara guhdarîkirinê bide, divê ew bibêje ka vîdyo li ser kê an çi ye, ji ber ku tenê wê freymê her kes dibîne."
+    },
+    {
+      "h": "LUFS tevahiya vîdyoyê dipîve, lûtke tenê kêliyekê"
+    },
+    {
+      "p": "LUFS asta deng (loudness) dipîve: ji te re dibêje ka vîdyo bi tevahî li guhê mirov çiqas bilind tê. Amûr ji serî heta dawiyê navîniyê derdixe û navê wî nirxî Integrated (navîniya tevahiya vîdyoyê) e; beşên bê deng nahejmêre û basa kûr kêmtir hesab dike, wek ku guh jî dike. `dBTP`, ango lûtkeya deng (true peak), xala herî bilind e ku pêla deng di kêliyekê de digihîjê. Du vîdyo dikarin xwedî heman lûtkeyê bin û li guhê mirov gelek cuda bên; ji ber vê yekê êdî deng li gorî lûtkeyan nayê eyarkirin. Her gava LUFSê desîbelek e: mîksa ku `−17 LUFS` e 3 dB din dixwaze da ku bigihîje `−14 LUFS`."
+    },
+    {
+      "fig": "loudness",
+      "caption": "Cihê her sê astan, ji ya herî bilind ber bi jêr ve.",
+      "legend": [
+        "Sînorê lûtkeya deng, `−1 dBTP`",
+        "Vîdyoya înternetê, nêzîkî `−14 LUFS`",
+        "Televîzyona Ewropayê, `−23 LUFS`"
+      ]
+    },
+    {
+      "p": "Armanca televîzyona Ewropayê [`−23 LUFS` e, bi lûtkeyên ku ji `−1 dBTP` bilindtir nabin](https://tech.ebu.ch/docs/r/r128.pdf). Spotify di eyara xwe ya asayî de muzîkê [bi `−14 LUFS` diweşîne](https://support.spotify.com/us/artists/article/loudness-normalization/) û ji muzîkjenan re pêşniyar dike ku berhemên xwe bi wê astê bişînin, bi lûtkeyên ku di bin `−1 dBTP` de ne. Me ji YouTubeê bi xwe ti hejmar nedît; [çêkerekî amûrên pîvana deng](https://www.meterplugs.com/blog/master-to-14-lufs.html) ji bo wir jî heman astê radigihîne û dibêje ku vîdyoyên bilind tên nizmkirin, yên nizm ti carî nayên bilindkirin. Meta [dengê Reelsê wekhev dike](https://engineering.fb.com/2023/04/11/video-engineering/high-quality-audio-xhe-aac-codec-meta/) û ti hejmarê nade. Ango `−14 LUFS` ew ast e ku platform pê deng diweşînin û armanceke maqûl e, ne mercê barkirinê ye."
+    },
+    {
+      "h": "Muzîkê 12 desîbelan di bin dengê axaftinê de bihêle"
+    },
+    {
+      "p": "Ji vir dest pê bike: dema kesek diaxive, bila muzîk herî kêm 12 dB nizmtir be. Ji bo tomarên axaftinê yên bê wêne, standarda webê ya gihîştina hemû kesan di asta xwe ya herî hişk de [20 dB dixwaze](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio), da ku kesên ku guhê wan giran e jî bikaribin fêm bikin. Muzîkê li seranserê vîdyoyê nizm nehêle. Bila hema berî axaftinê dakeve û dema axaftin qediya dîsa rabe. Yên ku montajê dikin ji vê re dibêjin ducking, û gelek bername dikarin wê li şûna te bikin. Asta deng di dawiyê de bipîve, dema axaftin, muzîk û efekt hemû li cihê xwe bin."
+    },
+    {
+      "h": "Bila wêne li pêş be, ti carî ne deng"
+    },
+    {
+      "p": "Ronahî ji deng bileztir e: dema li dûr çakûçek li tiştekî dikeve, tu pêşî lêdanê dibînî, paşê dengê wê dibihîzî. Em hînî vê rêzê bûne û berevajiya wê zû ferq dikin. Yekîtiya Navneteweyî ya Telekomunîkasyonê (ITU) [ji bo vê hejmaran dide](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.1359-1-199811-I!!PDF-E.pdf). Dengê ku zû tê ji nêzîkî 45 mîlîsaniyeyan ve tê ferqkirin, yê ku dereng tê tenê ji nêzîkî 125an ve. Bi 25 freyman di saniyeyê de freymek 40 mîlîsaniye ye; ango dengê ku freymekê zû tê êdî li ser sînor e, yê ku sê freyman dereng tê hê jî tê qebûlkirin."
+    },
+    {
+      "q": "Deng dikare hinekî dereng bê. Lê divê ti carî zû neyê."
+    },
+    {
+      "p": "Ev hejmar ji ceribandinên bi bêjerekî nûçeyan derketine. Ew ji bo birînên li ser muzîkê jî pîvaneke baş in. Heke lêdan bikeve navbera du freyman, li ser freyma berî wê bibire; hingê wêne ji freymekê kêmtir li pêş e. Her birînê ji lêdana yekem ve bihejmêre, ne ji birîna dawî ve. Bi 120 lêdanan di deqîqeyê de û 25 freyman di saniyeyê de her lêdan 12,5 freym e. Heke tu her carê wê daxî 12an, piştî deh lêdanan wêne pênc freyman li pêş e: 200 mîlîsaniye, lê temaşevan tenê nêzîkî 185an qebûl dikin."
+    },
+    {
+      "table": {
+        "head": [
+          "Lêdan di deqîqeyê de",
+          "Freym ji bo her lêdanê, bi 25",
+          "Freym ji bo her lêdanê, bi 30"
+        ],
+        "rows": [
+          [
+            "60",
+            "25",
+            "30"
+          ],
+          [
+            "75",
+            "20",
+            "24"
+          ],
+          [
+            "100",
+            "15",
+            "18"
+          ],
+          [
+            "120",
+            "12,5",
+            "15"
+          ],
+          [
+            "125",
+            "12",
+            "14,4"
+          ],
+          [
+            "150",
+            "10",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Hesab ev e: 60 ÷ lêdanên deqîqeyekê × freymên saniyeyekê. Bi 60, 75, 100 û 150 lêdanan her lêdan dikeve ser freymeke temam, hem bi [25 hem jî bi 30 freyman](/blog/frames-per-second). Dema heman fîlm hem ji bo televîzyonê hem jî ji bo telefonan be, muzîkeke bi yek ji van tempoyan hilbijêre û hingê ti birîn ji cihê xwe nalive."
+    },
+    {
+      "h": "Bêdengiya rastîn bi kar bîne, ne muzîka nizm"
+    },
+    {
+      "p": "Berî sernavê herî girîng 12 heta 15 freyman, ango nêzîkî nîv saniyeyê, hemû dengan bibire, û bila sernav û notaya yekem a piştî bêdengiyê bi hev re bên. Sedemeke teknîkî jî heye ku bêdengiya temam ji muzîka nizm çêtir e. Li YouTubeê [stable volume](https://support.google.com/youtube/answer/14106294?hl=en) (asta deng a sabît) ji destpêkê ve vekirî ye û bê navber deng eyar dike, da ku nizm û bilind nêzîkî hev bibin. Beşeke nizm dikare bê bilindkirin; di bêdengiyê de tiştek tune ku bilind bibe. Heke tevger jî heman nîv saniyeyê raweste, temaşevanê ku deng girtiye jî rawestanê dibîne."
+    },
+    {
+      "h": "Carekê derxe, sê caran guhdarî bike"
+    },
+    {
+      "p": "Deng wek AAC, 48 kHz û stereo derxe; YouTube [384 kîlobît di saniyeyê de pêşniyar dike](https://support.google.com/youtube/answer/1722171?hl=en). Kopiyeke neguvaştî (uncompressed) ya mîksê ji bo televîzyonê biparêze: `−23 LUFS`, heke kanal asteke din nexwaze. Paşê li sê cihan guhdarî bike, lê li dosyeya qediyayî, ne li xeta demê."
+    },
+    {
+      "ul": [
+        "Bi hoparlora telefonê bi xwe: gelo her peyv zelal tê bihîstin? Ew hema hema basê nade, lewma lêdana ku tenê ji dahola bas tê winda dibe.",
+        "Bi berguhkan: bala xwe bide teqteqa li cihên birînê, dengê bêhnstandinê û muzîka ku ji nişka ve radiweste, wek ku yekî fîş kişandibe.",
+        "Di otomobîlê de: bas vegeriyaye, û niha dikare dengê axaftinê binixumîne."
+      ]
+    },
+    {
+      "p": "Paşê cara çaran bi dengê girtî lê temaşe bike. Saniyeya yekem a ku te tê de dixwest deng bibihîzî binivîse, û wê saniyeyê di wêne de sererast bike."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Divê vîdyoya Instagram an YouTubeê çend LUFS be?",
+      "a": "Nêzîkî `−14 LUFS`, bi lûtkeyên ku ji `−1 dBTP` bilindtir nabin. Me ti hejmar nedît ku YouTubeê an Metayê weşandibe. Çêkerekî amûrên pîvana deng vê astê ji bo YouTubeê radigihîne, û ew ji bo Instagramê jî destpêkeke maqûl e."
+    },
+    {
+      "q": "Divê muzîka paşxaneyê çiqas di bin dengê axaftinê de be?",
+      "a": "Herî kêm 12 dB di bin dengê axaftinê de nirxekî baş ê destpêkê ye; heke guhê gelek guhdaran giran be, 20 dB. Muzîkê tenê dema kesek diaxive nizm bike."
+    },
+    {
+      "q": "Gelo YouTube bi kurdî jêrnivîsên otomatîk çêdike?",
+      "a": "Di Kanûna 2026an de na: kurdî di lîsteya zimanên YouTubeê de tune. Dosyeya xwe ya jêrnivîsan bar bike, an jî peyvan bixe nav wêne."
+    }
+  ]
+}

@@ -799,17 +799,19 @@
       items.push({ kind: 'case-study', date: p.date || '', title: p.title, src: p.cover.src, fit: 'wide', tone: p.cover.tone, route: 'behance',
         ar: p.cover.width && p.cover.height ? p.cover.width / p.cover.height : 0 });
     });
+    /* a work's own name ([Sorani, English] in the manifest), once it has one */
+    const ownName = (it) => (Array.isArray(it.name) && it.name[/^(ku|ar)$/.test(lang()) ? 0 : 1]) || '';
     const byDate = (a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.index || 0) - (a.index || 0);
     (manifest.images || []).filter((it) => !String(it.path).startsWith('Official/')).sort(byDate).slice(0, 9).forEach((it) => {
       const folder = String(it.path).split('/')[0];
       const square = Math.abs((it.width || 1) / (it.height || 1) - 1) < 0.18;
       /* the original, not the 320px thumbnail: the plate shows the work large and sharp */
-      items.push({ kind: 'image', date: it.date || '', title: `${FOLDER_TITLE[folder] || folder} ${it.index || ''}`.trim(),
+      items.push({ kind: 'image', date: it.date || '', title: ownName(it) || `${FOLDER_TITLE[folder] || folder} ${it.index || ''}`.trim(),
         src: `/media/${it.path}`, thumb: `assets/thumbs/${it.path}`, ar: it.width && it.height ? it.width / it.height : 0,
         fit: square || folder === 'LogoDesign' ? 'contain' : 'cover', tab: FOLDER_TAB[folder] || 'all' });
     });
     (manifest.videos || []).slice(0, 2).forEach((it, i) => {
-      items.push({ kind: 'video', date: it.date || '', title: `${FOLDER_TITLE.Videos} ${i + 1}`,
+      items.push({ kind: 'video', date: it.date || '', title: ownName(it) || `${FOLDER_TITLE.Videos} ${i + 1}`,
         src: String(it.poster || '').replace(/^\//, ''), fit: 'cover', tab: 'video', ar: it.width && it.height ? it.width / it.height : 16 / 9,
         dur: it.duration ? `${Math.floor(it.duration / 60)}:${String(Math.round(it.duration % 60)).padStart(2, '0')}` : '' });
     });

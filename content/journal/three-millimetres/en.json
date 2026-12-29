@@ -1,0 +1,217 @@
+{
+  "title": "Print bleed: the three millimetres nobody sees",
+  "subtitle": "What has to be right in a file before it goes to the print shop: bleed, safe area, folds, creep, pictures and fonts, with a list of ten checks.",
+  "short": [
+    "Let colour and pictures that touch the edge run 3 mm past the cut (1/8 inch, or 3.175 mm, in the United States), and keep text 5 mm inside it.",
+    "The knife is exact to 0.1 mm. The extra 3 mm cover what happens before it: paper that grows in damp air, folding, stapling and laminating.",
+    "Then check folds, creep, fonts and `300 ppi` at the printed size, and export `PDF/X-4` or `PDF/X-1a`, whichever your print shop asks for."
+  ],
+  "body": [
+    {
+      "p": "An A4 sheet is 210 mm wide. A sheet of 208 mm may still be sold as A4, because ISO 216, the standard behind the A sizes, allows 2 mm either way. The numbers in your file are exact, while paper, folding machines and knives all have a tolerance. Preparing a file for print means leaving room for it."
+    },
+    {
+      "h": "The knife is not the culprit"
+    },
+    {
+      "p": "A good guillotine hardly misses: the [guideline of the Austrian print association](https://druckmedien.at/download/60138) allows a single cut 0.1 mm. The errors come before it, and they add up: 0.7 mm for two folds, then 1 mm each for stapling, for creasing or die-cutting, and for laminating."
+    },
+    {
+      "p": "Take a cover that is laminated, creased, folded twice and trimmed. If every step goes wrong in the same direction, the edge moves by 2.8 mm. That is our own sum for the worst case; the guideline keeps the finished size within 1 mm. But it shows why print shops ask for three."
+    },
+    {
+      "p": "Paper also moves by itself: in damp air it grows, and more across the grain than along it. Eight offset papers tested by the American National Bureau of Standards in 1934 lengthened by up to 0.056 % along the grain when relative humidity rose by 15 points. On a one-metre sheet, that is already more than half a millimetre."
+    },
+    {
+      "h": "Four lines around one page"
+    },
+    {
+      "fig": "bleed",
+      "caption": "What lies outside line 2 goes into the bin; what lies between lines 2 and 3 is at risk.",
+      "legend": [
+        "Bleed: 3 mm beyond the cut",
+        "The trim line",
+        "The safe area",
+        "Crop marks"
+      ]
+    },
+    {
+      "p": "Bleed is the strip of colour or picture, 3 mm wide, that carries on past the cut and leaves with the trimmings. Give the document its final size, `210 × 297 mm` for A4, and let the software add the bleed. The page then measures `216 × 303 mm`."
+    },
+    {
+      "p": "The safe area lies inside. Keep text, logos and faces 3 to 5 mm from the trim line, better 5. Thin frames need more, because they give every error away: put one 4 mm from the edge, let the cut drift by 1 mm, and the reader sees 3 mm on one side and 5 mm on the other."
+    },
+    {
+      "p": "Crop marks are the hairlines at the corners that show where to cut. InDesign starts them 6 points from the trim line, about 2.1 mm, still inside a 3 mm bleed. Raise the offset to 3 mm or more when you export, and no black line remains in your colour."
+    },
+    {
+      "h": "The thicker the book, the wider its inner margin"
+    },
+    {
+      "p": "A glued book does not open flat, and part of its inner margin disappears into the spine. Amazon’s [table for printed books](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) asks for 9.6 mm there up to 150 pages, and 22.3 mm from 701 pages on. In a Kurdish book [the spine sits on the right](/blog/spine-of-a-kurdish-book), so the margins change sides."
+    },
+    {
+      "table": {
+        "head": [
+          "Product",
+          "Bleed",
+          "Safe area",
+          "Note"
+        ],
+        "rows": [
+          [
+            "Business card",
+            "3 mm",
+            "4 mm",
+            "No thin frame at the edge"
+          ],
+          [
+            "Folded A4 leaflet",
+            "3 mm",
+            "5 mm, at the folds too",
+            "Panels of 100, 100 and 97 mm"
+          ],
+          [
+            "Stapled booklet",
+            "3 mm",
+            "5 mm, more outside",
+            "Pages in fours"
+          ],
+          [
+            "Glued book",
+            "3 mm",
+            "10 to 22 mm at the spine",
+            "More pages, wider margin"
+          ],
+          [
+            "Hardcover",
+            "About 15 mm",
+            "10 mm beside the spine",
+            "Folds round the board"
+          ],
+          [
+            "Roller banner",
+            "3 to 10 mm",
+            "10 mm or more",
+            "150 to 250 mm hidden at the foot"
+          ]
+        ]
+      }
+    },
+    {
+      "note": "These are starting values, not a standard. The print shop’s own template comes first, so ask for it before you open a new document."
+    },
+    {
+      "h": "A third of A4 is not a third"
+    },
+    {
+      "p": "Fold A4 in three and one panel has to lie inside the other two. Made just as wide, it hits the fold and buckles. So the usual panels are 100, 100 and 97 mm, and the narrow one is the flap that folds in first."
+    },
+    {
+      "p": "A Kurdish leaflet mirrors this, because it opens from the right. Seen from left to right, the outside of the flat sheet holds the front (100 mm), the back (100 mm) and the flap (97 mm); inside, the narrow panel is on the left. In an English template, a Sorani front cover lands on the 97 mm panel."
+    },
+    {
+      "p": "From about 200 g/m², have the sheet creased before folding, or its surface may crack. Keep colour changes off the fold too. If the front is dark and the back white, carry the dark colour 1 mm round to the back: a white line on the front looks like a mistake."
+    },
+    {
+      "h": "The middle pages of a booklet grow outwards"
+    },
+    {
+      "p": "In a stapled booklet every sheet lies inside another, so the thickness of the paper pushes the inner pages out, and trimmed level they end up narrower. For this creep, [Kodak gives a quick estimate](https://workflowhelp.kodak.com/display/PREPS11/Shingling+the+page+images+for+creep+compensation): a quarter of the page count, times the paper’s thickness. For 48 pages on 0.1 mm paper, that is 1.2 mm. The print shop normally corrects it, so ask before you do it yourself, and keep page numbers away from the outer edge."
+    },
+    {
+      "h": "300 ppi, measured at the printed size"
+    },
+    {
+      "p": "A picture of `300 ppi` enlarged to 200 % on the page has 150 left. What matters is the pixel count at the final size: an A4 page with its bleed needs `2551 × 3579`. The number 300 comes from the usual printing screen, 60 lines per centimetre with two pixels for every line."
+    },
+    {
+      "p": "Embed every font, or another one steps in that may not have ڕ, ڵ or ێ at all. Outlines are the last resort: they can no longer be corrected as text. `PDF/X-1a` is the older and stricter of the two: CMYK and spot colours only, with transparency flattened. `PDF/X-4` keeps transparency live and accepts RGB pictures with their profile."
+    },
+    {
+      "h": "When the photo ends at the trim line"
+    },
+    {
+      "p": "Often the picture stops exactly where the paper will be cut, and there is nothing left for the bleed. There are four ways out; try them in this order."
+    },
+    {
+      "ul": [
+        "Enlarge the picture by 3 % from its centre; on A4 that covers the bleed.",
+        "Extend sky, wall or blur with your software’s expand tool, but never in a news photograph.",
+        "Mirror the last 3 mm outwards; the copy only has to hide a drift of a millimetre.",
+        "Give the picture a white border of 8 mm or more, so that it looks like a decision."
+      ]
+    },
+    {
+      "h": "Ten checks before you send the file"
+    },
+    {
+      "ol": [
+        "The document has the final size, with the bleed added outside it.",
+        "Colour and pictures at the edge run 3 mm past every cut.",
+        "Text and logos stay 5 mm inside, and further from a glued spine.",
+        "The page count of a stapled booklet divides by four.",
+        "The narrow panel of a leaflet is where your language needs it.",
+        "Pictures have `300 ppi` at the printed size.",
+        "Small text is black ink alone: [black has several recipes](/blog/black-is-not-one-colour).",
+        "The PDF lists every font as embedded.",
+        "Crop marks stand clear of the bleed.",
+        "Someone else has read the exported PDF, not the layout."
+      ]
+    },
+    {
+      "p": "Then print the page at 100 % with its marks (A4 needs an A3 sheet), cut it out with knife and ruler, fold it and hold it. Whatever feels tight now will feel tight in every copy."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much bleed do I need for printing?",
+      "a": "3 mm on every side that is cut, or 1/8 inch (3.175 mm) in the United States. Hardcovers and packaging need more."
+    },
+    {
+      "q": "Do I need bleed if nothing touches the edge?",
+      "a": "No. If the paper stays white all the way round, nothing has to run past the cut. Send the file at its final size, with the text inside the safe area."
+    },
+    {
+      "q": "Should I send `PDF/X-1a` or `PDF/X-4`?",
+      "a": "The one your print shop asks for. With no preference and current software, choose `PDF/X-4`; for older equipment `PDF/X-1a` is safer, because it is already flattened to CMYK."
+    }
+  ],
+  "sources": [
+    {
+      "t": "International standard paper sizes",
+      "by": "Markus Kuhn, University of Cambridge",
+      "url": "https://www.cl.cam.ac.uk/~mgk25/iso-paper.html"
+    },
+    {
+      "t": "Technische Richtlinien für die Druckbranche in Österreich (2021)",
+      "by": "Verband Druck Medien Österreich",
+      "url": "https://druckmedien.at/download/60138"
+    },
+    {
+      "t": "Relation of paper properties to register in offset lithography (1934)",
+      "by": "US National Bureau of Standards",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/13/jresv13n5p609_A2b.pdf"
+    },
+    {
+      "t": "Print bleed and slug areas in InDesign",
+      "by": "Adobe",
+      "url": "https://helpx.adobe.com/indesign/desktop/print/page-set-up-and-printer-marks/print-bleed-and-slug-areas.html"
+    },
+    {
+      "t": "Print guide",
+      "by": "University of Cambridge",
+      "url": "https://www.pdn.cam.ac.uk/system/files/documents/printguide.pdf"
+    },
+    {
+      "t": "Shingling the page images for creep compensation",
+      "by": "Kodak",
+      "url": "https://workflowhelp.kodak.com/display/PREPS11/Shingling+the+page+images+for+creep+compensation"
+    },
+    {
+      "t": "Adobe PDF in a Print Production Workflow",
+      "by": "Adobe",
+      "url": "https://www.adobe.com/studio/print/pdfs/PDF_wp_A9_updates_july08.pdf"
+    }
+  ]
+}

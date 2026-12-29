@@ -1,0 +1,147 @@
+{
+  "title": "Kürtçe yazı animasyonu: harf harf değil, parça parça",
+  "subtitle": "Kürtçe ve Arapça yazı, harfleri kopmadan nasıl hareketlendirilir: After Effects ve tarayıcı ne yapar; altı güvenli hareket, süreler ve aranacak üç hata.",
+  "short": [
+    "Kürtçede harfler birbirine bitişir; harfleri tek tek oynatan bir efekt bu yüzden bozuk biçimler gösterir. Satırın tamamını, kelimenin tamamını ya da kelimedeki bitişik parçaları oynatın.",
+    "Sekiz harfli «کوردستان» kelimesinde yalnızca beş bitişik parça var. Parçaların arasındaki boşluk normal yazıda da bulunur; kelime oralardan ayrılabilir, başka hiçbir yerden ayrılamaz.",
+    "Saniyede 25 kareyle çalışırken başlığı 12 ila 20 karede getirin, her kelimeyi öncekinden 2 ila 4 kare sonra başlatın. Sonra bir saniye, her üç kelime için de bir saniye daha ekranda tutun."
+  ],
+  "body": [
+    {
+      "p": "Elinize bir kalem alın ve «کوردستان» yazın. Kelimede sekiz harf var, ama noktaları ve kef harfinin üst çizgisini saymazsak kalem kâğıttan yalnızca dört kez kalkar ve geriye beş bitişik parça bırakır: `کو | ر | د | ستا | ن`. Şimdi harfleri hazır bir efektle birer birer ekrana getirin. Harf ya yalın biçimiyle gelir, çünkü program komşularını unutmuştur; ya da bir yanı dümdüz kesik gelir, çünkü komşusu daha yoldadır. Bu efekt, birbirinden ayrı duran Latin harfleri için yapılmıştır."
+    },
+    {
+      "fig": "joined",
+      "caption": "«کوردستان» kelimesi ekrana iki kez geliyor: önce yanlış, sonra doğru.",
+      "legend": [
+        "Harf harf: bitişme yerleri kopuyor",
+        "Kelimenin tamamı maskenin arkasından: kelime bütün kalıyor"
+      ]
+    },
+    {
+      "h": "Kelimeyi üç bitişme yeri bir arada tutar"
+    },
+    {
+      "p": "«کوردستان» kelimesinde yalnızca üç harf çifti bitişiktir: kef ile vav, sin ile te, te ile elif. Sorani alfabesinde kendinden sonraki harfe hiç bitişmeyen dokuz harf vardır: `ا د ر ڕ ز ژ و ۆ ە`. Arapçada ise altı harf böyledir: `ا د ذ ر ز و`. Dijital metnin temelini oluşturan Unicode standardı, [her harfin nasıl bitiştiğini kaydeder](https://www.unicode.org/Public/UCD/latest/ucd/ArabicShaping.txt). Tasarım programında harf aralığını artırdığınızda, hiçbir şey hareket etmese bile aynı üç bitişme yeri açılır."
+    },
+    {
+      "q": "Bu dokuz harften birinin ardındaki boşluk yazının kendisidir. Başka her yerdeki boşluk hasardır."
+    },
+    {
+      "h": "After Effects bitişme yerlerini açar, tarayıcı unutur"
+    },
+    {
+      "p": "After Effects, Kürtçe harfleri [Universal Text Engine](https://blog.adobe.com/en/publish/2021/12/14/put-more-character-into-your-video-content-new-tools-for-titles-graphics-animation) adlı metin motoruyla bitiştirir; bu motor Aralık 2021’den beri programla birlikte geliyor. Paragraph (paragraf) panelindeki bir düğme satırın yönünü sağdan sola çevirir. Hareket ise ayrı bir konudur. Animasyonun metnin neresine uygulanacağını belirleyen Range Selector karakterlere, kelimelere ya da satırlara göre çalışır ve [2022’den beri Kürtçe satırı sağdan sayar](https://community.adobe.com/questions-534/feature-focus-text-animator-support-for-bidirectional-text-314106). Karakterlere göre çalıştığında, font ne kadar iyi olursa olsun, bitişme yerlerini yine koparır. Hangi hazır efekti kullanırsanız kullanın, ilk iş olarak Based On ayarına, yani seçimin neye göre yapıldığına bakın."
+    },
+    {
+      "p": "Tarayıcı, kelime kesintisiz tek bir metin olduğu sürece harfleri kendiliğinden bitiştirir. Bir kod her harfi ayrı bir kutuya koyarsa her kutu tek başına biçimlenir ve harf yalın biçimine döner. Hasarı Apple’ın SF Arabic fontuyla ölçtük: «کوردستان» böyle dağıtıldığında %36 genişliyor; kendi beş parçasına bölündüğünde fark %1’in altında kalıyor."
+    },
+    {
+      "note": "GSAP adlı animasyon kütüphanesinde, harflere doğru biçimlerini geri veren [Arapçaya özel bir yardımcı işlev](https://gsap.com/docs/v3/HelperFunctions/helpers/splitArabicText/) var. Kodunu Aralık 2026’da okuduğumuzda, bitişmeyen harfler listesinde `ڕ ژ ۆ ە` yoktu; bu yüzden «ڕەنگ» (renk) kelimesinde hem `ە` hem `ن` ucu boşta kalan bir bitişme çizgisi alır. Soranice metinde kullanmadan önce bu dört harfi ekleyin."
+    },
+    {
+      "h": "Harfle kelimenin arasında parça vardır"
+    },
+    {
+      "p": "Parça, Kürtçe yazının izin verdiği en küçük adımdır. Aralık 2026’da Soranice Vikipedi’den rastgele aldığımız 320 sayfanın giriş bölümlerinde, «و» (ve) gibi tek harfli kelimeleri dışarıda bırakarak yaklaşık 16.000 kelime saydık. Bir kelimede ortalama 5,8 harf, ama yalnızca 3,3 parça var; neredeyse her beş kelimeden biri de tek parçadan oluşuyor. Demek ki ortalama bir kelime animasyona üç adım verir."
+    },
+    {
+      "p": "«کوردستان» kelimesinin parçaları 2., 3., 4., 7. ve 8. harflerde biter. After Effects’te Based On ayarını Characters Excluding Spaces (boşluklar hariç karakterler), birimi belirleyen Units ayarını Index (sıra numarası) yapın, Opacity (opaklık) değerini 0’a indirin. Sonra Start (başlangıç) değerini, ara değer üretmeyen Hold anahtar kareleriyle bu sayılardan sırayla geçirin: kelime parça parça gelir. Tarayıcıda her parçaya kendi kutusunu verin. Parçalar yükselebilir ya da yavaşça belirebilir, ama onları yana itmeyin; kelimenin içinde açılan aralık, iki kelime arasındaki boşluk gibi okunur."
+    },
+    {
+      "h": "Kelimeyi bozmayan altı hareket"
+    },
+    {
+      "ul": [
+        "Satır satır: satırın tamamı bir maskenin arkasından yükselir. Uzun cümle için en sakin seçimdir.",
+        "Kelime kelime, sağdan başlayarak: her kelime daha ilk karesinde tamdır.",
+        "Sağdan sola açılan maske: kelime yerinde durur, okuma sırasıyla ortaya çıkar.",
+        "Yazan çizgi: harflerin ortasından, kalemin izlediği sırayla bir yol çizin; kelimeyi bu yol ortaya çıkarsın, noktalar sona kalsın.",
+        "Uzayan bitişme yeri: keşide (`U+0640`) yalnızca iki harfin bitiştiği yerde uzayabilir. «کوردستان» kelimesinde bunun için üç yer var; birini kullanın.",
+        "Kalınlık: değişken bir font, hiçbir bitişme yeri açılmadan inceden kalına geçebilir. Kelime de genişler: SF Arabic ile ölçtüğümüzde «کوردستان» kelimesi 900 kalınlıkta, 400 kalınlıktakinden %18 daha geniş çıktı. Bu payı baştan bırakın."
+      ]
+    },
+    {
+      "h": "Sayı yanlış uçtan açılır"
+    },
+    {
+      "p": "Sayı, Kürtçe satırın içinde de soldan sağa akar. Bu yüzden sağdan açılan maske «٢٠٢٧» sayısını son rakamından başlayarak gösterir: önce «٧», sonra «٢٧». İzleyici birkaç kare boyunca sizin yazmadığınız bir şey okur. Sayıyı bir bütün olarak getirin ya da ona soldan açılan ayrı bir maske verin. Hangi rakamları kullanacağınız [ayrı bir karardır](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "On iki ila yirmi karede gelsin, sonra dursun"
+    },
+    {
+      "p": "Bunlar, saniyede 25 kare için başlangıç değerleridir; [başka bir kare hızında](/blog/frames-per-second) kare sayısı değişir, süre değişmez. Kısa başlık 12 karede, yani yaklaşık yarım saniyede girer, uzun başlık en çok 20 karede. Kelimeler birbirini 2 ila 4 kare arayla izler. Ardından yazı durur. Kelimeleri sayın, üçe bölün, bir saniye ekleyin ve hiçbir zaman iki saniyenin altına inmeyin."
+    },
+    {
+      "table": {
+        "head": [
+          "Kelime",
+          "Durma süresi",
+          "Kare (25 kare/saniye)"
+        ],
+        "rows": [
+          [
+            "3",
+            "2 saniye",
+            "50"
+          ],
+          [
+            "6",
+            "3 saniye",
+            "75"
+          ],
+          [
+            "9",
+            "4 saniye",
+            "100"
+          ],
+          [
+            "12",
+            "5 saniye",
+            "125"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Netflix, yetişkinlere yönelik Arapça altyazıda [saniyede 20 karaktere](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947) kadar izin veriyor. Altyazıda yapıldığı gibi boşlukları, noktalama işaretlerini ve tek harfli kelimeleri de saydığımızda, aynı sayfalarda bir Soranice kelime 6,7 karakter tuttu; demek ki saniyede üç kelime tam bu sınıra oturuyor. Eklediğimiz bir saniye, gözün önce başlığı bulması içindir."
+    },
+    {
+      "h": "Satırı «و» kelimesinden sonra bölün, kenarlara yaklaşmayın"
+    },
+    {
+      "p": "Satır hiçbir zaman «و» ile başlamaz. Yüksek sesle «نان و چا» (ekmek ve çay) deyin, nedenini duyarsınız: «و» kendinden önceki kelimeye yaslanır. Satır biraz uzasa da onu orada bırakın. Sonra kenarlara dikkat edin. Meta’nın Reels reklamları kılavuzu yazı için [üstte %14, altta %35, sağda ve solda %6’şar boşluk](https://www.facebook.com/business/ads-guide/update/video/instagram-reels) istiyor. Böylece `1080 × 1920` ekranda yaklaşık `950 × 979` piksellik, eni boyuna neredeyse eşit bir alan kalır. Hareketlendirmeye başlamadan en uzun satırınızı bu alanda deneyin."
+    },
+    {
+      "h": "Kare kare aranacak üç hata"
+    },
+    {
+      "p": "Dışa aktarmadan önce her girişi, ardından her çıkışı kare kare izleyin; çıkış çoğu kez aynı efektin tersten oynatılmış hâlidir. Şunlardan birini gördüğünüzde durun."
+    },
+    {
+      "ol": [
+        "Yalın biçimde kalmış ya da bir yanı dümdüz kesilmiş bir harf: efekt hâlâ harf harf çalışıyor.",
+        "Bitişme yerinde koyu bir leke: yarı saydam iki harf orada üst üste biniyor. Bunun yerine kelimenin tamamı yavaşça belirsin.",
+        "«و» ile başlayan bir satır ya da ekrana gelirken başka bir sayı gibi okunan bir sayı."
+      ]
+    },
+    {
+      "p": "Kendi adınızla başlayın. Adınızı elle, Kürtçe harflerle yazın; o dokuz harften birine her rastladığınızda ardına bir çizgi çekin ve parçaları sayın. Animasyonun en çok bu kadar adımı olabilir."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Arapça ve Kürtçe yazıyı After Effects’te hareketlendirdiğimde harfler neden birbirinden kopuyor?",
+      "a": "Çoğunlukla animasyon karakterlere göre çalıştığı için. Range Selector’ı kelimelere ya da satırlara göre ayarlayın ve paragrafın yönünü sağdan sola çevirin. Daha küçük adımlar için Units ayarını Index yapın ve bitişik parçalarla ilerleyin."
+    },
+    {
+      "q": "Kürtçe metinde harf aralığını açabilir miyim?",
+      "a": "Hayır. [CSS standardı](https://www.w3.org/TR/css-text-3/) Kürtçe gibi bitişik yazılarda harfleri koparan aralığı yasaklar; Chrome da Mayıs 2025’te çıkan 137. sürümden beri bu yazılarda [harf aralığını dikkate almıyor](https://developer.chrome.com/release-notes/137). Kelimeyi genişletmek için bitişme yerlerinden birini keşideyle uzatın ya da daha geniş bir font seçin."
+    },
+    {
+      "q": "Kürtçe bir başlık ekranda ne kadar kalmalı?",
+      "a": "Kelime sayısını üçe bölün, bir saniye ekleyin ve hiçbir zaman iki saniyenin altına inmeyin: 6 kelimelik başlık 3 saniye, yani saniyede 25 kareyle 75 kare durur."
+    }
+  ]
+}

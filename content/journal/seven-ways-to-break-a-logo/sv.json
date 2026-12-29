@@ -1,0 +1,178 @@
+{
+  "title": "Ha sönder logotypen innan kunden gör det: sju test",
+  "subtitle": "Från en enda färg till tråd och folie: hur du gör testen, vad som godkänns och underkänns, och ett mått som förutsäger de flesta felen.",
+  "short": [
+    "Titta på logotypen innan kunden får se den: i en enda färg, vit på mörkt, i 16 pixlar, suddig, vriden och spegelvänd, inne i en cirkel och som tråd, stämpel och folie.",
+    "Dela först den tunnaste linjen eller det smalaste mellanrummet med logotypens bredd. En webbläsarflik kräver ungefär 6 %, brodyr på bröstet 1,25 till 1,6 % och en gummistämpel 1 %.",
+    "Tre underkända test har oftast en gemensam orsak, för det mesta linjer som är för tunna. Rätta själva teckningen, inte varje resultat för sig, och gör sedan om alla sju testen."
+  ],
+  "body": [
+    {
+      "p": "Rita en linje som är en hundradel så tjock som logotypen är bred. I en presentation ser den skarp ut. I en webbläsarflik är samma logotyp `16 px` bred, så linjen får nöja sig med 0,16 pixel, och skärmen svarar med en blekgrå fläck. Det är inget fel på idén, men ingen hade testat den där före kunden."
+    },
+    {
+      "h": "Ett enda mått förutsäger de flesta felen"
+    },
+    {
+      "p": "Leta upp den tunnaste linjen eller det smalaste mellanrummet och dela med logotypens bredd. Vi kallar resultatet linjeandelen: ett mellanrum på 1 mm i en logotyp som är 100 mm bred ger 1 %. Med linjalen i ditt ritprogram vet du på en minut hur test 3, 4 och 7 kommer att gå."
+    },
+    {
+      "fig": "logo-tests",
+      "caption": "En påhittad symbol i alla sju testen, numrerade som i texten.",
+      "legend": [
+        "En färg",
+        "Vit på mörkt",
+        "I 16 pixlar",
+        "Suddig eller sedd med kisande ögon",
+        "Vriden och spegelvänd",
+        "Inne i en cirkel",
+        "Tråd, stämpel och folie"
+      ]
+    },
+    {
+      "h": "Färgen får inte göra formens jobb"
+    },
+    {
+      "p": "**1. En färg.** Fyll varje del med helsvart, utan toner, övertoningar eller genomskinlighet. Gråskala räknas inte, eftersom den döljer problemet: för en gummistämpel, en skärplotter och en kvittoskrivare finns bara av och på. Godkänt om varje del fortfarande går att skilja från sin granne. Underkänt om två delar som bara färgen höll isär smälter ihop till en klump. Öppna då ett mellanrum mellan dem, lika brett som din tunnaste linje."
+    },
+    {
+      "p": "**2. Vit på mörkt.** Sätt logotypen i vitt på svart, på den mörkaste profilfärgen och på ett foto. Galilei lade märke till att en ljus fläck på mörk botten ser större ut än en lika stor mörk fläck på ljus. Synvillan kallas irradiation. På skärmen ser den vita versionen därför tyngre ut, medan tryckfärg och folie på papper flyter ut i tunna vita linjer och sätter igen dem. Rita alltså en version för skärmen och en för tryck. Godkänt om båda behåller originalets tyngd. Underkänt om ljus blir till skugga, som månen på ett negativ."
+    },
+    {
+      "h": "Webbläsarens flik är den strängaste domaren"
+    },
+    {
+      "p": "**3. I 16 pixlar.** Exportera symbolen utan namnet i `16 × 16` och titta på den i en riktig flik bredvid tio andra, i ljust och mörkt läge, utan att zooma. Godkänt om du hittar din flik på en sekund. Underkänt om du ser en grå smula. Filen du levererar är större: Google vill ha en kvadrat på minst `8 × 8` och rekommenderar mer än `48 × 48`. Strunta i handledningar som kräver en multipel av 48. Den regeln tog Google bort i [oktober 2024](https://developers.google.com/search/updates)."
+    },
+    {
+      "p": "**4. Suddig.** Exportera logotypen `1000 px` bred och ge den en gaussisk oskärpa på `30 px`. Enligt vår egen beräkning suddar den ut ungefär lika mycket som webbläsarens flik. Det går också bra att kisa. Kvar blir bara massan. Gör nu tre konkurrenters logotyper lika suddiga och ställ alla fyra på rad. Godkänt om du känner igen din direkt. Underkänt om raden består av fyra runda fläckar."
+    },
+    {
+      "h": "Någon kommer att läsa den från andra hållet"
+    },
+    {
+      "p": "**5. Vriden och spegelvänd.** Vrid logotypen ett kvarts varv och ett halvt, och spegelvänd den sedan. Visa varje läge för en person som läser arabisk skrift och en som bara läser latinsk, och fråga vad de läser. I juni 1997 återkallade Nike mer än 38 000 par skor eftersom [ordet Air, ritat som en låga](https://www.deseret.com/1997/4/10/19305849/nike-draws-muslim-fire-for-flamelike-shoe-logo/), liknade ordet Allah i arabisk skrift. Godkänt om ingen hittar en bokstav eller ett tecken som du inte har ritat."
+    },
+    {
+      "p": "Symbolen står till vänster om ett engelskt namn och till höger om ett kurdiskt, alltså där läsningen börjar. En fågel som flyger mot det första namnet flyger bort från det andra. Bestäm redan när du skissar om symbolen alls behöver en riktning."
+    },
+    {
+      "h": "En cirkel skär bort en femtedel av kvadraten"
+    },
+    {
+      "p": "**6. Inne i en cirkel.** Instagram, Facebook och WhatsApp visar profilbilder som cirklar. En cirkel täcker 78,5 % av sin kvadrat. De 21,5 % som saknas ligger helt i hörnen, och en kvadratisk symbol som måste synas hel krymper till ungefär 70 % av diametern. För webbappars ikoner är kravet hårdare, eftersom varje mobil beskär dem efter sin egen form: utkastet från `W3C` skyddar bara en cirkel i mitten, 80 % så bred som ikonen. Godkänt om ingenting kommer nära kanten. Underkänt om ingen känner igen den utan hela namnet."
+    },
+    {
+      "h": "Tråd och gummi klarar inte hur tunt som helst"
+    },
+    {
+      "p": "**7. Tråd, stämpel och folie.** Alla tre har en gräns för hur tunn en linje kan bli. Maskintillverkaren ZSK kräver satinstygn som är minst 1 mm breda även med tunn tråd. [Printful](https://www.printful.com/uk/blog/how-to-design-a-logo-for-embroidery) vill ha 0,05 tum, ungefär 1,3 mm, och 6,4 mm höga bokstäver. En [stämpel från Trodat](https://www.onlineprinters.ie/p/multi-packs-trodat-professional-stamp-5274) behöver linjer på 0,4 mm. Folie klarar [0,3 mm](https://www.qinprinting.com/foil-stamping/) på papper men behöver 0,75 till 1 mm på tyg. Logotypernas bredder i tabellen är våra antaganden: sätt in dina egna och dela."
+    },
+    {
+      "table": {
+        "head": [
+          "Var",
+          "Logotypens bredd",
+          "Tunnaste linje",
+          "Linjeandel"
+        ],
+        "rows": [
+          [
+            "Webbläsarflik",
+            "`16 px`",
+            "`1 px`",
+            "6,25 %"
+          ],
+          [
+            "Brodyr på bröstet",
+            "80 mm",
+            "1–1,3 mm",
+            "1,25–1,6 %"
+          ],
+          [
+            "Folie på tygklätt omslag",
+            "60 mm",
+            "0,75–1 mm",
+            "1,25–1,7 %"
+          ],
+          [
+            "Gummistämpel",
+            "40 mm",
+            "0,4 mm",
+            "1 %"
+          ],
+          [
+            "Folie på papper",
+            "40 mm",
+            "0,3 mm",
+            "0,75 %"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Din logotyp klarar sig där linjeandelen är minst så stor som siffran i sista kolumnen. Fliken kräver fyra till fem gånger så mycket som tråden, och en logotyp som görs så fet att den passar fliken blir klumpig på alla andra ställen. Rita därför en andra, enklare version för små storlekar: bara symbolen, med färre delar och ingen linje under `1 px`."
+    },
+    {
+      "h": "Två namn, samma tyngd"
+    },
+    {
+      "p": "Skrivs namnet med både kurdiska och latinska bokstäver gör du om de fyra första testen med [båda namnen sida vid sida](/blog/kurdish-and-latin-on-one-page). Arabisk skrift har inga versaler och ser liten ut bredvid de latinska, så Apple föreslår ungefär 2 punkter mer för knappar och titlar. I en logotyp gör du ا lika hög som de latinska versalerna och låter oskärpan avgöra: blir det ena namnet blekare gör du dess streck tjockare i stället för att förstora det. Täck sedan över symbolen. Paret är godkänt om båda namnen fortfarande ser ut att komma från samma hand."
+    },
+    {
+      "h": "Tre underkända test beror oftast på ett enda fel"
+    },
+    {
+      "p": "Ge varje test ett ja eller ett nej. Halva poäng skjuter bara upp beslutet. Är ett eller två underkända rättar du till felen och gör om alla sju, för en rättelse kan fälla ett test som redan var godkänt. Är tre eller fler underkända slutar du lappa och ser efter vilka som föll tillsammans."
+    },
+    {
+      "table": {
+        "head": [
+          "Föll tillsammans",
+          "Trolig orsak",
+          "Åtgärd"
+        ],
+        "rows": [
+          [
+            "3, 4 och 7",
+            "För tunna linjer, för många delar",
+            "Ta bort delar, gör sedan resten tjockare"
+          ],
+          [
+            "1 och 2",
+            "Färg eller skuggning bär idén",
+            "Rita om i svart först"
+          ],
+          [
+            "5 och 6",
+            "Svag eller mycket bred ytterform",
+            "Ändra ytterformen, inte detaljerna"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "En symbol som inte tål att förlora sin färg, storlek eller riktning är fortfarande en bild, ännu ingen logotyp."
+    },
+    {
+      "h": "Ta med ett enda ark till mötet"
+    },
+    {
+      "p": "Samla alla sju resultaten på en `A4`-sida och lägg den bredvid logotypen. Då får kunden något annat än tycke och smak att diskutera. Vill du öva tar du en logotyp från [portfolion på den här webbplatsen](/design): det är lättare att vara sträng mot andras arbete. Öppna sedan den senaste logotypen du levererade och mät dess tunnaste linje."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vilken storlek ska en favicon ha?",
+      "a": "Rita den för `16 × 16`, den vanliga storleken i en webbläsarflik, men leverera en kvadratisk fil som är större än `48 × 48`, som Google rekommenderar. Använd symbolen utan namnet."
+    },
+    {
+      "q": "Hur tunn kan en linje vara i en broderad logotyp?",
+      "a": "Räkna med 1,3 mm, eller 1 mm om brodören använder tunn tråd, och be om ett broderat prov innan du beställer resten."
+    },
+    {
+      "q": "Ska en logotyp spegelvändas på kurdiska eller arabiska?",
+      "a": "Nej. [Apples riktlinjer](https://developer.apple.com/design/human-interface-guidelines/right-to-left) varnar för att en spegelvänd logotyp förvirrar och kan få rättsliga följder. Behåll symbolen som den är och flytta den till höger om namnet, där läsningen börjar."
+    }
+  ]
+}

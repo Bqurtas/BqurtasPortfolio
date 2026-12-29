@@ -7,6 +7,7 @@ import { minify as minifyCss } from 'csso';
 import { generateGalleryManifest } from './generate-gallery-manifest.mjs';
 import { generateMediaArchive } from './generate-media-archive.mjs';
 import { generateImageSitemap } from './generate-image-sitemap.mjs';
+import { generateJournal } from './generate-journal.mjs';
 import { generateLocalizedCopy } from './generate-localized-copy.mjs';
 import { generateAnswers } from './generate-answers.mjs';
 import { generateSiteSchema } from './generate-site-schema.mjs';
@@ -326,6 +327,7 @@ export function useMinifiedStylesheets(source) {
 export async function buildAssets() {
   const fonts = await generateFontAssets(projectRoot);
   if (fonts.changed.length) console.log('font assets -> immutable content-addressed URLs');
+  if ((await generateJournal(projectRoot)).changed) console.log('content/journal -> articles for the reader, the /blog pages and llms.txt');
   if (await generateLocalizedCopy()) console.log('functions/_localized-copy.js -> browser translations for edge rendering');
   if (await generateAnswers()) console.log('functions/_answers-data.js -> prices and answers for the /answers pages');
   await generateSiteSchema(projectRoot);

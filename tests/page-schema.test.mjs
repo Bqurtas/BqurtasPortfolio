@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SITE_SCHEMA } from '../functions/_site-schema-data.js';
 import { pageSchema, rewritePageSchema } from '../functions/_page-schema.js';
+import { JOURNAL } from '../functions/_journal-index.js';
 
 test('every room describes its own canonical page while preserving a single person identity', () => {
   for (const [lang, tag] of Object.entries({ en:'en', ku:'ckb', kmr:'ku', ar:'ar', fr:'fr', tr:'tr', sv:'sv' })) {
@@ -25,6 +26,14 @@ test('every room describes its own canonical page while preserving a single pers
       assert.equal(graph.find(n => n['@type'] === 'SiteNavigationElement' && n.name === 'Localized biography').url, 'https://bqurtas.com' + prefix + '/bio');
       if (key === 'blogpost') assert.equal(page.mainEntity['@id'], canon + '#article');
       else if (key === 'behanceproject') assert.equal(page.mainEntity['@id'], canon + '#work');
+      else if (key === 'blog') {
+        const journal = graph.find(n => n['@type'] === 'Blog');
+        assert.equal(page.mainEntity['@id'], journal['@id']);
+        assert.equal(journal['@id'], canon + '#blog');
+        assert.equal(journal.author['@id'], person['@id']);
+        assert.deepEqual(journal.blogPost.map(n => n.url), JOURNAL.map(({ slug }) => canon + '/' + slug));
+        assert.ok(journal.blogPost.every((n, i) => n.headline === JOURNAL[i].i18n[lang].title && n['@id'] === n.url + '#article'));
+      }
       else if (key !== 'home' && key !== 'bio') assert.equal(page.mainEntity, undefined);
       // Once the site navigation lists the Behance room, it is named from nav.behance.
       const behanceNav = graph.find(n => n['@type'] === 'SiteNavigationElement' && /\/behance$/.test(n.url));

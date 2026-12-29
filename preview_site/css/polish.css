@@ -3395,9 +3395,9 @@ html body #blog#blog#blog .index-card--blog {
   box-shadow: none !important;
   transform: none !important;
 }
-html body #blog#blog#blog .blog-card-cover { block-size: auto !important; min-block-size: 0 !important; aspect-ratio: 16 / 8 !important; margin: 0 !important; }
+html body #blog#blog#blog .blog-card-cover { block-size: auto !important; min-block-size: 0 !important; aspect-ratio: 16 / 9 !important; margin: 0 !important; }
 html body #blog#blog#blog .blog-card-cover img { inline-size: 100% !important; block-size: 100% !important; object-fit: cover !important; opacity: 1 !important; border-radius: 0 !important; }
-html body #blog#blog#blog .blog-card-cover::after { display: none !important; }
+html body #blog#blog#blog .blog-card-cover::after { border-radius: inherit !important; background: none !important; border: 1px solid rgb(128 128 128 / .45) !important; pointer-events: none !important; }
 html body #blog#blog#blog .blog-card-body { padding: 24px !important; background: transparent !important; gap: 14px !important; }
 html body #blog#blog#blog .blog-card-tag { background: var(--ink) !important; color: var(--bg) !important; font-size: 9px !important; }
 html body #blog#blog#blog .blog-card-title { font-size: 22px !important; line-height: 1.35 !important; font-weight: 600 !important; color: var(--ink) !important; }
@@ -6178,6 +6178,125 @@ html[dir="rtl"] body #reader#reader .reader-title {
   max-inline-size: 22ch !important;
 }
 
+/* ---- the words of the journal's own articles ------------------------------
+   scripts/journal-format.mjs writes the markup, scripts/journal-figures.mjs the drawings.
+   A Studio note is paragraphs only and meets none of this but the links. */
+html body #reader#reader .reader-text a {
+  color: var(--ink) !important;
+  text-decoration: underline 1px color-mix(in srgb, var(--ink) 38%, transparent);
+  text-underline-offset: .2em;
+  transition: text-decoration-color .18s ease;
+}
+html body #reader#reader .reader-text a:is(:hover, :focus-visible) { text-decoration-color: var(--ink); }
+html body #reader#reader .reader-text strong { font-weight: 650; color: var(--ink); }
+html:not([dir="rtl"]) body #reader#reader .reader-text > :is(h2, blockquote p, .j-faq > h2) { font-family: Fraunces, Georgia, serif !important; }
+html body #reader#reader .reader-text h2 {
+  margin: 2em 0 .6em;
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 560;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+html[dir="rtl"] body #reader#reader .reader-text h2 {
+  font-size: clamp(20px, 2.1vw, 26px);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+html body #reader#reader .reader-text h3 { margin: 1.5em 0 .4em; font-size: 1.04em; font-weight: 650; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+html body #reader#reader .reader-text :is(ul, ol) { margin: 0 0 1.25em; padding: 0; padding-inline-start: 1.5em; }
+html body #reader#reader .reader-text li { margin-block: .5em; padding-inline-start: .2em; }
+html body #reader#reader .reader-text li::marker { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+html:is([lang="ckb"], [lang="ar"]) body #reader#reader .reader-text ol:not([dir="ltr"], figcaption ol) { list-style-type: arabic-indic; }
+html body #reader#reader .reader-text ul { list-style-type: disc; }
+html body #reader#reader .reader-text blockquote { margin: 1.9em 0; padding-block: 1.1em; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+html body #reader#reader .reader-text blockquote p {
+  margin: 0 !important;
+  font-size: clamp(22px, 2.3vw, 28px);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: balance;
+}
+html[dir="rtl"] body #reader#reader .reader-text blockquote p { font-size: clamp(19px, 2vw, 24px); font-style: normal; font-weight: 500; line-height: 1.8; }
+
+/* a code value, a size, a colour's number: always left to right, never in the text's own figures */
+html body #reader#reader .j-val { font-size: .93em; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* the three sentences that hold the whole article */
+html body #reader#reader .j-short { margin: 1.7em 0 2em; padding-block: 1.3em .7em; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
+html body #reader#reader .j-short h2 { margin: 0 0 .5em; font-size: 13px; font-weight: 650; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
+html[dir="rtl"] body #reader#reader :is(.j-short, .j-sources) h2 { font-size: 14px; font-weight: 600; }
+html body #reader#reader .j-short ul { margin: 0; padding: 0; list-style: none; }
+html body #reader#reader .j-short li { margin: 0; padding: .7em 0; color: var(--ink); }
+html body #reader#reader .j-short li + li { border-block-start: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
+
+html body #reader#reader .j-note { margin: 1.7em 0; padding: 1.05em 1.25em; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+html body #reader#reader .j-note p { margin: 0 !important; font-size: .95em; }
+
+html body #reader#reader .j-table { margin: 1.7em 0; overflow-x: auto; overscroll-behavior-x: contain; }
+html body #reader#reader .j-table table { inline-size: 100%; border-collapse: collapse; font-size: .87em; line-height: 1.5; }
+html body #reader#reader .j-table :is(th, td) { padding: .72em 0; padding-inline-end: 1.1em; border-block-end: 1px solid color-mix(in srgb, var(--ink) 11%, transparent); text-align: start; vertical-align: top; }
+html body #reader#reader .j-table :is(th, td):last-child { padding-inline-end: 0; }
+html body #reader#reader .j-table thead th { border-block-end-color: color-mix(in srgb, var(--ink) 45%, transparent); font-size: .92em; font-weight: 500; color: var(--ink-muted); }
+html body #reader#reader .j-table tbody th { font-weight: 650; color: var(--ink); }
+
+/* the drawings: the page's ink on the page's paper */
+html body #reader#reader .j-fig { margin: 2.1em 0; }
+html body #reader#reader .j-fig svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; color: var(--ink); }
+html body #reader#reader .j-fig .f-paper, html body #reader#reader .f-n circle { fill: var(--bg); }
+html body #reader#reader .j-fig .f-line-paper { stroke: var(--bg); }
+html body #reader#reader .j-fig .f-ink > path { mix-blend-mode: multiply; }
+html body #reader#reader .j-fig :is(.f-d, .f-t) { fill: currentColor; stroke: none; font-size: 16px; font-weight: 650; }
+html body #reader#reader .j-fig .f-t { font-weight: 500; }
+html body #reader#reader .j-fig figcaption { margin-block-start: 1em; font-size: .87em; line-height: 1.6; }
+html body #reader#reader .j-fig figcaption p { margin: 0 !important; color: var(--ink); }
+html body #reader#reader .j-fig figcaption ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: .45em 1.4em; margin: .7em 0 0; padding: 0; list-style: none; counter-reset: f; }
+html body #reader#reader .j-fig figcaption li { position: relative; margin: 0; padding: 0; padding-inline-start: 2.3em; counter-increment: f; }
+html body #reader#reader .j-fig figcaption li::before { content: counter(f); position: absolute; inset-inline-start: 0; inset-block-start: 0; inline-size: 1.75em; block-size: 1.75em; border: 1px solid color-mix(in srgb, var(--ink) 70%, transparent); border-radius: 50%; display: grid; place-items: center; font-size: .86em; font-weight: 650; line-height: 1; color: var(--ink); }
+html:is([lang="ckb"], [lang="ar"]) body #reader#reader .j-fig figcaption li::before { content: counter(f, arabic-indic); }
+
+/* colour words: the word itself in Sorani, its meaning, its number */
+html body #reader#reader ul.j-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 128px), 1fr)); gap: 1.3em 1em; margin: 1.8em 0; padding: 0; list-style: none; }
+html body #reader#reader .j-chips li { display: grid; align-content: start; justify-items: start; gap: .1em; margin: 0; padding: 0; font-size: .84em; line-height: 1.45; }
+html body #reader#reader .j-chips svg { inline-size: 100%; block-size: 78px; margin-block-end: .6em; border-radius: 10px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
+html body #reader#reader .j-chips b { font-size: 1.22em; font-weight: 600; line-height: 1.7; color: var(--ink); }
+html body #reader#reader .j-chips .j-val { color: var(--ink-muted); }
+
+html body #reader#reader .j-specimen { margin: 1.7em 0 !important; padding: 1em 0; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-size: clamp(22px, 3vw, 33px); font-weight: 500; line-height: 2; text-align: start; color: var(--ink); text-wrap: pretty; }
+
+/* a prompt in its parts, in English in every language: that is how it is typed */
+html body #reader#reader ol.j-prompt { counter-reset: p; margin: 1.7em 0; padding: .5em 1.25em; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); list-style: none; font-size: .9em; line-height: 1.65; text-align: left; }
+html body #reader#reader .j-prompt li { counter-increment: p; position: relative; margin: 0; padding: .75em 0 .75em 2.2em; color: var(--ink); }
+html body #reader#reader .j-prompt li + li { border-block-start: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+html body #reader#reader .j-prompt li::before { content: counter(p); position: absolute; left: 0; color: var(--ink-muted); }
+
+html body #reader#reader .j-faq h2 { margin-block-start: 2.2em; }
+html body #reader#reader .j-sources { margin-block-start: 2.6em; padding-block-start: 1.3em; border-block-start: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-size: .84em; line-height: 1.6; }
+html body #reader#reader .j-sources h2 { margin: 0 0 .5em; font-size: 13px; font-weight: 650; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
+html body #reader#reader .j-sources ol { margin: 0; }
+html body #reader#reader .j-sources span { display: block; color: var(--ink-muted); }
+html body #reader#reader .j-wait { color: var(--ink-muted); }
+html body #reader#reader .reader-more-card { color: inherit; text-decoration: none; }
+html body #reader#reader .reader-more-card .rm-title { -webkit-line-clamp: 4; line-clamp: 4; text-wrap: pretty; }
+
+/* the one drawing that moves: letters that fall apart, a word that comes up whole */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one { animation: j-fall 7s cubic-bezier(.2, .8, .2, 1) infinite backwards; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(2) { animation-delay: .14s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(3) { animation-delay: .28s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(4) { animation-delay: .42s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(5) { animation-delay: .56s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(6) { animation-delay: .7s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(7) { animation-delay: .84s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-loose > .f-one:nth-child(8) { animation-delay: .98s; }
+  html:not([data-motion-mode="reduced"]) body #reader#reader .f-whole { animation: j-rise 7s cubic-bezier(.2, .8, .2, 1) 1.4s infinite backwards; }
+}
+@keyframes j-fall { 0% { opacity: 0; transform: translateY(-30px); } 9%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+@keyframes j-rise { 0% { transform: translateY(125px); } 13%, 78% { transform: none; } 86%, 100% { transform: translateY(125px); } }
+
 /* The chat field is one line until the words fill it. A single-line pill
    scrolls the rest of the sentence under its round end, where it cannot be
    read. The field wraps onto the next line and grows with it. */
@@ -8506,6 +8625,30 @@ html body #portfolio#portfolio #grid .card-caption .card-title {
   flex: 1 1 0 !important;
   min-inline-size: min-content !important;
 }
+/* A work with a name of its own ([data-named], gallery.js): the name takes the whole line it
+   needs and is read to its end; the category stands beside a short name and under a long one.
+   Kufi letters stand taller, so their lines need more room between them. */
+html body #portfolio#portfolio #grid .card[data-named] .card-caption .card-title {
+  flex: 1 1 auto !important;
+  line-height: 1.32 !important;
+  text-wrap: pretty;
+}
+html[data-lang="ku"] body #portfolio#portfolio #grid .card[data-named] .card-caption .card-title,
+html[data-lang="ar"] body #portfolio#portfolio #grid .card[data-named] .card-caption .card-title {
+  line-height: 1.7 !important;
+}
+/* In the viewer a name is read as it is written; the numbered titles keep the label's capitals. */
+html body #lbOverlay#lbOverlay .lb-caption[data-named] {
+  text-transform: none;
+  letter-spacing: .01em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+html[data-lang="ku"] body #lbOverlay#lbOverlay .lb-caption[data-named],
+html[data-lang="ar"] body #lbOverlay#lbOverlay .lb-caption[data-named] { letter-spacing: 0; line-height: 1.6; }
+@media (max-width: 440px) {
+  html body #lbOverlay#lbOverlay .lb-caption[data-named] { left: 12px !important; right: 12px !important; bottom: 10px !important; }
+}
 
 /* ============================================================================
    NOTHING UNDER THE MENU BAR AT REST (owner, 2026-12-01). The footer's last row
@@ -8955,12 +9098,19 @@ html body .reader-panel.reader-panel :is(.reader-tag, .reader-date, .reader-read
    article slid sideways, and short of the text on the wide ones. The writer keeps a
    line of their own there, so no separating dot is left hanging at a line's end. */
 html body #reader#reader .reader-cover { width: 100%; height: auto; }
+/* A cover is one sheet, half paper and half ink. Its paper half had no edge on a white page and its ink half
+   none on a dark one, so a thin line holds the sheet together on both. */
+html body :is(#reader#reader .reader-cover, .journal-cover) { position: relative; background: linear-gradient(90deg, #fff 50%, #111 50%); }
+html body :is(#reader#reader .reader-cover, .journal-cover)::after { content: ''; position: absolute; inset: 0; border: 1px solid rgb(128 128 128 / .45); border-radius: inherit; pointer-events: none; }
+html body #reader#reader .reader-more-card .rm-img { border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #fff 50%, #111 50%); }
 html body #reader#reader .reader-title { text-wrap: pretty; }
 @media (max-width: 520px) {
   html body #reader#reader .reader-meta { row-gap: 8px !important; }
   html body #reader#reader .reader-author { flex: 1 0 100%; }
   html body #reader#reader .reader-author + .reader-meta-dot { display: none; }
 }
+/* The name leads to the biography. */
+html body #reader#reader a.reader-author:is(:hover, :focus-visible) strong { text-decoration: underline 1px; text-underline-offset: .2em; }
 
 /* ---- the footer on the narrowest phones ----------------------------------
    The signature stays on one line. Up to 374px the go-up button reaches the

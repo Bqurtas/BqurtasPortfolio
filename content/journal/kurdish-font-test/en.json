@@ -1,0 +1,249 @@
+{
+ "title": "Three letters tell you if a font writes Kurdish",
+ "subtitle": "A one-minute test for Sorani: which letters fail, how a borrowed letter breaks a word, and which fonts on a Mac pass.",
+ "short": [
+  "Type ڕ ڵ ێ in the font you want to use. If one of them looks heavier, lighter or drawn by another hand, the font lacks it and the program has borrowed it.",
+  "Then set one sentence with all 33 Sorani letters, and a few short words that show them joined. A font can own a letter and still be unable to join it.",
+  "On `macOS 27.2.1` five of the 26 font families with a full Arabic alphabet write whole Sorani words correctly: Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro and Damascus."
+ ],
+ "body": [
+  {
+   "p": "Set «شێر», the Kurdish word for lion, in Baghdad, an Arabic font that comes with macOS. You get three loose pieces in place of one joined word, and the middle piece is heavier than its neighbours, because it comes from another font. No warning appears. The first to notice may be a reader in front of the printed poster."
+  },
+  {
+   "h": "“Supports Arabic” promises 28 letters; Sorani has 33"
+  },
+  {
+   "p": "A font sold as Arabic has to cover the 28 Arabic letters. Sorani uses 33, by the list that [Unicode keeps for software makers](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml). Some of the extra ones, such as پ and گ, are shared with Persian and come with any good Persian font. Others are not: the Unicode Standard names ڕ and ڵ as letters used only for Sorani. A type designer who never sets a Kurdish word has no reason to miss them."
+  },
+  {
+   "p": "We wanted numbers, so a script read the 369 font files of `macOS 27.2.1`. Of the families that a font menu shows, 26 have a complete Arabic alphabet. Eighteen of these lack at least one Sorani letter; the table shows which ones."
+  },
+  {
+   "table": {
+    "head": [
+     "Letter",
+     "Code point",
+     "Missing, of 26",
+     "What goes wrong"
+    ],
+    "rows": [
+     [
+      "ڕ",
+      "`U+0695`",
+      "18",
+      "Borrowed; «پڕ» breaks in two"
+     ],
+     [
+      "ڵ",
+      "`U+06B5`",
+      "18",
+      "Borrowed; «سڵاو» falls into four pieces"
+     ],
+     [
+      "ێ",
+      "`U+06CE`",
+      "18",
+      "Borrowed; «شێر» falls into three pieces"
+     ],
+     [
+      "ۆ",
+      "`U+06C6`",
+      "17",
+      "Borrowed; «بۆ» comes apart"
+     ],
+     [
+      "ە",
+      "`U+06D5`",
+      "17",
+      "Borrowed, or faked with ه and a hidden character"
+     ],
+     [
+      "ک",
+      "`U+06A9`",
+      "12",
+      "Borrowed, or typed as the Arabic `ك U+0643`"
+     ],
+     [
+      "ی",
+      "`U+06CC`",
+      "12",
+      "Borrowed, or typed as the Arabic `ي U+064A`"
+     ],
+     [
+      "ڤ",
+      "`U+06A4`",
+      "5",
+      "Present in most fonts, so it proves little"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "All eighteen lack the same three letters, ڕ ڵ ێ, so on this Mac no other letter is needed to find them; that is why the test starts there. Being good at Persian does not help a font: six of the eighteen have every Persian letter."
+  },
+  {
+   "h": "A borrowed letter breaks the word around it"
+  },
+  {
+   "p": "When a font lacks a letter, macOS, web browsers and Photoshop take it from another font. The general name is fallback; Photoshop calls it glyph protection and switches it on by default. The borrowed letter brings its own weight and style. Worse, the join is lost where the font changes. In macOS both neighbours take the shapes they have when they stand alone; Chrome can keep the joined shapes, but in our test the strokes did not meet."
+  },
+  {
+   "p": "Some words hide the fault. In Baghdad «کوڕ» (boy) stays whole, because و never joins the letter after it; only the weight of ڕ changes. In the same font «پڕ» (full) breaks in two. One word picked by chance can make a bad font look good."
+  },
+  {
+   "h": "Owning a letter is not the same as joining it"
+  },
+  {
+   "p": "Of the 33 letters, 24 have four shapes: alone, and at the beginning, middle and end of a joined group. The other nine, ڕ among them, have two. Eight families contain all 33, yet three of the eight cannot write with them. Arial Unicode MS has no joined shapes for ڕ ڵ ۆ ێ. Courier New Regular draws the middle ێ as if the word had ended there, and its ە never joins. Tahoma uses the beginning shape of ێ in the middle too, so a gap opens in «شێر»."
+  },
+  {
+   "h": "One sentence with every Sorani letter"
+  },
+  {
+   "p": "An alphabet typed in a row hides bad joins, so we wrote a sentence of 20 words with all 33 letters, and وو as well; a small script confirmed it. It says that every autumn evening a cheerful old woman sits over tea in the courtyard of the citadel, reads a magazine and writes poems for her grandchildren."
+  },
+  {
+   "specimen": "هەموو ئێوارەیەکی پایز، پیرەژنێکی ڕووخۆش لە حەوشەی قەڵا بەدیار فنجانێک چاوە گۆڤار دەخوێنێتەوە و لەسەر کاغەز شیعر بۆ نەوەکانی دەنووسێت."
+  },
+  {
+   "p": "Five short words add the shapes of ڕ ڵ ێ that the sentence does not show."
+  },
+  {
+   "table": {
+    "head": [
+     "Word",
+     "What it shows"
+    ],
+    "rows": [
+     [
+      "«پڕ» (full)",
+      "ڕ joined at the end"
+     ],
+     [
+      "«بڵێ» (say it)",
+      "ڵ in the middle, ێ at the end"
+     ],
+     [
+      "«گڵ» (soil)",
+      "ڵ joined at the end"
+     ],
+     [
+      "«ماڵ» (home)",
+      "ڵ standing alone"
+     ],
+     [
+      "«ڕێ» (road)",
+      "ێ standing alone"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "The test takes six steps in your own program"
+  },
+  {
+   "ol": [
+    "Work in the program where the font will be used; a pass in one is no promise for another.",
+    "Type ڕ ڵ ێ beside ب س at 100 points or more. Compare the strokes and the drawing of the marks.",
+    "Paste the sentence and read it slowly for loose letters or a change of weight.",
+    "Paste the five words, then «سڵاو» (hello), where ڵ and ا have to become one shape.",
+    "Set three lines at the line height you plan to use, and look for marks that touch or disappear.",
+    "Repeat with every weight you need. Each is a separate drawing and can fail alone, as Courier New shows."
+   ]
+  },
+  {
+   "ul": [
+    "**InDesign:** choose Adobe World-Ready Paragraph Composer in the menu of the Paragraph panel.",
+    "**Illustrator:** switch on Show Indic Options in the Type preferences, then choose a Middle Eastern & South Asian composer.",
+    "**Photoshop** `23.0` or later and **After Effects:** no special composer to choose; [set the paragraph direction](https://helpx.adobe.com/photoshop/desktop/effects-filters/blur-sharpen-filters/work-with-arabic-and-hebrew-type.html) to right-to-left.",
+    "**Browser:** the [Fonts tab in Firefox](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/edit_fonts/index.html) names every font that a text really uses."
+   ]
+  },
+  {
+   "h": "The marks need room above and below the line"
+  },
+  {
+   "p": "ڕ carries its mark under the line, ڵ and ێ on top. From the highest mark to the lowest we measured 1.09 to 1.27 times the type size in the five fonts that pass, in regular weight, and 1.55 in Noto Kufi Arabic; Latin, from H to p, needs about 0.9. At the usual default of 1.2 the marks of two lines come close or collide, and a tight button, mask or subtitle box cuts them off. Start from 1.6, for the reasons in [Kurdish and Latin on one page](/blog/kurdish-and-latin-on-one-page)."
+  },
+  {
+   "fig": "kurdish-marks",
+   "caption": "Above, ڕ ڵ ێ with the room their marks need; below, the same letters at a line height that is too tight.",
+   "legend": [
+    "The mark under ڕ needs room below the line",
+    "The marks above ڵ and ێ need room above",
+    "A line height that is too tight cuts both"
+   ]
+  },
+  {
+   "h": "Some wrong letters look right"
+  },
+  {
+   "p": "Sometimes the font is innocent and the keyboard is guilty. An Arabic keyboard types `ي U+064A` and `ك U+0643` where Sorani needs ی and ک. In the middle of a word nobody sees the difference. At the end the first one keeps its two dots, and a search may miss the word, because a computer compares codes, not shapes. The same happens when ە is built from ه and the hidden `U+200C`. Replace these before you judge a font."
+  },
+  {
+   "h": "What passes on a Mac, and what does not"
+  },
+  {
+   "ul": [
+    "**Letters and joins are right:** Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro, Damascus.",
+    "**All letters, broken joins:** Arial Unicode MS, Courier New, Tahoma.",
+    "**Letters missing:** 18 families, among them Al Nile, Baghdad, Beirut, DecoType Naskh, Muna and Waseem."
+   ]
+  },
+  {
+   "p": "These results hold for `macOS 27.2.1`; another system carries other versions of the same fonts. Test the font of your last Kurdish piece now. Keep the sentence and the five words in a small file, and open it before you buy or install the next font."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does Arial support Kurdish?",
+   "a": "The Arial that comes with `macOS 27.2.1` has all 33 Sorani letters and joins them correctly. Arial Unicode MS, another font in the same menu, has the letters too, but does not join ڕ ڵ ۆ ێ."
+  },
+  {
+   "q": "Which free fonts work for Sorani Kurdish?",
+   "a": "Noto Naskh Arabic and Noto Kufi Arabic are both free under an open licence. We tested old copies, versions `1.01` and `1.02`, and the later releases `2.021` and `2.109`, in regular and bold: every letter is there and every join holds."
+  },
+  {
+   "q": "Why are some letters in my Kurdish text thicker than the others?",
+   "a": "The font does not have those letters, so the program took them from another font. Changing the size or spacing will not repair it; choose a font that has ڕ ڵ ێ."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Unicode Standard 18.0, Core Specification, Chapter 9",
+   "by": "Unicode Consortium",
+   "url": "https://www.unicode.org/versions/latest/core-spec/chapter-9/"
+  },
+  {
+   "t": "CLDR locale data for Central Kurdish: ckb.xml",
+   "by": "Unicode CLDR",
+   "url": "https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml"
+  },
+  {
+   "t": "Sorani orthography notes",
+   "by": "Richard Ishida, r12a",
+   "url": "https://r12a.github.io/scripts/arab/ckb.html"
+  },
+  {
+   "t": "Enable glyph protection in Photoshop",
+   "by": "Adobe",
+   "url": "https://helpx.adobe.com/photoshop/desktop/text-typography/characters-glyphs/enable-glyph-protection.html"
+  },
+  {
+   "t": "Set up World-Ready composers in InDesign",
+   "by": "Adobe",
+   "url": "https://helpx.adobe.com/indesign/desktop/language-and-proofing/arabic-and-hebrew/set-up-arabic-and-hebrew.html"
+  },
+  {
+   "t": "Create documents with Asian scripts in Illustrator",
+   "by": "Adobe",
+   "url": "https://helpx.adobe.com/illustrator/desktop/design-with-text/fonts-and-scripts/create-documents-using-asian-scripts.html"
+  },
+  {
+   "t": "Creating and editing text layers in After Effects",
+   "by": "Adobe",
+   "url": "https://helpx.adobe.com/after-effects/desktop/add-text/create-and-edit-text-layers/creating-editing-text-layers.html"
+  }
+ ]
+}

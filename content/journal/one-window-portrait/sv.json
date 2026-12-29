@@ -1,0 +1,194 @@
+{
+  "title": "Professionellt porträtt: ett fönster, tre avstånd",
+  "subtitle": "Var du placerar personen, det vita lakanet och kameran, med inställningar för kamera och mobil och en plan för tio minuter.",
+  "short": [
+    "Släck alla lampor. Placera personen ungefär 1 m från fönstret, i höjd med dess bortre kant, och vrid ansiktet tills ljuset faller in från ungefär 45°.",
+    "Håll ett vitt lakan på den mörka sidan, så nära som bildutsnittet tillåter. Ju närmare lakanet är, desto ljusare blir skuggan. Ett svart tyg gör tvärtom.",
+    "Stå minst 1,5 m bort med 50 till 85 mm, eller med mobilens 2×- eller 3×-kamera. Lägg skärpan på det närmaste ögat och spara originalfilen."
+  ],
+  "body": [
+    {
+      "p": "Omkring 1654 tecknade Rembrandt en modell i ett hörn av sin ateljé i Amsterdam, intill ett fönster. Rummet hade fyra fönster, [alla mot norr](https://www.rembrandthuis.nl/en/rembrandt-van-rijn/): utan direkt sol är ljuset jämnt och ändras inte mycket under dagen. Du behöver bara ett. Sedan avgörs porträttet av tre avstånd som du kan mäta med måttband: från ansiktet till glaset, till ett vitt lakan och till kameran."
+    },
+    {
+      "fig": "window-plan",
+      "caption": "Rummet uppifrån: ljus från ena sidan, ett lakan som skickar tillbaka en del av det och en kamera som håller avståndet.",
+      "legend": [
+        "Fönster",
+        "Person",
+        "Vitt lakan",
+        "Kamera"
+      ]
+    },
+    {
+      "h": "Släck lampan först"
+    },
+    {
+      "p": "Ljusets färg mäts i kelvin: dagsljus ligger runt `5500 K`, en mulen dag omkring `6000 K` och en varmvit lampa i hemmet på `2700 K` till `3000 K`. Faller dagsljus och lampljus på samma ansikte blir ena kinden blå och den andra orange, och vitbalansen kan bara rätta till den ena. Släck därför alla lampor och stäng av tv:n. Kommer solen rakt in hänger du upp en tunn vit gardin: den blir ljuskällan, och den hårda skuggan vid näsan mjuknar."
+    },
+    {
+      "h": "Sitt vid fönstrets kant, inte i mitten"
+    },
+    {
+      "p": "Sitter personen mitt för fönstret kommer ljuset rakt från sidan och delar ansiktet i två. Ställ stolen ungefär 1 m från glaset, i höjd med den kant som är längst från kameran, så att fönstret hamnar snett framför personen. Går fönstret ända ner till golvet täcker du den nedre halvan: ljuset ska komma in ovanför ögonhöjd."
+    },
+    {
+      "p": "Be sedan personen att långsamt vrida huvudet mot glaset. Säg stopp när en liten triangel av ljus syns på den mörka kinden, precis under ögat. Nu kommer ljuset från ungefär 45°, ett mönster som fotografer kallar Rembrandtljus. I vartdera ögat ska det synas ett litet ljust fönster, i läget klockan tio eller två. Det är ljusglimten (catchlight), och utan den ser ögonen livlösa ut."
+    },
+    {
+      "h": "Fönsterljus avtar inte som lampljus"
+    },
+    {
+      "p": "Ljuset från en naken glödlampa avtar med kvadraten på avståndet: dubbelt så långt bort ger en fjärdedel av ljuset. Ett fönster på nära håll är för stort för den regeln. [Försök som amerikanska filmfotografer har gjort](https://theasc.com/article/revisiting-and-updating-inverse-square-law/) visar att en mjuk ljuskälla följer regeln väl först från ett avstånd som motsvarar dess egen diagonal. För ett fönster på 1 × 1,5 m är det 1,8 m."
+    },
+    {
+      "table": {
+        "head": [
+          "Avstånd",
+          "Ljus från en glödlampa",
+          "Från ett fönster på 1 × 1,5 m"
+        ],
+        "rows": [
+          [
+            "0,5 m",
+            "400 %",
+            "200 %"
+          ],
+          [
+            "1 m",
+            "100 %",
+            "100 %"
+          ],
+          [
+            "2 m",
+            "25 %",
+            "34 %"
+          ],
+          [
+            "3 m",
+            "11 %",
+            "16 %"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Den sista kolumnen är vår egen beräkning, för ett jämnt lysande glas. Sitter personen 1 m från fönstret får en vägg mitt emot, 3 m från glaset, ungefär en sjättedel av det ljus som når ansiktet. En sidovägg, som ljuset bara stryker längs, får ännu mindre, och bakgrunden blir mörk av sig själv. Flytta personen till 2 m, så får väggen mitt emot nästan hälften: rummet träder fram. Det första avståndet bestämmer bakgrunden."
+    },
+    {
+      "h": "Lakanet bestämmer hur mörk skuggan blir"
+    },
+    {
+      "p": "Häng upp ett vitt lakan vid ansiktets mörka sida, mitt emot fönstret. Flyttas det från 1 m till 0,5 m skickar det tillbaka ungefär två och en halv gånger så mycket ljus (vår egen beräkning, för ett lakan på 1,5 × 2 m). Det måste vara vitt, för ett färgat tyg ger huden ett färgstick. Till och med en bordsduk duger: [Nikons tidskrift](https://www.nikon.ie/en_IE/learn-and-explore/magazine/tips-and-tricks/how-to-photograph-with-indoor-light) berättar om porträtterade som höll en under hakan. Vill du ha mer dramatik hänger du upp ett svart tyg, som nästan inte ger något ljus tillbaka."
+    },
+    {
+      "h": "På 1,5 m får näsan tillbaka sin rätta storlek"
+    },
+    {
+      "p": "På en selfie från 30 cm ser näsans bas ungefär 30 % bredare ut än på en bild från 1,5 m, [har forskare vid Rutgers och Stanford räknat ut](https://www.rutgers.edu/news/selfies-drive-self-image-and-may-lead-many-seek-plastic-surgery). Det är inte objektivets fel. På 30 cm är näsan mycket närmare kameran än öronen, och ett vidvinkelobjektiv lockar dig att gå så nära. Välj först din plats, 1,5 till 2 m från ansiktet och i ögonhöjd, och sedan det objektiv som fyller bilden därifrån."
+    },
+    {
+      "note": "En mobil kan byta kamera utan att säga till. I svagt ljus, eller när ansiktet är för nära för 3×-objektivet, kan du få en förstorad bit av huvudkamerans bild ([Apple beskriver bytet](https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum)). Botemedlet är ljus och avstånd: stolen närmare fönstret, mobilen längre från ansiktet."
+    },
+    {
+      "h": "Tio minuter med någon som inte är modell"
+    },
+    {
+      "p": "Ställ in kameran eller mobilen innan personen sätter sig. De tio minuterna är till för samtalet, inte för knapparna. I tabellen står våra utgångsvärden. Med 85 mm, `f/2.8` och 1,5 m är skärpedjupet bara omkring 5 cm (vår egen beräkning, fullformatskamera), så skärpan ska ligga på det öga som är närmast dig. Är det bortre ögat oskarpt ser det naturligt ut. Är det närmaste oskarpt ser det ut som ett misstag."
+    },
+    {
+      "table": {
+        "head": [
+          "Inställning",
+          "Kamera",
+          "Mobil"
+        ],
+        "rows": [
+          [
+            "Objektiv",
+            "50–85 mm",
+            "2× eller 3×"
+          ],
+          [
+            "Bländare",
+            "`f/2.8` till `f/4`",
+            "fast; stäng av konstgjord oskärpa"
+          ],
+          [
+            "Slutartid",
+            "`1/125 s` eller kortare",
+            "automatisk; håll stilla"
+          ],
+          [
+            "ISO",
+            "automatiskt, upp till `3200`",
+            "automatiskt"
+          ],
+          [
+            "Vitbalans",
+            "dagsljus, `5500 K`",
+            "automatisk; inga filter"
+          ],
+          [
+            "Skärpa",
+            "det närmaste ögat",
+            "håll fingret på det närmaste ögat tills skärpan låses"
+          ],
+          [
+            "Exponering",
+            "hudens struktur syns på den ljusa kinden",
+            "dra nedåt lite efter låsningen"
+          ],
+          [
+            "Fil",
+            "RAW och JPEG",
+            "största storlek, RAW om det finns"
+          ]
+        ]
+      }
+    },
+    {
+      "ol": [
+        "Innan personen sätter sig: lamporna släckta, objektivet avtorkat, sladdarna undan, väggen minst 2 m bakom stolen.",
+        "Minut 1: säg hur lång tid det tar. Ingen slappnar av utan att veta när det är slut.",
+        "Minut 2: en provbild. Titta på ögonen, den ljusa kinden och bildens kanter, och flytta sedan lakanet.",
+        "Minut 3 till 5: fråga om personens arbete och ta bilden i sekunden efter varje svar. Be inte om ett leende, be om en lång utandning.",
+        "Minut 6: visa den bästa bilden hittills. Det hjälper mer än beröm.",
+        "Minut 7: det svarta tyget i stället för lakanet, fem bilder.",
+        "Minut 8: backa till 2,5 m och ta den vida bild som formgivaren behöver.",
+        "Minut 9 och 10: välj tre bilder tillsammans och spara originalen."
+      ]
+    },
+    {
+      "p": "Glasögon är speglar. Syns fönstret i dem kan personen sänka hakan lite, lyfta skalmarna en aning ovanför öronen eller vrida huvudet tills reflexen glider ut. Gör det nu: att ta bort en reflex i efterhand är att måla dit ett öga."
+    },
+    {
+      "h": "Vad formgivaren behöver få ut av bilden"
+    },
+    {
+      "ul": [
+        "**Luft** ovanför huvudet och på ena sidan, minst en huvudbredd, för en rubrik och för beskärning till `4:5` och `9:16`.",
+        "**Hela axlar.** En formgivare kan beskära dem senare men inte få dem att växa ut igen.",
+        "**En enkel bakgrund** långt bakom personen: lätt att frilägga mot och lugn nog för text.",
+        "**Ljus från ena sidan**, samma sida för alla i en serie, så att en webbsida med hela teamet ser ut som en helhet.",
+        "**Originalfilen**, skickad som dokument, eftersom chattappar krymper foton. Vad som får ändras i den efteråt är [ett ämne för sig](/blog/what-you-may-not-move)."
+      ]
+    },
+    {
+      "h": "Fotografera samma ansikte tre gånger i dag"
+    },
+    {
+      "p": "Samma fönster, samma person: från 30 cm med 1×-kameran, från 60 cm med 2×, från ungefär 90 cm med 3×. Ansiktet är lika stort på alla tre bilderna, men näsan är det inte. Lägg dem bredvid varandra och fråga personen vilken som är mest lik."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Går det att ta ett professionellt porträtt hemma med mobilen?",
+      "a": "Ja, i bra fönsterljus. Stå minst 1,5 m bort, använd 2×- eller 3×-kameran och lås skärpan på det närmaste ögat. Mobilen räcker inte till i mörka rum och för mycket stora tryck."
+    },
+    {
+      "q": "Vilket fönster är bäst för ett porträtt?",
+      "a": "Ett som inte har direkt sol just då. På norra halvklotet är det ett fönster mot norr nästan hela dagen, mot väster på förmiddagen och mot öster på eftermiddagen. Ligger solen på glaset hänger du upp en tunn vit gardin."
+    }
+  ]
+}

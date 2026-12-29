@@ -7,6 +7,7 @@
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -21,6 +22,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -30,11 +32,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -49,6 +52,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -63,6 +67,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -77,6 +82,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -91,6 +97,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -105,6 +112,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -119,6 +127,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -133,6 +142,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -147,6 +157,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -161,6 +172,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -175,6 +187,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -189,6 +202,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -203,6 +217,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -217,6 +232,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -231,6 +247,7 @@
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -245,6 +262,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -259,6 +277,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -268,11 +287,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -287,6 +307,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -301,6 +322,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -315,6 +337,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -329,6 +352,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -343,6 +367,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -357,6 +382,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -371,6 +397,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -385,6 +412,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -399,6 +427,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -413,6 +442,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -427,6 +457,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -441,6 +472,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -455,6 +487,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -469,6 +502,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -483,6 +517,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -497,6 +532,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -506,11 +542,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -525,6 +562,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -539,6 +577,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -553,6 +592,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -567,6 +607,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -581,6 +622,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -595,6 +637,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -609,6 +652,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -623,6 +667,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -637,6 +682,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -651,6 +697,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -665,6 +712,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -679,6 +727,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -693,6 +742,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -707,6 +757,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -721,6 +772,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -735,6 +787,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -744,11 +797,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -763,6 +817,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -777,6 +832,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -791,6 +847,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -805,6 +862,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -819,6 +877,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -833,6 +892,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -847,6 +907,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -861,6 +922,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -875,6 +937,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -889,6 +952,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -903,6 +967,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -917,6 +982,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -931,6 +997,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -945,6 +1012,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -959,6 +1027,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -973,6 +1042,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -982,11 +1052,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -1001,6 +1072,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -1015,6 +1087,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -1029,6 +1102,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -1043,6 +1117,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -1057,6 +1132,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -1071,6 +1147,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -1085,6 +1162,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -1099,6 +1177,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -1113,6 +1192,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -1127,6 +1207,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -1141,6 +1222,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -1155,6 +1237,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -1169,6 +1252,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -1183,6 +1267,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -1197,6 +1282,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -1211,6 +1297,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -1220,11 +1307,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -1239,6 +1327,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -1253,6 +1342,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -1267,6 +1357,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -1281,6 +1372,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -1295,6 +1387,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -1309,6 +1402,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -1323,6 +1417,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -1337,6 +1432,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -1351,6 +1447,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -1365,6 +1462,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -1379,6 +1477,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -1393,6 +1492,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -1407,6 +1507,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -1421,6 +1522,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -1435,6 +1537,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr" />
@@ -1449,6 +1552,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design" />
@@ -1458,11 +1562,12 @@
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/blog" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/blog" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/blog" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/blog" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/blog" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/blog" />
@@ -1477,6 +1582,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/bio" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/bio" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/bio" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/bio" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/bio" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/bio" />
@@ -1491,6 +1597,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/contact" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/contact" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/contact" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/contact" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/contact" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/contact" />
@@ -1505,6 +1612,7 @@
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/behance" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/behance" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/behance" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/behance" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/behance" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/behance" />
@@ -1519,6 +1627,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/official" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/official" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/official" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/official" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/official" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/official" />
@@ -1533,6 +1642,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/book" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/book" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/book" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/book" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/book" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/book" />
@@ -1547,6 +1657,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/image" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/image" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/image" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/image" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/image" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/image" />
@@ -1561,6 +1672,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/logo" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/logo" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/logo" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/logo" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/logo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/logo" />
@@ -1575,6 +1687,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/posters" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/posters" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/posters" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/posters" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/posters" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/posters" />
@@ -1589,6 +1702,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/social" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/social" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/social" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/social" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/social" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/social" />
@@ -1603,6 +1717,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/events" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/events" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/events" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/events" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/events" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/events" />
@@ -1617,6 +1732,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/stationery" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/stationery" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/stationery" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/stationery" />
@@ -1631,6 +1747,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/video" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/video" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/video" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/video" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/video" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/video" />
@@ -1645,6 +1762,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/other" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/other" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/other" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/other" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/other" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/other" />
@@ -1659,6 +1777,7 @@
     <priority>0.5</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/design/certificate" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/design/certificate" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/design/certificate" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/design/certificate" />
@@ -1673,6 +1792,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1687,6 +1807,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1701,6 +1822,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1715,6 +1837,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1729,6 +1852,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1743,6 +1867,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1757,6 +1882,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/answers" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/answers" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/answers" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/answers" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/answers" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/answers" />
@@ -1771,6 +1897,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />
@@ -1785,6 +1912,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />
@@ -1799,6 +1927,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />
@@ -1813,6 +1942,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />
@@ -1827,6 +1957,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />
@@ -1841,6 +1972,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />
@@ -1855,6 +1987,7 @@
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqurtas.com/website-design" />
     <xhtml:link rel="alternate" hreflang="ckb" href="https://bqurtas.com/ku/website-design" />
+    <xhtml:link rel="alternate" hreflang="ku-Arab" href="https://bqurtas.com/ku/website-design" />
     <xhtml:link rel="alternate" hreflang="ku" href="https://bqurtas.com/kmr/website-design" />
     <xhtml:link rel="alternate" hreflang="ar" href="https://bqurtas.com/ar/website-design" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://bqurtas.com/fr/website-design" />

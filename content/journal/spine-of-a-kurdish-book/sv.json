@@ -1,0 +1,179 @@
+{
+  "title": "Kurdisk bokrygg: vrid titeln åt vänster",
+  "subtitle": "Så bygger du omslaget till en arabisk eller kurdisk bok som öppnas från höger: var framsidan hamnar, hur bred ryggen blir och åt vilket håll titeln löper.",
+  "short": [
+    "Utfällt och sett utifrån är omslaget till en bok på sorani en spegelbild av ett engelskt: framsidan till vänster, bokryggen i mitten och baksidan till höger.",
+    "Ryggens bredd är antalet blad gånger tjockleken på ett blad, plus omslaget. På 0,1 mm tjockt papper blir 240 sidor 12 mm tjocka, och med omslaget ungefär 12,6 mm.",
+    "Vrid en titel på sorani åt vänster, så att bokstävernas överkant pekar mot framsidan. Då börjar den upptill på ryggen och står rättvänd när boken ligger med framsidan uppåt."
+  ],
+  "body": [
+    {
+      "p": "Lägg en bok på sorani med framsidan uppåt på ett bord och gå runt till bokens högra sida, där ryggen är. Står titeln rättvänd framför dig har någon tänkt på riktningen. Står den upp och ner har någon förmodligen kopierat en engelsk bokrygg."
+    },
+    {
+      "h": "Framsidan ligger till vänster"
+    },
+    {
+      "p": "Ett omslag är ett enda plant ark som viks runt inlagan, bokens alla sidor. Sett utifrån har ett engelskt omslag baksidan till vänster, sedan ryggen och sist framsidan. En bok på sorani är bunden i högerkanten, och då blir ordningen den omvända: framsida, rygg, baksida. Inuti är sidan 1 en vänstersida. Se efter var ryggen sitter på [bokomslagen på den här webbplatsen](/design)."
+    },
+    {
+      "fig": "book-wrap",
+      "caption": "Det utfällda omslaget sett utifrån: överst en kurdisk bok, nederst en engelsk.",
+      "legend": [
+        "Framsida",
+        "Bokrygg",
+        "Baksida"
+      ]
+    },
+    {
+      "p": "Det dyra misstaget är att bygga filen på en engelsk mall. På skärmen ser ingenting konstigt ut, men efter bindningen har varje exemplar framsidan bak. I [mallen för böcker som läses från höger till vänster](https://kdp.amazon.com/help/topic/G201953020) hos Amazons utgivningstjänst KDP ligger framsidan till vänster om ryggen."
+    },
+    {
+      "note": "Prova själv, det tar en halv minut: vik ett `A4`-ark på mitten, håll det med vecket till höger och skriv «بەرگ» (omslag) på framsidan. Vik upp arket och titta på utsidan: framsidan är den vänstra halvan."
+    },
+    {
+      "h": "Räkna bladen, inte sidorna"
+    },
+    {
+      "p": "Ett blad har två sidor, så 240 sidor är 120 blad. Multiplicera antalet blad med tjockleken på ett blad: är papperet 0,1 mm tjockt blir inlagan 12 mm. Omslaget räknas två gånger, fram och bak. Bestruket papper på 300 g/m² är ungefär 0,3 mm tjockt, så ryggen blir 12,6 mm. Räknar du med antalet sidor i stället blir ryggen nästan dubbelt så bred."
+    },
+    {
+      "p": "Sidorna trycks på stora ark som sedan falsas. Därför måste sidantalet vara delbart med 4, och i offsettryck oftast med 16: vår bok består av 15 ark på 16 sidor. Rita ryggen först när sidantalet är bestämt, för ett enda ark till gör den 0,8 mm bredare."
+    },
+    {
+      "h": "Samma ytvikt kan ge en 6 mm tjockare bok"
+    },
+    {
+      "p": "Papper säljs efter ytvikt, alltså gram per kvadratmeter, och vikt är inte samma sak som tjocklek. Det som binder ihop de två är bulken: tjockleken i mikrometer delad med ytvikten. Arctic Paper tillverkar [Munken Premium Cream](https://www.arcticpaper.com/our-products/our-brands/munken/munken-book-papers/munken-premium-cream/), ett gräddvitt bokpapper, i fyra bulkvarianter med samma ytvikt, 80 g/m². Vi har räknat om tjocklekarna till 240 sidor, utan omslag."
+    },
+    {
+      "table": {
+        "head": [
+          "Papper",
+          "Ett blad",
+          "240 sidor"
+        ],
+        "rows": [
+          [
+            "80 g/m², bulk 1,3",
+            "0,104 mm",
+            "12,5 mm"
+          ],
+          [
+            "80 g/m², bulk 1,5",
+            "0,120 mm",
+            "14,4 mm"
+          ],
+          [
+            "80 g/m², bulk 1,75",
+            "0,140 mm",
+            "16,8 mm"
+          ],
+          [
+            "80 g/m², bulk 1,95",
+            "0,156 mm",
+            "18,7 mm"
+          ],
+          [
+            "115 g/m², matt bestruket",
+            "0,113 mm",
+            "13,6 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Mellan första och fjärde raden skiljer det 6 mm, trots att papperen väger lika mycket. Det bestrukna papperet [G-Print](https://www.arcticpaper.com/our-products/our-brands/g/g-print/) på sista raden är tyngre och ändå tunnare än tre av de andra. Ta därför aldrig en tjocklek ur minnet. Fråga tryckeriet efter den uppmätta tjockleken på det papper som verkligen ska användas, eller pressa ihop 100 blad och mät bunten. Till en påkostad bok beställer du en dummy, en otryckt provbok i rätt papper."
+    },
+    {
+      "q": "Papper köper du efter vikt, men ryggen ritar du efter tjocklek."
+    },
+    {
+      "h": "Titeln vrids åt vänster"
+    },
+    {
+      "p": "Engelska titlar löper uppifrån och ner på ryggen och går att läsa när boken ligger med framsidan uppåt. I Frankrike, Italien och Spanien är [traditionen den motsatta](https://www.guichetdusavoir.org/question/voir/5717). Den internationella standarden för ryggtitlar, [`ISO 6357`](https://www.iso.org/standard/12665.html), gäller bara latinska, grekiska och kyrilliska bokstäver. För arabisk skrift redovisar [`W3C`](https://www.w3.org/TR/alreq/), webbens standardiseringsorgan, båda riktningarna och säger att valet kan bero på region eller författare."
+    },
+    {
+      "p": "Därför utgår vi från själva boken, och resonemanget är vårt eget. När boken ligger med framsidan uppåt är titeln rättvänd om bokstävernas överkant pekar uppåt, mot framsidan. I hyllan har en bok på sorani framsidan till vänster om ryggen, så bokstäverna ska vridas åt vänster: `90°` i InDesign, inte `−90°`. Och eftersom sorani läses från höger börjar den vridna titeln upptill och löper nedåt."
+    },
+    {
+      "table": {
+        "head": [
+          "Titel på en soranibok",
+          "Löper",
+          "Med framsidan uppåt"
+        ],
+        "rows": [
+          [
+            "Kurdiska, åt vänster `90°`",
+            "Uppifrån och ner",
+            "Rättvänd"
+          ],
+          [
+            "Kurdiska, åt höger `−90°`",
+            "Nerifrån och upp",
+            "Upp och ner"
+          ],
+          [
+            "Latinska bokstäver, åt vänster `90°`",
+            "Nerifrån och upp",
+            "Rättvänd"
+          ],
+          [
+            "Latinska bokstäver, åt höger `−90°`",
+            "Uppifrån och ner",
+            "Upp och ner"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "En kurdisk titel och en med latinska bokstäver kan båda stå rättvända på samma rygg, men de börjar i var sin ände: den på sorani upptill, den latinska nertill, som på en fransk bokrygg. Läsaren lägger huvudet på sned en gång och läser båda. Måste den engelska titeln också börja upptill kommer en av de två att stå upp och ner."
+    },
+    {
+      "h": "Under 8 mm: lämna ryggen tom"
+    },
+    {
+      "p": "Falsning och limning blir aldrig helt exakta. KDP räknar med att omslaget kan glida 1,6 mm på var sida om ryggen. På en 6 mm bred rygg återstår då 2,8 mm till titeln. Sorani behöver höjd: i det fria typsnittet Vazirmatn mätte vi upp 1,38 gånger teckenstorleken från haken över ڵ (när bokstaven binder till nästa) till haken under ڕ. Det ger plats för knappt 6 punkter på en 6 mm bred rygg, nästan 10 punkter på 8 mm och 18 punkter på 12 mm."
+    },
+    {
+      "p": "En rimlig gräns är därför 8 mm för en titel på sorani och ungefär 6 mm för en kort titel med latinska bokstäver. På en smalare rygg låter du framsidans färg fortsätta runt till baksidan. Ett färgbyte precis i falsen avslöjar varje millimeter som omslaget har glidit."
+    },
+    {
+      "h": "Streckkoden ska sitta intill ryggen"
+    },
+    {
+      "p": "Streckkoden på en bok är en `EAN-13` som innehåller bokens ISBN. Med ljusmarginalerna, de tomma fälten på var sida om strecken, är den [nominella storleken](https://www.gs1.at/sites/default/files/2020-05/Kurzinfo-GS1-Austria-EAN-UPC.pdf) `37.29 × 25.93 mm`. Koden får förminskas till 80 %, alltså `29.83 × 20.74 mm`. Håll ljusmarginalerna vita, för skannern behöver dem, tryck ISBN ovanför strecken och spegelvänd aldrig koden."
+    },
+    {
+      "p": "[ISBN-manualen](https://www.nb.no/content/uploads/2018/04/ISBN-International-Users-Manual-7th-edition_absolutely_final.pdf) rekommenderar den nedre högra delen av baksidan, nära ryggen. På en bok som öppnas från höger är det två olika hörn, för där ligger ryggen vid baksidans vänstra kant. I KDP:s mall sitter koden i det nedre vänstra hörnet, intill ryggen, och du kan göra likadant."
+    },
+    {
+      "h": "Räkna ihop måtten för hela omslaget"
+    },
+    {
+      "p": "En bok i `A5` mäter `148 × 210 mm`. Med vår rygg blir det utfällda omslaget `148 + 12.6 + 148 = 308.6 mm` brett, och med 3 mm [utfall](/blog/three-millimetres) runt om blir sidan i din fil `314.6 × 216 mm`. Ska omslaget ha flikar läggs de utanför det måttet, den främre till vänster. Fråga tryckeriet hur breda de ska vara."
+    },
+    {
+      "h": "Gå sedan runt bordet"
+    },
+    {
+      "p": "Skriv ut filen i 100 %, skär till utskriften och vik den runt dummyn, eller runt vilken bok som helst med samma tjocklek. Lägg boken med framsidan uppåt och ryggen till höger om dig. Gå runt till den sidan. Nu ska titeln stå rättvänd. Ta sedan med dig den inklädda dummyn till tryckeriet tillsammans med filen."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur räknar jag ut ryggbredden på en bok?",
+      "a": "Dela sidantalet med två, multiplicera med tjockleken på ett blad och lägg till omslagets tjocklek två gånger. För 320 sidor på 0,12 mm tjockt papper med ett omslag på 0,3 mm: 160 × 0,12 + 0,6 = 19,8 mm. På en inbunden bok tillkommer pärmarna, så fråga bokbindaren."
+    },
+    {
+      "q": "Öppnas alla kurdiska böcker från höger?",
+      "a": "Nej. Det är alfabetet som avgör, inte språket. En bok på sorani med arabisk skrift öppnas från höger. Kurmanji med latinskt alfabet läses från vänster till höger, och då byggs omslaget som ett engelskt."
+    },
+    {
+      "q": "Hur ser ett ISBN från Irak ut?",
+      "a": "Det har 13 siffror och börjar med `978-9922`, det prefix för Irak som tillkännagavs 2017. [Den irakiska ISBN-byrån](https://isbn-international.org/node/295) drivs av förläggarföreningen Iraqi Publishers Union."
+    }
+  ]
+}

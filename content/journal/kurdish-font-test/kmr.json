@@ -1,0 +1,212 @@
+{
+ "title": "Fonta soranî bi sê tîpan tê naskirin",
+ "subtitle": "Ceribandineke yek deqîqeyî ji bo soranî: kîjan tîp di fontan de tune ne, tîpa deynkirî çawa peyvê dişkîne û kîjan fontên Macê bi ser dikevin.",
+ "short": [
+  "Tîpên ڕ û ڵ û ێ bi fonta ku tu dê bi kar bînî binivîse. Heke yek ji wan stûrtir an ziravtir be, an tu bibêjî qey ji destekî din derketiye, ew di fontê de tune ye û bernameyê ew deyn kiriye.",
+  "Paşê hevokekê binivîse ku her 33 tîpên soranî tê de hebin, û çend peyvên kurt ku wan girêdayî nîşan bidin. Dibe ku tîpek di fontê de hebe, lê font nikaribe wê bi yên din ve girê bide.",
+  "Di `macOS 27.2.1` de 26 malbatên fontan hene ku alfabeya wan a erebî temam e; tenê pênc ji wan peyvên soranî rast dinivîsin: Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro û Damascus."
+ ],
+ "body": [
+  {
+   "p": "Peyva soranî «شێر» (şêr) bi fonta Baghdad binivîse; ew fonteke erebî ye ku bi macOSê re tê. Li şûna peyveke bi hev ve girêdayî tu dê sê parçeyên ji hev qetiyayî bibînî, û parçeyê navîn ji herdu cîranên xwe stûrtir e, ji ber ku ew ji fonteke din hatiye. Ti hişyarî dernakeve. Dibe ku kesê pêşîn ê ku pê bihese xwendevanek be, li ber postera çapkirî."
+  },
+  {
+   "h": "Fonta erebî 28 tîpan dide, soranî 33 tîpan dixwaze"
+  },
+  {
+   "p": "Di fonteke ku wek fonta erebî tê firotin de divê her 28 tîpên alfabeya erebî hebin. Soranî 33 tîpan bi kar tîne, li gorî lîsteya ku [Unicode ji bo bernamesazan amade dike](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml). Hin ji tîpên zêde, wek پ û گ, di farisî de jî hene, lewma di her fonta baş a farisî de tên dîtin. Hinekên din ne wisa ne: standarda Unicode dibêje ku ڕ û ڵ tenê ji bo soranî tên bikaranîn. Sêwirmendê fontan ê ku ti carî peyveke soranî nenivîse, pê nahese ku ew tune ne."
+  },
+  {
+   "p": "Me hejmar dixwestin, lewma skrîptekê 369 dosyeyên fontan ên `macOS 27.2.1` xwendin. Ji malbatên ku di menuya fontan de xuya dibin, 26 xwedî alfabeyeke erebî ya temam in. Di hejdeh ji wan de herî kêm tîpeke soranî tune ye; tablo nîşan dide ka kîjan tîp kêm in."
+  },
+  {
+   "table": {
+    "head": [
+     "Tîp",
+     "Xala kodê",
+     "Di çend ji 26an de tune",
+     "Çi diqewime"
+    ],
+    "rows": [
+     [
+      "ڕ",
+      "`U+0695`",
+      "18",
+      "Tê deynkirin; «پڕ» dibe du parçe"
+     ],
+     [
+      "ڵ",
+      "`U+06B5`",
+      "18",
+      "Tê deynkirin; «سڵاو» dibe çar parçe"
+     ],
+     [
+      "ێ",
+      "`U+06CE`",
+      "18",
+      "Tê deynkirin; «شێر» dibe sê parçe"
+     ],
+     [
+      "ۆ",
+      "`U+06C6`",
+      "17",
+      "Tê deynkirin; «بۆ» ji hev vediqete"
+     ],
+     [
+      "ە",
+      "`U+06D5`",
+      "17",
+      "Tê deynkirin, an bi ه û karaktereke veşartî tê teqlîdkirin"
+     ],
+     [
+      "ک",
+      "`U+06A9`",
+      "12",
+      "Tê deynkirin, an wek tîpa erebî `ك U+0643` tê nivîsandin"
+     ],
+     [
+      "ی",
+      "`U+06CC`",
+      "12",
+      "Tê deynkirin, an wek tîpa erebî `ي U+064A` tê nivîsandin"
+     ],
+     [
+      "ڤ",
+      "`U+06A4`",
+      "5",
+      "Di piraniya fontan de heye, lewma zêde tiştekî îspat nake"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Di her hejdeh malbatan de heman sê tîp tune ne: ڕ û ڵ û ێ. Lewma li ser vê Macê ji bo dîtina van malbatan tîpeke din ne hewce ye, û ceribandin jî ji ber vê yekê bi van sêyan dest pê dike. Farisîzanîn bi kêrî fontê nayê: di şeş ji van hejdehan de hemû tîpên farisî hene."
+  },
+  {
+   "h": "Tîpa deynkirî peyvê parçe parçe dike"
+  },
+  {
+   "p": "Dema ku tîpek di fontê de tune be, macOS, gerok û Photoshop wê ji fonteke din digirin. Navê giştî yê vî karî fallback e, ango fonta cîgir dikeve şûna ya te; Photoshop jê re dibêje glyph protection (parastina glîfan) û ew ji destpêkê ve vekirî ye. Tîpa deynkirî stûrahî û şêwaza xwe bi xwe re tîne. Ya xirabtir ew e ku li cihê ku font diguhere girêdan diqete. Di macOSê de herdu cîran forma xwe ya serbixwe digirin, wek ku bi tenê bin. Chrome dikare formên girêdayî biparêze, lê di ceribandina me de xêzên herdu fontan negihîştin hev."
+  },
+  {
+   "p": "Hin peyv kêmasiyê vedişêrin. Di fonta Baghdad de «کوڕ» (kur) ji hev naqete, ji ber ku tîpa و ti carî bi tîpa piştî xwe ve nayê girêdan; tenê stûrahiya ڕ diguhere. Di heman fontê de «پڕ» (tijî) dibe du parçe. Peyveke rasthatî dikare fonteke xirab baş nîşan bide."
+  },
+  {
+   "h": "Tîp heye, lê bi tîpên din ve nayê girêdan"
+  },
+  {
+   "p": "Ji 33 tîpan 24 bi çar forman tên nivîsandin: forma serbixwe, ya destpêkê, ya navîn û ya dawî. Neh tîpên din, ku ڕ jî yek ji wan e, tenê bi du forman tên nivîsandin. Di heşt malbatan de her 33 tîp hene, lê sê ji van heştan nikarin bi wan binivîsin. Di Arial Unicode MS de formên girêdayî yên ڕ û ڵ û ۆ û ێ tune ne. Courier New Regular tîpa ێ ya navîn wisa xêz dike ku tu dibêjî qey peyv li wir qediyaye, û tîpa ە tê de ti carî nayê girêdan. Tahoma forma destpêkê ya ێ di nîvê peyvê de jî bi kar tîne, lewma di «شێر» de valahiyek vedibe."
+  },
+  {
+   "h": "Hevokek bi hemû tîpên soranî"
+  },
+  {
+   "p": "Alfabeya ku tîp bi tîp li pey hev tê nivîsandin girêdanên xirab vedişêre. Lewma me hevokeke 20 peyvî nivîsand ku her 33 tîp tê de ne, û وو jî; skrîpteke biçûk ev yek piştrast kir. Hevok dibêje ku her êvara payîzê pîrejineke rûken li hewşa kelehê li ber fincaneke çayê rûdine, kovarekê dixwîne û ji neviyên xwe re helbestan dinivîse."
+  },
+  {
+   "specimen": "هەموو ئێوارەیەکی پایز، پیرەژنێکی ڕووخۆش لە حەوشەی قەڵا بەدیار فنجانێک چاوە گۆڤار دەخوێنێتەوە و لەسەر کاغەز شیعر بۆ نەوەکانی دەنووسێت."
+  },
+  {
+   "p": "Hevok hemû formên ڕ û ڵ û ێ nîşan nade; yên mayî di van pênc peyvên kurt de ne."
+  },
+  {
+   "table": {
+    "head": [
+     "Peyv",
+     "Çi nîşan dide"
+    ],
+    "rows": [
+     [
+      "«پڕ» (tijî)",
+      "ڕ li dawiyê, girêdayî"
+     ],
+     [
+      "«بڵێ» (bibêje)",
+      "ڵ di nîvê de û ێ li dawiyê"
+     ],
+     [
+      "«گڵ» (ax)",
+      "ڵ li dawiyê, girêdayî"
+     ],
+     [
+      "«ماڵ» (mal)",
+      "ڵ bi serê xwe"
+     ],
+     [
+      "«ڕێ» (rê)",
+      "ێ bi serê xwe"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Di bernameya xwe de bi şeş gavan biceribîne"
+  },
+  {
+   "ol": [
+    "Di wê bernameyê de bixebite ku tu dê fontê tê de bi kar bînî; serketina di yekê de ji bo ya din ne garantî ye.",
+    "Tîpên ڕ û ڵ û ێ li kêleka ب û س binivîse, bi 100 pûntoyan an mezintir. Xêzên tîpan û şiklê nîşanan bide ber hev.",
+    "Hevokê kopî bike û têxe bernameyê, paşê hêdî bixwîne û li tîpên ji hev qetiyayî an li guherîna stûrahiyê bigere.",
+    "Pênc peyvan jî têxe bernameyê, paşê «سڵاو» (silav): divê ڵ û ا tê de bibin yek form.",
+    "Sê rêzan li bin hev binivîse, bi wê navbera rêzan ku tu dê bi kar bînî, û li nîşanên ku digihîjin hev an winda dibin bigere.",
+    "Ji bo her stûrahiya ku ji te re divê, ceribandinê dubare bike. Her yek bi serê xwe hatiye xêzkirin û dikare bi tenê têk biçe, wek ku Courier New nîşan dide."
+   ]
+  },
+  {
+   "ul": [
+    "**InDesign:** di menuya panela Paragraph de Adobe World-Ready Paragraph Composer hilbijêre.",
+    "**Illustrator:** di eyarên Type de Show Indic Options (vebijarkên Indic nîşan bide) veke, paşê yek ji composerên Middle Eastern & South Asian hilbijêre.",
+    "**Photoshop** `23.0` an nûtir û **After Effects:** composereke taybet tune ye ku tu hilbijêrî; [aliyê paragrafê](https://helpx.adobe.com/photoshop/desktop/effects-filters/blur-sharpen-filters/work-with-arabic-and-hebrew-type.html) ji rastê ber bi çepê ve deyne.",
+    "**Gerok:** [beşa Fonts a Firefoxê](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/edit_fonts/index.html) navê her fonta ku nivîsek bi rastî bi kar tîne dide te."
+   ]
+  },
+  {
+   "h": "Nîşan hem li jorî hem li jêrî rêzê cih dixwazin"
+  },
+  {
+   "p": "Nîşana ڕ li bin tîpê ye, yên ڵ û ێ li ser tîpê ne. Di pênc fontên ku bi ser ketin de, bi stûrahiya asayî, me dûrahiya ji nîşana herî bilind heta ya herî nizm pîva: ew 1,09 heta 1,27 qatê mezinahiya tîpan e, di Noto Kufi Arabic de 1,55. Nivîsa latînî, ji serê H heta binê p, nêzîkî 0,9 dixwaze. Bi navbera rêzan a 1,2, ku eyara destpêkê ya asayî ye, nîşanên du rêzan nêzîkî hev dibin an li hev dikevin, û bişkokek, maskeyek an qutiyeke jêrnivîsê ya teng wan dibire. Ji 1,6 dest pê bike; sedem di gotara [soranî û latînî li ser yek rûpelê](/blog/kurdish-and-latin-on-one-page) de ne."
+  },
+  {
+   "fig": "kurdish-marks",
+   "caption": "Li jor, ڕ û ڵ û ێ bi wî cihî ku nîşanên wan dixwazin; li jêr, heman tîp bi navbera rêzan a zêde teng.",
+   "legend": [
+    "Nîşana bin ڕ li jêrî rêzê cih dixwaze",
+    "Nîşanên ser ڵ û ێ li jorî rêzê cih dixwazin",
+    "Navbera rêzan a zêde teng herduyan dibire"
+   ]
+  },
+  {
+   "h": "Hin tîpên şaş wek yên rast xuya dikin"
+  },
+  {
+   "p": "Carinan sûc ne yê fontê ye, yê klavyeyê ye. Klavyeya erebî `ي U+064A` û `ك U+0643` dinivîse, lê ji soranî re ی û ک divên. Di nîvê peyvê de kes cudahiyê nabîne. Lê li dawiya peyvê ي herdu xalên xwe diparêze, û dibe ku lêgerîn peyvê nebîne, ji ber ku komputer kodan dide ber hev, ne şiklan. Dema ku ە bi ه û karaktera veşartî `U+200C` hatibe çêkirin, heman tişt diqewime. Berî ku tu li ser fontê biryarê bidî, van tîpan bi yên rast biguherîne."
+  },
+  {
+   "h": "Li ser Macê kîjan font bi ser dikeve, kîjan na"
+  },
+  {
+   "ul": [
+    "**Tîp û girêdan rast in:** Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro, Damascus.",
+    "**Hemû tîp hene, girêdan şikestî ne:** Arial Unicode MS, Courier New, Tahoma.",
+    "**Hin tîp tune ne:** 18 malbat, di nav wan de Al Nile, Baghdad, Beirut, DecoType Naskh, Muna û Waseem."
+   ]
+  },
+  {
+   "p": "Ev encam ji bo `macOS 27.2.1` derbasdar in; di pergaleke din de guhertoyên din ên heman fontan hene. Fonta karê xwe yê herî dawî yê bi soranî niha biceribîne. Hevokê û pênc peyvan di dosyeyeke biçûk de tomar bike, û berî ku tu fonteke nû bikirî an saz bikî, wê dosyeyê veke."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Soranî bi fonta Arial rast tê nivîsandin?",
+   "a": "Erê, bi Ariala ku bi `macOS 27.2.1` re tê: her 33 tîpên soranî tê de hene û rast tên girêdan. Arial Unicode MS di heman menuyê de fonteke din e; tîp di wê de jî hene, lê ڕ û ڵ û ۆ û ێ bi tîpên din ve nayên girêdan."
+  },
+  {
+   "q": "Ji bo soranî kîjan fontên belaş baş in?",
+   "a": "Noto Naskh Arabic û Noto Kufi Arabic herdu belaş in û lîsansa wan vekirî ye. Me kopiyên kevn, guhertoyên `1.01` û `1.02`, û yên nûtir, `2.021` û `2.109`, bi stûrahiya asayî û stûr ceribandin: her tîp heye û her girêdan rast e."
+  },
+  {
+   "q": "Çima di nivîsa min a soranî de hin tîp ji yên din stûrtir in?",
+   "a": "Ew tîp di fontê de tune ne, lewma bernameyê ew ji fonteke din girtine. Guhertina mezinahiyê an ya navbera tîpan vê yekê rast nake; fonteke ku ڕ û ڵ û ێ tê de hene hilbijêre."
+  }
+ ]
+}

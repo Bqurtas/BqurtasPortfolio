@@ -1,0 +1,142 @@
+{
+  "title": "Fotografera ett handslag: du har två sekunder",
+  "subtitle": "Vad du förbereder, var du står, vilka ögonblick du väntar på och hur du väljer en officiell bild som är rättvis mot båda.",
+  "short": [
+    "Gör jobbet innan dörren öppnas: kom överens om var båda ska stå, testa ljuset på en kollega, rensa bakgrunden och låt protokollavdelningen sköta flaggorna.",
+    "Ställ huvudkameran rakt framför de två, i linje med mitten: 24–70 mm, `1/250 s` eller kortare. En andra kamera vid sidan, 70–200 mm, bevakar ansikten och händer.",
+    "Välj bilden där båda behåller sin värdighet, skriv vem, var, när och vad, och lämna plats i kanterna för `4:5` och `9:16`."
+  ],
+  "body": [
+    {
+      "p": "Det som oftast har beställts ur USA:s nationalarkiv är inte konstitutionen. Det är [ett foto av ett handslag](https://nsarchive2.gwu.edu/nsa/elvis/elnix.html): Elvis Presley och president Nixon, 21 december 1970. Vita husets fotograf Ollie Atkins [tog 28 bilder](https://www.nixonlibrary.gov/research/research-frequently-asked-questions-faqs) under besöket, och världen minns en. Att se till att en sådan bild finns tar mycket längre tid än handslaget."
+    },
+    {
+      "h": "Handslaget är kortare än du tror"
+    },
+    {
+      "p": "Ingenjörer som lär robotar att skaka hand har mätt hur det går till på riktigt. I [studierna de jämför](https://arxiv.org/abs/2102.07193) varar en hälsning i genomsnitt mellan 0,7 och 2 sekunder, och händerna rör sig två till fyra gånger i sekunden. Framför kameror håller folk kanske taget längre, men ingen lovar det. Med 10 bilder per sekund ger två sekunder 20 bilder, och du behöver en med fyra öppna ögon."
+    },
+    {
+      "p": "Rörelsen bestämmer slutartiden. En hand som svänger 8 cm, tre gånger i sekunden, hinner röra sig upp till 13 mm på `1/60 s` men bara 3 mm på `1/250 s`. Med 35 mm och `f/4` på en fullformatskamera, från 4,2 m, är allt mellan 3 och 7 m skarpt. Beräkningarna är våra egna. Börja alltså på `1/250 s` och `f/4` och låt ISO stiga: brus går att förlåta, men inte en utsmetad hand."
+    },
+    {
+      "h": "Bilden görs innan gästerna kommer"
+    },
+    {
+      "ul": [
+        "**Platsen.** Kom överens med den protokollansvariga om var båda ska stanna, och märk ut stället med en liten tejpbit.",
+        "**Ljuset.** Ställ en kollega på märket och mät på ansiktet. Ett fönster och gula lampor tillsammans ger [hud i två färger](/blog/one-window-portrait). Fråga vilka lampor som går att släcka.",
+        "**Flaggorna.** Ordningen följer värdens protokoll. [I Kanada](https://www.canada.ca/en/canadian-heritage/services/flag-canada-etiquette/position-honour.html) är hedersplatsen till exempel till vänster, sett från betraktaren, när flaggorna är två och i mitten när de är tre. Din värd kan ha andra regler. Fråga, och flytta aldrig en flagga själv.",
+        "**Bakgrunden.** Titta förbi huvudena: sladdar, en utrymningsskylt, en lampa som växer ut ur någons hår. Är något i vägen ber du att få märket flyttat.",
+        "**Tidsschemat.** Vilken dörr, vem som talar, vad som skrivs under, när pressen måste gå."
+      ]
+    },
+    {
+      "h": "Två kameror, två olika uppdrag"
+    },
+    {
+      "fig": "handshake-plan",
+      "caption": "Rummet uppifrån: huvudkameran är riktad rakt mot mitten mellan de två personerna, den andra arbetar från sidan.",
+      "legend": [
+        "Flaggorna",
+        "De två personerna",
+        "Huvudkameran",
+        "Den andra kameran"
+      ]
+    },
+    {
+      "p": "Huvudkameran står på axeln, linjen som löper rakt in mellan de två personerna, i ögonhöjd med ett 24–70 mm-objektiv. Därifrån blir båda lika stora. Från 45° åt sidan, på 4,2 m avstånd, ser den närmaste personen ungefär 16 % större ut (vår egen beräkning, för personer som står 90 cm isär), och en officiell bild ska inte förstora någon."
+    },
+    {
+      "p": "Den andra kameran får stå där, för den har ett annat uppdrag. Med ett 70–200 mm-objektiv söker den ansikten, greppet, en hand på en arm. Bestäm båda platserna i förväg, så att ingen av fotograferna hamnar i den andras bild."
+    },
+    {
+      "h": "Backa tills bilden ryms på en mobilskärm"
+    },
+    {
+      "p": "En bild i `3:2` som beskärs till `4:5` behåller 53 % av bredden. Beskuren till `9:16` behåller den 37,5 %. Två personer som skakar hand tar upp ungefär 1,6 m på bredden, enligt vår uppskattning. Ska båda klara den stående beskärningen måste hela bilden täcka ungefär 4,3 m på bredden. Då ska du stå här:"
+    },
+    {
+      "table": {
+        "head": [
+          "Objektiv (fullformat)",
+          "Avstånd"
+        ],
+        "rows": [
+          [
+            "24 mm",
+            "2,9 m"
+          ],
+          [
+            "35 mm",
+            "4,2 m"
+          ],
+          [
+            "50 mm",
+            "6 m"
+          ],
+          [
+            "70 mm",
+            "8,4 m"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Formgivaren som gör ett inlägg eller en sida av din bild behöver två saker till. Den första är hela handslaget, för en hand som har hamnat utanför bilden [går inte att lägga till i efterhand](/blog/what-you-may-not-move). Den andra är originalfilen, där datum och bildtext finns med, inte en kopia från en chatt."
+    },
+    {
+      "note": "Är rummet för litet för de här avstånden vrider du den andra kameran till stående format för stories. Lös det inte genom att gå närmare med ett vidare objektiv: människor i kanten av en mycket vid bild dras ut på bredden."
+    },
+    {
+      "h": "Sex ögonblick, och handslaget är bara ett"
+    },
+    {
+      "ol": [
+        "**Ankomsten.** Den första blicken mellan dem, ofta friare än allt som följer.",
+        "**Handslaget.** Börja fotografera när händerna lyfter, inte när de möts.",
+        "**Vändningen mot kamerorna.** Båda tittar åt ditt håll, men inte länge. Säg ett enda ord, så högt att båda hör.",
+        "**När de sätter sig.** Vänta tills kavajer och stolar har kommit till ro.",
+        "**Undertecknandet.** En bild av pennor och ansikten, en när mapparna räcks över.",
+        "**Avskedet.** Programmet är slut och ansiktena slappnar av. Packa inte ihop för tidigt."
+      ]
+    },
+    {
+      "p": "Det första och det sista ögonblicket tillhör den fotograf som får stanna kvar i rummet. [Cecil Stoughton](https://time.com/archive/7044626/behind-the-scenes-with-jfk-newly-released-photos), den första officiellt utsedda fotografen i Vita huset, började 1961. Under Lyndon Johnson [kom Yoichi Okamoto tidigt till Ovala rummet](https://slate.com/culture/2011/11/say-cheese-mr-president.html) och lät med flit bli att svara på presidentens godmorgon. Efter ungefär tre veckor hälsade Johnson inte längre på honom. En gång, vid ett kabinettsmöte, tog Okamoto sina bilder någon decimeter från Johnsons ansikte och gick ut. Några minuter senare kallade Johnson in honom igen för att ta bilden."
+    },
+    {
+      "h": "Välj bilden som är rättvis mot båda"
+    },
+    {
+      "p": "Vid datorn frågar du dig först vilka bilder som är rättvisa och därefter vilken av dem som är starkast. Båda ansiktena syns, ögonen är öppna, hela händerna är med, ingen skyms av en flagga eller en stång. Så här testar du: täck bildens vänstra halva med handen och sedan den högra. Var och en ska kunna leva med sin halva. En bild som gör ena parten löjlig, genom en blinkning eller en hand som blivit hängande i luften, går bort, även om den skulle få större spridning."
+    },
+    {
+      "h": "På kurdiska börjar bildtexten från höger"
+    },
+    {
+      "p": "En bildtext berättar vem, vad, var, när och varför. [World Press Photo](https://www.worldpressphoto.org/contest/what-is-required-in-captions) ber de tävlande om just de fem uppgifterna och vill veta när någon har ombetts att posera. Namnen följer ordningen i bilden, och här går språken skilda vägar. En engelsk eller svensk läsare börjar vid vänsterkanten, därför skriver vi ”från vänster”. En kurdisk eller arabisk läsare börjar till höger, så där skriver du ”från höger”."
+    },
+    {
+      "p": "Protokollet gör det här till mer än en detalj. [Hedersplatsen är till höger om värden](https://www.protocol.dubai.ae/en/about/protocol-activities/), och sett från kameran är det bildens vänstra sida. Under samma foto kommer därför oftast gästen först på engelska och värden först på kurdiska. När du översätter en bildtext vänder du alltså även på namnens ordning."
+    },
+    {
+      "note": "En mall att kopiera: ”Från höger: namn och befattning, namn och befattning. Vad de gör. Sal, stad, datum. Foto: fotografens namn.”"
+    },
+    {
+      "h": "Öva med två kollegor den här veckan"
+    },
+    {
+      "p": "Sätt tejp på ett golv, ställ dig 4,2 m bort med ett 35 mm-objektiv och låt två kollegor komma in och skaka hand tio gånger utan att säga till när. Räkna bilderna med fyra öppna ögon och två hela händer, och beskär sedan den bästa till `9:16`. Är båda personerna fortfarande med är du redo för den riktiga dörren."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vilket objektiv är bäst för ett officiellt handslag?",
+      "a": "Ett zoomobjektiv på 24–70 mm till huvudkameran, inställt på ungefär 35 mm från fyra meters håll, och ett på 70–200 mm till den andra. Har du bara en kamera tar du 24–70 mm och stannar på axeln mellan de två personerna."
+    },
+    {
+      "q": "Får jag be dem skaka hand en gång till?",
+      "a": "Är du officiell fotograf frågar du den protokollansvariga, inte gästerna, och skriver i bildtexten att handslaget upprepades för kamerorna. Fotograferar du för en nyhetsredaktion ska du inte be om det: en nyhetsbild får inte vara arrangerad."
+    }
+  ]
+}

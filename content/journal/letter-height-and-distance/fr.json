@@ -1,0 +1,134 @@
+{
+  "title": "La distance dicte la hauteur des lettres",
+  "subtitle": "Affiche, enseigne, panneau : la hauteur des lettres à 3, 10, 30 et 100 mètres, en alphabet latin et en sorani, et les pixels qu’il faut à une image.",
+  "short": [
+    "Comptez 1 cm de hauteur de lettre pour 3 m de distance, et un tiers de plus en sorani. À 10 m, cela fait 33 mm pour des lettres latines et 44 mm pour le sorani.",
+    "À 60 km/h, un panneau lisible à 100 m ne le reste que 6 secondes. Sept mots sont un maximum, et un coup d’œil sans danger en saisit quatre.",
+    "L’œil cesse de voir les pixels vers `29 ppi` (pixels par pouce) à 3 m, et vers `9 ppi` à 10 m. Les afficheurs en demandent de 18 à 30 en taille réelle."
+  ],
+  "body": [
+    {
+      "p": "Sur le tableau de l’ophtalmologiste, les lettres de la ligne qui correspond à une vue normale ont 8,7 mm de haut, et vous les lisez à 6 m. Reculez le tableau à 60 m : il leur faudrait 87 mm, et pourtant elles vous paraîtraient exactement de la même taille. Ce que l’œil mesure, c’est un angle. La taille de toute affiche, de toute enseigne, de tout panneau d’affichage part de là."
+    },
+    {
+      "h": "Le tableau de l’ophtalmologiste donne le minimum"
+    },
+    {
+      "p": "L’angle est minuscule. Une lettre de la ligne `20/20`, l’équivalent du 10/10 français, mesure [5 minutes d’arc de haut, et chacun de ses traits 1 minute d’épaisseur](https://eyewiki.org/Visual_Acuity_Testing_in_Adults) ; une minute est le soixantième d’un degré. Sur un mur, cela donne 1,45 mm de hauteur par mètre de distance. À cette taille, avec une bonne lumière et le temps de regarder, un œil sain distingue tout juste un E d’un F. C’est une limite, jamais un objectif."
+    },
+    {
+      "p": "Les enseignistes se tiennent bien au-dessus. Le [guide de bonnes pratiques du United States Sign Council](https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf) compte 30 pieds de distance par pouce de hauteur de lettre, soit 2,8 mm par mètre, et prévient que ce n’est qu’une moyenne, mesurée sur une piste d’essai où peu de choses distraient. Pour les rues passantes, il descend à 25 et 20 pieds, soit 3,3 et 4,2 mm par mètre. Un mot tout en capitales demande 15 % de plus."
+    },
+    {
+      "h": "Un centimètre de lettre pour trois mètres de distance"
+    },
+    {
+      "p": "Voici un repère facile à retenir : 1 cm de lettre pour 3 m de distance. Cela fait 3,3 mm par mètre, la valeur du Sign Council pour une rue moyennement passante. Prenez la distance à laquelle les gens doivent commencer à lire, pas celle où ils sont déjà devant la porte. Dans un mot en lettres latines, mesurez la capitale ; dans un mot kurde, l’alif (ا)."
+    },
+    {
+      "fig": "distance",
+      "caption": "Quatre lettres à quatre distances : chacune est plus haute que la précédente, et l’œil les voit toutes de la même taille.",
+      "legend": [
+        "3 m",
+        "10 m",
+        "30 m",
+        "100 m : le même angle, donc la même taille apparente"
+      ]
+    },
+    {
+      "h": "En sorani, le petit v réclame plus de hauteur"
+    },
+    {
+      "p": "Le sorani a besoin de lettres plus grandes que ne le dit la règle. Nous avons mesuré le petit v placé sous le ڕ dans la graisse normale de quatre polices. Il atteint 17 % de la hauteur de l’alif en NRT, 18 % en Arial, 24 % en Noto Naskh Arabic et 26 % en Noto Kufi Arabic. Or, sur le tableau de l’ophtalmologiste, un seul trait prend déjà 20 % de la lettre. À la limite de lisibilité, le v entier n’est donc guère plus grand qu’un trait, et le ڕ se change en ر."
+    },
+    {
+      "p": "Nous ajoutons donc un tiers, ce qui fait 4 cm pour 9 m. C’est notre proposition, pas une norme. Si une enseigne porte les deux écritures, donnez à toutes deux la hauteur prévue pour le sorani, afin qu’aucune ne paraisse plus petite. Une police au v ouvert et aux points bien nets en demande moins, une police maigre aux signes serrés en demande plus, et [trois lettres vous disent](/blog/kurdish-font-test) si une police possède bien ces signes. Le tableau ci-dessous suppose la lumière du jour, un [contraste fort](/blog/contrast-is-a-number) et un lecteur placé bien en face."
+    },
+    {
+      "table": {
+        "head": [
+          "Distance",
+          "Moyenne du Sign Council",
+          "Confortable",
+          "En sorani"
+        ],
+        "rows": [
+          [
+            "3 m",
+            "8 mm",
+            "10 mm",
+            "13 mm"
+          ],
+          [
+            "10 m",
+            "28 mm",
+            "33 mm",
+            "44 mm"
+          ],
+          [
+            "30 m",
+            "83 mm",
+            "100 mm",
+            "133 mm"
+          ],
+          [
+            "100 m",
+            "278 mm",
+            "333 mm",
+            "444 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Réglez ces hauteurs en millimètres, pas en points. Le corps, compté en points, mesure une boîte invisible autour des lettres, et chaque police remplit cette boîte à sa façon : pour un alif de 44 mm, il nous faut `204 pt` en Arial et seulement `164 pt` en Noto Kufi Arabic. Dessinez un rectangle de la hauteur voulue, puis agrandissez le mot jusqu’à ce que son alif remplisse le rectangle."
+    },
+    {
+      "h": "Six secondes, c’est peu de mots"
+    },
+    {
+      "p": "La vitesse mange la distance. À 60 km/h, une voiture parcourt 16,7 m par seconde : un panneau lisible à 100 m ne le reste donc que 6 secondes. Le Sign Council compte une demi-seconde par mot, autant pour un logo, et jusqu’à une seconde auparavant, rien que pour remarquer le panneau. Adams Outdoor, un afficheur américain, [demande sept mots au plus](https://www.adamsoutdoor.com/services/creative-services/)."
+    },
+    {
+      "p": "Mieux vaut en mettre moins, car ces secondes ne vous appartiennent pas toutes. [Des recherches américaines sur la sécurité routière](https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm) associent les regards détournés de la route pendant plus de 2 secondes à un risque d’accident plus élevé. À une demi-seconde par mot, un coup d’œil sans danger en saisit quatre. Écrivez le message pour ce coup d’œil, et laissez le numéro de téléphone à votre site."
+    },
+    {
+      "h": "De loin, une image demande moins de pixels"
+    },
+    {
+      "p": "Le même angle répond à la question des images. Un détail plus fin que 1 minute d’arc se perd, soit 0,29 mm par mètre. À 3 m, l’œil cesse donc de voir les pixels vers `29 ppi`, à 10 m vers `9 ppi`, et à 100 m un pixel peut avoir 29 mm de large sans que personne ne s’en aperçoive."
+    },
+    {
+      "p": "Les imprimeurs en demandent plus, avec raison. Les gens s’approchent d’une affiche, un petit texte pris dans l’image veut des contours plus nets qu’un visage, et personne ne décide où se tiendra le lecteur. L’[association américaine de la publicité extérieure](https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf) indique de 18 à 20 ppi en taille réelle pour les panneaux, et de 80 à 100 ppi pour les abribus, où le lecteur se tient tout contre la vitre."
+    },
+    {
+      "h": "Dessinez le panneau au dixième"
+    },
+    {
+      "p": "Un panneau de six mètres de large ne se dessine pas sur six mètres. Pour le « 48 feuilles » britannique, 6,1 m sur 3 m, la [fiche technique](https://www.bauermediaoutdoor.co.uk/resources/specifications/48-sheet-billboards-specification) demande un fichier au dixième, `609.6 × 304.8 mm`, à `300 ppi` au moins. Sur le mur, il en reste 30, presque exactement la limite d’un œil placé à 3 m. Tout le reste rétrécit aussi : une lettre de 333 mm se dessine à 33 mm, et un filet de 0,1 mm fera 1 mm de large une fois affiché."
+    },
+    {
+      "note": "Écrivez l’échelle dans le nom du fichier, par exemple `1-10`, et gardez tout le texte en vectoriel. Les lettres restent alors nettes, quelle que soit la résolution de l’image."
+    },
+    {
+      "h": "Imprimez une ligne et éloignez-vous"
+    },
+    {
+      "p": "Avant de commander quoi que ce soit, mettez l’angle à l’épreuve. Imprimez une ligne de votre texte à sa hauteur réelle, collez-la au mur et reculez jusqu’à l’endroit où se tiendra le lecteur. Pour un panneau, servez-vous du dixième : une lettre de 33 mm vue à 10 m a exactement l’air d’une lettre de 333 mm vue à 100 m. Puis demandez à quelqu’un qui ne connaît pas le texte de le lire à voix haute."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quelle hauteur de lettre pour être lu à 10 mètres ?",
+      "a": "Environ 33 mm pour un texte en lettres latines et 44 mm pour le sorani, mesurés sur la capitale ou sur l’alif. La moyenne du Sign Council, pour une route où peu de choses distraient, est de 28 mm."
+    },
+    {
+      "q": "Quelle résolution pour un panneau publicitaire ?",
+      "a": "D’ordinaire de 18 à 30 pixels par pouce en taille réelle, donc de 180 à 300 dans un fichier au dixième. Renseignez-vous auprès de l’entreprise qui l’imprime, car certaines en demandent davantage."
+    },
+    {
+      "q": "Combien de mots sur un panneau publicitaire ?",
+      "a": "Sept au plus pour des gens qui passent en voiture, et quatre se lisent d’un seul coup d’œil. Un logo compte pour un mot."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "title": "24, 25, 30 ou 60 images par seconde : l’écran décide",
+  "subtitle": "D’où viennent ces cadences, quelle vitesse d’obturation évite le scintillement des lampes à 50 Hz, et que choisir pour le téléphone, la télé ou le cinéma.",
+  "short": [
+    "Pour le téléphone, filmez et montez à 30 : son écran se rafraîchit 60, 90 ou 120 fois par seconde, trois multiples de 30. Pour la télévision à 50 Hz, prenez 25 ; pour un rendu cinéma, 24.",
+    "Réglez l’obturateur sur la lampe. À 50 Hz, comme en Irak, elle peut pulser 100 fois par seconde : `1/50 s` et `1/100 s` sont sans risque, `1/60 s` peut barrer l’image de bandes sombres.",
+    "Gardez une seule cadence, de la caméra à l’export. Des rushes à 30 dans une timeline à 25 perdent une image sur six, et tout mouvement régulier avance par à-coups."
+  ],
+  "body": [
+    {
+      "p": "Le 2 novembre 1936, la BBC inaugure son service de télévision à l’Alexandra Palace, à Londres. Dans l’un des studios, les lampes sont branchées sur le courant ordinaire du secteur, qui fait pulser la lumière, et pourtant l’image ne scintille pas. La raison tient surtout au rythme, [écriront les ingénieurs de la BBC](https://www3.eng.cam.ac.uk/~hemh1/logiebaird/The%20London%20Television%20Service.pdf) : la caméra balaie la scène 50 fois par seconde, en phase avec les 50 périodes du secteur. Deux balayages font une image complète, soit 25 par seconde. Dans l’autre studio, le système rival ne balaie que 25 fois, et ses lampes exigent du courant continu."
+    },
+    {
+      "p": "Dans le premier studio, la lampe, la caméra et l’écran battaient la même mesure. Aujourd’hui, chacun suit la sienne. Les lampes autour de nous obéissent toujours au secteur, [à 50 Hz](https://www.worldstandards.eu/electricity/plug-voltage-by-country/iraq/) en Irak, mais un téléphone rafraîchit son image 60, 90 ou 120 fois par seconde, où qu’il ait été acheté. La vieille question a donc deux réponses, et voici la règle à suivre dans un pays à 50 Hz."
+    },
+    {
+      "q": "Réglez l’obturateur sur la lampe et la cadence sur l’écran."
+    },
+    {
+      "fig": "frames",
+      "caption": "Une seconde du même mouvement, à quatre cadences différentes.",
+      "legend": [
+        "24 images",
+        "25 images",
+        "30 images",
+        "60 images"
+      ]
+    },
+    {
+      "h": "25 et 30 : une même idée, deux réseaux électriques"
+    },
+    {
+      "p": "Le cinéma parlant est arrivé le premier. Comme une bande-son exige une vitesse constante, Stanley Watkins, de Western Electric, a demandé à la fin des années 1920 à quelle vitesse les salles projetaient leurs films, et [retenu 90 pieds de pellicule par minute](https://www.sportsvideo.org/2002/02/04/where-did-we-come-from/), un chiffre commode. Un pied de film 35 mm porte 16 images, ce qui en fait 24 par seconde. Le téléviseur, lui, se branchait sur le secteur et en a pris le rythme : la moitié de 50 en Grande-Bretagne, la moitié de 60 aux États-Unis. Voilà d’où viennent 25 et 30."
+    },
+    {
+      "p": "La couleur a faussé le second nombre. En juin 1953, une page de la norme américaine de télévision en couleurs l’a ramené à 29,97, soit `30 × 1000/1001`, pour masquer une perturbation que le son et la couleur provoquaient ensemble sur certains postes noir et blanc. Les caméras inscrivent encore tantôt l’un, tantôt l’autre. Réglez la timeline exactement sur ce qu’indique votre fichier : en une heure, 29,97 et 30 se décalent de 3,6 secondes."
+    },
+    {
+      "h": "Moins il y a d’images, plus il faut de flou"
+    },
+    {
+      "p": "Prenez un titre qui traverse en une seconde un écran large de 1080 pixels. À 24 images par seconde, il saute de 45 pixels d’une image à l’autre ; à 25, de 43 ; à 30, de 36 ; à 60, de 18 seulement. L’œil accepte le saut si le bord en mouvement s’étale le long du trajet. D’où la vieille règle des caméras de cinéma : laisser l’obturateur ouvert pendant la moitié de chaque image, soit 180 degrés, ce qui donne `1/48 s` à 24 et `1/50 s` à 25. Une obturation beaucoup plus courte rend le mouvement sec et nerveux."
+    },
+    {
+      "p": "À 60, les sauts sont si petits que le mouvement paraît fluide. C’est ce que demandent le sport, les jeux et tout ce qui défile ; une fiction à 60, elle, peut prendre des airs de direct. En motion design, personne n’ouvre l’obturateur à votre place : activez le flou de mouvement et laissez l’angle d’obturation à 180 degrés."
+    },
+    {
+      "h": "Réglez l’obturateur sur la lampe"
+    },
+    {
+      "p": "L’éclat de beaucoup de lampes monte et retombe deux fois par période du secteur, soit [100 fois par seconde à 50 Hz](https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial). À `1/50 s`, l’obturateur recueille deux pulsations entières, à `1/100 s` une seule, et chaque image reçoit la même lumière. À `1/60 s`, il en recueille une et deux tiers. D’une ligne à l’autre, l’image saisit alors un autre moment de la pulsation, et des bandes sombres glissent sur le mur. À 30 images par seconde sous des lampes, bloquez l’obturateur à `1/50 s`. À la lumière du jour, revenez à la vieille règle de la demi-image, `1/60 s`."
+    },
+    {
+      "note": "Certaines lampes LED ont leur propre rythme, et un groupe électrogène ne tient pas toujours les 50 Hz. Avant l’événement, filmez pendant dix secondes un mur blanc dans la même salle et cherchez les bandes. Si elles persistent à `1/50 s` comme à `1/100 s`, éteignez la lampe."
+    },
+    {
+      "h": "Sur un téléphone, 25 ne tombe pas juste"
+    },
+    {
+      "p": "Les écrans de téléphone se sont longtemps rafraîchis à 60 Hz ; [beaucoup montent aujourd’hui à 90 ou 120](https://developer.android.com/media/optimize/performance/frame-rate). Ces trois nombres se divisent exactement par 30, aucun par 25, et seul 120 par 24. Sur un écran à 60 Hz, chaque image d’un film à 30 reste affichée pendant deux rafraîchissements ; à 25, la suite devient 2, 2, 3, 2, 3, et un panoramique lent tremble un peu. Apple énumère [les cadences que peut afficher l’écran rapide d’un iPhone](https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays) : 120, 80, 60, 48, 40, 30, 24 et moins, mais pas 25. Pour une vidéo destinée au téléphone, 30 est le meilleur choix ; 25 appartient à la télévision."
+    },
+    {
+      "table": {
+        "head": [
+          "Cadence",
+          "Origine",
+          "Pour",
+          "Obturateur sous nos lampes"
+        ],
+        "rows": [
+          [
+            "24",
+            "cinéma parlant, fin des années 1920",
+            "un rendu cinéma",
+            "`1/50 s`"
+          ],
+          [
+            "25",
+            "télévision à 50 Hz",
+            "télévision, événements retransmis",
+            "`1/50 s`"
+          ],
+          [
+            "30",
+            "télévision à 60 Hz",
+            "téléphones, réseaux sociaux",
+            "`1/50 s`"
+          ],
+          [
+            "60",
+            "le rythme de l’écran",
+            "sport, jeux, ralentis",
+            "`1/100 s`"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Mélanger les cadences vous coûte des images entières"
+    },
+    {
+      "p": "Choisissez la cadence avant de filmer. Quand les rushes existent déjà, ce sont eux qui décident. Un film tourné à 24 et lu à 25 va environ 4 % plus vite et sonne un peu plus aigu. Des rushes à 30 dans une timeline à 25 perdent 5 images sur 30, et un mouvement régulier bute cinq fois par seconde. Dans l’autre sens, 5 images par seconde passent deux fois. Les coupes calées sur [les temps de la musique](/blog/sound-of-a-silent-video) se décalent aussi."
+    },
+    {
+      "p": "Le ralenti est la bonne raison de mélanger les cadences. Filmez à 50, lisez à 25, et le mouvement dure deux fois plus longtemps sans qu’aucune image soit inventée. Des rushes à 60 deviennent deux fois plus lents dans une timeline à 30, et 2,4 fois plus lents dans une timeline à 25. Sous nos lampes, prenez `1/100 s` ; à 60, vous n’avez pas le choix, car `1/50 s` dure plus longtemps que l’image elle-même."
+    },
+    {
+      "h": "Doubler les images ne double pas le fichier"
+    },
+    {
+      "p": "Pour le `1080p`, YouTube [recommande 8 mégabits par seconde](https://support.google.com/youtube/answer/1722171?hl=en) à 24, 25 ou 30 images et 12 à 48, 50 ou 60 : deux fois plus d’images, mais moitié plus de données seulement. Le dessin, c’est autre chose, car quelqu’un doit faire chaque image. Les animateurs s’en épargnent la moitié en gardant la même pose pendant deux images, soit 12 dessins par seconde à 24 et 15 à 30. À 25, le compte n’est pas rond : une fois par seconde, un dessin doit tenir trois images."
+    },
+    {
+      "h": "Laissez votre téléphone trancher"
+    },
+    {
+      "ol": [
+        "Préparez cinq secondes d’animation où [un titre](/blog/moving-kurdish-letters) traverse tout l’écran à vitesse constante.",
+        "Exportez-les deux fois, à 25 et à 30, chaque version depuis sa propre timeline.",
+        "Regardez les deux sur votre téléphone, dans l’application où vos vidéos seront vues.",
+        "Ne regardez que le bord du titre. Gardez la cadence où il glisse sans à-coups."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "60 images par seconde, est-ce mieux que 30 ?",
+      "a": "C’est plus fluide, ce n’est pas mieux. Gardez 60 pour le sport, les jeux et les plans que vous voulez ralentir. Une personne qui parle face à la caméra y gagne peu et demande deux fois plus d’images."
+    },
+    {
+      "q": "Quelle vitesse d’obturation évite le scintillement des lampes en vidéo ?",
+      "a": "Sur un secteur à 50 Hz, comme en Irak et en Europe, prenez `1/50 s` ou `1/100 s`. À 60 Hz, comme aux États-Unis, prenez `1/60 s` ou `1/120 s`. Si des bandes persistent, la lampe a son propre rythme : remplacez-la ou filmez à la lumière du jour."
+    },
+    {
+      "q": "25 ou 30 images par seconde (fps) pour un reel Instagram ?",
+      "a": "Prenez 30 images par seconde. Les écrans de téléphone se rafraîchissent 60, 90 ou 120 fois par seconde : ces trois nombres sont divisibles par 30, aucun ne l’est par 25. Instagram accepte tout de même un reel à 25, car les spécifications de Meta admettent [toute cadence de 23 à 60 images par seconde](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "title": "Comment savoir si une photo est vraie : cinq étapes",
+  "subtitle": "Générée par IA, ou vraie mais mal légendée ? Comment trouver la source d’une image, lire son fichier et savoir ce que prouve une signature numérique.",
+  "short": [
+    "Notez ce que l’image est censée montrer, trouvez la copie la plus ancienne, comparez lieu, lumière et météo, ouvrez le fichier et interrogez l’auteur de la photo.",
+    "Les Content Credentials (`C2PA`) disent d’où vient un fichier et ce qu’il a subi. Ils ne disent pas que la scène est vraie, et leur absence ne prouve rien.",
+    "Sous chaque photo d’actualité, indiquez la source, le lieu et la date. Signalez ce qu’une machine a fait et gardez le fichier d’origine. Pas de source, pas d’image."
+  ],
+  "body": [
+    {
+      "p": "En septembre 2025, un appareil photo Nikon a apposé sa signature numérique sur l’image d’un carlin aux commandes d’un avion à réaction. La signature était authentique. Le carlin, lui, sortait d’une IA. Un utilisateur de Nikon connu sous le nom de Horshack avait découvert que l’appareil signait même un fichier venu d’ailleurs, pour peu qu’il passe par le mode « Surimpression ». Nikon a suspendu le service et annoncé la révocation des certificats."
+    },
+    {
+      "p": "La plupart des fausses images demandent bien moins de travail. [Une étude de 135 838 vérifications de faits](https://arxiv.org/abs/2405.11697), publiée en 2024, montre que la ruse la plus courante laisse souvent l’image telle quelle et change les mots qui l’accompagnent : une autre année, une autre ville, d’autres gens. La question est donc double. Cette image sort-elle d’un appareil photo, et montre-t-elle ce que dit la légende ? C’est la seconde question qui démasque le plus de faux."
+    },
+    {
+      "h": "Cinq étapes, et la première est de s’arrêter"
+    },
+    {
+      "ol": [
+        "**Arrêtez-vous.** Ne placez pas encore l’image. Écrivez une ligne : qui dit qu’elle montre quoi, où et quand. C’est cette ligne que vous vérifiez.",
+        "**Trouvez la copie la plus ancienne.** Cherchez avec Google Lens, sous « Correspondances exactes », et avec TinEye, en triant par « Oldest » (la plus ancienne d’abord). Une seule copie antérieure à l’événement, et l’affaire est close.",
+        "**Comparez la scène.** Le lieu, la météo du jour, les ombres, les vêtements, les plaques d’immatriculation. Lisez chaque enseigne : [les machines écrivent encore mal le kurde](/blog/ask-ai-for-the-picture), si bien qu’un nom de boutique où chaque lettre est à sa place plaide pour une vraie photo, sans rien prouver.",
+        "**Ouvrez le fichier.** Regardez sa taille, sa date et le nom de l’appareil, puis contrôlez-le sur `verify.contentauthenticity.org`.",
+        "**Interrogez la source.** Qui a pris la photo, où et quand ? Demandez les vues d’avant et d’après. Le photographe les a ; celui qui a trouvé l’image, non."
+      ]
+    },
+    {
+      "p": "La deuxième étape cache un piège. TinEye date une image du jour où son robot l’a croisée pour la première fois. Dans [l’exemple que donne l’entreprise elle-même](https://help.tineye.com/article/248-what-does-tineye-first-found-on-mean), une photo prise en juillet 2008 n’a été trouvée qu’en octobre 2009. Une date ancienne prouve donc que l’image a au moins cet âge. Une date récente ne prouve rien."
+    },
+    {
+      "h": "La porte de la citadelle donne l’heure"
+    },
+    {
+      "p": "Voici un exemple de notre cru. L’ancienne porte sud de la citadelle d’Erbil (Hewlêr) a été [démolie à la fin des années 1950](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). [Une porte de style babylonien](https://www.euronews.com/2021/08/20/why-preserving-iraq-cultural-heritage-is-crucial-post-isis) s’y est dressée à partir de 1979, puis a cédé la place à une autre, faite sur le modèle de l’ancienne. La porte visible sur une photo vous en donne donc l’époque."
+    },
+    {
+      "p": "Les ombres vous disent si c’était le matin ou l’après-midi. Face à une porte orientée au sud, vous avez l’est à votre droite : avant midi, les ombres tombent vers la gauche, après midi vers la droite. Si la légende dit « ce matin » et que les ombres vont vers la droite, soit la légende est fausse, soit l’image a été inversée. Les enseignes trancheront."
+    },
+    {
+      "h": "Un fichier a de la mémoire, jusqu’au premier partage"
+    },
+    {
+      "p": "Un appareil photo inscrit des notes dans chaque fichier : la date, l’heure, le modèle, l’objectif et parfois le lieu. Ce format s’appelle `Exif`. Traitez ces notes comme un témoin qui peut se tromper : l’horloge de l’appareil n’a peut-être jamais été réglée, et n’importe qui peut les réécrire. Souvent, elles ont disparu, car beaucoup de plateformes les effacent à la mise en ligne, en partie pour protéger la vie privée. Un fichier sans notes n’a donc rien de suspect."
+    },
+    {
+      "note": "Demandez à l’expéditeur l’original en pièce jointe, sous forme de document. L’image qui s’affiche dans une messagerie n’est le plus souvent qu’une copie réduite."
+    },
+    {
+      "h": "Une signature qui voyage avec l’image"
+    },
+    {
+      "p": "Les Content Credentials (les informations de traçabilité du contenu) sont un registre signé, conservé avec le fichier. La coalition qui porte la norme ouverte, `C2PA`, a été fondée en février 2021 par Adobe, Arm, la BBC, Intel, Microsoft et Truepic ; Google, Meta, OpenAI et Sony siègent aujourd’hui à son comité directeur. Tout logiciel qui connaît la norme peut ajouter une ligne et la signer. Si l’image est modifiée en dehors de cette chaîne, le contrôle le montre."
+    },
+    {
+      "fig": "provenance",
+      "caption": "Une chaîne de quatre maillons. Là où il en manque un, c’est au lecteur de poser la question.",
+      "legend": [
+        "L’appareil photo signe l’image",
+        "Les retouches sont consignées",
+        "L’éditeur ajoute son nom",
+        "Le lecteur peut vérifier"
+      ]
+    },
+    {
+      "p": "Le premier appareil photo à signer ainsi ses images a été le Leica `M11-P`, [annoncé le 26 octobre 2023](https://contentauthenticity.org/blog/leica-launches-worlds-first-camera-with-content-credentials). En 2025, le `Pixel 10` de Google est devenu, selon l’entreprise, le premier téléphone dont l’application photo signe elle-même les images. En mai 2026, [Canon a suivi](https://global.canon/en/news/2026/20260511.html) avec un service payant pour les rédactions, qui fonctionne avec deux appareils, l’`EOS R1` et l’`EOS R5 Mark II`."
+    },
+    {
+      "h": "Ce que la signature ne dit pas"
+    },
+    {
+      "p": "Elle dit qui a signé, et si le fichier a changé depuis. Elle ne dit pas si la scène est vraie, et les auteurs de la norme l’écrivent eux-mêmes. Un appareil signe une mise en scène, ou la photo d’un écran, aussi tranquillement qu’un mariage. De plus, le registre se perd facilement en route. Une signature valide est un bon début ; une signature rompue, une raison de poser des questions ; l’absence de signature, le cas normal."
+    },
+    {
+      "q": "Une signature vous dit qui parle, pas s’il dit vrai."
+    },
+    {
+      "h": "Filigranes et détecteurs ne donnent que des probabilités"
+    },
+    {
+      "p": "Certains générateurs cachent dans les pixels une marque qu’aucun œil ne voit. Google appelle la sienne SynthID et a déclaré en mai 2026 que plus de 100 milliards d’images et de vidéos la portaient. [OpenAI emploie la même marque depuis ce mois-là](https://openai.com/index/advancing-content-provenance/) et contrôle ses propres images sur `openai.com/verify` ; l’application Gemini contrôle celles de Google. Chaque outil ne connaît que sa propre famille. « Rien trouvé » peut vouloir dire une autre machine, une image plus ancienne ou un recadrage sévère."
+    },
+    {
+      "p": "Les détecteurs qui travaillent sans marque donnent un pourcentage. [Les chiffres d’OpenAI pour le sien](https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online/), qui datent de mai 2024, montrent la limite : il reconnaissait environ 98 % des images de l’un des modèles de l’entreprise, et seulement 5 à 10 % de celles d’autres modèles. Un tel chiffre peut vous dire où chercher ensuite, jamais ce qu’il faut imprimer."
+    },
+    {
+      "h": "Chaque indice a une seconde explication"
+    },
+    {
+      "table": {
+        "head": [
+          "Ce que vous voyez",
+          "Cela peut vouloir dire",
+          "Ou simplement"
+        ],
+        "rows": [
+          [
+            "Six doigts, deux mains fondues en une",
+            "image générée",
+            "une main derrière une autre ; certaines personnes ont six doigts"
+          ],
+          [
+            "Une peau de cire",
+            "image générée",
+            "une retouche, ou un filtre beauté"
+          ],
+          [
+            "Des ombres dans deux directions",
+            "image générée ou photomontage",
+            "deux lampes, ou une fenêtre qui renvoie le soleil"
+          ],
+          [
+            "Des lettres que personne ne peut lire",
+            "image générée",
+            "du flou, ou un fichier enregistré trop de fois"
+          ],
+          [
+            "Un bras trop long, au bord de l’image",
+            "image générée ou étirée",
+            "un grand-angle, de très près"
+          ],
+          [
+            "Ni date ni appareil",
+            "quelque chose est caché",
+            "l’image est passée par un réseau social"
+          ],
+          [
+            "Une signature rompue",
+            "le fichier a été modifié",
+            "un vieux logiciel l’a réenregistré"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Pas de source, pas d’image"
+    },
+    {
+      "ul": [
+        "**Sous une photo d’actualité :** le photographe ou l’agence, le lieu et la date.",
+        "**Sous une image d’archives :** l’année aussi, dans le même corps que le reste de la ligne.",
+        "**Sous une image générée :** « Réalisée avec l’IA ». Pour les hypertrucages (deepfakes), [le droit de l’Union européenne](https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations) exige une mention depuis le 2 août 2026.",
+        "**Dans le dossier du projet :** le fichier d’origine, l’adresse où vous l’avez trouvé et la date."
+      ]
+    },
+    {
+      "p": "Ouvrez maintenant la dernière affiche que vous avez terminée et cherchez-y une image dont vous ne savez pas nommer l’auteur. Accordez-lui dix minutes et les cinq étapes. Si aucun nom n’apparaît, retirez l’image. Une photo à vous, une carte, un dessin ou une ligne de texte bien composée servira mieux le lecteur."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Comment savoir si une photo est générée par IA ?",
+      "a": "Aucun indice ne prouve à lui seul qu’une image est générée par IA. Contrôlez le fichier sur `verify.contentauthenticity.org`, cherchez la marque SynthID de Google avec l’application Gemini, vérifiez sur `openai.com/verify` si l’image vient d’OpenAI, puis trouvez la copie la plus ancienne et demandez qui a pris la photo. Un contrôle qui ne trouve rien ne prouve rien. Pour une vraie photo retouchée, voyez [où commence le faux](/blog/what-you-may-not-move)."
+    },
+    {
+      "q": "Une capture d’écran conserve-t-elle les Content Credentials ?",
+      "a": "Non. Une capture d’écran est un nouveau fichier, sans l’ancien registre. Demandez l’original et gardez-le intact à côté de votre copie de travail."
+    },
+    {
+      "q": "Puis-je utiliser une photo des réseaux sociaux en citant le compte ?",
+      "a": "Non. Un nom dit d’où vient l’image et ne donne aucune autorisation. Souvent, le compte n’est pas celui du photographe : trouvez la personne qui a pris la photo et demandez-lui son accord par écrit."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "title": "Bu fotoğraf gerçek mi? Kullanmadan önce beş adım",
+  "subtitle": "Yapay zekâ görseli mi, altına yanlış bilgi yazılmış gerçek bir fotoğraf mı? Kaynağını bulmayı, dosyasını okumayı ve dijital imzanın neyi kanıtladığını öğrenin.",
+  "short": [
+    "İddiayı yazın; en eski kopyayı bulun; yeri, ışığı ve havayı karşılaştırın; dosyayı açın; fotoğrafı çekene sorun.",
+    "Content Credentials (`C2PA`) dosyanın nereden geldiğini ve ona ne yapıldığını gösterir. Sahnenin gerçek olduğunu göstermez, yokluğu da hiçbir şey kanıtlamaz.",
+    "Her haber fotoğrafının altına kaynağı, yeri ve tarihi yazın, makine yapımı görseli belirtin, orijinal dosyayı saklayın. Kaynak yoksa fotoğraf da yok."
+  ],
+  "body": [
+    {
+      "p": "Eylül 2025’te bir Nikon fotoğraf makinesi, jet uçağı kullanan pug cinsi bir köpeğin görseline dijital imzasını attı. İmza gerçekti. Köpeği yapay zekâ yapmıştı. Horshack takma adlı bir Nikon kullanıcısı, makinenin çoklu pozlama modu üzerinden verilen yabancı bir dosyayı da imzaladığını bulmuştu. Nikon hizmeti durdurdu ve sertifikaların iptal edileceğini duyurdu."
+    },
+    {
+      "p": "Yanıltıcı görsellerin çoğu bundan çok daha az emek ister. [Toplam 135.838 doğruluk kontrolünü inceleyen](https://arxiv.org/abs/2405.11697) ve 2024’te yayımlanan bir araştırmaya göre en yaygın hile çoğu kez fotoğrafa hiç dokunmuyor, yalnızca yanındaki sözü değiştiriyor: başka bir yıl, başka bir şehir, başka insanlar. Demek ki soru iki parçalı. Bu görsel bir fotoğraf makinesinden mi çıktı? Altında yazanı gerçekten gösteriyor mu? İkinci parça daha çok hile yakalar."
+    },
+    {
+      "h": "Beş adım, ilki durmak"
+    },
+    {
+      "ol": [
+        "**Durun.** Fotoğrafı henüz yerleştirmeyin. Tek bir satır yazın: bu fotoğrafın neyi, nerede, ne zaman gösterdiğini kim söylüyor? Sınayacağınız şey bu satırdır.",
+        "**En eski kopyayı bulun.** Google Lens’te birebir eşleşmeleri gösteren Exact matches sekmesine bakın, TinEye’da sonuçları en eskiden başlatan Oldest seçeneğiyle sıralayın. Olaydan daha eski tek bir kopya konuyu kapatır.",
+        "**Sahneyi karşılaştırın.** Yer, o günün havası, gölgeler, giysiler, plakalar. Her tabelayı okuyun: [makineler Kürtçeyi hâlâ yanlış yazıyor](/blog/ask-ai-for-the-picture), bu yüzden her harfi yerinde duran bir dükkân tabelası fotoğraf makinesinin hanesine bir puan yazar, ama kanıt değildir.",
+        "**Dosyayı açın.** Boyutuna, tarihine ve çekildiği makineye bakın, sonra `verify.contentauthenticity.org` adresinde kontrol edin.",
+        "**Kaynağa sorun.** Kim, nerede, ne zaman çekti? Bir önceki ve bir sonraki kareleri isteyin. Bunlar fotoğrafçıda vardır, fotoğrafı bir yerden bulmuş kişide yoktur."
+      ]
+    },
+    {
+      "p": "İkinci adımda bir tuzak var. TinEye bir fotoğrafa, kendi tarama programının onu ilk gördüğü günün tarihini verir. [Şirketin kendi örneğinde](https://help.tineye.com/article/248-what-does-tineye-first-found-on-mean) Temmuz 2008’de çekilmiş bir fotoğraf ilk kez Ekim 2009’da bulunmuş. Demek ki erken bir tarih, fotoğrafın en az o kadar eski olduğunu kanıtlar. Geç bir tarih hiçbir şey kanıtlamaz."
+    },
+    {
+      "h": "Erbil Kalesi’nin kapısı zamanı söyler"
+    },
+    {
+      "p": "Bir örnek de bizden: Erbil Kalesi’nin eski güney kapısı [1950’lerin sonunda yıkıldı](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). Yerinde 1979’dan itibaren [Babil üslubunda bir kapı](https://www.euronews.com/2021/08/20/why-preserving-iraq-cultural-heritage-is-crucial-post-isis) durdu; o da yerini sonradan, eskisi örnek alınarak yapılan bir kapıya bıraktı. Yani fotoğraftaki kapı size fotoğrafın dönemini söyler."
+    },
+    {
+      "p": "Gölgeler de fotoğrafın sabah mı, öğleden sonra mı çekildiğini söyler. Güneye bakan bir kapının karşısında durduğunuzda doğu sağınızdadır: öğleden önce gölgeler sola, öğleden sonra sağa düşer. Fotoğraf altında “bu sabah” yazıyor ama gölgeler sağa düşüyorsa ya yazı yanlıştır ya da fotoğraf yatay çevrilmiştir. Hangisi olduğunu dükkân tabelaları söyler."
+    },
+    {
+      "h": "Dosya, paylaşılana kadar unutmaz"
+    },
+    {
+      "p": "Fotoğraf makinesi her dosyaya notlar yazar: tarih, saat, model, objektif, bazen de yer. Bu biçimin adı `Exif`. Notlara, yanılabilecek bir tanık gibi bakın: makinenin saati hiç ayarlanmamış olabilir, notları da herkes değiştirebilir. Çoğu kez ortada not da kalmaz, çünkü birçok platform onları yükleme sırasında siler; bunun bir nedeni de gizliliği korumaktır. Bu yüzden notsuz bir dosya şüpheli sayılmaz."
+    },
+    {
+      "note": "Gönderenden orijinal dosyayı belge olarak eklemesini isteyin. Sohbet penceresindeki fotoğraf çoğunlukla küçültülmüş bir kopyadır."
+    },
+    {
+      "h": "Fotoğrafla birlikte yol alan imza"
+    },
+    {
+      "p": "Content Credentials, dosyayla birlikte saklanan imzalı bir kayıttır. Açık standardın arkasındaki koalisyon `C2PA`, Şubat 2021’de Adobe, Arm, BBC, Intel, Microsoft ve Truepic tarafından kuruldu; bugün yönlendirme kurulunda Google, Meta, OpenAI ve Sony de yer alıyor. Standardı tanıyan her program kayda bir satır ekleyip imzalayabilir. Fotoğraf bu zincirin dışında değiştirilirse kontrolde ortaya çıkar."
+    },
+    {
+      "fig": "provenance",
+      "caption": "Dört halkalı bir zincir. Halkalardan biri eksikse okurun sorması gerekir.",
+      "legend": [
+        "Fotoğraf makinesi fotoğrafı imzalar",
+        "Yapılan düzenleme kayda geçer",
+        "Yayıncı adını ekler",
+        "Okur kontrol edebilir"
+      ]
+    },
+    {
+      "p": "Bu özelliği içinde taşıyan ilk fotoğraf makinesi, [26 Ekim 2023’te duyurulan](https://contentauthenticity.org/blog/leica-launches-worlds-first-camera-with-content-credentials) Leica `M11-P` oldu. Google’ın `Pixel 10` modeli 2025’te, şirketin açıklamasına göre, fotoğrafları kendi kamera uygulamasıyla imzalayan ilk telefon oldu. Mayıs 2026’da [sıra Canon’a geldi](https://global.canon/en/news/2026/20260511.html): haber merkezleri için ücretli bir hizmet getirdi; hizmet iki fotoğraf makinesiyle, `EOS R1` ve `EOS R5 Mark II` ile çalışıyor."
+    },
+    {
+      "h": "İmzanın söylemedikleri"
+    },
+    {
+      "p": "İmza, kimin imzaladığını ve dosyanın o günden beri değişip değişmediğini söyler. Sahnenin gerçek olup olmadığını söylemez; standardı yazanlar bunu kendileri de belirtiyor. Fotoğraf makinesi bir düğünü nasıl imzalıyorsa bir mizanseni ya da bir ekranın fotoğrafını da aynı sakinlikle imzalar. Üstelik kayıt yolda kolayca kaybolur. Geçerli imza iyi bir başlangıçtır, bozuk imza soru sormak için bir nedendir, imzasızlık ise olağan durumdur."
+    },
+    {
+      "q": "İmza size kimin konuştuğunu söyler, sözün doğru olup olmadığını değil."
+    },
+    {
+      "h": "Filigran da tespit aracı da olasılıkla konuşur"
+    },
+    {
+      "p": "Görsel üreten bazı araçlar piksellerin içine hiçbir gözün göremeyeceği bir işaret saklar. Google kendi işaretine SynthID diyor; Mayıs 2026’da bunu 100 milyardan fazla görsel ve videonun taşıdığını açıkladı. [OpenAI o aydan beri aynı işareti kullanıyor](https://openai.com/index/advancing-content-provenance/) ve kendi görsellerini `openai.com/verify` adresinde kontrol ediyor; Google’ınkilere Gemini uygulaması bakıyor. Her biri yalnızca kendi ailesini tanır. “Bir şey bulunamadı” sonucu başka bir makine, daha eski bir görsel ya da aşırı kırpma anlamına gelebilir."
+    },
+    {
+      "p": "İşarete bakmadan çalışan tespit araçları size bir yüzde verir. [OpenAI’ın kendi aracı için açıkladığı](https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online/) Mayıs 2024 rakamları sınırı gösteriyor: araç, şirketin kendi modellerinden birine ait görsellerin yaklaşık %98’ini tanıdı, başka modellerin görsellerinin ise yalnızca %5 ila %10’unu. Böyle bir sayı size bundan sonra nereye bakacağınızı söylesin, neyi basacağınızı değil."
+    },
+    {
+      "h": "Her belirtinin ikinci bir açıklaması vardır"
+    },
+    {
+      "table": {
+        "head": [
+          "Gördüğünüz",
+          "Şu olabilir",
+          "Şu da olabilir"
+        ],
+        "rows": [
+          [
+            "Altı parmak, iç içe geçmiş el",
+            "yapay zekâ",
+            "öbürünün arkasında kalmış bir el; altı parmaklı insanlar da vardır"
+          ],
+          [
+            "Mum gibi ten",
+            "yapay zekâ",
+            "rötuş ya da güzellik filtresi"
+          ],
+          [
+            "İki ayrı yöne düşen gölge",
+            "yapay zekâ ya da fotomontaj",
+            "iki lamba ya da güneşi yansıtan bir pencere"
+          ],
+          [
+            "Kimsenin okuyamadığı harfler",
+            "yapay zekâ",
+            "bulanıklık ya da defalarca kaydedilmiş dosya"
+          ],
+          [
+            "Kenarda fazla uzun bir kol",
+            "yapay zekâ ya da esnetme",
+            "geniş açı objektifle çok yakından çekim"
+          ],
+          [
+            "Tarih yok, makine adı yok",
+            "bir şey gizleniyor",
+            "sosyal medyadan geçmiş"
+          ],
+          [
+            "Bozuk imza",
+            "dosya değiştirilmiş",
+            "eski bir program yeniden kaydetmiş"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Kaynak yoksa fotoğraf da yok"
+    },
+    {
+      "ul": [
+        "**Haber fotoğrafının altında:** fotoğrafçı ya da ajans, yer ve tarih.",
+        "**Arşiv fotoğrafının altında:** ayrıca yıl, satırın geri kalanıyla aynı puntoda.",
+        "**Yapay zekâ görselinin altında:** “Yapay zekâyla yapıldı”. Deepfake görsellerde [Avrupa Birliği yasası](https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations) 2 Ağustos 2026’dan beri böyle bir ibareyi zorunlu tutuyor.",
+        "**Proje klasöründe:** orijinal dosya, onu bulduğunuz adres ve tarih."
+      ]
+    },
+    {
+      "p": "Şimdi, en son bitirdiğiniz afişi açın ve kimin yaptığını söyleyemediğiniz bir görsel arayın. Ona on dakika ayırın, beş adımı uygulayın. Bir ad çıkmazsa görseli kaldırın. Kendi çektiğiniz bir fotoğraf, bir harita, bir çizim ya da iyi dizilmiş bir satır okurun daha çok işine yarar."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bir fotoğrafın yapay zekâ ürünü olduğu nasıl anlaşılır?",
+      "a": "Hiçbir belirti bunu tek başına kanıtlamaz. Dosyayı `verify.contentauthenticity.org` adresinde kontrol edin, Google’ın SynthID işaretini Gemini uygulamasında arayın, görselin OpenAI’dan çıkıp çıkmadığını `openai.com/verify` adresinde sorgulayın; sonra en eski kopyayı bulun ve fotoğrafı kimin çektiğini sorun. Kontrolde bir şey çıkmaması hiçbir şey kanıtlamaz. Gerçek ama rötuşlanmış bir fotoğraf için [sahteciliğin nerede başladığına](/blog/what-you-may-not-move) bakın."
+    },
+    {
+      "q": "Ekran görüntüsünde Content Credentials korunur mu?",
+      "a": "Hayır. Ekran görüntüsü, eski kaydı içermeyen yeni bir dosyadır. Orijinali isteyin ve çalışma kopyanızın yanında, hiç dokunmadan saklayın."
+    },
+    {
+      "q": "Hesabın adını yazarsam sosyal medyadaki fotoğrafı kullanabilir miyim?",
+      "a": "Hayır. Hesap adı fotoğrafın nereden geldiğini söyler, izin yerine geçmez. Hesap çoğu kez fotoğrafçının değildir; fotoğrafı çekeni bulun ve izni yazılı isteyin."
+    }
+  ]
+}

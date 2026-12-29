@@ -1,0 +1,176 @@
+{
+  "title": "24, 25, 30 or 60 fps: the lamp and the screen decide",
+  "subtitle": "Where the four frame rates come from, which shutter stops lamps flickering on 50-hertz mains, and which rate to use for phones, television and film.",
+  "short": [
+    "For phones, film and edit at 30: their screens redraw 60, 90 or 120 times a second, and all three divide evenly by 30. For television on 50-hertz mains use 25, for a cinema look 24.",
+    "Set the shutter for the lamps. On Iraq's 50-hertz mains they can pulse 100 times a second: `1/50 s` and `1/100 s` are safe, `1/60 s` can draw dark bands across the picture.",
+    "Keep one rate from the camera to the export. Footage at 30 in a timeline at 25 loses one frame in six, and every steady movement limps."
+  ],
+  "body": [
+    {
+      "p": "On 2 November 1936 the BBC opened its television service at Alexandra Palace in London. The lamps of one studio ran on ordinary mains current, which makes light pulse, yet the picture did not flicker. The main reason, [its engineers wrote](https://www3.eng.cam.ac.uk/~hemh1/logiebaird/The%20London%20Television%20Service.pdf), was rhythm: the camera scanned the scene 50 times a second, in step with the 50 cycles of the mains. Two scans made one complete picture, which gives 25 a second. The rival system in the other studio scanned 25 times, and its lamps needed direct current (DC)."
+    },
+    {
+      "p": "In the first studio the lamp, the camera and the screen shared one beat. Today they have come apart. The lamps around us still follow the mains, which in Iraq is [50 hertz](https://www.worldstandards.eu/electricity/plug-voltage-by-country/iraq/), but a phone redraws its picture 60, 90 or 120 times a second, wherever it was bought. So the old question has two answers, and here is the rule for work in a 50-hertz country."
+    },
+    {
+      "q": "Let the shutter follow the lamp and the frame rate follow the screen."
+    },
+    {
+      "fig": "frames",
+      "caption": "One second of the same movement, cut into four different numbers of frames.",
+      "legend": [
+        "24 frames",
+        "25 frames",
+        "30 frames",
+        "60 frames"
+      ]
+    },
+    {
+      "h": "25 and 30 are one idea on two power grids"
+    },
+    {
+      "p": "Sound film came first. A soundtrack needs one steady speed, so in the late 1920s Stanley Watkins of Western Electric asked how fast cinemas ran, and [picked 90 feet of film a minute](https://www.sportsvideo.org/2002/02/04/where-did-we-come-from/) as a convenient figure. A foot of 35 mm film holds 16 pictures, which makes 24 a second. A television set had to be plugged into the wall, so it took its beat from there: half of 50 in Britain, half of 60 in America. That is 25 and 30."
+    },
+    {
+      "p": "Colour bent the second number. In June 1953 one page of the American colour standard slowed it to 29.97, `30 × 1000/1001`, to hide a disturbance that sound and colour caused together on some black-and-white sets. Cameras still write both. Set the timeline to exactly what your file says, because in one hour 29.97 and 30 drift 3.6 seconds apart."
+    },
+    {
+      "h": "The fewer the frames, the more blur they need"
+    },
+    {
+      "p": "Let a title cross a screen 1080 pixels wide in one second. It jumps 45 pixels from frame to frame at 24, 43 at 25, 36 at 30 and only 18 at 60. The eye accepts a jump when the moving edge is smeared along the way. Hence the old rule of the film camera: keep the shutter open for half of every frame, or 180 degrees, which means `1/48 s` at 24 and `1/50 s` at 25. A much shorter shutter makes movement crisp and nervous."
+    },
+    {
+      "p": "At 60 the jumps are so small that movement looks fluid. That suits sport, games and anything that scrolls; a drama at 60 can feel like a live broadcast. In motion graphics nobody opens a shutter for you, so switch motion blur on and leave its angle at 180 degrees."
+    },
+    {
+      "h": "Set the shutter for the lamp"
+    },
+    {
+      "p": "Many lamps brighten and fade twice in every cycle of the mains, [100 times a second on 50 hertz](https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial). A shutter of `1/50 s` collects two whole pulses and `1/100 s` collects one, so every frame gets the same light. `1/60 s` collects one and two thirds. Different lines of the picture then catch different parts of the pulse, and dark bands drift over the wall. At 30 frames under lamps, lock the shutter at `1/50 s`. In daylight go back to half a frame, `1/60 s`."
+    },
+    {
+      "note": "Some LED lamps have a rhythm of their own, and a generator does not always keep to 50 hertz. Before the event, film ten seconds of a white wall in the same room and look for bands. If they stay at `1/50 s` and at `1/100 s`, switch that lamp off."
+    },
+    {
+      "h": "A phone has no place for 25"
+    },
+    {
+      "p": "Phones once redrew at 60 hertz; [many now reach 90 or 120](https://developer.android.com/media/optimize/performance/frame-rate). All three divide evenly by 30, none by 25, and only 120 by 24. On a screen at 60, a film at 30 gets two redraws for every frame; one at 25 gets 2, 2, 3, 2, 3, so a slow pan trembles a little. Apple's list of [what a fast iPhone display can show](https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays) runs 120, 80, 60, 48, 40, 30, 24 and lower, without 25. A video for phones is best at 30; 25 belongs to television."
+    },
+    {
+      "table": {
+        "head": [
+          "Rate",
+          "It comes from",
+          "Good for",
+          "Shutter under our lamps"
+        ],
+        "rows": [
+          [
+            "24",
+            "sound film, late 1920s",
+            "a cinema look",
+            "`1/50 s`"
+          ],
+          [
+            "25",
+            "television on 50 hertz",
+            "television, broadcast events",
+            "`1/50 s`"
+          ],
+          [
+            "30",
+            "television on 60 hertz",
+            "phones, social video",
+            "`1/50 s`"
+          ],
+          [
+            "60",
+            "the beat of the screen",
+            "sport, games, slow motion",
+            "`1/100 s`"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Mixed rates cost you whole frames"
+    },
+    {
+      "p": "Choose the rate before you film. When the footage already exists, the footage decides. Film shot at 24 and played at 25 runs about 4% faster and sounds a little higher. Footage at 30 in a timeline at 25 loses 5 of every 30 frames, and a steady movement limps five times a second. The other way round, 5 frames a second are shown twice. Cuts made to [the beat of the music](/blog/sound-of-a-silent-video) move as well."
+    },
+    {
+      "p": "Slow motion is the good reason to mix. Film at 50 and play at 25, and a movement lasts twice as long with nothing invented between the frames. Footage at 60 becomes twice as slow in a timeline at 30 and 2.4 times as slow in one at 25. Under our lamps use `1/100 s`; at 60 there is no choice, because `1/50 s` is longer than the frame itself."
+    },
+    {
+      "h": "Twice the frames is not twice the file"
+    },
+    {
+      "p": "For `1080p` YouTube [recommends 8 megabits a second](https://support.google.com/youtube/answer/1722171?hl=en) at 24, 25 or 30 frames and 12 at 48, 50 or 60: twice the frames for half as much data again. Drawing is another matter, because somebody makes every frame. Animators save half of them by working on twos, one drawing for two frames, which is 12 drawings a second at 24 and 15 at 30. At 25 it does not come out even, so once a second a drawing has to stay for three."
+    },
+    {
+      "h": "Let your own phone decide"
+    },
+    {
+      "ol": [
+        "Animate five seconds in which [a title](/blog/moving-kurdish-letters) crosses the whole screen at a steady speed.",
+        "Export it twice, at 25 and at 30, each from a timeline of its own.",
+        "Play both on your phone, in the app where your videos will be seen.",
+        "Look only at the edge of the title. Keep the rate at which it glides."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 60 fps better than 30 fps?",
+      "a": "It is smoother, not better. Use 60 for sport, for games and for shots you want to slow down. A person talking to the camera gains little from it and needs twice as many frames."
+    },
+    {
+      "q": "Which shutter speed stops lights flickering in video?",
+      "a": "On 50-hertz mains, as in Iraq and Europe, use `1/50 s` or `1/100 s`. On 60-hertz mains, as in America, use `1/60 s` or `1/120 s`. If bands remain, the lamp has a rhythm of its own, so replace it or film in daylight."
+    },
+    {
+      "q": "Should I use 25 or 30 fps for Instagram Reels?",
+      "a": "Use 30. Phone screens redraw 60, 90 or 120 times a second, and all three divide evenly by 30, none of them by 25. A Reel at 25 still uploads, because Meta’s specification [allows anything from 23 to 60](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)."
+    }
+  ],
+  "sources": [
+    {
+      "t": "The London Television Service (T. C. Macnamara and D. C. Birkinshaw, 1938)",
+      "by": "Institution of Electrical Engineers, copy at the University of Cambridge",
+      "url": "https://www3.eng.cam.ac.uk/~hemh1/logiebaird/The%20London%20Television%20Service.pdf"
+    },
+    {
+      "t": "Where Did We Come From? (Mark Schubin, 2002)",
+      "by": "Sports Video Group",
+      "url": "https://www.sportsvideo.org/2002/02/04/where-did-we-come-from/"
+    },
+    {
+      "t": "Flicker-Free Video Tutorial",
+      "by": "RED Digital Cinema",
+      "url": "https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial"
+    },
+    {
+      "t": "Frame rate",
+      "by": "Android Developers",
+      "url": "https://developer.android.com/media/optimize/performance/frame-rate"
+    },
+    {
+      "t": "Optimizing iPhone and iPad apps to support ProMotion displays",
+      "by": "Apple Developer",
+      "url": "https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays"
+    },
+    {
+      "t": "Recommended upload encoding settings",
+      "by": "YouTube Help",
+      "url": "https://support.google.com/youtube/answer/1722171?hl=en"
+    },
+    {
+      "t": "IG User Media: Reel specifications",
+      "by": "Meta for Developers",
+      "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media"
+    }
+  ]
+}

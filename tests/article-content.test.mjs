@@ -58,10 +58,11 @@ test('article SSR uses stored translations and the reader field fallback rules',
 
 test('the date and the reading time are written in the language of the page', () => {
   const said = lang => { const { date, read } = articleContent(post, lang, LOCALIZED_COPY[lang]); return [date, read]; };
-  assert.deepEqual(said('en'), ['JUN 2026', '6 MIN READ']);
-  assert.deepEqual(said('ku'), ['حوزەیران ٢٠٢٦', '٦ خولەک خوێندنەوە']);
-  assert.equal(said('ar')[0], 'حزيران ٢٠٢٦');
-  assert.deepEqual(['kmr', 'fr', 'tr', 'sv'].map(lang => said(lang)[0]), ['HEZÎRAN 2026', 'JUIN 2026', 'HAZ 2026', 'JUNI 2026']);
+  assert.deepEqual(said('en'), ['17 JUN 2026', '6 MIN READ']);
+  assert.deepEqual(said('ku'), ['١٧ حوزەیران ٢٠٢٦', '٦ خولەک خوێندنەوە']);
+  assert.equal(said('ar')[0], '١٧ حزيران ٢٠٢٦');
+  assert.equal(articleContent({ ...post, date: 'May 2026' }, 'en', LOCALIZED_COPY.en).date, 'MAY 2026', 'a month of its own has no day');
+  assert.deepEqual(['kmr', 'fr', 'tr', 'sv'].map(lang => said(lang)[0]), ['17 HEZÎRAN 2026', '17 JUIN 2026', '17 HAZ 2026', '17 JUNI 2026']);
   assert.equal(articleContent({ ...post, date: 'Şub 2026' }, 'tr', LOCALIZED_COPY.tr).date, 'ŞUB 2026');
   assert.equal(articleContent({ ...post, date: 'Winter' }, 'ku', LOCALIZED_COPY.ku).date, 'WINTER');
   for (const [lang, copy] of Object.entries(LOCALIZED_COPY)) assert.equal(copy['blog.months'].split('|').length, 12, lang);
@@ -97,10 +98,9 @@ test('SSR opens the existing reader with semantic heading and no-JavaScript back
   const nodes = rewrite(post, 'ku', { nonce: 'abc123', dictionary: { 'rd.back': 'گەڕانەوە' } });
   const reader = nodes.get('#reader');
   assert.equal(reader.attributes.class, 'reader is-open');
-  assert.equal(reader.attributes['aria-hidden'], 'false');
-  assert.equal(reader.attributes['aria-modal'], 'true');
-  assert.equal(reader.attributes['aria-labelledby'], 'rdTitle');
+  for (const name of ['aria-hidden', 'inert', 'role', 'aria-modal']) assert.equal(reader.attributes[name], undefined, `a text extractor would drop the article for its ${name}`);
   assert.equal(reader.attributes['data-server-post'], '27');
+  assert.deepEqual(nodes.get('#bqPageStage').attributes, { 'aria-hidden': 'true', inert: '', 'data-nosnippet': '' }, 'the rooms behind the article are closed');
   assert.equal(nodes.get('#rdTitle').tagName, 'h1');
   assert.equal(nodes.get('#readerBack').tagName, 'a');
   assert.equal(nodes.get('#readerBack').attributes.href, '/ku/blog');

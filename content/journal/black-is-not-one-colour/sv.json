@@ -1,0 +1,193 @@
+{
+  "title": "Varför blir svart grått i tryck? Så väljer du rätt",
+  "subtitle": "Djupsvart, Passmärke, liten text och Photoshops eget svart: vad de är till för, med recept och gränser för hur mycket tryckfärg papperet tål.",
+  "short": [
+    "Ett heltäckande lager svart tryckfärg reflekterar ändå 2 % av ljuset på bestruket papper och över 9 % på tidningspapper. På en stor yta ser ögat det som mörkgrått.",
+    "För stora ytor på bestruket papper lägger du färg under det svarta, till exempel `C60 M40 Y40 K100` (240 % tryckfärg totalt), men fråga tryckeriet först.",
+    "Sätt liten text, tunna linjer och tidningssidor i enbart `K100`, och lämna färgen Passmärke (Registration) åt skärmärkena."
+  ],
+  "body": [
+    {
+      "p": "Lägg ett foto av en gata om natten på en sida, rita en svart ruta bredvid och tryck sidan. På skärmen var det samma svart på båda ställena. På papperet syns en skarv: natten i bilden är djup, och rutan intill är mörkgrå. Fotots skuggor består av fyra tryckfärger. Rutan består av en."
+    },
+    {
+      "h": "En enda tryckfärg slukar inte allt ljus"
+    },
+    {
+      "p": "Svart tryckfärg är en tunn hinna, och lite ljus kommer alltid tillbaka från den. Referensmätningarna i [International Color Consortiums register](https://registry.color.org/cmyk-registry/) visar hur mycket: en fulltonsyta i `K100` reflekterar 2,1 % av ljuset på bestruket papper, blankt eller matt, och 9,4 % på tidningspapper. Med de tre andra tryckfärgerna under, som i `C60 M45 Y45 K100`, skickar det bestrukna papperet bara tillbaka 1,3 %."
+    },
+    {
+      "p": "Tryckare anger det som `L*`, en skala där 0 är helt svart och 100 helt vitt. Här är tre papper ur samma register: med enbart svart, med samma färgblandning som nyss under det svarta (250 %) och med alla tryckfärger i full styrka (400 %)."
+    },
+    {
+      "table": {
+        "head": [
+          "Papper",
+          "`K100`",
+          "250 % tryckfärg",
+          "400 % tryckfärg"
+        ],
+        "rows": [
+          [
+            "Bestruket",
+            "16,0",
+            "11,0",
+            "8,7"
+          ],
+          [
+            "Obestruket",
+            "32,7",
+            "29,5",
+            "26,4"
+          ],
+          [
+            "Tidningspapper",
+            "36,8",
+            "34,5",
+            "31,9"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Jämför två av värdena. Alla fyra tryckfärgerna i full styrka på obestruket papper, 26,4, är ändå ljusare än en enda svart tryckfärg på bestruket papper, 16,0. Papperet betyder mer än något recept. Ska ett omslag bli riktigt svart bestämmer du papperet först."
+    },
+    {
+      "h": "Djupsvart lägger färg under det svarta"
+    },
+    {
+      "p": "Djupsvart är `K100` med de andra tryckfärgerna tryckta under. Ett vanligt recept är `C60 M40 Y40 K100`, totalt 240 % tryckfärg. På bestruket papper sänker det `L*` från 16 till ungefär 11, en skillnad som syns tydligt när de två ligger bredvid varandra. Adobes InDesign-hjälp nämner ett lättare recept, `C40 M30 Y30 K100`. Under det svarta har båda mest cyan, för lika delar av de tre färgerna drar åt brunt."
+    },
+    {
+      "p": "Blandningen kan också dra åt ett håll. Med enbart cyan, `C50 K100`, blir det svarta kallt och behöver bara 150 % tryckfärg. [Tysklands grafiska branschförbund](https://www.bvdm-online.de/fileadmin/user_upload/01_Global/Downloads_PDF_DOC/Downloads_Technik/MedienStandard_Druck_2018.pdf) beskriver ungefär så mycket cyan under svarta fulltonsytor. Med magenta och gult, `M50 Y50 K100`, blir det varmt. Det receptet är vårt eget förslag, för sidor med trä, läder eller hud."
+    },
+    {
+      "note": "Håll dig till ett enda djupsvart i hela dokumentet, sparat som färgruta, och fråga efter tryckeriets recept innan du väljer. Deras press och deras papper går före."
+    },
+    {
+      "h": "Varje papper har ett tak för färgmängden"
+    },
+    {
+      "p": "Lägg ihop de fyra procenttalen så har du den totala färgmängden. Är den för stor hinner arket inte torka och smetar av sig på arket ovanpå. För arkoffset rekommenderar [ISO 12647-2](https://cdn.standards.iteh.ai/samples/57833/7916acb7ee6546419936f95a56cc9f36/ISO-12647-2-2013.pdf) mindre än 330 % på bestruket papper och tillåter högst 350 %. På andra papper är det stopp vid 300 %. Den vanliga profilen `ISO Coated v2 300 %` bär gränsen i sitt namn. För dagstidningar ligger gränsen lägre: 220 % rekommenderas och 240 % är max, så `C60 M40 Y40 K100` slår redan i taket."
+    },
+    {
+      "h": "Färgen Passmärke hör till skärmärkena"
+    },
+    {
+      "p": "Färgrutan Passmärke (Registration) ser ut som ett perfekt svart. Den är 100 % av varje tryckfärg, 400 % totalt, och finns för att skärmärkena ska synas på varje tryckplåt. I ett tryckoriginal spränger den alla gränser ovan, och vinsten är liten: på bestruket papper sjunker `L*` bara från 11,0 till 8,7 när färgmängden ökar från 250 % till 400 %."
+    },
+    {
+      "fig": "blacks",
+      "caption": "Fyra saker som alla kallas svart på skärmen, och hur mycket tryckfärg var och en behöver på papper.",
+      "legend": [
+        "Enbart `K100`: 100 %",
+        "Djupsvart, `C60 M40 Y40 K100`: 240 %",
+        "Passmärke: 400 %, aldrig i ett tryckoriginal",
+        "Liten text i fyra tryckfärger: kanterna glider isär"
+      ]
+    },
+    {
+      "h": "Liten text ska ligga på en enda plåt"
+    },
+    {
+      "p": "Varje tryckfärg har sin egen plåt, och plåtarna passar aldrig ihop perfekt. [2004 års utgåva av ISO 12647-2](https://law.resource.org/pub/in/bis/S01/is.15963.2.2012.pdf) tillåter att två färger glider isär 0,08 mm i medelstora pressar och 0,12 mm i övriga. Vi mätte två typsnitt i 8 punkter: ett lodrätt streck är 0,25 mm brett i Helvetica och ungefär 0,18 mm i Noto Naskh Arabic. Ett misspass på 0,12 mm är hälften av det första och två tredjedelar av det andra."
+    },
+    {
+      "p": "Sätt därför liten text och tunna linjer i `K100` och låt dem trycka över färgerna under. InDesign gör det av sig självt med färgrutan Svart i 100 %, men inte med toner eller med ett svart som du har blandat själv. En bred svart balk tvärs över ett foto är det motsatta fallet: trycks den ovanpå lyser bilden igenom, så den behöver djupsvart."
+    },
+    {
+      "p": "Vit text på djupsvart är samma problem vänt ut och in: fyra plåtar med samma små hål i. När en plåt glider flyter färg in i hålet, och tunna bokstäver sätts igen. Under ungefär 9 punkter (vår egen tumregel) lägger du vit text på enbart `K100` eller gör den fetare."
+    },
+    {
+      "h": "Vad Photoshop gör av `#000000`"
+    },
+    {
+      "p": "I en RGB-bild är svart `#000000`. När du konverterar den till CMYK är det profilen som skriver receptet. Photoshops europeiska inställning, `Coated FOGRA39`, gör svart till [`C91 M79 Y62 K97`](https://community.adobe.com/questions-671/black-vs-registration-838512), 329 % tryckfärg och en procentenhet under den rekommenderade gränsen. `ISO Coated v2 300 %` stannar vid [`C78 M68 Y58 K94`](https://community.adobe.com/questions-712/what-does-full-black-mean-in-cmyk-1058720), amerikanska `SWOP v2` vid `C75 M68 Y67 K90`. Alla tre passar för skuggorna i ett foto och ingen för liten text, så håll texten utanför bildfilen."
+    },
+    {
+      "p": "Grå text går i samma fälla. Med `Coated FOGRA39` blir `#666666` ungefär `C55 M46 Y45 K33`, fyra tryckfärger för en enda tunn bokstav (vår egen beräkning med Adobes profil). Använd en ton av svart i stället, och håll den mörk: ta `K70` eller mer i små storlekar, för en ton är uppbyggd av rasterpunkter, och punkterna fransar upp kanterna."
+    },
+    {
+      "h": "På skärmen får ögat bestämma"
+    },
+    {
+      "p": "En skärm har ingen tryckfärg som ska torka, så där är ett mjukare svart en smaksak. `#111111` på vitt har kontrasten `18.88:1` och `#000000` har `21:1`. Båda ligger långt över de `4.5:1` som [riktlinjerna för tillgänglighet på webben](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) kräver för liten text. [Kontrast är ett tal](/blog/contrast-is-a-number) som du kan kontrollera. Men låt de mjuka svarta nyanserna stanna på skärmen, för i tryck blir var och en av dem fyra tryckfärger."
+    },
+    {
+      "h": "Rätt svart på rätt plats"
+    },
+    {
+      "table": {
+        "head": [
+          "Användning",
+          "Recept",
+          "Varför"
+        ],
+        "rows": [
+          [
+            "Brödtext, tunna linjer",
+            "`K100`",
+            "En plåt, inget glider isär"
+          ],
+          [
+            "Stor yta, bestruket papper",
+            "`C60 M40 Y40 K100`",
+            "Djupt och neutralt"
+          ],
+          [
+            "Stor yta, obestruket papper",
+            "`C40 M30 Y30 K100`",
+            "Mer tryckfärg syns knappt"
+          ],
+          [
+            "Kallt svart",
+            "`C50 K100`",
+            "Intill blått, snö, metall"
+          ],
+          [
+            "Varmt svart",
+            "`M50 Y50 K100`",
+            "Intill trä och hud"
+          ],
+          [
+            "Dagstidning",
+            "`K100`",
+            "Gränsen för färgmängden är låg"
+          ],
+          [
+            "Liten vit text",
+            "På `K100`",
+            "Bokstäverna sätts inte igen"
+          ],
+          [
+            "Grå text",
+            "`K70`",
+            "En tryckfärg, inget färgstick"
+          ],
+          [
+            "Skärmärken",
+            "Passmärke",
+            "Syns på varje plåt"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Låt nu programmet visa dig skillnaden. I inställningarna för InDesign eller Illustrator, under Utseende för svart (Appearance of Black), väljer du att visa svart på rätt sätt. Innan dess visas `K100` på skärmen som om det vore helt svart. Efteråt ser det lika grått ut som det blir på papper, och du hittar skarven innan tryckeriet gör det."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vilket recept på djupsvart är bäst?",
+      "a": "Det finns inget som är bäst överallt. `C60 M40 Y40 K100` är ett vanligt utgångsvärde för bestruket papper. Obestruket papper behöver mindre tryckfärg, för mer av den syns knappt. Tryckeriets eget recept går före."
+    },
+    {
+      "q": "Går det att använda djupsvart i text?",
+      "a": "I stora rubriker, ja. I brödtext använder du `K100`: fyra plåtar kan inte hålla passningen i tunna streck, och bokstäverna får färgade kanter."
+    },
+    {
+      "q": "Varför ser svart olika ut på skärmen och i tryck?",
+      "a": "InDesign och Illustrator visar `K100` som helt svart tills du ändrar inställningen Utseende för svart (Appearance of Black). På papper reflekterar en enda tryckfärg ändå några procent av ljuset."
+    }
+  ]
+}

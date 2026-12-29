@@ -382,6 +382,8 @@ test('dev server stays on loopback and only falls back for known application rou
   assert.equal(isSpaRoute('/ar/design/certificate'), true);
   assert.equal(isSpaRoute('/blog/12'), true);
   assert.equal(isSpaRoute('/blog/0'), false);
+  assert.equal(isSpaRoute('/ku/blog/kurdish-colour-words'), true);
+  assert.equal(isSpaRoute('/blog/no-such-article'), false);
   for (const pathname of ['/behance', '/ku/behance', '/behance/258156477-barakat-qurtas-selected-works-20142026', '/sv/behance/243902845']) {
     assert.equal(isSpaRoute(pathname), true, pathname);
   }

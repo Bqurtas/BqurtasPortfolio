@@ -54,7 +54,8 @@ test('each archive page is dated by its newest work', () => {
   const xml = generated.files.get('sitemap-gallery.xml');
   const dates = new Map([...xml.matchAll(/<loc>https:\/\/bqurtas\.com([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(([, route, date]) => [route, date]));
   assert.equal(dates.size, xml.match(/<url>/g).length, 'every page has one');
-  const byId = new Map([...catalog.byPath.values()].map(item => [`work-${item.coll}-${item.index}`, item.date]));
+  // A work that was given a name later is new again on the day of its name.
+  const byId = new Map([...catalog.byPath.values()].map(item => [`work-${item.coll}-${item.index}`, item.named && Date.parse(item.named) > Date.parse(item.date) ? item.named : item.date]));
   const newest = days => days.map(day => Date.parse(day)).reduce((a, b) => Math.max(a, b));
   for (const [route, date] of dates) {
     const html = generated.files.get(`${route.slice(1)}index.html`);
@@ -171,7 +172,7 @@ test('every archive page names its subject and lists its works as the cards do',
       ? [...html.matchAll(/<a class="category-card" href="([^"]+)"/g)].map(match => match[1])
       : [...html.matchAll(/<h2><a href="([^"]+)">([^<]+)/g)].map(match => match[1]);
     assert.deepEqual(listed, cards, name);
-    const headings = [...html.matchAll(/<h2><a href="[^"]+">([^<]+)/g)].map(match => match[1].replace(' · Watch', ''));
+    const headings = [...html.matchAll(/<h2><a href="[^"]+">([^<]+)/g)].map(match => match[1].replace(' · Watch', '').replaceAll('&apos;', '\'').replaceAll('&quot;', '"').replaceAll('&amp;', '&'));
     if (headings.length) assert.deepEqual(page.mainEntity.itemListElement.map(item => item.name), headings, `${name}: a card is named after the page it opens`);
     assert.ok(graph.some(node => node['@type'] === 'BreadcrumbList' && node['@id'] === page.breadcrumb['@id']));
   }

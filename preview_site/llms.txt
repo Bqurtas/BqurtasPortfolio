@@ -2,7 +2,7 @@
 
 > Barakat Qurtas is a Kurdish graphic designer in Erbil (Hewlêr), Kurdistan Region of Iraq, in practice since 2014. He is also a creative technologist, photographer and producer. This is his official website.
 
-Updated: 28 December 2026
+Updated: 29 December 2026
 
 Barakat Qurtas (Bqurtas / بەرەکات قورتاس / بركات قرطاس) has worked since 2014 across brand identity, graphic and editorial design, books, posters, print, campaigns, content, social media systems, photography, film, motion, AI-assisted production and web experiences. He has finished more than 1,000 works for about 25 organisations. The public archive shows a selection: more than 600 images and films, each on its own page and listed in the sitemaps.
 
@@ -46,7 +46,31 @@ Based in Erbil. Available across Kurdistan, Iraq, the Middle East and worldwide 
 - [Home / Design portfolio](https://bqurtas.com/) — full catalogue by discipline
 - [Design](https://bqurtas.com/design) — portfolio room
 - [Archive](https://bqurtas.com/archive/) — crawlable catalogue of individual image and video works
-- [The Journal](https://bqurtas.com/blog) — notes on type, place and practice
+- [The Journal](https://bqurtas.com/blog) — articles on Kurdish type, print, colour, motion, AI and photography, each in seven languages with its sources
+  - [Kurdish colour words: which henna do you mean?](https://bqurtas.com/blog/kurdish-colour-words) — Sixteen Sorani colour words with a first HEX value for each, the places where dictionaries disagree, and five steps to one agreed number.
+  - [Erbil’s golden hour lasts 50 to 57 minutes](https://bqurtas.com/blog/golden-hour-in-erbil) — Golden hour and sunset times in Erbil for every month of 2027, what mountains and roofs take away, and how to use the minutes that are left.
+  - [Animate Kurdish by the piece, not the letter](https://bqurtas.com/blog/moving-kurdish-letters) — How to animate Kurdish and Arabic text without breaking its joins: what After Effects and browsers do, six safe moves, timings and three faults to find.
+  - [How to photograph a two-second handshake](https://bqurtas.com/blog/the-handshake-photo) — What to prepare, where to stand, which moments to wait for and how to choose an official picture that is fair to both people.
+  - [Turn the title left: the spine of a Kurdish book](https://bqurtas.com/blog/spine-of-a-kurdish-book) — How to build the cover of an Arabic or Kurdish book that opens from the right: where the front goes, how wide the spine is, which way its title runs.
+  - [Why AI misspells Kurdish, and how to use it anyway](https://bqurtas.com/blog/ask-ai-for-the-picture) — Image models paint letters without knowing them, so take the picture from the machine and the words from a real Kurdish font, in four steps.
+  - [The pixel of a Kurdish kilim is not square](https://bqurtas.com/blog/loom-before-the-pixel) — Why kilim patterns climb in steps, how fine the grid of a loom really is, and how to draw an icon or a pattern on a grid of your own.
+  - [Three letters tell you if a font writes Kurdish](https://bqurtas.com/blog/kurdish-font-test) — A one-minute test for Sorani: which letters fail, how a borrowed letter breaks a word, and which fonts on a Mac pass.
+  - [Why your black prints grey, and which one to use](https://bqurtas.com/blog/black-is-not-one-colour) — Rich black, registration, small text and the black Photoshop mixes by itself: what each one is for, with recipes and ink limits.
+  - [A professional portrait: one window, three distances](https://bqurtas.com/blog/one-window-portrait) — Where to put the person, the white sheet and the camera, with settings for camera and phone and a plan for ten minutes.
+  - [Is this photo real? Five checks before you use it](https://bqurtas.com/blog/is-this-photo-real) — Made by AI, or real with the wrong caption? How to trace a picture, read its file and know what a digital signature proves.
+  - [Which way should time run in a Kurdish chart?](https://bqurtas.com/blog/does-time-run-left) — From right to left, and only time: what a study of about 1,200 people showed, which parts of a chart change sides, and how to turn one in Excel.
+  - [Text contrast is a number, and the sun lowers it](https://bqurtas.com/blog/contrast-is-a-number) — How to measure whether a text can be read, which ratio to choose for a room and for the street, and three tests with your eyes and a phone.
+  - [24, 25, 30 or 60 fps: the lamp and the screen decide](https://bqurtas.com/blog/frames-per-second) — Where the four frame rates come from, which shutter stops lamps flickering on 50-hertz mains, and which rate to use for phones, television and film.
+  - [٤ to read, 4 to dial: which digits for Kurdish?](https://bqurtas.com/blog/which-numerals-for-kurdish) — Three sets of digits and how each behaves: what suits a Kurdish book, poster, price list or video, and why a phone number can turn round.
+  - [Retouching a news photo: where forgery begins](https://bqurtas.com/blog/what-you-may-not-move) — What news agencies allow, what to ask about first, what is never done, and how to make room for a title without touching the picture.
+  - [How big must a letter be? Ask the distance](https://bqurtas.com/blog/letter-height-and-distance) — Letter heights for posters, shop signs and billboards at 3, 10, 30 and 100 metres, in Latin and in Sorani, and the pixels a picture needs.
+  - [The first Kurdish newspaper and its missing letter](https://bqurtas.com/blog/first-kurdish-newspaper) — What the paper Kurdistan looked like from 1898 to 1902, why one of its letters came and went with the presses, and what a designer can still learn.
+  - [An AI image prompt is a brief in seven parts](https://bqurtas.com/blog/a-prompt-is-a-brief) — Write to an image model as an art director writes to a photographer: a full example in seven lines, words to drop, and a table of light and lenses.
+  - [Neon green on screen, lettuce green on paper](https://bqurtas.com/blog/neon-green-on-paper) — Why bright RGB colours look dull in CMYK print, how much each one loses, what to ask the print shop, and four ways to get the brightness back.
+  - [A video that works on mute and sounds right](https://bqurtas.com/blog/sound-of-a-silent-video) — Build the silent version first, then set the loudness, the music and the cuts, so that whoever turns the sound on gets more than whoever does not.
+  - [Why Kurdish looks small beside English, and the fix](https://bqurtas.com/blog/kurdish-and-latin-on-one-page) — How much larger Arabic letters must be set beside Latin ones: two short measurements for size and weight, and starting values for line height and columns.
+  - [Seven ways to break a logo before the client does](https://bqurtas.com/blog/seven-ways-to-break-a-logo) — Seven tests, from one colour to thread and foil: how to run them, what passes, what fails, and one measurement that predicts most failures.
+  - [Print bleed: the three millimetres nobody sees](https://bqurtas.com/blog/three-millimetres) — What has to be right in a file before it goes to the print shop: bleed, safe area, folds, creep, pictures and fonts, with a list of ten checks.
 - [Biography](https://bqurtas.com/bio) — experience, tools, awards
 - [Prices and answers](https://bqurtas.com/answers) — costs, times, files, rights and how to start
 - [Website design in Erbil](https://bqurtas.com/website-design) — three websites to open, how the work runs and what decides the price

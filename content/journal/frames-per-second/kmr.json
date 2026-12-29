@@ -1,0 +1,139 @@
+{
+  "title": "24, 25, 30 an 60 fps: lambe û ekran biryar didin",
+  "subtitle": "Ev çar hejmar ji ku hatine, li ser tora elektrîkê ya 50 hertzî kîjan leza perdeyê nahêle lambe bilerizin û ji bo fîlm, televîzyon û telefonê kîjan baş e.",
+  "short": [
+    "Ji bo telefonê bi 30 freyman bikişîne û montaj bike: ekrana wê di saniyeyê de 60, 90 an 120 caran nû dibe û her sê li 30an dabeş dibin. Ji bo televîzyona 50 hertzî 25, ji bo hesta sînemayê 24.",
+    "Perdeya kamerayê (shutter) li gorî lambeyê eyar bike. Li Iraqê (50 hertz) ew dikare di saniyeyê de 100 caran bilerize: `1/50 s` û `1/100 s` ewle ne, `1/60 s` dikare şerîtên tarî bixe wêne.",
+    "Ji kamerayê heta derxistinê heman hejmara freyman biparêze. Dîmena 30 freymî di xeta demê ya 25 freymî de ji her şeş freyman yekê winda dike, û her tevgera ku divê rêkûpêk be qut qut dibe."
+  ],
+  "body": [
+    {
+      "p": "Di 2yê Mijdara 1936an de BBCyê li Londonê, li avahiya Alexandra Palace, dest bi weşana xwe ya televîzyonê kir. Lambeyên yek ji studyoyan bi ceyrana asayî ya tora elektrîkê dixebitîn, ku ronahiyê geş û lawaz dike, lê dîsa jî wêne nedilerizî. Sedema sereke, [wek ku endezyarên wê nivîsandiye](https://www3.eng.cam.ac.uk/~hemh1/logiebaird/The%20London%20Television%20Service.pdf), rîtm bû: kamerayê di saniyeyê de 50 caran dîmen skan dikir, bi 50 çerxên tora elektrîkê re hevaheng. Herdu skanan bi hev re wêneyekî temam çêdikir, ango freymek; ev dibe 25 freym di saniyeyê de (fps). Pergala hevrik a studyoya din 25 caran skan dikir û ji bo lambeyên wê ceyrana rasterast (DC) lazim bû."
+    },
+    {
+      "p": "Di studyoya yekem de lêdana lambe, kamera û ekranê yek bû. Îro her sê ji hev veqetiyane. Lambeyên li dora me hê jî li pey tora elektrîkê diçin, ku li Iraqê [50 hertz](https://www.worldstandards.eu/electricity/plug-voltage-by-country/iraq/) e, lê telefon wêneyê xwe di saniyeyê de 60, 90 an 120 caran ji nû ve xêz dike, li ku derê hatibe kirîn jî. Ji ber vê yekê êdî du bersivên pirsa kevn hene, û ji bo karê li welatekî 50 hertzî rêgez ev e."
+    },
+    {
+      "q": "Bila perdeya kamerayê li pey lambeyê here, û hejmara freyman li pey ekranê."
+    },
+    {
+      "fig": "frames",
+      "caption": "Saniyeyek ji heman tevgerê, bi çar hejmarên cuda yên freyman.",
+      "legend": [
+        "24 freym",
+        "25 freym",
+        "30 freym",
+        "60 freym"
+      ]
+    },
+    {
+      "h": "Yek raman li ser du torên elektrîkê: 25 û 30"
+    },
+    {
+      "p": "Pêşî fîlmê bideng hat. Deng lezeke sabît dixwaze, lewma di dawiya salên 1920î de Stanley Watkins, ku li Western Electricê dixebitî, pirsî ka sînema bi çi lezê dixebitin, û wek hejmareke guncav [90 fît (feet) fîlm di deqîqeyê de hilbijart](https://www.sportsvideo.org/2002/02/04/where-did-we-come-from/). Di yek fît fîlmê 35 mm de 16 wêne hene, û ev di saniyeyê de dibe 24 wêne. Diviyabû televîzyon bi prîza dîwêr ve bihata girêdan, lewma wê lêdana xwe ji wir girt: li Brîtanyayê nîvê 50an, li Amerîkayê nîvê 60an. Ev dibe 25 û 30."
+    },
+    {
+      "p": "Televîzyona rengîn hejmara duyem guherand. Di Hezîrana 1953yan de rûpeleke standarda Amerîkayê ya televîzyona rengîn ew daxist 29,97an, ango `30 × 1000/1001`, da ku kêmasiya ku deng û rengan bi hev re di hin televîzyonên reş û spî de çêdikir, neyê dîtin. Kamera hê jî herduyan dinivîsin. Xeta demê tam li gorî hejmara ku dosyeya te dibêje eyar bike, ji ber ku di saetekê de 29,97 û 30 bi 3,6 saniyeyan ji hev dûr dikevin."
+    },
+    {
+      "h": "Freym çiqas kêm bin, ewqas bêtir şêlîbûn lazim e"
+    },
+    {
+      "p": "Bila sernavek di saniyeyekê de ji serekî ekraneke bi firehiya 1080 pîkselan heta serê din here. Bi 24 freyman ew di her freymê de gaveke 45 pîkselî davêje, bi 25an 43, bi 30an 36 û bi 60an tenê 18. Çav gaveke wiha qebûl dike, heke keviya ku dilive di rê de şêlî bibe. Rêgeza kevn a kamerayên fîlman ji vir tê: bila perde bi qasî nîvê her freymê vekirî bimîne, ango 180 derece; ev bi 24 freyman dibe `1/48 s` û bi 25an `1/50 s`. Dema perde gelek kurttir vekirî bimîne, tevger zelal lê bêhedan dibe."
+    },
+    {
+      "p": "Bi 60 freyman gav ewqas biçûk in ku tevger wek avê diherike. Ev ji bo werzîşê, lîstikan û her tiştê ku li ser ekranê jor û jêr diçe baş e; dramayek bi 60 freyman dikare hesta weşaneke zindî bide. Di motion graphics de kes perdeyê ji te re venake, lewma şêlîbûna tevgerê (Motion Blur) veke û goşeya wê li ser 180 dereceyan bihêle."
+    },
+    {
+      "h": "Perdeyê li gorî lambeyê eyar bike"
+    },
+    {
+      "p": "Gelek lambe di her çerxa tora elektrîkê de du caran geş û lawaz dibin, [ango bi 50 hertzan 100 caran di saniyeyê de](https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial). Leza `1/50 s` du lêdanên temam ên ronahiyê kom dike û leza `1/100 s` yekê, lewma her freym heman ronahiyê digire. Leza `1/60 s` lêdanekê û du ji sê parên ya din digire. Hingê her rêzeke wêne beşeke cuda ya lêdanê digire, û şerîtên tarî hêdî hêdî li ser dîwêr digerin. Dema tu li bin lambeyan bi 30 freyman dikişînî, leza perdeyê li `1/50 s` sabît bike. Di ronahiya rojê de vegere nîvê freymê, ango `1/60 s`."
+    },
+    {
+      "note": "Hin lambeyên LED xwedî rîtma xwe ne, û jenerator jî her tim li 50 hertzan namîne. Berî merasîmê, li heman odeyê deh saniyeyan dîwarekî spî bikişîne û li şerîtên tarî bigere. Heke ew hem bi `1/50 s` hem jî bi `1/100 s` bimînin, wê lambeyê vemirîne."
+    },
+    {
+      "h": "Di telefonê de cihê 25an tune"
+    },
+    {
+      "p": "Berê ekranên telefonan 60 hertz bûn; [niha gelek ji wan digihîjin 90 an jî 120 hertzan](https://developer.android.com/media/optimize/performance/frame-rate). Her sê hejmar tam li 30an dabeş dibin, ti yek ji wan li 25an dabeş nabe, û tenê 120 li 24an dabeş dibe. Li ser ekraneke 60 hertzî her freyma vîdyoya 30 freymî du caran tê xêzkirin, yên vîdyoya 25 freymî bi rêzê 2, 2, 3, 2 û 3 caran; lewma dema kamera hêdî li dora xwe dizivire, wêne hinekî dilerize. Di lîsteya Appleê ya [hejmarên ku ekrana bilez a iPhoneê dikare nîşan bide](https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays) de 120, 80, 60, 48, 40, 30, 24 û kêmtir hene, 25 tune. Ji bo vîdyoya telefonê 30 çêtirîn e; 25 ya televîzyonê ye."
+    },
+    {
+      "table": {
+        "head": [
+          "Freym",
+          "Ji ku hatiye",
+          "Ji bo çi baş e",
+          "Perde li bin lambeyên me"
+        ],
+        "rows": [
+          [
+            "24",
+            "fîlmê bideng, dawiya salên 1920î",
+            "hesta sînemayê",
+            "`1/50 s`"
+          ],
+          [
+            "25",
+            "televîzyona 50 hertzî",
+            "televîzyon, weşana merasîman",
+            "`1/50 s`"
+          ],
+          [
+            "30",
+            "televîzyona 60 hertzî",
+            "telefon, vîdyoyên medyaya civakî",
+            "`1/50 s`"
+          ],
+          [
+            "60",
+            "lêdana ekranê",
+            "werzîş, lîstik, tevgera hêdî",
+            "`1/100 s`"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Heke tu hejmaran tevlihev bikî, freym winda dibin"
+    },
+    {
+      "p": "Hejmara freyman berî kişandinê hilbijêre. Heke dîmen ji berê ve hebe, ew biryarê dide. Fîlmê ku bi 24 freyman hatiye kişandin û bi 25an tê nîşandan, bi qasî ji sedî 4 bileztir diçe û dengê wî hinekî ziravtir dibe. Dîmena 30 freymî di xeta demê ya 25 freymî de ji her 30 freyman 5an winda dike, û tevgera ku divê rêkûpêk be di saniyeyê de pênc caran qut dibe. Dema berevajî be, di saniyeyê de 5 freym du caran tên nîşandan. Birînên ku li gorî [lêdana muzîkê](/blog/sound-of-a-silent-video) hatine danîn jî ji cihê xwe dilivin."
+    },
+    {
+      "p": "Sedema baş a tevlihevkirinê tevgera hêdî (slow motion) ye. Bi 50 freyman bikişîne û bi 25an nîşan bide: tevger du qat dirêjtir dibe û di navbera freyman de tiştekî çêkirî tune. Dîmena 60 freymî di xeta demê ya 30 freymî de du qat, di ya 25 freymî de 2,4 qat hêdîtir dibe. Li bin lambeyên me leza `1/100 s` bi kar bîne; bi 60 freyman rêyeke din tune, ji ber ku `1/50 s` ji freymê bi xwe dirêjtir e."
+    },
+    {
+      "h": "Freym du qat dibin, mezinahiya dosyeyê na"
+    },
+    {
+      "p": "Ji bo `1080p` YouTube bi 24, 25 an 30 freyman [8 megabît di saniyeyê de pêşniyar dike](https://support.google.com/youtube/answer/1722171?hl=en), bi 48, 50 an 60 freyman jî 12: freym du qat dibin, lê dane tenê qatek û nîv. Xêzkirin meseleyeke din e, ji ber ku divê kesek her freymê çêbike. Anîmator nîvê wan xêz nakin: ew «li ser duduyan» (on twos) dixebitin, ango yek nîgar ji bo du freyman. Ev bi 24 freyman dibe 12 nîgar di saniyeyê de, bi 30 freyman 15. Bi 25 freyman hesab rast dernakeve, lewma di her saniyeyê de carekê divê nîgarek sê freyman bimîne."
+    },
+    {
+      "h": "Bila telefona te bi xwe biryar bide"
+    },
+    {
+      "ol": [
+        "Anîmasyoneke pênc saniyeyî çêbike ku tê de [sernavek](/blog/moving-kurdish-letters) bi lezeke sabît ji serekî ekranê heta serê din diçe.",
+        "Wê du caran derxe, bi 25 û bi 30 freyman, her carê ji xeteke demê ya cuda.",
+        "Herduyan li ser telefona xwe veke, di wê sepanê de ku dê vîdyoyên te tê de bên dîtin.",
+        "Tenê li keviya sernav binêre. Wê hejmara freyman bihêle ku sernav pê bi nermî diherike."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gelo 60 fps ji 30 fps çêtir e?",
+      "a": "Nermtir e, ne çêtir. Ji bo werzîşê, lîstikan û planên ku tu dixwazî hêdî bikî, 60 bi kar bîne. Vîdyoya kesekî ku li ber kamerayê diaxive jê kêm feydeyê dibîne, lê du qat freym dixwaze."
+    },
+    {
+      "q": "Kîjan leza perdeyê (shutter) nahêle ku lambe di vîdyoyê de bilerizin?",
+      "a": "Li ser tora elektrîkê ya 50 hertzî, wek li Iraqê û Ewropayê, leza `1/50 s` an `1/100 s` bi kar bîne; li ser ya 60 hertzî, wek li Amerîkayê, leza `1/60 s` an `1/120 s`. Heke şerît bimînin, lambe xwedî rîtma xwe ye: wê biguherîne an di ronahiya rojê de bikişîne."
+    },
+    {
+      "q": "Ji bo Reelsa Instagramê 25 fps çêtir e an 30?",
+      "a": "Ji bo Reelsê 30 bi kar bîne. Ekrana telefonê di saniyeyê de 60, 90 an 120 caran nû dibe; her sê hejmar tam li 30an dabeş dibin, ti yek ji wan li 25an dabeş nabe. Vîdyoya bi 25 freyman jî tê barkirin, ji ber ku mercên Metayê [ji 23 heta 60 freyman di saniyeyê de](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media) qebûl dikin."
+    }
+  ]
+}

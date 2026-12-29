@@ -1,0 +1,141 @@
+{
+  "title": "Kürt kiliminin pikseli kare değil",
+  "subtitle": "Kilim desenleri neden basamak basamak yükselir, dokuma tezgâhının ızgarası aslında ne kadar sıktır, kendi ızgaranızda ikon ya da desen nasıl çizilir.",
+  "short": [
+    "İlikli dokunan kilimde her renk kendi kenarından geri döner. Dikey kenar ilik bırakır, uzun ilik dokumayı zayıflatır; şekiller bu yüzden kısa basamaklarla yükselir.",
+    "Tezgâh aynı zamanda bir ızgaradır. Tescilli Hakkâri kiliminde 10 cm’de yaklaşık 40 çözgü ve 230 atkı vardır; bir hücrenin eni, boyunun neredeyse altı katıdır.",
+    "İkon ya da tekrar eden desen için önce ızgarayı belirleyin, iki eğimle yetinin, zemini motif kadar özenle çizin, küçük boyutta deneyin ve motifin geldiği yeri yazın."
+  ],
+  "body": [
+    {
+      "p": "Senendec’de dokunmuş ince bir kilimi ışığa tutun: kafes gibi dizilmiş küçük açıklıklar görebilirsiniz. Kentin çarşısındaki halıcılar bunu, dokumanın ne kadar ince olduğunu göstermek için yapar. Bu açıklıklar hasar değil, iliktir; yan yana iki alanın iplikleri aynı dikey kenardan geri dönünce oluşur. Kilim desenlerinin basamak basamak yükselmesinin nedeni bu küçük boşluktur."
+    },
+    {
+      "h": "Dikey kenar ilik bırakır"
+    },
+    {
+      "p": "Çözgü, tezgâha gerilen sağlam ipliklerdir. Atkı ise bunların bir altından bir üstünden geçen, çözgü görünmez olana kadar vurulup sıkıştırılan renkli ipliktir. İlikli dokumada her renk yalnızca kendi alanında çalışır: kenara kadar gider, son çözgünün çevresinden dolanıp geri gelir. Komşu renk de her sırada aynı yerden dönerse ikisini birbirine bağlayan bir şey kalmaz ve aralarında bir ilik açılır."
+    },
+    {
+      "fig": "stepped",
+      "caption": "Tezgâhta basamaklı bir baklava ve aynı baklavanın piksellerle çizilmiş hâli.",
+      "legend": [
+        "Çözgü",
+        "Atkı",
+        "İki rengin buluştuğu yerde kısa bir ilik",
+        "Aynı baklava, piksellerle"
+      ]
+    },
+    {
+      "p": "Uzun ilik dokumanın zayıf yeridir; dokumacı bu yüzden ilik büyümeden kenarı yana kaydırır. Reyhane Mirabootalebi, [Kürt düz dokumaları üzerine araştırmasında](https://udspace.udel.edu/items/99f3db47-d95e-4ad0-bf75-321ab66bc036) sınırı yaklaşık bir santimetre olarak veriyor; daha uzun bir çizgi küçük basamaklarla kurulmak zorunda. Baklavalar, üçgenler ve dişli kenarlar buradan doğar. Dokumacı [Marla Mallett](https://web.archive.org/web/20151223045030/http://www.marlamallett.com/techniques.htm), aynı biçimlere Anadolu’da da eski Peru’da da rastlandığını, çünkü bunları tekniğin kendisinin istediğini yazıyor."
+    },
+    {
+      "h": "Izgara dikeyde yataydan daha sıktır"
+    },
+    {
+      "p": "İplikleri sayarsanız kilimi bir ekran gibi okuyabilirsiniz. [Hakkâri kiliminin](https://ci.turkpatent.gov.tr/files/legacy/GeographicalSigns/8e84210c-6bca-452c-9cf8-17e8df9da440.pdf) resmî tescil belgesi 10 cm’de 38 ila 42 çözgü ve 230 atkı veriyor. Londra’daki Victoria ve Albert Müzesi (V&A) kendi parçalarının ipliklerini saymış. Biz de eni bir çözgü, boyu bir atkı olan tek bir hücrenin ölçüsünü bulmak için 100 mm’yi bu sayıların her birine böldük."
+    },
+    {
+      "table": {
+        "head": [
+          "Dokuma",
+          "10 cm’deki ızgara",
+          "Bir hücre",
+          "En-boy oranı"
+        ],
+        "rows": [
+          [
+            "Kilim, Hakkâri",
+            "40 × 230",
+            "2,5 × 0,43 mm",
+            "5,8:1"
+          ],
+          [
+            "Kilim, belki Senendec, V&A `321-1896`",
+            "74 × 400",
+            "1,4 × 0,25 mm",
+            "5,4:1"
+          ],
+          [
+            "Kilim, belki Kürdistan, V&A `857-1876`",
+            "110 × 480",
+            "0,9 × 0,21 mm",
+            "4,4:1"
+          ],
+          [
+            "Düğümlü halı, belki Kürdistan, V&A `390-1880`",
+            "33 × 43 düğüm",
+            "3,0 × 2,3 mm",
+            "1,3:1"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Hücreler geniş ve basıktır; atkı her geçişte bir çözgünün üstünde görünür, bir sonrakinin altında kaybolur. Bu yüzden Hakkâri ızgarasında kesintisiz en ince çizgi iki atkıdır, kendi hesabımıza göre 0,9 mm; dikey bir kenar ise yana ancak tam bir çözgü kadar, yani 2,5 mm atlayabilir. [Tablodaki en sık dokunmuş kilim](https://collections.vam.ac.uk/item/O138434/carpet-unknown/) bir inçe 120 atkı sığdırıyor; bu, web sayfalarının esas aldığı [inç başına 96 pikselden](https://www.w3.org/TR/css-values-3/) fazla. Enine ise bir inçte yalnızca 28 çözgüsü var."
+    },
+    {
+      "q": "Kilimin de bir çözünürlüğü vardır, ama iki yönde aynı değildir."
+    },
+    {
+      "p": "En tanınmış kent kilimleri Senendec, Bicar ve Savucbulak (bugünkü Mahabad) atölyelerinden çıktı. Senendec’de ince yün ve eğri atkı, Hakkâri’ye baklavalarını ve çengellerini veren ilikli dokumanın aynısıyla yaprak ve çiçek çizer. İkon tasarımcısı da aynı seçimle karşılaşır: `16 px` boyutunda ızgarayı kabul edin, `512 px` boyutunda eğriyi çizin."
+    },
+    {
+      "h": "Tezgâh bilgisayardan önce komut alıyordu"
+    },
+    {
+      "p": "Joseph-Marie Jacquard [tezgâhının patentini 1804’te aldı](https://www.scienceandindustrymuseum.org.uk/objects-and-stories/jacquard-loom): karttaki delik bir çözgü ipliğini kaldırıyor, delik yoksa iplik aşağıda kalıyordu. Charles Babbage da Analitik Makine’sini delikli kartlarla beslemeyi tasarlamıştı. İngilizce “picture element” (görüntü ögesi) sözünün kısaltması olan piksel kelimesi ise çok daha gençtir. Onu [basılı bir metinde ilk kez 1965’te](https://dicklyon.com/tech/Photography/Pixel-SPIE06-Lyon.pdf) Jet İtki Laboratuvarı’ndan (JPL) Fred Billingsley kullandı."
+    },
+    {
+      "p": "Sayılar bugün tezgâha geri dönmüş durumda. Mirabootalebi, Ocak 2019’da Senendec’in kenarındaki Naysar’da, basılı rakamlarla dolu kâğıtlara bakarak ipekten bir resim düğümleyen bir dokumacıyı ziyaret etti. Her sayı bir rengi ve bir yeri gösteriyordu: 585 sıranın her birinde 800 düğüm, toplam 57 renk. Kendi hesabımıza göre bu 468.000 düğüm eder: yarım megapikselden az, ama beş aya varan bir iş. Dokumacılar buna bilgisayar halısı diyor."
+    },
+    {
+      "h": "Adlar anlamlardan daha güvenilirdir"
+    },
+    {
+      "p": "Arkeolog James Mellaart’ın öncülük ettiği 1989 tarihli bir kitap, Anadolu kilim motiflerinin kökenini 8.000 yıl geriye, duvar resimlerine götürüyordu; bu resimlerin birçoğu yalnızca Mellaart’ın kendi çizimlerinden biliniyor. Mallett [çizimleri dokuma tezgâhıyla sınadı](https://web.archive.org/web/20160304031622/http://www.marlamallett.com/ch.htm): birçoğunda dikey çizgiler ilikli dokuma için fazla uzundu."
+    },
+    {
+      "p": "Hakkâri tescil belgesi anlamlar da veriyor, örneğin altı kollu yıldız için evlilik, ama bunlara kaynak göstermiyor. Adlar daha iyi belgelenmiş. Bir kilim [adını](https://dergipark.org.tr/tr/download/article-file/1145546) motifinden, yörede yetişen bir çiçekten ya da onu dokuyan aşiretten alır. İki ad işin ne kadar zor olduğunu anlatır: Canbezar “can usandıran”, Kesneker ise “kimsenin yapamadığı” demektir. Bu yüzden adı ve yeri yazın; anlam da yazacaksanız yanına onu kimin verdiğini ya da bunun bilinmediğini ekleyin."
+    },
+    {
+      "h": "Önce ızgarayı belirleyin, sonra çizin"
+    },
+    {
+      "ol": [
+        "İkon için `24 × 24` kare, desen için tam sayıda kareden oluşan bir tekrar birimi alın. Basamak bir kare ya da daha fazlasıdır, hiçbir zaman yarım kare değildir. Ölçüler kendi pratik kuralımız.",
+        "İki eğimle yetinin: bir kare yana, bir kare yukarı 45° verir; iki kare yana, bir kare yukarı yaklaşık 27°. Başka açı kullanmayın.",
+        "Az renk kullanın. Hakkâri tescil belgesi altı yaygın renk sayıyor: kırmızı, bordo, lacivert, kahverengi, siyah ve beyaz; bunlara üç de tali renk ekliyor. Komşu renklerin yalnızca tonu değil, [açıklığı da farklı olmalı](/blog/contrast-is-a-number).",
+        "Zemini de çizin. Kilimde boş bir arka plan yoktur: zemin, motifle aynı atkı sıralarında dokunur. İki baklavanın arasında kalan şekle bakın, o da bir motif olabilecek hâle gelene kadar düzeltin.",
+        "Kaydırarak ve yatay çevirerek tekrarlayın. V&A’daki [`322-1896`](https://collections.vam.ac.uk/item/O115769/carpet-unknown/) numaralı parçada, üç küçük dal taşıyan bantlarla iki tam ve iki yarım dal taşıyan bantlar birbirini izler. Müzenin `321-1896` numaralı parçasında ise motifler sıradan sıraya yön değiştirir.",
+        "İkona `16 px` boyutunda, basılı desene 2 cm boyunda bakın. Baklava lekeye dönüşüyorsa bir basamak eksiltin, eğimi koruyun."
+      ]
+    },
+    {
+      "note": "Gerçek bir kilimi piksele çevirecekseniz her hücreye bir kare vermeyin: Hakkâri ızgarasında baklava, olması gerekenden neredeyse altı kat uzun çıkar. Bir kare, bir çözgü ile yaklaşık altı atkının karşılığıdır."
+    },
+    {
+      "h": "Motifi almadan önce etiketini yazın"
+    },
+    {
+      "p": "Lolan Sipan’ın 2004’te Erbil Kalesi’nde kurduğu Kürt Tekstil Müzesi, parçalarının etiketine türü, aşireti ve tarihi Kürtçe, Arapça ve İngilizce yazıyor: desen ödünç alan herkes için iyi bir örnek. Siz de [`321-1896`](https://collections.vam.ac.uk/item/O67201/carpet-unknown/) kaydında “belki Kürdistan” diyen V&A kadar dürüst olun. Ad da korunabilir: Hakkâri kilimi 2023’ten beri Türkiye’de tescilli bir coğrafi işarettir."
+    },
+    {
+      "p": "Evden başlayın: bir kilimin üstüne enlemesine bir cetvel koyun ve bir santimetredeki kabarık çizgileri sayın. Her kabarık çizgi bir çözgüdür; bulduğunuz sayı, desenin çizildiği çözünürlüktür. En uzun dikey kenarı bulup ölçün. Sonra kilimi ışığa tutun."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kilim desenleri neden geometriktir?",
+      "a": "Kilimlerin çoğu ilikli dokunur: her renk kendi kenarından geri döner, dikey kenar da ilik bırakır. Baklavalar, üçgenler ve basamaklar ilikleri kısa, dokumayı sağlam tutar. Dokumacılar ince iplik ve eğri atkıyla kıvrımlı yapraklar ve çiçekler de dokur."
+    },
+    {
+      "q": "Kilim ile halı arasındaki fark nedir?",
+      "a": "Kilimde deseni atkının kendisi oluşturur, bu yüzden dokuma düzdür. Halının ise havı vardır: kısa iplik parçaları sıra sıra çözgülere düğümlenir."
+    },
+    {
+      "q": "Kürt halı ve kilim motifleri ne anlama gelir?",
+      "a": "Motiflerin anlamları, adları kadar iyi belgelenmemiştir. Hakkâri kiliminin Türkiye’deki tescil belgesi altı kollu yıldızın evliliği simgelediğini söylüyor, ama kaynak göstermiyor. Basamaklı baklava tek başına Kürt motifi sayılmaz: ilikli dokuma bu biçime elverişli olduğu için ona dünyanın birçok yerinde rastlanır."
+    }
+  ]
+}

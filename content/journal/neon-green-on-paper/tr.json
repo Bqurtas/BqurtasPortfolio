@@ -1,0 +1,60 @@
+{
+  "title": "Ekranda neon yeşili, kâğıtta marul yeşili",
+  "subtitle": "Parlak RGB renkler CMYK baskıda neden soluk çıkar, hangi renk ne kadar kaybeder, matbaaya ne sormalı; bir de parlaklığı geri kazanmanın dört yolu.",
+  "short": [
+    "Ekran, rengi ışık yayarak oluşturur; mürekkep ise ışık yutarak. Cyan ile sarı mürekkebin kâğıtta verebileceği hiçbir yeşil `#39FF14` kadar parlak değildir.",
+    "Kimse bir renge gönlünü kaptırmadan önce baskıyı matbaanızın profiliyle ekranda görün; buna ekran provası denir. Kuşe kâğıtta `C50 M0 Y100 K0` karışımıyla başlayın.",
+    "Marka yeşilini basılı bir renk örneğinden seçin, ekran kodunu ondan üretin. Parlasın istiyorsanız neon mürekkebin, neon tonerin ya da neon kâğıdın parasını verin."
+  ],
+  "body": [
+    {"p": "El ilanı matbaadan geldi. Telefondaki yeşilin kodu `#39FF14` idi, sanki kendi pilini taşıyan bir renk. Kâğıtta ise marul yaprağının yeşili duruyor. Matbaada kimse hata yapmadı: o yeşili, Avrupa’da kuşe kâğıt için yaygın olarak kullanılan verilerle dönüştürün, `#70B62C` dolayında bir renk çıkar. Bir ekranın ya da mürekkebin gösterebildiği renklerin tümüne renk gamı (gamut) denir; sizin yeşiliniz mürekkebin renk gamının dışında kalıyor."},
+    {"h": "Ekran ışık ekler, mürekkep ışık eksiltir"},
+    {"p": "Telefonda beyaz, lambanın sonuna kadar açık olmasıdır. Tam yeşil bu ışığın yaklaşık %72’sini korur, çünkü gözümüz parlaklıkta en büyük payı yeşile verir. Kâğıtta beyaz, kâğıdın kendisidir; üzerine basılan her mürekkep bir filtredir: cyan kırmızı ışığı yutar, sarı mürekkep mavi ışığı, geriye yeşil kalır. İkisi üst üste dolu basıldığında, yani `C100 M0 Y100 K0` karışımında, çıplak kâğıttan dönen ışığın yaklaşık %21’i kalır. Bu sayıyı da aşağıdakileri de `Coated FOGRA39` profiliyle kendimiz hesapladık."},
+    {"p": "Demek ki daha çok mürekkep çare değil. Tam sarıya %20 cyan ekleyin: ışığın %68’i hâlâ geri döner, ama göz buna sarı der. Cyan %50’ye çıkınca taze bir yeşil elde edersiniz, ışık da %46’ya iner. Aradaki hiçbir basamak aynı anda hem yeşil hem parlak değildir."},
+    {"q": "Ekranda yeşil güçlendikçe parlaklaşır, mürekkepte güçlendikçe koyulaşır."},
+    {"h": "Haritada mürekkebin ulaşamadığı bir köşe var"},
+    {"p": "Gözün görebildiği bütün renkleri bir harita gibi çizin, ortaya bir at nalı çıkar. Ekran bu haritadan bir üçgen keser; sRGB standardında üçgenin yeşil köşesi `x 0.30, y 0.60` noktasındadır. Kuşe kâğıda ofset baskı daha küçük, daha yamru yumru bir alanı doldurur, neon köşesi dışarıda kalır. Buna karşılık baskı başka bir yerde biraz öne geçer: dolu basılmış cyan, sRGB ekranın tam yetişemediği bir mavidir. Harita düz olduğundan, yolda ne kadar ışık kaybolduğunu da gösteremez."},
+    {"fig": "gamut", "caption": "CIE 1931 renk diyagramı, sadeleştirilmiş hâliyle: ekran üçgeninin neon köşesinin altında mürekkep yoktur.", "legend": ["Gözün görebildiği bütün renkler", "sRGB ekranın gösterebildikleri", "Kuşe kâğıda ofset baskının verebildikleri", "Neon yeşili, baskının ulaştığı alanın dışında"]},
+    {"p": "Rastgele seçilmiş bir milyon ekran rengini aynı profilden geçirdik: her 100 renkten 43’ü `ΔE 3` değerinden fazla kaydı. ΔE iki renk arasındaki mesafedir, burada `CIEDE2000` formülüyle hesaplandı; 3 ise bir renge “değişmedi” diyebilmek için bizim koyduğumuz sınırdır."},
+    {"h": "Herkes yeşilden yakınır, mavi daha çok kaybeder"},
+    {"p": "Kâğıt yalnızca ışığı değil, kromayı, yani rengin canlılığını da alır. Tablodaki karışımlar, kuşe kâğıt için bizim önerdiğimiz başlangıç noktalarıdır; son sözü deneme baskısı söyler."},
+    {"table": {
+      "head": ["Ekranda", "Başlangıç karışımı", "Kâğıtta beklenen"],
+      "rows": [
+        ["`#39FF14` neon yeşili", "`C50 M0 Y100 K0`", "Yaklaşık `#95C11F`, canlılığın %64’ü"],
+        ["`#0047FF` elektrik mavisi", "`C100 M70 Y0 K0`", "Yaklaşık `#004F9F`, %45"],
+        ["`#7B2CFF` menekşe", "`C75 M85 Y0 K0`", "Yaklaşık `#633D91`, %42"],
+        ["`#FF5F1F` parlak turuncu", "`C0 M70 Y95 K0`", "Yaklaşık `#EC671A`, %86"],
+        ["`#FFD400` sarı", "`C0 M15 Y95 K0`", "Yaklaşık `#FFD500`, tamamı"]
+      ]
+    }},
+    {"p": "Sarı, kırmızı ve turuncu bu yolculuğu iyi atlatır: onlara dayanan bir marka telefonda da afişte de neredeyse aynı görünür. Kaplamasız kâğıtta ise tablodaki bütün renkler daha fazla kaybeder: aynı karışım, Adobe’nin `Uncoated FOGRA29` profiliyle, neon yeşilinin canlılığından geriye yalnızca %49 bırakır."},
+    {"h": "Kaybı matbaadan önce ekranda görün"},
+    {"ol": [
+      "Matbaaya hangi profille çalıştığını sorun. Profil, belli bir kâğıt türüne yapılan belli bir baskıyı tanımlayan küçük bir dosyadır. Kuşe kâğıt için [Avrupa Renk İnisiyatifi (ECI)](https://eci.org/doku.php_id=en_downloads.html) biri eski, biri yeni iki profil sunuyor: eskisi, 2006 tarihli `FOGRA39` verilerine dayanan `ISO Coated v2`; yenisi, 2015 tarihli `FOGRA51` verilerine dayanan `PSO Coated v3`.",
+      "Photoshop’ta `View > Proof Setup > Custom` (Görünüm > Prova Ayarı > Özel) yolunu izleyip o profili seçin. Önceden hangisinin seçili olduğuna da bakın: Adobe’nin Kuzey Amerika için varsayılanı, Amerikan dergilerini basan makineler için hazırlanmış `U.S. Web Coated (SWOP) v2` profilidir.",
+      "En parlak renginize bakarken `Proof Colors` komutunu açıp kapatın. Arada gördüğünüz sıçrama, kâğıdın alıp götüreceği paydır.",
+      "Logoları ve düz renkleri `Relative Colorimetric` (Göreli Kolorimetrik), fotoğrafları `Perceptual` (Algısal) seçeneğiyle dönüştürün."
+    ]},
+    {"p": "İki seçenek de kâğıda sığmayan renklere ne olacağını belirler. `Perceptual` bütün renk aralığını sığana kadar sıkıştırır, böylece renkler arasındaki ilişkiyi korur. `Relative Colorimetric` basılabilen renklere dokunmaz, ötekileri kâğıdın gösterebildiği alanın kıyısına çeker. Bizim neon yeşilinde fark etmedi: Adobe’nin `Coated FOGRA39` profilinde ikisi de `C62 M0 Y100 K0` verdi. Sarıda ise fark etti: `Perceptual` %6 cyan katarak onu kirletti, `Relative Colorimetric` temiz bıraktı."},
+    {"note": "Ekran provası da sonuçta ışıktan ibarettir. Ona güvenmeden önce ekranın yanında beyaz bir kâğıt tutun ve iki beyaz aynı görünene kadar ekranın parlaklığını kısın."},
+    {"h": "Parlasın istiyorsanız neonun parasını verin"},
+    {"p": "Neon renk, ışığı bir dalga boyunda alır, daha uzun bir dalga boyunda geri verir; bu ışık olağan yansımanın üstüne eklenir. Ölçüm cihazı böylece %100’den yüksek bir değer okuyabilir; cyan ile sarı buna hiç ulaşamaz. Ama eser koruma uzmanları on iki floresan suluboyayı denediğinde o parlama akkor ampulün altında yok oldu, renklerin çoğu da çabuk soldu. Neonu kısa ömürlü, içeride duracak işlere saklayın."},
+    {"ul": [
+      "Neon (floresan) mürekkep. `Pantone 802 C` bir neon yeşilidir ve kendi kalıbını ister; ya makinenin beşinci ünitesinde basılır ya da dört renkli makinede kâğıt ikinci kez baskıya girer. Fiyatı hem onunla hem onsuz sorun.",
+      "Neon toner, düşük tirajlı işler için. Xerox bazı dijital baskı makineleri için [floresan cyan, magenta ve sarı](https://www.xerox.com/en-us/digital-printing/insights/fluorescent-colors) satıyor; cyan bu sarıyla karışınca yeni bir yeşil veriyor.",
+      "Neon kâğıt. Burada parlayan, kâğıdın kendisidir; [tek başına siyah mürekkep](https://www.onlineprinters.ie/c/material-guide/neon-paper) yeter.",
+      "Koyu bir komşu, üstelik bedava. Beyaz kâğıt, yanındaki her yeşili olduğundan koyu gösterir. Aynı yeşili siyah üzerinde deneyin ve [kontrastı ölçün](/blog/contrast-is-a-number)."
+    ]},
+    {"h": "Baskıyı doğru ışığın altında değerlendirin"},
+    {"p": "Öğleyin doğru görünen yeşil, akşam sıcak ışıklı ampulün altında sarıya kaçar. Matbaacılar rengi `D50` altında, yani standart bir gün ışığında değerlendirir; koşulları, en son 2025’te yenilenen [`ISO 3664`](https://committee.iso.org/standard/83759.html?browse=ics) belirler. Böyle bir lambanız yoksa provaya da bitmiş baskıya da aynı pencerenin önünde, günün aynı saatinde bakın."},
+    {"p": "Yüksek tirajlı bir işten önce onay provası isteyin: `ISO 12647-7` standardına göre yapılan ve üzerinde ölçüm için bir sıra renk kutucuğu bulunan dijital bir baskı. Provayı siz de matbaacı da imzalarsınız; anlaşmazlık çıkarsa basılan tabakayı onun yanına koyarsınız. Neon mürekkepte ise o mürekkepten kendi kâğıdınıza bir parça sürülmesini isteyin."},
+    {"h": "Yeşili önce kâğıtta seçin"},
+    {"p": "Bugün marka dosyanızı açın, en parlak rengini bulun ve ekran provasını çalıştırın. Renk bozuluyorsa basılı bir renk kartelası alın, orada da hoşunuza giden yeşili bulun, karışımını yazın; ekran kodunu en son, bu karışımdan üretin. Ofsetin en güvenilir yeşili, iki mürekkebin tramsız, dolu basılmasıyla çıkar: `C100 M0 Y100 K0`, ekranda yaklaşık `#009640`. Ekranda daha parlak bir yeşil kullanabilirsiniz, yeter ki kendi kodu olsun. [Turkuaz ile kına rengi](/blog/kurdish-colour-words) de böyle seçilir."}
+  ],
+  "faq": [
+    {"q": "Neon yeşilinin CMYK kodu nedir?", "a": "Böyle bir kod yok: neon yeşili, dört mürekkebin basabildiği renklerin dışındadır. Kuşe kâğıtta `C50 M0 Y100 K0` ile başlayın, sonuç `#95C11F` rengine yakın çıkar; ya da `Pantone 802 C` gibi bir neon mürekkep isteyin."},
+    {"q": "Mavi baskıda neden mor çıkıyor?", "a": "Çünkü magentası fazla. `C100 M100 Y0 K0` karışımı `#312783` rengine yakın bir menekşe verir. Kendi pratik kuralımız: magentayı cyan değerinin en az 30 puan altında tutun, `C100 M70 Y0 K0` karışımında olduğu gibi."},
+    {"q": "Dosyayı RGB gönderirsem yeşil daha parlak çıkar mı?", "a": "Dört renkli baskı makinesinde çıkmaz. Dosya nasıl olsa aynı mürekkeplere dönüştürülür, yalnızca daha geç ve başka birinin eliyle. Matbaanın profiliyle kendiniz dönüştürün, kaybı parasını ödemeden görürsünüz."}
+  ]
+}

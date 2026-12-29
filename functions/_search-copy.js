@@ -25,7 +25,7 @@ export const SEARCH_COPY = {
     other: { t: 'Flex Banners & Other Print Design | Barakat Qurtas', d: 'Other graphic design work by Barakat Qurtas in Erbil, Kurdistan: flex banners, type experiments and pieces outside the main categories.' },
     certificate: { t: 'Certificates & Credentials | Barakat Qurtas, Designer', d: 'Professional certificates held by Barakat Qurtas, graphic designer in Erbil: graphic design, digital marketing, photography, video editing, generative AI.' },
     bio: { t: 'About Barakat Qurtas | Kurdish Graphic Designer, Erbil', d: 'Barakat Qurtas is a Kurdish graphic designer in Erbil, in practice since 2014. Experience, tools, honours, press and print credits, each with its source.' },
-    blog: { t: 'Design Journal | Barakat Qurtas, Erbil, Kurdistan', d: 'Notes by Barakat Qurtas, graphic designer in Erbil, Kurdistan, on typography, design, technology and the everyday practice of the craft.' },
+    blog: { t: 'Kurdish Design Journal: Type, Print, AI | Barakat Qurtas', d: 'Articles on Kurdish type, print, colour, motion, AI and photography from Barakat Qurtas, graphic designer in Erbil, with measurements and sources.' },
     contact: { t: 'Hire a Graphic Designer in Erbil | Barakat Qurtas', d: 'Start a logo, brand identity, book cover, poster or social media project with Barakat Qurtas in Erbil. Email or WhatsApp; replies within 48 hours.' },
     behance: { t: 'Behance Projects & Case Studies | Barakat Qurtas', d: 'Every Behance project by Barakat Qurtas, graphic designer in Erbil, page by page: brand identity, book covers, posters, photography and websites.' }
   },
@@ -43,7 +43,7 @@ export const SEARCH_COPY = {
     other: { t: 'بانێری فلێکس و کارە چاپییەکانی تر | بەرەکات قورتاس', d: 'کارەکانی تری دیزاینی گرافیک لەلایەن بەرەکات قورتاس لە هەولێر، کوردستان: بانێری فلێکس، تاقیکردنەوەی تایپ و ئەو کارانەی لە بەشەکانی تردا نین.' },
     certificate: { t: 'بڕوانامە و شایستەنامەکان | بەرەکات قورتاس', d: 'بڕوانامە پیشەییەکانی بەرەکات قورتاس، دیزاینەری گرافیک لە هەولێر: دیزاینی گرافیک، مارکێتینگی دیجیتاڵ، وێنەگری، مۆنتاژی ڤیدیۆ و زیرەکیی دەستکرد.' },
     bio: { t: 'بەرەکات قورتاس کێیە؟ دیزاینەری گرافیک لە هەولێر', d: 'بەرەکات قورتاس بابەکر دیزاینەری گرافیکی کوردە لە هەولێر و لە ٢٠١٤ـەوە کار دەکات. ئەزموون، ئامراز، ڕێزلێنان و سەرچاوەکانی لێرە ببینە.' },
-    blog: { t: 'بلۆگی دیزاین | بەرەکات قورتاس، هەولێر', d: 'تێبینییەکانی بەرەکات قورتاس، گرافیک دیزاینەر لە هەولێر، کوردستان، لەسەر تایپۆگرافی، دیزاین، تەکنەلۆجیا و کاری ڕۆژانەی ئەم پیشەیە.' },
+    blog: { t: 'بلۆگی دیزاین، چاپ، مۆشن و AI | بەرەکات قورتاس', d: 'وتار لەسەر فۆنتی کوردی، چاپ، ڕەنگ، مۆشن، AI و وێنەگرتن لە بلۆگی بەرەکات قورتاس، گرافیک دیزاینەر لە هەولێر، هەموویان بە پێوانە و سەرچاوەوە.' },
     contact: { t: 'پەیوەندی بە دیزاینەری گرافیک لە هەولێر | بەرەکات قورتاس', d: 'پڕۆژەی لۆگۆ، ناسنامەی براند، بەرگی کتێب، پۆستەر یان سۆشیال میدیا لەگەڵ بەرەکات قورتاس لە هەولێر دەست پێ بکە. ئیمەیڵ یان واتساپ؛ وەڵام لە ٤٨ کاتژمێردا.' },
     behance: { t: 'پڕۆژەکانی Behance | بەرەکات قورتاس، دیزاینەری گرافیک', d: 'هەموو پڕۆژەکانی بەرەکات قورتاس، گرافیک دیزاینەر لە هەولێر، لە Behance لاپەڕە بە لاپەڕە: ناسنامەی براند، بەرگی کتێب، پۆستەر، وێنەگری و ماڵپەڕ.' }
   },
@@ -61,7 +61,7 @@ export const SEARCH_COPY = {
     other: { t: 'Bannerên Flex û Karên Din ên Çapê | Barakat Qurtas', d: 'Karên din ên sêwirana grafîk ji Barakat Qurtas li Hewlêrê, Kurdistan: bannerên flex, ceribandinên tîpografîk û karên li derveyî beşên sereke.' },
     certificate: { t: 'Sertîfîka û Bawername | Barakat Qurtas', d: 'Sertîfîkayên pîşeyî yên Barakat Qurtas, sêwirmendê grafîk li Hewlêrê: sêwirana grafîk, marketînga dîjîtal, wênekêşî, montaja vîdyoyê û AI-ya afirîner.' },
     bio: { t: 'Barakat Qurtas kî ye? Sêwirmendê Grafîk li Hewlêrê', d: 'Barakat Qurtas sêwirmendekî grafîk ê Kurd e li Hewlêrê û ji 2014an ve dixebite. Ezmûn, amûr, xelat, çapemenî û çavkaniyên wan li vir in.' },
-    blog: { t: 'Rojnivîska Sêwiranê | Barakat Qurtas, Hewlêr', d: 'Têbiniyên Barakat Qurtas, sêwirmendê grafîk li Hewlêrê, Kurdistan, li ser tîpografî, sêwiran, teknolojî û karê rojane yê vê pîşeyê.' },
+    blog: { t: 'Bloga Sêwiranê: çap, tevger û AI | Barakat Qurtas', d: 'Gotar li ser fontên kurdî, çap, reng, tevger, AI û wênekêşiyê, ji bloga Barakat Qurtas, sêwirmendê grafîk li Hewlêrê, bi pîvan û çavkaniyan.' },
     contact: { t: 'Têkilî bi Sêwirmendê Grafîk re, Hewlêr | Barakat Qurtas', d: 'Dest bi projeya logo, brand, bergê pirtûkê, poster an medyaya civakî bi Barakat Qurtas re li Hewlêrê bike. E-name an WhatsApp; bersiv di 48 saetan de.' },
     behance: { t: 'Projeyên Behance | Barakat Qurtas, Sêwirmendê Grafîk', d: 'Hemû projeyên Behance yên Barakat Qurtas, sêwirmendê grafîk li Hewlêrê, rûpel bi rûpel: nasnameya brandê, bergên pirtûkan, poster, wênekêşî û malper.' }
   },
@@ -79,7 +79,7 @@ export const SEARCH_COPY = {
     other: { t: 'لافتات فليكس وأعمال طباعية أخرى | بركات قرطاس', d: 'أعمال تصميم جرافيك أخرى من بركات قرطاس في أربيل، كردستان: لافتات فليكس، تجارب خطية وأعمال لا تندرج ضمن الأقسام الرئيسية.' },
     certificate: { t: 'الشهادات والمؤهلات المهنية | بركات قرطاس', d: 'الشهادات المهنية لبركات قرطاس، مصمم جرافيك في أربيل: تصميم الجرافيك، التسويق الرقمي، التصوير، مونتاج الفيديو والذكاء الاصطناعي التوليدي.' },
     bio: { t: 'من هو بركات قرطاس؟ مصمم جرافيك كردي في أربيل', d: 'بركات قرطاس بابكر مصمم جرافيك كردي في أربيل، يعمل منذ ٢٠١٤. الخبرة والأدوات والتكريمات والمصادر الموثّقة في صفحة واحدة.' },
-    blog: { t: 'مدونة التصميم | بركات قرطاس، أربيل', d: 'ملاحظات بركات قرطاس، مصمم جرافيك في أربيل، كردستان، عن التايبوغرافيا والتصميم والتقنية والممارسة اليومية لهذه المهنة.' },
+    blog: { t: 'مدونة التصميم والطباعة والذكاء الاصطناعي | بركات قرطاس', d: 'مقالات عن الخط الكردي والطباعة واللون والموشن والذكاء الاصطناعي والتصوير من مدونة بركات قرطاس، مصمم جرافيك في أربيل، بقياسات ومصادر.' },
     contact: { t: 'تواصل مع مصمم جرافيك في أربيل | بركات قرطاس', d: 'ابدأ مشروع شعار، هوية بصرية، غلاف كتاب، ملصق أو سوشيال ميديا مع بركات قرطاس في أربيل. بريد إلكتروني أو واتساب؛ الرد خلال ٤٨ ساعة.' },
     behance: { t: 'مشاريع Behance | بركات قرطاس، مصمم جرافيك', d: 'جميع مشاريع Behance لبركات قرطاس، مصمم جرافيك في أربيل، صفحةً بعد صفحة: الهوية البصرية، أغلفة الكتب، الملصقات، التصوير والمواقع.' }
   },
@@ -97,7 +97,7 @@ export const SEARCH_COPY = {
     other: { t: 'Bâches et autres travaux imprimés | Barakat Qurtas', d: 'Autres travaux de design graphique de Barakat Qurtas à Erbil, Kurdistan : bâches publicitaires, essais typographiques et pièces hors des grandes catégories.' },
     certificate: { t: 'Certificats et qualifications | Barakat Qurtas, graphiste', d: 'Certificats professionnels de Barakat Qurtas, graphiste à Erbil : design graphique, marketing numérique, photographie, montage vidéo et IA générative.' },
     bio: { t: 'Qui est Barakat Qurtas ? Graphiste kurde à Erbil', d: 'Barakat Qurtas est un graphiste kurde installé à Erbil, en activité depuis 2014. Parcours, outils, distinctions, presse et crédits d’édition, sources à l’appui.' },
-    blog: { t: 'Journal de design | Barakat Qurtas, Erbil', d: 'Notes de Barakat Qurtas, graphiste à Erbil, Kurdistan, sur la typographie, le design, la technologie et la pratique quotidienne du métier.' },
+    blog: { t: 'Journal de design : typo, impression, IA | Barakat Qurtas', d: 'Typographie kurde, impression, couleur, motion design, IA et photo : les articles de Barakat Qurtas, graphiste à Erbil, avec mesures et sources.' },
     contact: { t: 'Engager un graphiste à Erbil | Barakat Qurtas', d: 'Lancez un projet de logo, d’identité de marque, de couverture de livre ou d’affiche avec Barakat Qurtas à Erbil. E-mail ou WhatsApp ; réponse sous 48 h.' },
     behance: { t: 'Projets Behance et études de cas | Barakat Qurtas', d: 'Tous les projets Behance de Barakat Qurtas, graphiste à Erbil, page par page : identité de marque, couvertures de livres, affiches, photographie et sites web.' }
   },
@@ -115,7 +115,7 @@ export const SEARCH_COPY = {
     other: { t: 'Branda Afişler ve Diğer Baskı İşleri | Barakat Qurtas', d: 'Erbil, Kürdistan’da Barakat Qurtas’ın diğer grafik tasarım işleri: branda afişler, tipografi denemeleri ve ana kategorilerin dışında kalan çalışmalar.' },
     certificate: { t: 'Sertifikalar ve Yeterlilikler | Barakat Qurtas', d: 'Erbil’de grafik tasarımcı Barakat Qurtas’ın mesleki sertifikaları: grafik tasarım, dijital pazarlama, fotoğraf, video kurgu ve üretken yapay zekâ.' },
     bio: { t: 'Barakat Qurtas Kimdir? Erbil’de Kürt Grafik Tasarımcı', d: 'Barakat Qurtas, Erbil’de yaşayan ve 2014’ten beri çalışan Kürt grafik tasarımcıdır. Deneyim, araçlar, ödüller, basın ve yayın künyeleri kaynaklarıyla burada.' },
-    blog: { t: 'Tasarım Günlüğü | Barakat Qurtas, Erbil', d: 'Erbil, Kürdistan’da grafik tasarımcı Barakat Qurtas’tan tipografi, tasarım, teknoloji ve mesleğin gündelik pratiği üzerine notlar.' },
+    blog: { t: 'Tasarım Günlüğü: tipografi, baskı, AI | Barakat Qurtas', d: 'Kürtçe tipografi, baskı, renk, hareketli grafik, yapay zekâ ve fotoğraf üzerine yazılar; Erbil’de grafik tasarımcı Barakat Qurtas’tan, kaynaklarıyla.' },
     contact: { t: 'Erbil’de Grafik Tasarımcı ile Çalışın | Barakat Qurtas', d: 'Logo, marka kimliği, kitap kapağı, afiş veya sosyal medya projenizi Erbil’de Barakat Qurtas ile başlatın. E-posta veya WhatsApp; 48 saat içinde yanıt.' },
     behance: { t: 'Behance Projeleri | Barakat Qurtas, Grafik Tasarımcı', d: 'Erbil’de grafik tasarımcı Barakat Qurtas’ın tüm Behance projeleri, sayfa sayfa: marka kimliği, kitap kapakları, afişler, fotoğraf ve web siteleri.' }
   },
@@ -133,7 +133,7 @@ export const SEARCH_COPY = {
     other: { t: 'Flexbanderoller och övrigt tryck | Barakat Qurtas', d: 'Övriga grafiska arbeten av Barakat Qurtas i Erbil, Kurdistan: flexbanderoller, typografiska experiment och arbeten utanför huvudkategorierna.' },
     certificate: { t: 'Certifikat och yrkesmeriter | Barakat Qurtas', d: 'Yrkescertifikat som Barakat Qurtas, grafisk designer i Erbil, innehar: grafisk design, digital marknadsföring, fotografi, videoredigering och generativ AI.' },
     bio: { t: 'Vem är Barakat Qurtas? Kurdisk grafisk designer i Erbil', d: 'Barakat Qurtas är en kurdisk grafisk designer i Erbil, verksam sedan 2014. Erfarenhet, verktyg, utmärkelser, press och bokkrediteringar med källor.' },
-    blog: { t: 'Designjournal | Barakat Qurtas, Erbil', d: 'Anteckningar av Barakat Qurtas, grafisk designer i Erbil, Kurdistan, om typografi, design, teknik och hantverkets vardag.' },
+    blog: { t: 'Designjournal: typografi, tryck, AI | Barakat Qurtas', d: 'Artiklar om kurdisk typografi, tryck, färg, motion graphics, AI och foto från Barakat Qurtas, grafisk designer i Erbil, med mätningar och källor.' },
     contact: { t: 'Anlita en grafisk designer i Erbil | Barakat Qurtas', d: 'Starta ett projekt för logotyp, varumärkesidentitet, bokomslag eller affisch med Barakat Qurtas i Erbil. E-post eller WhatsApp; svar inom 48 timmar.' },
     behance: { t: 'Behance-projekt | Barakat Qurtas, grafisk designer', d: 'Alla Behance-projekt av Barakat Qurtas, grafisk designer i Erbil, sida för sida: varumärkesidentitet, bokomslag, affischer, fotografi och webbplatser.' }
   }

@@ -117,7 +117,7 @@ window.BQ_LOCAL_SEO_I18N = {
     "local.services.title":"ناسنامە، چاپ و مۆشن","local.services.body":"دیزاینی لۆگۆ و ناسنامەی براند، ئەدیتۆریاڵ و کتێب، پۆستەر، بانگەشە، کەمپەینی سۆشیاڵ، وێنەگرافی، ڤیدیۆ و موشن گرافیک.",
     "local.languages.title":"کوردی، عەرەبی و ئینگلیزی","local.languages.body":"دیزاینی دووزمانی و چەندزمانی کە ڕێز لە پیتی کوردی، عەرەبی و لاتینی دەگرێت و هیچ کامیان بە لاوەکی ناگرێت.",
     "local.faq.eye":"پرسیارە باوەکان","local.faq.title":"بە دوای دیزاینەری گرافیک لە هەولێر دەگەڕێیت؟",
-    "local.q1":"بەرەکات قورتاس کێیە؟","local.a1":"بەرەکات قورتاس دیزاینەرێکی کوردی گرافیک و مۆشنە لە هەولێر؛ زیاتر لە دە ساڵ ئەزموون و زیاتر لە ١٠٠٠ کاری تەواوکراوی هەیە لە ساڵی ٢٠١٤ەوە.",
+    "local.q1":"بەرەکات قورتاس کێیە؟","local.a1":"بەرەکات قورتاس دیزاینەرێکی کوردی گرافیک و مۆشنە لە هەولێر؛ زیاتر لە دە ساڵ ئەزموون و زیاتر لە ١٠٠٠ کاری تەواوکراوی هەیە لە ساڵی ٢٠١٤ـەوە.",
     "local.q2":"چ خزمەتگوزارییەکی دیزاینی گرافیک بەردەستە؟","local.a2":"ناسنامەی براند، لۆگۆ، کتێب و لاپەڕەسازی، پۆستەر، چاپ، کەمپەینی بانگەشە، سۆشیاڵ میدیا، وێنەگرافی، دەستکاری ڤیدیۆ و موشن گرافیک.",
     "local.q3":"لە دەرەوەی هەولێر و کوردستان کار دەکەیت؟","local.a3":"بەڵێ. پڕۆژە لە سەرانسەری کوردستان و عێراق وەردەگیرێت، هاوکاریی دوورەوەش بۆ کڕیارانی ڕۆژهەڵاتی ناوەڕاست و جیهان بەردەستە.",
     "local.q4":"چۆن بەرەکات قورتاس بەکاربهێنم؟","local.a4":"جۆری پڕۆژە، ئامانج، ماوە و بودجە لە پەڕەی پەیوەندی بنێرە. لە ماوەی ٤٨ کاتژمێردا وەڵامی داواکارییە جددییەکان دەدرێتەوە.","local.contact":"دەستپێکردنی پڕۆژە"
@@ -1208,6 +1208,14 @@ window.I18N_EXTRA_D = {
  "en": {
   "float.designer": "Designer · Hewlêr",
   "blog.months": "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec",
+  "blog.tag.typography": "Typography",
+  "blog.tag.colour": "Colour",
+  "blog.tag.print": "Print",
+  "blog.tag.design": "Design",
+  "blog.tag.motion": "Motion",
+  "blog.tag.ai": "AI",
+  "blog.tag.photography": "Photography",
+  "blog.tag.political-photography": "Political photography",
   "float.album": "{n} works · click to open",
   "blog.min": "{n} MIN",
   "blog.minRead": "{n} MIN READ",
@@ -1503,7 +1511,7 @@ window.I18N_EXTRA_MOTION248 = {
     "svc.identity":"Marka Kimliği & Logo","svc.identity.desc":"Her temas noktasında açık kalan özgün işaretler ve esnek kimlik sistemleri.","svc.identity.a":"Logo ve kelime markası","svc.identity.b":"Tipografi ve renk sistemleri","svc.identity.c":"Kılavuz ve kırtasiye",
     "svc.editorial":"Editoryal & Baskı","svc.editorial.desc":"Tek bir kapaktan tam yayına kadar hiyerarşi, ritim ve yer duygusu taşıyan basılı işler.","svc.editorial.a":"Kitap ve editoryal düzen","svc.editorial.b":"Afiş ve kültürel baskı","svc.editorial.c":"Ambalaj ve üretim",
     "svc.campaign":"Kampanya & Sosyal","svc.campaign.desc":"İlk ana görselden son sosyal gönderiye veya etkinlik uygulamasına kadar tutarlı kampanya sistemleri.","svc.campaign.a":"Reklam kampanyaları","svc.campaign.b":"Sosyal medya sistemleri","svc.campaign.c":"Etkinlik ve kamusal iletişim",
-    "svc.motion":"Hareket, Görsel ve Yapay Zeka","svc.motion.desc":"Kimliğin karakterini kaybetmeden onu genişleten görsel ve hareket çalışmaları, ölçülü yapay zeka araştırmasıyla desteklenir.","svc.motion.a":"Video kurgu ve hareket","svc.motion.b":"Fotoğraf ve rötuş","svc.motion.c":"Yapay zeka destekli görsel geliştirme",
+    "svc.motion":"Hareket, Görsel ve Yapay Zekâ","svc.motion.desc":"Kimliğin karakterini kaybetmeden onu genişleten görsel ve hareket çalışmaları, ölçülü yapay zekâ araştırmasıyla desteklenir.","svc.motion.a":"Video kurgu ve hareket","svc.motion.b":"Fotoğraf ve rötuş","svc.motion.c":"Yapay zekâ destekli görsel geliştirme",
     "svc.cta":"Bir projeyi konuşalım","soft.eye":"Yazılım deneyimi","soft.title":"İşin arkasındaki <em>araçlar</em>.","soft.link":"Tüm deneyimi gör"
   },
   sv:{
@@ -1641,8 +1649,8 @@ window.I18N_EXTRA_LOCALIZE320 = {
     "menu.rooms":"Odalar / 01—06","menu.cover":"Menü kapağı",
     "menu.note.design":"Seçilmiş tasarım ve görsel sistemler","menu.note.work":"Özetten sisteme kimlik incelemeleri","menu.note.brandboard":"Ücretsiz iki dilli kimlik başlangıcı","menu.note.blog":"Tipografi, yer ve pratik üzerine notlar","menu.note.bio":"Deneyim, araçlar, ödüller ve biyografi","menu.note.contact":"Açık ve yararlı bir konuşma başlat",
     "gallery.loading":"Galeri yükleniyor…","gallery.archive":"Tüm arşivi görüntüle ↗","lm.more":"Daha fazla yükle",
-    "svc.identity.sub":"İşaretler ve kimlik sistemleri","svc.editorial.sub":"Kitaplar, afişler ve üretim","svc.campaign.sub":"Kampanyalar ve sosyal sistemler","svc.motion":"Hareket, görsel ve yapay zeka","svc.motion.desc":"Kimliğin karakterini kaybetmeden onu genişleten görsel ve hareket çalışmaları, ölçülü yapay zeka araştırmasıyla desteklenir.","svc.motion.c":"Yapay zeka destekli görsel geliştirme","svc.motion.sub":"Hareket, görsel ve yapay zeka",
-    "hero.ai":"Yapay zeka","hero.ai.short":"YZ","tab.ai":"YZ","chat.status":"Çevrimiçi · anında yanıt verir"
+    "svc.identity.sub":"İşaretler ve kimlik sistemleri","svc.editorial.sub":"Kitaplar, afişler ve üretim","svc.campaign.sub":"Kampanyalar ve sosyal sistemler","svc.motion":"Hareket, görsel ve yapay zekâ","svc.motion.desc":"Kimliğin karakterini kaybetmeden onu genişleten görsel ve hareket çalışmaları, ölçülü yapay zekâ araştırmasıyla desteklenir.","svc.motion.c":"Yapay zekâ destekli görsel geliştirme","svc.motion.sub":"Hareket, görsel ve yapay zekâ",
+    "hero.ai":"Yapay zekâ","hero.ai.short":"YZ","tab.ai":"YZ","chat.status":"Çevrimiçi · anında yanıt verir"
   },
   sv:{
     "profile.role":"Grafisk formgivare",
@@ -1717,7 +1725,7 @@ if (window.TABCARD_I18N) {
     kmr:{ tag:'Aqil · Ezmûn', desc:'Poster, vîdyo û ezmûnên dîtbarî bi alîkariya aqilmendiya çêkirî — di demek nêz de.' },
     ar:{ tag:'ذكاء · تجارب', desc:'ملصقات وفيديو وتجارب بصرية بمساعدة الذكاء الاصطناعي — قريباً.' },
     fr:{ tag:'IA · Expériences', desc:'Affiches, vidéos et expériences visuelles assistées par IA — bientôt.' },
-    tr:{ tag:'YZ · Denemeler', desc:'Yapay zeka destekli afişler, videolar ve görsel denemeler — yakında.' },
+    tr:{ tag:'YZ · Denemeler', desc:'Yapay zekâ destekli afişler, videolar ve görsel denemeler — yakında.' },
     sv:{ tag:'Artificiell intelligens · Experiment', desc:'Affischer, video och visuella experiment med artificiell intelligens — snart.' }
   };
   Object.keys(BQ_AI_CARDS).forEach(function(l){ if (window.TABCARD_I18N[l]) window.TABCARD_I18N[l].ai = BQ_AI_CARDS[l]; });

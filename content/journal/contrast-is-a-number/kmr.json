@@ -1,0 +1,64 @@
+{
+  "title": "Kontrasta nivîsê hejmarek e û tav wê dadixe",
+  "subtitle": "Çawa tê pîvan ka nivîsek tê xwendin an na, kîjan rêje ji bo odeyê û kîjan ji bo kolanê divê, û sê ceribandin bi çavên te û bi telefonekê.",
+  "short": [
+    "Herdu rengan bipîve. Amûra kontrastê bersivê ji `1:1` heta `21:1` dide: nivîsa asayî `4.5:1` dixwaze, nivîsa mezin û îkon `3:1`.",
+    "Ev hejmar ji bo odeyê ye. Li gorî hesabê me, li ser telefonekê di nîvroyeke ewrî de `4.54:1` dadikeve nêzîkî `2.75:1`; lewma ji bo xwendina li derve `7:1` an zêdetir hilbijêre.",
+    "Nivîsa spî li ser her wêneyê ku di bin qateke reş a ji sedî 54 de ye tê xwendin. Nivîsa biçûk a soranî gewrekî tarî wek `#333333` dixwaze, ji ber ku nîşanên wê ji tîpan vekirîtir derdikevin."
+  ],
+  "body": [
+    {"p": "Di Sibata 2026an de bernameyekê ji bo [rapora salane ya WebAIMê](https://webaim.org/projects/million/) li rûpela sereke ya milyonek malperan nihêrî. Di ji sedî 83,9ê wan de wê nivîseke ku ji bo zemîna xwe zêde vekirî bû dît, bi navînî 34 caran di rûpelekê de. Çavê mirovan tevlî vî karî nebû: bernameyê tenê hejmarek dabeşî hejmareke din kir. Tu jî dikarî heman tiştî bikî, berî ku kesek gazinan bike."},
+    {"h": "Kontrast ronahiyê dipîve, ne reng"},
+    {"p": "Ji bo çavên me ji sedî 72yê spiyê ekranê ronahiya kesk e, ji sedî 21ê wî ya sor û ji sedî 7ê wî ya şîn. Di zerê `#FFD400` de tenê şîn û hinek kesk kêm in, lewma ew ji sedî 68ê wê ronahiyê diparêze û di rûpela spî de dihele. WCAG rêbernameya webê ya gihîştina hemû kesan e, û [formula wê](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) ji sedî 5 li her yekî ji herdu rengan zêde dike, paşê tevahiya mezintir dabeşî ya biçûktir dike. Encam ji `1:1` dest pê dike û heta `21:1` diçe, ku reşê li ser spî ye."},
+    {"ul": [
+      "`4.5:1` ji bo nivîsa asayî.",
+      "`3:1` ji bo nivîsa mezin, ango ji `24 px` pê ve, an bi tîpên stûr ji `18.66 px` pê ve, û ji bo bişkok, îkon û xêzên grafîkan.",
+      "`7:1` ji bo nivîsa asayî di asta AAA de, ku asta herî hişk e."
+    ]},
+    {"p": "Çima 4,5? Standardeke kevintir a ekranan ji bo çavên saxlem `3:1` dixwest. WCAGê ji bo çavên ku tûjiya wan daketiye nîvî, wek ku di heştê saliyê de asayî ye, [parek ji bo ewlehiyê lê zêde kir](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): ji wan re carek û nîv ewqas kontrast divê, û 3 × 1,5 dike 4,5. Hejmar ber bi jor ve nayên giroverkirin: `#777777` li ser spî `4.48:1` ye û derbas nabe, `#767676` `4.54:1` ye û derbas dibe."},
+    {"fig": "contrast", "caption": "Zerê peyva yekem û ya dawî heman zer e; tenê zemîn guheriye.", "legend": ["Zerê `#FFD400` li ser spî, `1.43:1`", "Gewrê `#949494` li ser spî, `3.03:1`", "Gewrê `#767676` li ser spî, `4.54:1`", "Heman zer li ser `#111111`, `13.19:1`"]},
+    {"h": "Her reng an bi tîpên reş derbas dibe an bi yên spî"},
+    {"p": "Kontrasta rengekî ya bi spî re û ya bi reşê temam re bi hev bicarîne: encam her tim 21 e, lewma pîvanek du bersivan dide. Keskê `#009640` bi spî re `3.86:1` ye, ku ji bo tîpên biçûk kêm e. Heke tu 21 dabeşî 3,86 bikî, 5,44 derdikeve: tîpên reş li ser heman kesk derbas dibin. Ji ber ku 4,5 × 4,5 tenê dike 20,25, ti rengê sade bi herduyan re têk naçe. Rengê brandê wek xwe dimîne; herî zêde rengê tîpan diguhere."},
+    {"h": "Sor li ser kesk: reng dimîne, ronahî winda dibe"},
+    {"p": "Sorê `#E30613` li ser spî bê pirsgirêk e, bi `4.88:1`. Li ser wî keskî ew dibe `1.26:1`: sor ji sedî 17ê ronahiya spî dide, kesk ji sedî 22yê, lewma tenê ton wan ji hev cuda dike. Ji bo tîpên biçûk ev kêm e, heta ji bo çavê ku hemû rengan dibîne jî. Di [lêkolîneke 2025an](https://doi.org/10.1167/iovs.66.4.3) de 94 kesan nivîsa erebî ya sor li ser keskekî bi heman ronahiyê xwend. Leza wan bi qasî ya reşê li ser spî bû, lê ji wan re tîpên nêzîkî carek û nîv ewqas mezin lazim bûn, hinekî jî ji ber ku tebeqeya kesk tarîtir bû."},
+    {"p": "Di korbûna rengan a sor û kesk de ton jî diçilmise. Di nav kesên ku bi eslê xwe ji bakurê Ewropayê ne de ev korbûn li cem [nêzîkî ji sedî 8ê mêran û ji sedî 0,5ê jinan](https://medlineplus.gov/genetics/condition/color-vision-deficiency/) heye. Li Hewlêrê [lêkolîneke 2013an](https://jjbs.hu.edu.jo/files/v6n3/Paper%20Number11m.pdf) 1.856 xwendekar kontrol kirin û ew li cem ji sedî 8,47ê kuran û ji sedî 1,37ê keçan dît. Alaya Kurdistanê çareyê nîşan dide: şerîteke spî di navbera sor û kesk de."},
+    {"h": "Di formulê de ji sedî 5 ronahiya ofîsekê ye"},
+    {"p": "Ew ji sedî 5 ronahiya odeyê ye ku ji ekranê vedigere. WCAGê ew ji [standarda sRGB](https://www.w3.org/Graphics/Color/sRGB) girtiye, ku ofîseke bi 200 lux ronahî tîne ber çavan. Di bin esmanekî ewrî de [nêzîkî 20.000 lux](https://learn.microsoft.com/en-us/previous-versions/windows/win32/sensorsapi/understanding-and-interpreting-lux-values) hene. Cam beşek ji wê ronahiyê wek hev dixe ser tîpan û zemînê, lewma rêjeya rastîn `(Lw + Lr) / (Lb + Lr)` ye: rengê vekirîtir û rengê tarîtir, her yek digel ronahiya ku vedigere."},
+    {"p": "Wek mînak [iPhone 16](https://support.apple.com/en-us/121029) bigire, ku spiyê wê di rewşa asayî de digihîje `1000 cd/m²`. Cama telefonê [nêzîkî ji sedî 4,5ê](https://api.creol.ucf.edu/Publications/12305.pdf) ronahiyê vedigerîne: 20.000 lux dabeşî π bike û ji sedî 4,5ê encamê bigire, 286 li herdu rengan zêde dibe. Gewrê `#767676` bi xwe 181 dide, û `(1000 + 286) / (181 + 286)` dibe `2.75:1`. Bi geşiya herî bilind a telefonê ya li derve, 2.000, ew dibe `3.52:1`; li ser telefoneke kevintir a bi 500 tenê `2.09:1`. Hesab yê me bi xwe ye; di ti rewşê de nivîs nikare 4,5 biparêze."},
+    {"table": {
+      "head": ["Nivîs li ser zemînê", "Di amûrê de", "Nîvroya ewrî, `1000 cd/m²`"],
+      "rows": [
+        ["`#111111` li ser spî", "`18.88:1`", "`4.40:1`"],
+        ["`#FFD400` li ser `#111111`", "`13.19:1`", "`3.32:1`"],
+        ["`#E30613` li ser spî", "`4.88:1`", "`2.85:1`"],
+        ["`#767676` li ser spî", "`4.54:1`", "`2.75:1`"],
+        ["`#009640` li ser spî", "`3.86:1`", "`2.53:1`"],
+        ["`#949494` li ser spî", "`3.03:1`", "`2.21:1`"],
+        ["`#FFD400` li ser spî", "`1.43:1`", "`1.33:1`"],
+        ["`#E30613` li ser `#009640`", "`1.26:1`", "`1.13:1`"]
+      ]
+    }},
+    {"p": "Heta `#111111` li ser spî jî dikeve bin hejmara 4,5 ku ode dixwaze. Li derve kontrasta zêde tune ku mirov dest jê berde, lewma ji bo ekranên li kolanê `7:1` ji xwe re bike sînorê jêrîn; `3.33:1` jê dimîne. [Rêveberiya rêyan a Amerîkayê](https://www.fhwa.dot.gov/publications/research/safety/03065/03.cfm) ji bo nîşanên li ser ekranên otomobîlan heman du hejmaran dide: herî kêm `3:1`, çêtir `7:1`."},
+    {"q": "Amûra kontrastê ronahiya ofîsê hesab dike; dibe ku xwendevanê te li ber tavê be."},
+    {"p": "Kaxeza mat ji vê yekê rizgar e. Tav ronahiya kaxezê û ya hibirê bi heman rêjeyê zêde dike, lewma poster nîvro heman kontrasta ku li hundir hebû diparêze. Lamînasyona biriqok neynikê vedigerîne: li cihê ku esman tê de xuya dike, şewqvedan her tiştî dinixumîne. Ji bo postera li kolanê ya mat bixwaze."},
+    {"h": "Di wêne de hejmara her cihî cuda ye"},
+    {"p": "Li ser wêneyekî paşxane di bin her tîpê de diguhere. Li cihê herî xirab bipîve: ji bo tîpên spî ew cihê herî vekirî yê li pişt wan e. An jî qateke reş têxe navberê: bi opasîteya ji sedî 54 spiyê temam jî dibe `#757575`, û tîpên spî digihîjin `4.61:1`. Ji bo sernavekî mezin ji sedî 42 bes e, `3.03:1` (hesabê me bi xwe, ji bo qateke di moda `Normal` de). Ji bo ku wêne pir tarî nebe, gradyanê, ango derbasbûna nerm a rengan, bi kar bîne: li pişt peyvan bi hêza tam, li derveyî wan qet tune."},
+    {"h": "V-ya biçûk ji tîpa xwe vekirîtir e"},
+    {"p": "Amûr koda reng dixwîne, ne pîkselan. Me tîpa ڕ bi fonta Noto Naskh Arabic, bi `16 px` û bi rengê `#767676` ji bo ekraneke bi hejmareke asayî ya pîkselan nivîsand û encam pîva. Tîpê hejmara xwe `4.54:1` parast. V-ya biçûk a li bin wê, ku ji pîkselekê ziravtir e û bi spiyê dora xwe re tevlihev dibe, li nêzîkî `3:1` ma. Bi `#333333` v nêzîkî `5:1` diparêze; em pêşniyar dikin ku nivîsa biçûk a soranî ji wir dest pê bike."},
+    {"p": "Ekranên telefonan, ku pîkselên wan pir nêzîkî hev in, û tîpên stûrtir piraniya vê pirsgirêkê çareser dikin. Lê kontrast nikare cihê mezinahiyê bigire, ku [li gorî dûrahiyê diguhere](/blog/letter-height-and-distance), û nikare fonteke ku [tîpa ڕ ji fonteke din deyn dike](/blog/kurdish-font-test) jî rast bike."},
+    {"h": "Sê ceribandin bi çavan û telefonê"},
+    {"ol": [
+      "Çavên xwe nîvî bigire heta ku tîp şêlî bibin. Ya ku pêşî winda dibe kontrasta wê ji hemûyan qelstir e, û divê girîngiya wê jî ji hemûyan kêmtir be.",
+      "Ekrana telefonê bike gewr. [Li iPhoneê](https://support.apple.com/111773): `Settings > Accessibility > Display & Text Size > Color Filters > Grayscale`. [Li Androidê](https://support.google.com/accessibility/android/answer/11183305): `Settings > Accessibility > Color & motion > Color correction > Grayscale`. Nivîsa ku winda dibe tenê bi tona xwe li ber çavan bû.",
+      "Nîvro li derve, bila kesekî ku nivîs nedîtiye wê ji telefonê bi dengekî bilind bixwîne. Li ku derê raweste, cotê te yê qels li wir e."
+    ]},
+    {"note": "Ji bo ceribandina gewr fermana Desaturate (rakirina rengan) bi kar neyne. [Di moda Lightness de](https://docs.gimp.org/3.0/en/gimp-filter-desaturate.html) ew navîniya kanala herî xurt û ya herî qels digire: zerê `#FFD400` dibe `#808080` û wisa xuya dike ku li ser spî `3.95:1` ye."},
+    {"h": "Hejmarê li kêleka reng binivîse"},
+    {"p": "Tiştê ku te herî dawî weşandiye veke û nivîsa wî ya herî vekirî bibîne. Herdu rengan têxe [amûra WebAIMê](https://webaim.org/resources/contrastchecker/), an jî bi bernameya belaş [Colour Contrast Analyser](https://vispero.com/colour-contrast-analyser/) wan ji her tiştê li ser ekrana xwe hilde. Heke kontrasta cot têrê neke, pêşî nivîsê tarîtir bike. Paşê encamê di dosyeya brandê de li kêleka reng binivîse: `#767676`, `4.54:1`, nivîsa asayî, tenê ji bo hundir."}
+  ],
+  "faq": [
+    {"q": "Ji bo nivîsê rêjeya kontrastê ya baş çend e?", "a": "Ji bo nivîsa asayî herî kêm `4.5:1`, ji bo nivîsa mezin `3:1`. Ji bo xwendina dirêj û ji bo ekranên li derve `7:1` an zêdetir ji xwe re bike armanc."},
+    {"q": "Divê logo jî li gorî rêgezên kontrastê be?", "a": "Na, WCAG logoyan li derveyî vê rêgezê dihêle, lê tenê logoyê bi xwe: sernav, biha an bişkoka bi rengê brandê hejmara asayî dixwaze."},
+    {"q": "`WCAG 3` dê van hejmaran biguherîne?", "a": "Dibe ku biguherîne. Di reşnivîsa 10ê Îlona 2026an de formula kontrastê hê nehatiye diyarkirin, û tê payîn ku ew mezinahî û stûrahiya tîpan jî hesab bike. Heta hingê `WCAG 2.2` û hejmara wê `4.5:1` derbasdar in."}
+  ]
+}

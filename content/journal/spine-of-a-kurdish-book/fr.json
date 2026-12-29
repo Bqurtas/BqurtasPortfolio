@@ -1,0 +1,179 @@
+{
+  "title": "Le dos d’un livre kurde : tournez le titre à gauche",
+  "subtitle": "Monter la couverture d’un livre arabe ou kurde qui s’ouvre par la droite : où va la première de couverture, quelle largeur donner au dos et de quel côté tourner le titre.",
+  "short": [
+    "À plat et vue de l’extérieur, la couverture d’un livre en sorani est celle d’un livre anglais dans un miroir : première de couverture à gauche, dos au milieu, quatrième à droite.",
+    "La largeur du dos, c’est le nombre de feuillets multiplié par l’épaisseur d’un seul, plus la couverture. Sur un papier de 0,1 mm, 240 pages font 12 mm, environ 12,6 mm avec la couverture.",
+    "Tournez le titre en sorani vers la gauche, le haut des lettres du côté de la première. Il part alors de la tête et se lit à l’endroit quand le livre est posé à plat, première sur le dessus."
+  ],
+  "body": [
+    {
+      "p": "Posez un livre en kurde sorani à plat sur une table, première de couverture sur le dessus, et faites le tour jusqu’à son côté droit, celui du dos. Si le titre se présente à l’endroit, quelqu’un a réfléchi à son orientation. S’il a la tête en bas, il a sans doute été copié sur un dos anglais."
+    },
+    {
+      "h": "La première de couverture est à gauche"
+    },
+    {
+      "p": "Une couverture est une feuille d’un seul tenant, qui enveloppe les pages. Vue de l’extérieur, celle d’un livre anglais montre la quatrième de couverture à gauche, puis le dos, puis la première. Un livre en sorani est relié par le bord droit, et l’ordre s’inverse : première, dos, quatrième. À l’intérieur, la page 1 est une page de gauche. Cherchez de quel côté se trouve le dos sur les [couvertures de livres de ce site](/design)."
+    },
+    {
+      "fig": "book-wrap",
+      "caption": "La couverture à plat, vue de l’extérieur : un livre kurde en haut, un livre anglais en bas.",
+      "legend": [
+        "Première de couverture",
+        "Dos",
+        "Quatrième de couverture"
+      ]
+    },
+    {
+      "p": "L’erreur qui coûte cher, c’est de partir d’un gabarit anglais. À l’écran, rien ne choque ; une fois le tirage relié, tous les exemplaires ont leur première de couverture à l’arrière. Dans le [gabarit pour la lecture de droite à gauche](https://kdp.amazon.com/help/topic/G201953020) de KDP, le service d’autoédition d’Amazon, la première est à gauche du dos."
+    },
+    {
+      "note": "Faites l’essai, il prend une demi-minute : pliez une feuille `A4` en deux, tenez-la avec le pli à droite et écrivez « بەرگ » (couverture) sur le devant. Dépliez-la et regardez la face extérieure : la première de couverture en est la moitié gauche."
+    },
+    {
+      "h": "Comptez les feuillets, pas les pages"
+    },
+    {
+      "p": "Un feuillet porte deux pages, donc 240 pages font 120 feuillets. Multipliez leur nombre par l’épaisseur d’un seul : sur un papier de 0,1 mm, le bloc intérieur mesure 12 mm. La couverture compte deux fois, devant et derrière ; un papier couché de 300 g/m² fait environ 0,3 mm, et le dos passe à 12,6 mm. Si vous multipliez par le nombre de pages, vous obtenez un dos presque deux fois trop large."
+    },
+    {
+      "p": "Les pages s’impriment sur de grandes feuilles, pliées ensuite en cahiers : le nombre de pages doit donc être un multiple de 4 et, en offset, le plus souvent de 16. Notre exemple compte 15 cahiers de 16 pages. Ne dessinez le dos qu’une fois la pagination arrêtée, car un cahier de plus ajoute 0,8 mm."
+    },
+    {
+      "h": "À grammage égal, le dos peut prendre 6 mm de plus"
+    },
+    {
+      "p": "Le papier se vend au grammage, et le grammage n’est pas une épaisseur. Ce qui relie les deux, c’est la main : l’épaisseur en micromètres divisée par le grammage en g/m². Arctic Paper décline le [Munken Premium Cream](https://www.arcticpaper.com/our-products/our-brands/munken/munken-book-papers/munken-premium-cream/), un papier d’édition crème, en quatre valeurs de main pour un même grammage de 80 g/m². À partir de ses épaisseurs, nous avons calculé celle de 240 pages, sans la couverture."
+    },
+    {
+      "table": {
+        "head": [
+          "Papier",
+          "Un feuillet",
+          "240 pages"
+        ],
+        "rows": [
+          [
+            "80 g/m², main 1,3",
+            "0,104 mm",
+            "12,5 mm"
+          ],
+          [
+            "80 g/m², main 1,5",
+            "0,120 mm",
+            "14,4 mm"
+          ],
+          [
+            "80 g/m², main 1,75",
+            "0,140 mm",
+            "16,8 mm"
+          ],
+          [
+            "80 g/m², main 1,95",
+            "0,156 mm",
+            "18,7 mm"
+          ],
+          [
+            "115 g/m², couché mat",
+            "0,113 mm",
+            "13,6 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "De la première ligne à la quatrième, il y a 6 mm d’écart, alors que les deux papiers ont le même grammage. Le [G-Print](https://www.arcticpaper.com/our-products/our-brands/g/g-print/) couché de la dernière ligne est plus lourd, et pourtant plus mince que trois des quatre autres. Une épaisseur ne se donne donc jamais de mémoire : demandez à l’imprimeur l’épaisseur mesurée (caliper en anglais) du papier qu’il utilisera vraiment, ou pressez 100 feuillets les uns contre les autres et mesurez la pile. Pour un livre coûteux, commandez dans ce papier une maquette en blanc, c’est-à-dire un exemplaire non imprimé."
+    },
+    {
+      "q": "Le papier s’achète au grammage, mais le dos se dessine à l’épaisseur."
+    },
+    {
+      "h": "Le titre se tourne vers la gauche"
+    },
+    {
+      "p": "Les titres anglais descendent le long du dos, de la tête au pied, et se lisent à l’endroit quand le livre est posé première sur le dessus. En France, en Italie et en Espagne, [la tradition veut l’inverse](https://www.guichetdusavoir.org/question/voir/5717). La norme internationale sur les titres de dos, [`ISO 6357`](https://www.iso.org/standard/12665.html), ne couvre que les caractères latins, grecs et cyrilliques. Pour l’écriture arabe, le [`W3C`](https://www.w3.org/TR/alreq/), l’organisme de normalisation du web, relève les deux sens et indique que le choix peut dépendre de la région ou de l’auteur."
+    },
+    {
+      "p": "Nous partons donc du livre lui-même, et ce raisonnement n’engage que nous. Quand le livre est posé première sur le dessus, le titre est à l’endroit si le sommet des lettres pointe vers le haut, c’est-à-dire vers la première. Sur une étagère, celle-ci se trouve à gauche du dos d’un livre en sorani, et les lettres se couchent donc vers la gauche : dans InDesign, une rotation de `90°`, pas de `−90°`. Et comme le sorani commence à droite, le titre ainsi tourné part de la tête et descend."
+    },
+    {
+      "table": {
+        "head": [
+          "Sur un livre en sorani",
+          "Sens de lecture",
+          "Première sur le dessus"
+        ],
+        "rows": [
+          [
+            "Kurde, tourné à gauche `90°`",
+            "de la tête au pied",
+            "à l’endroit"
+          ],
+          [
+            "Kurde, tourné à droite `−90°`",
+            "du pied à la tête",
+            "à l’envers"
+          ],
+          [
+            "Latin, tourné à gauche `90°`",
+            "du pied à la tête",
+            "à l’endroit"
+          ],
+          [
+            "Latin, tourné à droite `−90°`",
+            "de la tête au pied",
+            "à l’envers"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Un titre kurde et un titre en alphabet latin peuvent être tous deux à l’endroit sur un même dos, mais ils partent chacun d’un bout : le sorani de la tête, le latin du pied, comme sur un dos français. Le lecteur penche la tête une seule fois et lit les deux. S’il faut que le titre anglais parte lui aussi de la tête, l’un des deux sera à l’envers."
+    },
+    {
+      "h": "À moins de 8 mm, laissez le dos vide"
+    },
+    {
+      "p": "Le pliage et le collage ne sont jamais parfaitement exacts : KDP prévoit 1,6 mm de jeu de chaque côté du dos, si bien qu’un dos de 6 mm ne laisse que 2,8 mm au titre. Or le sorani demande de la hauteur : dans la police libre Vazirmatn, nous avons mesuré 1,38 fois le corps, du signe qui surmonte la lettre ڵ, quand elle se lie à la suivante, à celui qui pend sous la lettre ڕ. Cela autorise un corps de moins de 6 pt sur un dos de 6 mm, de presque 10 pt sur 8 mm et de 18 pt sur 12 mm."
+    },
+    {
+      "p": "Il est donc raisonnable de fixer la limite à 8 mm pour un titre en sorani et à environ 6 mm pour un titre court en alphabet latin. Sur un dos plus mince, prolongez la couleur de la première sur le dos, puis sur la quatrième : un changement de couleur placé juste sur le pli trahit chaque millimètre de décalage."
+    },
+    {
+      "h": "Le code-barres reste à côté du dos"
+    },
+    {
+      "p": "Le code-barres d’un livre est un `EAN-13` qui contient l’ISBN. Sa [taille nominale](https://www.gs1.at/sites/default/files/2020-05/Kurzinfo-GS1-Austria-EAN-UPC.pdf), marges vides comprises, est de `37.29 × 25.93 mm` ; elle peut descendre à 80 %, soit `29.83 × 20.74 mm`. Laissez ces marges blanches, car le lecteur optique en a besoin, imprimez l’ISBN au-dessus des barres et ne mettez jamais le code en miroir."
+    },
+    {
+      "p": "Le [manuel de l’ISBN](https://www.nb.no/content/uploads/2018/04/ISBN-International-Users-Manual-7th-edition_absolutely_final.pdf) recommande le bas de la quatrième de couverture, à droite, près du dos. Sur un livre qui s’ouvre par la droite, « à droite » et « près du dos » désignent deux coins différents, puisque le dos borde la quatrième à gauche. Le gabarit de KDP choisit le coin inférieur gauche, à côté du dos, et vous pouvez faire de même."
+    },
+    {
+      "h": "Additionnez tout une bonne fois"
+    },
+    {
+      "p": "Un livre `A5` mesure `148 × 210 mm`. Avec notre dos, la couverture à plat fait `148 + 12.6 + 148 = 308.6 mm` de large et, avec 3 mm de [fonds perdus](/blog/three-millimetres) tout autour, la page de votre fichier mesure `314.6 × 216 mm`. Les rabats s’ajoutent à l’extérieur, celui de la première à gauche ; demandez leur largeur à l’imprimeur."
+    },
+    {
+      "h": "Puis faites le tour de la table"
+    },
+    {
+      "p": "Imprimez le fichier à 100 %, rognez la feuille et habillez-en la maquette en blanc, ou n’importe quel livre de la même épaisseur. Posez le tout à plat, la première sur le dessus et le dos à votre droite. Passez de ce côté : le titre doit être à l’endroit. Apportez ensuite la maquette ainsi habillée à l’imprimerie, avec le fichier."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Comment calculer la largeur du dos d’un livre ?",
+      "a": "Divisez le nombre de pages par deux, multipliez par l’épaisseur d’un feuillet et ajoutez deux fois la couverture. Pour 320 pages sur un papier de 0,12 mm, avec une couverture de 0,3 mm : 160 × 0,12 + 0,6 = 19,8 mm. Une couverture rigide y ajoute ses cartons : demandez leur épaisseur au relieur."
+    },
+    {
+      "q": "Tous les livres kurdes s’ouvrent-ils par la droite ?",
+      "a": "Non. C’est l’alphabet qui décide, pas la langue. Un livre en sorani, écrit en alphabet arabe, s’ouvre par la droite. Le kurmandji en alphabet latin se lit de gauche à droite, et sa couverture se monte comme celle d’un livre anglais."
+    },
+    {
+      "q": "À quoi ressemble un ISBN irakien ?",
+      "a": "Il compte 13 chiffres et commence par `978-9922`, le préfixe annoncé pour l’Irak en 2017. L’[agence irakienne](https://isbn-international.org/node/295) est gérée par l’Union des éditeurs irakiens."
+    }
+  ]
+}

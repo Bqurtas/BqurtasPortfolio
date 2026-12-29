@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { minify } from 'terser';
-import { SITE, PERSON_ID, COLLECTIONS, catalogFromManifest, describe, displayTitle, mediaPath, mediaUrl, workPath } from '../functions/_gallery-catalog.js';
+import { SITE, PERSON_ID, COLLECTIONS, catalogFromManifest, describe, mediaPath, titleOf, workPath } from '../functions/_gallery-catalog.js';
 import { ARCHIVE_STYLE } from './archive-style.mjs';
 import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS, BACK_TO_TOP_STYLE } from '../functions/_back-to-top.js';
 import { APPEARANCE_JS, THEME_BUTTON } from '../functions/_appearance.js';
@@ -20,6 +20,9 @@ const ARCHIVES = {
   image: ['photos', 'Photography'], other: ['other', 'Other Works'],
   certificate: ['certificates', 'Certificates'], flex: ['flex', 'Flex Banners'], video: ['videos', 'Videos']
 };
+/* A sent archive link shows the share cover of its room; rooms that were merged show the room they are in now. */
+const COVERS = { general: 'design', tickerlogo: 'logo', business: 'stationery', invoices: 'stationery', flex: 'other' };
+const coverOf = (coll) => `${SITE}/assets/covers/en-${COVERS[coll] || coll}.jpg?v=7`;
 const DISCIPLINES = {
   general: 'Ideas, identities & visual experiments', book: 'Stories, bound & beautifully told',
   official: 'Communication with purpose', posters: 'A message. A moment. A poster.',
@@ -78,7 +81,7 @@ ${GENERATED}
 <meta name="description" content="${escape(description)}"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="${SITE}${route}"><link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Barakat Qurtas"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${SITE}${route}">
-${image ? `<meta property="og:image" content="${escape(image)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${escape(image)}">` : '<meta name="twitter:card" content="summary">'}
+<meta property="og:image" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(title)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <meta name="twitter:title" content="${escape(title)}"><meta name="twitter:description" content="${escape(description)}">
 <script type="application/ld+json">${structuredData({ title, description, route, trail, items })}</script>
 <script src="/js/appearance.js?v=${createHash('sha256').update(APPEARANCE_JS).digest('hex').slice(0,12)}"></script><style>${STYLE(fontFaces)}</style>${motionScript ? `<script defer src="/${motionScript.path}"></script>` : ''}</head><body id="page-top"><a class="skip" href="#content">Skip to content</a><div class="shell">
@@ -115,7 +118,7 @@ function card(item, index, label, thumbs) {
   const href = workPath(owner.coll, owner.index);
   const source = item.type === 'image' ? mediaPath(owner.path) : item.poster;
   // A work filed under two disciplines has one page: the card carries that page's name.
-  const title = displayTitle(owner.coll, owner.index);
+  const title = titleOf(owner);
   const set = item.type === 'image' ? srcset(owner, source, thumbs) : '';
   const image = source ? `<a class="media" href="${escape(href)}" tabindex="-1" aria-hidden="true"><img src="${escape(source)}"${set} alt="${escape(describe(owner).alt)}" width="${owner.width}" height="${owner.height}" loading="${index < 2 ? 'eager' : 'lazy'}" decoding="async">${item.type === 'video' ? '<span class="play-badge">Play film ↗</span>' : ''}</a>` : '';
   return `<article class="card" id="work-${item.coll}-${item.index}">${image}<div class="caption"><p class="work-number">${String(item.index).padStart(3, '0')} / ${item.type === 'video' ? 'Film' : 'Image'}</p><h2><a href="${escape(href)}">${escape(title)}${item.type === 'video' ? ' · Watch' : ''}<span aria-hidden="true"> ↗</span></a></h2><p class="work-type">${escape(label)}</p></div></article>`;
@@ -158,8 +161,8 @@ export function buildMediaArchive(manifest, { pageSize = 24, thumbs = new Map(),
     })];
   }));
   const files = new Map(), pages = [], categories = [], newest = new Map();
-  // A page of the archive changes when a work joins it: its date is its newest work's.
-  const lastWork = items => items.map(item => item.date).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
+  // A page of the archive changes when a work joins it or gets its name: its date is the newest of these.
+  const lastWork = items => items.flatMap(item => [item.date, item.named]).filter(Boolean).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
   if (motionScript) files.set(motionScript.path, motionScript.body);
   const addPage = (route, values) => {
     files.set(`${route.slice(1)}index.html`, documentHTML({ ...values, route, fontFaces, motionScript }));
@@ -179,13 +182,12 @@ export function buildMediaArchive(manifest, { pageSize = 24, thumbs = new Map(),
       const range = `${(page - 1) * pageSize + 1}–${Math.min(page * pageSize, collection.length)}`;
       const description = `${SUBJECTS[coll].replace(' & ', ' and ')} ${coll === 'certificate' ? 'from the archive of' : 'by'} Barakat Qurtas, graphic designer in Erbil (Hewlêr), Kurdistan. ${coll === 'video' ? 'Films' : 'Works'} ${range} of ${collection.length} in the open archive.`;
       const navigation = pagination(slug, page, totalPages);
-      const first = batch[0].canonical || batch[0];
       const trail = [['Archive', '/archive/'], [label, pageURL(slug)], ...(page > 1 ? [[`Page ${page}`, route]] : [])];
       const items = batch.map((item, index) => {
         const owner = item.canonical || item;
-        return { position: (page - 1) * pageSize + index + 1, name: displayTitle(owner.coll, owner.index), path: workPath(owner.coll, owner.index) };
+        return { position: (page - 1) * pageSize + index + 1, name: titleOf(owner), path: workPath(owner.coll, owner.index) };
       });
-      addPage(route, { title, description, trail, items, image: first.type === 'image' ? mediaUrl(first.path) : first.poster ? SITE + first.poster : null,
+      addPage(route, { title, description, trail, items, image: coverOf(coll),
         content: `<nav class="crumb" aria-label="Breadcrumb"><a href="/archive/">Archive</a><span aria-hidden="true">/</span><span>${escape(label)}</span></nav><section class="intro collection-intro"><div class="intro-title"><p class="eyebrow">The archive / ${String(Object.keys(ARCHIVES).indexOf(coll) + 1).padStart(2, '0')}</p><h1>${escape(label)}</h1></div><div class="intro-copy"><p>${escape(DISCIPLINES[coll])}. ${coll === 'video' ? 'Films and motion, from the first frame to the final cut. Choose a film to watch.' : 'A closer look at the work. Select an image to see the original artwork and its details.'}</p><p class="collection-total">${collection.length} ${coll === 'video' ? 'films' : 'images'} in this collection</p></div></section>${collectionNavigation(collections, coll)}<div class="results-bar"><p>Showing ${range} <span>of ${collection.length} ${coll === 'video' ? 'films' : 'images'}</span></p><a class="text-link" href="/archive/">All collections <span aria-hidden="true">↗</span></a></div>${navigation}<div class="work-grid">${batch.map((item, index) => card(item, index, label, thumbs)).join('\n')}</div>${navigation}` });
     }
   }
@@ -194,7 +196,7 @@ export function buildMediaArchive(manifest, { pageSize = 24, thumbs = new Map(),
     description: `Browse ${imageCount} unique images and ${videoCount} videos by Barakat Qurtas, graphic designer in Erbil (Hewlêr), Kurdistan: logos, book covers, posters, print and film.`,
     trail: [['Archive', '/archive/']],
     items: Object.entries(ARCHIVES).filter(([coll]) => collections[coll].length).map(([coll, [slug]], index) => ({ position: index + 1, name: SUBJECTS[coll], path: pageURL(slug) })),
-    image: manifest.images.length ? mediaUrl(manifest.images[0].path) : null,
+    image: coverOf('general'),
     content: `<section class="intro archive-intro"><div class="intro-title"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Independent practice · Hewlêr</p><h1>A living <span>archive.</span></h1></div><div class="intro-copy"><p>A collection of ideas made real. Identity, print, images and motion — different forms, one connected creative practice.</p><a class="text-link" href="#collections">Explore the collections <span aria-hidden="true">↓</span></a></div></section><dl class="archive-stats"><div><dt>Unique images</dt><dd>${imageCount}</dd></div><div><dt>Films &amp; motion</dt><dd>${videoCount}</dd></div><div><dt>Collections</dt><dd>${categories.length}</dd></div></dl><section id="collections" class="collections"><div class="section-heading"><h2>Explore by discipline.</h2><p>01—${String(categories.length).padStart(2, '0')} / Select a collection</p></div><div class="category-grid">${categories.join('\n')}</div></section>` });
   files.set('sitemap-gallery.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(route => `  <url><loc>${SITE}${route}</loc>${newest.get(route) ? `<lastmod>${newest.get(route)}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
   const routeModule = `// Generated by scripts/generate-media-archive.mjs; do not edit.\nexport const MEDIA_ARCHIVE_ROUTES = new Set(${JSON.stringify([...pages].sort(), null, 2)});\n`;

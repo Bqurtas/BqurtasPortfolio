@@ -110,7 +110,8 @@ function renderPage(page, nonce) {
   const prefix = prefixOf(lang);
   const home = prefix || '/';
   const canon = SITE + pathOf(lang);
-  const alternates = Object.entries(LANGUAGES).map(([key, value]) => [value.tag, SITE + pathOf(key)]);
+  // Google knows two-letter codes only: beside ckb it reads ku-Arab, Kurdish in Arabic letters.
+  const alternates = Object.entries(LANGUAGES).flatMap(([key, value]) => (key === 'ku' ? [value.tag, 'ku-Arab'] : [value.tag]).map((tag) => [tag, SITE + pathOf(key)]));
   alternates.push(['x-default', SITE + pathOf('en')]);
   const theme = lang === 'en' ? THEME_BUTTON
     : `<button type="button" data-site-theme data-label="${esc(labels.theme)}" aria-label="${esc(labels.themeLabel)}" aria-pressed="false">${esc(labels.theme)}</button>`;
@@ -143,6 +144,7 @@ ${alternates.map(([tag, href]) => `<link rel="alternate" hreflang="${tag}" href=
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canon}">
 <meta property="og:image" content="${cover}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(title)}">

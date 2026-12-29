@@ -87,8 +87,14 @@
   let loaded = false;
   let pending = null;
 
+  /* A work's own name, once its designer has confirmed it: [Sorani, English] in the manifest
+     record (functions/_gallery-catalog.js namesOf). */
+  const namesOf = (record) => (Array.isArray(record.name) && record.name.length === 2
+    && record.name.every((part) => typeof part === 'string' && part.trim()) ? record.name : null);
+
   function titleOf(work) {
     const lang = textLang();
+    if (work.name) return work.name[lang === 'ku' || lang === 'ar' ? 0 : 1];
     const local = window.GAL_I18N && window.GAL_I18N[lang] && window.GAL_I18N[lang][work.coll];
     const prefix = (local && local.title) || COLLECTIONS[work.coll].title;
     return prefix + ' ' + digits(pad2(work.index), lang);
@@ -106,7 +112,8 @@
       w: item.w,
       h: item.h,
       type: VIDEO.test(item.file) ? 'video' : 'image',
-      en: c.title + ' ' + pad2(item.index)
+      name: item.name,
+      en: item.name ? item.name[1] : c.title + ' ' + pad2(item.index)
     };
     /* The title is read in the current language every time. */
     Object.defineProperty(work, 'title', { enumerable: true, get: () => titleOf(work) });
@@ -134,7 +141,7 @@
       used[coll].add(index);
       seenPath.add(record.path);
       list.push({
-        coll, index, folder, file, w: record.width, h: record.height,
+        coll, index, folder, file, w: record.width, h: record.height, name: namesOf(record),
         hash: typeof record.hash === 'string' && HASH.test(record.hash) ? record.hash : '',
         time: typeof record.date === 'string' && DATE.test(record.date) ? Date.parse(record.date) : NaN,
         owner: null, work: null
@@ -355,7 +362,7 @@
   /* A scene's pool as lightbox items ({ full, type, title }). The title is read
      when the lightbox paints, so a language switch reaches an open preview. */
   function lightboxItem(work) {
-    const item = { full: full(work), type: work.type };
+    const item = { full: full(work), type: work.type, named: !!work.name };
     Object.defineProperty(item, 'title', { enumerable: true, get: () => titleOf(work) });
     return item;
   }

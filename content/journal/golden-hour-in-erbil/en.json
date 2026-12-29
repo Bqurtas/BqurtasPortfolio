@@ -1,0 +1,227 @@
+{
+  "title": "Erbil’s golden hour lasts 50 to 57 minutes",
+  "subtitle": "Golden hour and sunset times in Erbil for every month of 2027, what mountains and roofs take away, and how to use the minutes that are left.",
+  "short": [
+    "On the 15th of the month the golden evening in Erbil begins between 16:11 in December and 18:45 in June. It lasts 50 to 57 minutes, about two thirds of them before sunset.",
+    "The times assume a level horizon. West of Erbil the land is flat; in the east, mountains delay the sun by 5 to 13 minutes. Each degree a roof rises above the horizon costs about 6 minutes.",
+    "Clean air gives the strongest colours, so the dusty months from May to August look paler. Set white balance to daylight, expose for the brightest part and stay for the blue light."
+  ],
+  "body": [
+    {
+      "p": "On 15 December 2027 the sun sets in Erbil at 16:50. By then the golden light has been running for about 40 minutes and has 18 left, so whoever comes for the sunset has missed two thirds of it. In June the same light begins at 18:45, two and a half hours later."
+    },
+    {
+      "h": "It is not an hour, and it goes on after sunset"
+    },
+    {
+      "p": "“Golden hour” is a photographers’ word, not a standard. We count it while the sun sinks from 6° above the horizon to 4° below, and the blue hour from there to 6° below. [In a comparison of five photo apps](https://photoephemeris.com/en-GB/articles/magical-gold-and-blue-confusion-in-the-twilight-zone/) three used these limits for the golden hour; the other two disagreed even with each other. In Erbil the sun needs 50 to 57 minutes for those ten degrees."
+    },
+    {
+      "p": "The table gives the 15th of each month of 2027 for the centre of the city, calculated by us with [the equations behind NOAA’s solar calculator](https://gml.noaa.gov/grad/solcalc/calcdetails.html) and good to about a minute. From one day to the next the evening moves by a minute and a half at most. The clock is `UTC+3` all year. In the morning, warm light begins 16 to 18 minutes before sunrise."
+    },
+    {
+      "table": {
+        "head": [
+          "Month",
+          "Morning, from sunrise",
+          "Evening, to sunset",
+          "Golden until"
+        ],
+        "rows": [
+          [
+            "January",
+            "07:14 to 07:53",
+            "16:34 to 17:12",
+            "17:30"
+          ],
+          [
+            "February",
+            "06:52 to 07:28",
+            "17:09 to 17:45",
+            "18:01"
+          ],
+          [
+            "March",
+            "06:16 to 06:49",
+            "17:37 to 18:11",
+            "18:27"
+          ],
+          [
+            "April",
+            "05:31 to 06:06",
+            "18:03 to 18:37",
+            "18:54"
+          ],
+          [
+            "May",
+            "04:58 to 05:35",
+            "18:26 to 19:03",
+            "19:20"
+          ],
+          [
+            "June",
+            "04:46 to 05:24",
+            "18:45 to 19:23",
+            "19:41"
+          ],
+          [
+            "July",
+            "04:58 to 05:35",
+            "18:44 to 19:22",
+            "19:40"
+          ],
+          [
+            "August",
+            "05:22 to 05:57",
+            "18:20 to 18:55",
+            "19:11"
+          ],
+          [
+            "September",
+            "05:46 to 06:20",
+            "17:38 to 18:12",
+            "18:28"
+          ],
+          [
+            "October",
+            "06:10 to 06:45",
+            "16:54 to 17:29",
+            "17:45"
+          ],
+          [
+            "November",
+            "06:40 to 07:18",
+            "16:19 to 16:56",
+            "17:13"
+          ],
+          [
+            "December",
+            "07:07 to 07:47",
+            "16:11 to 16:50",
+            "17:08"
+          ]
+        ]
+      }
+    },
+    {
+      "fig": "sun-year",
+      "caption": "Month by month, from four in the morning to past eight in the evening; the line inside each golden band is sunrise or sunset.",
+      "legend": [
+        "Morning golden hour",
+        "Day",
+        "Evening golden hour",
+        "Night"
+      ]
+    },
+    {
+      "h": "Evenings keep to the table, mornings do not"
+    },
+    {
+      "p": "The table assumes a level horizon; we compared it with the real one in [SRTM elevation data](https://www.opentopodata.org/datasets/srtm/). Erbil lies on a plain, and where the sun goes down the land takes hardly a minute. Where it comes up, mountains stand 0.7° to 2.2° high. By our calculation they delay the sun by 5 minutes in January and by about 13 in June, when it rises beside the summit of Safeen: of the 38 golden minutes after a June sunrise, about 25 remain."
+    },
+    {
+      "h": "Every degree of roof costs 6 minutes"
+    },
+    {
+      "p": "Roofs take more than mountains, and you can measure them with your hand. At arm’s length [a little finger covers about 1° and three middle fingers about 5.5°](https://nightsky.jpl.nasa.gov/news/236/). Count from the height of your own eyes, where the level horizon lies, up to the roof opposite. Near the horizon the sun sinks one degree in about 6 minutes: a roof two little fingers high takes the last 11 to 13 minutes before the table’s sunset, and three middle fingers leave about 5 minutes of direct golden sun."
+    },
+    {
+      "p": "The same angle tells you where to stand. With the sun at 6°, a shadow is 9.5 times as long as the thing that throws it. To have the light from its first minute, stand ten times the height of the western buildings away from them: 150 metres for a building of 15."
+    },
+    {
+      "q": "The table gives you the minutes; the roof opposite takes them back."
+    },
+    {
+      "h": "Dust makes a sunset paler, not redder"
+    },
+    {
+      "p": "Low light is warm because it crosses more air: at 6° about 9 times as much as from overhead, at the horizon about 38 times (our arithmetic, with [the formula for air mass](https://www.pveducation.org/pvcdrom/properties-of-sunlight/air-mass)). The air scatters violet and blue out of the beam, and yellow, orange and red arrive. The scattered blue lights the shadows, which turn cool while the walls turn warm."
+    },
+    {
+      "p": "[Clean air makes the strongest colours](https://www.spc.noaa.gov/publications/corfidi/sunset/), writes Stephen Corfidi of the US National Weather Service; haze and dust turn them pale yellow and pink. From 1992 to 2009 [the weather station in Erbil](https://www.ijs.uobaghdad.edu.iq/index.php/eijs/article/view/13158) recorded dust 146 times in May and 7 times in January. From May to August, its worst months, start early, before the sun sinks into the haze, and expect deep red on a clear winter evening."
+    },
+    {
+      "h": "The June sunset is almost 60° away from December’s"
+    },
+    {
+      "p": "In June the sun sets in the west-north-west, at about 300° on a compass set to true north; in December in the west-south-west, at 241°; at the equinoxes due west, at 270°. A `35 mm` lens on a full frame does not take in both ends. A north wall gets evening sun only from about the March equinox to the September one, a south wall in the other half of the year."
+    },
+    {
+      "p": "Erbil’s Citadel shows this best. Its edge is [an unbroken wall of house fronts](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf) looking in every direction, on a mound 20 to 30 metres high. On a June evening the houses facing west-north-west take the light squarely, in December those facing west-south-west. To repeat a picture you have seen, first find out in which month it was taken."
+    },
+    {
+      "h": "Arrive 20 minutes early and stay for the blue"
+    },
+    {
+      "ol": [
+        "Be there 20 minutes before the table’s time and choose the frame while the light is still ordinary.",
+        "Set white balance to daylight (`5200 K` on a Canon). The automatic setting is made [to correct the colour of the light](https://asia.canon/en/support/8201031500), and that colour is what you came for.",
+        "Expose for the brightest part you want to keep: switch on the highlight warning and go down a third of a stop at a time until the sky or the wall stops blinking.",
+        "Until sunset the sun is a small, hard lamp. Use it on buildings: where it only grazes a wall, brick and plaster stand out.",
+        "For a portrait before sunset, put the sun behind the person and a pale wall or a white card in front.",
+        "For 16 to 18 minutes after sunset the whole sky is the lamp. Faces can turn west without squinting, and whatever shines, glass, a watch or a car, has no hard highlight.",
+        "Stay, with a tripod. After the table’s last time come 10 to 12 minutes of blue light, when one exposure can hold both the sky and the lamps of the city."
+      ]
+    },
+    {
+      "note": "20 March, the evening of the Newroz fires: arrive at 17:21, golden light from 17:41, sunset at 18:15, golden until 18:31, blue until about 18:41. In those last ten minutes flames and sky fit into one exposure."
+    },
+    {
+      "h": "Measure one horizon this week"
+    },
+    {
+      "p": "Go to the place you photograph most often: a shop front, a school yard, your own roof. Face west, count the fingers from eye level up to the roofs, and write the lost minutes beside the table. From then on the table is yours. On evenings when dust or a tower wins, [one window](/blog/one-window-portrait) is enough for a portrait."
+    }
+  ],
+  "faq": [
+    {
+      "q": "When is golden hour in Erbil?",
+      "a": "On the 15th of the month the evening light begins between 16:11 in December and 18:45 in June, and ends between 17:08 and 19:41. From 2024 to 2031 the times stay within two minutes of this table."
+    },
+    {
+      "q": "Does Iraq change its clocks in summer?",
+      "a": "No. [The cabinet abolished summer time](https://data.iana.org/time-zones/tzdb/asia) in March 2008, [the Kurdistan Region did the same](https://www.timeanddate.com/news/time/iraq-dumps-daylight-saving.html), and the clock has stayed at `UTC+3` since. An app that shows the summer sunset an hour later is using an old rule."
+    },
+    {
+      "q": "Do these times work in Sulaimani and Duhok?",
+      "a": "Almost. By our calculation the golden evening begins 4 to 7 minutes earlier in Sulaimani than in Erbil, and 2 to 6 minutes later in Duhok. Mountains stand close to both cities, so measure the horizon there too."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Solar Calculation Details",
+      "by": "NOAA Global Monitoring Laboratory",
+      "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+    },
+    {
+      "t": "Magical Gold and Blue: Confusion in the Twilight Zone",
+      "by": "The Photographer’s Ephemeris",
+      "url": "https://photoephemeris.com/en-GB/articles/magical-gold-and-blue-confusion-in-the-twilight-zone/"
+    },
+    {
+      "t": "Time zone data for Asia, with the rules and notes for Iraq",
+      "by": "IANA Time Zone Database",
+      "url": "https://data.iana.org/time-zones/tzdb/asia"
+    },
+    {
+      "t": "SRTM elevation data",
+      "by": "Open Topo Data",
+      "url": "https://www.opentopodata.org/datasets/srtm/"
+    },
+    {
+      "t": "Measure the Night Sky",
+      "by": "NASA Night Sky Network",
+      "url": "https://nightsky.jpl.nasa.gov/news/236/"
+    },
+    {
+      "t": "The Colors of Sunset and Twilight",
+      "by": "Stephen F. Corfidi, NOAA/NWS Storm Prediction Center",
+      "url": "https://www.spc.noaa.gov/publications/corfidi/sunset/"
+    },
+    {
+      "t": "Dust storm in Erbil city as a result of climatic change in Kurdistan Region Iraq",
+      "by": "Qusai Al-Kubaisi and Lookman Gardi, Iraqi Journal of Science",
+      "url": "https://www.ijs.uobaghdad.edu.iq/index.php/eijs/article/view/13158"
+    }
+  ]
+}

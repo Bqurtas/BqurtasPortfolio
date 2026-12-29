@@ -1,0 +1,64 @@
+{
+  "title": "Metin kontrastı kaç olmalı, güneşte kaça düşer?",
+  "subtitle": "Bir metnin okunup okunmayacağı nasıl ölçülür, içeride ve sokakta hangi oran seçilir, gözle ve telefonla hangi üç test yapılır.",
+  "short": [
+    "İki rengi ölçün. Kontrast aracı size `1:1` ile `21:1` arasında bir oran verir: normal metin `4.5:1` ister, büyük metin ve ikonlar `3:1`.",
+    "Bu sayı kapalı mekân içindir. Bulutlu bir öğle vakti telefonda `4.54:1`, kendi hesabımıza göre `2.75:1` dolayına iner; dışarıda okunacak her şey için en az `7:1` seçin.",
+    "Üzerine %54 opaklıkta siyah katman serilmiş her fotoğrafta beyaz metin okunur. Küçük Kürtçe metin `#333333` gibi koyu bir gri ister, çünkü işaretler harflerden daha soluk çıkar."
+  ],
+  "body": [
+    {"p": "Şubat 2026’da bir program, [WebAIM’in yıllık raporu](https://webaim.org/projects/million/) için bir milyon web sitesinin ana sayfasını taradı. Bunların %83,9’unda arka planına göre fazla soluk metin buldu, sayfa başına ortalama 34 kez. Kimse gözüyle bakmadı: program yalnızca bir sayıyı ötekine böldü. Aynısını siz de yapabilirsiniz, hem de kimse şikâyet etmeden."},
+    {"h": "Kontrast rengi değil, ışığı ölçer"},
+    {"p": "Gözümüz için ekranın beyazı %72 yeşil, %21 kırmızı ve %7 mavi ışıktır. Bu ışıktan `#FFD400` sarısında eksik olan yalnızca mavi ile biraz yeşildir; sarı bu yüzden ışığın %68’ini korur ve beyaz sayfada erir gider. Web erişilebilirlik kılavuzu WCAG’nin [formülü](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) iki rengin her birine %5 ekler, sonra büyük toplamı küçüğüne böler. Sonuç `1:1` ile `21:1` arasında çıkar; en yükseği, beyaz üzerinde siyahtır."},
+    {"ul": [
+      "Normal metin için `4.5:1`.",
+      "Büyük metin (`24 px` ve üstü, kalınsa `18.66 px` ve üstü), düğmeler, ikonlar ve grafik çizgileri için `3:1`.",
+      "En sıkı düzey olan AAA’da normal metin için `7:1`."
+    ]},
+    {"p": "Neden 4,5? Eski bir ekran standardı sağlam gözler için `3:1` istiyordu. WCAG buna, keskinliği yarıya inmiş gözler için [bir pay ekledi](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html); seksen yaşında bu olağandır. Böyle gözler bir buçuk kat kontrast ister, 3 × 1,5 de 4,5 eder. Yukarı yuvarlama yok: beyaz üzerinde `#777777` grisi `4.48:1` ile kalır, `#767676` grisi `4.54:1` ile geçer."},
+    {"fig": "contrast", "caption": "İlk kelimeyle son kelimenin sarısı aynı, değişen yalnızca arka plan.", "legend": ["`#FFD400` sarısı, beyaz üzerinde: `1.43:1`", "`#949494` grisi, beyaz üzerinde: `3.03:1`", "`#767676` grisi, beyaz üzerinde: `4.54:1`", "Aynı sarı, `#111111` üzerinde: `13.19:1`"]},
+    {"h": "Her renk siyah ya da beyaz harfle geçer"},
+    {"p": "Bir rengin beyazla kontrastını saf siyahla kontrastıyla çarpın, sonuç hep 21 olur; yani tek ölçüm iki yanıt verir. Örneğin `#009640` yeşilinin beyazla kontrastı `3.86:1`, küçük yazı için düşük. Şimdi 21’i 3,86’ya bölün, 5,44 eder: aynı yeşilin üzerinde siyah harfler geçer. Üstelik 4,5 × 4,5 yalnızca 20,25 ettiğinden, hiçbir düz renk ikisinde birden kalamaz. Marka rengi yerinde durur; değişse değişse üzerindeki harflerin rengi değişir."},
+    {"h": "Kırmızıyla yeşilin rengi ayrı, ışığı neredeyse aynı"},
+    {"p": "Beyaz üzerinde `#E30613` kırmızısı `4.88:1` ile güvendedir. Az önceki yeşilin üzerinde ise `1.26:1` olur: kırmızı, beyazın ışığının %17’sini verir, yeşil %22’sini. İkisini yalnızca ton ayırır; renkleri eksiksiz gören biri için bile küçük yazıda bu yetmez. Arapça okumayı ölçen [2025 tarihli bir araştırmada](https://doi.org/10.1167/iovs.66.4.3) 94 kişi hem beyaz üzerinde siyah harfleri hem de kırmızıyla aynı açıklıktaki yeşil bir zeminde kırmızı harfleri okudu. Hız değişmedi, ama kırmızı harflerin yaklaşık bir buçuk kat büyük olması gerekti; bunda yeşil zeminin beyazdan koyu olmasının da payı vardı."},
+    {"p": "Kırmızı-yeşil renk körlüğünde ton farkı da zayıflar. Bu durum Kuzey Avrupa kökenli [erkeklerin yaklaşık %8’inde, kadınların %0,5’inde](https://medlineplus.gov/genetics/condition/color-vision-deficiency/) görülür. Erbil’de [2013 tarihli bir araştırma](https://jjbs.hu.edu.jo/files/v6n3/Paper%20Number11m.pdf) 1.856 öğrenciyi taradı; renk körlüğü erkek öğrencilerin %8,47’sinde, kız öğrencilerin %1,37’sinde çıktı. Çareyi Kürdistan bayrağı gösterir: kırmızıyla yeşilin arasında beyaz bir şerit."},
+    {"h": "Formüldeki %5, bir ofisin ışığıdır"},
+    {"p": "Bu %5, odanın ekrandan yansıyan ışığıdır. WCAG onu [sRGB standardından](https://www.w3.org/Graphics/Color/sRGB) aldı; standart da 200 lükslük bir ofis varsayar. Bulutlu bir göğün altında ise [yaklaşık 20.000](https://learn.microsoft.com/en-us/previous-versions/windows/win32/sensorsapi/understanding-and-interpreting-lux-values) lüks vardır. Cam bu ışığın bir kısmını harflerin de arka planın da üstüne aynı ölçüde serer; gerçek oran bu yüzden `(Lw + Lr) / (Lb + Lr)` olur: açık renk bölü koyu renk, ikisine de yansıma eklenmiş hâlde."},
+    {"p": "Örneğimiz bir [iPhone 16](https://support.apple.com/en-us/121029) olsun; beyazı normal koşullarda `1000 cd/m²` parlaklığa çıkar. Telefon camı ışığın [yaklaşık %4,5’ini](https://api.creol.ucf.edu/Publications/12305.pdf) yansıtır: 20.000 lüks, π’ye bölünüp %4,5 ile çarpılınca iki renge de 286 ekler. Metindeki `#767676` grisi kendi başına 181 verir, `(1000 + 286) / (181 + 286)` da `2.75:1` eder. Telefon dışarıdaki en yüksek parlaklığına, 2.000’e çıksa oran `3.52:1` olurdu; 500’de kalan eski bir telefonda yalnızca `2.09:1`. Hesap bizim; metin hiçbir durumda 4,5’i koruyamıyor."},
+    {"table": {
+      "head": ["Metin ve arka plan", "Kontrast aracında", "Bulutlu öğle vakti, `1000 cd/m²`"],
+      "rows": [
+        ["`#111111`, beyaz üzerinde", "`18.88:1`", "`4.40:1`"],
+        ["`#FFD400`, `#111111` üzerinde", "`13.19:1`", "`3.32:1`"],
+        ["`#E30613`, beyaz üzerinde", "`4.88:1`", "`2.85:1`"],
+        ["`#767676`, beyaz üzerinde", "`4.54:1`", "`2.75:1`"],
+        ["`#009640`, beyaz üzerinde", "`3.86:1`", "`2.53:1`"],
+        ["`#949494`, beyaz üzerinde", "`3.03:1`", "`2.21:1`"],
+        ["`#FFD400`, beyaz üzerinde", "`1.43:1`", "`1.33:1`"],
+        ["`#E30613`, `#009640` üzerinde", "`1.26:1`", "`1.13:1`"]
+      ]
+    }},
+    {"p": "Beyaz üzerinde `#111111` bile, kapalı mekânda istenen 4,5’in altında kalıyor. Dışarıda gözden çıkarılacak kontrast yoktur; bu yüzden sokakta bakılan ekranlarda alt sınır olarak `7:1` alın, ondan da geriye `3.33:1` kalır. [ABD Federal Karayolu İdaresi (FHWA)](https://www.fhwa.dot.gov/publications/research/safety/03065/03.cfm) araç içi ekranlardaki semboller için aynı iki sayıyı veriyor: en az `3:1`, tercihen `7:1`."},
+    {"q": "Kontrast aracı ofis ışığını varsayar; okurunuz güneşin altında olabilir."},
+    {"p": "Mat kâğıdın böyle bir derdi yok. Güneş, kâğıttan dönen ışığı da mürekkepten dönen ışığı da aynı oranda artırır; afiş içerideki kontrastını öğleyin de korur. Parlak selofan ise yüzeyi yeniden aynaya çevirir: göğü yakaladığı yerde yansıma her şeyin üstünü örter. Sokağa asılacak afiş için mat isteyin."},
+    {"h": "Fotoğrafın her noktasında kontrast başkadır"},
+    {"p": "Fotoğrafta arka plan her harfin altında değişir. En kötü yerden ölçün: beyaz harflerde bu, arkalarındaki en açık noktadır. Ya da araya siyah bir katman koyun: %54 opaklıkta saf beyaz bile `#757575` olur, beyaz harfler `4.61:1` oranına ulaşır. Büyük bir başlık için %42 yeter, oran `3.03:1` olur (kendi hesabımız, `Normal` modundaki bir katman için). Fotoğrafa kıyamıyorsanız degrade kullanın: kelimelerin arkasında tam güçte, ötesinde hiç."},
+    {"h": "Küçük v kendi harfinden soluk çıkar"},
+    {"p": "Kontrast aracı renk kodunu okur, pikselleri değil. Sıradan piksel yoğunluğundaki bir ekran için Noto Naskh Arabic fontuyla, `16 px` boyutunda ve `#767676` renginde bir ڕ harfi yazdık, çıkan sonucu ölçtük. Harfin kendisi `4.54:1` oranını tutturdu. Altındaki küçük v ise bir pikselden ince olduğu ve çevresindeki beyazla karıştığı için `3:1` dolayında kaldı. Renk `#333333` olunca v yaklaşık `5:1` oranını koruyor; küçük Kürtçe metne buradan başlamanızı öneriyoruz."},
+    {"p": "Telefonların sık pikselli ekranları ve daha kalın harfler bu derdin çoğunu giderir. Ama kontrast boyutun yerini tutmaz, [boyutu mesafe belirler](/blog/letter-height-and-distance); [ڕ harfini başka bir fonttan ödünç alan](/blog/kurdish-font-test) fontu da onarmaz."},
+    {"h": "Üç test için gözünüz ve bir telefon yeter"},
+    {"ol": [
+      "Harfler bulanıklaşana kadar gözlerinizi kısın. İlk kaybolan, kontrastı en zayıf olandır; en önemsizi de o olmalı.",
+      "Telefonun ekranını griye çevirin. [iPhone’da](https://support.apple.com/111773): `Settings > Accessibility > Display & Text Size > Color Filters > Grayscale` (Ayarlar > Erişilebilirlik > Ekran ve Metin Puntosu > Renk Filtreleri > Gri Tonlu). [Android’de](https://support.google.com/accessibility/android/answer/11183305): `Settings > Accessibility > Color & motion > Color correction > Grayscale` (Ayarlar > Erişilebilirlik > Renk ve hareket > Renk düzeltme > Gri tonlama). Bir metin kayboluyorsa onu ayakta tutan yalnızca tonuymuş.",
+      "Öğleyin dışarı çıkın, metni daha önce görmemiş birine telefondan yüksek sesle okutun. Takıldığı yer, zayıf renk çiftinizdir."
+    ]},
+    {"note": "Gri testini, renklerin doygunluğunu sıfırlayan Desaturate komutuyla (GIMP’te Solgunlaştır) yapmayın. [Açıklık modunda](https://docs.gimp.org/3.0/en/gimp-filter-desaturate.html) en güçlü kanalla en zayıf kanalın ortasını alır: `#FFD400` sarısı `#808080` olur ve beyaz üzerinde `3.95:1` kontrastı varmış gibi görünür."},
+    {"h": "Kontrast oranını rengin yanına yazın"},
+    {"p": "En son yayımladığınız işi açın, en soluk metnini bulun. İki rengi [WebAIM’in kontrast aracına](https://webaim.org/resources/contrastchecker/) girin ya da ücretsiz [Colour Contrast Analyser](https://vispero.com/colour-contrast-analyser/) programıyla ekranınızdaki herhangi bir yerden alın. Renk çifti sınırın altında kalıyorsa önce metni koyulaştırın. Sonra sonucu marka dosyasında rengin yanına yazın: `#767676`, `4.54:1`, normal metin, yalnızca kapalı mekân."}
+  ],
+  "faq": [
+    {"q": "Metin için iyi bir kontrast oranı kaçtır?", "a": "Normal metinde en az `4.5:1`, büyük metinde en az `3:1`. Uzun metinlerde ve dışarıda bakılan ekranlarda `7:1` ya da üstünü hedefleyin."},
+    {"q": "Logo da kontrast kurallarına uymak zorunda mı?", "a": "Hayır, WCAG logoları muaf tutar, ama yalnızca logonun kendisini: marka rengindeki başlık, fiyat ya da düğme her zamanki oranı tutturmalıdır."},
+    {"q": "`WCAG 3` bu sayıları değiştirecek mi?", "a": "Değiştirebilir. Taslağın 10 Eylül 2026 tarihli sürümü kontrast formülünü henüz karara bağlamıyor, boyutla kalınlığın da hesaba katılacağını öngörüyor. O zamana kadar `WCAG 2.2` ve `4.5:1` oranı geçerlidir."}
+  ]
+}

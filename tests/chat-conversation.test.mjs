@@ -116,3 +116,9 @@ test('AI text escapes markup while supporting emphasis and paragraph breaks', ()
   assert.equal(html, '<strong>&lt;img src=x onerror=alert(1)&gt;</strong> &amp; &lt;script&gt;bad()&lt;/script&gt;<br><br>Next');
   assert.doesNotMatch(html, /<(?:img|script)\b/i);
 });
+
+test('his own pages open from an answer; other addresses stay text', () => {
+  const page = fixture();
+  const html = page.plainChatHTML('سەرچاوە: https://bqurtas.com/ku/blog/three-millimetres. https://example.com/x');
+  assert.equal(html, 'سەرچاوە: <a href="https://bqurtas.com/ku/blog/three-millimetres" target="_blank" rel="noopener noreferrer">bqurtas.com/ku/blog/three-millimetres</a>. https://example.com/x');
+});

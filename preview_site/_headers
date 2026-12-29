@@ -103,6 +103,12 @@
 /assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+# The journal's articles as data (scripts/generate-journal.mjs). The reader fetches them; the
+# pages under /blog carry the same words, so these are not pages of their own.
+/journal/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
 # Byte-for-byte font copies carry a content hash in their filename. Keep them
 # outside /assets/* so Cloudflare does not concatenate its daily cache policy.
 /font-assets/*

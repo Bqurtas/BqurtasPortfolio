@@ -1,0 +1,173 @@
+{
+  "title": "Retuschera nyhetsbilder: här börjar förfalskningen",
+  "subtitle": "Vad nyhetsbyråerna tillåter, när du ska fråga först, vad du aldrig gör och hur en rubrik får plats utan att bilden rörs.",
+  "short": [
+    "Du får beskära, korrigera ljus och färg så att de kommer närmare det som fanns där, och ta bort damm som satt på sensorn. Det är de stora byråerna överens om.",
+    "Du får inte lägga till något, och inget som fanns framför kameran får tas bort, flyttas eller spegelvändas: varken en hand, en medalj, en flagga, ett ord eller en folkmassa.",
+    "På en affisch får du frilägga och kombinera, om den vid första anblicken ser ut som formgivning och ingen kan ta den för ett foto av en händelse som aldrig har ägt rum."
+  ],
+  "body": [
+    {
+      "p": "Den 10 mars 2024 återkallade Associated Press, Reuters, AFP och Getty Images [samma familjefoto](https://pressgazette.co.uk/news/four-news-agencies-withdraw-manipulated-kate-family-photo/) redan den dag det släpptes. Det visade prinsessan av Wales med sina tre barn, och en bit av koftärmen på ett av barnen passade inte ihop med resten. Dagen därpå bad prinsessan om ursäkt och skrev att hon, som många amatörfotografer, ibland experimenterar med redigering. AP självt skrev att inget tydde på att bilden var falsk. Den hade ändrats, och för en nyhetsbild räcker det."
+    },
+    {
+      "fig": "allowed",
+      "caption": "Samma bild tre gånger: två korrigeringar som lämnar händelsen orörd och en ändring som gör den till en annan.",
+      "legend": [
+        "Beskuren: tillåtet",
+        "Ljusare: tillåtet",
+        "En person borttagen: aldrig"
+      ]
+    },
+    {
+      "h": "Fyra regelverk, en regel"
+    },
+    {
+      "p": "Byråerna och förbunden formulerar den olika, men regeln är densamma. Ljus och färg får korrigeras, eftersom varje kamera återger dem lite fel. Det som fanns framför objektivet får inte ändras, för det är nyheten."
+    },
+    {
+      "ul": [
+        "**Associated Press.** [Byråns regler](https://www.ap.org/about/news-values-and-principles/telling-the-story/) godtar mindre justeringar: beskärning, att ett parti görs ljusare eller mörkare, gråskala, normal tonjustering och borttaget sensordamm. En bakgrund får inte göras oskarp, och inte ens röda ögon får rättas till.",
+        "**Reuters.** [Bildkapitlet i handboken, från 2008,](https://www.mediareform.org.uk/wp-content/uploads/2015/12/Reuters_Handbook_of_Journalism.pdf) tillåter beskärning, nivåjustering ut till histogrammets ändar och mindre färgkorrigering. Klonstämpeln är bara till för sensordamm, och den som ändrar en bild i sak blir avskedad.",
+        "**NPPA**, de amerikanska pressfotografernas förbund: [redigeringen ska lämna innehåll och sammanhang intakta](https://nppa.org/resources/code-ethics), och inget får vilseleda betraktaren eller ge en felaktig bild av dem som syns.",
+        "**World Press Photo.** Människor och föremål [får inte läggas till, flyttas om, spegelvändas, förvrängas eller tas bort](https://www.worldpressphoto.org/contest/verification-process/what-counts-as-manipulation)."
+      ]
+    },
+    {
+      "p": "År 2015 underkände World Press Photo [20 % av bidragen](https://time.com/3706626/world-press-photo-processing-manipulation-disqualified) som hade nått den näst sista omgången. Bland skälen fanns små detaljer som tagits bort för att städa upp bilden och tonjustering så kraftig att den ändrade innehållet. Fotograferna fick lämna in sina råfiler, och oberoende experter rapporterade avvikelserna till juryn."
+    },
+    {
+      "h": "Korrigera mot verkligheten, aldrig bort från den"
+    },
+    {
+      "p": "Hur mycket får du ändra ljus och färg? För oss är riktningen ett bättre mått än mängden. En korrigering för bilden närmare det som fanns framför kameran: den vita skjortan blir vit igen, ansiktet lika ljust som det var i rummet. En manipulation för den längre bort: dag blir kväll, en grå himmel blir blå. Reuters lägger till ett test för ögat: i skuggor som du gör mörkare måste allt som syns i råfilen fortsätta att synas."
+    },
+    {
+      "h": "Tillåtet, fråga först eller aldrig"
+    },
+    {
+      "table": {
+        "head": [
+          "Ändring",
+          "Besked",
+          "Varför"
+        ],
+        "rows": [
+          [
+            "Beskära, räta upp",
+            "Tillåtet",
+            "Om bara det oviktiga försvinner"
+          ],
+          [
+            "Exponering, kontrast, vitbalans",
+            "Tillåtet",
+            "Närmare det som fanns där"
+          ],
+          [
+            "Damm på sensorn",
+            "Tillåtet",
+            "Det fanns aldrig i rummet"
+          ],
+          [
+            "Göra en förbipasserande oskarp",
+            "Fråga först",
+            "I nyheter nej; annars anger du det i bildtexten"
+          ],
+          [
+            "Ta bort en sladd eller en fläck",
+            "Fråga först",
+            "I nyheter är svaret nej"
+          ],
+          [
+            "Spegelvända ett porträtt",
+            "Aldrig",
+            "Medaljer och text byter sida"
+          ],
+          [
+            "Förlänga en kant",
+            "Aldrig",
+            "Du hittar på vad som fanns där"
+          ],
+          [
+            "Ansikten, händer, medaljer, flaggor, text",
+            "Aldrig",
+            "De är innehållet"
+          ],
+          [
+            "Folkmassans storlek",
+            "Aldrig",
+            "Den säger hur många som var där"
+          ],
+          [
+            "Två bilder hopfogade till ett möte",
+            "Aldrig",
+            "Mötet har inte ägt rum"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "Dammet satt på sensorn. Sladden låg i rummet."
+    },
+    {
+      "h": "En officiell bild bedöms som en nyhetsbild"
+    },
+    {
+      "p": "Familjefotot från 2024 kom inte från en nyhetsbyrå. Det var en handout, en bild som en pressavdelning lämnar ut till medierna. Den brittiska byrån PA Media uppgav att den hade skickat bilden vidare i god tro. Därför angår fallet varje departement, universitet och företag: när din bild går till pressen gäller pressens regler för den. Har din avdelning gjort något oskarpt eller tagit bort något ska det stå i bildtexten innan någon annan upptäcker det."
+    },
+    {
+      "h": "En affisch får göra mer, så länge den ser ut som en affisch"
+    },
+    {
+      "p": "En affisch är inget bevis. Där får du frilägga en person, byta bakgrund, ställa en arkivbild bredvid en ny. Även Associated Press kombinerar foton i grafik, om [resultatet tydligt är grafik](https://www.ap.org/about/news-values-and-principles/telling-the-story/), inte ser ut som ett foto och inte förvanskar fakta. Gränsen är passerad när affischen kan tas för ett foto: två personer som aldrig har träffats, på samma golv, i samma ljus, med skuggor som stämmer. Ju bättre montaget är, desto tydligare måste du bryta illusionen:"
+    },
+    {
+      "ul": [
+        "Lägg frilagda personer på en enfärgad yta eller en grafisk form, inte i ett trovärdigt rum.",
+        "Låt inte människor röra vid varandra, skaka hand eller se på varandra om de inte gjorde det.",
+        "Låt skarven synas: en annan skala, svartvitt bredvid färg, en ren kant.",
+        "Skriv det vid fotografens namn: vem som tog varje foto och vem som satte ihop dem. Skriv det i filen också: metadatastandarden IPTC har ett värde för just detta, `compositeCapture`, [en sammansättning av fotograferade element](https://cv.iptc.org/newscodes/digitalsourcetype/compositeCapture)."
+      ]
+    },
+    {
+      "h": "Ge rubriken plats utan att röra bilden"
+    },
+    {
+      "p": "Den lilla förfalskning som formgivare begår utan att märka det är den förlängda väggen. Bilden är för trång för en rubrik, så bakgrunden dras ut, klonas eller genereras. World Press Photo förbjuder både kopierat material vid kanten och generativ fyllning. De här lösningarna lämnar fotot orört:"
+    },
+    {
+      "ul": [
+        "**Ett färgfält.** I ett inlägg på `1080 × 1350` blir en bild i `3:2` i full bredd 720 pixlar hög. Då finns 630 pixlar kvar till rubriken, och inte en enda pixel i fotot har ändrats.",
+        "**En beskärning** som ställer personen på ena sidan och lägger den lugna delen av rummet under rubriken.",
+        "**En övertoning** som börjar där personen slutar, aldrig går över ett ansikte och är mörk nog för [den kontrast som orden behöver](/blog/contrast-is-a-number).",
+        "**En annan bild.** Be fotografen om bilderna före och efter. Någon av dem kan ha mer luft."
+      ]
+    },
+    {
+      "h": "Spara den orörda filen och anteckna resten"
+    },
+    {
+      "p": "Spara tre filer: originalet så som kameran tog det, arbetsfilen med sina lager och den exporterade versionen. Spara också bilderna före och efter den valda, för de är de bästa vittnena om någon frågar. Under bilden skriver du fotografens namn, plats, datum och varje ändring utöver ljus och beskärning. Hur främlingar kommer att granska din bild [läser du i en annan artikel](/blog/is-this-photo-real)."
+    },
+    {
+      "h": "Lägg den nya versionen över den gamla i dag"
+    },
+    {
+      "p": "Öppna din senast publicerade bild och dess original i samma fil, passa in dem exakt, med den nya överst, och ställ det övre lagret på `Difference` (Differens). Där inget har ändrats är skärmen svart. Är allt svart ljusar du upp det med ett justeringslager Nivåer överst. En ljuskorrigering syns som en svag spökbild av hela bilden. En borttagen sladd, en utslätad kind eller en flyttad flagga syns som en fläck med egen form. Kan du sätta namn på formen ångrar du ändringen eller redovisar den i bildtexten."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Är det manipulation att göra ett foto svartvitt?",
+      "a": "Nej. World Press Photo tillåter omvandling till gråskala så länge innehållet inte ändras. Har en färg betydelse för nyheten skriver du i bildtexten att originalet är i färg."
+    },
+    {
+      "q": "Får jag förlänga bakgrunden i en nyhetsbild med AI?",
+      "a": "Nej. Generativ fyllning lägger till saker som aldrig fanns framför kameran, och World Press Photo tillåter den inte. Lägg ett färgfält bredvid bilden, eller gör en affisch som tydligt är formgivning."
+    },
+    {
+      "q": "Får jag ta bort en sladd ur en officiell bild?",
+      "a": "Inte om bilden går till nyhetsmedier, eftersom byråerna ser en borttagning som en ändring av innehållet. För en egen publikation frågar du fotografen först, och när det går beskär du i stället för att radera."
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "title": "Baskıda gri çıkan siyah ve her işin doğru siyahı",
+  "subtitle": "Zengin siyah, çakıştırma rengi, küçük metin ve Photoshop’un kendi karıştırdığı siyah: hangisi ne işe yarar, CMYK karışımları ve mürekkep sınırlarıyla.",
+  "short": [
+    "Dolu basılan siyah mürekkep bile kuşe kâğıtta ışığın %2’sini, gazete kâğıdında %9’undan fazlasını geri yansıtır. Göz bunu geniş yüzeyde koyu gri görür.",
+    "Kuşe kâğıttaki geniş yüzeylerde siyahın altına renk koyun, örneğin `C60 M40 Y40 K100` (toplam mürekkep %240); ama önce matbaanıza sorun.",
+    "Küçük metinde, ince çizgilerde ve gazete sayfalarında yalnızca `K100` kullanın; çakıştırma rengini kesim işaretlerine bırakın."
+  ],
+  "body": [
+    {
+      "p": "Bir sayfaya gece çekilmiş bir sokak fotoğrafı koyun, yanına siyah bir kutu çizin ve sayfayı bastırın. Ekranda iki siyah aynıydı. Kâğıtta aralarında bir ek yeri belirir: fotoğraftaki gece derindir, yanındaki kutu koyu gri. Fotoğrafın gölgelerinde dört mürekkep vardır, kutuda ise bir."
+    },
+    {
+      "h": "Tek mürekkep ışığın hepsini yutamaz"
+    },
+    {
+      "p": "Siyah mürekkep ince bir filmdir, ondan her zaman biraz ışık geri döner. Ne kadarının döndüğünü [Uluslararası Renk Konsorsiyumu’nun kayıtlarındaki](https://registry.color.org/cmyk-registry/) referans ölçümler gösterir: dolu basılmış `K100`, parlak ya da mat kuşede ışığın %2,1’ini, gazete kâğıdında %9,4’ünü yansıtır. Altında öbür üç mürekkep de varsa, örneğin `C60 M45 Y45 K100` karışımında, kuşe kâğıt yalnızca %1,3’ünü geri verir."
+    },
+    {
+      "p": "Matbaacılar bunu `L*` ile gösterir; bu ölçekte 0 kusursuz siyah, 100 kusursuz beyazdır. Aşağıda aynı kayıtlardan üç kâğıdın değerleri var: tek siyahla, altında az önceki renkler varken (%250) ve bütün mürekkepler tam basılınca (%400)."
+    },
+    {
+      "table": {
+        "head": [
+          "Kâğıt",
+          "`K100`",
+          "%250 mürekkep",
+          "%400 mürekkep"
+        ],
+        "rows": [
+          [
+            "Kuşe",
+            "16,0",
+            "11,0",
+            "8,7"
+          ],
+          [
+            "Kaplamasız",
+            "32,7",
+            "29,5",
+            "26,4"
+          ],
+          [
+            "Gazete kâğıdı",
+            "36,8",
+            "34,5",
+            "31,9"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Tablodan iki değeri karşılaştırın. Kaplamasız kâğıtta dört mürekkebin hepsi tam basılsa bile çıkan siyah (26,4), kuşedeki tek siyahtan (16,0) daha açıktır. Sonucu karışımdan çok kâğıt belirler. Kapak gerçekten siyah olacaksa önce kâğıda karar verin."
+    },
+    {
+      "h": "Zengin siyahta siyahın altına renk basılır"
+    },
+    {
+      "p": "Zengin siyah, altına öbür mürekkeplerin de basıldığı `K100` demektir. Yaygın karışımlardan biri `C60 M40 Y40 K100`: toplam mürekkep %240 olur, kuşe kâğıtta `L*` değeri 16’dan yaklaşık 11’e iner; iki siyah yan yana durduğunda fark kolayca görülür. Adobe’nin InDesign yardım sayfası daha hafif bir karışım veriyor: `C40 M30 Y30 K100`. İkisinde de cyan öndedir, çünkü üç mürekkep eşit oranda karışınca kahverengiye döner."
+    },
+    {
+      "p": "Karışımı bir renge doğru da çekebilirsiniz. Yalnızca cyan eklenen `C50 K100` soğuk bir siyah verir ve toplam %150 mürekkeple yetinir; [Alman matbaacılar federasyonu](https://www.bvdm-online.de/fileadmin/user_upload/01_Global/Downloads_PDF_DOC/Downloads_Technik/MedienStandard_Druck_2018.pdf) da siyah dolu zeminlerin altı için buna yakın bir cyan oranı veriyor. Magenta ve sarı eklenen `M50 Y50 K100` ise sıcak bir siyahtır. Bu sonuncusu bizim önerimiz: ahşap, deri ya da ten görünen sayfalar için."
+    },
+    {
+      "note": "Belgenin tamamında tek bir zengin siyah kullanın ve onu renk örneği olarak kaydedin. Seçmeden önce matbaaya kendi karışımını sorun: belirleyici olan, onun baskı makinesi ile kâğıdıdır."
+    },
+    {
+      "h": "Her kâğıdın bir mürekkep sınırı vardır"
+    },
+    {
+      "p": "Dört yüzdeyi toplayın, toplam mürekkebi bulursunuz. Fazla olursa tabaka zamanında kuruyamaz ve üstüne gelen tabakayı lekeler. Tabaka ofsette [ISO 12647-2](https://cdn.standards.iteh.ai/samples/57833/7916acb7ee6546419936f95a56cc9f36/ISO-12647-2-2013.pdf) kuşe kâğıt için %330’un altını önerir, en çok %350’ye izin verir; öbür kâğıtlarda %300’de durur. Yaygın olarak kullanılan `ISO Coated v2 300 %` profili sınırını adında taşır. Gazetede tavan daha alçaktır: önerilen %220, en fazla %240; yani `C60 M40 Y40 K100` orada daha baştan tavana değer."
+    },
+    {
+      "h": "Çakıştırma rengi yalnızca kesim işaretleri içindir"
+    },
+    {
+      "p": "Çakıştırma rengi, InDesign’daki adıyla [Kayıt] (Registration), kusursuz bir siyah gibi görünür. Aslında her mürekkepten %100, toplamda %400’dür; kesim işaretleri bütün baskı kalıplarında çıksın diye vardır. Tasarımın içinde kullanılırsa yukarıdaki sınırların hepsini aşar, kazandırdığı da pek azdır: kuşe kâğıtta %250’den %400’e çıkmak `L*` değerini 11,0’dan ancak 8,7’ye indirir."
+    },
+    {
+      "fig": "blacks",
+      "caption": "Ekranda hepsine siyah denen dört şey ve kâğıtta her birine giden mürekkep.",
+      "legend": [
+        "Tek siyah, `K100`: %100",
+        "Zengin siyah, `C60 M40 Y40 K100`: %240",
+        "Çakıştırma rengi: %400, tasarımda asla",
+        "Dört mürekkeple basılan küçük metin: kenarlar birbirinden kayar"
+      ]
+    },
+    {
+      "h": "Küçük metin tek kalıp ister"
+    },
+    {
+      "p": "Her mürekkebin kendi kalıbı vardır ve kalıplar hiçbir zaman kusursuz çakışmaz. [ISO 12647-2’nin 2004 sürümü](https://law.resource.org/pub/in/bis/S01/is.15963.2.2012.pdf) iki rengin birbirinden ayrılmasına (kros kayması) orta boy baskı makinelerinde 0,08 mm’ye, ötekilerde 0,12 mm’ye kadar izin verir. İki fontu 8 puntoda ölçtük: dik çizginin kalınlığı Helvetica’da 0,25 mm, Noto Naskh Arabic’te yaklaşık 0,18 mm. Demek ki 0,12 mm’lik bir kayma birincisinin yarısı, ikincisinin üçte ikisi kadardır."
+    },
+    {
+      "p": "O yüzden küçük metni ve ince çizgileri `K100` yapın, alttaki renklerin üzerine basılsın; buna üst baskı (overprint) denir. InDesign bunu %100 kullanılan [Siyah] (Black) renk örneğinde kendiliğinden yapar, siyahın tramlarında ya da sizin karıştırdığınız bir siyahta yapmaz. Bir fotoğrafın üzerinden geçen geniş siyah bantta ise durum tersidir: üst baskıda fotoğraf alttan belli olur, bu yüzden bant zengin siyah ister."
+    },
+    {
+      "p": "Zengin siyah üzerindeki dişi yazı, yani koyu zemin üzerinde beyaz yazı, aynı sorunun içi dışına çevrilmiş hâlidir: dört kalıbın dördünde de aynı küçük delikler vardır. Kalıplardan biri kayınca deliğe renk sızar, ince harfler dolar. Yaklaşık 9 puntodan küçük dişi yazıyı yalnızca `K100` olan bir zemine koyun ya da kalınlaştırın; bu sınır kendi pratik kuralımız."
+    },
+    {
+      "h": "Photoshop `#000000` siyahını neye çevirir?"
+    },
+    {
+      "p": "RGB bir görselde siyah, `#000000` demektir. Görseli CMYK’ye çevirdiğinizde karışımı profil belirler. Photoshop’un Avrupa ayarı `Coated FOGRA39` bu siyahı [`C91 M79 Y62 K97`](https://community.adobe.com/questions-671/black-vs-registration-838512) yapar: %329 mürekkep, önerilen sınırın bir puan altı. `ISO Coated v2 300 %` onu [`C78 M68 Y58 K94`](https://community.adobe.com/questions-712/what-does-full-black-mean-in-cmyk-1058720) düzeyinde tutar, Amerikan `SWOP v2` ise `C75 M68 Y67 K90` düzeyinde. Üçü de fotoğrafın gölgelerine uygundur, hiçbiri küçük metne uygun değildir; metni görsel dosyasının içine koymayın."
+    },
+    {
+      "p": "Gri metin de aynı tuzağa düşer. `Coated FOGRA39` ile `#666666` yaklaşık `C55 M46 Y45 K33` olur; tek bir ince harf için dört mürekkep (Adobe’nin profiliyle kendi hesabımız). Bunun yerine siyahın tramını, hem de koyusunu kullanın: küçük puntoda `K70` ve üzerini seçin, çünkü tram noktalardan oluşur, noktalar da harfin kenarını pürüzlendirir."
+    },
+    {
+      "h": "Ekranda seçimi gözünüze bırakın"
+    },
+    {
+      "p": "Ekranda kuruyacak mürekkep yoktur; daha yumuşak bir siyah orada zevk meselesidir. Beyaz üzerinde `#111111` siyahının kontrastı `18.88:1`, `#000000` siyahınınki `21:1`; ikisi de [web erişilebilirlik kılavuzunun](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) küçük metin için istediği `4.5:1` oranının çok üstündedir. [Kontrast bir sayıdır](/blog/contrast-is-a-number), ölçebilirsiniz. Bu yumuşak siyahları ekranda bırakın, çünkü baskıda her biri dört mürekkebe dönüşür."
+    },
+    {
+      "h": "Hangi siyah nerede kullanılır?"
+    },
+    {
+      "table": {
+        "head": [
+          "Kullanım",
+          "Karışım",
+          "Neden"
+        ],
+        "rows": [
+          [
+            "Gövde metni, ince çizgi",
+            "`K100`",
+            "Tek kalıp, kayan bir şey yok"
+          ],
+          [
+            "Geniş yüzey, kuşe",
+            "`C60 M40 Y40 K100`",
+            "Derin ve nötr"
+          ],
+          [
+            "Geniş yüzey, kaplamasız",
+            "`C40 M30 Y30 K100`",
+            "Fazla mürekkep pek belli olmaz"
+          ],
+          [
+            "Soğuk siyah",
+            "`C50 K100`",
+            "Mavi, kar ve metal yanında"
+          ],
+          [
+            "Sıcak siyah",
+            "`M50 Y50 K100`",
+            "Ahşap ve ten yanında"
+          ],
+          [
+            "Gazete",
+            "`K100`",
+            "Mürekkep sınırı düşük"
+          ],
+          [
+            "Küçük dişi yazı",
+            "`K100` üzerinde",
+            "Harflerin içi dolmaz"
+          ],
+          [
+            "Gri metin",
+            "`K70`",
+            "Tek mürekkep, renk sapması yok"
+          ],
+          [
+            "Kesim işaretleri",
+            "Çakıştırma rengi",
+            "Her kalıpta çıkar"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Şimdi farkı size program göstersin. InDesign ya da Illustrator tercihlerinde Siyahın Görünümü (Appearance of Black) bölümünü açın ve Tüm Siyahları Doğru Olarak Görüntüle (Display All Blacks Accurately) seçeneğine geçin. Bunu yapana kadar `K100` ekranda kusursuz siyahmış gibi çizilir. Sonrasında kâğıtta ne kadar griyse ekranda da o kadar gri görünür; ek yerini matbaadan önce siz bulursunuz."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zengin siyahın en iyi CMYK karışımı hangisi?",
+      "a": "Tek bir doğru karışım yok. `C60 M40 Y40 K100` kuşe kâğıt için yaygın bir başlangıçtır; kaplamasız kâğıda daha az mürekkep yeter, çünkü fazlası pek belli olmaz. Matbaanın kendi karışımı hepsinden önce gelir."
+    },
+    {
+      "q": "Metinde zengin siyah kullanabilir miyim?",
+      "a": "Büyük başlıklarda evet. Gövde metninde `K100` kullanın: dört kalıp ince çizgilerde tam üst üste gelmez, harflerin kenarında renk belirir."
+    },
+    {
+      "q": "Siyah neden ekranda başka, baskıda başka görünür?",
+      "a": "Siyahın Görünümü ayarını değiştirmediğiniz sürece InDesign ve Illustrator `K100` rengini kusursuz siyah olarak çizer; kâğıtta ise tek mürekkep ışığın yüzde birkaçını hâlâ yansıtır."
+    }
+  ]
+}

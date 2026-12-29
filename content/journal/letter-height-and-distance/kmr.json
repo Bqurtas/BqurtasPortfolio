@@ -1,0 +1,134 @@
+{
+  "title": "Divê tîp çiqas mezin be? Ji dûrahiyê bipirse",
+  "subtitle": "Bilindahiya tîpan ji bo poster, tabela û bîlbordan ji 3, 10, 30 û 100 metreyan, bi tîpên latînî û yên soranî, û hejmara pîkselên ku wêne dixwaze.",
+  "short": [
+    "Ji bo her 3 m dûrahiyê 1 cm bilindahiya tîpê hesab bike, û ji bo soranî sêyekekê lê zêde bike. Ji 10 m ev dibe 33 mm ji bo tîpên latînî û 44 mm ji bo yên soranî.",
+    "Bi leza 60 km/h bîlborda ku ji 100 m tê xwendin tenê 6 saniyeyan li ber çavan e. Sînorê herî jor heft peyv e, û di nihêrîneke bêxeter de çar peyv tên xwendin.",
+    "Ji 3 m nêzîkî `29 ppi` bes e ku çav pîkselan nebîne, ji 10 m nêzîkî `9 ppi`. Şîrketên bîlbordan di mezinahiya rastîn de 18 heta 30 ppi dixwazin."
+  ],
+  "body": [
+    {
+      "p": "Li ser tabloya tîpan a li cem doktorê çavan, tîpên rêza dîtina asayî 8,7 mm bilind in û tu wan ji 6 m dixwînî. Heke tu tabloyê bibî dûrahiya 60 m, divê tîp 87 mm bilind bin, her çiqas ew ji te re tam wek berê xuya bikin jî. Tiştê ku çav dipîve goşe ye, û mezinahiya her poster, tabela û bîlbordê ji wir dest pê dike."
+    },
+    {
+      "h": "Tabloya çavan sînorê jêrîn e"
+    },
+    {
+      "p": "Ev goşe pir biçûk e. Di rêza `20/20` de [bilindahiya tîpê 5 deqîqeyên goşeyê ye û stûrahiya her xêza wê 1 deqîqe](https://eyewiki.org/Visual_Acuity_Testing_in_Adults); li vir deqîqe yek ji şêst parên dereceyekê ye. Li ser dîwêr ev ji bo her metreya dûrahiyê dike 1,45 mm bilindahî. Di vê mezinahiyê de çavekî saxlem, di ronahiyeke baş de û bêyî ku lez bike, bi zorê dikare E ji F cuda bike. Ev sînor e, ti carî wî neke armanc."
+    },
+    {
+      "p": "Tabelasaz gelek li jorî vî sînorî dimînin. [Rêbernameya Konseya Tabelayan a Amerîkayê](https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf) ji bo her înça bilindahiya tîpê 30 fît (feet) dûrahiyê hesab dike, ango 2,8 mm ji bo her metreyê, û hişyar dike ku ev tenê navîniyek e: li qadeke ceribandinê hatiye pîvan ku lê kêm tişt bala mirov belav dikin. Ji bo kolanên qerebalix ew dadikeve 25 û 20 fîtan, ango 3,3 û 4,2 mm ji bo her metreyê. Ji bo peyveke ku bi temamî bi tîpên mezin hatiye rêzkirin, ew ji sedî 15 lê zêde dike."
+    },
+    {
+      "h": "Ji bo her sê metreyan santîmetreyek"
+    },
+    {
+      "p": "Nirxek heye ku bi hêsanî di bîrê de dimîne: ji bo her 3 m dûrahiyê 1 cm bilindahiya tîpê. Ev ji bo her metreyê dike 3,3 mm, heman hejmara ku Konsey ji bo kolaneke heta radeyekê qerebalix dide. Wê dûrahiyê hesab bike ku divê mirov jê dest bi xwendinê bikin, ne ya ku ew li ber derî lê disekinin. Di peyveke bi tîpên latînî de tîpa mezin bipîve, di peyveke kurdî ya bi tîpên erebî de elifê (ا)."
+    },
+    {
+      "fig": "distance",
+      "caption": "Çar tîp di çar dûrahiyan de: her yek ji ya berî xwe bilindtir e, lê çav hemûyan bi heman mezinahiyê dibîne.",
+      "legend": [
+        "3 m",
+        "10 m",
+        "30 m",
+        "100 m: heman goşe, lewma ji çav re heman mezinahî"
+      ]
+    },
+    {
+      "h": "V-ya biçûk a soranî tîpên mezintir dixwaze"
+    },
+    {
+      "p": "Ji bo soranî ev rêgez têrê nake: divê tîp mezintir bin. Me v-ya biçûk a bin tîpa ڕ di stûrahiya asayî ya çar fontan de pîva. Di NRTyê de ew bi qasî ji sedî 17ê elifê bilind e, di Arialê de ji sedî 18, di Noto Naskh Arabic de ji sedî 24 û di Noto Kufi Arabic de ji sedî 26. Li ser tabloya çavan xêzek bi tenê jixwe ji sedî 20ê tîpê digire. Ango li ser vî sînorî v bi tevahî hema hema bi qasî xêzekê ye, û tîpa ڕ dibe ر."
+    },
+    {
+      "p": "Lewma em sêyekekê lê zêde dikin, û ev ji bo her 9 m dike 4 cm. Ev pêşniyara me ye, ne standard e. Heke li ser tabelayê herdu nivîs hebin, bilindahiya ji bo soranî bide herduyan, da ku yek ji ya din biçûktir xuya neke. Fonta ku v-ya wê vekirî û xalên wê zelal bin kêmtir dixwaze, ya zirav a ku nîşanên wê teng bin zêdetir; ka ew nîşan bi rastî di fontê de hene an na, [sê tîp ji te re dibêjin](/blog/kurdish-font-test). Tabloya jêrîn li gorî ronahiya rojê, [kontrasteke xurt](/blog/contrast-is-a-number) û xwendevanekî ye ku rast li pêşberî tabelayê disekine."
+    },
+    {
+      "table": {
+        "head": [
+          "Dûrahî",
+          "Navîniya Konseyê",
+          "Rehet",
+          "Ji bo soranî"
+        ],
+        "rows": [
+          [
+            "3 m",
+            "8 mm",
+            "10 mm",
+            "13 mm"
+          ],
+          [
+            "10 m",
+            "28 mm",
+            "33 mm",
+            "44 mm"
+          ],
+          [
+            "30 m",
+            "83 mm",
+            "100 mm",
+            "133 mm"
+          ],
+          [
+            "100 m",
+            "278 mm",
+            "333 mm",
+            "444 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Van bilindahiyan bi mîlîmetreyan diyar bike, ne bi pûntoyan. Pûnto qutiyeke li dora tîpan dipîve ku nayê dîtin, û her font qutiya xwe bi awayekî din tijî dike: ji bo ku elif bibe 44 mm, di Arialê de `204 pt` divê, di Noto Kufi Arabic de tenê `164 pt`. Çargoşeyeke bi bilindahiya ku tu dixwazî xêz bike, paşê peyvê mezin bike heta ku elifa wê çargoşeyê tijî bike."
+    },
+    {
+      "h": "Şeş saniye têra gelek peyvan nakin"
+    },
+    {
+      "p": "Lez dûrahiyê dixwe. Bi leza 60 km/h otomobîl di saniyeyekê de 16,7 m diçe, lewma bîlborda ku ji 100 m tê xwendin tenê 6 saniyeyan li ber çavan e. Konseya Tabelayan ji bo her peyvê nîv saniyeyê hesab dike, ji bo logoyekê jî ewqas; berî wê jî, tenê ji bo dîtina tabelayê, heta saniyeyekê derbas dibe. Adams Outdoor, şîrketeke bîlbordan a amerîkî, [heft peyvan an kêmtir dixwaze](https://www.adamsoutdoor.com/services/creative-services/)."
+    },
+    {
+      "p": "Kêmtir çêtir e, ji ber ku ew saniye ne hemû yên te ne. Li gorî [lêkolînên Amerîkayê yên li ser ewlehiya rêyan](https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm), dema ku ajokar ji 2 saniyeyan zêdetir çavên xwe ji rê dûr bixe, xetera qezayê mezintir dibe. Bi nîv saniyeyê ji bo her peyvê, di nihêrîneke bêxeter de çar peyv tên xwendin. Peyama xwe ji bo wê nihêrînê binivîse û hejmara telefonê ji malpera xwe re bihêle."
+    },
+    {
+      "h": "Ji dûr ve wêne kêmtir pîkselan dixwaze"
+    },
+    {
+      "p": "Heman goşe bersiva pirsa wêneyan jî dide. Hûrgiliya ku ji 1 deqîqeya goşeyê biçûktir be winda dibe, û ev ji bo her metreyê 0,29 mm ye. Lewma ji 3 m nêzîkî `29 ppi` bes e ku çav pîkselan nebîne, ji 10 m nêzîkî `9 ppi`; ji 100 m pîkselek dikare 29 mm fireh be bêyî ku kes pê bihese."
+    },
+    {
+      "p": "Çapxane zêdetir dixwazin, û mafdar in. Mirov nêzîkî posterê dibin, nivîsa biçûk a di nav wêne de ji rûyê mirovekî keviyên zelaltir dixwaze, û kes nikare biryarê bide ka xwendevan li ku derê bisekine. [Komeleya reklamên derve ya Amerîkayê](https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf) ji bo bîlbordan di mezinahiya rastîn de 18 heta 20 ppi dinivîse, ji bo rawestgehên otobusan 80 heta 100 ppi, ji ber ku li wir xwendevan li kêleka camê disekine."
+    },
+    {
+      "h": "Bîlbordê di pîvana 1:10 de xêz bike"
+    },
+    {
+      "p": "Bîlborda ku şeş metre fireh e, bi firehiya şeş metreyan nayê xêzkirin. Ji bo bîlborda brîtanî ya 48 tebeqeyî (6,1 × 3 m) [taybetmendiyên teknîkî](https://www.bauermediaoutdoor.co.uk/resources/specifications/48-sheet-billboards-specification) dosyeyeke di pîvana 1:10 de dixwazin, `609.6 × 304.8 mm`, bi herî kêm `300 ppi`. Li ser dîwêr ev dibe 30 ppi, hema hema tam sînorê wî çavî ku ji 3 m lê dinêre. Her tiştê din jî pê re biçûk dibe: tîpa 333 mm bi 33 mm tê xêzkirin, û xêzeke pir zirav a 0,1 mm li derve dibe 1 mm."
+    },
+    {
+      "note": "Pîvanê di navê dosyeyê de binivîse, wek mînak `1-10`, û hemû nivîsê wek vektor bihêle. Hingê tîp zelal dimînin, rezolûsyona wêne (ango zelaliya wî) çi dibe bila bibe."
+    },
+    {
+      "h": "Rêzekê çap bike û jê dûr bikeve"
+    },
+    {
+      "p": "Berî ku tu tiştekî bidî çapê, goşeyê biceribîne. Rêzeke ji nivîsa xwe bi bilindahiya wê ya rastîn çap bike, bi dîwêr ve bizeliqîne û paşve here heta cihê ku xwendevan dê lê bisekine. Ji bo bîlbordê pîvana 1:10 bes e: tîpa 33 mm ji 10 m tam wek tîpa 333 mm ji 100 m xuya dike. Paşê bila kesekî ku nivîsê nizane wê bi dengekî bilind bixwîne."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ji bo ku tîp ji 10 metreyan bên xwendin, divê çiqas bilind bin?",
+      "a": "Nêzîkî 33 mm ji bo tîpên latînî û 44 mm ji bo soranî; tîpa mezin an elif tê pîvan. Navîniya Konseya Tabelayan a Amerîkayê, ji bo rêyeke ku lê kêm tişt bala mirov belav dikin, 28 mm ye."
+    },
+    {
+      "q": "Ji bo bîlbordê çend ppi divê?",
+      "a": "Bi gelemperî di mezinahiya rastîn de 18 heta 30 ppi, ango di dosyeyeke bi pîvana 1:10 de 180 heta 300 ppi. Ji şîrketa ku çap dike bipirse, ji ber ku hin şîrket zêdetir dixwazin."
+    },
+    {
+      "q": "Li ser bîlbordê cihê çend peyvan heye?",
+      "a": "Ji bo kesên ku bi otomobîlê derbas dibin herî zêde cihê heft peyvan heye; çar ji wan di nihêrînekê de tên xwendin. Logo wek peyvekê tê hesabkirin."
+    }
+  ]
+}

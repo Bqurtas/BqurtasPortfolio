@@ -67,6 +67,12 @@ window.BQ_GALLERY = {
     return source;
   },
 
+  /* A work's own name: [Sorani, English] in its manifest record, there once its designer has
+     confirmed it. The Sorani and Arabic pages read the first, every other page the second. */
+  nameIn(name, lang) {
+    return Array.isArray(name) ? name[lang === 'ku' || lang === 'ar' ? 0 : 1] || '' : '';
+  },
+
   dimsFromRatio(ratio, width) {
     const parts = String(ratio || '4 / 5').split('/');
     const w = parseFloat(parts[0]) || 4;
@@ -93,6 +99,7 @@ window.BQ_GALLERY = {
         width: metadata?.width || 0,
         height: metadata?.height || 0,
         poster: metadata?.poster || '',
+        name: metadata?.name || null,
         title:  `${c.title} ${String(index).padStart(2, '0')}`,
         titlePrefix: c.title,
         tag: c.tag, icon: c.icon,
@@ -126,6 +133,10 @@ window.BQ_GALLERY = {
       const indices = Object.create(null);
       const knownFolders = new Set(Object.values(this.COLLECTIONS).map(c => c.folder));
       const seen = new Set();
+      const named = (record) => Array.isArray(record?.name) && record.name.length === 2
+        && record.name.every(part => typeof part === 'string' && part.trim()) ? record.name : null;
+      // The same picture filed in two collections is one work: both cards carry its name.
+      const nameByHash = new Map(records.filter(record => named(record) && record.hash).map(record => [record.hash, record.name]));
       records.forEach((record) => {
         if (!record || typeof record.path !== 'string' || seen.has(record.path) ||
             !Number.isFinite(record.width) || record.width <= 0 ||
@@ -145,6 +156,7 @@ window.BQ_GALLERY = {
           file, index,
           width: record.width,
           height: record.height,
+          name: named(record) || nameByHash.get(record.hash) || null,
           // Only the exact first-party frame generated for this film is used.
           poster: record.poster === `/assets/thumbs/${record.path.replace(/\.(mp4|webm|mov)$/i, '.jpg')}`
             ? record.poster : '',
@@ -374,7 +386,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     const c = window.BQ_GALLERY.COLLECTIONS[coll];
     return (c && c.tag) || fb || '';
   };
+  const galEsc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const galName = (coll, i) => {
+    const c = window.BQ_GALLERY.COLLECTIONS[coll];
+    return window.BQ_GALLERY.nameIn(c?.dimensions?.[c.indexFiles?.[i]]?.name, galLang());
+  };
+  /* A name is printed on its own, in its own direction: a Latin title keeps its order on the
+     Sorani and Arabic pages, and stays on the side every other title stands on. */
+  const setTitle = (el, title, own) => {
+    if (!el) return;
+    if (!own) { el.textContent = title; return; }
+    const name = document.createElement('bdi');
+    name.textContent = title;
+    el.replaceChildren(name);
+  };
   const galTitle = (coll, i, fb) => {
+    const own = galName(coll, i);
+    if (own) return own;
     const t = window.GAL_I18N && window.GAL_I18N[galLang()] && window.GAL_I18N[galLang()][coll];
     const c = window.BQ_GALLERY.COLLECTIONS[coll];
     const pfx = (t && t.title) || (c && c.title) || fb || '';
@@ -403,7 +431,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // that otherwise shows through. Photos/posters/social are full-bleed, left dark.
     const PLATE_CATS = { book: 1, logo: 1, stationery: 1, events: 1, general: 1, other: 1, certificate: 1 };
     const plate = /\.png(\?|$)/i.test(item.url || '') || !!PLATE_CATS[item.cat];
+    const own = galName(item.coll, item.index);
     article.className = 'card card--photo card--pending-media' + (plate ? ' card--plate' : '');
+    if (own) article.dataset.named = '';
     const fallbackRatio = item.type === 'video' ? '16 / 9' : '4 / 5';
     const dims = Number.isFinite(item.width) && item.width > 0 && Number.isFinite(item.height) && item.height > 0
       ? { width: item.width, height: item.height }
@@ -429,14 +459,14 @@ document.addEventListener('DOMContentLoaded', async () => {
        social-share cover. Fetch that small image near the viewport; the MP4
        stays untouched until playback, or a missing frame needs a fallback. */
     const mediaHtml = item.type === 'video'
-      ? `<video muted loop playsinline preload="none" data-src="${item.url}"${item.poster ? ` data-poster="${item.poster}"` : ''} title="${dispTitle}" width="${dims.width}" height="${dims.height}"></video>`
-      : `<img loading="lazy" decoding="async" fetchpriority="low" src="${imgSrc}" alt="${galAlt(dispTitle)}" width="${dims.width}" height="${dims.height}" />`;
+      ? `<video muted loop playsinline preload="none" data-src="${item.url}"${item.poster ? ` data-poster="${item.poster}"` : ''} title="${galEsc(dispTitle)}" width="${dims.width}" height="${dims.height}"></video>`
+      : `<img loading="lazy" decoding="async" fetchpriority="low" src="${imgSrc}" alt="${galEsc(galAlt(dispTitle))}" width="${dims.width}" height="${dims.height}" />`;
 
     /* A real link to the work's own page (/design/book/7), so crawlers can
        reach every work. A plain click still opens the lightbox (main.js
        prevents the navigation); a modified or middle click opens the page. */
     article.innerHTML = `
-      <a class="card-open" href="/design/${item.coll}/${item.index}" aria-label="${galViewLabel(dispTitle)}">
+      <a class="card-open" href="/design/${item.coll}/${item.index}" aria-label="${galEsc(galViewLabel(dispTitle))}">
         <span class="card-art card-art--photo">
           ${mediaHtml}
           ${item.type === 'video' ? '<span class="card-video-badge" aria-hidden="true"><i class="fa-solid fa-play"></i></span>' : ''}
@@ -444,9 +474,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         </span>
       </a>
       <div class="card-caption">
-        <h3 class="card-title">${dispTitle}</h3>
+        <h3 class="card-title"></h3>
         <span class="card-tag">${dispTag}</span>
       </div>`;
+    setTitle(article.querySelector('.card-title'), dispTitle, own);
 
     // Keep the keyboard parity the <button> had: Space opens the work too.
     article.querySelector('.card-open')?.addEventListener('keydown', (event) => {
@@ -551,6 +582,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.BQ_GALLERY.items('certificate').forEach(item => {
       const div = document.createElement('button');
       const dispTitle = galTitle('certificate', item.index, item.titlePrefix);
+      const own = galName('certificate', item.index);
+      if (own) div.dataset.named = '';
       div.type = 'button';
       div.className = 'cert-item';
       div.dataset.coll  = 'certificate';
@@ -561,10 +594,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       div.setAttribute('aria-label', galViewLabel(dispTitle));
       div.innerHTML = `
         <span class="cert-img-wrap">
-          <img loading="lazy" decoding="async" width="${item.width || 640}" height="${item.height || 880}" src="${window.BQ_GALLERY.thumb(item.url, 320)}" data-full="${item.url}" data-raw="${item.rawUrl}" alt="${galAlt(dispTitle)}" />
+          <img loading="lazy" decoding="async" width="${item.width || 640}" height="${item.height || 880}" src="${window.BQ_GALLERY.thumb(item.url, 320)}" data-full="${item.url}" data-raw="${item.rawUrl}" alt="${galEsc(galAlt(dispTitle))}" />
           <span class="cert-zoom"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
         </span>
-        <span class="mono cert-label">${dispTitle}</span>`;
+        <span class="mono cert-label"></span>`;
+      setTitle(div.querySelector('.cert-label'), dispTitle, own);
       certGrid.appendChild(div);
     });
 
@@ -625,7 +659,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       card.dataset.title = title;
       const tg = card.querySelector('.card-tag');
       if (tg) tg.textContent = galTag(coll, '');
-      const tt = card.querySelector('.card-title'); if (tt) tt.textContent = title;
+      setTitle(card.querySelector('.card-title'), title, galName(coll, card.dataset.idx));
       const open = card.querySelector('.card-open'); if (open) open.setAttribute('aria-label', galViewLabel(title));
       const media = card.querySelector('img, video');
       if (media) { if (media.tagName === 'IMG') media.alt = galAlt(title); else media.title = title; }
@@ -635,7 +669,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.querySelectorAll('#certGrid .cert-item').forEach(div => {
       const title = galTitle('certificate', div.dataset.idx, 'Certificate');
       div.dataset.title = title;
-      const lbl = div.querySelector('.cert-label'); if (lbl) lbl.textContent = title;
+      setTitle(div.querySelector('.cert-label'), title, galName('certificate', div.dataset.idx));
       const img = div.querySelector('img'); if (img) img.alt = galAlt(title);
       div.setAttribute('aria-label', galViewLabel(title));
     });
@@ -704,8 +738,8 @@ document.addEventListener('DOMContentLoaded', async () => {
          navigation available. Every mark leads to the complete Logo tab. */
       const title = galTitle('tickerlogo', item.index, 'Ticker Logo');
       const duplicate = position >= logos.length ? ' data-loop-copy aria-hidden="true" tabindex="-1"' : '';
-      return `<a href="${logoPortfolioHref()}" class="logo-mark logo-mark--img logo-mark--ticker" data-full="${src}" data-coll="tickerlogo" data-idx="${item.index}" data-title="${title}" aria-label="${galViewLabel(galTag('logo', 'Logos'))}"${duplicate}>
-         <img src="${window.BQ_GALLERY.thumb(src, 180)}" data-full="${src}" data-raw="${item.rawUrl}" alt="${title}" loading="lazy" decoding="async" width="180" height="135" />
+      return `<a href="${logoPortfolioHref()}" class="logo-mark logo-mark--img logo-mark--ticker" data-full="${src}" data-coll="tickerlogo" data-idx="${item.index}" data-title="${galEsc(title)}" aria-label="${galViewLabel(galTag('logo', 'Logos'))}"${duplicate}>
+         <img src="${window.BQ_GALLERY.thumb(src, 180)}" data-full="${src}" data-raw="${item.rawUrl}" alt="${galEsc(title)}" loading="lazy" decoding="async" width="180" height="135" />
        </a>`
     }).join('');
     marqueeTrack.querySelectorAll('img').forEach(img =>

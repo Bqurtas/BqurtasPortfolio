@@ -45,6 +45,11 @@ function publicationTime(value, dateOnly = false) {
   return Date.parse(value);
 }
 
+/* A work's own name ([Sorani, English]) once its designer has confirmed it; '' until then. */
+export const ownName = (item, lang) => Array.isArray(item?.name) && item.name.length === 2
+  && item.name.every(part => typeof part === 'string' && part.trim())
+  ? item.name[lang === 'ku' || lang === 'ar' ? 0 : 1] : '';
+
 const newestFirst = (a, b) => b.timestamp - a.timestamp || a.id.localeCompare(b.id, 'en');
 const newestMemberFirst = (a, b) => b.timestamp - a.timestamp || a.index - b.index || a.id.localeCompare(b.id, 'en');
 
@@ -81,7 +86,8 @@ function galleryMembers(manifest) {
       id: `work:${coll}:${index}`, coll, cat: collection.cat, index, type,
       href: `/design/${coll}/${index}`, src: type === 'video' ? poster : `/assets/thumbs/${parts[0]}/${encodeURIComponent(parts[1])}`,
       url, poster, width: record.width, height: record.height,
-      title: `${collection.title} ${String(index).padStart(2, '0')}`,
+      title: ownName(record, 'en') || `${collection.title} ${String(index).padStart(2, '0')}`,
+      name: ownName(record, 'en') ? record.name : null,
       date: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : '', timestamp,
       duration: Number.isFinite(record.duration) && record.duration > 0 ? record.duration : 0,
       hash: typeof record.hash === 'string' && HASH.test(record.hash) ? record.hash : '',

@@ -1,0 +1,74 @@
+{
+  "title": "٤ to read, 4 to dial: which digits for Kurdish?",
+  "subtitle": "Three sets of digits and how each behaves: what suits a Kurdish book, poster, price list or video, and why a phone number can turn round.",
+  "short": [
+    "For Sorani that people read, use ٤, the set in the regional government’s Kurdish Unicode table. `۴` is the Persian form, and only 4, 5 and 6 show the difference.",
+    "For phone numbers, sizes, codes and video, use 4. A left-to-right setting keeps its groups in order, but those of ٠ to ٩ keep running from the right.",
+    "Give one set to everything the eye sees at once. On a poster with a phone number, 4 decides for all; two languages side by side may each keep their own."
+  ],
+  "body": [
+    {"p": "Take a 25,000-dinar note out of your wallet. The front says ٢٥٠٠٠ in two corners, and the date and serial number use the same digits. The back says `25000`, three times, among English words. The [Central Bank of Iraq](https://cbi.iq/page/89) gave each side one language and one set of digits. For a Kurdish design that is half of the answer. The other half is who meets the number first, a reader or a machine."},
+    {"h": "Only 4, 5 and 6 give the set away"},
+    {"p": "Three sets of digits meet in Kurdish work. Arabic-Indic and Persian digits share the shapes of 0, 1, 2, 3, 7, 8 and 9. Of the 26 Arabic font families of `macOS 27.2.1`, 18 have both sets complete, and 17 of those draw the seven exactly alike. So the year on a 2027 calendar does not show which set was typed. The year 2026 did, in its last digit."},
+    {"table": {"head": ["Set", "Unicode", "4, 5, 6", "At home in"], "rows": [
+      ["Arabic-Indic", "`U+0660–U+0669`", "`٤٥٦`", "Iraq, most of the Arab East; Sorani"],
+      ["Extended Arabic-Indic (Persian)", "`U+06F0–U+06F9`", "`۴۵۶`", "Iran, Afghanistan, Pakistan"],
+      ["European", "`U+0030–U+0039`", "`456`", "The Maghreb; all Latin script"]
+    ]}},
+    {"fig": "numerals", "caption": "4, 5 and 6 in the three sets. The other seven digits look alike in the first two.", "legend": ["Arabic-Indic", "Extended Arabic-Indic, the Persian form", "European"]},
+    {"p": "The ring is where readers trip. In ٤٥٦ it is a five, in `406` a zero, and a lone ٥ can pass for the letter ە. So give one set to everything the eye sees at once: a poster, a card, a screen."},
+    {"h": "The official table says ٤, the newsrooms type 4"},
+    {"p": "For Sorani, the [Kurdish Unicode table](https://web.archive.org/web/20201117194216/http://unicode.ekrg.org/ku_unicodes.html) of the regional government’s IT department lists only ٠ to ٩. [Unicode’s own data for Sorani](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml) takes the same set as its default, for Iran too, and the Sorani keyboard of a Mac types it."},
+    {"p": "Practice is divided. On 29 December 2026 we counted. In the openings of 160 random Sorani Wikipedia articles, 1,608 of 1,662 digits were ٠ to ٩. On the front pages of five Sorani news sites, 2,603 of 2,605 were 0 to 9. On three Kurdish news pages made in Iran, 1,375 of 1,528 were 0 to 9 and only 17 were Persian. It is a small count without books, but Sorani readers clearly live with both ٤ and 4."},
+    {"h": "Ask InDesign for Arabic digits and you get 0 to 9"},
+    {"p": "The names are a trap set by history. All three sets go back to India. In 662 Severus Sebokht, a bishop at Keneshra on the Euphrates, praised [reckoning with nine signs](https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/). Eastern and western Arabs then drew them differently, and Europe took the western forms through Spain, where a manuscript of 976 has them."},
+    {"p": "So Europeans call 4 an Arabic numeral, and in formal Arabic ٤ is an Indian one. InDesign 2027 does the same: its Arabic digits are `0123456789` and its Hindi digits ٠١٢٣٤٥٦٧٨٩. In a brief, write the digit itself, not its name."},
+    {"h": "The ٢ of the schoolbook has one corner"},
+    {"p": "Shape varies inside a set too. The ٢ of Kurdish schoolbooks is a bar and a stem that meet in one corner, as pictures in [an open request to the Noto Arabic project](https://github.com/notofonts/arabic/issues/273) show. Only four of the 26 families draw it so, but the free Noto Kufi Arabic does. Noto Naskh Arabic, Arial and Times New Roman give ٢ a deep bowl, like a ٣ that has lost a tooth. For a children’s book, choose the corner."},
+    {"h": "The digits hold still, the signs between them move"},
+    {"p": "Inside a number the highest place stands on the left, in Kurdish as in English. What stands between two numbers follows another rule, and after a Kurdish word [Unicode](https://www.unicode.org/reports/tr9/) treats all three sets alike. This is what we typed on `macOS 27.2.1` and what appeared, read from the left."},
+    {"table": {"head": ["Number", "Typed", "Seen"], "rows": [
+      ["Range", "`2010-2020`", "`2020-2010`"],
+      ["Date, hyphens", "`28-12-2026`", "`2026-12-28`"],
+      ["Date, slashes", "`28/12/2026`", "`28/12/2026`"],
+      ["Percent", "`50%`", "`%50`"],
+      ["Below zero", "`-5`", "`5-`"],
+      ["Size", "`1080 × 1920`", "`1920 × 1080`"],
+      ["Phone", "`0750 000 0000`", "`0000 000 0750`"]
+    ]}},
+    {"p": "A slash, a full stop, a colon and a no-break space hold two numbers together; a hyphen, a dash, `×` and an ordinary space let go. Some of this is harmless: [in Arabic script the percent sign stands on the left](https://www.w3.org/TR/alreq/), a range is read from the right anyway, and the turned date is the same day. The minus looks like a dash, so write “5 below zero”. But an upright video has become a wide one, and nobody can dial the phone number."},
+    {"p": "The usual cure is to isolate the number: `U+2066` before it and `U+2069` after it, `dir=ltr` on the web, or its own left-to-right text box. That cures 0 to 9 and the Persian set. Groups of ٠ to ٩ stay turned, because an ordinary space between two such numbers always runs from the right. There, use a no-break space, `U+00A0` (Option and Space on a Mac); it held all three sets in order."},
+    {"note": "We tested the text engines of `macOS 27.2.1` and Chrome 159, not InDesign, Illustrator or After Effects. In any program, read the number in the finished file digit by digit."},
+    {"h": "Test a price list with `11111` and `22222`"},
+    {"p": "Prices compare well when all digits share one width and the column is aligned on the right, where the units stand in every set. In the regular weight, 19 of the 26 families give ٠ to ٩ one width. For 0 to 9 only eight do; seven have none and borrow them from Helvetica. Arial pulls neighbouring 1s together, so `11111` comes out 11% shorter than `22222`. Turn kerning off in price columns."},
+    {"h": "Phone numbers and videos want 4"},
+    {"p": "A phone number ends in a machine, and a web link that dials [accepts no digits but 0 to 9](https://www.rfc-editor.org/rfc/rfc3966). In a video choose 4 as well. The zero of ٠ to ٩ is a dot, 14 to 42% as tall as ١ in the 26 families, and in a number that flashes past, a dot is easily taken for a full stop. If a mask uncovers the number, check [which digit appears first](/blog/moving-kurdish-letters)."},
+    {"h": "One rule: who meets the number first?"},
+    {"p": "This table is our recommendation, not a standard. When a reader and a machine meet the number on one poster, the machine decides: a Kurdish reader knows 4, but a phone link does not know ٤."},
+    {"table": {"head": ["Piece", "Digits", "How"], "rows": [
+      ["Sorani book, magazine, report", "٤", "Ranges in words: from ٢٠١٠ to ٢٠٢٠"],
+      ["Sorani for readers in Iran", "٤", "`۴` only in Persian text"],
+      ["Kurmanji in Latin script", "`4`", "As in any Latin text"],
+      ["Poster or card with a phone number", "`4`", "For every number on it"],
+      ["Price list, menu", "٤ or `4`", "One set, equal widths"],
+      ["Size, score, code", "`4`", "Isolated, or in its own box"],
+      ["Video, counter", "`4`", "Look at it on a phone"],
+      ["Two languages side by side", "Each its own", "One set per language"]
+    ]}},
+    {"p": "Open the last Kurdish file you sent out and search it for ٤, `۴` and 4. If one page holds two of them, choose one. Then take the finished PDF, not your notes, and dial the phone number as it stands there."}
+  ],
+  "faq": [
+    {"q": "Which numerals does Kurdish use?", "a": "Sorani uses both ٠ to ٩ and 0 to 9. When we counted in December 2026, 1,608 of 1,662 digits in the openings of 160 Sorani Wikipedia articles were ٠ to ٩, the set in the regional government’s Unicode table; on the front pages of five Sorani news sites 2,603 of 2,605 were 0 to 9. Kurmanji in Latin script uses 0 to 9."},
+    {"q": "What is the difference between ٤ and `۴`?", "a": "Both mean four. Sorani and Iraq use ٤ (`U+0664`); Iran, Afghanistan and Pakistan use `۴` (`U+06F4`). To a computer they are two different characters."},
+    {"q": "Why does a phone number turn round in Kurdish text?", "a": "An ordinary space lets the line run on from right to left, so the groups change places. Put no-break spaces between the groups, or write the number without spaces."}
+  ],
+  "sources": [
+    {"t": "The Unicode Standard, chapter 9: Arabic-Indic digits", "by": "Unicode Consortium", "url": "https://www.unicode.org/versions/latest/core-spec/chapter-9/"},
+    {"t": "Unicode Standard Annex #9: Unicode Bidirectional Algorithm", "by": "Unicode Consortium", "url": "https://www.unicode.org/reports/tr9/"},
+    {"t": "Kurdish Unicode table (in Kurdish, archived in 2020)", "by": "Kurdistan Regional Government, Department of Information Technology", "url": "https://web.archive.org/web/20201117194216/http://unicode.ekrg.org/ku_unicodes.html"},
+    {"t": "Banknotes in circulation, with pictures (in Arabic)", "by": "Central Bank of Iraq", "url": "https://cbi.iq/page/89"},
+    {"t": "The Arabic numeral system", "by": "MacTutor, University of St Andrews", "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/"},
+    {"t": "Request: Correct Shape for Digit Two in Central Kurdish", "by": "Noto Arabic project, GitHub", "url": "https://github.com/notofonts/arabic/issues/273"},
+    {"t": "RFC 3966: The tel URI for Telephone Numbers", "by": "Internet Engineering Task Force", "url": "https://www.rfc-editor.org/rfc/rfc3966"}
+  ]
+}

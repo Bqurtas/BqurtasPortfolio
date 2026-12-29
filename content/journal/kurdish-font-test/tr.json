@@ -1,0 +1,212 @@
+{
+  "title": "Bir font Kürtçeyi destekliyor mu, üç harf söyler",
+  "subtitle": "Soranice için bir dakikalık test: hangi harfler eksik çıkar, ödünç harf kelimeyi nasıl böler, Mac’teki fontlardan hangileri testi geçer.",
+  "short": [
+    "Kullanmak istediğiniz fontla ڕ ڵ ێ yazın. Biri daha kalın, daha ince ya da başka bir elden çıkmış gibi duruyorsa o harf fontta yoktur; program onu başka bir fonttan ödünç almıştır.",
+    "Sonra 33 Sorani harfinin hepsini içeren bir cümleyi ve harflerin bitişik biçimlerini gösteren birkaç kısa kelimeyi dizin. Harf fontta olsa bile bitişmeyebilir.",
+    "İncelediğimiz `macOS 27.2.1` sürümünde Arap alfabesi eksiksiz olan 26 font ailesinin beşi Soranice kelimeleri doğru yazıyor: Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro ve Damascus."
+  ],
+  "body": [
+    {
+      "p": "Kürtçede aslan demek olan «شێر» kelimesini, macOS ile gelen Arapça fontlardan Baghdad ile dizin. Bitişik tek bir kelime yerine birbirinden kopuk üç parça çıkar; ortadaki parça yanındakilerden kalındır, çünkü başka bir fonttan gelmiştir. Hiçbir uyarı da çıkmaz. Hatayı ilk fark eden, basılmış afişin önünde duran bir okur olabilir."
+    },
+    {
+      "h": "“Arapça destekli” 28 harf demektir, Soranicede 33 harf var"
+    },
+    {
+      "p": "Arapça için satılan bir font, Arap alfabesinin 28 harfini içermek zorundadır. Soranice ise [Unicode’un yazılımcılar için tuttuğu listeye](https://github.com/unicode-org/cldr/blob/main/common/main/ckb.xml) göre 33 harf kullanır. Arapçada olmayan harflerin bir bölümü, örneğin پ ile گ, Farsçayla ortaktır ve iyi Farsça fontların hepsinde bulunur. Ötekiler öyle değildir: Unicode standardı, ڕ ile ڵ harflerinin yalnızca Soranicede kullanıldığını yazar. Hiç Kürtçe kelime dizmemiş bir yazı tipi tasarımcısı bunların eksikliğini hissetmez."
+    },
+    {
+      "p": "Elimizde sayı olsun istedik ve `macOS 27.2.1` ile gelen 369 font dosyasını küçük bir programa okuttuk. Font menüsünde görünen ailelerin 26’sında Arap alfabesi eksiksiz. Bunların on sekizinde en az bir Sorani harfi yok; hangi harflerin eksik olduğunu tablo gösteriyor."
+    },
+    {
+      "table": {
+        "head": [
+          "Harf",
+          "Kod noktası",
+          "26 ailenin kaçında yok",
+          "Ne oluyor"
+        ],
+        "rows": [
+          [
+            "ڕ",
+            "`U+0695`",
+            "18",
+            "Ödünç alınır; «پڕ» ikiye bölünür"
+          ],
+          [
+            "ڵ",
+            "`U+06B5`",
+            "18",
+            "Ödünç alınır; «سڵاو» dört parçaya ayrılır"
+          ],
+          [
+            "ێ",
+            "`U+06CE`",
+            "18",
+            "Ödünç alınır; «شێر» üç parçaya ayrılır"
+          ],
+          [
+            "ۆ",
+            "`U+06C6`",
+            "17",
+            "Ödünç alınır; «بۆ» ortasından kopar"
+          ],
+          [
+            "ە",
+            "`U+06D5`",
+            "17",
+            "Ödünç alınır ya da ه ve gizli bir karakterle taklit edilir"
+          ],
+          [
+            "ک",
+            "`U+06A9`",
+            "12",
+            "Ödünç alınır ya da yerine Arapçadaki `ك U+0643` yazılır"
+          ],
+          [
+            "ی",
+            "`U+06CC`",
+            "12",
+            "Ödünç alınır ya da yerine Arapçadaki `ي U+064A` yazılır"
+          ],
+          [
+            "ڤ",
+            "`U+06A4`",
+            "5",
+            "Çoğu fontta var, pek bir şey kanıtlamaz"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "On sekiz ailenin hepsinde aynı üç harf eksik: ڕ ڵ ێ. Demek ki bu Mac’te onları ayıklamak için başka bir harfe gerek yok; testin bu üç harfle başlaması da bundan. Farsçasının iyi olması bir fontu kurtarmıyor: on sekiz ailenin altısında Farsçanın bütün harfleri var."
+    },
+    {
+      "h": "Ödünç harf, girdiği kelimeyi böler"
+    },
+    {
+      "p": "Fontta bir harf yoksa macOS, tarayıcılar ve Photoshop onu başka bir fonttan alır. Buna genel olarak yedek font (fallback) denir; Photoshop’taki adı eksik glif korumasıdır (glyph protection) ve bu ayar varsayılan olarak açıktır. Ödünç harf kendi kalınlığı ve kendi üslubuyla gelir. Daha kötüsü, fontun değiştiği yerde bitişme kopar. Harfin iki komşusu macOS’te yalın biçimine, yani tek başına yazıldığındaki biçimine döner; Chrome bitişik biçimleri koruyabilir, ama bizim denememizde çizgiler birbirine kavuşmadı."
+    },
+    {
+      "p": "Bazı kelimeler kusuru saklar. Baghdad ile dizilen «کوڕ» (oğlan) bölünmez, çünkü و kendinden sonraki harfe hiç bitişmez; değişen yalnızca ڕ harfinin kalınlığıdır. Aynı fontta «پڕ» (dolu) ikiye bölünür. Rastgele seçilmiş tek bir kelime, kötü bir fontu iyi gösterebilir."
+    },
+    {
+      "h": "Harfin fontta bulunması, bitişeceği anlamına gelmez"
+    },
+    {
+      "p": "Alfabedeki 33 harfin 24’ünün dört biçimi vardır: yalın biçim ile bitişik bir grubun başındaki, ortasındaki ve sonundaki biçimler. Aralarında ڕ harfinin de bulunduğu öteki dokuz harfin ise iki biçimi vardır. Sekiz ailede 33 harfin hepsi var, ama bu sekizin üçü onlarla düzgün yazamıyor. Arial Unicode MS’te ڕ ڵ ۆ ێ harflerinin bitişik biçimleri yok. Courier New Regular, ortadaki ێ harfini kelime orada bitmiş gibi çiziyor; ە harfi de hiç bitişmiyor. Tahoma ise ێ harfinin baştaki biçimini ortada da kullanıyor; bu yüzden «شێر» kelimesinde bir boşluk açılıyor."
+    },
+    {
+      "h": "Bütün Sorani harfleri tek cümlede"
+    },
+    {
+      "p": "Harfleri alfabe sırasıyla yan yana yazmak bozuk bitişmeleri saklar. Bu yüzden 33 harfin hepsinin, ayrıca وو ikilisinin geçtiği 20 kelimelik bir cümle yazdık; küçük bir program da bunu doğruladı. Cümlenin anlamı şu: her sonbahar akşamı güler yüzlü, yaşlı bir kadın kalenin avlusunda çayının başına oturur, dergi okur ve torunlarına şiir yazar."
+    },
+    {
+      "specimen": "هەموو ئێوارەیەکی پایز، پیرەژنێکی ڕووخۆش لە حەوشەی قەڵا بەدیار فنجانێک چاوە گۆڤار دەخوێنێتەوە و لەسەر کاغەز شیعر بۆ نەوەکانی دەنووسێت."
+    },
+    {
+      "p": "Cümle ڕ ڵ ێ harflerinin bütün biçimlerini göstermiyor; eksik kalanları şu beş kısa kelime tamamlıyor."
+    },
+    {
+      "table": {
+        "head": [
+          "Kelime",
+          "Neyi gösterir"
+        ],
+        "rows": [
+          [
+            "«پڕ» (dolu)",
+            "Sonda bitişik ڕ"
+          ],
+          [
+            "«بڵێ» (söyle)",
+            "Ortada ڵ, sonda ێ"
+          ],
+          [
+            "«گڵ» (toprak)",
+            "Sonda bitişik ڵ"
+          ],
+          [
+            "«ماڵ» (ev)",
+            "Yalın ڵ"
+          ],
+          [
+            "«ڕێ» (yol)",
+            "Yalın ێ"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Testi kendi programınızda altı adımda yapın"
+    },
+    {
+      "ol": [
+        "Fontu hangi programda kullanacaksanız orada çalışın; birinde testi geçen font ötekinde geçemeyebilir.",
+        "En az 100 puntoyla, ب س harflerinin yanına ڕ ڵ ێ yazın. Çizgi kalınlıklarını ve işaretlerin çizimini karşılaştırın.",
+        "Cümleyi yapıştırın ve ağır ağır okuyun; kopuk harf ya da kalınlık değişimi arayın.",
+        "Önce beş kelimeyi, sonra «سڵاو» (selam) kelimesini yapıştırın; burada ڵ ile ا birleşip tek bir biçim olmalıdır.",
+        "Kullanmayı düşündüğünüz satır aralığıyla üç satır dizin; birbirine değen ya da kaybolan işaret var mı, bakın.",
+        "Kullanacağınız her kalınlıkta tekrarlayın. Her biri ayrı bir çizimdir ve tek başına bozuk çıkabilir; Courier New bunun örneğidir."
+      ]
+    },
+    {
+      "ul": [
+        "**InDesign:** Paragraf panelinin menüsünden Adobe Genel Kullanıma Hazır Paragraf Oluşturucu (Adobe World-Ready Paragraph Composer) ögesini seçin.",
+        "**Illustrator:** tercihlerin Type bölümünde Show Indic Options seçeneğini açın, sonra Middle Eastern & South Asian oluşturucularından birini seçin.",
+        "**Photoshop** `23.0` ve sonrası ile **After Effects:** seçilecek özel bir oluşturucu yok; [paragrafın yönünü](https://helpx.adobe.com/photoshop/desktop/effects-filters/blur-sharpen-filters/work-with-arabic-and-hebrew-type.html) sağdan sola çevirin.",
+        "**Tarayıcı:** [Firefox’un Yazı tipleri sekmesi](https://firefox-source-docs.mozilla.org/devtools-user/page_inspector/how_to/edit_fonts/index.html), bir metinde gerçekten kullanılan bütün fontları adıyla gösterir."
+      ]
+    },
+    {
+      "h": "İşaretler satırın üstünde ve altında yer ister"
+    },
+    {
+      "p": "İşaret ڕ harfinde altta, ڵ ile ێ harflerinde üsttedir. En yüksek işaretle en alçak işaretin arası, testi geçen beş fontun normal kalınlığında puntonun 1,09 ila 1,27 katı çıktı, Noto Kufi Arabic’te 1,55 katı. Latin yazıda H harfinin tepesinden p harfinin dibine kadar yaklaşık 0,9 yeter. Satır aralığının alışılmış varsayılan değeri olan 1,2’de iki satırın işaretleri birbirine yaklaşır ya da çarpışır; dar bir düğme, maske ya da altyazı kutusu da onları keser. 1,6’dan başlayın; nedenlerini [Kürtçe ile Latin yazıyı aynı sayfaya dizmeyi anlattığımız yazıda](/blog/kurdish-and-latin-on-one-page) bulabilirsiniz."
+    },
+    {
+      "fig": "kurdish-marks",
+      "caption": "Üstte, işaretlerinin istediği boşlukla ڕ ڵ ێ; altta aynı harfler, fazla dar bir satır aralığında.",
+      "legend": [
+        "ڕ harfinin altındaki işaret satırın altında yer ister",
+        "ڵ ile ێ harflerinin üstündeki işaretler satırın üstünde yer ister",
+        "Fazla dar satır aralığı ikisini de keser"
+      ]
+    },
+    {
+      "h": "Bazı yanlış harfler doğru görünür"
+    },
+    {
+      "p": "Bazen suç fontta değil, klavyededir. Soranice ی ile ک isterken Arapça klavye `ي U+064A` ile `ك U+0643` yazar. Kelimenin ortasında farkı kimse görmez. Sonda ise ilki iki noktasını korur; arama da o kelimeyi atlayabilir, çünkü bilgisayar biçimleri değil, kodları karşılaştırır. Aynı şey, ە harfi ه ile gizli `U+200C` karakteri yan yana getirilerek yazıldığında da olur. Font hakkında karar vermeden önce bunları doğrularıyla değiştirin."
+    },
+    {
+      "h": "Mac’te hangi fontlar testi geçiyor, hangileri kalıyor"
+    },
+    {
+      "ul": [
+        "**Harfler de bitişmeler de doğru:** Arial, Times New Roman, Microsoft Sans Serif, Geeza Pro, Damascus.",
+        "**Harfler tam, bitişmeler bozuk:** Arial Unicode MS, Courier New, Tahoma.",
+        "**Harfler eksik:** 18 aile; aralarında Al Nile, Baghdad, Beirut, DecoType Naskh, Muna ve Waseem var."
+      ]
+    },
+    {
+      "p": "Bu sonuçlar `macOS 27.2.1` için geçerli; başka bir sistemde aynı fontların başka sürümleri bulunur. Son Kürtçe işinizde kullandığınız fontu şimdi test edin. Cümleyi ve beş kelimeyi küçük bir dosyada saklayın; yeni bir font almadan ya da kurmadan önce o dosyayı açın."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Arial Kürtçeyi destekliyor mu?",
+      "a": "Evet, `macOS 27.2.1` ile gelen Arial’de 33 Sorani harfinin hepsi var ve doğru bitişiyor. Aynı menüdeki bir başka font olan Arial Unicode MS’te de harfler var, ama ڕ ڵ ۆ ێ bitişmiyor."
+    },
+    {
+      "q": "Hangi ücretsiz fontlar Soraniceyi destekliyor?",
+      "a": "Noto Naskh Arabic de Noto Kufi Arabic de açık lisanslı ve ücretsizdir. Elimizdeki eski `1.01` ve `1.02` sürümleriyle daha yeni `2.021` ve `2.109` sürümlerini normal ve kalın yazıda denedik: bütün harfler var, bütün bitişmeler sağlam."
+    },
+    {
+      "q": "Kürtçe metnimde bazı harfler neden daha kalın çıkıyor?",
+      "a": "Çünkü kullandığınız fontta o harfler yoktur; program onları başka bir fonttan almıştır. Puntoyu ya da harf aralığını değiştirmek bunu düzeltmez; içinde ڕ ڵ ێ bulunan bir font seçin."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "title": "Turn the title left: the spine of a Kurdish book",
+  "subtitle": "How to build the cover of an Arabic or Kurdish book that opens from the right: where the front goes, how wide the spine is, which way its title runs.",
+  "short": [
+    "Seen flat from outside, the cover of a Sorani book is an English one in a mirror: front cover on the left, spine in the middle, back cover on the right.",
+    "The spine is as wide as the number of leaves times the thickness of one leaf, plus the cover. On 0.1 mm paper, 240 pages give 12 mm, about 12.6 mm with the cover.",
+    "Turn the Sorani title to the left, so that the tops of its letters point to the front cover. It then starts at the head and stands upright when the book lies face up."
+  ],
+  "body": [
+    {
+      "p": "Lay a Sorani book face up on a table and walk round to its right-hand side, where the spine is. If the title stands upright in front of you, somebody thought about its direction. If it hangs upside down, it was probably copied from an English spine."
+    },
+    {
+      "h": "The front cover is on the left"
+    },
+    {
+      "p": "A cover is one flat sheet, wrapped round the pages. Seen from outside, an English cover has the back on the left, then the spine, then the front. A Sorani book is bound on its right-hand edge, so the order turns round: front, spine, back. Inside, page 1 is a left-hand page. Find the spine side on the [book covers on this site](/design)."
+    },
+    {
+      "fig": "book-wrap",
+      "caption": "The flat cover seen from outside: a Kurdish book above, an English one below.",
+      "legend": [
+        "Front cover",
+        "Spine",
+        "Back cover"
+      ]
+    },
+    {
+      "p": "The expensive mistake is a file built on an English template. On screen nothing looks wrong; after binding, every copy has its front cover at the back. The [right-to-left template](https://kdp.amazon.com/help/topic/G201953020) of Amazon's publishing service KDP places the front cover to the left of the spine."
+    },
+    {
+      "note": "Half a minute with paper: fold an `A4` sheet, hold the fold on your right and write «بەرگ» on the front. Unfold it and look at the outside: the front cover is the left half."
+    },
+    {
+      "h": "Count the leaves, not the pages"
+    },
+    {
+      "p": "A leaf has two pages, so 240 pages are 120 leaves. Multiply the leaves by the thickness of one: on 0.1 mm paper the block is 12 mm. The cover counts twice, in front and behind; coated paper of 300 g/m² is about 0.3 mm, so the spine becomes 12.6 mm. Multiply by the pages instead, and the spine comes out nearly twice as wide."
+    },
+    {
+      "p": "The pages are printed on large sheets and folded into sections, so their number must divide by 4, and in offset printing usually by 16: ours are 15 sections of 16. Draw the spine when the last page is fixed, because one more section adds 0.8 mm."
+    },
+    {
+      "h": "The same weight can be 6 mm thicker"
+    },
+    {
+      "p": "Paper is sold by weight, and weight is not thickness. What links the two is bulk: the thickness in micrometres divided by the grams per square metre. Arctic Paper makes [Munken Premium Cream](https://www.arcticpaper.com/our-products/our-brands/munken/munken-book-papers/munken-premium-cream/), a cream book paper, in four bulks at the same 80 g/m². We multiplied its thicknesses for 240 pages, without the cover."
+    },
+    {
+      "table": {
+        "head": [
+          "Paper",
+          "One leaf",
+          "240 pages"
+        ],
+        "rows": [
+          [
+            "80 g/m², bulk 1.3",
+            "0.104 mm",
+            "12.5 mm"
+          ],
+          [
+            "80 g/m², bulk 1.5",
+            "0.120 mm",
+            "14.4 mm"
+          ],
+          [
+            "80 g/m², bulk 1.75",
+            "0.140 mm",
+            "16.8 mm"
+          ],
+          [
+            "80 g/m², bulk 1.95",
+            "0.156 mm",
+            "18.7 mm"
+          ],
+          [
+            "115 g/m², matt coated",
+            "0.113 mm",
+            "13.6 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Between the first row and the fourth lie 6 mm, although both papers weigh the same. The coated [G-Print](https://www.arcticpaper.com/our-products/our-brands/g/g-print/) in the last row is heavier and still thinner than three of them. So never take a thickness from memory: ask the print shop for the caliper, the measured thickness, of the paper it will really use, or press 100 leaves together and measure them. For an expensive book, order a blank dummy in that paper."
+    },
+    {
+      "q": "You buy paper by weight, but you draw the spine by thickness."
+    },
+    {
+      "h": "The title turns to the left"
+    },
+    {
+      "p": "English titles run from the head of the spine to the tail and can be read when the book lies face up. France, Italy and Spain have a [tradition of the opposite](https://www.guichetdusavoir.org/question/voir/5717). The international standard for spine titles, [`ISO 6357`](https://www.iso.org/standard/12665.html), covers only Roman, Greek and Cyrillic characters. For the Arabic script, the [`W3C`](https://www.w3.org/TR/alreq/), the web's standards body, records both directions and says the choice may depend on region or author."
+    },
+    {
+      "p": "So we reason from the book itself, and this is our own argument. With the book lying face up, the title is upright when the tops of its letters point up, to the front cover. On a shelf, that cover is to the left of a Sorani spine, so the letters lean to the left: a rotation of `90°` in InDesign, not `−90°`. And because Sorani begins on the right, the turned title begins at the head and runs down."
+    },
+    {
+      "table": {
+        "head": [
+          "On a Sorani book",
+          "It runs",
+          "Lying face up"
+        ],
+        "rows": [
+          [
+            "Kurdish, turned left `90°`",
+            "head to tail",
+            "upright"
+          ],
+          [
+            "Kurdish, turned right `−90°`",
+            "tail to head",
+            "upside down"
+          ],
+          [
+            "Latin, turned left `90°`",
+            "tail to head",
+            "upright"
+          ],
+          [
+            "Latin, turned right `−90°`",
+            "head to tail",
+            "upside down"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "A Kurdish and a Latin title can both stand upright on one spine, but they start from opposite ends: Sorani at the head, Latin at the tail, as on a French spine. The reader tilts the head once and reads both. If the English title must begin at the head too, one of the two will be upside down."
+    },
+    {
+      "h": "Below 8 mm, leave the spine empty"
+    },
+    {
+      "p": "Folding and gluing are never exact: KDP allows for 1.6 mm of movement on either side of the spine; a 6 mm spine then leaves 2.8 mm for the title. Sorani needs height: in the free typeface Vazirmatn we measured 1.38 times the type size from the mark above ڵ, when it joins the next letter, to the one below ڕ. That allows less than 6 pt on a 6 mm spine, almost 10 pt on 8 mm and 18 pt on 12 mm."
+    },
+    {
+      "p": "So a sensible limit is 8 mm for a Sorani title and about 6 mm for a short Latin one. On a thinner spine, let the colour of the front cover run round to the back; a change of colour exactly on the fold shows every millimetre of drift."
+    },
+    {
+      "h": "The barcode stays beside the spine"
+    },
+    {
+      "p": "The barcode of a book is an `EAN-13` that carries the ISBN. Its [nominal size](https://www.gs1.at/sites/default/files/2020-05/Kurzinfo-GS1-Austria-EAN-UPC.pdf) with the empty margins is `37.29 × 25.93 mm`; it may shrink to 80%, which is `29.83 × 20.74 mm`. Keep the margins white, because the scanner needs them, print the ISBN above the bars and never mirror the code."
+    },
+    {
+      "p": "The [ISBN manual](https://www.nb.no/content/uploads/2018/04/ISBN-International-Users-Manual-7th-edition_absolutely_final.pdf) recommends the lower right part of the back cover, near the spine. On a book that opens from the right, those are two different corners: its spine is at the left edge of the back cover. KDP's template chooses the lower left corner, beside the spine, and you can do the same."
+    },
+    {
+      "h": "Add everything up once"
+    },
+    {
+      "p": "An `A5` book measures `148 × 210 mm`. With our spine the flat cover is `148 + 12.6 + 148 = 308.6 mm` wide, and with 3 mm of [bleed](/blog/three-millimetres) on every side your page is `314.6 × 216 mm`. Flaps go outside that, the front one on the left; ask the print shop for their width."
+    },
+    {
+      "h": "Then walk round the table"
+    },
+    {
+      "p": "Print the file at 100%, trim it and wrap it round the dummy, or round any book of the same thickness. Lay it face up: the front on top, the spine on your right. Walk to that side, and the title must stand upright. Then take the wrapped dummy to the print shop with the file."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I calculate the spine width of a book?",
+      "a": "Divide the pages by two, multiply by the thickness of one leaf and add the cover twice. For 320 pages on 0.12 mm paper with a 0.3 mm cover: 160 × 0.12 + 0.6 = 19.8 mm. A hard cover adds its boards, so ask the binder."
+    },
+    {
+      "q": "Does every Kurdish book open from the right?",
+      "a": "No. The alphabet decides, not the language. Sorani in the Arabic script opens from the right. Kurmanji in the Latin alphabet is read from left to right, so its cover is built like an English one."
+    },
+    {
+      "q": "What does an ISBN from Iraq look like?",
+      "a": "It has 13 digits and begins with `978-9922`, the prefix announced for Iraq in 2017. The [Iraqi agency](https://isbn-international.org/node/295) is run by the Iraqi Publishers Union."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Arabic & Persian Layout Requirements, 3.1.1 Vertical text",
+      "by": "W3C",
+      "url": "https://www.w3.org/TR/alreq/"
+    },
+    {
+      "t": "ISO 6357:1985, Spine titles on books and other publications",
+      "by": "International Organization for Standardization",
+      "url": "https://www.iso.org/standard/12665.html"
+    },
+    {
+      "t": "Impression du dos des livres",
+      "by": "Guichet du Savoir, Bibliothèque municipale de Lyon",
+      "url": "https://www.guichetdusavoir.org/question/voir/5717"
+    },
+    {
+      "t": "Create a Paperback Cover",
+      "by": "Kindle Direct Publishing",
+      "url": "https://kdp.amazon.com/help/topic/G201953020"
+    },
+    {
+      "t": "Munken Premium Cream: technical data",
+      "by": "Arctic Paper",
+      "url": "https://www.arcticpaper.com/our-products/our-brands/munken/munken-book-papers/munken-premium-cream/"
+    },
+    {
+      "t": "ISBN Users' Manual, seventh edition",
+      "by": "International ISBN Agency",
+      "url": "https://www.nb.no/content/uploads/2018/04/ISBN-International-Users-Manual-7th-edition_absolutely_final.pdf"
+    },
+    {
+      "t": "Die EAN/UPC Symbologie",
+      "by": "GS1 Austria",
+      "url": "https://www.gs1.at/sites/default/files/2020-05/Kurzinfo-GS1-Austria-EAN-UPC.pdf"
+    }
+  ]
+}

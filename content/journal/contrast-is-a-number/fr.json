@@ -1,0 +1,172 @@
+{
+  "title": "Contraste du texte : un nombre que le soleil réduit",
+  "subtitle": "Comment mesurer la lisibilité d’un texte, quel rapport de contraste viser en intérieur et dans la rue, et trois tests avec vos yeux et un téléphone.",
+  "short": [
+    "Mesurez les deux couleurs : un vérificateur de contraste donne un rapport de `1:1` à `21:1`. Il faut `4.5:1` pour un texte ordinaire, `3:1` pour un grand texte ou une icône.",
+    "Ce nombre vaut en intérieur. Sur un téléphone, à midi sous un ciel nuageux, `4.54:1` tombe à environ `2.75:1` d’après nos calculs : visez `7:1` ou plus pour tout ce qui se lit dehors.",
+    "Un texte blanc reste lisible sur toute photo couverte d’un calque noir à 54 %. Un petit texte kurde demande un gris foncé comme `#333333`, car ses signes sortent plus pâles que ses lettres."
+  ],
+  "body": [
+    {
+      "p": "En février 2026, un programme a parcouru les pages d’accueil d’un million de sites pour le [rapport annuel de WebAIM](https://webaim.org/projects/million/). Sur 83,9 % d’entre elles, il a trouvé du texte trop pâle pour son fond, en moyenne 34 fois par page. Aucun œil n’est intervenu : le programme a divisé un nombre par un autre. Vous pouvez en faire autant, avant que quelqu’un ne se plaigne."
+    },
+    {
+      "h": "Le contraste mesure la lumière, pas la couleur"
+    },
+    {
+      "p": "Pour nos yeux, la lumière d’un écran blanc est faite de 72 % de vert, de 21 % de rouge et de 7 % de bleu. Au jaune `#FFD400`, il ne manque que le bleu et un peu de vert : il garde 68 % de cette lumière et se fond dans une page blanche. [La formule](https://www.w3.org/TR/WCAG22/#dfn-contrast-ratio) vient des règles WCAG, celles de l’accessibilité du web : elle ajoute 5 % à chacune des deux couleurs, puis divise la plus grande somme par la plus petite. Le résultat va de `1:1` à `21:1`, pour du noir sur blanc."
+    },
+    {
+      "ul": [
+        "`4.5:1` pour un texte ordinaire.",
+        "`3:1` pour un grand texte, à partir de `24 px`, ou de `18.66 px` en gras, et pour les boutons, les icônes et les lignes d’un graphique.",
+        "`7:1` pour un texte ordinaire au niveau AAA, le plus strict."
+      ]
+    },
+    {
+      "p": "Pourquoi 4,5 ? Une norme plus ancienne sur les écrans demandait `3:1` pour une bonne vue. Les règles WCAG [y ont ajouté une marge](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) pour une vue deux fois moins perçante, comme c’est courant à quatre-vingts ans : il lui faut un contraste une fois et demie plus fort, et 3 × 1,5 font 4,5. Rien n’est arrondi vers le haut : `#777777` sur blanc, avec `4.48:1`, échoue ; `#767676`, avec `4.54:1`, passe."
+    },
+    {
+      "fig": "contrast",
+      "caption": "Le premier et le dernier mot sont du même jaune ; seul le fond a changé.",
+      "legend": [
+        "Jaune `#FFD400` sur blanc, `1.43:1`",
+        "Gris `#949494` sur blanc, `3.03:1`",
+        "Gris `#767676` sur blanc, `4.54:1`",
+        "Le même jaune sur `#111111`, `13.19:1`"
+      ]
+    },
+    {
+      "h": "Toute couleur passe avec du texte noir ou du texte blanc"
+    },
+    {
+      "p": "Multipliez le contraste d’une couleur avec le blanc par son contraste avec le noir pur : vous obtenez toujours 21. Une seule mesure donne donc deux réponses. Le vert `#009640` n’a que `3.86:1` avec le blanc, trop peu pour de petites lettres. Divisez 21 par 3,86, et vous trouvez 5,44 : des lettres noires passent sur ce vert. Comme 4,5 × 4,5 ne fait que 20,25, aucune couleur unie ne peut échouer avec les deux. La couleur de la marque reste ; au pire, ce sont ses lettres qui changent."
+    },
+    {
+      "h": "Rouge sur vert : la couleur reste, la lumière se perd"
+    },
+    {
+      "p": "Le rouge `#E30613` passe sur le blanc, avec `4.88:1`. Sur ce vert, il n’a plus que `1.26:1` : le rouge donne 17 % de la lumière du blanc et le vert 22 %. Seule la teinte les sépare, et c’est trop peu pour de petites lettres, même quand la vision des couleurs est intacte. Dans une [étude de 2025](https://doi.org/10.1167/iovs.66.4.3), 94 personnes ont lu de l’arabe en rouge sur un vert de même clarté aussi vite qu’en noir sur blanc, mais il leur fallait des lettres environ une fois et demie plus grandes, en partie parce que la feuille verte était plus sombre."
+    },
+    {
+      "p": "Avec un daltonisme rouge-vert, la teinte s’efface à son tour. [Environ 8 % des hommes et 0,5 % des femmes](https://medlineplus.gov/genetics/condition/color-vision-deficiency/) d’origine nord-européenne en sont atteints. À Erbil (Hewlêr), [une étude de 2013](https://jjbs.hu.edu.jo/files/v6n3/Paper%20Number11m.pdf) a testé 1 856 élèves et étudiants et l’a trouvé chez 8,47 % des garçons et 1,37 % des filles. Le drapeau du Kurdistan montre le remède : une bande blanche entre le rouge et le vert."
+    },
+    {
+      "h": "Les 5 % de la formule viennent d’un bureau"
+    },
+    {
+      "p": "Ces 5 %, c’est la lumière de la pièce reflétée par l’écran. Les règles WCAG les ont repris de la [norme sRGB](https://www.w3.org/Graphics/Color/sRGB), qui suppose un bureau éclairé à 200 lux. Sous un ciel nuageux, on en mesure [environ 20 000](https://learn.microsoft.com/en-us/previous-versions/windows/win32/sensorsapi/understanding-and-interpreting-lux-values). Le verre étale une partie de cette lumière sur les lettres comme sur le fond, et le vrai rapport devient `(Lw + Lr) / (Lb + Lr)` : la couleur la plus claire, puis la plus foncée, chacune augmentée du reflet."
+    },
+    {
+      "p": "Prenez un [iPhone 16](https://support.apple.com/en-us/121029), dont le blanc atteint en temps normal `1000 cd/m²`. Le verre d’un téléphone renvoie [environ 4,5 %](https://api.creol.ucf.edu/Publications/12305.pdf) de la lumière : 20 000 lux, divisés par π et multipliés par 4,5 %, ajoutent 286. Le gris `#767676` en donne 181 à lui seul, et `(1000 + 286) / (181 + 286)` fait `2.75:1`. À 2 000, le maximum de ce téléphone en extérieur, ce serait `3.52:1` ; sur un modèle plus ancien, à 500, seulement `2.09:1`. Ces calculs sont les nôtres ; dans aucun de ces cas le texte ne garde ses 4,5."
+    },
+    {
+      "table": {
+        "head": [
+          "Texte sur fond",
+          "Vérificateur",
+          "Midi nuageux, `1000 cd/m²`"
+        ],
+        "rows": [
+          [
+            "`#111111` sur blanc",
+            "`18.88:1`",
+            "`4.40:1`"
+          ],
+          [
+            "`#FFD400` sur `#111111`",
+            "`13.19:1`",
+            "`3.32:1`"
+          ],
+          [
+            "`#E30613` sur blanc",
+            "`4.88:1`",
+            "`2.85:1`"
+          ],
+          [
+            "`#767676` sur blanc",
+            "`4.54:1`",
+            "`2.75:1`"
+          ],
+          [
+            "`#009640` sur blanc",
+            "`3.86:1`",
+            "`2.53:1`"
+          ],
+          [
+            "`#949494` sur blanc",
+            "`3.03:1`",
+            "`2.21:1`"
+          ],
+          [
+            "`#FFD400` sur blanc",
+            "`1.43:1`",
+            "`1.33:1`"
+          ],
+          [
+            "`#E30613` sur `#009640`",
+            "`1.26:1`",
+            "`1.13:1`"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Même `#111111` sur blanc finit au-dessous des 4,5 exigés en intérieur. Dehors, il n’y a pas de contraste à gaspiller : pour les écrans lus dans la rue, fixez donc le plancher à `7:1`, dont il restera `3.33:1`. [L’administration américaine des routes](https://www.fhwa.dot.gov/publications/research/safety/03065/03.cfm) cite les deux mêmes nombres pour les symboles des écrans de voiture : `3:1` au moins, `7:1` de préférence."
+    },
+    {
+      "q": "Le vérificateur travaille dans un bureau. Votre lecteur, lui, est peut-être en plein soleil."
+    },
+    {
+      "p": "Le papier mat est épargné. Le soleil multiplie la lumière du papier comme celle de l’encre, si bien qu’une affiche garde à midi le contraste qu’elle avait à l’intérieur. Avec un pelliculage brillant, le miroir revient : là où il attrape le ciel, le reflet recouvre tout. Pour une affiche de rue, demandez du mat."
+    },
+    {
+      "h": "Sur une photo, chaque endroit a son contraste"
+    },
+    {
+      "p": "Sur une photo, le fond change sous chaque lettre. Mesurez à l’endroit le plus défavorable : pour des lettres blanches, le point le plus clair qui se trouve derrière. Ou glissez un calque noir entre les deux : à 54 %, même le blanc pur devient `#757575`, et les lettres blanches ont `4.61:1`. Pour un gros titre, 42 % suffisent, soit `3.03:1` (notre calcul, pour un calque en mode `Normal`). Pour ménager l’image, prenez un dégradé : à pleine force derrière les mots, à zéro au-delà."
+    },
+    {
+      "h": "Le petit v est plus pâle que sa lettre"
+    },
+    {
+      "p": "Le vérificateur lit le code couleur, pas les pixels. Nous avons écrit la lettre ڕ en Noto Naskh Arabic, à `16 px` et en `#767676`, pour un écran de densité ordinaire, puis nous avons mesuré le résultat. La lettre avait bien ses `4.54:1`. Le petit v placé dessous, plus mince qu’un pixel et mêlé au blanc qui l’entoure, plafonnait vers `3:1`. En `#333333`, le v garde environ `5:1` ; c’est de là que nous proposons de partir pour un petit texte kurde."
+    },
+    {
+      "p": "Les écrans denses des téléphones et des lettres plus grasses règlent l’essentiel du problème. Mais le contraste ne remplace pas la taille, qui [dépend de la distance](/blog/letter-height-and-distance), et il ne répare pas une police qui [emprunte son ڕ à une autre](/blog/kurdish-font-test)."
+    },
+    {
+      "h": "Trois tests avec vos yeux et un téléphone"
+    },
+    {
+      "ol": [
+        "Plissez les yeux jusqu’à ce que les lettres deviennent floues. Ce qui disparaît en premier a le contraste le plus faible, et devrait être le moins important.",
+        "Passez le téléphone en gris. [Sur iPhone](https://support.apple.com/111773) : « Réglages > Accessibilité > Affichage et taille du texte > Filtres de couleur > Nuances de gris » (`Settings > Accessibility > Display & Text Size > Color Filters > Grayscale`). [Sur Android](https://support.google.com/accessibility/android/answer/11183305) : « Paramètres > Accessibilité > Couleur et mouvement > Correction des couleurs > Nuances de gris » (`Settings > Accessibility > Color & motion > Color correction > Grayscale`). Un texte qui disparaît ne tenait que par sa teinte.",
+        "Dehors, à midi, faites lire le texte à voix haute sur le téléphone par quelqu’un qui ne l’a jamais vu. Là où il bute, vous tenez votre paire de couleurs trop faible."
+      ]
+    },
+    {
+      "note": "N’utilisez pas « Désaturer » pour le test en gris. [En mode « Luminosité (TSL) »](https://docs.gimp.org/3.0/en/gimp-filter-desaturate.html), la commande prend le milieu entre la composante la plus forte et la plus faible : le jaune `#FFD400` devient `#808080` et semble avoir `3.95:1` sur blanc."
+    },
+    {
+      "h": "Écrivez le nombre à côté de la couleur"
+    },
+    {
+      "p": "Ouvrez votre dernière publication et cherchez-y le texte le plus pâle. Entrez les deux couleurs dans le [vérificateur de WebAIM](https://webaim.org/resources/contrastchecker/), ou prélevez-les n’importe où sur votre écran avec le [Colour Contrast Analyser](https://vispero.com/colour-contrast-analyser/), qui est gratuit. Si le rapport est trop faible, foncez d’abord le texte. Puis notez le résultat à côté de la couleur dans la charte graphique : `#767676`, `4.54:1`, texte ordinaire, en intérieur seulement."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quel est le bon rapport de contraste pour un texte ?",
+      "a": "Au moins `4.5:1` pour un texte ordinaire et `3:1` pour un grand texte. Visez `7:1` ou plus pour les longues lectures et pour les écrans utilisés dehors."
+    },
+    {
+      "q": "Un logo doit-il respecter les règles de contraste ?",
+      "a": "Non, les règles WCAG en dispensent les logos, mais eux seuls : un titre, un prix ou un bouton dans la couleur de la marque doit atteindre le rapport habituel."
+    },
+    {
+      "q": "Les règles `WCAG 3` vont-elles changer ces nombres ?",
+      "a": "C’est possible. Le projet du 10 septembre 2026 laisse la formule du contraste en suspens et prévoit qu’elle tienne compte de la taille et de la graisse. D’ici là, les règles `WCAG 2.2` et leur `4.5:1` restent valables."
+    }
+  ]
+}

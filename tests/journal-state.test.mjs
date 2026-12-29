@@ -92,7 +92,7 @@ function element(tagName = 'div') {
 
 function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered = false } = {}) {
   const ids = ['blogIndex', 'blogList', 'blogGhost', 'blogCard', 'bcImg', 'bcTag', 'bcTitle', 'bcSub', 'bcMeta', 'bcRead',
-    'blogPager', 'blogPages', 'blogPrev', 'blogNext', 'blogGoForm', 'blogGoInput', 'reader', 'readerBack', 'readerClose'];
+    'blogPager', 'blogPages', 'blogPrev', 'blogNext', 'blogGoForm', 'blogGoInput', 'reader', 'readerBack', 'readerClose', 'bqPageStage'];
   const nodes = Object.fromEntries(ids.map(id => [id, element()]));
   const section = element(), preview = element(), foot = element(), cta = element();
   section.appendChild(nodes.blogIndex);
@@ -114,6 +114,8 @@ function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered =
   if (serverRendered) {
     nodes.reader.classList.add('is-open');
     nodes.reader.dataset.serverPost = path.split('/').at(-1);
+    nodes.bqPageStage.inert = true;
+    nodes.bqPageStage.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = 'hidden';
   }
   const requests = [], timers = new Map(), opened = [];
@@ -196,9 +198,10 @@ test('mobile article taps open the reader without changing pinned-sheet geometry
   assert.equal(f.nodes.blogList.querySelectorAll('.index-inline').length, 0);
   f.nodes.blogNext.fire('click');
   assert.equal(f.nodes.blogList.querySelectorAll('.index-inline').length, 0);
-  assert.match(f.rows()[0].href, /\/9$/);
+  /* ten notes are two even pages of five, never eight and a page of two */
+  assert.match(f.rows()[0].href, /\/6$/);
   f.rows()[0].fire('click');
-  assert.equal(f.opened.at(-1).id, 9);
+  assert.equal(f.opened.at(-1).id, 6);
   const filter = f.section.querySelectorAll('.blog-filter').find(button => button.getAttribute('data-cat') === 'type');
   filter.fire('click');
   assert.equal(f.nodes.blogList.querySelectorAll('.index-inline').length, 0);
@@ -291,10 +294,33 @@ test('dismissing a server-rendered article cancels pending feed hydration', asyn
     assert.equal(f.nodes.reader.classList.contains('is-open'), false);
     assert.equal(f.nodes.reader.dataset.serverPost, undefined);
     assert.equal(f.document.body.style.overflow, '');
+    assert.equal(f.nodes.bqPageStage.inert, false, 'the rooms are open again');
+    assert.equal(f.nodes.bqPageStage.getAttribute('aria-hidden'), null);
     assert.equal(f.location.pathname, '/ku/blog');
     await f.complete([post(27)]);
     assert.deepEqual(f.opened, [], 'the late feed must not reopen the dismissed article');
   }
+});
+
+test('an open article keeps its own page title, and the room gets its title back afterwards', async () => {
+  const main = await readFile(new URL('../preview_site/js/main.js', import.meta.url), 'utf8');
+  const from = main.indexOf('  const setDocTitle = () => {'), to = main.indexOf('  window.__bqRoomTitle = setDocTitle;', from);
+  assert.ok(from > 0 && to > from);
+  const reader = element(), window = { BQ_DICT: { 'meta.title.blog': 'The journal', 'meta.title.bio': 'The biography' } };
+  const document = { title: 'An article', documentElement: { dataset: { room: 'blog' } }, body: { dataset: {} }, getElementById: (id) => (id === 'reader' ? reader : null), querySelector: () => null };
+  const name = vm.runInNewContext(`${main.slice(from, to)} setDocTitle;`, { window, document });
+  reader.classList.add('is-open');
+  name();
+  assert.equal(document.title, 'An article', 'the language is set before the router has opened the room');
+  document.body.dataset.room = 'blog';
+  name();
+  assert.equal(document.title, 'An article', 'the list may come late or not at all');
+  reader.classList.remove('is-open');
+  name();
+  assert.equal(document.title, 'The journal');
+  document.body.dataset.room = 'bio';
+  name();
+  assert.equal(document.title, 'The biography');
 });
 
 test('leaving a pending article cancels it even before its reader is visible', async () => {

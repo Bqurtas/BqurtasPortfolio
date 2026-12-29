@@ -1,0 +1,147 @@
+{
+  "title": "Animera kurdisk text bit för bit, inte per bokstav",
+  "subtitle": "Så animerar du kurdisk och arabisk text utan att bryta bindningarna: vad After Effects och webbläsare gör, sex säkra rörelser, rätt timing och tre fel att leta efter.",
+  "short": [
+    "Kurdiska bokstäver binder till varandra, så en effekt som flyttar dem en och en ger trasiga former. Flytta hela raden, hela ordet eller de sammanhängande bitarna inuti ordet.",
+    "«کوردستان» har åtta bokstäver men bara fem sammanhängande bitar. Luckorna mellan bitarna finns redan i vanlig skrift, så där får ordet delas, men ingen annanstans.",
+    "Vid 25 bildrutor per sekund kommer en rubrik in på 12 till 20 bildrutor, varje ord 2 till 4 bildrutor efter det förra. Låt den sedan stå en sekund, plus en till för vart tredje ord."
+  ],
+  "body": [
+    {
+      "p": "Skriv «کوردستان» (Kurdistan) med penna. Ordet har åtta bokstäver, men bortsett från prickarna och strecket på bokstaven kaf lyfter du pennan bara fyra gånger, och kvar står fem sammanhängande bitar: `کو | ر | د | ستا | ن`. Låt nu en färdig effekt ta in bokstäverna en i taget. Var och en kommer antingen i sin fristående form, eftersom programmet har glömt grannarna, eller rakt avskuren på ena sidan, eftersom grannen fortfarande är på väg. Effekten är gjord för latinska bokstäver, som står var för sig."
+    },
+    {
+      "fig": "joined",
+      "caption": "Ordet «کوردستان» kommer in i bild två gånger, först fel och sedan rätt.",
+      "legend": [
+        "Bokstav för bokstav: bindningarna bryts",
+        "Hela ordet bakom en mask: ordet förblir helt"
+      ]
+    },
+    {
+      "h": "Tre bindningar håller ihop ordet"
+    },
+    {
+      "p": "I «کوردستان» är det bara tre par som binder: kaf till waw, sin till te och te till alef. Sorani har nio bokstäver som aldrig binder till nästa: `ا د ر ڕ ز ژ و ۆ ە`. I arabiskan är de sex: `ا د ذ ر ز و`. Unicode, standarden bakom digital text, [anger hur varje bokstav binder](https://www.unicode.org/Public/UCD/latest/ucd/ArabicShaping.txt). I ett layoutprogram drar spärrning isär samma tre bindningar, även när ingenting rör sig."
+    },
+    {
+      "q": "En lucka efter en av de nio bokstäverna hör till skriften. En lucka någon annanstans är en skada."
+    },
+    {
+      "h": "After Effects bryter bindningarna, webbläsaren glömmer dem"
+    },
+    {
+      "p": "After Effects binder de kurdiska bokstäverna med [Universal Text Engine](https://blog.adobe.com/en/publish/2021/12/14/put-more-character-into-your-video-content-new-tools-for-titles-graphics-animation), som finns inbyggd sedan december 2021. En knapp i panelen Paragraph ställer in skrivriktningen från höger till vänster. Rörelse är en annan sak. En Range Selector arbetar med tecken, ord eller rader, och [sedan 2022 räknar den en kurdisk rad från höger](https://community.adobe.com/questions-534/feature-focus-text-animator-support-for-bidirectional-text-314106). Utgår den från tecken drar den fortfarande isär bindningarna, hur bra typsnittet än är. Kontrollera därför först inställningen Based On i varje färdig effekt."
+    },
+    {
+      "p": "En webbläsare binder bokstäverna på egen hand så länge ordet är en enda textsträng. När ett skript lägger varje bokstav i en egen ruta formas varje ruta för sig, och bokstaven återgår till sin fristående form. Vi mätte skadan i Apples typsnitt SF Arabic: uppdelat på det sättet blir «کوردستان» 36 % bredare, men delat i sina fem bitar mindre än 1 %."
+    },
+    {
+      "note": "Animationsbiblioteket GSAP har [en hjälpfunktion för arabiska](https://gsap.com/docs/v3/HelperFunctions/helpers/splitArabicText/) som återställer formerna. När vi läste koden i december 2026 saknades `ڕ ژ ۆ ە` i listan över bokstäver som inte binder, så i «ڕەنگ» (färg) skulle både `ە` och `ن` få en bindning rakt ut i tomma intet. Lägg till de fyra bokstäverna innan du använder funktionen för sorani."
+    },
+    {
+      "h": "Mellan bokstaven och ordet finns biten"
+    },
+    {
+      "p": "Biten är det minsta steg som kurdisk skrift tillåter. I december 2026 räknade vi omkring 16 000 ord i inledningarna till 320 slumpvis valda sidor på soranispråkiga Wikipedia, enbokstavsord som «و» (och) oräknade. I genomsnitt har ett ord 5,8 bokstäver men bara 3,3 bitar, och nästan vart femte ord är en enda bit. Ett genomsnittligt ord ger alltså animationen tre steg."
+    },
+    {
+      "p": "Bitarna i «کوردستان» slutar vid bokstav 2, 3, 4, 7 och 8. I After Effects ställer du Based On på Characters Excluding Spaces, Units på Index och Opacity på 0. Stega sedan Start genom de talen med nyckelbildrutor (keyframes) av typen Hold, så kommer ordet in bit för bit. I en webbläsare får varje bit en egen ruta. Låt bitarna stiga upp eller tona in, men skjut dem inte i sidled, för en lucka inuti ett ord läses som ett mellanslag."
+    },
+    {
+      "h": "Sex rörelser där ordet förblir helt"
+    },
+    {
+      "ul": [
+        "Rad för rad: hela raden stiger upp bakom en mask, det lugnaste valet för en lång mening.",
+        "Ord för ord, från höger: varje ord är helt redan i sin första bildruta.",
+        "En mask som öppnas från höger till vänster: ordet står still och avtäcks i läsriktningen.",
+        "Ett streck som skriver: rita en bana genom bokstävernas mitt, i den ordning pennan går, och låt den avtäcka ordet, med prickarna sist.",
+        "En förlängd bindning: en kashida, `U+0640`, kan bara växa där två bokstäver binder, så «کوردستان» har tre platser för den. Använd en.",
+        "Vikt: ett variabelt typsnitt kan gå från mager till fet utan att en enda bindning släpper. Ordet växer också: i SF Arabic var «کوردستان» 18 % bredare i vikt 900 än i vikt 400 när vi mätte. Lämna plats för det."
+      ]
+    },
+    {
+      "h": "Ett tal avtäcks från fel håll"
+    },
+    {
+      "p": "Även i en kurdisk rad går ett tal från vänster till höger, så en mask som öppnas från höger avtäcker årtalet «٢٠٢٧» (2027) från sista siffran: först «٧», sedan «٢٧». Under några bildrutor läser tittaren något som du inte har skrivit. Ta in hela talet på en gång, eller ge det en egen mask som öppnas från vänster. Vilka siffror du ska använda är [ett beslut för sig](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "Tolv till tjugo bildrutor in, sedan står texten still"
+    },
+    {
+      "p": "Det här är utgångsvärden vid 25 bildrutor per sekund. Vid [en annan bildfrekvens](/blog/frames-per-second) ändras antalet bildrutor men inte tiden. En kort rubrik kommer in på 12 bildrutor, ungefär en halv sekund, en lång på upp till 20. Orden följer varandra med 2 till 4 bildrutors mellanrum. Sedan står texten still. Räkna orden, dela med tre, lägg till en sekund och gå aldrig under två sekunder."
+    },
+    {
+      "table": {
+        "head": [
+          "Ord",
+          "Står still",
+          "Bildrutor vid 25 per sekund"
+        ],
+        "rows": [
+          [
+            "3",
+            "2 sekunder",
+            "50"
+          ],
+          [
+            "6",
+            "3 sekunder",
+            "75"
+          ],
+          [
+            "9",
+            "4 sekunder",
+            "100"
+          ],
+          [
+            "12",
+            "5 sekunder",
+            "125"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Netflix tillåter upp till [20 tecken per sekund](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947) i arabiska undertexter för vuxna. Räknat som i en undertext, med mellanslag, skiljetecken och enbokstavsord, krävde ett ord på sorani 6,7 tecken på samma Wikipediasidor, så tre ord per sekund ligger precis på gränsen. Den extra sekunden ger ögat tid att först hitta rubriken."
+    },
+    {
+      "h": "Bryt raden efter «و» och håll dig från kanterna"
+    },
+    {
+      "p": "En rad börjar aldrig med «و». Säg «نان و چا» (bröd och te) högt, så hör du varför: «و» lutar sig mot ordet före. Låt det stå kvar där, även om raden blir lite längre. Se sedan upp med kanterna. Metas guide för annonser i Reels håller texten borta från [de översta 14 %, de nedersta 35 % och 6 % på varje sida](https://www.facebook.com/business/ads-guide/update/video/instagram-reels). I en bild på `1080 × 1920` återstår ungefär `950 × 979` pixlar, nästan en kvadrat. Prova om din längsta rad ryms där innan du animerar."
+    },
+    {
+      "h": "Tre fel att leta efter, en bildruta i taget"
+    },
+    {
+      "p": "Innan du exporterar stegar du igenom varje entré bildruta för bildruta och sedan varje sorti, som ofta är samma effekt baklänges. Stanna när du ser något av det här:"
+    },
+    {
+      "ol": [
+        "En bokstav i sin fristående form eller rakt avskuren på ena sidan: effekten arbetar fortfarande bokstav för bokstav.",
+        "En mörk fläck vid en bindning: där ligger två halvgenomskinliga bokstäver över varandra. Tona in hela ordet i stället.",
+        "En rad som börjar med «و», eller ett tal som visar ett annat tal på vägen in."
+      ]
+    },
+    {
+      "p": "Börja med ditt eget namn. Skriv det för hand med kurdiska bokstäver, dra ett streck efter varje bokstav som hör till de nio och räkna bitarna. Så många steg får animationen ha."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Varför hänger arabiska och kurdiska bokstäver inte ihop när jag animerar dem i After Effects?",
+      "a": "Oftast för att textanimatorn utgår från tecken. Låt Range Selector utgå från ord eller rader och ställ in stycket från höger till vänster. Vill du ha mindre steg ställer du Units på Index och flyttar en sammanhängande bit i taget."
+    },
+    {
+      "q": "Går det att spärra kurdisk text?",
+      "a": "Nej. [CSS-specifikationen](https://www.w3.org/TR/css-text-3/) förbjuder avstånd som bryter bindningarna i en skrift som den kurdiska, och Chrome [ignorerar spärrningen där](https://developer.chrome.com/release-notes/137) sedan version 137 från maj 2025. Vill du göra ett ord bredare förlänger du en bindning med en kashida eller väljer ett bredare typsnitt."
+    },
+    {
+      "q": "Hur länge ska en kurdisk rubrik synas på skärmen?",
+      "a": "Dela antalet ord med tre, lägg till en sekund och gå aldrig under två sekunder. En rubrik på 6 ord står kvar i 3 sekunder, alltså 75 bildrutor vid 25 bildrutor per sekund."
+    }
+  ]
+}

@@ -767,6 +767,7 @@
     const plainChatHTML = (text) => String(text ?? '')
       .replace(/[&<>]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]))
       .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/https:\/\/bqurtas\.com(?:\/[\w/-]*)?/g, (address) => `<a href="${address}" target="_blank" rel="noopener noreferrer">${address.slice(8)}</a>`)   // his own pages open from an answer
       .replace(/\n{3,}/g, '\n\n')
       .replace(/\n/g, '<br>');
     const recentTurns = () => {
@@ -785,7 +786,7 @@
     const chatStatus = (state = 'ready') => {
       const states = {
         en: ['Studio assistant · AI', 'Thinking…', 'Saved studio guidance'],
-        ku: ['یاریدەدەری ستۆدیۆ · ژیری دەستکرد', 'بیر دەکەمەوە…', 'ڕێنماییە پاشەکەوتکراوەکانی ستۆدیۆ'],
+        ku: ['یاریدەدەری ستۆدیۆ · زیرەکیی دەستکرد', 'بیر دەکەمەوە…', 'ڕێنماییە پاشەکەوتکراوەکانی ستۆدیۆ'],
         ar: ['مساعد الاستوديو · ذكاء اصطناعي', 'أفكّر…', 'إرشادات الاستوديو المحفوظة'],
         kmr: ['Alîkarê studyoyê · AI', 'Ez difikirim…', 'Rêberiya tomarkirî ya studyoyê'],
         fr: ['Assistant du studio · IA', 'Je réfléchis…', 'Conseils du studio enregistrés'],
@@ -3339,8 +3340,10 @@
     /* A post without a cover must not leave src="" / src="undefined" behind:
        an empty src re-requests the page itself and "undefined" 404s, and both
        paint a broken-image frame. Drop the attribute and hide the element. */
-    const setCover = (img, src) => {
+    const setCover = (img, src, small = '', sizes = '') => {
       if (!img) return;
+      if (src && small) { img.sizes = sizes; img.srcset = `${small} 800w, ${src} 1600w`; }
+      else img.removeAttribute('srcset');
       if (src) { img.src = src; img.hidden = false; }
       else { img.removeAttribute('src'); img.hidden = true; }
     };
@@ -3376,18 +3379,21 @@
     /* translate a post into the active language (falls back to English) */
     const blogLang = () => (document.documentElement.dataset.lang || 'en');
     /* The journal keeps "Jun 2026": the month and the digits as the page's language writes them.
-       The server says the same into an opened article (functions/_article-content.js). */
+       An opened article says the day too; the server writes the same into its page (functions/_article-content.js). */
     const MONTHS_EN = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
     const digitsIn = (n) => (/^(ku|ar)$/.test(blogLang()) ? String(n).replace(/[0-9]/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n));
-    const dateIn = (value) => {
+    const dateIn = (value, day = '') => {
       const found = /^\s*([a-z]{3,9})\.?\s+(\d{4})\s*$/i.exec(value || '');
-      const month = found && dT('blog.months', '').split('|')[MONTHS_EN.indexOf(found[1].slice(0, 3).toLowerCase())];
-      return month ? month + ' ' + digitsIn(found[2]) : value || '';
+      const at = found ? MONTHS_EN.indexOf(found[1].slice(0, 3).toLowerCase()) : -1, month = dT('blog.months', '').split('|')[at];
+      const first = day.startsWith(found?.[2] + '-' + String(at + 1).padStart(2, '0') + '-') ? Number(day.slice(8)) + ' ' : '';
+      return month ? digitsIn(first) + month + ' ' + digitsIn(found[2]) : value || '';
     };
     const capitals = (value) => String(value || '').toLocaleUpperCase(blogLang() === 'tr' ? 'tr' : 'en');
+    /* A subject in the page's language (blog.tag.*); one the tables do not know stays as it was written. */
+    const tagIn = (tag) => dT('blog.tag.' + catNorm(tag).replace(/[^a-z0-9]+/g, '-'), tag);
     const L = (p) => {
       const own = inLanguage(p);
-      const q = { ...own, date: dateIn(own.date) };
+      const q = { ...own, tag: tagIn(own.tag), date: dateIn(own.date), dated: dateIn(own.date, p.day) };
       return blogLang() !== 'ku' ? q : { ...q, title: keepWaw(q.title), sub: keepWaw(q.sub), body: Array.isArray(q.body) ? q.body.map(keepWaw) : keepWaw(q.body) };
     };
     const inLanguage = (p) => {
@@ -3398,7 +3404,7 @@
       // whitespace value (e.g. a failed body translation) falls back to the
       // original so the reader never shows an empty article.
       if (cm && (has(cm.title) || has(cm.body))) {
-        return { num: p.num, accent: p.accent, img: p.img, read: p.read, tag: p.tag, date: p.date,
+        return { num: p.num, accent: p.accent, img: p.img, read: cm.read_minutes || p.read, tag: p.tag, date: p.date,
                  title: has(cm.title) ? cm.title : p.title, sub: has(cm.subtitle) ? cm.subtitle : p.sub,
                  body: has(cm.body) ? toParas(cm.body) : p.body };
       }
@@ -3448,16 +3454,16 @@
       clearTimeout(previewTimer);
       const q = L(p);
       els.card.classList.add('swapping');
-      if (els.ghost) els.ghost.textContent = p.num;
+      if (els.ghost) els.ghost.textContent = place(p);
       els.card.style.background = safeAccent(p.accent);
       previewTimer = setTimeout(() => {
         curPost = p;
-        if (els.img)  setCover(els.img, q.img);
+        if (els.img)  setCover(els.img, q.img, p.small, '(max-width: 820px) 92vw, 46vw');
         if (els.tag)  els.tag.textContent = q.tag;
         if (els.title) els.title.innerHTML = hl(q.title);
         if (els.sub)  els.sub.textContent = q.sub;
         if (els.meta) els.meta.textContent = `${capitals(q.tag)} · ${capitals(q.date)}`;
-        if (els.read) els.read.textContent = dT('blog.min', '{n} MIN').replace('{n}', digitsIn(p.read));
+        if (els.read) els.read.textContent = dT('blog.min', '{n} MIN').replace('{n}', digitsIn(q.read));
         els.card.style.cursor = 'pointer';
         els.card.setAttribute('role', 'button');
         els.card.setAttribute('tabindex', '0');
@@ -3477,18 +3483,21 @@
     /* ----- render the current page of rows ----- */
     let curCat = 'all';
     const catNorm = (s) => String(s || '').trim().toLowerCase();
-    const viewPosts = () => curCat === 'all' ? POSTS : POSTS.filter(p => catNorm(L(p).tag) === curCat);
+    const viewPosts = () => curCat === 'all' ? POSTS : POSTS.filter(p => catNorm(p.tag) === curCat);
+    /* a note's number is its place in the list being read */
+    const twoDigits = (n) => digitsIn(String(n).padStart(2, '0'));
+    const place = (p) => twoDigits(viewPosts().indexOf(p) + 1);
     const renderFilters = () => {
       const anchor = layout || list;
       if (!anchor || !anchor.parentNode) return;
       let bar = anchor.parentNode.querySelector('.blog-filters');
       if (!bar) { bar = document.createElement('div'); bar.className = 'blog-filters'; anchor.parentNode.insertBefore(bar, anchor); }
       bar.hidden = POSTS.length === 0;
-      const cats = []; const seen = {};
-      POSTS.forEach(p => { const c = (L(p).tag || '').trim(); const k = catNorm(c); if (c && !seen[k]) { seen[k] = 1; cats.push(c); } });
+      const cats = new Map();
+      POSTS.forEach(p => { const key = catNorm(p.tag); if (key && !cats.has(key)) cats.set(key, tagIn(p.tag)); });
       const allLabel = (window.BQ_DICT && window.BQ_DICT['blog.all']) || 'All';
-      const chip = (label, val, active) => `<button class="blog-filter${active ? ' is-active' : ''}" data-cat="${esc(catNorm(val))}">${esc(label)}</button>`;
-      bar.innerHTML = chip(allLabel, 'all', curCat === 'all') + cats.map(c => chip(c, c, catNorm(c) === curCat)).join('');
+      const chip = (label, key) => `<button class="blog-filter${key === curCat ? ' is-active' : ''}" data-cat="${esc(key)}">${esc(label)}</button>`;
+      bar.innerHTML = chip(allLabel, 'all') + [...cats].map(([key, label]) => chip(label, key)).join('');
       bar.querySelectorAll('.blog-filter').forEach(b => b.addEventListener('click', () => {
         curCat = b.getAttribute('data-cat'); page = 1; renderPage();
       }));
@@ -3496,11 +3505,14 @@
     const renderPage = () => {
       renderFilters();
       list.querySelectorAll('.index-row, .index-inline').forEach(r => r.remove());
+      /* the links the server wrote for readers without JavaScript give way to the list itself */
+      if (feedState === 'ready') list.querySelector('.journal-links')?.remove();
       const FP = viewPosts();
       pageCount = Math.max(1, Math.ceil(FP.length / PAGE_SIZE));
       if (page > pageCount) page = 1;
-      const start = (page - 1) * PAGE_SIZE;
-      const slice = FP.slice(start, start + PAGE_SIZE);
+      /* shared out evenly: 25 notes are pages of 7, 6, 6 and 6, never a last page with one line on it */
+      const from = (n) => Math.ceil(FP.length * n / pageCount);
+      const slice = FP.slice(from(page - 1), from(page));
       renderFeedState(slice.length ? 'ready' : feedState === 'ready' ? 'empty' : feedState);
       slice.forEach((p, i) => {
         const q = L(p);
@@ -3510,9 +3522,9 @@
         // smooth in-app open (preventDefault).
         a.href = blogBase() + '/' + (p.slug || slugify(p.title));
         a.className = 'index-row' + (i === 0 ? ' is-active' : '');
-        if (q.img) a.dataset.cover = q.img;
+        if (q.img) a.dataset.cover = p.small || q.img;
         a.innerHTML =
-          `<span class="mono index-row-num">${esc(p.num)} / ${esc(String(FP.length).padStart(2,'0'))}</span>
+          `<span class="mono index-row-num">${twoDigits(from(page - 1) + i + 1)} / ${twoDigits(FP.length)}</span>
            <span class="index-row-title">${esc(q.title)}</span>
            <span class="mono index-row-tag">${esc(q.tag)}</span>`;
         a.addEventListener('mouseenter', () => { setActive(a); preview(p); });
@@ -3555,7 +3567,7 @@
       for (let n = 1; n <= pageCount; n++) {
         const b = document.createElement('button');
         b.className = 'blog-page' + (n === page ? ' is-active' : '');
-        b.textContent = String(n).padStart(2, '0');
+        b.textContent = twoDigits(n);
         b.addEventListener('click', () => goTo(n));
         pagesWrap.appendChild(b);
       }
@@ -3632,7 +3644,15 @@
     };
     const blogBase = () => { const lang = document.documentElement.dataset.lang || 'en'; return (lang && lang !== 'en' ? '/' + lang : '') + '/blog'; };
     let curSlug = null, pendingSlug = null;
-    const findPostBySlug = (slug) => { const id = parseInt(slug, 10); return POSTS.find((p) => p.slug === slug || (p.id != null && p.id === id) || String(p.num) === slug) || null; };
+    /* An open article covers the rooms: they are closed to keyboards, screen readers and reading
+       modes until it closes. The server does the same on an article's own page. */
+    const siteBehind = (closed) => {
+      const stage = $('#bqPageStage');
+      if (!stage) return;
+      stage.inert = closed;
+      if (closed) stage.setAttribute('aria-hidden', 'true'); else stage.removeAttribute('aria-hidden');
+    };
+    const findPostBySlug = (slug) => { const id = /^\d+$/.test(slug) ? Number(slug) : null; return POSTS.find((p) => p.slug === slug || (id != null && p.id === id) || String(p.num) === slug) || null; };
     const openReader = (p, fromPop) => {
       pendingSlug = null;
       const hydratingArticle = reader.dataset.serverPost === String(p.id || p.slug);
@@ -3640,23 +3660,58 @@
       curNum = p.num;
       curPostObj = p;
       curSlug = p.slug || slugify(p.title);
-      const q = L(p);
-      if (rd.img) { setCover(rd.img, q.img); rd.img.alt = String(q.title || ''); }
-      if (rd.tag) rd.tag.textContent = q.tag;
-      if (rd.title) rd.title.textContent = q.title;
-      if (rd.date) rd.date.textContent = capitals(q.date);
-      if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', digitsIn(p.read));
-      if (rd.highlight) rd.highlight.textContent = q.sub || p.sub || '';
-      if (rd.text) rd.text.innerHTML = (Array.isArray(q.body) ? q.body : [q.body]).map(x => `<p>${esc(x)}</p>`).join('');
+      writeReader(p);
       if (rd.cName && !rd.cName.value) { const pn = profile().name; if (pn) rd.cName.value = pn; }   // prefill from the saved profile
       loadEngagement(p);
       renderMore(p);
       reader.inert = false; reader.classList.add('is-open'); reader.setAttribute('aria-hidden', 'false');
+      siteBehind(true);
       document.body.style.overflow = 'hidden';
       if (rd.scroll && !hydratingArticle) rd.scroll.scrollTop = 0;
       if (rd.top) rd.top.classList.remove('is-shown');
-      try { document.title = String(q.title || '').replace(/<[^>]+>/g, '') + ' — ' + ((window.BQ_DICT && window.BQ_DICT['name.full']) || 'Barakat Qurtas'); } catch (e) {}
       if (!fromPop) { try { history.pushState({ bqPost: curSlug }, '', blogBase() + '/' + curSlug); } catch (e) {} }
+    };
+    /* The open note in the page's language. */
+    const writeReader = (p) => {
+      const q = L(p);
+      if (rd.img) { setCover(rd.img, q.img, p.small, '(max-width: 760px) 92vw, 720px'); rd.img.alt = p.article ? '' : String(q.title || ''); }
+      if (rd.tag) rd.tag.textContent = q.tag;
+      if (rd.title) rd.title.textContent = q.title;
+      if (rd.date) { rd.date.textContent = capitals(q.dated); rd.date.dateTime = p.day; }
+      if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', digitsIn(q.read));
+      if (rd.highlight) rd.highlight.textContent = q.sub || p.sub || '';
+      if (rd.text) writeText(p, q);
+      document.title = String(q.title || '').replace(/<[^>]+>/g, '') + ' — ' + ((window.BQ_DICT && window.BQ_DICT['name.full']) || 'Barakat Qurtas');
+    };
+    /* A note from the Studio brings its paragraphs with the list. The journal's own articles keep
+       their words in a file for each language, written by the build (scripts/generate-journal.mjs);
+       the server puts the same words into the article's page, and those stay where they are. */
+    const articleWords = new Map();
+    const loadWords = (name) => {
+      if (!articleWords.has(name)) articleWords.set(name, fetch(`/journal/${name}.json`, { credentials:'same-origin', signal:AbortSignal.timeout(15_000) })
+        .then((r) => { if (!r.ok) throw new Error('journal-words-unavailable'); return r.json(); })
+        .then((file) => { if (typeof file?.html !== 'string' || !file.html) throw new Error('journal-words-invalid'); return file.html; })
+        .catch((error) => { articleWords.delete(name); throw error; }));
+      return articleWords.get(name);
+    };
+    const writeText = (p, q) => {
+      if (!p.article) {
+        delete rd.text.dataset.words;
+        rd.text.innerHTML = (Array.isArray(q.body) ? q.body : [q.body]).map(x => `<p>${esc(x)}</p>`).join('');
+        return;
+      }
+      const name = `${p.slug}.${blogLang()}`;
+      if (rd.text.dataset.words === name) return;
+      rd.text.dataset.words = name;
+      const say = feedCopy[blogLang()] || feedCopy.en;
+      rd.text.innerHTML = `<p class="j-wait" role="status">${esc(say.loading[0])}</p>`;
+      loadWords(name).then(
+        (html) => { if (rd.text.dataset.words === name) rd.text.innerHTML = html; },
+        () => {
+          if (rd.text.dataset.words !== name) return;
+          delete rd.text.dataset.words;
+          rd.text.innerHTML = `<p class="j-wait" role="status">${esc(say.error[0])} <a href="${esc(blogBase() + '/' + p.slug)}">${esc(say.error[1])}</a></p>`;
+        });
     };
     /* "More from the journal" grid + prev/next post navigation */
     let curPrev = null, curNext = null;
@@ -3666,17 +3721,25 @@
       curNext = (idx > -1 && idx < POSTS.length - 1) ? POSTS[idx + 1] : null;
       if (rd.prev) rd.prev.disabled = !curPrev;
       if (rd.next) rd.next.disabled = !curNext;
-      const rel = [];
-      for (let i = 1; rel.length < 4 && i < POSTS.length; i++) { const q = POSTS[(Math.max(0, idx) + i) % POSTS.length]; if (q !== p && rel.indexOf(q) < 0) rel.push(q); }
+      /* the same subject first, then the ones that follow in the list (readNext in functions/_journal.js) */
+      const following = [...POSTS.slice(idx + 1), ...POSTS.slice(0, Math.max(0, idx))];
+      const near = (q) => catNorm(q.tag) === catNorm(p.tag);
+      const rel = [...following.filter(near), ...following.filter(q => !near(q))].slice(0, 4);
       if (rd.moreGrid) {
-        rd.moreGrid.innerHTML = rel.map(q => { const lq = L(q); return `<button class="reader-more-card" data-slug="${esc(q.slug || q.num)}"><span class="rm-img"><img src="${esc(lq.img)}" alt="" loading="lazy"></span><span class="rm-t"><span class="rm-tag">${esc(lq.tag || '')}</span><span class="rm-title">${esc(String(lq.title || '').replace(/<[^>]+>/g, ''))}</span></span></button>`; }).join('');
-        rd.moreGrid.querySelectorAll('.reader-more-card').forEach(b => b.addEventListener('click', () => { const q = findPostBySlug(b.getAttribute('data-slug')); if (q) { if (rd.scroll) rd.scroll.scrollTop = 0; openReader(q); } }));
+        rd.moreGrid.innerHTML = rel.map(q => { const lq = L(q); return `<a class="reader-more-card" href="${esc(blogBase() + '/' + (q.slug || slugify(q.title)))}" data-slug="${esc(q.slug || q.num)}"><span class="rm-img">${lq.img ? `<img src="${esc(q.small || lq.img)}" alt="" loading="lazy">` : ''}</span><span class="rm-t"><span class="rm-tag">${esc(lq.tag || '')}</span><span class="rm-title">${esc(String(lq.title || '').replace(/<[^>]+>/g, ''))}</span></span></a>`; }).join('');
+        rd.moreGrid.querySelectorAll('.reader-more-card').forEach(card => card.addEventListener('click', (e) => {
+          if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const q = findPostBySlug(card.getAttribute('data-slug')); if (!q) return;
+          e.preventDefault(); if (rd.scroll) rd.scroll.scrollTop = 0; openReader(q);
+        }));
       }
     };
     const closeReaderDom = () => {
       pendingSlug = null;
       delete reader.dataset.serverPost;
       reader.classList.remove('is-open'); reader.setAttribute('aria-hidden', 'true'); reader.inert = true; document.body.style.overflow = '';
+      siteBehind(false);
+      window.__bqRoomTitle?.();
     };
     const closeReader = () => {   // the × exits straight to the blog list
       closeReaderDom();
@@ -3799,14 +3862,14 @@
           title: String(q.title || '').replace(/<[^>]+>/g, ''),
           href: blogBase() + '/' + (p.slug || slugify(q.title || p.title || '')),
           slug: esc(p.slug || p.num),
-          when: [q.date, `${p.read || 4} min`].filter(Boolean).join(' · ')
+          when: [q.date, dT('blog.min', '{n} MIN').replace('{n}', digitsIn(q.read || 4))].filter(Boolean).join(' · ')
         };
       };
       const lead = entry(latest[0], 0);
       /* A note with its own picture shows it; one without gets the numbered
          plate — never a stock image. */
       const cover = lead.q.img
-        ? `<img src="${esc(lead.q.img)}" alt="" loading="lazy" decoding="async">`
+        ? `<img ${latest[0].small ? `srcset="${esc(latest[0].small)} 800w, ${esc(lead.q.img)} 1600w" sizes="(max-width: 820px) 92vw, 60vw" ` : ''}src="${esc(lead.q.img)}" alt="" loading="lazy" decoding="async">`
         : `<span class="journal-plate" aria-hidden="true"><span class="journal-plate-no">${lead.no}</span></span>`;
       const rows = latest.slice(1).map((p, i) => {
         const e = entry(p, i + 1);
@@ -3854,9 +3917,12 @@
           const cms = rows.map((p) => ({
             num: String(p.num || p.id || ''),
             id: p.id,
-            slug: String(p.id),
+            slug: p.article ? String(p.slug) : String(p.id),
+            article: p.article === true,
+            small: p.article ? String(p.cover || '').replace(/\.webp$/, '-800.webp') : '',
             tag: p.tag || 'Note',
             date: p.date || (p.created_at ? new Date(p.created_at).toLocaleDateString('en', { month: 'short', year: 'numeric' }) : ''),
+            day: String(p.created_at || '').slice(0, 10),
             read: p.read_minutes || 4,
             accent: p.accent || '#1a2740',
             img: p.cover || '',
@@ -3897,13 +3963,8 @@
       renderPage();
       renderLatest();
       if (reader && reader.classList.contains('is-open') && curPostObj) {
-        const q = L(curPostObj);
-        if (rd.tag) rd.tag.textContent = q.tag;
-        if (rd.title) rd.title.textContent = q.title;
-        if (rd.date) rd.date.textContent = capitals(q.date);
-        if (rd.read) rd.read.textContent = dT('blog.minRead', '{n} MIN READ').replace('{n}', digitsIn(curPostObj.read));
-        if (rd.text) rd.text.innerHTML = (Array.isArray(q.body) ? q.body : [q.body]).map(x => `<p>${esc(x)}</p>`).join('');
-        if (rd.img) rd.img.alt = String(q.title || '');
+        writeReader(curPostObj);
+        renderMore(curPostObj);
         loadEngagement(curPostObj);
       }
     });
@@ -3969,10 +4030,14 @@
     return gallery ? Object.keys(gallery.COLLECTIONS).flatMap(coll => gallery.items(coll)) : [];
   };
   const workTitle = (item) => {
+    const own = window.BQ_GALLERY?.nameIn?.(item.name, lang());
+    if (own) return own;
     const prefix = window.GAL_I18N?.[lang()]?.[item.coll]?.title || item.titlePrefix || item.tag;
     const digits = String(item.index).padStart(2, '0');
     return `${prefix} ${/^(ku|ar)$/.test(lang()) ? digits.replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : digits}`;
   };
+  /* An article's subject in the page's language, as the Journal names it (blog.tag.*). */
+  const tagName = (tag) => dict()['blog.tag.' + String(tag || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')] || tag || 'Note';
   const findImageWork = (source, cat) => [...workItems, ...galleryWorks()].find(item =>
     (!cat || item.cat === cat) && [item.url, item.rawUrl, window.BQ_GALLERY?.thumb(item.url), item.poster]
       .filter(Boolean).some(url => {
@@ -4094,7 +4159,7 @@
       return;
     }
     if (window.__bqOpenLightboxPool) window.__bqOpenLightboxPool(works.map(work => ({
-      full: work.url, raw: work.rawUrl, type: work.type, title: workTitle(work)
+      full: work.url, raw: work.rawUrl, type: work.type, title: workTitle(work), named: Boolean(work.name)
     })), index);
     else location.assign(`/design/${encodeURIComponent(item.coll)}/${item.index}`);
   });
@@ -4116,7 +4181,7 @@
       const tr = (p.i18n && p.i18n[L]) || {};
       const title = esc(String(tr.title || p.title || '').replace(/<[^>]+>/g, ''));
       const isNew = (Date.now() - new Date(p.created_at).getTime()) < WEEK;
-      return `<button class="latest-item" data-kind="post" data-id="${esc(String(p.id))}">${previewImage(p.cover)}<span class="latest-item-body"><span class="latest-item-tag">${isNew ? '<span class="latest-item-new"></span>' : ''}${esc(p.tag || 'Note')}</span><span class="latest-item-title">${title}</span></span></button>`;
+      return `<button class="latest-item" data-kind="post" data-id="${esc(String(p.id))}">${previewImage(p.cover)}<span class="latest-item-body"><span class="latest-item-tag">${isNew ? '<span class="latest-item-new"></span>' : ''}${esc(tagName(p.tag))}</span><span class="latest-item-title">${title}</span></span></button>`;
     }).join('');
     if (!pinHtml && !workHtml && !blogHtml) { list.innerHTML = `<p class="latest-empty">${esc(dict()['latest.empty'] || 'No new updates this week.')}</p>`; return; }
     list.innerHTML = pinHtml + workHtml + blogHtml;

@@ -45,6 +45,9 @@ const post = (handler, env, body, origin = ORIGIN) => handler({ env, request: ne
   method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.77' },
   body: JSON.stringify(body),
 }) });
+/* The public list also carries the journal's own articles, which are files of the release and not rows
+   of the database (functions/_journal.js): the Studio's notes are the rest of it. */
+const notes = async response => (await response.json()).filter(row => !row.article);
 async function save(env, data, service = 'blog-admin') {
   const key = service === 'blog-admin' ? 'post' : service === 'projects-admin' ? 'project' : 'item';
   const response = await handleCmsAdmin(service, { action: service === 'latest-admin' ? 'add' : 'upsert', [key]: data }, env);
@@ -60,7 +63,7 @@ test('public D1 APIs publish only visible posts, projects and active notices', a
   await save(env, { title: 'Private identity', published: false }, 'projects-admin');
   await save(env, { title: 'Active notice', active: true, link: 'book' }, 'latest-admin');
   await save(env, { title: 'Hidden notice', active: false }, 'latest-admin');
-  assert.deepEqual((await (await get(journal, env)).json()).map(x => x.title), ['Public']);
+  assert.deepEqual((await notes(await get(journal, env))).map(x => x.title), ['Public']);
   assert.deepEqual((await (await get(projects, env)).json()).map(x => x.title), ['Public identity']);
   assert.deepEqual((await (await get(latest, env)).json()).map(x => x.title), ['Active notice']);
   assert.equal((await getPublishedPost(env.DB, visible)).body, 'Published note');
@@ -161,7 +164,7 @@ test('named palettes, allowed translations and literal SQL-looking text round-tr
   assert.deepEqual(Object.keys(project.i18n), ['en', 'ku']);
   assert.deepEqual(project.i18n.en, { title });
   await save(env, { title: 'Posts table survives', published: true });
-  assert.equal((await (await get(journal, env)).json()).length, 1);
+  assert.equal((await notes(await get(journal, env))).length, 1);
   for (const palette of [[{ name: 'Bad', hex: '#12345' }], [{ hex: '#1234567' }]]) {
     const response = await handleCmsAdmin('projects-admin', { action: 'upsert', project: { title: 'Invalid', palette } }, env);
     assert.equal(response.status, 400);
@@ -185,7 +188,7 @@ test('unsupported actions and malformed identifiers cannot create or delete cont
     assert.equal((await handleCmsAdmin(service, { action: 'list' }, env)).status, 404);
   }
   assert.equal((await handleCmsAdmin('blog-admin', { action: 'upsert', post: { id: 999, title: 'Missing' } }, env)).status, 404);
-  assert.equal((await (await get(journal, env)).json()).length, 1);
+  assert.equal((await notes(await get(journal, env))).length, 1);
 });
 
 test('CMS media accepts only the site and its GitHub repository while preserving migrated asset URLs', async t => {
@@ -196,7 +199,7 @@ test('CMS media accepts only the site and its GitHub repository while preserving
     'https://raw.githubusercontent.com/Bqurtas/BqurtasPortfolio/main/Book/BookCover1.webp'
   ];
   for (const cover of accepted) await save(env, { title: 'Owned image', cover, published: true });
-  assert.deepEqual((await (await get(journal, env)).json()).map(post => post.cover).sort(), accepted.sort());
+  assert.deepEqual((await notes(await get(journal, env))).map(post => post.cover).sort(), accepted.sort());
   for (const url of [
     'https://external.example/cover.webp', 'https://bqurtas.com.evil.example/cover.webp',
     'https://raw.githubusercontent.com/Another/Repository/main/cover.webp',
@@ -215,7 +218,7 @@ test('CMS media accepts only the site and its GitHub repository while preserving
       assert.match(result.detail, /Upload the image/);
     }
   }
-  assert.equal((await (await get(journal, env)).json()).length, accepted.length);
+  assert.equal((await notes(await get(journal, env))).length, accepted.length);
 });
 
 test('public filtering accepts bounded integral limits and ISO timestamps without SQL interpolation', async t => {
@@ -268,11 +271,19 @@ test('subscriptions normalize addresses, never reveal membership and enforce sam
   assert.doesNotMatch(await limited.text(), /@/);
 });
 
-test('unavailable D1 fails closed without returning internal errors', async () => {
-  for (const handler of [journal, projects, latest]) {
-    const response = await get(handler, {});
+test('unavailable D1 fails closed without returning internal errors', async t => {
+  for (const [handler, suffix] of [[journal, '?limit=5'], [journal, '?since=2026-01-01'], [projects], [latest]]) {
+    const response = await get(handler, {}, suffix);
     assert.equal(response.status, 503);
     assert.deepEqual(await response.json(), { ok: false, error: 'content-unavailable' });
   }
   assert.equal((await post(subscribe, {}, { email: 'reader@example.test' })).status, 503);
+  /* the journal's own articles do not live in the database: the page keeps them, and the outage is in the log */
+  const logged = t.mock.method(console, 'error', () => {});
+  const list = await get(journal, {});
+  assert.equal(list.status, 200);
+  const rows = await list.json();
+  assert.ok(rows.length > 20);
+  assert.ok(rows.every(row => row.article === true));
+  assert.equal(logged.mock.callCount(), 1);
 });

@@ -95,7 +95,7 @@ test('gallery cards link to their work page and credit the author in the alt tex
   const source = await read('preview_site/js/gallery.js');
   assert.match(source, /<a class="card-open" href="\/design\/\$\{item\.coll\}\/\$\{item\.index\}"/);
   assert.doesNotMatch(source, /<button class="card-open"/);
-  assert.match(source, /alt="\$\{galAlt\(dispTitle\)\}"/);
+  assert.match(source, /alt="\$\{galEsc\(galAlt\(dispTitle\)\)\}"/);
   const main = await read('preview_site/js/main.js');
   assert.match(main, /event\.target\.closest\('a\.card-open'\)[\s\S]{0,260}event\.preventDefault\(\)/,
     'a plain click on a card must stay in the lightbox');
@@ -116,7 +116,9 @@ test('work paths are canonical: no zero padding, no language prefix, no trailing
 });
 
 test('an image work page is a complete, crawlable, same-origin document', async () => {
-  const response = await route('/design/book/7');
+  // Read without a name of its own; tests/work-names.test.mjs looks at the named ones.
+  const numbered = JSON.stringify(manifest, (key, value) => (key === 'name' || key === 'named' ? undefined : value));
+  const response = await route('/design/book/7', { env: { ASSETS: assets(numbered) } });
   assert.equal(response.status, 200);
   assert.match(response.headers.get('content-type'), /text\/html/);
   assert.equal(response.headers.get('content-language'), 'en');
@@ -376,7 +378,11 @@ function assertWellFormed(xml) {
 
 test('the committed image sitemap is exactly what the build generates', async () => {
   const html = await read('preview_site/index.html');
-  assert.equal(await read('preview_site/sitemap-images.xml'), buildImageSitemap(manifest, html), 'run npm run build');
+  const articles = JSON.parse(await read('content/journal/index.json'));
+  const xml = buildImageSitemap(manifest, html, articles);
+  assert.equal(await read('preview_site/sitemap-images.xml'), xml, 'run npm run build');
+  assertWellFormed(xml);
+  for (const { slug } of articles) assert.ok(xml.includes(`<loc>https://bqurtas.com/ku/blog/${slug}</loc>\n    <image:image>\n      <image:loc>https://bqurtas.com/assets/journal/${slug}.webp</image:loc>`), slug);
 });
 
 test('every distinct gallery image and film appears exactly once, under its own work page, on bqurtas.com', async () => {

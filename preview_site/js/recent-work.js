@@ -1,4 +1,4 @@
-import { buildRecentPublications, selectRecentPublications, RECENT_COLLECTIONS } from './recent-publications.js';
+import { buildRecentPublications, ownName, selectRecentPublications, RECENT_COLLECTIONS } from './recent-publications.js';
 
 /* The recent catalogue: the gallery manifest and the Behance projects, read once
    per page and shared. works.js (every scene's works) reuses the promise in
@@ -89,8 +89,9 @@ if (section) {
     catch { return value.slice(0, 10); }
   };
   const collection = item => window.GAL_I18N?.[language()]?.[item.coll]?.title || RECENT_COLLECTIONS[item.coll]?.title || item.title || item.coll;
-  const title = edition => edition.kind === 'case-study' ? edition.title : collection(edition);
-  const memberTitle = member => member.coll === 'behance' ? member.title : `${collection(member)} ${number(member.index)}`;
+  const title = edition => edition.kind === 'case-study' ? edition.title
+    : (edition.count === 1 && ownName(edition.members[0],language())) || collection(edition);
+  const memberTitle = member => member.coll === 'behance' ? member.title : ownName(member,language()) || `${collection(member)} ${number(member.index)}`;
   const countLabel = edition => edition.kind === 'case-study' ? edition.pageCount ? fill(copy().pages,{n:edition.pageCount}) : copy().caseStudy : edition.count > 1 ? fill(copy().works,{n:edition.count}) : edition.kind === 'video' ? copy().film : copy().single;
   const nodes = { index:$('[data-recent-index]'),wall:$('[data-recent-wall]'),screen:$('[data-recent-screen]'),queue:$('[data-recent-queue]'),stage:$('[data-recent-stage]'),caption:$('[data-recent-caption]'),thumbs:$('[data-recent-thumbnails]'),viewer:$('[data-recent-viewer]'),more:$('[data-recent-more]'),status:$('[data-recent-status]'),toggle:$('[data-recent-toggle]') };
   let editions = [], filter = 'all', selected = '', memberIndex = 0, shown = new Set(), loadState = 'loading';
@@ -394,7 +395,7 @@ if (section) {
     if (!gallery || !window.__bqOpenLightboxPool) return;
     const pool=gallery.items(member.coll), index=pool.findIndex(item=>item.index === member.index);
     if (index >= 0) {
-      const lightboxPool=pool.map(item=>({full:item.url,raw:item.rawUrl,type:item.type,title:memberTitle(item)}));
+      const lightboxPool=pool.map(item=>({full:item.url,raw:item.rawUrl,type:item.type,title:memberTitle(item),named:Boolean(item.name)}));
       event.preventDefault(); window.__bqOpenLightboxPool(lightboxPool,index);
     }
   });

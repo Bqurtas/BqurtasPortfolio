@@ -17,6 +17,8 @@ const assets = (manifest = source) => ({
     return new Response('missing', { status: 404 });
   }
 });
+/* The works as they read without names of their own: a collection's title and a number. */
+const numbered = JSON.stringify(JSON.parse(source), (key, value) => (key === 'name' || key === 'named' ? undefined : value));
 const links = (html) => [...html.matchAll(/<li><a href="([^"]+)" tabindex="-1">([^<]+)<\/a><\/li>/g)].map(([, href, title]) => ({ href, title }));
 
 test('each Design tab lists its own works, and only pages that exist', async () => {
@@ -33,7 +35,7 @@ test('each Design tab lists its own works, and only pages that exist', async () 
       assert.equal(COLLECTIONS[item.coll].cat, tab, href);
       assert.ok(!seen.has(href), `${href} is listed by ${seen.get(href)} and ${tab}`);
       seen.set(href, tab);
-      assert.equal(title, workTitle(item, 'en'));
+      assert.equal(title.replaceAll('&quot;', '"').replaceAll('&amp;', '&'), workTitle(item, 'en'));
     }
   }
   const overview = links(await tabWorksList(env, 'https://bqurtas.com', 'all', 'en')).map(({ href }) => pages.get(href).coll);
@@ -42,7 +44,7 @@ test('each Design tab lists its own works, and only pages that exist', async () 
 });
 
 test('the list speaks the language of its page and carries no inline style', async () => {
-  const env = { ASSETS: assets() };
+  const env = { ASSETS: assets(numbered) };
   const first = {};
   for (const lang of LANGS) {
     const html = await tabWorksList(env, 'https://bqurtas.com', 'book', lang);

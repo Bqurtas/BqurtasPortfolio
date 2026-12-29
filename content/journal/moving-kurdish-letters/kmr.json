@@ -1,0 +1,147 @@
+{
+  "title": "Kurdî bi tîpên erebî: parçeyan bilivîne, ne tîpan",
+  "subtitle": "Anîmasyona nivîsa soranî û erebî bêyî ku girêdanên tîpan biqetin: After Effects û gerok çi dikin, şeş tevgerên ewle, demên wan û sê şaşiyên ku divê tu li wan bigerî.",
+  "short": [
+    "Di kurdiya bi tîpên erebî de tîp bi hev ve girêdayî ne, lewma efekta ku tîpan yek bi yek dilivîne, peyvê dişkîne. Rêzê an peyvê bi temamî bilivîne, an jî parçeyên girêdayî yên nav peyvê.",
+    "«کوردستان» (Kurdistan) bi heşt tîpan tê nivîsandin, lê tenê pênc parçeyên wê hene. Valahiya navbera parçeyan di nivîsa asayî de jî heye, lewma peyv tenê li wir dikare ji hev veqete.",
+    "Bi 25 freyman di saniyeyê de, sernav di 12 heta 20 freyman de bîne ser ekranê û her peyvê 2 heta 4 freyman piştî ya berê. Paşê saniyeyekê rawestîne, û ji bo her sê peyvan saniyeyeke din jî."
+  ],
+  "body": [
+    {
+      "p": "Bi pênûsê peyva «کوردستان» (Kurdistan) bi tîpên erebî binivîse. Heşt tîpên wê hene, lê heke em xalan û xêza ser kafê nehejmêrin, pênûs tenê çar caran ji kaxezê radibe û pênc parçeyên girêdayî li pey xwe dihêle: `کو | ر | د | ستا | ن`. Niha efekteke amade bi kar bîne ku tîpan yek bi yek tîne ser ekranê. Her tîp yan bi forma xwe ya serbixwe tê, ji ber ku bernameyê cîranên wê ji bîr kirine, yan jî aliyekî wê bi xêzeke rast birî ye, ji ber ku cîrana wê hê di rê de ye. Ew efekt ji bo tîpên latînî hatiye çêkirin, ku jixwe ji hev cuda ne."
+    },
+    {
+      "fig": "joined",
+      "caption": "Peyva «کوردستان» du caran tê ser ekranê: carekê şaş, carekê rast.",
+      "legend": [
+        "Tîp bi tîp: girêdan diqetin",
+        "Peyv bi temamî ji pişt maskeyekê tê: saxlem dimîne"
+      ]
+    },
+    {
+      "h": "Sê cihên girêdanê peyvê bi hev ve digirin"
+    },
+    {
+      "p": "Di «کوردستان» de tenê sê cot tîp bi hev ve girêdayî ne: kaf û waw, sîn û tê, tê û elif. Di soranî de neh tîp hene ku ti carî bi tîpa piştî xwe ve nayên girêdan: `ا د ر ڕ ز ژ و ۆ ە`. Di erebî de şeş hene: `ا د ذ ر ز و`. Unicode, standarda ku nivîsa dîjîtal li ser ava bûye, [tomar dike ka her tîp çawa tê girêdan](https://www.unicode.org/Public/UCD/latest/ucd/ArabicShaping.txt). Dema tu di bernameyeke sêwiranê de navbera tîpan zêde dikî, heman sê cihên girêdanê vedibin, heke tiştek nelive jî."
+    },
+    {
+      "q": "Qutbûna piştî yek ji van neh tîpan nivîs bi xwe ye. Qutbûna li her cihekî din zirar e."
+    },
+    {
+      "h": "After Effects girêdanan vedike, gerok wan ji bîr dike"
+    },
+    {
+      "p": "After Effects van tîpan bi [Universal Text Engine](https://blog.adobe.com/en/publish/2021/12/14/put-more-character-into-your-video-content-new-tools-for-titles-graphics-animation) bi hev ve girê dide; ev motora nivîsê ji Kanûna 2021ê ve di bernameyê de ye. Bişkokeke panela Paragraph rêzê ji rastê ber bi çepê ve datîne. Tevger meseleyeke din e. Range Selector (hilbijêrê beşê) li gorî karakteran, peyvan an rêzan dixebite û [ji sala 2022yan ve rêza bi tîpên erebî ji rastê ve dihejmêre](https://community.adobe.com/questions-534/feature-focus-text-animator-support-for-bidirectional-text-314106). Heke li gorî karakteran bixebite, font çiqas baş be jî, dîsa cihên girêdanê ji hev vedike. Di her efekteke amade de pêşî li eyara Based On (li gorî çi) binêre."
+    },
+    {
+      "p": "Gerok tîpan bi xwe bi hev ve girê dide, heta ku peyv di kodê de yekpare be. Dema koda rûpelê her tîpê dixe qutiyeke cuda, her qutî bi serê xwe tê xêzkirin û tîp vedigere forma xwe ya serbixwe. Me zirar di fonta SF Arabic a Appleê de pîva: dema «کوردستان» bi vî awayî tê belavkirin, ji sedî 36 firehtir dibe; dema dabeşî pênc parçeyên xwe dibe, zêdebûn nagihîje ji sedî 1ê jî."
+    },
+    {
+      "note": "Di pirtûkxaneya anîmasyonê GSAP de [fonksiyoneke alîkar ji bo erebî](https://gsap.com/docs/v3/HelperFunctions/helpers/splitArabicText/) heye ku formên tîpan vedigerîne. Dema me di Kanûna 2026an de koda wê xwend, `ڕ ژ ۆ ە` di lîsteya tîpên ku nayên girêdan de tune bûn. Ji ber vê, di «ڕەنگ» (reng) de dê hem `ە` hem jî `ن` girêdaneke ku nagihîje ti derê werbigirin. Berî ku tu wê ji bo soranî bi kar bînî, her çar tîpan lê zêde bike."
+    },
+    {
+      "h": "Di navbera tîpê û peyvê de parçe heye"
+    },
+    {
+      "p": "Parçe gava herî biçûk e ku nivîsa kurdî ya bi tîpên erebî destûrê didê. Di Kanûna 2026an de me di destpêka 320 rûpelên rasthatî yên Wîkîpediyaya soranî de nêzîkî 16.000 peyv hejmartin; peyvên yektîpî yên wek «و» (û) ne di nav de bûn. Bi navînî di peyvekê de 5,8 tîp hene, lê tenê 3,3 parçe, û ji her pênc peyvan hema hema yek bi temamî yek parçe ye. Ango peyveke navînî sê gavan dide anîmasyonê."
+    },
+    {
+      "p": "Parçeyên «کوردستان» li tîpên 2, 3, 4, 7 û 8an diqedin. Di After Effectsê de Based On bike Characters Excluding Spaces (tîp, bê valahî), Units (yeke) bike Index (rêzehejmar) û Opacity (opasîte) bike 0. Paşê Start (destpêk) bi freymên sereke yên Hold, ku nirx di navbera wan de naguhere, gav bi gav bibe ser wan hejmaran: peyv parçe bi parçe tê. Di gerokê de her parçe bixe qutiyeke cuda. Bila parçe rabin an hêdî hêdî xuya bibin, lê wan ber bi kêlekê ve nelivîne; valahiya di nav peyvekê de wek navbera du peyvan tê xwendin."
+    },
+    {
+      "h": "Şeş tevgerên ku peyvê naşkînin"
+    },
+    {
+      "ul": [
+        "Rêz bi rêz: rêz bi temamî ji pişt maskeyekê radibe. Ji bo hevokeke dirêj hilbijartina herî aram ev e.",
+        "Peyv bi peyv, ji rastê ve: her peyv ji freyma xwe ya yekem ve, ango ji wêneyê yekem ê ku tê de xuya dibe, temam e.",
+        "Maskeya ku ji rastê ber bi çepê ve vedibe: peyv li cihê xwe dimîne û bi rêza xwendinê xuya dibe.",
+        "Xêza ku dinivîse: bi wê rêza ku pênûs pê diçe, rêyekê (path) di nîvê tîpan re xêz bike û bila ew peyvê derxe holê. Xal di dawiyê de tên.",
+        "Girêdana dirêjkirî: keşîde, `U+0640`, tenê li cihê ku du tîp digihîjin hev dirêj dibe, lewma di «کوردستان» de sê cihên wê hene. Yekî ji wan bi kar bîne.",
+        "Stûrahî: fonta guherbar dikare ji zirav heta stûr here û hemû cihên girêdanê girtî bimînin. Peyv jî firehtir dibe: di SF Arabic de me pîva ku «کوردستان» bi stûrahiya 900 ji ya 400 ji sedî 18 firehtir e. Wî cihî jê re bihêle."
+      ]
+    },
+    {
+      "h": "Hejmar ji aliyê şaş ve vedibe"
+    },
+    {
+      "p": "Di rêza bi tîpên erebî de jî hejmar ji çepê ber bi rastê ve diçe, lewma maskeya ku ji rastê ve vedibe «٢٠٢٧» (2027) ji reqema dawî ve nîşan dide: pêşî «٧» (7), paşê «٢٧» (27). Bi qasî çend freyman temaşevan tiştekî dixwîne ku te nenivîsandiye. Hejmarê bi carekê bîne, an jî maskeyeke cuda bidê ku ji çepê ve vebe. Kîjan reqem bên bikaranîn, ew [biryareke cuda ye](/blog/which-numerals-for-kurdish)."
+    },
+    {
+      "h": "Di donzdeh heta bîst freyman de bîne, paşê bila raweste"
+    },
+    {
+      "p": "Ev nirxên destpêkê ne, ji bo 25 freyman di saniyeyê de; heke [hejmara freyman di saniyeyê de](/blog/frames-per-second) cuda be, ev hejmar diguherin, lê dem naguhere. Sernavê kurt di 12 freyman de tê, ango di nêzîkî nîv saniyeyê de, yê dirêj herî zêde di 20 freyman de. Peyv bi navbera 2 heta 4 freyman li pey hev tên. Piştî wê nivîs radiweste. Peyvan bihejmêre, dabeşî sisêyan bike, saniyeyekê lê zêde bike û ti carî ji du saniyeyan kêmtir nehêle."
+    },
+    {
+      "table": {
+        "head": [
+          "Peyv",
+          "Dema rawestanê",
+          "Freym (25 di saniyeyê de)"
+        ],
+        "rows": [
+          [
+            "3",
+            "2 saniye",
+            "50"
+          ],
+          [
+            "6",
+            "3 saniye",
+            "75"
+          ],
+          [
+            "9",
+            "4 saniye",
+            "100"
+          ],
+          [
+            "12",
+            "5 saniye",
+            "125"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Netflix di jêrnivîsên erebî yên ji bo mezinan de heta [20 karakteran di saniyeyê de](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947) qebûl dike. Heke mirov wek jêrnivîsê bihejmêre, ango bi valahî, xalbendî û peyvên yektîpî ve, peyveke soranî di heman rûpelan de 6,7 karakter e, lewma sê peyv di saniyeyê de tam li ser wî sînorî ne. Saniyeya zêde ji bo wê ye ku çav pêşî sernav bibîne."
+    },
+    {
+      "h": "Rêzê piştî «و» (û) bibire, ji keviyan dûr bimîne"
+    },
+    {
+      "p": "Ti rêz bi «و» (û) dest pê nake. Bi dengekî bilind bibêje «نان و چا» (nan û ça), tu dê sedemê bibihîzî: «و» xwe dispêre peyva berî xwe. Wê li wir bihêle, heke rêz hinekî dirêjtir bibe jî. Paşê bala xwe bide keviyan. Rêbernameya Metayê ji bo reklamên Reelsê dixwaze ku [ji sedî 14ê jorîn, ji sedî 35ê jêrîn û ji her aliyekî ji sedî 6](https://www.facebook.com/business/ads-guide/update/video/instagram-reels) bê nivîs bimînin. Di freymeke `1080 × 1920` de qadeke nêzîkî `950 × 979` pîkselan dimîne, ku firehî û bilindahiya wê hema hema yek in. Berî livandinê, rêza xwe ya herî dirêj tê de biceribîne."
+    },
+    {
+      "h": "Sê şaşî: freym bi freym li wan bigere"
+    },
+    {
+      "p": "Berî ku tu vîdyoyê derxî, her hatinê freym bi freym kontrol bike, paşê her çûyînê jî, ku gelek caran heman efekt e, tenê berevajî. Dema tu yek ji van bibînî, raweste."
+    },
+    {
+      "ol": [
+        "Tîpeke bi forma xwe ya serbixwe, an jî bi aliyekî rast birî: efekt hê jî tîp bi tîp dixebite.",
+        "Deqeke tarî li cihê girêdanê: li wir du tîpên nîvşefaf ketine ser hev. Li şûna wê bila peyv bi temamî hêdî hêdî xuya bibe.",
+        "Rêzeke ku bi «و» dest pê dike, an jî hejmareke ku dema tê, hejmareke din nîşan dide."
+      ]
+    },
+    {
+      "p": "Bi navê xwe dest pê bike. Wî bi destan û bi tîpên erebî binivîse, piştî her yek ji wan neh tîpan xêzekê bikişîne û parçeyan bihejmêre. Parçe çend bin, gavên anîmasyona wî jî herî zêde ewqas in."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Çima tîpên erebî û soranî ji hev diqetin dema ku ez wan di After Effectsê de dilivînim?",
+      "a": "Bi piranî ji ber ku anîmasyon li gorî karakteran dixebite. Range Selector li gorî peyvan an rêzan eyar bike û paragrafê ji rastê ber bi çepê ve dayne. Ji bo gavên biçûktir Units bike Index û parçe bi parçe bilivîne."
+    },
+    {
+      "q": "Ez dikarim di kurdiya bi tîpên erebî de navbera tîpan zêde bikim?",
+      "a": "Na. [Standarda CSSê](https://www.w3.org/TR/css-text-3/) navbera ku girêdanên nivîseke wek vê dişkîne qedexe dike, û Chrome ji guhertoya 137an ve, ango ji Gulana 2025an ve, di nivîsên wiha de [guh nade vê navberê](https://developer.chrome.com/release-notes/137). Ji bo ku peyvek firehtir bibe, cihekî girêdanê bi keşîdeyê dirêj bike an fonteke firehtir hilbijêre."
+    },
+    {
+      "q": "Divê sernavekî kurdî çiqas li ser ekranê bimîne?",
+      "a": "Hejmara peyvên wî dabeşî sisêyan bike, saniyeyekê lê zêde bike û ti carî ji du saniyeyan kêmtir nehêle: sernavekî 6 peyvî 3 saniyeyan dimîne, ango bi 25 freyman di saniyeyê de 75 freyman."
+    }
+  ]
+}

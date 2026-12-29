@@ -1,0 +1,192 @@
+{
+  "title": "Kürtçe, İngilizcenin yanında neden küçük duruyor?",
+  "subtitle": "Arap harfleri Latin harflerinin yanında ne kadar büyütülmeli: boyut ve kalınlık için iki kısa ölçüm; satır aralığı ve sütunlar için başlangıç değerleri.",
+  "short": [
+    "Punto aynı olsa da göz iki yazıyı aynı boyda görmez. Latin x harfinin yüksekliğini Kürtçe ە harfinin yüksekliğine bölün: çıkan oran Kürtçenin boyutudur, çoğu kez Latin yazının %105–120’si.",
+    "Latin yazıya 1,4–1,5 satır aralığı verdiğiniz yerde Soraniceye 1,6–1,9 verin. Bitişik harflerin arasını açmayın; kelimeyi kalınlıkla, renkle ya da boyutla vurgulayın.",
+    "Her dil kendi kenarından başlasın. Parantezler kendiliğinden döner, oklar dönmez; sütunların sırası ise sizin kararınızdır."
+  ],
+  "body": [
+    {
+      "p": "Bir Kürtçe kelimeyi önce Arial ile, sonra Times New Roman ile dizin; ikisinin de `macOS 27.2.1` ile gelen sürümünü kullanın. Normal kalınlıkta iki sonuç arasında hiçbir fark yoktur: 33 Sorani harfinin hepsi iki fontta da noktası noktasına aynı çizimdir. Kelime, Times ile dizilmiş İngilizcenin yanında neredeyse doğru boyda görünür. Arial ile dizilmiş İngilizcenin yanında ise fazla küçük durur. Kürtçede hiçbir şey değişmemiştir; değişen yalnızca komşusudur."
+    },
+    {
+      "h": "Punto harfi değil, kutuyu ölçer"
+    },
+    {
+      "p": "Punto, görünmez bir kutunun yüksekliğidir; harfin o kutunun ne kadarını dolduracağına fontu çizen karar verir. Latin yazıda göz, büyüklüğü x yüksekliğinden, yani küçük x harfinin boyundan anlar. Soranicede bu iş ە harfine düşer. Bu sitedeki Kürtçe yazılarda yaklaşık 140.000 harf saydık: her 100 harfin 18’i ە, bu da ondan sonra en sık geçen harfin aşağı yukarı iki katı. Küçük x ile ە aynı boydaysa iki dil de sayfada eğreti durmaz."
+    },
+    {
+      "h": "Kürtçenin boyutunu x bölü ە verir"
+    },
+    {
+      "p": "İki fontun x ve ە harflerini 100 puntoyla yazın, anahatlara çevirin ve her birinin taban çizgisinden ne kadar yükseldiğine bakın. Sonra x yüksekliğini ە yüksekliğine bölün: Kürtçenin Latin yazıya göre boyutu budur. Yöntem bize ait. Altı font çiftinde verdiği sonuçlar aşağıda; hepsi normal kalınlıkta, ە harfi de yalın biçimiyle. Arapça için ە yerine ه harfini ölçün, yine yalın biçimiyle: tablodaki altı fontun hepsinde ikisi tam olarak aynı yüksekliktedir."
+    },
+    {
+      "table": {
+        "head": [
+          "Font çifti",
+          "x",
+          "ە",
+          "Kürtçenin boyutu"
+        ],
+        "rows": [
+          [
+            "Noto Sans, Noto Kufi Arabic",
+            "53,6",
+            "49,5",
+            "%108"
+          ],
+          [
+            "Noto Serif, Noto Naskh Arabic `1.01`",
+            "53,6",
+            "45,7",
+            "%117"
+          ],
+          [
+            "Arial",
+            "51,9",
+            "43,0",
+            "%121"
+          ],
+          [
+            "Times New Roman",
+            "44,7",
+            "43,0",
+            "%104"
+          ],
+          [
+            "Vazirmatn",
+            "52,8",
+            "44,5",
+            "%119"
+          ],
+          [
+            "Microsoft Sans Serif",
+            "51,8",
+            "45,4",
+            "%114"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Başlangıç için yaklaşık %105–120 aralığı böyle çiftlerden çıkıyor; sonucu Latin font da Kürtçe font kadar etkiler, fontun sürümü de. Noto Naskh Arabic’in daha yeni `2.021` sürümünde ە yalnızca 40,8 yüksekliğindedir, çiftin oranı da %131’i bulur. Oran bir başlangıçtır, kararı göz verir: Helvetica Neue’nin yanında Geeza Pro da %131 veriyor, bu bize fazla büyük görünüyor. Yazı tipi tasarımcıları aynı dengeyi tek bir fontun içinde arar: Edo Smitshuijzen, Khatt Vakfı için yazdığı yazıda iki alfabenin [x yüksekliği ile halka yüksekliğinin](https://www.khtt.net/en/page/1562/letter-proportions-in-dual-script-fonts.) aynı olması gerektiğini söylüyor. Fontta bu yapılmamışsa iş, sayfayı tasarlayana kalır."
+    },
+    {
+      "fig": "two-scripts",
+      "caption": "Üstte iki kelime aynı puntoda; altta Kürtçe kelime %120 boyutunda.",
+      "legend": [
+        "Ortak taban çizgisi",
+        "Latin yazının x yüksekliği",
+        "Büyütülmüş Kürtçe harflerin gövdesi"
+      ]
+    },
+    {
+      "h": "Kalınlığın adı aynı, satır daha soluk olabilir"
+    },
+    {
+      "p": "Boyuttan sonra sıra koyuluğa gelir. Aynı metinleri iki dilde dizdik ve harflerin, punto yüksekliğindeki bir şeridin ne kadarını mürekkeple kapladığını ölçtük. Noto Sans da Noto Kufi Arabic de yaklaşık %19’unu kaplıyor, yani yan yana denk duruyorlar. Noto Serif de yaklaşık %19’unu kaplıyor, ama Noto Naskh Arabic yalnızca %14 kadarını. Nesihin kalını bile %18–19’da kalıyor, yani normal kalınlıktaki serifli fonttan koyu değil."
+    },
+    {
+      "p": "Bu yüzden fontları çizgilerine bakarak eşleştirin. Çizgileri neredeyse eş kalınlıkta olan kûfi, serifsiz fontla gider. Kalınlı inceli çizgileriyle nesih, serifli fontla gider; ailesinde varsa Latin fonttan daha kalın olanını alın. Sonra gözlerinizi kısıp sayfaya iki metreden bakın. Dillerden biri soluk ya da koyu bir leke gibi öne çıkıyorsa boyutunu değil, kalınlığını değiştirin."
+    },
+    {
+      "h": "Soranice ferah satır ister, harf aralığı istemez"
+    },
+    {
+      "p": "Sorani harflerinin üstünde ve altında işaretler bulunur, kuyrukları da derine iner. Satır aralığına Latin harfli metinde 1,4–1,5 ile, Soranicede 1,6–1,9 ile başlayın. Noto fontları da aynı şeyi söylüyor: elimizdeki sürümlerde fontun kendi satır aralığı Noto Sans’ta 1,36, Noto Naskh Arabic’te 1,70, Noto Kufi Arabic’te 1,91. Aynı sayfada her dile kendi değerini verin. İkisine ortak tek bir değer ya Kürtçeyi sıkıştırır ya da Latin yazıyı dağıtır."
+    },
+    {
+      "p": "Harflerin arasına eklenen boşluk, bitişik kelimeyi parçalara ayırır. [CSS standardı](https://www.w3.org/TR/css-text-3/) tarayıcıya, bitişmeyi koparacağı yerde bu boşluğu eklememesini söyler; sayfa düzeni programı ise isteğinizi harfiyen yerine getirebilir. Soranicede bu değer sıfırdır. Belli bir genişliği doldurması gereken başlıkta puntoyu büyütün ya da kelimeleri değiştirin."
+    },
+    {
+      "h": "Metinde de logoda da ne büyük harf var ne italik"
+    },
+    {
+      "p": "Soranicenin yazıldığı Arap alfabesinde büyük harf yoktur, italik geleneği de yoktur. Eğik duran bir Kürtçe kelime çoğu kez, programın yana yatırdığı dik kelimedir. İngilizcede italik ya da büyük harfle yazılmış bir kelime varsa Kürtçesini daha kalın yazın, renklendirin ya da büyütün; hangisini seçerseniz seçin, bütün iş boyunca ondan şaşmayın."
+    },
+    {
+      "p": "Logoda iki ad, çevrelerinde başka yazı olmadan büyük boyda durur; bu yüzden göz birini ötekiyle ölçer. Latin büyük harflerinin x yüksekliği yoktur; onun yerine H harfini elifle (ا) karşılaştırın. Altı çiftimizde ikisi birbirine yakın: elif, aynı puntodaki H harfinden en fazla %5 kısa, en fazla %12 uzun. Demek ki burada Kürtçenin boyutu aynı kalır ya da pek az değişir. Sonra çizgileri eş kalınlığa getirin ve iki adı aynı taban çizgisine oturtun."
+    },
+    {
+      "h": "Her dil kendi kenarından başlar"
+    },
+    {
+      "p": "Kürtçe sağ kenardan başlar, Latin yazı sol kenardan. İki sütunlu düzende Kürtçeyi sağa, Latin yazıyı sola koyun: böylece düz kenarlar dışta kalır, serbest kenarlar ortada buluşur. Parantezler ile «» gibi tırnak işaretleri kendiliğinden döner, çünkü Unicode bunları yatay çevrilecek işaretler olarak kaydeder. Oklar için böyle bir kayıt yoktur, onları kendiniz çevirmeniz gerekir. Kürtçenin kendi virgülü (،), noktalı virgülü (؛) ve soru işareti (؟) vardır; rakamları da [kendi kurallarına](/blog/which-numerals-for-kurdish) uyar."
+    },
+    {
+      "h": "Kürtçe Latin harfleriyle de yazılır"
+    },
+    {
+      "p": "Latin harfleriyle yazılan Kurmanci, İngilizcenin 26 harfine beş harf daha ekler: ê î û ş ç, büyükleriyle Ê Î Û Ş Ç. İncelediğimiz `macOS 27.2.1` sürümünde a’dan z’ye eksiksiz 140 font ailesi var; 96’sında bu harflerin hepsi bulunuyor, öteki 44’ünde ş ya tek bir kalınlıkta ya da bütün kalınlıklarda eksik. Gill Sans’ın kalınında ş var, normalinde yok; yani başlık doğru, altındaki metin yanlış çıkabilir. Önce ş yazıp bakın. Soranicenin [ayrı bir testi](/blog/kurdish-font-test) var."
+    },
+    {
+      "h": "Bir sonraki sayfanız için başlangıç değerleri"
+    },
+    {
+      "table": {
+        "head": [
+          "Ayar",
+          "Latin yazı",
+          "Soranice"
+        ],
+        "rows": [
+          [
+            "Boyut",
+            "%100",
+            "%105–120"
+          ],
+          [
+            "Satır aralığı",
+            "1,4–1,5",
+            "1,6–1,9"
+          ],
+          [
+            "Harf aralığı",
+            "Sıfır",
+            "Her zaman sıfır"
+          ],
+          [
+            "Vurgu",
+            "İtalik, kalın",
+            "Kalınlık, renk, boyut"
+          ],
+          [
+            "Font çifti",
+            "Serifsiz ya da serifli",
+            "Kûfi ya da nesih"
+          ],
+          [
+            "Başladığı kenar",
+            "Sol",
+            "Sağ"
+          ]
+        ]
+      }
+    },
+    {
+      "ul": [
+        "**CSS:** Kürtçe fontun `@font-face` kuralına yazılan `size-adjust`, oranı fontun içine yerleştirir; satır aralığının yeri `:lang(ckb)` kuralıdır, `font-synthesis: none` da sahte italiği engeller.",
+        "**InDesign:** her dil için ayrı bir paragraf stili oluşturun. Latin harfli paragrafta `[\\x{0600}-\\x{06FF}]+` ifadesini kullanan bir [GREP stili](https://helpx.adobe.com/indesign/desktop/format-and-style-text/text-styles/create-grep-styles.html) her Kürtçe kelimeyi kendiliğinden büyütür."
+      ]
+    },
+    {
+      "p": "Bu değerler bize ait; onları bir başlangıç noktası sayın. Daha önce iki dilde dizdiğiniz bir sayfayı alın, x ile ە harflerini ölçün ve yalnızca Kürtçenin boyutunu değiştirin. Sonra eski sayfayla yeni sayfayı yan yana koyun."
+    }
+  ],
+  "faq": [
+    {
+      "q": "İngilizcenin yanında Kürtçe metin kaç punto olmalı?",
+      "a": "İki fonta göre değişir, ama çoğu kez İngilizcenin puntosunun %105–120’si uygundur. İngilizce 10 puntoysa Kürtçeye 11 puntoyla başlayın, sonra ە yüksekliğini x yüksekliğiyle karşılaştırın."
+    },
+    {
+      "q": "Kürtçede italik var mı?",
+      "a": "Arap harfli Kürtçede yok; yerine daha kalın bir yazı, bir renk ya da daha büyük bir punto kullanın. Latin harfleriyle yazılan Kurmanci’de gerçek italik kullanılabilir."
+    },
+    {
+      "q": "İki dilli sayfada Kürtçe hangi tarafa gelir?",
+      "a": "İki sütunda sağa; böylece iki dil de dış kenardan başlar. Diller alt alta duruyorsa okurlarınızın çoğunun dilini üste koyun."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "title": "The first Kurdish newspaper and its missing letter",
+  "subtitle": "What the paper Kurdistan looked like from 1898 to 1902, why one of its letters came and went with the presses, and what a designer can still learn.",
+  "short": [
+    "The first Kurdish newspaper, Kurdistan, was founded in Cairo in April 1898 by Miqdad Midhat Bedir Khan. It ran to 31 issues of four pages; the last one known is dated 14 April 1902.",
+    "Its letter `ڤ` depended on the press. Cairo had it, Geneva did not, and when the paper went back to Cairo the letter came back too, under the same editor.",
+    "For your own work: keep the drawn name, test every Kurdish letter before you set the text, and end with a line that says who made the page, where and when."
+  ],
+  "body": [
+    {
+      "p": "The first page of the first Kurdish newspaper has no picture and no headline. One drawn word fills the top, `كردستان`, with the year 1315 under it. Small type on either side names the owner and the price and promises 2,000 free copies of every issue for Kurdistan. Below the dateline the text begins, in two columns of Kurmanji in Arabic letters. The paper is called Kurdistan, and this issue was printed in Cairo in April 1898."
+    },
+    {
+      "h": "Thirty-one issues and five moves"
+    },
+    {
+      "p": "Miqdad Midhat Bedir Khan founded the paper and edited the first five issues. His brother Abdurrahman took over in Geneva with no. 6 and moved on to Cairo, London, Folkestone on the English coast and Geneva again. The paper was banned in the Ottoman lands. The last issue we know of is dated 14 April 1902. The day of Kurdish journalism, 22 April, marks the first one."
+    },
+    {
+      "fig": "issues",
+      "caption": "The 31 issues as small pages; a number marks the first page from each place.",
+      "legend": [
+        "Cairo, nos. 1–5, 1898",
+        "Geneva, nos. 6–19, 1898–1899",
+        "Cairo, nos. 20–23, 1899–1900",
+        "London, no. 24, 1900",
+        "Folkestone, nos. 25–29, 1900–1901",
+        "Geneva, nos. 30–31, 1902"
+      ]
+    },
+    {
+      "p": "The list has two loose ends. When [Murat Issı](https://dergipark.org.tr/tr/download/article-file/116013) studied the paper in 2013, every issue but no. 19 had been found: he counts it with Geneva in his text and leaves its line blank in his table. And an address is not a press. Nos. 28 to 31 all name the printer İntikam in the last line, yet two give an address in Folkestone and two in Geneva; nos. 24 to 27 name no printer. The head says where to write, the last line who printed."
+    },
+    {
+      "h": "One drawing lasted until no. 27"
+    },
+    {
+      "p": "On screen we laid the heads of 26 issues over one another, from the [facsimile edited by M. Emîn Bozarslan](https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf). In all 22 that we have from nos. 1 to 27 the name is the same drawing, in four cities: a long s without teeth, diamond-shaped dots, strokes that swell and thin like a reed pen's. For nos. 28 to 31 it was cut again, a close copy with the `د` a little lower and the `ن` a little higher."
+    },
+    {
+      "p": "The year stayed too: 1315, the Hijri year of the first issue, still stands under the name on no. 31, whose dateline says 1320. No source we opened names the person who drew the word."
+    },
+    {
+      "h": "The word for writing lost its v"
+    },
+    {
+      "p": "From no. 3 to no. 24 a Kurdish sentence stands under the name: a Kurdish paper, written once in fifteen days. Its word for writing, nivîsandin, needs the letter `ڤ`, which the Arabic alphabet does not have. The Cairo issues print `نڤيساندن`. No. 6, the first from Geneva, prints `نفيساندن` with a plain `ف`, as do the later Geneva issues we could see, up to no. 16. In no. 20, from Cairo, the three dots are back."
+    },
+    {
+      "q": "In Geneva the press could not write the word for writing."
+    },
+    {
+      "p": "The editor was the same in Geneva and in the second Cairo period, so we read this as a matter of type, not of spelling. `گ` became `ك` too and did not come back with the `ڤ`: gelek, many, is `گلك` in no. 1 and `كلك` in nos. 9 and 24. `پ`, `چ` and `ژ` stayed, because Ottoman Turkish needs them, and no. 16 says that the other papers and books there were all in Turkish. The compositor, who sets the type, can only use what lies in the case."
+    },
+    {
+      "table": {
+        "head": [
+          "Issues",
+          "Letter for v",
+          "Columns"
+        ],
+        "rows": [
+          [
+            "1–5, Cairo",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "6–16, Geneva",
+            "`ف`",
+            "2"
+          ],
+          [
+            "20–23, Cairo",
+            "`ڤ`",
+            "3"
+          ],
+          [
+            "24, London",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "25–27, Folkestone",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "28–29, Folkestone",
+            "`ف`",
+            "2"
+          ],
+          [
+            "30–31, Geneva",
+            "`ف`",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The table is our reading of the facsimile, which lacks nos. 10, 12 and 17 to 19. In no. 24 the letter is in the text but not in the head."
+    },
+    {
+      "h": "There was no second compositor"
+    },
+    {
+      "p": "A page like this was built by hand, in mirror image, out of metal. Most Arabic letters change shape with their neighbours, so a set of type for hand setting often held [up to 470 different pieces](https://typography.network/wp-content/uploads/2023/08/Nemeth_TypPp_9_Simplified_Arabic_a_new_form_of_Arabic_type_for_hot_metal_composition.pdf). The compositor took them from the case one at a time, filled each line with spaces until it sat tight, and stacked the lines into columns."
+    },
+    {
+      "p": "No. 2 corrects a hadith that was set wrongly in no. 1. No. 16, from the summer of 1899, apologises for being late: the compositor was busy with books, and there was no other in the country. The London issue is no. 24 but prints the number 25, turns Bayswater into Bagswater and leaves the v out of `نڤيساندن`."
+    },
+    {
+      "h": "A narrow column turns verse into steps"
+    },
+    {
+      "p": "The text is naskh type in two or three sizes, with thin rules between items. From no. 2 the paper printed Mem û Zîn, the long love poem by Ehmedê Xanî, and its wide columns hold both halves of a verse side by side. No. 20 has three columns, too narrow for that, so the second half drops down and moves left, and the poem descends like a staircase."
+    },
+    {
+      "h": "Two languages share the head"
+    },
+    {
+      "p": "Up to no. 24 the facts to the right of the name are in Kurdish, those to the left in Ottoman Turkish. From no. 3 the Kurdish side also tells readers what to write on an envelope. No. 16 adds Latin letters: KURDISTAN in capitals, with the address in French. The order still works for [Kurdish and Latin on one page](/blog/kurdish-and-latin-on-one-page): one name for everybody, a fixed place for each language."
+    },
+    {
+      "h": "The letters waited until 1991 for Unicode"
+    },
+    {
+      "p": "The shortage outlived the paper. Linotype machines cut the 470 pieces to about 180, and the faces simplified for them passed into photosetting and then computers. The Kurdish letters got their codes in October 1991, 93 years after the first issue: the [chart of Unicode 1.0](https://www.unicode.org/versions/Unicode1.0.0/CodeCharts1.pdf) has `ڤ` at `U+06A4`, and with it letters you will not find in the paper, `ڕ` `U+0695`, `ڵ` `U+06B5`, `ۆ` `U+06C6` and `ێ` `U+06CE`."
+    },
+    {
+      "p": "A code is still not a drawing in a font. When the drawing is missing, software shows a box or quietly borrows the letter from another typeface, so [test the Kurdish letters](/blog/kurdish-font-test), joined and in every weight, before you set the text."
+    },
+    {
+      "h": "Keep the name and sign the last line"
+    },
+    {
+      "ul": [
+        "Draw the name once and leave it alone, however often the address changes.",
+        "One text face in two or three sizes can be enough. Let the text decide the width of the column.",
+        "Give the proof to someone who reads the language, then check the issue number and the address.",
+        "End with a colophon: number, date, place and printer."
+      ]
+    },
+    {
+      "p": "In the PDF of [the first volume](https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf) put pages 374 and 370, the first pages of nos. 5 and 6, side by side, and compare one letter in the sentence under the year. Then type `نڤيساندن` in the font of the job on your desk. If a box or a stranger stands in the middle of the word, your type case is the one in Geneva."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What was the first Kurdish newspaper?",
+      "a": "Kurdistan, founded in Cairo in April 1898 by Miqdad Midhat Bedir Khan. It was written in Kurmanji in Arabic script; from no. 4 most issues also carry articles in Ottoman Turkish."
+    },
+    {
+      "q": "Did the first issue appear on 21 or 22 April 1898?",
+      "a": "The page carries two dates. The Ottoman one, 9 April 1314, gives Thursday 21 April, and the page says Thursday, as Farhad Shakely points out. The Hijri one, 30 Dhu al-Qa'da 1315, gives 22 April in the usual tables, the day celebrated."
+    },
+    {
+      "q": "Why did the first Kurdish newspaper appear outside Kurdistan?",
+      "a": "Its founder, Miqdad Midhat Bedir Khan, was in Egypt, and the Ottoman lands were closed to the paper from its first issue. Why he was there is told in two ways: many publications say exile; an Ottoman document of March 1898, cited by [Murat Issı](https://dergipark.org.tr/tr/download/article-file/116013), says illness and a change of air. After the fifth issue his brother carried the paper on from Geneva."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Kurdistan 1898–1902, facsimile and transliteration, vol. 1 (M. Emîn Bozarslan, 1991)",
+      "by": "Arşîva Kurd",
+      "url": "https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf"
+    },
+    {
+      "t": "Kurdistan 1898–1902, facsimile and transliteration, vol. 2 (M. Emîn Bozarslan, 1991)",
+      "by": "Arşîva Kurd",
+      "url": "https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_2.pdf"
+    },
+    {
+      "t": "Kürt Basını ve Kürdistan Gazetesi (1898–1902) (Murat Issı, 2013)",
+      "by": "e-Şarkiyat İlmi Araştırmalar Dergisi",
+      "url": "https://dergipark.org.tr/tr/download/article-file/116013"
+    },
+    {
+      "t": "ڕۆژنامەگەریی کوردی: ڕاستکردنەوەی هەڵەیەکی چلساڵە (Farhad Shakely, 2020)",
+      "by": "Kurdistan24",
+      "url": "https://www.kurdistan24.net/ckb/opinion/79570"
+    },
+    {
+      "t": "Simplified Arabic: a new form of Arabic type for hot metal composition (Titus Nemeth, 2013)",
+      "by": "Typography papers 9, University of Reading",
+      "url": "https://typography.network/wp-content/uploads/2023/08/Nemeth_TypPp_9_Simplified_Arabic_a_new_form_of_Arabic_type_for_hot_metal_composition.pdf"
+    },
+    {
+      "t": "The Unicode Standard, Version 1.0: code charts (Arabic on page 133)",
+      "by": "Unicode Consortium",
+      "url": "https://www.unicode.org/versions/Unicode1.0.0/CodeCharts1.pdf"
+    }
+  ]
+}

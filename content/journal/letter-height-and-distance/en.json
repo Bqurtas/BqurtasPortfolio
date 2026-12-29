@@ -1,0 +1,171 @@
+{
+  "title": "How big must a letter be? Ask the distance",
+  "subtitle": "Letter heights for posters, shop signs and billboards at 3, 10, 30 and 100 metres, in Latin and in Sorani, and the pixels a picture needs.",
+  "short": [
+    "Work with 1 cm of letter height for every 3 m of distance, and add a third for Sorani. From 10 m that means 33 mm for Latin letters and 44 mm for Sorani ones.",
+    "At 60 km/h, a board that can be read from 100 m is readable for 6 seconds. Seven words are the ceiling, and one safe glance holds four.",
+    "The eye stops seeing pixels at about `29 ppi` from 3 m and `9 ppi` from 10 m. Billboard companies ask for 18 to 30 ppi at full size."
+  ],
+  "body": [
+    {
+      "p": "On an eye chart, the line for normal sight has letters 8.7 mm high, and you read it from 6 m. Move the chart to 60 m and the letters would have to be 87 mm high, although to you they would look exactly the same. What the eye measures is an angle, and the size of every poster, shop sign and billboard starts there."
+    },
+    {
+      "h": "The eye chart is the lower limit"
+    },
+    {
+      "p": "The angle is tiny. A letter on the `20/20` line is [5 minutes of arc tall, and each of its strokes 1 minute](https://eyewiki.org/Visual_Acuity_Testing_in_Adults), where a minute is a sixtieth of a degree. On a wall that makes 1.45 mm of height for every metre of distance. At that size a healthy eye, in good light and with time to look, can just tell an E from an F. It is a limit, never a target."
+    },
+    {
+      "p": "Sign makers stay well above it. The [best-practice guide of the United States Sign Council](https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf) reckons with 30 feet of distance for every inch of letter, or 2.8 mm per metre, and warns that this is only an average, measured on a test track with few distractions. For busy streets it goes down to 25 and 20 feet, which is 3.3 and 4.2 mm per metre. A word set all in capitals needs 15 % more."
+    },
+    {
+      "h": "One centimetre for every three metres"
+    },
+    {
+      "p": "One value is easy to remember: 1 cm of letter for every 3 m of distance. That is 3.3 mm per metre, the Sign Council’s figure for a moderately busy street. Take the distance at which people should begin to read, not the one at which they stand in front of the door. On a Latin word measure the capital, on a Kurdish word the alef."
+    },
+    {
+      "fig": "distance",
+      "caption": "Four letters at four distances: each is taller than the last, and the eye sees them all at one size.",
+      "legend": [
+        "3 m",
+        "10 m",
+        "30 m",
+        "100 m: the same angle, so the same apparent size"
+      ]
+    },
+    {
+      "h": "The small v asks for more"
+    },
+    {
+      "p": "Sorani needs larger letters than the rule says. We measured the small v under ڕ in the regular weight of four fonts. It is 17 % as tall as the alef in NRT, 18 % in Arial, 24 % in Noto Naskh Arabic and 26 % in Noto Kufi Arabic. On the eye chart a single stroke already takes 20 % of the letter. At the limit, then, the whole v is hardly bigger than one stroke, and ڕ turns into ر."
+    },
+    {
+      "p": "So we add a third, which makes 4 cm for every 9 m. This is our suggestion and not a standard. On a sign with both scripts, use the Sorani height for both, so that neither looks smaller. A font with an open v and clear dots needs less, a thin one with tight marks needs more, and [three letters tell you](/blog/kurdish-font-test) whether a font has the marks at all. The table assumes daylight, [strong contrast](/blog/contrast-is-a-number) and a reader who stands straight in front."
+    },
+    {
+      "table": {
+        "head": [
+          "Distance",
+          "Sign Council average",
+          "Comfortable",
+          "For Sorani"
+        ],
+        "rows": [
+          [
+            "3 m",
+            "8 mm",
+            "10 mm",
+            "13 mm"
+          ],
+          [
+            "10 m",
+            "28 mm",
+            "33 mm",
+            "44 mm"
+          ],
+          [
+            "30 m",
+            "83 mm",
+            "100 mm",
+            "133 mm"
+          ],
+          [
+            "100 m",
+            "278 mm",
+            "333 mm",
+            "444 mm"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Set these heights in millimetres, not in points. The point size measures an invisible box around the letters, and every font fills its box differently: for an alef of 44 mm we need `204 pt` in Arial and only `164 pt` in Noto Kufi Arabic. Draw a rectangle of the height you want, then enlarge the word until its alef fills the rectangle."
+    },
+    {
+      "h": "Six seconds hold fewer words than you think"
+    },
+    {
+      "p": "Speed eats distance. At 60 km/h a car covers 16.7 m in a second, so a board that can be read from 100 m stays readable for 6 seconds. The Sign Council counts half a second for every word, and the same for a logo, after up to one second just to notice the sign. Adams Outdoor, an American billboard company, [asks for seven words or fewer](https://www.adamsoutdoor.com/services/creative-services/)."
+    },
+    {
+      "p": "Fewer is better, because those seconds are not all yours. [Road-safety research in the United States](https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm) links glances of more than 2 seconds away from the road with a higher risk of a crash. At half a second a word, one safe glance holds four words. Write the message for that glance, and leave the telephone number to your website."
+    },
+    {
+      "h": "A picture needs fewer pixels than a page"
+    },
+    {
+      "p": "The same angle answers the question about pictures. Detail finer than 1 minute of arc is lost, and that is 0.29 mm for every metre. From 3 m the eye therefore stops seeing pixels at about `29 ppi`, from 10 m at about `9 ppi`, and from 100 m a single pixel can be 29 mm wide without anyone noticing."
+    },
+    {
+      "p": "Print shops ask for more, with good reason. People walk up to a poster, small type inside a picture needs sharper edges than a face does, and nobody controls who stands where. The [American outdoor association](https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf) lists 18 to 20 ppi at full size for billboards, and 80 to 100 ppi for bus shelters, where the reader stands beside the glass."
+    },
+    {
+      "h": "Draw the billboard at one tenth"
+    },
+    {
+      "p": "A board six metres wide is not drawn six metres wide. For the British 48-sheet board, 6.1 m by 3 m, the [specification](https://www.bauermediaoutdoor.co.uk/resources/specifications/48-sheet-billboards-specification) asks for a file at one tenth, `609.6 × 304.8 mm`, with at least `300 ppi`. On the wall that becomes 30 ppi, almost exactly the limit of an eye 3 m away. Everything else shrinks as well: a letter of 333 mm is drawn at 33 mm, and a hairline of 0.1 mm will be 1 mm wide outside."
+    },
+    {
+      "note": "Write the scale into the file name, for example `1-10`, and keep all text as vector. Then the letters stay sharp whatever the picture’s resolution is."
+    },
+    {
+      "h": "Print one line and walk away"
+    },
+    {
+      "p": "Before you order anything, test the angle. Print one line of your text at its real height, tape it to a wall and walk back to where the reader will stand. For a billboard, use the tenth: a letter of 33 mm seen from 10 m looks exactly like one of 333 mm seen from 100 m. Then ask someone who does not know the text to read it aloud."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How tall should letters be to be read from 10 metres?",
+      "a": "About 33 mm for Latin text and 44 mm for Sorani, measured on the capital or the alef. The Sign Council’s average, for a road with few distractions, is 28 mm."
+    },
+    {
+      "q": "What resolution does a billboard need?",
+      "a": "Usually 18 to 30 ppi at full size, so 180 to 300 ppi in a file at one tenth. Ask the company that prints it, because some want more."
+    },
+    {
+      "q": "How many words fit on a billboard?",
+      "a": "Seven at most for people who drive past, and four are read in one glance. A logo counts as one word."
+    }
+  ],
+  "sources": [
+    {
+      "t": "Visual acuity testing in adults",
+      "by": "EyeWiki, American Academy of Ophthalmology",
+      "url": "https://eyewiki.org/Visual_Acuity_Testing_in_Adults"
+    },
+    {
+      "t": "Best Practice Standards for On-Premise Signs (2015)",
+      "by": "United States Sign Council Foundation",
+      "url": "https://usscfoundation.org/wp-content/uploads/2018/03/USSC-Guideline-Standards-for-On-Premise-Signs-2018.pdf"
+    },
+    {
+      "t": "Visual-manual driver distraction guidelines (2013)",
+      "by": "US National Highway Traffic Safety Administration",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2013-04-26/html/2013-09883.htm"
+    },
+    {
+      "t": "OOH print production specifications (2016)",
+      "by": "Outdoor Advertising Association of America",
+      "url": "https://oaaa.org/wp-content/uploads/2022/09/OOH-Print-Production-Specifications-Cheat-Sheet.pdf"
+    },
+    {
+      "t": "48-sheet billboards specification",
+      "by": "Bauer Media Outdoor",
+      "url": "https://www.bauermediaoutdoor.co.uk/resources/specifications/48-sheet-billboards-specification"
+    },
+    {
+      "t": "48 Sheet (paper) specification",
+      "by": "Global",
+      "url": "https://global.com/wp-content/uploads/2026/01/48-Sheet.pdf"
+    },
+    {
+      "t": "Billboard creative services: questions and answers",
+      "by": "Adams Outdoor Advertising",
+      "url": "https://www.adamsoutdoor.com/services/creative-services/"
+    }
+  ]
+}

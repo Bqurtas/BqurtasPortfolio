@@ -1,0 +1,139 @@
+{
+  "title": "Kaç fps çekeceğinize lamba ile ekran karar verir",
+  "subtitle": "Saniyede 24, 25, 30 ve 60 kare nereden geliyor, 50 hertzlik şebekede lamba titremesini hangi enstantane önler; telefona, televizyona, filme hangisi uyar.",
+  "short": [
+    "Telefon için 30 kareyle çekip kurgulayın: ekran saniyede 60, 90 ya da 120 kez yenilenir, üçü de 30’a tam bölünür. Şebeke 50 hertzse televizyon için 25, sinema görünümü için 24 seçin.",
+    "Enstantaneyi lambaya göre ayarlayın. Irak’ın 50 hertzlik şebekesinde lambalar saniyede 100 kez yanıp sönebilir: `1/50 s` ve `1/100 s` güvenlidir, `1/60 s` görüntüde koyu bant bırakabilir.",
+    "Kameradan dışa aktarmaya kadar tek kare hızında kalın. Yoksa 30 kareyle çekilen görüntü 25’lik zaman çizelgesinde her altı kareden birini kaybeder, düzgün akması gereken her hareket tekler."
+  ],
+  "body": [
+    {
+      "p": "İngiliz yayın kurumu BBC, televizyon yayınına 2 Kasım 1936’da Londra’daki Alexandra Palace’ta başladı. Stüdyolardan birinin lambaları sıradan şebeke akımıyla yanıyordu; bu akım ışığı dalgalandırır, yine de görüntü titremiyordu. Bunun başlıca nedeni, [BBC mühendislerinin yazdığına göre](https://www3.eng.cam.ac.uk/~hemh1/logiebaird/The%20London%20Television%20Service.pdf), ritimdi: kamera sahneyi saniyede 50 kez, şebekenin 50 çevrimine ayak uydurarak tarıyordu. İki tarama bir tam görüntü oluşturuyordu, bu da saniyede 25 görüntü demekti. Öbür stüdyodaki rakip sistem saniyede 25 kez tarıyordu ve lambaları doğru akım (DC) istiyordu."
+    },
+    {
+      "p": "İlk stüdyoda lamba, kamera ve ekran aynı ritimle çalışıyordu. Bugün yolları ayrıldı. Çevremizdeki lambalar hâlâ şebekeye uyuyor; Irak’ta bu [50 hertz](https://www.worldstandards.eu/electricity/plug-voltage-by-country/iraq/) demek. Telefon ise, nereden alınmış olursa olsun, görüntüsünü saniyede 60, 90 ya da 120 kez yeniliyor. Yani eski sorunun artık iki cevabı var. Şebekesi 50 hertz olan bir ülkede çalışmanın kuralı şu:"
+    },
+    {
+      "q": "Enstantane lambaya, kare hızı ekrana uysun."
+    },
+    {
+      "fig": "frames",
+      "caption": "Aynı hareketin bir saniyesi, dört farklı kare hızında.",
+      "legend": [
+        "24 kare",
+        "25 kare",
+        "30 kare",
+        "60 kare"
+      ]
+    },
+    {
+      "h": "İki elektrik şebekesinde aynı fikir: 25 ile 30"
+    },
+    {
+      "p": "Önce sesli film geldi. Ses kuşağı tek ve sabit bir hız ister. Bu yüzden Western Electric’ten Stanley Watkins, 1920’lerin sonunda sinemaların filmi hangi hızda oynattığını sordu ve kullanışlı bir sayı olarak [dakikada 90 fit filmde karar kıldı](https://www.sportsvideo.org/2002/02/04/where-did-we-come-from/). Bir fitlik 35 mm filme 16 görüntü sığar, bu da saniyede 24 eder. Televizyon ise duvardaki prize takılmak zorundaydı, ritmini de oradan aldı: Britanya’da 50’nin yarısı, Amerika’da 60’ın yarısı. İşte 25 ile 30."
+    },
+    {
+      "p": "İkinci sayıyı renk bozdu. Amerikan renkli televizyon standardının Haziran 1953 tarihli bir sayfası onu 29,97’ye, yani `30 × 1000/1001` değerine düşürdü; amaç, sesle rengin bazı siyah beyaz televizyonlarda birlikte yarattığı bozulmayı gizlemekti. Kameralarda bugün hâlâ ikisi de var. Zaman çizelgesini, dosyanızda hangisi yazıyorsa tam ona göre kurun, çünkü 29,97 ile 30 bir saat içinde birbirinden 3,6 saniye uzaklaşır."
+    },
+    {
+      "h": "Kare azaldıkça daha çok bulanıklık gerekir"
+    },
+    {
+      "p": "Bir başlık, 1080 piksel genişliğindeki ekranı bir saniyede baştan başa geçsin. Kareden kareye 24’te 45, 25’te 43, 30’da 36, 60’ta ise yalnızca 18 piksel sıçrar. Hareket eden kenar yol boyunca bulanıklaşmışsa göz bu sıçramayı kabul eder. Film kamerasının eski kuralı buradan gelir: obtüratör her karenin yarısı boyunca, yani 180 derece açık kalsın. Bu, 24’te `1/48 s`, 25’te `1/50 s` demektir. Bundan çok daha kısa bir enstantanede hareket keskin ve kesik kesik görünür."
+    },
+    {
+      "p": "Saniyede 60 karede sıçramalar o kadar küçüktür ki hareket su gibi akar. Spora, oyunlara ve ekranda kayan her şeye bu yakışır; 60’la çekilmiş bir dizi sahnesi ise canlı yayın gibi durabilir. Hareketli grafikte sizin yerinize obtüratör açan kimse yoktur; hareket bulanıklığını kendiniz açın ve açısını 180 derecede bırakın."
+    },
+    {
+      "h": "Enstantaneyi lambaya göre ayarlayın"
+    },
+    {
+      "p": "Pek çok lamba şebekenin her çevriminde iki kez parlayıp söner, yani [50 hertzde saniyede 100 kez](https://www.reddigitalcinema.com/red-101/flicker-free-video-tutorial). Obtüratör `1/50 s` açık kaldığında iki tam ışık atımı, `1/100 s` açık kaldığında bir atım toplar; böylece her kare aynı ışığı alır. Süre `1/60 s` olunca toplanan, bir tam üçte iki atımdır. O zaman görüntünün farklı satırları atımın farklı yerlerini yakalar ve duvarda koyu bantlar gezinir. Lamba ışığında 30 kareyle çekerken enstantaneyi `1/50 s` değerine kilitleyin. Gün ışığında yine karenin yarısına, `1/60 s` değerine dönün."
+    },
+    {
+      "note": "Bazı LED lambaların kendi ritmi vardır, jeneratör de her zaman 50 hertzde kalmaz. Etkinlikten önce aynı mekânda beyaz bir duvarı on saniye çekin ve bant arayın. Bantlar hem `1/50 s` hem `1/100 s` enstantanede yerinde duruyorsa o lambayı söndürün."
+    },
+    {
+      "h": "Telefonda 25’e yer yok"
+    },
+    {
+      "p": "Telefon ekranları eskiden 60 hertzde yenilenirdi; [bugün birçoğu 90’a ya da 120’ye çıkıyor](https://developer.android.com/media/optimize/performance/frame-rate). Üç sayı da 30’a tam bölünür, hiçbiri 25’e bölünmez, 24’e ise yalnızca 120 bölünür. Ekran 60 hertzde çalışırken 30’luk videonun her karesine iki yenileme düşer; 25’lik videoda ise sıra 2, 2, 3, 2, 3 diye gider ve yavaş bir pan hareketi hafifçe titrer. Apple’ın [hızlı bir iPhone ekranının gösterebildiği hızlar](https://developer.apple.com/documentation/quartzcore/optimizing-iphone-and-ipad-apps-to-support-promotion-displays) listesinde 120, 80, 60, 48, 40, 30, 24 ve daha düşük değerler var, 25 yok. Telefon videosu için en iyisi 30’dur; 25 televizyona aittir."
+    },
+    {
+      "table": {
+        "head": [
+          "Kare/saniye",
+          "Nereden geliyor",
+          "Neye uygun",
+          "Bizim lambalarda enstantane"
+        ],
+        "rows": [
+          [
+            "24",
+            "sesli film, 1920’lerin sonu",
+            "sinema görünümü",
+            "`1/50 s`"
+          ],
+          [
+            "25",
+            "50 hertzlik şebekede televizyon",
+            "televizyon, etkinlik yayını",
+            "`1/50 s`"
+          ],
+          [
+            "30",
+            "60 hertzlik şebekede televizyon",
+            "telefon, sosyal medya videosu",
+            "`1/50 s`"
+          ],
+          [
+            "60",
+            "ekranın kendi ritmi",
+            "spor, oyun, ağır çekim",
+            "`1/100 s`"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Kare hızlarını karıştıran kare kaybeder"
+    },
+    {
+      "p": "Kare hızını çekimden önce seçin. Çekim zaten yapılmışsa kararı o verir. Saniyede 24 kareyle çekilip 25 kareyle oynatılan film yaklaşık %4 hızlanır, sesi de biraz incelir. Zaman çizelgesi 25’likse 30 kareyle çekilen görüntü her 30 karenin 5’ini kaybeder, düzgün akması gereken hareket saniyede beş kez tekler. Tersi durumda ise saniyede 5 kare iki kez gösterilir. [Müziğin vuruşuna](/blog/sound-of-a-silent-video) göre yapılmış kesmeler de yerinden oynar."
+    },
+    {
+      "p": "Hızları karıştırmanın iyi bir nedeni varsa o da ağır çekimdir. Saniyede 50 kareyle çekin, 25 kareyle oynatın: hareket iki katı sürer, araya uydurulmuş hiçbir kare girmez. Saniyede 60 kareyle çekilen görüntü 30’luk zaman çizelgesinde iki kat, 25’likte 2,4 kat yavaşlar. Bizim lambaların ışığında `1/100 s` kullanın; 60 karede başka seçenek de yoktur, çünkü `1/50 s` karenin kendisinden uzundur."
+    },
+    {
+      "h": "İki kat kare, iki kat dosya demek değildir"
+    },
+    {
+      "p": "YouTube, `1080p` videoda 24, 25 ya da 30 kare için [saniyede 8 megabit](https://support.google.com/youtube/answer/1722171?hl=en), 48, 50 ya da 60 kare için 12 megabit öneriyor: iki kat kareye karşılık yalnızca bir buçuk kat veri. Çizimde iş değişir, çünkü her kareyi birinin yapması gerekir. Animatörler ikişer kare çalışarak emeğin yarısından kurtulur: bir çizim iki kare durur, bu da 24’te saniyede 12, 30’da 15 çizim demektir. Kare hızı 25 olunca hesap tam çıkmaz; saniyede bir kez bir çizimin üç kare durması gerekir."
+    },
+    {
+      "h": "Kararı kendi telefonunuz versin"
+    },
+    {
+      "ol": [
+        "[Bir başlığın](/blog/moving-kurdish-letters) bütün ekranı sabit hızla geçtiği beş saniyelik bir animasyon yapın.",
+        "İki kez dışa aktarın: biri 25, öbürü 30 kareyle, her biri kendi zaman çizelgesinden.",
+        "İkisini de telefonunuzda, videolarınızın izleneceği uygulamada oynatın.",
+        "Yalnızca başlığın kenarına bakın. Başlık hangisinde pürüzsüz akıyorsa o hızda kalın."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Video için 60 fps mi daha iyi, 30 fps mi?",
+      "a": "Yüksek kare hızı daha akıcıdır, ama bu daha iyi olduğu anlamına gelmez. Spor, oyun ve yavaşlatmak istediğiniz çekimler için 60 kullanın. Kameraya konuşan birinin videosu bundan pek bir şey kazanmaz, üstelik iki kat kare ister."
+    },
+    {
+      "q": "Videoda ışık titremesini hangi enstantane önler?",
+      "a": "Irak, Türkiye ve Avrupa’da olduğu gibi şebeke 50 hertzse `1/50 s` ya da `1/100 s`, Amerika’da olduğu gibi 60 hertzse `1/60 s` ya da `1/120 s` kullanın. Bantlar yine duruyorsa lambanın kendi ritmi vardır; lambayı değiştirin ya da gün ışığında çekin."
+    },
+    {
+      "q": "Instagram Reels videosu kaç fps olmalı: 25 mi, 30 mu?",
+      "a": "Reels için 30 fps kullanın. Telefon ekranları saniyede 60, 90 ya da 120 kez yenilenir; bu sayıların üçü de 30’a tam bölünür, hiçbiri 25’e bölünmez. Videonuz 25 fps ise yine de yüklenir, çünkü Meta’nın teknik koşulları [23 ile 60 fps arasındaki her hıza izin veriyor](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media)."
+    }
+  ]
+}

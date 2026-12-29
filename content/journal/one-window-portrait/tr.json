@@ -1,0 +1,194 @@
+{
+  "title": "Profesyonel portre çekimi: tek pencere, üç mesafe",
+  "subtitle": "Kişi nereye oturur, beyaz çarşaf ve makine nereye konur; fotoğraf makinesi ile telefon için ayarlar ve on dakikalık bir çekim planı.",
+  "short": [
+    "Bütün lambaları söndürün. Kişiyi camdan yaklaşık 1 m uzağa, pencerenin makineye uzak kenarının hizasına oturtun; ışık yaklaşık 45° açıyla gelene kadar yüzünü çevirtin.",
+    "Karanlık tarafa beyaz bir çarşaf tutun, kadraja girmeden olabildiğince yakına. Ne kadar yakınsa gölge o kadar açılır; siyah kumaş tersini yapar.",
+    "En az 1,5 m uzakta durun; 50–85 mm objektif ya da telefonun 2× veya 3× kamerasını kullanın. Yakındaki göze netleme yapın ve orijinal dosyayı saklayın."
+  ],
+  "body": [
+    {
+      "p": "Rembrandt 1654 dolaylarında, Amsterdam’daki atölyesinin bir köşesinde, pencere kenarındaki bir modeli çizdi. Odanın dört penceresi vardı, [hepsi kuzeye bakıyordu](https://www.rembrandthuis.nl/en/rembrandt-van-rijn/): güneş doğrudan girmeyince ışık dengeli kalır, gün boyunca az değişir. Size tek pencere yeter. Gerisi, şerit metreyle ölçebileceğiniz üç mesafeye bağlıdır: yüzün cama, beyaz çarşafa ve makineye uzaklığı."
+    },
+    {
+      "fig": "window-plan",
+      "caption": "Odanın üstten görünüşü: ışık tek yandan gelir, çarşaf bir bölümünü geri gönderir, makine mesafesini korur.",
+      "legend": [
+        "Pencere",
+        "Kişi",
+        "Beyaz çarşaf",
+        "Fotoğraf makinesi"
+      ]
+    },
+    {
+      "h": "Önce lambayı söndürün"
+    },
+    {
+      "p": "Işığın rengi kelvinle ölçülür: gün ışığı `5500 K` dolayında, bulutlu havada yaklaşık `6000 K`, evdeki sıcak ışıklı ampul `2700 K` ile `3000 K` arasındadır. İkisi birden aynı yüze düşerse yanaklardan biri mavi, öbürü turuncu çıkar; beyaz dengesi yalnızca birini düzeltebilir. O yüzden bütün lambalar söner, televizyon da kapanır. Güneş doğrudan içeri vuruyorsa beyaz bir tül perde asın: ışık kaynağı artık perdedir, burnun yanındaki sert gölge yumuşar."
+    },
+    {
+      "h": "Pencerenin ortasına değil, kenarına oturtun"
+    },
+    {
+      "p": "Pencerenin ortasına oturan birine ışık tam yandan gelir ve yüzü ikiye böler. Sandalyeyi camdan yaklaşık 1 m uzağa, pencerenin makineye uzak kenarının hizasına koyun; böylece pencere kişinin hem önünde hem yanında kalır. Pencere yere kadar iniyorsa alt yarısını kapatın: ışık göz hizasının üstünden gelmeli."
+    },
+    {
+      "p": "Sonra kişiden başını yavaşça cama doğru çevirmesini isteyin. Karanlık yanakta, gözün hemen altında küçük bir ışık üçgeni belirince durdurun. Işık artık yaklaşık 45° açıyla geliyor; fotoğrafçılar bu düzene Rembrandt ışığı der. İki gözde de saat on ya da iki yönünde küçük, parlak bir pencere görünmeli. Bu, gözdeki ışıktır (catchlight); onsuz gözler cansız durur."
+    },
+    {
+      "h": "Pencere ışığı ampul ışığı gibi azalmaz"
+    },
+    {
+      "p": "Çıplak bir ampulün ışığı mesafenin karesiyle azalır: uzaklık iki katına çıkınca ışık dörtte bire iner. Yakındaki bir pencere bu kural için fazla büyüktür. [Amerikalı görüntü yönetmenlerinin testleri](https://theasc.com/article/revisiting-and-updating-inverse-square-law/), yumuşak bir ışık kaynağının bu kurala ancak kendi köşegeni kadar uzakta iyice uymaya başladığını gösterdi. Bu mesafe 1 × 1,5 m’lik bir pencerede 1,8 m’dir."
+    },
+    {
+      "table": {
+        "head": [
+          "Mesafe",
+          "Ampulün ışığı",
+          "1 × 1,5 m’lik pencerenin ışığı"
+        ],
+        "rows": [
+          [
+            "0,5 m",
+            "%400",
+            "%200"
+          ],
+          [
+            "1 m",
+            "%100",
+            "%100"
+          ],
+          [
+            "2 m",
+            "%25",
+            "%34"
+          ],
+          [
+            "3 m",
+            "%11",
+            "%16"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Son sütun kendi hesabımız; camın her yerini eşit parlak varsaydık. Kişi camdan 1 m uzaktayken, pencerenin karşısında 3 m ötedeki duvar yüzdeki ışığın yaklaşık altıda birini alır. Işığın yalnızca sıyırıp geçtiği yan duvara daha da azı düşer, arka plan kendiliğinden kararır. Kişiyi 2 m’ye çekerseniz karşı duvar neredeyse yarısını alır: oda ortaya çıkar. Arka planı birinci mesafe belirler."
+    },
+    {
+      "h": "Gölgenin koyuluğunu çarşaf belirler"
+    },
+    {
+      "p": "Yüzün karanlık tarafına, pencerenin karşısına beyaz bir yatak çarşafı asın. Çarşaf 1 m’den 0,5 m’ye yaklaşınca yaklaşık iki buçuk kat ışık geri gönderir (kendi hesabımız, 1,5 × 2 m’lik bir çarşaf için). Beyaz olmalı: renkli kumaş tene kendi rengini verir. Masa örtüsü bile iş görür; [Nikon’un dergisi](https://www.nikon.ie/en_IE/learn-and-explore/magazine/tips-and-tricks/how-to-photograph-with-indoor-light) örtüyü çenesinin altında tutarak poz verenleri anlatıyor. Daha dramatik bir sonuç istiyorsanız siyah bir kumaş asın; ondan neredeyse hiç ışık dönmez."
+    },
+    {
+      "h": "Burun 1,5 metrede gerçek boyutuna döner"
+    },
+    {
+      "p": "[Rutgers ve Stanford’dan araştırmacıların hesabına göre](https://www.rutgers.edu/news/selfies-drive-self-image-and-may-lead-many-seek-plastic-surgery) 30 cm’den çekilen bir selfie, burnun tabanını 1,5 m’den çekilen fotoğraftakinden yaklaşık %30 daha geniş gösterir. Suç objektifte değil. Burun 30 cm’de makineye kulaklardan çok daha yakındır, geniş açı da insanı o kadar yaklaşmaya özendirir. Önce yerinizi seçin: yüzden 1,5 ila 2 m uzakta, göz hizasında. Kadrajı oradan dolduran objektifi ondan sonra seçin."
+    },
+    {
+      "note": "Telefon size haber vermeden kamera değiştirebilir. Işık zayıfsa ya da yüz 3× objektif için fazla yakınsa, ana kameranın görüntüsünden büyütülmüş bir parça alabilirsiniz ([Apple bu geçişi anlatıyor](https://developer.apple.com/documentation/avfoundation/avcapturedevice/primaryconstituentdeviceswitchingbehavior-swift.enum)). Çaresi ışık ve mesafe: sandalyeyi pencereye yaklaştırın, telefonu yüzden uzaklaştırın."
+    },
+    {
+      "h": "Model olmayan biriyle on dakika"
+    },
+    {
+      "p": "Makineyi ya da telefonu kişi oturmadan ayarlayın; on dakika düğmelere değil, konuşmaya ayrılsın. Tabloda bizim başlangıç noktalarımız var. Odak uzaklığı 85 mm, diyafram `f/2.8`, mesafe 1,5 m iken net alan yalnızca 5 cm kadar derindir (tam kare makine için kendi hesabımız); bu yüzden netlemeyi size yakın olan göze yapın. Uzaktaki gözün yumuşak kalması doğal durur; yakındaki göz yumuşaksa hata gibi görünür."
+    },
+    {
+      "table": {
+        "head": [
+          "Ayar",
+          "Fotoğraf makinesi",
+          "Telefon"
+        ],
+        "rows": [
+          [
+            "Objektif",
+            "50–85 mm",
+            "2× ya da 3×"
+          ],
+          [
+            "Diyafram",
+            "`f/2.8` ile `f/4` arası",
+            "sabit; yapay bulanıklık kapalı"
+          ],
+          [
+            "Enstantane",
+            "`1/125 s` ya da daha hızlı",
+            "otomatik; elinizi oynatmayın"
+          ],
+          [
+            "ISO",
+            "otomatik, en çok `3200`",
+            "otomatik"
+          ],
+          [
+            "Beyaz dengesi",
+            "gün ışığı, `5500 K`",
+            "otomatik; filtre yok"
+          ],
+          [
+            "Netleme",
+            "yakındaki göz",
+            "kilitlenene kadar yakındaki göze basılı tutun"
+          ],
+          [
+            "Parlaklık",
+            "aydınlık yanakta ten dokusu görünsün",
+            "kilitledikten sonra biraz aşağı kaydırın"
+          ],
+          [
+            "Dosya",
+            "RAW ve JPEG",
+            "en büyük boyut, varsa RAW"
+          ]
+        ]
+      }
+    },
+    {
+      "ol": [
+        "Kişi oturmadan önce: lambalar sönük, objektif silinmiş, kablolar toplanmış, duvar sandalyenin en az 2 m gerisinde.",
+        "Dakika 1: ne kadar süreceğini söyleyin. Sonunu bilmeyen kimse gevşeyemez.",
+        "Dakika 2: bir deneme karesi. Gözlere, aydınlık yanağa ve kadrajın kenarlarına bakın, sonra çarşafın yerini ayarlayın.",
+        "Dakika 3–5: işini sorun ve her yanıttan sonraki saniyede çekin. Gülümsemesini istemeyin; uzun bir nefes vermesini isteyin.",
+        "Dakika 6: o ana kadarki en iyi kareyi gösterin. Övgüden daha çok işe yarar.",
+        "Dakika 7: çarşafın yerine siyah kumaş, beş kare.",
+        "Dakika 8: tasarımcının geniş kadrajı için 2,5 m’ye çekilin.",
+        "Dakika 9 ve 10: birlikte üç kare seçin, orijinal dosyaları kaydedin."
+      ]
+    },
+    {
+      "p": "Gözlük camı aynadır. Pencere gözlükte görünüyorsa çeneyi biraz indirtin, gözlüğün saplarını kulakların üstünden hafifçe kaldırın ya da yansıma camdan çıkana kadar başı çevirtin. Bunu hemen yapın: yansımayı sonradan silmek, gözü baştan çizmek demektir."
+    },
+    {
+      "h": "Tasarımcı bu fotoğraftan ne bekler?"
+    },
+    {
+      "ul": [
+        "**Boşluk**, başın üstünde ve bir yanda, en az bir baş genişliğinde: başlığa, `4:5` ve `9:16` kırpmalara yer kalsın.",
+        "**Omuzların tamamı.** Tasarımcı sonradan kırpabilir, ama kadrajın dışında kalan omzu geri getiremez.",
+        "**Sade bir arka plan**, kişinin epey gerisinde: dekupe etmesi kolay, üzerine yazı konacak kadar sakin.",
+        "**Tek yandan gelen ışık**, serideki herkes için aynı yandan; ekip sayfası tek elden çıkmış gibi dursun.",
+        "**Orijinal dosya**, belge olarak gönderilmiş; çünkü mesajlaşma uygulamaları fotoğrafı küçültür. Fotoğrafta sonradan nelerin değiştirilebileceği [başlı başına bir konu](/blog/what-you-may-not-move)."
+      ]
+    },
+    {
+      "h": "Bugün aynı yüzü üç kez çekin"
+    },
+    {
+      "p": "Aynı pencere, aynı kişi: 30 cm’den 1× kamerayla, 60 cm’den 2× ile, yaklaşık 90 cm’den 3× ile. Yüz üç karede de aynı büyüklükte, burun ise değil. Fotoğrafları yan yana koyun ve kişiye hangisinin kendisine benzediğini sorun."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Evde telefonla profesyonel portre fotoğrafı çekilir mi?",
+      "a": "Evet, pencere ışığı iyiyse. En az 1,5 m uzakta durun, 2× ya da 3× kamerayı kullanın ve netlemeyi yakındaki göze kilitleyin. Telefon karanlık odalarda ve çok büyük baskılarda geride kalır."
+    },
+    {
+      "q": "Portre için hangi pencere en iyisi?",
+      "a": "O saatte doğrudan güneş almayan pencere. Kuzey yarım kürede bu, neredeyse bütün gün kuzeye, sabah batıya, öğleden sonra doğuya bakan penceredir. Cama güneş vuruyorsa beyaz bir tül perde asın."
+    }
+  ]
+}

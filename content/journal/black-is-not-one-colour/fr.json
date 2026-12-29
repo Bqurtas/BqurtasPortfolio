@@ -1,0 +1,193 @@
+{
+  "title": "Quel noir choisir pour ne pas imprimer du gris ?",
+  "subtitle": "Noir soutenu, noir des petits textes, nuance [Repérage], noir calculé par Photoshop : à quoi sert chacun, avec les recettes et les limites d’encrage.",
+  "short": [
+    "Un aplat d’encre noire renvoie encore 2 % de la lumière sur papier couché, et plus de 9 % sur papier journal. Sur une grande surface, l’œil y voit un gris foncé.",
+    "Pour une grande surface sur papier couché, mettez de la couleur sous le noir, par exemple `C60 M40 Y40 K100` (240 % d’encre en tout), mais consultez d’abord votre imprimeur.",
+    "Laissez les petits textes, les filets fins et les pages de journal en `K100` seul, et réservez la nuance [Repérage] aux traits de coupe."
+  ],
+  "body": [
+    {
+      "p": "Placez dans une page la photo d’une rue de nuit, dessinez un rectangle noir à côté, imprimez. À l’écran, les deux noirs n’en faisaient qu’un. Sur le papier, le raccord se voit : la nuit de la photo est profonde, et le rectangle voisin est gris foncé. Les ombres de la photo contiennent quatre encres. Le rectangle n’en contient qu’une."
+    },
+    {
+      "h": "Une seule encre n’absorbe pas toute la lumière"
+    },
+    {
+      "p": "L’encre noire est un film mince, et un peu de lumière en revient toujours. Les mesures de référence du [registre de l’International Color Consortium](https://registry.color.org/cmyk-registry/) disent combien : un aplat de `K100` renvoie 2,1 % de la lumière sur papier couché, brillant ou mat, et 9,4 % sur papier journal. Avec les trois autres encres dessous, comme dans `C60 M45 Y45 K100` (Y est le jaune, K le noir), le papier couché n’en renvoie plus que 1,3 %."
+    },
+    {
+      "p": "Les imprimeurs expriment cela en `L*`, une échelle de clarté où 0 est le noir parfait et 100 le blanc parfait. Voici trois papiers de ce registre, avec le noir seul, avec ces mêmes encres de couleur dessous (250 %), puis avec les quatre encres à pleine charge (400 %)."
+    },
+    {
+      "table": {
+        "head": [
+          "Papier",
+          "`K100`",
+          "250 % d’encre",
+          "400 % d’encre"
+        ],
+        "rows": [
+          [
+            "Couché",
+            "16,0",
+            "11,0",
+            "8,7"
+          ],
+          [
+            "Non couché",
+            "32,7",
+            "29,5",
+            "26,4"
+          ],
+          [
+            "Journal",
+            "36,8",
+            "34,5",
+            "31,9"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Comparez deux cases. Les quatre encres à pleine charge sur papier non couché, 26,4, restent plus claires qu’une seule encre noire sur papier couché, 16,0. Le papier décide plus que n’importe quelle recette. Si une couverture doit être vraiment noire, choisissez d’abord son papier."
+    },
+    {
+      "h": "Le noir soutenu : de la couleur sous le noir"
+    },
+    {
+      "p": "Le noir soutenu, qu’InDesign appelle « noir intense », est un `K100` avec les autres encres imprimées dessous. Une recette courante, `C60 M40 Y40 K100`, soit 240 % d’encre en tout, fait descendre `L*` de 16 à 11 environ sur papier couché : côte à côte, la différence se voit sans peine. L’aide d’InDesign en cite une plus légère, `C40 M30 Y30 K100`. Le cyan domine dans les deux, parce qu’à parts égales les trois encres virent au brun."
+    },
+    {
+      "p": "Le mélange peut aussi pencher d’un côté. Avec le cyan seul, `C50 K100`, le noir devient froid et se contente de 150 % d’encre ; la [fédération allemande de l’imprimerie](https://www.bvdm-online.de/fileadmin/user_upload/01_Global/Downloads_PDF_DOC/Downloads_Technik/MedienStandard_Druck_2018.pdf) décrit à peu près cette dose de cyan sous les aplats noirs. Avec du magenta et du jaune, `M50 Y50 K100`, il devient chaud. Cette recette-là est notre proposition, pour des pages avec du bois, du cuir ou de la peau."
+    },
+    {
+      "note": "Gardez un seul noir soutenu dans tout le document, enregistré comme nuance, et demandez à l’imprimeur sa recette avant d’en choisir une. Ce sont sa presse et son papier qui décident."
+    },
+    {
+      "h": "Taux d’encrage : chaque papier a son plafond"
+    },
+    {
+      "p": "Additionnez les quatre pourcentages : c’est le taux d’encrage. S’il est trop élevé, la feuille ne sèche pas à temps et macule celle qui se pose dessus. Pour l’offset à feuilles, la [norme ISO 12647-2](https://cdn.standards.iteh.ai/samples/57833/7916acb7ee6546419936f95a56cc9f36/ISO-12647-2-2013.pdf) recommande moins de 330 % sur papier couché et n’admet pas plus de 350 % ; sur les autres papiers, elle s’arrête à 300 %. Le profil `ISO Coated v2 300 %`, très répandu, porte sa limite dans son nom. Les journaux s’arrêtent plus tôt : 220 % recommandés, 240 % au maximum, si bien que `C60 M40 Y40 K100` y touche déjà le plafond."
+    },
+    {
+      "h": "La nuance [Repérage] ne sert qu’aux traits de coupe"
+    },
+    {
+      "p": "La nuance [Repérage] a l’air d’un noir parfait. Elle vaut 100 % de chaque encre, 400 % en tout, et n’existe que pour faire apparaître les traits de coupe sur chaque plaque d’impression. Dans une mise en page, elle crève tous les plafonds cités plus haut, et pour peu de chose : sur papier couché, passer de 250 % à 400 % ne fait descendre `L*` que de 11,0 à 8,7."
+    },
+    {
+      "fig": "blacks",
+      "caption": "Quatre façons d’être « noir » à l’écran, avec l’encre que chacune demande sur le papier.",
+      "legend": [
+        "`K100` seul : 100 %",
+        "Noir soutenu, `C60 M40 Y40 K100` : 240 %",
+        "[Repérage] : 400 %, jamais dans une mise en page",
+        "Petit texte en quatre encres : les contours se décalent"
+      ]
+    },
+    {
+      "h": "Pour un petit texte, une seule plaque"
+    },
+    {
+      "p": "Chaque encre a sa plaque, et les plaques ne se superposent jamais parfaitement. L’[édition 2004 de l’ISO 12647-2](https://law.resource.org/pub/in/bis/S01/is.15963.2.2012.pdf) tolère entre deux couleurs un écart de 0,08 mm sur les presses de format moyen, et de 0,12 mm sur les autres. Nous avons mesuré deux polices en corps 8 : un trait vertical y fait 0,25 mm de large en Helvetica, et environ 0,18 mm en Noto Naskh Arabic. Un écart de 0,12 mm, c’est la moitié du premier et les deux tiers du second."
+    },
+    {
+      "p": "Composez donc les petits textes et les filets fins en `K100`, et laissez-les surimprimer les couleurs du dessous. InDesign le fait de lui-même pour la nuance [Noir] à 100 %, mais ni pour un noir tramé, ni pour un noir que vous avez mélangé vous-même. Un large bandeau noir en travers d’une photo est le cas inverse : en surimpression, il laisse transparaître l’image. Il lui faut donc un noir soutenu."
+    },
+    {
+      "p": "Un texte blanc en réserve dans un noir soutenu pose le même problème à l’envers : quatre plaques, percées des mêmes petits trous. Dès que l’une d’elles glisse, la couleur entre dans le trou, et les lettres fines se bouchent. Au-dessous de 9 points environ (c’est notre propre repère), placez le texte blanc sur un `K100` seul, ou donnez-lui plus de graisse."
+    },
+    {
+      "h": "Ce que Photoshop fait de `#000000`"
+    },
+    {
+      "p": "Dans une image RVB, le noir est `#000000`. À la conversion en CMJN, c’est le profil qui écrit la recette. Le réglage européen de Photoshop, `Coated FOGRA39`, en fait [`C91 M79 Y62 K97`](https://community.adobe.com/questions-671/black-vs-registration-838512), soit 329 % d’encre, un point sous la limite recommandée. `ISO Coated v2 300 %` le limite à [`C78 M68 Y58 K94`](https://community.adobe.com/questions-712/what-does-full-black-mean-in-cmyk-1058720), le profil américain `SWOP v2` à `C75 M68 Y67 K90`. Les trois conviennent aux ombres d’une photo, aucun à un petit texte : ne mettez donc pas de texte dans le fichier de l’image."
+    },
+    {
+      "p": "Le texte gris tombe dans le même piège. Avec `Coated FOGRA39`, `#666666` devient à peu près `C55 M46 Y45 K33`, soit quatre encres pour une lettre fine (notre propre calcul, avec le profil d’Adobe). Prenez plutôt un noir tramé, et gardez-le foncé : dans les petits corps, choisissez `K70` ou plus, car une trame est faite de points, et ces points effrangent les contours."
+    },
+    {
+      "h": "À l’écran, choisissez à l’œil"
+    },
+    {
+      "p": "Un écran n’a pas d’encre à faire sécher : un noir plus doux y est affaire de goût. `#111111` sur blanc donne un contraste de `18.88:1`, et `#000000` un contraste de `21:1` ; tous deux dépassent de loin le `4.5:1` que les [règles d’accessibilité du web](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) exigent pour les petits textes. [Le contraste est un nombre](/blog/contrast-is-a-number), et il se vérifie. Gardez ces noirs doux pour l’écran, car à l’impression chacun d’eux passe en quatre encres."
+    },
+    {
+      "h": "Quel noir pour quel usage"
+    },
+    {
+      "table": {
+        "head": [
+          "Usage",
+          "Recette",
+          "Pourquoi"
+        ],
+        "rows": [
+          [
+            "Texte courant, filets fins",
+            "`K100`",
+            "Une seule plaque, rien ne se décale"
+          ],
+          [
+            "Grande surface, papier couché",
+            "`C60 M40 Y40 K100`",
+            "Profond et neutre"
+          ],
+          [
+            "Grande surface, papier non couché",
+            "`C40 M30 Y30 K100`",
+            "Plus d’encre ne se verrait guère"
+          ],
+          [
+            "Noir froid",
+            "`C50 K100`",
+            "Près du bleu, de la neige, du métal"
+          ],
+          [
+            "Noir chaud",
+            "`M50 Y50 K100`",
+            "Près du bois et de la peau"
+          ],
+          [
+            "Journal",
+            "`K100`",
+            "Le plafond d’encre est bas"
+          ],
+          [
+            "Petit texte blanc",
+            "Sur `K100`",
+            "Les lettres restent ouvertes"
+          ],
+          [
+            "Texte gris",
+            "`K70`",
+            "Une seule encre, pas de dominante"
+          ],
+          [
+            "Traits de coupe",
+            "[Repérage]",
+            "Visibles sur chaque plaque"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Laissez maintenant le logiciel vous montrer la différence. Dans les préférences d’InDesign ou d’Illustrator, sous « Aspect du noir », choisissez « Afficher tous les noirs avec précision ». Tant que ce n’est pas fait, `K100` s’affiche comme un noir parfait. Ensuite, il paraît aussi gris qu’il le sera sur le papier, et vous verrez le raccord avant l’imprimeur."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quelle est la meilleure recette de noir soutenu ?",
+      "a": "Aucune ne convient à tous les cas. `C60 M40 Y40 K100` est un point de départ courant sur papier couché ; le papier non couché demande moins d’encre, car en ajouter ne se voit guère. La recette de votre imprimeur passe en premier."
+    },
+    {
+      "q": "Peut-on composer du texte en noir soutenu ?",
+      "a": "De grands titres, oui. Pour le texte courant, prenez `K100` : sur des traits fins, quatre plaques ne tombent jamais juste, et les lettres se bordent de couleur."
+    },
+    {
+      "q": "Pourquoi le noir change-t-il entre l’écran et le papier ?",
+      "a": "InDesign et Illustrator affichent `K100` comme un noir parfait tant que vous ne modifiez pas le réglage « Aspect du noir ». Sur le papier, une encre seule renvoie encore quelques pour cent de la lumière."
+    }
+  ]
+}

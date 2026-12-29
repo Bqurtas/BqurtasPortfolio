@@ -13,12 +13,12 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = '9bab8a9ffeca'; // generated from this worker and the app shell
+const SW_VERSION = '0049d5cdf687'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
 function isAppDocument(pathname) {
-  return pathname === DOC_FALLBACK || /^\/(?:(?:ku|kmr|ar|fr|tr|sv)(?:\/|$))?(?:|design(?:\/(?:logo|official|book|posters|social|events|stationery|image|video|other|certificate))?|blog(?:\/[1-9]\d{0,17})?|bio|contact|behance(?:\/[1-9]\d{5,11}(?:-[A-Za-z0-9-]*)?)?)\/?$/.test(pathname);
+  return pathname === DOC_FALLBACK || /^\/(?:(?:ku|kmr|ar|fr|tr|sv)(?:\/|$))?(?:|design(?:\/(?:logo|official|book|posters|social|events|stationery|image|video|other|certificate))?|blog(?:\/(?:[1-9]\d{0,17}|[a-z0-9]+(?:-[a-z0-9]+)+))?|bio|contact|behance(?:\/[1-9]\d{5,11}(?:-[A-Za-z0-9-]*)?)?)\/?$/.test(pathname);
 }
 
 async function cachedEntry(request) {
@@ -36,17 +36,17 @@ async function cachedEntry(request) {
    remain network-first, so this copy is only an offline fallback. */
 const PRECACHE_ASSETS = [
   '/index.html',
-  '/css/modern-framer.min.css?v=c692fa45c735',
-  '/css/style.v417.min.css?v=965fafe8f9cc',
+  '/css/modern-framer.min.css?v=3db6e4e68671',
+  '/css/style.v417.min.css?v=fce282973c80',
   '/css/fonts.css?v=ea1924c4a69b',
   '/css/experience.min.css?v=904b6a5e2342',
-  '/js/main.v420.min.js?v=b51206b990c0',
-  '/js/gallery.v420.min.js?v=4c30cec9d088',
-  '/js/i18n.v420.min.js?v=8b000ff8361a',
+  '/js/main.v420.min.js?v=f0d7e4f20b22',
+  '/js/gallery.v420.min.js?v=ee0cb9886bce',
+  '/js/i18n.v420.min.js?v=f7360f4beb96',
   '/js/motion.01ac3ac59465.min.js?v=01ac3ac59465',
   '/js/lux.min.js?v=2484ce382503',
-  '/js/recent-work.min.js?v=af0ee3748474',
-  '/js/recent-publications.js?v=bf2ad4155a3c',
+  '/js/recent-work.min.js?v=04ec538ac01b',
+  '/js/recent-publications.js?v=d3ac44cb74ab',
   '/js/hero-work-trail.min.js?v=21fa4cf951ac',
   '/css/recent-work.min.css?v=4edfd0432833',
   '/css/hero-work-trail.min.css?v=5ed5f94cd1bc',

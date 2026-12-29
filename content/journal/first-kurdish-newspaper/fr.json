@@ -1,0 +1,163 @@
+{
+  "title": "Le premier journal kurde et sa lettre manquante",
+  "subtitle": "À quoi ressemblait le journal Kurdistan (1898-1902), pourquoi une lettre y allait et venait selon l’imprimerie, et ce qu’il apprend encore aux graphistes.",
+  "short": [
+    "Le premier journal kurde, Kurdistan, a été fondé au Caire en avril 1898 par Miqdad Midhat Bedir Khan. Il a compté 31 numéros de quatre pages ; le dernier connu porte la date du 14 avril 1902.",
+    "Sa lettre `ڤ` dépendait de l’imprimerie. Le Caire l’avait, Genève non ; quand le journal est revenu au Caire, la lettre est revenue aussi, sous le même rédacteur en chef.",
+    "Pour votre propre travail : gardez le nom dessiné, testez chaque lettre kurde avant de composer le texte, et terminez par une ligne qui dit qui a fait la page, où et quand."
+  ],
+  "body": [
+    {
+      "p": "À la une du premier journal kurde, ni image ni gros titre. Un seul mot dessiné occupe tout le haut de la page : `كردستان`, avec l’année 1315 au-dessous. De chaque côté, de petits caractères donnent le nom du propriétaire et le prix, et promettent pour le Kurdistan 2 000 exemplaires gratuits de chaque numéro. Sous la ligne de date commence le texte, en deux colonnes : du kurmandji en lettres arabes. Le journal s’appelle Kurdistan, et ce numéro a été imprimé au Caire en avril 1898."
+    },
+    {
+      "h": "Trente et un numéros, cinq déménagements"
+    },
+    {
+      "p": "Miqdad Midhat Bedir Khan a fondé le journal et dirigé les cinq premiers numéros. Son frère Abdurrahman a pris la suite à Genève avec le n° 6, avant de repartir pour Le Caire, Londres, Folkestone, sur la côte anglaise, et de nouveau Genève. Le journal était interdit dans l’Empire ottoman. Le dernier numéro connu est daté du 14 avril 1902. La journée du journalisme kurde, le 22 avril, commémore la parution du premier."
+    },
+    {
+      "fig": "issues",
+      "caption": "Les 31 numéros, figurés par de petites pages ; un chiffre marque la première de chaque étape.",
+      "legend": [
+        "Le Caire, numéros 1 à 5, 1898",
+        "Genève, numéros 6 à 19, 1898-1899",
+        "Le Caire, numéros 20 à 23, 1899-1900",
+        "Londres, numéro 24, 1900",
+        "Folkestone, numéros 25 à 29, 1900-1901",
+        "Genève, numéros 30 et 31, 1902"
+      ]
+    },
+    {
+      "p": "Cette liste laisse deux questions ouvertes. Quand [Murat Issı](https://dergipark.org.tr/tr/download/article-file/116013) a étudié le journal en 2013, tous les numéros avaient été retrouvés sauf le n° 19 : il le rattache à Genève dans son texte, mais laisse sa ligne vide dans le tableau. Et une adresse n’est pas une imprimerie. Les numéros 28 à 31 nomment tous, à la dernière ligne, l’imprimerie İntikam, mais deux d’entre eux donnent une adresse à Folkestone et deux à Genève ; les numéros 24 à 27 ne nomment aucun imprimeur. L’en-tête dit où écrire, la dernière ligne dit qui a imprimé."
+    },
+    {
+      "h": "Un même dessin a tenu jusqu’au n° 27"
+    },
+    {
+      "p": "À l’écran, nous avons superposé les en-têtes de 26 numéros, tirés du [fac-similé établi par Emîn Bozarslan](https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf). Dans les 22 que nous avons entre le n° 1 et le n° 27, le nom est un seul et même dessin, dans quatre villes : un s allongé et sans dents, des points en losange, des traits qui s’enflent et s’amincissent comme ceux d’un calame. Pour les numéros 28 à 31, il a été regravé : une copie fidèle, avec le `د` un peu plus bas et le `ن` un peu plus haut."
+    },
+    {
+      "p": "L’année aussi est restée : 1315, l’année de l’hégire du premier numéro, figure encore sous le nom dans le n° 31, dont la ligne de date indique 1320. Aucune des sources que nous avons consultées ne nomme la personne qui a dessiné ce mot."
+    },
+    {
+      "h": "Le mot pour « écrire » a perdu son v"
+    },
+    {
+      "p": "Du n° 3 au n° 24, une phrase en kurde figure sous le nom : un journal kurde, écrit une fois tous les quinze jours. Le mot qu’elle emploie pour « écrire », nivîsandin, a besoin de la lettre `ڤ`, absente de l’alphabet arabe. Les numéros du Caire portent `نڤيساندن`. Le n° 6, le premier de Genève, imprime `نفيساندن`, avec un simple `ف`, comme les numéros genevois suivants que nous avons pu voir, jusqu’au n° 16. Dans le n° 20, venu du Caire, les trois points sont de retour."
+    },
+    {
+      "q": "À Genève, l’imprimerie ne pouvait pas écrire le mot « écrire »."
+    },
+    {
+      "p": "Le rédacteur en chef était le même à Genève et pendant le second séjour au Caire ; nous y voyons donc une question de caractères en plomb, pas d’orthographe. Le `گ` est lui aussi devenu `ك`, mais n’est pas revenu avec le `ڤ` : gelek (beaucoup) s’écrit `گلك` dans le n° 1 et `كلك` dans les numéros 9 et 24. Les lettres `پ`, `چ` et `ژ` sont restées, parce que le turc ottoman en a besoin, et le n° 16 dit que, là-bas, les autres journaux et les livres étaient tous en turc. Le typographe, qui assemble les caractères, ne dispose que de ceux de sa casse, le casier où ils sont rangés."
+    },
+    {
+      "table": {
+        "head": [
+          "Numéros",
+          "Lettre pour le v",
+          "Colonnes"
+        ],
+        "rows": [
+          [
+            "1 à 5, Le Caire",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "6 à 16, Genève",
+            "`ف`",
+            "2"
+          ],
+          [
+            "20 à 23, Le Caire",
+            "`ڤ`",
+            "3"
+          ],
+          [
+            "24, Londres",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "25 à 27, Folkestone",
+            "`ڤ`",
+            "2"
+          ],
+          [
+            "28 et 29, Folkestone",
+            "`ف`",
+            "2"
+          ],
+          [
+            "30 et 31, Genève",
+            "`ف`",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Ce tableau est notre lecture du fac-similé, auquel manquent les numéros 10, 12 et 17 à 19. Dans le n° 24, la lettre figure dans le texte, mais pas dans l’en-tête."
+    },
+    {
+      "h": "Il n’y avait pas de second typographe"
+    },
+    {
+      "p": "Une telle page se montait à la main, en miroir, avec des caractères en plomb. La plupart des lettres arabes changent de forme selon leurs voisines : un jeu de caractères pour la composition à la main comptait souvent [jusqu’à 470 pièces différentes](https://typography.network/wp-content/uploads/2023/08/Nemeth_TypPp_9_Simplified_Arabic_a_new_form_of_Arabic_type_for_hot_metal_composition.pdf). Le typographe les prenait une à une dans la casse, garnissait chaque ligne d’espaces jusqu’à ce qu’elle soit bien serrée, puis empilait les lignes en colonnes."
+    },
+    {
+      "p": "Le n° 2 corrige un hadith mal composé dans le n° 1. Le n° 16, paru à l’été 1899, s’excuse de son retard : le typographe était pris par des livres, et le pays n’en comptait pas d’autre. Le numéro de Londres est le n° 24, mais il porte le numéro 25, change Bayswater en Bagswater et oublie le v de `نڤيساندن`."
+    },
+    {
+      "h": "Une colonne étroite change les vers en escalier"
+    },
+    {
+      "p": "Le texte est composé en naskh, dans deux ou trois corps, avec des filets maigres entre les articles. À partir du n° 2, le journal a publié Mem û Zîn, le long poème d’amour d’Ehmedê Xanî, et ses larges colonnes logent côte à côte les deux moitiés d’un vers. Le n° 20 a trois colonnes, trop étroites pour cela : la seconde moitié passe à la ligne et se décale vers la gauche, et le poème descend en escalier."
+    },
+    {
+      "h": "Deux langues se partagent l’en-tête"
+    },
+    {
+      "p": "Jusqu’au n° 24, les informations placées à droite du nom sont en kurde, celles de gauche en turc ottoman. À partir du n° 3, le côté kurde dit aussi aux lecteurs ce qu’il faut écrire sur l’enveloppe. Le n° 16 ajoute des lettres latines : KURDISTAN en capitales, avec l’adresse en français. Cet ordre vaut toujours pour [le kurde et l’alphabet latin sur une même page](/blog/kurdish-and-latin-on-one-page) : un seul nom pour tous, une place fixe pour chaque langue."
+    },
+    {
+      "h": "Les lettres kurdes ont attendu Unicode jusqu’en 1991"
+    },
+    {
+      "p": "La pénurie a survécu au journal. Les machines Linotype ont ramené les 470 pièces à 180 environ, et les caractères simplifiés pour elles sont passés à la photocomposition, puis à l’ordinateur. Les lettres kurdes ont reçu leurs codes en octobre 1991, soit 93 ans après le premier numéro : la [table de caractères d’Unicode 1.0](https://www.unicode.org/versions/Unicode1.0.0/CodeCharts1.pdf) place `ڤ` en `U+06A4` et, avec lui, des lettres que vous ne trouverez pas dans le journal, `ڕ` `U+0695`, `ڵ` `U+06B5`, `ۆ` `U+06C6` et `ێ` `U+06CE`."
+    },
+    {
+      "p": "Avoir un code, ce n’est pas encore avoir un dessin dans une police. Quand le dessin manque, le logiciel affiche un carré vide ou emprunte sans rien dire la lettre à une autre police : [testez donc les lettres kurdes](/blog/kurdish-font-test), liées et dans toutes les graisses, avant de composer le texte."
+    },
+    {
+      "h": "Gardez le nom et signez la dernière ligne"
+    },
+    {
+      "ul": [
+        "Dessinez le nom une fois, puis n’y touchez plus, même si l’adresse change souvent.",
+        "Un seul caractère de texte, en deux ou trois corps, peut suffire. Laissez le texte décider de la largeur des colonnes.",
+        "Faites relire l’épreuve par quelqu’un qui lit la langue, puis vérifiez le numéro de parution et l’adresse.",
+        "Terminez par un colophon, cette dernière ligne qui signe le travail : numéro, date, lieu et imprimeur."
+      ]
+    },
+    {
+      "p": "Dans le PDF du [premier volume](https://usercontent.one/wp/portal.arsivakurd.org/wp-content/uploads/2021/08/Kurdistan-Cilt_1.pdf), placez côte à côte les pages 374 et 370, les premières pages des numéros 5 et 6, et comparez une lettre dans la phrase sous l’année. Puis tapez `نڤيساندن` dans la police de votre travail en cours. Si un carré vide ou une lettre intruse se tient au milieu du mot, votre casse est celle de Genève."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Quel est le premier journal kurde ?",
+      "a": "C’est Kurdistan, fondé au Caire en avril 1898 par Miqdad Midhat Bedir Khan. Il était rédigé en kurmandji, en lettres arabes ; à partir du n° 4, la plupart des numéros contiennent aussi des articles en turc ottoman."
+    },
+    {
+      "q": "Le premier numéro a-t-il paru le 21 ou le 22 avril 1898 ?",
+      "a": "La page porte deux dates. L’ottomane, 9 avril 1314, correspond au jeudi 21 avril, et la page dit bien jeudi, comme le relève Farhad Shakely. Celle de l’hégire, 30 dhou al-qi‘da 1315, correspond dans les tables courantes au 22 avril, le jour de la commémoration."
+    },
+    {
+      "q": "Pourquoi le premier journal kurde a-t-il paru hors du Kurdistan ?",
+      "a": "Parce que le fondateur du journal Kurdistan, Miqdad Midhat Bedir Khan, se trouvait en Égypte et que l’Empire ottoman a interdit l’entrée du journal dès son premier numéro. Sur ce qui avait conduit Bedir Khan en Égypte, il existe deux versions : beaucoup de publications parlent d’exil ; un document ottoman de mars 1898, cité par [Murat Issı](https://dergipark.org.tr/tr/download/article-file/116013), parle de maladie et de changement d’air. Après le cinquième numéro, le frère du fondateur a poursuivi la publication depuis Genève."
+    }
+  ]
+}

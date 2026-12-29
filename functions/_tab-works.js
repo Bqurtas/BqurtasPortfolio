@@ -8,16 +8,18 @@
    draws its cards (main.js buildColumns), so a visitor never meets the two together.
    ========================================================= */
 
-import { COLLECTIONS, ORDER, loadCatalog, pad2, workPath } from './_gallery-catalog.js';
+import { COLLECTIONS, ORDER, loadCatalog, nameIn, pad2, workPath } from './_gallery-catalog.js';
 import { LOCALIZED_WORK_TITLES } from './_localized-copy.js';
 
 const MOST = 120;       // works listed for one tab
 const FROM_EACH = 10;   // works of each collection on /design, the overview of them all
 const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/* The card's own title: the collection's name in the page's language and the work's number,
-   in Eastern digits on the Sorani and Arabic pages (gallery.js galTitle). */
+/* The card's own title (gallery.js galTitle): the work's name, or the collection's name in the
+   page's language and the work's number, in Eastern digits on the Sorani and Arabic pages. */
 export function workTitle(item, lang) {
+  const own = nameIn(item, lang);
+  if (own) return own;
   const name = LOCALIZED_WORK_TITLES[lang]?.[item.coll] || COLLECTIONS[item.coll].title;
   const number = pad2(item.index);
   return name + ' ' + (lang === 'ku' || lang === 'ar' ? number.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]) : number);

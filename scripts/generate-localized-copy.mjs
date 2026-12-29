@@ -44,9 +44,10 @@ export async function loadDictionaries(root = projectRoot) {
 
 export async function localizedCopySource(root = projectRoot) {
   const html = await readFile(path.join(root, 'preview_site/index.html'), 'utf8');
-  const keys = [...new Set([...ARTICLE_KEYS, ...[...html.matchAll(/\bdata-i18n(?:-ph|-aria|-opt)?="([^"]+)"/g)]
-    .map((match) => match[1])])].sort();
   const { dictionaries: full, tabTables, galleryTables } = await loadDictionaries(root);
+  const subjects = Object.keys(full.en).filter((key) => key.startsWith('blog.tag.'));
+  const keys = [...new Set([...ARTICLE_KEYS, ...subjects, ...[...html.matchAll(/\bdata-i18n(?:-ph|-aria|-opt)?="([^"]+)"/g)]
+    .map((match) => match[1])])].sort();
   const dictionaries = {};
   const tabMeta = {};
   const identity = {};

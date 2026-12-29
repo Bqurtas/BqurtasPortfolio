@@ -1,0 +1,229 @@
+{
+ "title": "Why Kurdish looks small beside English, and the fix",
+ "subtitle": "How much larger Arabic letters must be set beside Latin ones: two short measurements for size and weight, and starting values for line height and columns.",
+ "short": [
+  "Equal point size is not equal visual size. Divide the height of the Latin x by the height of the Kurdish ە: that is the size of the Kurdish, usually 105 to 120% of the Latin.",
+  "Give Sorani a line height of 1.6 to 1.9 where Latin takes 1.4 to 1.5. Put no extra space between joined letters, and stress a word with weight, colour or size.",
+  "Let each language start from its own side. Brackets turn round by themselves, arrows do not, and the order of the columns is your decision."
+ ],
+ "body": [
+  {
+   "p": "Set one Kurdish word in Arial and again in Times New Roman, as they come with `macOS 27.2.1`. In regular weight the two are identical: all 33 Sorani letters are the same drawings in both fonts, point for point. Beside the English of Times the word looks nearly right. Beside the English of Arial it looks too small. Nothing has changed in the Kurdish; only its neighbour is different."
+  },
+  {
+   "h": "The point size measures the box, not the letter"
+  },
+  {
+   "p": "A type size is the height of an invisible box, and whoever draws the font decides how much of it a letter fills. In Latin text the eye judges size by the x-height, the height of a small x. In Sorani that part falls to ە. We counted about 140,000 letters in the Kurdish articles on this site: 18 of every 100 are ە, about twice as many as the next letter. When x and ە are equally tall, neither language looks like a guest on the page."
+  },
+  {
+   "h": "Divide x by ە"
+  },
+  {
+   "p": "Type x and ە at 100 points in the two fonts, convert them to outlines, and read how far each rises above the baseline. Divide the height of x by the height of ە: that is the size of the Kurdish in relation to the Latin. The method is our own. Here it is on six pairs, in regular weight, with the ە that stands alone. For Arabic, take a ه that stands alone: in all six fonts below it is exactly as high as ە."
+  },
+  {
+   "table": {
+    "head": [
+     "Pair",
+     "x",
+     "ە",
+     "Kurdish size"
+    ],
+    "rows": [
+     [
+      "Noto Sans, Noto Kufi Arabic",
+      "53.6",
+      "49.5",
+      "108%"
+     ],
+     [
+      "Noto Serif, Noto Naskh Arabic `1.01`",
+      "53.6",
+      "45.7",
+      "117%"
+     ],
+     [
+      "Arial",
+      "51.9",
+      "43.0",
+      "121%"
+     ],
+     [
+      "Times New Roman",
+      "44.7",
+      "43.0",
+      "104%"
+     ],
+     [
+      "Vazirmatn",
+      "52.8",
+      "44.5",
+      "119%"
+     ],
+     [
+      "Microsoft Sans Serif",
+      "51.8",
+      "45.4",
+      "114%"
+     ]
+    ]
+   }
+  },
+  {
+   "p": "Pairs like these give a starting range of about 105 to 120%; the Latin font counts as much as the Kurdish one, and so does the version: in the later release `2.021` of Noto Naskh Arabic, ە is only 40.8 high and the pair comes to 131%. The ratio is a start and the eye decides: Geeza Pro beside Helvetica Neue gives 131% too, which looks too large to us. Type designers want the same balance inside a single font: Edo Smitshuijzen writes for the Khatt Foundation that [the x-height and the loop-height](https://www.khtt.net/en/page/1562/letter-proportions-in-dual-script-fonts.) of the two scripts must be the same. Where the font has not done it, the designer of the page does."
+  },
+  {
+   "fig": "two-scripts",
+   "caption": "Above, both words at the same point size; below, the Kurdish word at 120%.",
+   "legend": [
+    "The shared baseline",
+    "The Latin x-height",
+    "The body of the Kurdish letters after enlarging"
+   ]
+  },
+  {
+   "h": "The same weight name can hide a paler line"
+  },
+  {
+   "p": "After size comes darkness. We set the same texts in both languages and measured how much of a strip, as high as the type size, the letters cover with ink. Noto Sans and Noto Kufi Arabic both cover about 19%, so they stand side by side as equals. Noto Serif covers about 19% as well, but Noto Naskh Arabic only about 14%. Even the bold naskh, at 18 to 19%, is no darker than the regular serif."
+  },
+  {
+   "p": "So pair by stroke. A kufi, whose lines are nearly even, goes with a sans. A naskh, with its thick and thin, goes with a serif, in a heavier weight than the Latin if the family has one. Then look at the page from two metres with half-closed eyes. If one language stands out as a pale or a dark patch, change its weight, not its size."
+  },
+  {
+   "h": "Sorani wants a looser line and no letter-spacing"
+  },
+  {
+   "p": "Sorani carries marks above and below its letters, and its tails go deep. Start at a line height of 1.4 to 1.5 for Latin text and 1.6 to 1.9 for Sorani. The Noto fonts agree: in the copies we have, the line height built into Noto Sans is 1.36, into Noto Naskh Arabic 1.70 and into Noto Kufi Arabic 1.91. Give each language its own value on the same page. One compromise for both cramps the Kurdish or pulls the Latin apart."
+  },
+  {
+   "p": "Extra space between letters breaks a joined word into pieces. [The CSS standard](https://www.w3.org/TR/css-text-3/) tells browsers not to add it where it would break a join; a layout program may simply obey you. For Sorani the value is zero. A title that has to fill a width gets a larger size or other words."
+  },
+  {
+   "h": "No capitals and no italics, in text or in a logo"
+  },
+  {
+   "p": "The Arabic script, in which Sorani is written, has no capitals and no tradition of italics. A slanted Kurdish word is usually the upright one pushed over by the program. Where the English has an italic or a word in capitals, give the Kurdish a heavier weight, a colour or a larger size, and keep to that one sign through the whole piece."
+  },
+  {
+   "p": "In a logo two names stand alone and large, so the eye measures them against each other. Latin capitals have no x-height. Compare H with ا instead. In our six pairs the two are close, with ا from 5% shorter to 12% taller at the same point size, so here the Kurdish keeps its size or changes only a little. Then make the strokes equally thick and put both names on one baseline."
+  },
+  {
+   "h": "Each language starts from its own side"
+  },
+  {
+   "p": "Kurdish starts at the right edge, Latin at the left. In two columns put Kurdish on the right and Latin on the left: the straight edges are then on the outside and the ragged ones meet in the middle. Brackets and quotation marks like «» turn round by themselves, because Unicode marks them as mirrored. Arrows are not marked, so you have to turn them yourself. Kurdish also has its own comma, semicolon and question mark (، ؛ ؟), and its digits follow [rules of their own](/blog/which-numerals-for-kurdish)."
+  },
+  {
+   "h": "Latin script can be Kurdish too"
+  },
+  {
+   "p": "Written in Latin letters, Kurmanji uses the 26 letters of English and five more: ê î û ş ç, with the capitals Ê Î Û Ş Ç. Of 140 font families with a complete a to z in `macOS 27.2.1`, 96 have them all; the other 44 lack ş, in one weight or in all. Gill Sans has ş in bold and lacks it in regular, so a title can be right and the text below it wrong. Type ş first. For Sorani there is [a test of its own](/blog/kurdish-font-test)."
+  },
+  {
+   "h": "Starting values for your next page"
+  },
+  {
+   "table": {
+    "head": [
+     "What",
+     "Latin",
+     "Sorani"
+    ],
+    "rows": [
+     [
+      "Size",
+      "100%",
+      "105 to 120%"
+     ],
+     [
+      "Line height",
+      "1.4 to 1.5",
+      "1.6 to 1.9"
+     ],
+     [
+      "Letter-spacing",
+      "Zero",
+      "Always zero"
+     ],
+     [
+      "Emphasis",
+      "Italic, bold",
+      "Weight, colour, size"
+     ],
+     [
+      "Font pair",
+      "Sans or serif",
+      "Kufi or naskh"
+     ],
+     [
+      "Starts from",
+      "Left",
+      "Right"
+     ]
+    ]
+   }
+  },
+  {
+   "ul": [
+    "**CSS:** `size-adjust` in the `@font-face` rule of the Kurdish font builds the ratio into the font; `:lang(ckb)` carries the line height, and `font-synthesis: none` stops a forced slant.",
+    "**InDesign:** make one paragraph style for each language. In a Latin paragraph, a [GREP style](https://helpx.adobe.com/indesign/desktop/format-and-style-text/text-styles/create-grep-styles.html) with `[\\x{0600}-\\x{06FF}]+` enlarges every Kurdish word by itself."
+   ]
+  },
+  {
+   "p": "These values are ours, a place to begin. Take a page that you have already set in two languages, measure x and ە, and change only the size of the Kurdish. Then put the old page and the new one side by side."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What size should Kurdish text be next to English?",
+   "a": "Usually 105 to 120% of the English size, depending on the two fonts. Beside English at 10 points start with Kurdish at 11, then compare the height of ە with the height of x."
+  },
+  {
+   "q": "Does Kurdish have italics?",
+   "a": "Not in the Arabic script; use a heavier weight, a colour or a larger size. Kurmanji in Latin letters can use real italics."
+  },
+  {
+   "q": "On which side does Kurdish go on a bilingual page?",
+   "a": "In two columns, on the right, so that both languages begin at the outer edge. If one stands above the other, put the language of most of your readers on top."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Letter proportions in dual-script fonts (Latin-Arabic)",
+   "by": "Edo Smitshuijzen, Khatt Foundation",
+   "url": "https://www.khtt.net/en/page/1562/letter-proportions-in-dual-script-fonts."
+  },
+  {
+   "t": "CSS Text Module Level 3",
+   "by": "W3C",
+   "url": "https://www.w3.org/TR/css-text-3/"
+  },
+  {
+   "t": "CSS Fonts Module Level 4",
+   "by": "W3C",
+   "url": "https://www.w3.org/TR/css-fonts-4/"
+  },
+  {
+   "t": "size-adjust",
+   "by": "MDN Web Docs",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@font-face/size-adjust"
+  },
+  {
+   "t": "Arabic & Persian Layout Requirements",
+   "by": "W3C",
+   "url": "https://www.w3.org/TR/alreq/"
+  },
+  {
+   "t": "Unicode Bidirectional Algorithm (UAX #9)",
+   "by": "Unicode Consortium",
+   "url": "https://www.unicode.org/reports/tr9/"
+  },
+  {
+   "t": "CLDR locale data for Kurmanji: ku.xml",
+   "by": "Unicode CLDR",
+   "url": "https://github.com/unicode-org/cldr/blob/main/common/main/ku.xml"
+  }
+ ]
+}

@@ -9,13 +9,14 @@
    Left out on purpose: markup without words, file fingerprints, and what arrives from outside the
    authored copy. Journal posts and Behance projects are dated by the server from their own records
    (functions/[[route]].js). A Design tab also takes the date of its newest work when that is later:
-   a work can arrive by a Studio commit, which writes the manifest and not this store. */
+   a work can arrive by a Studio commit, which writes the manifest and not this store. The journal's
+   page takes the date of its newest article (content/journal/index.json) in the same way. */
 
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COLLECTIONS, TABS, catalogFromManifest } from '../functions/_gallery-catalog.js';
+import { COLLECTIONS, TABS, catalogFromManifest, changedOn } from '../functions/_gallery-catalog.js';
 import { SEARCH_COPY } from '../functions/_search-copy.js';
 import { UPDATED as ANSWERS_UPDATED } from './answers-copy.mjs';
 import { WEBSITES_UPDATED } from '../functions/_website-copy.js';
@@ -90,12 +91,12 @@ export async function routeFingerprints(paths, root = projectRoot) {
   }));
 }
 
-/* The newest work of each tab. */
+/* The newest work of each tab, or the newest name given to one. */
 export function newestWorks(manifest) {
   const { byColl } = catalogFromManifest(manifest);
   const newest = {};
   for (const [coll, items] of Object.entries(byColl)) for (const item of items) {
-    const day = item.date.slice(0, 10);
+    const day = changedOn(item);
     for (const tab of ['all', COLLECTIONS[coll].cat]) if (day && day > (newest[tab] || '')) newest[tab] = day;
   }
   return newest;
@@ -116,9 +117,10 @@ export function addRouteDates(sitemap, dateOf) {
 
 export async function dateSitemap(sitemap, { root = projectRoot, day = today() } = {}) {
   const store = path.join(root, 'scripts/route-dates.json');
-  const [stored, manifest] = await Promise.all([
+  const [stored, manifest, articles] = await Promise.all([
     readFile(store, 'utf8').then(JSON.parse, (error) => { if (error.code === 'ENOENT') return {}; throw error; }),
-    readFile(path.join(root, 'preview_site/assets/gallery-manifest.json'), 'utf8').then(JSON.parse)
+    readFile(path.join(root, 'preview_site/assets/gallery-manifest.json'), 'utf8').then(JSON.parse),
+    readFile(path.join(root, 'content/journal/index.json'), 'utf8').then(JSON.parse)
   ]);
   const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => {
     if (!url.startsWith(`${SITE}/`)) throw new Error(`sitemap.xml lists a page of another site: ${url}`);
@@ -129,13 +131,14 @@ export async function dateSitemap(sitemap, { root = projectRoot, day = today() }
   const changed = source !== `${JSON.stringify(stored, null, 2)}\n`;
   if (changed) await writeFile(store, source);
   const newest = newestWorks(manifest);
+  const written = articles.map((article) => article.updated || article.date).sort().at(-1) || '';
   return {
     changed,
     xml: addRouteDates(sitemap, (pathname) => {
       const route = parseRoute(pathname);
       if (route.authored) return route.authored;
-      const work = (route.tab && newest[route.tab]) || '';
-      return work > dates[pathname].date ? work : dates[pathname].date;
+      const own = (route.tab && newest[route.tab]) || (route.key === 'blog' && written) || '';
+      return own > dates[pathname].date ? own : dates[pathname].date;
     })
   };
 }

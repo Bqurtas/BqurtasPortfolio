@@ -1,0 +1,180 @@
+{
+  "title": "Les fonds perdus, ces 3 mm que personne ne voit",
+  "subtitle": "Préparer un fichier pour l’imprimeur : fonds perdus, zone tranquille, plis, chasse, images et polices, avec une liste de dix points à vérifier.",
+  "short": [
+    "Laissez les couleurs et les images qui touchent le bord dépasser la coupe de 3 mm (1/8 de pouce, soit 3,175 mm, aux États-Unis), et gardez le texte 5 mm en deçà.",
+    "Le massicot est précis à 0,1 mm près. Ces 3 mm couvrent ce qui arrive avant lui : le papier qui se dilate à l’humidité, le pliage, l’agrafage, le pelliculage.",
+    "Vérifiez ensuite les plis, la chasse, les polices et les `300 ppi` à la taille d’impression, puis exportez en `PDF/X-4` ou en `PDF/X-1a`, selon ce que demande votre imprimeur."
+  ],
+  "body": [
+    {
+      "p": "Un A4 mesure 210 mm de large. Une feuille de 208 mm peut pourtant se vendre sous l’étiquette A4, car l’ISO 216, la norme des formats A, admet 2 mm de plus ou de moins. Les cotes de votre fichier sont exactes ; le papier, la plieuse et le massicot, eux, ont chacun leur tolérance. Préparer un fichier pour l’impression, c’est laisser de la place à ces écarts."
+    },
+    {
+      "h": "Ce n’est pas la faute du massicot"
+    },
+    {
+      "p": "Un bon massicot ne dévie presque pas : les [recommandations de la fédération autrichienne de l’imprimerie](https://druckmedien.at/download/60138) lui accordent 0,1 mm par coupe. Les erreurs arrivent avant, et elles s’additionnent : 0,7 mm pour deux plis, puis 1 mm pour la piqûre, c’est-à-dire l’agrafage, autant pour le rainage ou la découpe à la forme, autant pour le pelliculage."
+    },
+    {
+      "p": "Prenez une couverture pelliculée, rainée, pliée deux fois, puis rognée. Si tout dévie dans le même sens, le bord se déplace de 2,8 mm. C’est notre propre calcul, pour le pire des cas ; les recommandations, elles, veulent un format fini juste à 1 mm près. Mais cette addition montre pourquoi les imprimeurs demandent trois millimètres."
+    },
+    {
+      "p": "Le papier bouge aussi de lui-même : dans l’air humide, il se dilate, et davantage en travers des fibres que dans leur sens. En 1934, le National Bureau of Standards américain a testé huit papiers offset : quand l’humidité relative montait de 15 points, l’allongement dans le sens des fibres pouvait atteindre 0,056 %. Sur une feuille d’un mètre, c’est déjà plus d’un demi-millimètre."
+    },
+    {
+      "h": "Quatre lignes autour d’une page"
+    },
+    {
+      "fig": "bleed",
+      "caption": "Au-delà de la ligne 2, tout part au rebut ; entre les lignes 2 et 3, rien n’est garanti.",
+      "legend": [
+        "Les fonds perdus : 3 mm au-delà de la coupe",
+        "La ligne de coupe",
+        "La limite de la zone tranquille",
+        "Les traits de coupe"
+      ]
+    },
+    {
+      "p": "Les fonds perdus sont la bande de couleur ou d’image, large de 3 mm, qui se prolonge au-delà de la coupe et part avec les rognures. Donnez au document son format fini, `210 × 297 mm` pour un A4, et laissez le logiciel ajouter les fonds perdus. La page mesure alors `216 × 303 mm`."
+    },
+    {
+      "p": "La zone tranquille est à l’intérieur : c’est la marge où n’entrent ni texte, ni logo, ni visage. Donnez-lui de 3 à 5 mm, plutôt 5. Un cadre fin en demande davantage, parce qu’il trahit la moindre erreur : placez-le à 4 mm du bord, laissez la coupe dériver de 1 mm, et le lecteur voit 3 mm d’un côté et 5 mm de l’autre."
+    },
+    {
+      "p": "Les traits de coupe sont les filets très fins qui indiquent, dans les angles, où couper. InDesign les fait partir à 6 points de la ligne de coupe, soit environ 2,1 mm : ils commencent donc encore dans les 3 mm de fonds perdus. À l’exportation, portez le décalage à 3 mm ou plus, et il ne restera aucun trait noir dans votre couleur."
+    },
+    {
+      "h": "Plus le livre est épais, plus sa marge intérieure est large"
+    },
+    {
+      "p": "Un livre à dos carré collé ne s’ouvre pas à plat, et une partie de sa marge intérieure, le petit fond, disparaît dans le dos. Le [tableau d’Amazon pour les livres imprimés](https://kdp.amazon.com/en_US/help/topic/GVBQ3CMEQW3W2VL6) demande à cet endroit 9,6 mm jusqu’à 150 pages, et 22,3 mm à partir de 701 pages. Dans un livre kurde, [le dos est à droite](/blog/spine-of-a-kurdish-book) : les marges changent donc de côté."
+    },
+    {
+      "table": {
+        "head": [
+          "Imprimé",
+          "Fonds perdus",
+          "Zone tranquille",
+          "Remarque"
+        ],
+        "rows": [
+          [
+            "Carte de visite",
+            "3 mm",
+            "4 mm",
+            "Pas de cadre fin au bord"
+          ],
+          [
+            "Dépliant A4",
+            "3 mm",
+            "5 mm, aux plis aussi",
+            "Volets de 100, 100 et 97 mm"
+          ],
+          [
+            "Brochure piquée",
+            "3 mm",
+            "5 mm, davantage à l’extérieur",
+            "Pages par multiples de quatre"
+          ],
+          [
+            "Dos carré collé",
+            "3 mm",
+            "De 10 à 22 mm côté dos",
+            "Plus de pages, plus de marge"
+          ],
+          [
+            "Livre relié",
+            "Environ 15 mm",
+            "10 mm le long du dos",
+            "À rabattre sur le carton"
+          ],
+          [
+            "Roll-up",
+            "De 3 à 10 mm",
+            "10 mm ou plus",
+            "De 150 à 250 mm cachés en bas"
+          ]
+        ]
+      }
+    },
+    {
+      "note": "Ces valeurs sont un point de départ, pas une norme. Le gabarit de l’imprimeur passe en premier : demandez-le avant de créer le document."
+    },
+    {
+      "h": "Le tiers d’un A4 n’est pas un tiers"
+    },
+    {
+      "p": "Pliez un A4 en trois : l’un des volets doit se loger à l’intérieur des deux autres. S’il est aussi large qu’eux, il bute contre le pli et gondole. Les volets mesurent donc d’ordinaire 100, 100 et 97 mm, et le plus étroit est le volet rentrant, celui qui se replie en premier."
+    },
+    {
+      "p": "Un dépliant kurde se monte en miroir, parce qu’il s’ouvre par la droite. Feuille à plat, la face extérieure porte, de gauche à droite, la première de couverture (100 mm), la quatrième (100 mm) et le volet rentrant (97 mm) ; sur la face intérieure, le volet étroit est à gauche. Dans un gabarit prévu pour l’alphabet latin, une couverture en sorani tombe sur le volet de 97 mm."
+    },
+    {
+      "p": "À partir d’environ 200 g/m², faites rainer la feuille avant le pliage, sinon sa surface risque de craquer. Évitez aussi de faire tomber un changement de couleur sur le pli. Si la première est sombre et la quatrième blanche, prolongez la couleur sombre de 1 mm sur la quatrième : un liseré blanc en première a l’air d’une erreur."
+    },
+    {
+      "h": "Au milieu d’une brochure, les pages dépassent"
+    },
+    {
+      "p": "Dans une brochure piquée, les feuilles s’emboîtent : l’épaisseur du papier pousse les pages du milieu vers l’extérieur et, une fois rognées à ras, elles sont plus étroites que les autres. Ce dépassement s’appelle la chasse. [Kodak en donne une estimation rapide](https://workflowhelp.kodak.com/display/PREPS11/Shingling+the+page+images+for+creep+compensation) : le quart du nombre de pages, multiplié par l’épaisseur du papier. Pour 48 pages sur un papier de 0,1 mm, cela fait 1,2 mm. L’imprimeur la corrige d’ordinaire lui-même : posez-lui la question avant de vous en charger, et éloignez les numéros de page du bord extérieur."
+    },
+    {
+      "h": "300 ppi, mais à la taille d’impression"
+    },
+    {
+      "p": "Une image de `300 ppi` (pixels par pouce) agrandie à 200 % dans la page n’en a plus que 150. Ce qui compte, c’est le nombre de pixels à la taille finale : une page A4 avec ses fonds perdus en demande `2551 × 3579`. Le nombre 300 vient de la trame d’impression courante, 60 lignes au centimètre, à raison de deux pixels par ligne."
+    },
+    {
+      "p": "Incorporez toutes les polices ; sinon, une autre vient les remplacer, qui n’a peut-être ni ڕ, ni ڵ, ni ێ. Vectoriser le texte est le dernier recours : il ne se corrige plus comme du texte. `PDF/X-1a` est le plus ancien et le plus strict des deux formats : CMJN et tons directs seulement, transparences aplaties. `PDF/X-4` garde les transparences actives et accepte les images RVB avec leur profil."
+    },
+    {
+      "h": "Quand la photo s’arrête à la ligne de coupe"
+    },
+    {
+      "p": "Souvent, l’image s’arrête exactement là où le papier sera coupé, et il ne reste rien pour les fonds perdus. Il existe quatre solutions ; essayez-les dans cet ordre."
+    },
+    {
+      "ul": [
+        "Agrandissez l’image de 3 % à partir de son centre ; sur un A4, cela couvre les fonds perdus.",
+        "Prolongez un ciel, un mur ou un flou avec l’outil d’extension de votre logiciel, mais jamais dans une photo de presse.",
+        "Reproduisez les 3 derniers millimètres en miroir vers l’extérieur ; la copie n’a qu’un écart d’un millimètre à cacher.",
+        "Donnez à l’image une marge blanche de 8 mm ou plus, pour qu’elle ait l’air d’un choix."
+      ]
+    },
+    {
+      "h": "Dix points à vérifier avant d’envoyer le fichier"
+    },
+    {
+      "ol": [
+        "Le document est au format fini, fonds perdus ajoutés à l’extérieur.",
+        "Au bord, couleurs et images dépassent chaque coupe de 3 mm.",
+        "Textes et logos restent à 5 mm de la coupe, et plus loin encore d’un dos collé.",
+        "Le nombre de pages d’une brochure piquée est un multiple de quatre.",
+        "Le volet étroit du dépliant est du côté que demande votre langue.",
+        "Les images ont `300 ppi` à la taille d’impression.",
+        "Les petits textes sont en noir seul : [le noir a plusieurs recettes](/blog/black-is-not-one-colour).",
+        "Dans le PDF, toutes les polices sont signalées comme incorporées.",
+        "Les traits de coupe ne mordent pas sur les fonds perdus.",
+        "Quelqu’un d’autre a relu le PDF exporté, pas la maquette."
+      ]
+    },
+    {
+      "p": "Imprimez ensuite la page à 100 % avec ses traits de coupe (pour un A4, il faut une feuille A3), coupez-la au cutter et à la règle, pliez-la, prenez-la en main. Ce qui vous paraît serré maintenant le paraîtra dans tous les exemplaires."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Combien de millimètres de fonds perdus pour l’impression ?",
+      "a": "3 mm sur chaque côté coupé, ou 1/8 de pouce (3,175 mm) aux États-Unis. Les couvertures rigides et les emballages en demandent plus."
+    },
+    {
+      "q": "Faut-il des fonds perdus si rien ne touche le bord ?",
+      "a": "Non. Si le papier reste blanc sur tout le tour, rien n’a besoin de dépasser la coupe. Envoyez le fichier au format fini, et ne mettez aucun texte dans la zone tranquille."
+    },
+    {
+      "q": "Faut-il envoyer un `PDF/X-1a` ou un `PDF/X-4` ?",
+      "a": "Celui que demande votre imprimeur. S’il n’a pas de préférence et que ses logiciels sont à jour, choisissez `PDF/X-4` ; pour un matériel plus ancien, `PDF/X-1a` est plus sûr, car il est déjà aplati en CMJN."
+    }
+  ]
+}

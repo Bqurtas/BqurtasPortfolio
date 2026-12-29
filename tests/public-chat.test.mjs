@@ -47,6 +47,41 @@ test('public chat stays on Cloudflare AI, knows Barakat, and answers without a s
   assert.equal(calls[0].input.max_tokens, 900);
 });
 
+test('the assistant answers from the journal and names the article, in the visitor\'s language', async () => {
+  const { JOURNAL } = await import('../functions/_journal-index.js');
+  const { nearestArticles } = await import('../functions/_journal.js');
+  const slugs = (question, lang = 'en') => nearestArticles(question, lang).map(({ slug }) => slug);
+  assert.ok(slugs('How much bleed does a poster need?').includes('three-millimetres'));
+  assert.ok(slugs('Which fps is right for Instagram?').includes('frames-per-second'));
+  assert.equal(slugs('بلید چەند ملیمەتر بێت؟', 'ku')[0], 'three-millimetres');
+  assert.equal(slugs('When is golden hour in Erbil?')[0], 'golden-hour-in-erbil');
+  assert.equal(slugs('does arial support kurdish')[0], 'kurdish-font-test', 'the questions under an article count too');
+  assert.equal(slugs('colors in kurdish')[0], 'kurdish-colour-words');
+  assert.deepEqual(slugs('بەرەکات قورتاس کێیە؟', 'ku'), []);
+
+  const rules = async (content, lang, ASSETS) => {
+    let received;
+    const response = await chat({ request: request({ messages: [{ role: 'user', content }], lang }), env: {
+      SESSION_SECRET, ASSETS, RATE_LIMITER: { limit: async () => ({ success: true }) },
+      AI: { async run(_model, input) { received = input; return { response: 'ok' }; } }
+    } });
+    assert.equal(response.status, 200);
+    return received.messages[0].content;
+  };
+  const read = [];
+  const assets = { fetch: async (url) => {
+    read.push(url.pathname);
+    return Response.json({ title: 'بلید', subtitle: '', minutes: 7, html: '<p></p>', faq: [{ q: 'بلید چەندە؟', a: '٣ ملم.' }] });
+  } };
+  const kurdish = await rules('بلید چەند ملیمەتر بێت؟', 'ku', assets);
+  for (const { slug } of JOURNAL) assert.ok(kurdish.includes(`: https://bqurtas.com/ku/blog/${slug}\n`), slug);
+  assert.ok(read.includes('/journal/three-millimetres.ku.json'));
+  assert.match(kurdish, /From «بلید», https:\/\/bqurtas\.com\/ku\/blog\/three-millimetres\nQ: بلید چەندە؟\nA: ٣ ملم\./);
+  const without = await rules('How much bleed does a poster need?', 'en', { fetch: async () => new Response('', { status: 500 }) });
+  assert.ok(without.includes('https://bqurtas.com/blog/three-millimetres\n'), 'the list needs no file');
+  assert.doesNotMatch(without, /\nQ: /);
+});
+
 test('public chat fails closed before any model call', async () => {
   let calls = 0;
   const ai = { async run() { calls += 1; return { response: 'no' }; } };

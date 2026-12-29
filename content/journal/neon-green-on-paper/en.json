@@ -1,0 +1,69 @@
+{
+  "title": "Neon green on screen, lettuce green on paper",
+  "subtitle": "Why bright RGB colours look dull in CMYK print, how much each one loses, what to ask the print shop, and four ways to get the brightness back.",
+  "short": [
+    "A screen makes colour by sending out light, ink by swallowing it. `#39FF14` is brighter than any green that cyan and yellow ink can send back from paper.",
+    "Before anybody falls in love with a colour, preview the print on screen (a soft proof) with your printer’s profile. On coated paper, start from `C50 M0 Y100 K0`.",
+    "Choose the brand green on a printed swatch and make the screen version from that. If it has to glow, pay for neon ink, neon toner or neon paper."
+  ],
+  "body": [
+    {"p": "The flyer has come back from the print shop. On the phone its green was `#39FF14`, a colour that seems to carry its own battery. On the paper it is the green of a lettuce leaf. Nobody at the press made a mistake: put that green through the usual European data for coated paper and it comes out near `#70B62C`. The colours a screen or an ink can show are called its gamut, and your green lies outside that of the ink."},
+    {"h": "A screen adds light, ink takes it away"},
+    {"p": "White on a phone is the whole lamp switched on. Full green keeps about 72 % of that light, because green is the part our eyes count most. White on paper is the bare sheet, and every ink on it is a filter: cyan swallows red light, yellow swallows blue, and green is what is left. Two solid layers, `C100 M0 Y100 K0`, send back about 21 % of the paper’s light. This and the figures below are our own calculation with the `Coated FOGRA39` profile."},
+    {"p": "So more ink does not help. Full yellow with 20 % cyan still returns 68 % of the light, but the eye calls it yellow. At 50 % cyan the green is fresh and the light is down to 46 %. No step on the way is green and bright at once."},
+    {"q": "On a screen, a stronger green is a brighter green. In ink, a stronger green is a darker one."},
+    {"h": "The map has a corner with no ink"},
+    {"p": "Draw every colour the eye can see as a map and you get a horseshoe. A screen cuts a triangle out of it; in the sRGB standard the green corner sits at `x 0.30, y 0.60`. Offset printing on coated paper fills a smaller, lumpier patch, and the neon corner stays outside. The patch wins a little elsewhere: solid cyan ink is a blue that an sRGB screen cannot quite reach. And because the map is flat, it cannot show how much light is lost on the way."},
+    {"fig": "gamut", "caption": "The CIE 1931 colour diagram, simplified: under the neon corner of the screen’s triangle there is no ink.", "legend": ["Every colour the eye can see", "What an sRGB screen can show", "What coated offset printing can show", "Neon green, outside the printed area"]},
+    {"p": "We sent a million random screen colours through the same profile, and 43 in every 100 moved by more than `ΔE 3`. ΔE, here by the `CIEDE2000` formula, is the distance between two colours, and 3 is our own limit for calling one unchanged."},
+    {"h": "Green gets the complaints, blue loses more"},
+    {"p": "Paper takes away light, and it takes chroma, the strength of a colour. Each recipe here is our own starting point for coated paper, and a test sheet has the last word."},
+    {"table": {
+      "head": ["On screen", "Start from", "Expect on paper"],
+      "rows": [
+        ["`#39FF14` neon green", "`C50 M0 Y100 K0`", "About `#95C11F`, 64 % of the strength"],
+        ["`#0047FF` electric blue", "`C100 M70 Y0 K0`", "About `#004F9F`, 45 %"],
+        ["`#7B2CFF` violet", "`C75 M85 Y0 K0`", "About `#633D91`, 42 %"],
+        ["`#FF5F1F` hot orange", "`C0 M70 Y95 K0`", "About `#EC671A`, 86 %"],
+        ["`#FFD400` yellow", "`C0 M15 Y95 K0`", "About `#FFD500`, all of it"]
+      ]
+    }},
+    {"p": "Yellow, red and orange travel well: a brand built on them looks nearly the same on phone and poster. Uncoated paper takes more from every colour in the table: with Adobe’s `Uncoated FOGRA29` profile, the same recipe leaves neon green only 49 %."},
+    {"h": "Let the screen show you the loss first"},
+    {"ol": [
+      "Ask the print shop which profile it works with: a small file that describes one way of printing on one kind of paper. For coated paper the [European Color Initiative](https://eci.org/doku.php_id=en_downloads.html) offers an older one, `ISO Coated v2`, on `FOGRA39` data from 2006, and a newer one, `PSO Coated v3`, on `FOGRA51` from 2015.",
+      "In Photoshop choose that profile under `View > Proof Setup > Custom`. Check what is already set: Adobe’s North American default is `U.S. Web Coated (SWOP) v2`, for American magazine presses.",
+      "Switch `Proof Colors` on and off while you look at your brightest colour. The jump is what the paper will take.",
+      "Convert logos and flat colours with `Relative Colorimetric`, photographs with `Perceptual`."
+    ]},
+    {"p": "Both deal with colours that do not fit. `Perceptual` squeezes the whole range of colours until it fits and keeps the relations between them. `Relative Colorimetric` leaves the possible colours alone and moves the others to the edge of what the paper can show. For our neon green it made no difference: in Adobe’s `Coated FOGRA39` profile both gave `C62 M0 Y100 K0`. For the yellow it did: `Perceptual` dirtied it with 6 % cyan, `Relative Colorimetric` kept it clean."},
+    {"note": "A soft proof is still made of light. Before you believe it, lower the brightness until white on the screen matches a sheet of white paper held beside it."},
+    {"h": "If it has to glow, buy the glow"},
+    {"p": "A neon colour takes in light at one wavelength and gives it back at a longer one, on top of the ordinary reflection. An instrument can then read more than 100 %, which cyan and yellow never do. But when conservators tested twelve fluorescent watercolours, the glow was missing under an incandescent bulb, and most of the colours faded fast. Keep neon for things that live a short life indoors."},
+    {"ul": [
+      "Neon ink. `Pantone 802 C` is a neon green with its own plate, printed in a fifth unit or in a second run on a four-colour press. Ask for the price with it and without.",
+      "Neon toner, for short runs. Xerox sells [fluorescent cyan, magenta and yellow](https://www.xerox.com/en-us/digital-printing/insights/fluorescent-colors) for some of its digital presses, and cyan mixed with that yellow gives a new green.",
+      "Neon paper. The sheet does the glowing, so [black ink alone](https://www.onlineprinters.ie/c/material-guide/neon-paper) is enough.",
+      "A dark neighbour, free of charge. White paper makes every green beside it look darker. Try the same green on black and [measure the contrast](/blog/contrast-is-a-number)."
+    ]},
+    {"h": "Judge the sheet under the right lamp"},
+    {"p": "A green that was right at noon looks yellower under a warm bulb in the evening. Printers judge colour under `D50`, a standard daylight, in the conditions of [`ISO 3664`](https://committee.iso.org/standard/83759.html?browse=ics), last revised in 2025. Without such a lamp, judge the proof and the finished sheet at the same window and the same hour."},
+    {"p": "Before a large run, order a contract proof: a digital print made to `ISO 12647-7`, with a strip of patches to measure. You and the printer both sign it, and in a disagreement you lay the sheet beside it. For a neon ink, ask for a smear of the ink itself on your own paper."},
+    {"h": "Choose the green on paper first"},
+    {"p": "Open your brand file today, find its brightest colour and switch on the soft proof. If it falls apart, find the green that still pleases you in a printed swatch book, write its recipe down, and only then make the screen value from it. The surest green in offset is two solid inks with no dots, `C100 M0 Y100 K0`, about `#009640` on screen. The screen may keep a brighter one, with its own number. [Turquoise and henna](/blog/kurdish-colour-words) are chosen the same way."}
+  ],
+  "faq": [
+    {"q": "What is the CMYK code for neon green?", "a": "There is none: neon green lies outside what the four inks can print. On coated paper start from `C50 M0 Y100 K0`, which prints close to `#95C11F`, or order a neon ink such as `Pantone 802 C`."},
+    {"q": "Why does my blue print purple?", "a": "It has too much magenta. `C100 M100 Y0 K0` prints close to `#312783`, a violet. Our rule of thumb: keep magenta at least 30 points below cyan, as in `C100 M70 Y0 K0`."},
+    {"q": "Will the green be brighter if I send the file in RGB?", "a": "Not on a four-colour press. The file is converted to the same inks anyway, only later and by somebody else. Convert it yourself with the printer’s profile and you see the loss before you pay for it."}
+  ],
+  "sources": [
+    {"t": "A Standard Default Color Space for the Internet: sRGB (Stokes, Anderson, Chandrasekar, Motta, 1996)", "by": "World Wide Web Consortium", "url": "https://www.w3.org/Graphics/Color/sRGB"},
+    {"t": "Colour standards for offset: FOGRA39, FOGRA51 and their profiles", "by": "European Color Initiative", "url": "https://eci.org/doku.php_id=en_colorstandards_offset.html"},
+    {"t": "FOGRA51 characterization data", "by": "International Color Consortium", "url": "https://registry.color.org/cmyk-registry/fogra51"},
+    {"t": "Glossary: Rendering Intent", "by": "GIMP User Manual", "url": "https://docs.gimp.org/3.0/en/glossary.html"},
+    {"t": "PANTONE 802 C, Pastels & Neons Coated", "by": "Pantone", "url": "https://www.pantone.com/color-finder/802-c"},
+    {"t": "Evaluation of Appearance and Fading of Daylight Fluorescent Watercolors (Connors-Rowe, Morris, Whitmore, 2005)", "by": "Journal of the American Institute for Conservation", "url": "https://cool.culturalheritage.org/jaic/articles/jaic44-02-002.html"},
+    {"t": "Contract Proof Creation", "by": "Fogra", "url": "https://fogra.org/en/certification/prepress-technology/contract-proof-creation"}
+  ]
+}

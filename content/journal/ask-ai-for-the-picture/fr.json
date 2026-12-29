@@ -1,0 +1,154 @@
+{
+  "title": "Pourquoi l’IA écrit mal le kurde, et comment faire",
+  "subtitle": "Un générateur d’images peint les lettres sans les connaître. Demandez l’image à la machine et les mots à une vraie police kurde, en quatre étapes.",
+  "short": [
+    "Un générateur d’images peint les lettres comme des formes. Il n’ouvre aucune police, ne vérifie aucune orthographe et a vu très peu de kurde, d’où des liaisons et des signes faux.",
+    "Demandez une image sans mots, décrivez-y une zone calme, puis composez vous-même le kurde dans une vraie police, en texte modifiable.",
+    "Faites relire le fichier exporté par quelqu’un qui lit le sorani, ne générez aucune personne réelle et dites que l’image a été faite avec l’IA."
+  ],
+  "body": [
+    {
+      "p": "Dans Common Crawl, l’archive ouverte du web, environ une page sur 15 000 est en kurde écrit en lettres arabes. Le relevé de décembre 2026 indique 0,0067 %, contre 0,69 % pour l’arabe et 44 % pour l’anglais ; son détecteur de langue [ne reconnaît pas](https://github.com/CLD2Owners/cld2/blob/master/internal/cld2_unittest_full.cc) le kurde en lettres latines. Or les générateurs d’images apprennent à partir d’images et de légendes ramassées sur ce même web. Voilà pourquoi une machine qui peint une grenade au grain près peut massacrer les quatre mots kurdes que vous vouliez à côté."
+    },
+    {
+      "h": "La machine n’ouvre jamais un fichier de police"
+    },
+    {
+      "p": "Un logiciel de mise en page va chercher chaque lettre dans un fichier de police et la lie selon des règles fixes. Un modèle d’images n’a pas de fichier de police. Il a vu d’innombrables images d’écriture, et il peint ce à quoi l’écriture ressemble d’ordinaire. En 2022, des chercheurs de Google ont décrit une lacune plus profonde : la partie qui lit votre prompt reçoit les mots par morceaux, si bien qu’elle n’apprend jamais de quelles lettres ils sont faits. Ces modèles, écrivent-ils, sont « aveugles aux caractères » (character-blind). Dans leurs images, des lettres étaient oubliées, doublées, soudées entre elles ou tordues."
+    },
+    {
+      "h": "Personne ne sait combien de sorani la machine a vu"
+    },
+    {
+      "p": "Les modèles récents écrivent bien l’anglais. Le kurde a un second problème, qui tient aux données. `LAION-5B` est une collection ouverte de 5,85 milliards d’images légendées. Elle a été tirée de Common Crawl, et [le premier Stable Diffusion](https://huggingface.co/CompVis/stable-diffusion-v1-4) a surtout été entraîné sur sa partie anglaise. Les auteurs de la collection ont trié les légendes par langue avec un détecteur, `CLD3`, qui ne connaît le kurde qu’en lettres latines. Toute légende en sorani a donc été rangée sous une autre langue, ou sous aucune, et personne ne peut dire combien il y en a."
+    },
+    {
+      "p": "L’arabe partage la même écriture, compte cent fois plus de pages, et se casse quand même. Dans un banc d’essai de mai 2026, 12 systèmes devaient modifier des textes à l’intérieur d’images, en 12 langues. L’hébreu et l’arabe ont perdu le plus de qualité, le néerlandais et l’espagnol le moins. La documentation de Google, telle que nous l’avons lue en décembre 2026, cite 15 langues dans lesquelles ses modèles d’images les plus récents travaillent le mieux. L’arabe est dans la liste. Le kurde n’y est pas."
+    },
+    {
+      "h": "Un signe perdu, et le lion devient du lait"
+    },
+    {
+      "ul": [
+        "**Des liaisons qui n’existent pas.** Les lettres ە et و [ne se lient jamais à la suivante](https://r12a.github.io/scripts/arab/ckb). Dans un mot peint, il arrive qu’elles le fassent, ou qu’un ک reste coupé net au milieu du mot.",
+        "**Des signes qui manquent.** Que « شێر » (lion) perde son signe, et vous lisez « شیر » (lait). De même, « بڕین » (couper) devient « برین » (blessure).",
+        "**Des lettres inventées.** Des points et des crochets se posent sur des formes qui n’appartiennent à aucun alphabet.",
+        "**Un mot nouveau à chaque fois.** Un prompt, quatre images, quatre orthographes."
+      ]
+    },
+    {
+      "p": "Supposons qu’un futur modèle écrive tout sans faute. Les mots n’en resteront pas moins des pixels. Vous ne pourrez ni corriger la date, ni agrandir le titre pour un panneau d’affichage, ni employer la police du client. Sur une presse offset, des lettres peintes se décomposent en points des quatre encres et leurs bords deviennent flous, alors qu’un vrai texte noir s’imprime en aplat, d’une seule encre. Si bonnes que deviennent les machines, le partage du travail reste le même."
+    },
+    {
+      "h": "Quatre étapes, du prompt à l’affiche"
+    },
+    {
+      "fig": "steps",
+      "caption": "Le travail de la machine s’arrête là où commence le premier mot.",
+      "legend": [
+        "Demandez une image sans mots",
+        "Gardez une zone calme",
+        "Composez les mots dans une vraie police",
+        "Faites relire par une personne"
+      ]
+    },
+    {
+      "ol": [
+        "Demandez une image sans mots. Décrivez le lieu, la lumière et les objets. Évitez les mots « affiche », « flyer » et « bannière » : dans les images qui ont servi à entraîner un modèle, ces choses-là portent du texte.",
+        "Gardez une zone calme pour le titre. Pour le sorani, prévoyez un tiers de la hauteur, car ses lignes demandent plus de place que celles d’un texte en lettres latines. C’est notre propre repère.",
+        "Composez les mots dans un logiciel de mise en page, en texte modifiable, avec une vraie police. [Testez d’abord la police](/blog/kurdish-font-test) : beaucoup connaissent l’arabe, mais n’ont ni ڵ ni ێ.",
+        "Faites relire par une personne. Quelqu’un qui lit le sorani compare le fichier exporté au texte validé, lettre par lettre, dates et numéros de téléphone compris."
+      ]
+    },
+    {
+      "p": "La deuxième étape demande le plus de soin. Écrire « laisser de la place pour un titre », c’est laisser la machine décider de ce qui remplit cette place. Nommez plutôt une surface calme par nature, du brouillard, un mur enduit, une eau immobile, une étoffe dans l’ombre, et donnez-lui un emplacement et un seul ton. Écrivez `plain evening sky, upper third` (ciel du soir uni, tiers supérieur), et vous obtenez de quoi porter des lettres. [Un prompt est un brief](/blog/a-prompt-is-a-brief) montre toute la méthode."
+    },
+    {
+      "q": "Demandez un ciel, un mur, une eau immobile. Le vide, lui, ne se peint pas."
+    },
+    {
+      "h": "Comptez les rayons du soleil"
+    },
+    {
+      "p": "Ce qui est rare dans les images d’apprentissage, le modèle va le prendre ailleurs. [Une étude menée sur dix pays](https://arxiv.org/abs/2502.08914) montre que les modèles échouent souvent sur les bâtiments, les vêtements et les plats des lieux qu’ils ont peu vus. Comparez chaque détail kurde à une vraie photo. Le soleil du drapeau du Kurdistan a 21 rayons : comptez-les. La citadelle d’Erbil (Hewlêr) n’a plus de remparts ; elle est bordée d’[une couronne de hautes façades](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). Dans le costume des hommes, regardez la ceinture d’étoffe et le tombé du pantalon. Ce que vous ne pouvez pas vérifier, laissez-le de côté."
+    },
+    {
+      "h": "Que confier à la machine, et où garder la main"
+    },
+    {
+      "table": {
+        "head": [
+          "Tâche",
+          "La machine",
+          "Votre part"
+        ],
+        "rows": [
+          [
+            "Lumière, météo, matière",
+            "forte",
+            "en choisir une, garder le prompt"
+          ],
+          [
+            "Dix idées en une heure",
+            "forte",
+            "en jeter neuf"
+          ],
+          [
+            "Un fond calme",
+            "bonne",
+            "vérifier qu’il l’est vraiment"
+          ],
+          [
+            "Un même objet dans cinq images",
+            "dérive",
+            "joindre une image de référence"
+          ],
+          [
+            "Mots kurdes, nombres, logo",
+            "peu fiable",
+            "les composer dans la mise en page"
+          ],
+          [
+            "Costume, bâtiments, drapeau",
+            "invente des détails",
+            "comparer à une photo"
+          ],
+          [
+            "Une personne ou un événement réels",
+            "jamais",
+            "appeler un photographe"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Dites comment l’image a été faite"
+    },
+    {
+      "p": "Une image générée qui ressemble à une photo sera prise pour une photo. Ne générez donc ni personnes réelles ni événements qui n’ont pas eu lieu ; [vérifier une photo](/blog/is-this-photo-real) est déjà assez difficile. Sous une image générée, mettez une ligne courte, par exemple « وێنەکە بە زیرەکیی دەستکرد دروست کراوە » (image réalisée avec l’intelligence artificielle). Dites la même chose au client, avant la première maquette."
+    },
+    {
+      "note": "Aux États-Unis, une image faite par la seule machine n’est pas protégée par le copyright, et un prompt à lui seul n’y change rien : c’est ce que dit le rapport du Copyright Office du 29 janvier 2025. Le 2 mars 2026, la Cour suprême [a refusé d’examiner l’affaire Thaler v. Perlmutter](https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html), qui avait mis cette règle à l’épreuve. En Chine, en novembre 2023, un tribunal a protégé une image générée. Consultez un avocat avant qu’une campagne ne dépende d’une telle image."
+    },
+    {
+      "h": "Donnez quatre mots à votre générateur"
+    },
+    {
+      "p": "Avant votre prochaine affiche, demandez quatre fois à votre générateur une enseigne avec les mots « ڕۆژی گوڵ لە هەولێر » (Journée des fleurs à Erbil). La ligne contient les quatre lettres qui portent un signe : ڕ ۆ ڵ ێ. Composez la même ligne dans une vraie police, posez les quatre enseignes à côté et comparez-les lettre par lettre. En cinq minutes, vous saurez ce qu’il faut demander à la machine et ce qu’il faut garder entre vos mains."
+    }
+  ],
+  "faq": [
+    {
+      "q": "L’IA sait-elle écrire en kurde dans une image ?",
+      "a": "Un mot court sort parfois juste, mais ne comptez pas dessus. En décembre 2026, le kurde ne figure pas parmi les langues que Google cite pour ses modèles d’images. Traitez le kurde généré comme une esquisse, et recomposez-le dans une vraie police."
+    },
+    {
+      "q": "Une image générée est-elle assez grande pour une affiche imprimée ?",
+      "a": "Comptez ses pixels. Une affiche `A3` à 300 pixels par pouce en demande `3508 × 4961`. Pour une affiche qui se lit à un mètre, la moitié peut suffire en largeur comme en hauteur, soit `1754 × 2480`."
+    },
+    {
+      "q": "Puis-je utiliser une image générée dans un travail pour un client ?",
+      "a": "Oui, si les conditions du service autorisent l’usage commercial et si le client est au courant. Dans certains pays, l’image brute n’appartient à personne : un concurrent pourrait donc s’en servir aussi. Mettez l’originalité dans votre lettrage, votre mise en page et vos retouches, et gardez le fichier avec ses calques."
+    }
+  ]
+}

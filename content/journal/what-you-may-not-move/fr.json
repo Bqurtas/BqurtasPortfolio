@@ -1,0 +1,173 @@
+{
+  "title": "Retoucher une photo de presse : où commence le faux",
+  "subtitle": "Ce que les agences autorisent, ce qu’il faut demander d’abord, ce qui ne se fait jamais, et comment loger un titre sans toucher à l’image.",
+  "short": [
+    "Vous pouvez recadrer, corriger la lumière et la couleur pour revenir à ce qui était là, et effacer les traces de poussière du capteur. Les grandes agences s’accordent sur ce point.",
+    "Rien ne s’ajoute, et rien de ce qui était devant l’appareil ne s’enlève, ne se déplace ni ne s’inverse : ni une main, ni une médaille, ni un drapeau, ni un mot, ni une foule.",
+    "Une affiche peut détourer et assembler, si l’on y voit d’emblée une création graphique et que personne ne peut la prendre pour la photo d’un événement qui n’a jamais eu lieu."
+  ],
+  "body": [
+    {
+      "p": "Le 10 mars 2024, Associated Press, Reuters, l’AFP et Getty Images [ont retiré la même photo de famille](https://pressgazette.co.uk/news/four-news-agencies-withdraw-manipulated-kate-family-photo/) le jour de sa diffusion. Elle montrait la princesse de Galles avec ses trois enfants, et un morceau de manche, sur le gilet de l’un d’eux, ne se raccordait pas. Le lendemain, la princesse s’est excusée et a écrit que, comme beaucoup de photographes amateurs, elle s’essaie parfois à la retouche. AP a elle-même précisé que rien ne laissait penser à un faux. L’image avait été modifiée, et pour une photo de presse, cela suffit."
+    },
+    {
+      "fig": "allowed",
+      "caption": "Trois fois la même photo : deux corrections qui laissent l’événement intact, et une modification qui le réécrit.",
+      "legend": [
+        "Recadrer : permis",
+        "Éclaircir : permis",
+        "Effacer une personne : jamais"
+      ]
+    },
+    {
+      "h": "Quatre règlements, une seule règle"
+    },
+    {
+      "p": "Agences et associations le disent chacune à leur façon, mais la règle est la même. La lumière et la couleur peuvent se corriger, parce que tout appareil les traduit un peu de travers. Ce qui se trouvait devant l’objectif ne se corrige pas, parce que l’information, c’est cela."
+    },
+    {
+      "ul": [
+        "**Associated Press.** [Ses règles](https://www.ap.org/about/news-values-and-principles/telling-the-story/) admettent des ajustements mineurs : recadrer, éclaircir ou assombrir une zone, passer en niveaux de gris, procéder aux réglages de tons habituels, effacer la poussière du capteur. Il est interdit de flouter un arrière-plan, et même de corriger des yeux rouges.",
+        "**Reuters.** [Le chapitre photo de son manuel, daté de 2008,](https://www.mediareform.org.uk/wp-content/uploads/2015/12/Reuters_Handbook_of_Journalism.pdf) autorise le recadrage, le réglage des niveaux jusqu’aux extrémités de l’histogramme et une légère correction des couleurs. Le tampon de duplication ne sert qu’à la poussière du capteur, et une modification substantielle de l’image entraîne le licenciement.",
+        "**NPPA**, l’association américaine des photographes de presse : [la retouche laisse intacts le contenu et le contexte](https://nppa.org/resources/code-ethics), et rien ne doit tromper le public ni donner une fausse image des personnes montrées.",
+        "**World Press Photo.** Personnes et objets [ne peuvent être ni ajoutés, ni déplacés, ni inversés, ni déformés, ni supprimés](https://www.worldpressphoto.org/contest/verification-process/what-counts-as-manipulation)."
+      ]
+    },
+    {
+      "p": "En 2015, World Press Photo a écarté [20 % des candidatures](https://time.com/3706626/world-press-photo-processing-manipulation-disqualified) parvenues à l’avant-dernier tour. Parmi les raisons : de petits détails effacés pour « nettoyer » une image, et des tons si appuyés que le contenu en était changé. Les photographes avaient dû remettre leurs fichiers RAW, et des experts indépendants ont signalé les anomalies au jury."
+    },
+    {
+      "h": "Corriger, c’est se rapprocher de ce qui était là"
+    },
+    {
+      "p": "Jusqu’où corriger la lumière et la couleur ? La direction nous paraît un meilleur guide que la dose. Une correction rapproche l’image de ce qui se trouvait devant l’appareil : la chemise blanche redevient blanche, le visage est aussi clair qu’il l’était dans la pièce. Une manipulation l’en éloigne : le jour devient soir, un ciel gris vire au bleu. Reuters ajoute un test qui se fait à l’œil : dans les ombres que vous assombrissez, tout ce qui est visible dans le fichier RAW doit le rester."
+    },
+    {
+      "h": "Ce qui se fait, ce qui se demande, ce qui ne se fait jamais"
+    },
+    {
+      "table": {
+        "head": [
+          "Modification",
+          "Verdict",
+          "Pourquoi"
+        ],
+        "rows": [
+          [
+            "Recadrer, redresser",
+            "Permis",
+            "Si seul l’accessoire disparaît"
+          ],
+          [
+            "Exposition, contraste, balance des blancs",
+            "Permis",
+            "Pour revenir à ce qui était là"
+          ],
+          [
+            "Poussière du capteur",
+            "Permis",
+            "Elle n’a jamais été dans la pièce"
+          ],
+          [
+            "Flouter un passant",
+            "À demander",
+            "Dans la presse, non ; ailleurs, dites-le dans la légende"
+          ],
+          [
+            "Effacer un câble ou une tache",
+            "À demander",
+            "Dans la presse, la réponse est non"
+          ],
+          [
+            "Inverser un portrait",
+            "Jamais",
+            "Médailles et inscriptions changent de côté"
+          ],
+          [
+            "Prolonger un bord",
+            "Jamais",
+            "Vous inventez ce qui s’y trouvait"
+          ],
+          [
+            "Visages, mains, médailles, drapeaux, inscriptions",
+            "Jamais",
+            "C’est le contenu même"
+          ],
+          [
+            "La taille d’une foule",
+            "Jamais",
+            "C’est un nombre raconté en image"
+          ],
+          [
+            "Deux photos réunies en une rencontre",
+            "Jamais",
+            "Elle n’a pas eu lieu"
+          ]
+        ]
+      }
+    },
+    {
+      "q": "La poussière était sur le capteur. Le câble était dans la pièce."
+    },
+    {
+      "h": "Une photo officielle se juge comme une photo de presse"
+    },
+    {
+      "p": "La photo de famille de 2024 ne venait pas d’une agence. C’était une photo fournie à la presse, de celles qu’un service de communication remet aux médias ; l’agence britannique PA Media a dit l’avoir transmise de bonne foi. L’affaire concerne donc chaque ministère, chaque université, chaque entreprise : dès que votre image part à la presse, les règles de la presse s’y appliquent. Si votre service a flouté ou effacé quelque chose, dites-le dans la légende avant que quelqu’un d’autre ne le découvre."
+    },
+    {
+      "h": "Une affiche a plus de droits, si elle a l’air d’une affiche"
+    },
+    {
+      "p": "Une affiche n’est pas une preuve. Elle peut détourer une personne, changer le fond, poser une image d’archives à côté d’une photo récente. Associated Press combine aussi des photos dans ses infographies, à condition que [le résultat soit clairement une infographie](https://www.ap.org/about/news-values-and-principles/telling-the-story/), ne ressemble pas à une photo et ne fausse pas les faits. La limite est franchie quand l’affiche peut passer pour une photo : deux personnes qui ne se sont jamais rencontrées, sur un même sol, dans une même lumière, avec des ombres accordées. Plus votre photomontage est réussi, plus il doit rompre l’illusion :"
+    },
+    {
+      "ul": [
+        "Posez les personnes détourées sur un aplat ou une forme graphique, pas dans un décor crédible.",
+        "Pas de contact, pas de poignée de main, pas de regard échangé s’ils n’ont pas eu lieu.",
+        "Laissez le raccord visible : une autre échelle, du noir et blanc à côté de la couleur, un bord net.",
+        "Dites-le dans le crédit : qui a pris chaque photo et qui les a assemblées. Dites-le aussi dans le fichier : la norme de métadonnées IPTC prévoit une valeur précisément pour cela, `compositeCapture`, [un assemblage d’éléments captés](https://cv.iptc.org/newscodes/digitalsourcetype/compositeCapture)."
+      ]
+    },
+    {
+      "h": "Faire de la place au titre sans toucher à la photo"
+    },
+    {
+      "p": "Le petit faux que les graphistes commettent sans s’en apercevoir, c’est le mur rallongé. L’image est trop serrée pour un titre, alors l’arrière-plan est étiré, dupliqué ou généré. World Press Photo exclut aussi bien la matière recopiée sur les bords que le remplissage génératif. Voici comment laisser la photo tranquille :"
+    },
+    {
+      "ul": [
+        "**Un aplat de couleur.** Dans une publication de `1080 × 1350`, une image `3:2` en pleine largeur mesure 720 pixels de haut. Il en reste 630 pour le titre, et pas un pixel de la photo n’a changé.",
+        "**Un recadrage** qui met la personne d’un côté et la partie calme de la pièce sous le titre.",
+        "**Un dégradé** qui commence là où la personne finit, ne passe jamais sur un visage, et reste assez sombre pour [le contraste dont les mots ont besoin](/blog/contrast-is-a-number).",
+        "**Une autre vue.** Demandez au photographe les images voisines ; l’une d’elles a peut-être plus d’air."
+      ]
+    },
+    {
+      "h": "Gardez l’original intact et notez tout le reste"
+    },
+    {
+      "p": "Gardez trois fichiers : l’original tel que l’appareil l’a enregistré, le fichier de travail avec ses calques, et la version exportée. Gardez aussi les images prises juste avant et juste après celle que vous avez choisie ; si quelqu’un pose la question, ce sont les meilleurs témoins. Sous la photo doivent figurer le nom du photographe, le lieu, la date et toute modification qui va au-delà de la lumière et du cadrage. La façon dont des inconnus examineront votre image [fait l’objet d’un autre article](/blog/is-this-photo-real)."
+    },
+    {
+      "h": "Superposez aujourd’hui la nouvelle version à l’ancienne"
+    },
+    {
+      "p": "Ouvrez dans un même fichier votre dernière photo publiée et son original, alignez-les exactement, la nouvelle au-dessus, et passez-la en mode de fusion « Différence » (`Difference`). Là où rien n’a changé, l’écran est noir. Si tout est noir, éclaircissez avec un calque Niveaux placé au-dessus. Une correction de lumière apparaît comme un pâle fantôme de l’image entière. Un câble effacé, une joue lissée ou un drapeau déplacé apparaît comme une tache qui a sa propre forme. Si vous pouvez donner un nom à cette forme, annulez la retouche ou signalez-la dans la légende."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Passer une photo en noir et blanc, est-ce une manipulation ?",
+      "a": "Non. World Press Photo admet la conversion en niveaux de gris tant que le contenu ne change pas. Si une couleur compte pour l’information, précisez dans la légende que l’original est en couleurs."
+    },
+    {
+      "q": "Peut-on agrandir l’arrière-plan d’une photo de presse avec l’IA ?",
+      "a": "Non. Le remplissage génératif ajoute des choses qui n’ont jamais été devant l’appareil, et World Press Photo l’exclut. Placez un aplat de couleur à côté de la photo, ou faites une affiche qui soit clairement une création graphique."
+    },
+    {
+      "q": "Peut-on effacer un câble sur une photo officielle ?",
+      "a": "Pas si la photo part aux médias : pour les agences, effacer, c’est changer le contenu. Pour votre propre publication, demandez d’abord au photographe, et recadrez plutôt que d’effacer chaque fois que vous le pouvez."
+    }
+  ]
+}

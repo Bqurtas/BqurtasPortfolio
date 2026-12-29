@@ -1,0 +1,164 @@
+{
+  "title": "Är bilden äkta? Fem kontroller innan du använder den",
+  "subtitle": "Gjord med AI, eller äkta men med fel bildtext? Så spårar du en bild, granskar filen och förstår vad en digital signatur bevisar.",
+  "short": [
+    "Skriv ner påståendet, hitta den äldsta kopian, jämför plats, ljus och väder, öppna filen och fråga den som tog bilden.",
+    "Content Credentials (`C2PA`) visar varifrån en fil kommer och vad som har gjorts med den. De visar inte att scenen är sann, och att de saknas bevisar ingenting.",
+    "Sätt källa, plats och datum under varje nyhetsbild, märk det som en maskin har gjort och spara originalfilen. Ingen källa, ingen bild."
+  ],
+  "body": [
+    {
+      "p": "I september 2025 satte en Nikonkamera sin digitala signatur på en bild av en mops som flyger ett jetplan. Signaturen var äkta. Mopsen var AI-genererad. En Nikonanvändare känd som Horshack hade upptäckt att kameran signerade en främmande fil om den matades in via läget för multiexponering. Nikon stängde tjänsten och meddelade att certifikaten skulle återkallas."
+    },
+    {
+      "p": "De flesta falska bilder kräver mycket mindre arbete. [En studie av 135 838 faktagranskningar](https://arxiv.org/abs/2405.11697), publicerad 2024, visade att det vanligaste knepet ofta lämnar bilden som den är och byter ut orden bredvid: ett annat år, en annan stad, andra människor. Frågan har alltså två delar. Är bilden tagen med en kamera, och visar den det som bildtexten säger? Den andra delen avslöjar fler."
+    },
+    {
+      "h": "Fem steg, och det första är att stanna upp"
+    },
+    {
+      "ol": [
+        "**Stanna upp.** Lägg inte in bilden än. Skriv en rad: vem påstår att den visar vad, var och när? Det är den raden du ska pröva.",
+        "**Hitta den äldsta kopian.** Sök med Google Lens, under fliken för exakta träffar (Exact matches), och med TinEye, sorterat efter Oldest. En enda kopia som är äldre än händelsen avgör saken.",
+        "**Jämför scenen.** Platsen, vädret den dagen, skuggor, kläder, registreringsskyltar. Läs varje skylt: [maskiner stavar fortfarande fel på kurdiska](/blog/ask-ai-for-the-picture), så en butiksskylt med varje bokstav på plats talar för att bilden är tagen med en kamera, även om det inte är något bevis.",
+        "**Öppna filen.** Titta på storlek, datum och kamera, och kontrollera den sedan på `verify.contentauthenticity.org`.",
+        "**Fråga källan.** Vem tog bilden, var och när? Be om bilderna före och efter. Fotografen har dem, men inte den som bara har hittat bilden."
+      ]
+    },
+    {
+      "p": "Steg två har en fallgrop. TinEye daterar en bild efter den dag då sökroboten först stötte på den. I [företagets eget exempel](https://help.tineye.com/article/248-what-does-tineye-first-found-on-mean) togs fotot i juli 2008 men hittades först i oktober 2009. Ett tidigt datum bevisar alltså att bilden är minst så gammal. Ett sent datum bevisar ingenting."
+    },
+    {
+      "h": "Citadellets port avslöjar tiden"
+    },
+    {
+      "p": "Ett eget exempel. Den gamla södra porten till citadellet i Erbil (Hewlêr) [revs i slutet av 1950-talet](https://whc.unesco.org/archive/advisory_body_evaluation/1437.pdf). [En port i babylonisk stil](https://www.euronews.com/2021/08/20/why-preserving-iraq-cultural-heritage-is-crucial-post-isis) stod där från 1979 och fick senare ge plats åt en ny port med den gamla som förebild. Porten avslöjar alltså vilken period en bild är från."
+    },
+    {
+      "p": "Skuggorna visar om det var förmiddag eller eftermiddag. Står du framför en port som vetter mot söder har du öster till höger: på förmiddagen faller skuggorna åt vänster, på eftermiddagen åt höger. Säger bildtexten ”i morse” och skuggorna faller åt höger är antingen bildtexten felaktig eller bilden spegelvänd. Butiksskyltarna avslöjar vilket."
+    },
+    {
+      "h": "En fil minns tills den delas"
+    },
+    {
+      "p": "En kamera skriver in uppgifter i varje fil: datum, klockslag, modell, objektiv och ibland platsen. Formatet heter `Exif`. Behandla uppgifterna som ett vittne som kan missta sig: kamerans klocka har kanske aldrig ställts, och vem som helst kan ändra dem. Ofta är de borta, eftersom många plattformar tar bort dem vid uppladdningen, delvis för att skydda den personliga integriteten. En fil utan sådana uppgifter är därför inte misstänkt."
+    },
+    {
+      "note": "Be avsändaren skicka originalet som ett dokument. Bilden i en chatt är oftast en förminskad kopia."
+    },
+    {
+      "h": "En signatur som följer med bilden"
+    },
+    {
+      "p": "Content Credentials är en signerad historik som sparas tillsammans med filen. Koalitionen bakom den öppna standarden, `C2PA`, grundades i februari 2021 av Adobe, Arm, BBC, Intel, Microsoft och Truepic; i dag sitter Google, Meta, OpenAI och Sony i styrkommittén. Varje program som följer standarden kan lägga till en post och signera den. Ändras bilden utanför den kedjan syns det vid kontrollen."
+    },
+    {
+      "fig": "provenance",
+      "caption": "En kedja med fyra länkar. Saknas en av dem måste läsaren fråga.",
+      "legend": [
+        "Kameran signerar bilden",
+        "Redigeringen skrivs in",
+        "Utgivaren lägger till sitt namn",
+        "Läsaren kan kontrollera"
+      ]
+    },
+    {
+      "p": "Den första kameran med tekniken inbyggd var Leica `M11-P`, som [presenterades den 26 oktober 2023](https://contentauthenticity.org/blog/leica-launches-worlds-first-camera-with-content-credentials). År 2025 blev Googles `Pixel 10`, enligt företaget självt, den första mobilen vars egen kameraapp signerar bilder. I maj 2026 [följde Canon efter](https://global.canon/en/news/2026/20260511.html) med en betaltjänst för redaktioner. Den fungerar med två kameror, `EOS R1` och `EOS R5 Mark II`."
+    },
+    {
+      "h": "Vad signaturen inte säger"
+    },
+    {
+      "p": "Den säger vem som har signerat och om filen har ändrats sedan dess. Den säger inte om scenen är sann, och det skriver standardens författare själva. En kamera signerar en arrangerad scen, eller ett foto av en skärm, lika obekymrat som ett bröllop. Historiken går också lätt förlorad på vägen. En giltig signatur är en bra början, en bruten är ett skäl att fråga, och ingen alls är det normala."
+    },
+    {
+      "q": "En signatur säger vem som talar, inte om orden är sanna."
+    },
+    {
+      "h": "Vattenstämplar och detektorer ger bara sannolikheter"
+    },
+    {
+      "p": "Vissa bildmodeller gömmer i pixlarna en vattenstämpel som inget öga kan se. Google kallar sin SynthID och uppgav i maj 2026 att den finns i mer än 100 miljarder bilder och videor. [OpenAI har använt samma vattenstämpel sedan dess](https://openai.com/index/advancing-content-provenance/) och kontrollerar sina egna bilder på `openai.com/verify`; Gemini-appen kontrollerar Googles. Var och en känner bara igen sin egen familj. ”Inget hittades” kan betyda en annan maskin, en äldre bild eller en hård beskärning."
+    },
+    {
+      "p": "Detektorer som arbetar utan vattenstämpel ger en procentsats. [OpenAI:s siffror för den egna detektorn](https://openai.com/index/understanding-the-source-of-what-we-see-and-hear-online/), från maj 2024, visar var gränsen går: den kände igen omkring 98 % av bilderna från en av företagets egna modeller men bara 5 till 10 % av bilderna från andra modeller. Låt en sådan siffra tala om var du ska leta vidare, aldrig vad du ska trycka."
+    },
+    {
+      "h": "Varje tecken kan ha en annan förklaring"
+    },
+    {
+      "table": {
+        "head": [
+          "Det du ser",
+          "Kan betyda",
+          "Kan också vara"
+        ],
+        "rows": [
+          [
+            "Sex fingrar, en ihopsmält hand",
+            "gjord med AI",
+            "en hand bakom en annan; en del människor har sex fingrar"
+          ],
+          [
+            "Hud som vax",
+            "gjord med AI",
+            "retusch eller ett skönhetsfilter"
+          ],
+          [
+            "Skuggor åt två håll",
+            "AI eller montage",
+            "två lampor eller ett fönster som speglar solen"
+          ],
+          [
+            "Bokstäver som ingen kan läsa",
+            "gjord med AI",
+            "oskärpa eller en fil som har sparats för många gånger"
+          ],
+          [
+            "En för lång arm vid kanten",
+            "AI eller en utdragen bild",
+            "ett vidvinkelobjektiv på mycket nära håll"
+          ],
+          [
+            "Inget datum, ingen kamera",
+            "något döljs",
+            "bilden kom via ett socialt nätverk"
+          ],
+          [
+            "En bruten signatur",
+            "filen har ändrats",
+            "ett gammalt program har sparat om den"
+          ]
+        ]
+      }
+    },
+    {
+      "h": "Ingen källa, ingen bild"
+    },
+    {
+      "ul": [
+        "**Under en nyhetsbild:** fotograf eller byrå, plats och datum.",
+        "**Under en arkivbild:** även året, i samma storlek som resten av raden.",
+        "**Under en genererad bild:** ”Gjord med AI”. För deepfake-bilder har [EU:s AI-förordning](https://digital-strategy.ec.europa.eu/en/policies/guidelines-ai-transparency-obligations) krävt en upplysning sedan den 2 augusti 2026.",
+        "**I projektmappen:** originalfilen, adressen där du hittade den och vilken dag det var."
+      ]
+    },
+    {
+      "p": "Öppna nu den senaste affischen du blev klar med och leta efter en bild vars upphovsman du inte kan namnge. Ge den tio minuter och de fem stegen. Dyker inget namn upp tar du bort bilden. Ett eget foto, en karta, en teckning eller en väl satt textrad gör större nytta för läsaren."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hur vet jag om en bild är AI-genererad?",
+      "a": "Inget enskilt tecken bevisar att en bild är gjord med AI. Kontrollera filen på `verify.contentauthenticity.org`, låt Gemini-appen leta efter Googles vattenstämpel SynthID och testa på `openai.com/verify` om bilden kommer från OpenAI. Spåra sedan den äldsta kopian och fråga vem som tog bilden. En kontroll som inte hittar något bevisar ingenting. Är fotot äkta men retuscherat läser du vidare i artikeln om [var förfalskningen börjar](/blog/what-you-may-not-move)."
+    },
+    {
+      "q": "Följer Content Credentials med i en skärmbild?",
+      "a": "Nej. En skärmbild är en ny fil utan den gamla historiken. Be om originalet och spara det orört bredvid din arbetskopia."
+    },
+    {
+      "q": "Räcker det att ange kontot för att få använda en bild från sociala medier?",
+      "a": "Nej. Ett namn talar om varifrån bilden kommer men ger inget tillstånd. Kontot är ofta inte fotografens, så leta upp den som tog bilden och fråga skriftligt."
+    }
+  ]
+}
