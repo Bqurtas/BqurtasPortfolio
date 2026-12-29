@@ -40,5 +40,6 @@
   "the-handshake-photo": {"w": 2900, "h": 723, "border": 0.5, "core": [700, 90, 1500, 633], "ai": true},
   "three-millimetres": {"w": 1299, "h": 1100, "border": 0.5},
   "what-you-may-not-move": {"w": 1375, "h": 1100, "border": 0.5, "ai": true},
-  "which-numerals-for-kurdish": {"w": 1244, "h": 548, "border": 0.4670, "most": 575}
+  "which-numerals-for-kurdish": {"w": 1244, "h": 548, "border": 0.4670, "most": 575},
+  "world-cup-2026": {"w": 1100, "h": 1100, "border": 0.5}
 }

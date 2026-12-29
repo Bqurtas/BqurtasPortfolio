@@ -135,7 +135,7 @@ test('an image work page is a complete, crawlable, same-origin document', async 
   assert.match(html, /<title>Book Cover 07 — Barakat Qurtas, Graphic Designer in Erbil<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/bqurtas\.com\/design\/book\/7">/);
   assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large/);
-  assert.match(html, /<meta property="og:image" content="https:\/\/bqurtas\.com\/media\/Book\/BookCover7\.webp">/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/bqurtas\.com\/assets\/covers\/works\/book-7\.jpg\?v=[0-9a-f]{8}">/);
   assert.match(html, /<img src="\/media\/Book\/BookCover7\.webp" width="696" height="1039" alt="Book Cover 07 — book cover design by Barakat Qurtas, Kurdish graphic designer in Erbil \(Hewlêr\), Kurdistan"/);
   assert.match(html, /lang="ckb" dir="rtl"/);
   assert.match(html, /lang="ar" dir="rtl"/);

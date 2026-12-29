@@ -1,7 +1,9 @@
 /* =========================================================
    Share covers — the 1200×630 poster a link shows when it is
-   sent or posted (og:image / twitter:image): one for every page
-   and one for every article of the journal, in every language.
+   sent or posted (og:image / twitter:image): one for every page,
+   one for every article of the journal and for the notes of the
+   Studio named below, in every language, and one for every
+   single work and every Behance project.
 
    They are one design. The sheet is half paper, half ink. The
    drawing, the page's name and the handwritten signature lie
@@ -18,6 +20,13 @@
    holds their size, where the border crosses them and, if a
    drawing runs off the sheet, the part of it that is set.
 
+   A work or a project stands on the same sheet as it is: whole,
+   in its own colours, with nothing written on it, so one file
+   serves all languages. The signature lies under it.
+   functions/_share-cover-list.js says which picture each of these
+   covers shows. A work that is newer than its cover is shared with
+   its own picture until this has run again (--works).
+
    Browsers and apps keep a picture under its address. After a redraw
    raise the number behind it (?v=) where the covers are named:
    functions/[[route]].js, _answers-page.js, _website-page.js and
@@ -28,18 +37,24 @@
      node scripts/generate-share-covers.mjs
      node scripts/generate-share-covers.mjs --lang ku,ar --key home,three-millimetres
      node scripts/generate-share-covers.mjs --out /tmp/covers   (preview only)
+     node scripts/generate-share-covers.mjs --works             (works and projects whose picture is new)
+     node scripts/generate-share-covers.mjs --works all         (all of them again)
 
    It needs Google Chrome on this machine (it renders through
    the DevTools protocol); it is not part of `npm run build`.
    ========================================================= */
 import { spawn } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LOCALIZED_COPY } from '../functions/_localized-copy.js';
 import { WEBSITES } from '../functions/_website-copy.js';
 import { ANSWERS } from '../functions/_answers-data.js';
+import { REVIEWED } from '../functions/api/_journal-translations.js';
+import { catalogFromManifest } from '../functions/_gallery-catalog.js';
+import { behanceCatalogue } from '../functions/_behance-catalog.js';
+import { pictureOf, projectPictureOf } from '../functions/_share-covers.js';
 import { articleFile, loadJournal } from './generate-journal.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -58,6 +73,9 @@ const PAGES = [
   'stationery', 'image', 'video', 'other', 'certificate'
 ];
 const DRAWINGS = JSON.parse(readFileSync(path.join(drawingRoot, 'drawings.json'), 'utf8'));
+/* Notes written in the Studio whose words are kept here in every language (functions/api/_journal-translations.js):
+   the drawing, by the note's number. */
+const NOTES = { 27: 'world-cup-2026' };
 /* The front of a Kurdish or Arabic book is on its left. */
 const TURNED = new Set(['book']);
 const articles = await loadJournal();
@@ -76,8 +94,9 @@ const only = (name, all) => {
   return wanted;
 };
 const langs = only('lang', LANGS);
-const keys = only('key', [...PAGES, ...articles.map(({ slug }) => slug)]);
+const keys = only('key', [...PAGES, ...articles.map(({ slug }) => slug), ...Object.values(NOTES)]);
 const preview = option('out') && path.resolve(option('out'));
+const works = args.includes('--works') && (option('works') === 'all' ? 'all' : 'new');
 
 /* ---------- names: read from the sources the site itself uses ---------- */
 function shareCopy() {
@@ -110,9 +129,13 @@ function pageName(title, rtl) {
   return `${words.slice(0, -1).join(' ')} <em>${words.at(-1)}</em>`;
 }
 
+const noteTitle = (id, lang) => REVIEWED[id].i18n[lang].title;
+
 function poster(table, lang, key) {
   const article = articles.find(({ slug }) => slug === key);
   if (article) return { name: escapeHtml(articleFile(article, lang).title), drawing: key, file: `journal/${key}-${lang}.jpg` };
+  const note = Object.keys(NOTES).find((id) => NOTES[id] === key);
+  if (note) return { name: escapeHtml(noteTitle(note, lang)), drawing: key, file: `covers/notes/${note}-${lang}.jpg` };
   const rtl = RTL.has(lang), meta = table[lang][key], file = `covers/${lang}-${key}.jpg`;
   if (key === 'home') {
     /* His name and the four disciplines. In Latin script the signature is the name. */
@@ -203,6 +226,111 @@ const S = ${JSON.stringify(setting).replace(/</g, '\\u003c')};
 </script>
 </body>
 </html>`;
+}
+
+/* ---------- a work on the sheet ---------- */
+/* As large as the sheet lets it stand over the signature, but hardly larger than it was made. A hairline
+   shows the edge of a white work on paper and of a black one on ink. */
+function plateHtml({ picture, width, height }) {
+  const k = Math.min(462 / height, 1000 / width, 1.12), w = Math.round(width * k), h = Math.round(height * k);
+  const sign = 280, scale = sign / SIGNATURE.w, tall = SIGNATURE.h * scale, gap = 30;
+  const x = Math.round(BORDER - w / 2), y = Math.round((HEIGHT - h - gap - tall) / 2);
+  const signature = `<i class="signature"></i>`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden}
+.side{position:absolute;inset:0}
+.paper{background:#fff;color:#111;clip-path:inset(0 ${WIDTH - BORDER}px 0 0)}
+.ink{background:#111;color:#fff;clip-path:inset(0 0 0 ${BORDER}px)}
+.edge{position:absolute;left:${x - 1}px;top:${y - 1}px;width:${w + 2}px;height:${h + 2}px;background:#d9d9d9}
+.ink .edge{background:#3a3a3a}
+.work{position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff}
+.signature{position:absolute;left:${BORDER - sign * SIGNATURE.border}px;top:${y + h + gap}px;width:${sign}px;height:${tall}px;background:currentColor;
+  -webkit-mask:url('${SIGNATURE.url}') ${-SIGNATURE.x * scale}px ${-SIGNATURE.y * scale}px / ${SIGNATURE.sheet * scale}px auto no-repeat}
+</style>
+</head>
+<body>
+<div class="side paper"><i class="edge"></i>${signature}</div>
+<div class="side ink"><i class="edge"></i>${signature}</div>
+<canvas class="work" width="${w}" height="${h}"></canvas>
+<script>
+window.fitted = (${setWork})(${JSON.stringify(pathToFileURL(picture).href).replace(/</g, '\\u003c')}, ${w}, ${h});
+</script>
+</body>
+</html>`;
+}
+
+/* Runs inside the page. The browser's own way of making a picture smaller softens the small letters
+   of a poster, so every pixel is weighed here (Lanczos, three lobes), first across, then down. */
+async function setWork(address, w, h) {
+  // Not decode(): in a tab that is not in front it may wait for ever.
+  const picture = await new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = address; });
+  const { naturalWidth: wide, naturalHeight: high } = picture;
+  const source = new OffscreenCanvas(wide, high).getContext('2d', { willReadFrequently: true });
+  source.fillStyle = '#fff';
+  source.fillRect(0, 0, wide, high);
+  source.drawImage(picture, 0, 0);
+  const weights = (from, to) => Array.from({ length: to }, (_, i) => {
+    const step = from / to, reach = Math.max(1, step), middle = (i + .5) * step - .5;
+    const first = Math.max(0, Math.ceil(middle - 3 * reach)), last = Math.min(from - 1, Math.floor(middle + 3 * reach));
+    const value = Array.from({ length: last - first + 1 }, (__, at) => {
+      const x = Math.PI * (first + at - middle) / reach;
+      return x ? 3 * Math.sin(x) * Math.sin(x / 3) / (x * x) : 1;
+    }), sum = value.reduce((all, one) => all + one, 0);
+    return { first, value: value.map((one) => one / sum) };
+  });
+  const pass = (data, across, lines, to, stride, jump) => {
+    const out = new Float32Array(to * lines * 3), sums = weights(across, to);
+    for (let line = 0; line < lines; line += 1) for (let i = 0; i < to; i += 1) {
+      const { first, value } = sums[i];
+      let red = 0, green = 0, blue = 0;
+      for (let k = 0; k < value.length; k += 1) {
+        const at = (line * jump + (first + k) * stride), much = value[k];
+        red += data[at] * much; green += data[at + 1] * much; blue += data[at + 2] * much;
+      }
+      const at = (i * lines + line) * 3; // turned over, so the second pass reads along the rows again
+      out[at] = red; out[at + 1] = green; out[at + 2] = blue;
+    }
+    return out;
+  };
+  const across = pass(source.getImageData(0, 0, wide, high).data, wide, high, w, 4, wide * 4);
+  const down = pass(across, high, w, h, 3, high * 3);
+  const pen = document.querySelector('.work').getContext('2d'), set = pen.createImageData(w, h);
+  for (let i = 0; i < w * h; i += 1) { set.data[i * 4] = down[i * 3]; set.data[i * 4 + 1] = down[i * 3 + 1]; set.data[i * 4 + 2] = down[i * 3 + 2]; set.data[i * 4 + 3] = 255; }
+  pen.putImageData(set, 0, 0);
+  return [wide, high, w, h].join(' ');
+}
+
+/* Every work that has a page of its own and every project, with the picture its cover shows. */
+function plates() {
+  const read = (file) => JSON.parse(readFileSync(path.join(siteRoot, 'assets', file), 'utf8'));
+  const { byColl } = catalogFromManifest(read('gallery-manifest.json'));
+  return [
+    ...Object.values(byColl).flat().filter((item) => !item.canonical && pictureOf(item) && (item.type === 'image' || item.poster)).map((item) => ({
+      list: 'WORK_COVERS', key: `${item.coll}/${item.index}`, seen: pictureOf(item), width: item.width, height: item.height,
+      picture: item.type === 'video' ? path.join(siteRoot, item.poster) : path.join(projectRoot, item.path), file: `covers/works/${item.coll}-${item.index}.jpg`
+    })),
+    ...behanceCatalogue(read('behance/projects.json')).projects.filter((project) => project.cover && projectPictureOf(project)).map((project) => ({
+      list: 'PROJECT_COVERS', key: project.id, seen: projectPictureOf(project), width: project.cover.w, height: project.cover.h,
+      picture: path.join(siteRoot, project.cover.src.split('?')[0]), file: `covers/projects/${project.id}.jpg`
+    }))
+  ];
+}
+
+const LIST = path.join(projectRoot, 'functions/_share-cover-list.js');
+async function coverList() {
+  try { return await import(pathToFileURL(LIST).href); } catch { return {}; }
+}
+function writeList(lists) {
+  const line = ([name, value]) => `export const ${name} = ${JSON.stringify(value)};`;
+  writeFileSync(LIST, `/* Generated by scripts/generate-share-covers.mjs. Do not edit.
+   What each of these covers was drawn from: the picture of a work or of a Behance project, and the title of a note. */
+${Object.entries(lists).map(line).join('\n')}
+`);
 }
 
 /* Words that belong to the word after them, so a line does not end with one. */
@@ -443,7 +571,7 @@ async function openTab(browser) {
   await send('Page.enable');
   await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
-  return async (page, label) => {
+  return async (page, label, quality = 90) => {
     const loaded = new Promise((resolve) => {
       const off = browser.on((data) => {
         if (data.sessionId === sessionId && data.method === 'Page.loadEventFired') { off(); resolve(); }
@@ -457,7 +585,7 @@ async function openTab(browser) {
     if (fitted.exceptionDetails) throw new Error(`${label}: ${fitted.exceptionDetails.exception?.description || fitted.exceptionDetails.text}`);
     await sleep(60);
     const shot = await Promise.race([send('Page.captureScreenshot', {
-      format: 'jpeg', quality: 90, captureBeyondViewport: false,
+      format: 'jpeg', quality, captureBeyondViewport: false,
       clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT, scale: 1 }
     }), sleep(60000)]);
     if (!shot) throw new Error(`${label}: Chrome gave no picture`);
@@ -466,29 +594,54 @@ async function openTab(browser) {
 }
 
 async function main() {
-  const table = shareCopy();
-  const jobs = langs.flatMap((lang) => keys.map((key) => ({ lang, key, ...poster(table, lang, key) })));
-  const work = mkdtempSync(path.join(tmpdir(), 'bq-cover-pages-'));
-  const browser = await openBrowser();
+  const now = await coverList(), lists = { WORK_COVERS: {}, PROJECT_COVERS: {}, NOTE_COVERS: now.NOTE_COVERS || {} };
+  const jobs = [];
+  if (works) {
+    for (const plate of plates()) {
+      lists[plate.list][plate.key] = plate.seen;
+      const drawn = now[plate.list]?.[plate.key] === plate.seen && existsSync(path.join(siteRoot, 'assets', plate.file));
+      if (works === 'all' || !drawn) jobs.push({ ...plate, label: plate.key, html: () => plateHtml(plate), quality: 84 });
+    }
+  } else {
+    const table = shareCopy();
+    Object.assign(lists, { WORK_COVERS: now.WORK_COVERS || {}, PROJECT_COVERS: now.PROJECT_COVERS || {} });
+    for (const lang of langs) for (const key of keys) {
+      const job = { lang, key, ...poster(table, lang, key) }, note = Object.keys(NOTES).find((id) => NOTES[id] === key);
+      jobs.push({ ...job, label: `${lang}/${key}`, html: () => posterHtml(job, lang), ai: DRAWINGS[job.drawing].ai });
+      if (note) lists.NOTE_COVERS = { ...lists.NOTE_COVERS, [note]: { ...lists.NOTE_COVERS[note], [lang]: noteTitle(note, lang) } };
+    }
+  }
   const total = jobs.length, set = [];
-  try {
-    await Promise.all(Array.from({ length: Math.min(3, total) }, async () => {
-      const shoot = await openTab(browser);
-      for (let job = jobs.shift(); job; job = jobs.shift()) {
-        const page = path.join(work, `${job.lang}-${job.key}.html`);
-        writeFileSync(page, posterHtml(job, job.lang));
-        const { jpeg, lines } = await shoot(page, `${job.lang}/${job.key}`);
-        set.push(`${job.lang} ${job.key}: ${lines}`);
-        const file = preview ? path.join(preview, path.basename(job.file)) : path.join(siteRoot, 'assets', job.file);
-        mkdirSync(path.dirname(file), { recursive: true });
-        writeFileSync(file, DRAWINGS[job.drawing].ai ? marked(jpeg) : jpeg);
-      }
-    }));
-  } finally {
-    browser.close();
-    rmSync(work, { recursive: true, force: true });
+  if (total) {
+    const work = mkdtempSync(path.join(tmpdir(), 'bq-cover-pages-'));
+    const browser = await openBrowser();
+    try {
+      await Promise.all(Array.from({ length: Math.min(works ? 6 : 3, total) }, async (_, tab) => {
+        const shoot = await openTab(browser);
+        for (let job = jobs.shift(); job; job = jobs.shift()) {
+          const page = path.join(work, `${tab}.html`);
+          writeFileSync(page, job.html());
+          const { jpeg, lines } = await shoot(page, job.label, job.quality);
+          set.push(`${job.label}: ${lines}`);
+          const file = preview ? path.join(preview, path.basename(job.file)) : path.join(siteRoot, 'assets', job.file);
+          mkdirSync(path.dirname(file), { recursive: true });
+          writeFileSync(file, job.ai ? marked(jpeg) : jpeg);
+        }
+      }));
+    } finally {
+      browser.close();
+      rmSync(work, { recursive: true, force: true });
+    }
   }
   if (preview) writeFileSync(path.join(preview, 'lines.txt'), set.sort().join('\n') + '\n'); // where each title is broken, to read
+  else {
+    writeList(lists);
+    // The cover of a work that is gone goes with it.
+    if (works) for (const [folder, list, name] of [['works', lists.WORK_COVERS, (key) => key.replace('/', '-')], ['projects', lists.PROJECT_COVERS, (key) => key]]) {
+      const kept = new Set(Object.keys(list).map((key) => `${name(key)}.jpg`)), at = path.join(siteRoot, 'assets/covers', folder);
+      for (const file of readdirSync(at)) if (!kept.has(file)) rmSync(path.join(at, file));
+    }
+  }
   console.log(`Wrote ${total} share cover${total === 1 ? '' : 's'}${preview ? ` to ${preview}` : ''}`);
 }
 

@@ -23,6 +23,7 @@ import { PAGE_GUARD_JS } from './_page-guard.js';
 import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS, BACK_TO_TOP_STYLE } from './_back-to-top.js';
 import { APPEARANCE_JS, THEME_BUTTON } from './_appearance.js';
 import { ANALYTICS_CLIENT_JS } from './_analytics-client.js';
+import { workCover } from './_share-covers.js';
 
 const LANG_PREFIXES = ['ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];
 const SIBLINGS = 12;
@@ -214,7 +215,10 @@ export function renderWorkPage({ item, list, nonce }) {
   const collectionHref = collectionPath(item.coll);
   const isVideo = item.type === 'video';
   const poster = isVideo && item.poster ? SITE + item.poster : '';
-  const shareImage = isVideo ? poster : media;
+  /* A link shows the work on his sheet (scripts/generate-share-covers.mjs); a work that has no such
+     cover yet is shown by its own picture. The page and its data keep the work itself. */
+  const cover = workCover(item);
+  const shareImage = cover ? SITE + cover : isVideo ? poster : media;
   const kuNumber = easternDigits(pad2(item.index));
   /* Under a name, the kind of work and its number move into the sentence. */
   const kuTail = c.rel === 'archive'
@@ -251,11 +255,12 @@ export function renderWorkPage({ item, list, nonce }) {
     ['og:url', canon],
     ...(shareImage ? [
       ['og:image', shareImage],
-      ...(isVideo ? [['og:image:type', 'image/jpeg']] : [
-        ['og:image:width', String(item.width)],
-        ['og:image:height', String(item.height)],
-        ['og:image:type', mediaType(item.path)]
-      ]),
+      ...(cover ? [['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:type', 'image/jpeg']]
+        : isVideo ? [['og:image:type', 'image/jpeg']] : [
+          ['og:image:width', String(item.width)],
+          ['og:image:height', String(item.height)],
+          ['og:image:type', mediaType(item.path)]
+        ]),
       ['og:image:alt', copy.alt]
     ] : []),
     ...(isVideo ? [

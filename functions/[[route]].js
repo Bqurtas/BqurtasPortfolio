@@ -29,6 +29,7 @@ import { articleContent, rewriteArticleContent } from './_article-content.js';
 import { JOURNAL } from './_journal-index.js';
 import { coverOf, journalArticle, journalLinks, journalNode, loadArticle, shareCoverOf } from './_journal.js';
 import { BEHANCE_SEGMENT, loadBehanceCatalogue, shortDescription } from './_behance-catalog.js';
+import { noteCover, projectCover } from './_share-covers.js';
 import { PERMISSIONS_POLICY, HSTS } from './_security-headers.js';
 import { KUFI_FACES } from './_font-faces.js';
 import { guardAssetVersion } from './_asset-guard.js';
@@ -625,8 +626,11 @@ export async function onRequest(context) {
       /* His name in the page's own script, as on every other page of that language. */
       meta = { t: headline + ' — ' + (AUTHOR_NAME[r.lang] || AUTHOR_NAME.en),
                d: article.subtitle.trim() || blogD };
-      img = own ? SITE + shareCoverOf(id, r.lang) + '?v=1' : article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=7';
-      imgSizeUnknown = Boolean(article.cover) && !own;
+      /* The note's own picture, for its data; a link shows the poster with its title, where one is drawn. */
+      const picture = article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=7';
+      const poster = own ? shareCoverOf(id, r.lang) + '?v=1' : noteCover(id, r.lang, article.title.trim());
+      img = poster ? SITE + poster : picture;
+      imgSizeUnknown = Boolean(article.cover) && !poster;
       imgType = /\.png(\?|$)/i.test(img) ? 'image/png' : /\.webp(\?|$)/i.test(img) ? 'image/webp' : 'image/jpeg';
       // Machine-readable BlogPosting so AI engines + Google attribute every post
       // to Barakat — author named in the page's own language, linked to #person.
@@ -638,7 +642,7 @@ export async function onRequest(context) {
         '@id': r.canon + '#article',
         headline: headline,
         description: meta.d,
-        image: own ? [SITE + coverOf(id, '.jpg'), SITE + coverOf(id)] : img,
+        image: own ? [SITE + coverOf(id, '.jpg'), SITE + coverOf(id)] : picture,
         ...dates,
         inLanguage: BCP47[r.lang] || 'en',
         url: r.canon,
@@ -666,7 +670,7 @@ export async function onRequest(context) {
       articleOg = [['published_time', dates.datePublished], ['modified_time', dates.dateModified], ['author', biography], ['section', article.tag]]
         .filter(([, value]) => value).map(([name, value]) => '<meta property="article:' + name + '" content="' + xmlEsc(value) + '" />').join('');
       /* The page is about its subject, and its picture is the cover: not him and his portrait. */
-      meta.cover = own ? SITE + coverOf(id, '.jpg') : img;
+      meta.cover = own ? SITE + coverOf(id, '.jpg') : picture;
       postJsonLd = [ld, questions].filter(Boolean).map((node) => '<script type="application/ld+json">' + JSON.stringify(node).replace(/</g, '\\u003c') + '</script>').join('');
     } else {
       meta = (OG[r.lang] && OG[r.lang].blog) || OG.en.blog;
@@ -702,7 +706,9 @@ export async function onRequest(context) {
     const sameAsRoom = Object.values(OG[r.lang] || OG.en).some((entry) => entry && entry.t === baseTitle);
     meta = { t: sameAsRoom ? project.title + ' · Behance — ' + author : baseTitle,
              d: shortDescription(project.about[0] || '') || shortDescription(project.title + ' — ' + roomMeta.d) };
-    if (project.cover) {
+    const poster = projectCover(project);
+    if (poster) img = SITE + poster;
+    else if (project.cover) {
       img = SITE + project.cover.src;
       imgType = project.cover.type;
       imgSize = { w: project.cover.w, h: project.cover.h };
