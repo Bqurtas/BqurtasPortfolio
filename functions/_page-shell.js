@@ -11,6 +11,7 @@ import { SITE, PERSON_ID } from './_gallery-catalog.js';
 import { SITE_SCHEMA } from './_site-schema-data.js';
 import { STYLE } from './_work-page.js';
 import { APPEARANCE_JS, THEME_BUTTON } from './_appearance.js';
+import { newYearScript, siteYear } from './_new-year.js';
 import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS } from './_back-to-top.js';
 import { ANALYTICS_CLIENT_JS } from './_analytics-client.js';
 
@@ -104,7 +105,7 @@ const PAGE_STYLE = `
 `;
 
 /* page: { lang, pathOf, id (of <main>), title, description, h1, cover, labels, graph, style, content } */
-function renderPage(page, nonce) {
+function renderPage(page, nonce, now = Date.now()) {
   const { lang, pathOf, id, title, description, h1, cover, labels } = page;
   const language = LANGUAGES[lang];
   const prefix = prefixOf(lang);
@@ -116,7 +117,7 @@ function renderPage(page, nonce) {
   const theme = lang === 'en' ? THEME_BUTTON
     : `<button type="button" data-site-theme data-label="${esc(labels.theme)}" aria-label="${esc(labels.themeLabel)}" aria-pressed="false">${esc(labels.theme)}</button>`;
   const toTop = BACK_TO_TOP_HTML.replaceAll('Back to top', esc(labels.top));
-  const year = new Date().getUTCFullYear();
+  const year = siteYear(now);
   /* the lone Sorani «و» stays with the word before it and never begins a line */
   const content = lang === 'ku' ? page.content.replace(/ و (?=\S)/g, '\u00a0و ') : page.content;
   const languages = Object.entries(LANGUAGES).map(([key, value]) =>
@@ -169,13 +170,13 @@ ${alternates.map(([tag, href]) => `<link rel="alternate" hreflang="${tag}" href=
     <nav class="langs" aria-label="${esc(labels.languages)}"><p class="mono">${esc(labels.languages)}</p><ol class="chips">${languages}</ol></nav>
   </main>
   <footer class="foot mono">
-    <span>© 2014–${year} ${esc(labels.name)}</span>
+    <span>© 2014–<span data-year>${year}</span> ${esc(labels.name)}</span>
     <nav><a href="${home}">${esc(labels.home)}</a><a href="${prefix}/design">${esc(labels.work)}</a><a href="${prefix}/contact">${esc(labels.contact)}</a></nav>
   </footer>
 </div>
 ${toTop}
 <script nonce="${nonce}">${BACK_TO_TOP_JS}</script>
-<script nonce="${nonce}">${ANALYTICS_CLIENT_JS}</script>
+<script nonce="${nonce}">${ANALYTICS_CLIENT_JS}</script>${newYearScript(nonce, now)}
 </body>
 </html>`;
 }
@@ -187,7 +188,7 @@ export function servePage(page, helpers) {
     "img-src 'self' data:", "font-src 'self'", "connect-src 'self' https://gateway.umami.is/api/send",
     `style-src 'nonce-${nonce}'`, `script-src 'nonce-${nonce}'`, 'upgrade-insecure-requests'
   ].join('; ');
-  return new Response(renderPage(page, nonce), {
+  return new Response(renderPage(page, nonce, helpers.now), {
     status: 200,
     headers: {
       ...helpers.securityHeaders(),

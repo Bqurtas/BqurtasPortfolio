@@ -1677,8 +1677,11 @@
        has #heroPortrait, so copying it left the circle empty. */
     const face = el('div', 'film-mc-face');
     face.append(pic('/assets/portraits/5975b2ea9c58c7a294f8e82f0c620799b8625c2c481eaefa8c9139ddc474492a.webp'));
-    const years = el('span', 'film-mc-pill mono');
-    years.textContent = `2014 — ${new Date().getFullYear()}`;
+    const years = el('span', 'film-mc-pill mono'), thisYear = el('span');
+    /* [data-year]: the year turns at midnight on an open page (functions/_new-year.js) */
+    thisYear.setAttribute('data-year', '');
+    thisYear.textContent = String(Math.max(new Date().getFullYear(), new Date(Date.now() + 108e5).getUTCFullYear()));
+    years.append('2014 — ', thisYear);
     comp('bio').append(face, years);
 
     /* 4 · Let's talk — the address on a rounded letter */

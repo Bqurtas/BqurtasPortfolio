@@ -80,7 +80,8 @@ test('room hrefs track every language without replacing home, query or fragment 
     assert.equal(answers.href, prefix + '/answers', 'a standalone page keeps the language too');
   }
   assert.equal(external.href, 'https://example.com/bio');
-  assert.equal(year.textContent, String(new Date().getFullYear()), 'the copyright year follows the calendar');
+  assert.equal(year.textContent, String(Math.max(new Date().getFullYear(), new Date(Date.now() + 3 * 3600e3).getUTCFullYear())),
+    'the copyright year follows the calendar: the year in Hewlêr, or the visitor\'s own once it is ahead');
 });
 
 test('journal index links preserve native activations while an ordinary desktop click opens the reader', () => {

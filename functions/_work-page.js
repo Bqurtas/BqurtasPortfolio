@@ -22,6 +22,7 @@ import { KUFI_FACES } from './_font-faces.js';
 import { PAGE_GUARD_JS } from './_page-guard.js';
 import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS, BACK_TO_TOP_STYLE } from './_back-to-top.js';
 import { APPEARANCE_JS, THEME_BUTTON } from './_appearance.js';
+import { newYearScript, siteYear } from './_new-year.js';
 import { ANALYTICS_CLIENT_JS } from './_analytics-client.js';
 import { workCover } from './_share-covers.js';
 
@@ -202,7 +203,7 @@ h1.name--long{font-size:clamp(24px,2.7vw,38px);line-height:1.18;letter-spacing:-
 ${BACK_TO_TOP_STYLE}
 `;
 
-export function renderWorkPage({ item, list, nonce }) {
+export function renderWorkPage({ item, list, nonce, now = Date.now() }) {
   const c = COLLECTIONS[item.coll];
   const copy = describe(item);
   const canon = workUrl(item.coll, item.index);
@@ -282,7 +283,7 @@ export function renderWorkPage({ item, list, nonce }) {
 
   const siblings = siblingsOf(works, item.index).map((s) =>
     `<li><a href="${esc(workPath(s.coll, s.index))}">${esc(titleOf(s))}</a></li>`).join('');
-  const year = new Date().getUTCFullYear();
+  const year = siteYear(now);
 
   return `<!doctype html>
 <html lang="en" dir="ltr" data-theme="light">
@@ -351,13 +352,13 @@ ${twitter}
     </section>` : ''}
   </main>
   <footer class="foot mono">
-    <span>© 2014–${year} ${esc(AUTHOR)} · Hewlêr, Kurdistan</span>
+    <span>© 2014–<span data-year>${year}</span> ${esc(AUTHOR)} · Hewlêr, Kurdistan</span>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/design">All work</a><a href="/answers">Prices &amp; answers</a><a href="/website-design">Website design</a><a href="/contact">Start a project</a></nav>
   </footer>
 </div>
 ${BACK_TO_TOP_HTML}
 <script nonce="${esc(nonce)}">${BACK_TO_TOP_JS}</script>
-<script nonce="${esc(nonce)}">${ANALYTICS_CLIENT_JS}</script>
+<script nonce="${esc(nonce)}">${ANALYTICS_CLIENT_JS}</script>${newYearScript(esc(nonce), now)}
 </body>
 </html>
 `;
@@ -397,6 +398,6 @@ export async function serveWorkPage(request, url, env, route, helpers) {
     'Pragma': 'no-cache',
     'Access-Control-Allow-Origin': SITE
   });
-  const body = request.method === 'HEAD' ? null : renderWorkPage({ item, list, nonce });
+  const body = request.method === 'HEAD' ? null : renderWorkPage({ item, list, nonce, now: helpers.now });
   return new Response(body, { status: 200, headers });
 }

@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { onRequest } from '../functions/[[route]].js';
 import { SEARCH_COPY, SEARCH_TITLE_ROOMS, SEARCH_TITLE_TABS } from '../functions/_search-copy.js';
+import { siteYear } from '../functions/_new-year.js';
 import { LOCALIZED_COPY, LOCALIZED_TAB_META } from '../functions/_localized-copy.js';
 import { LANGUAGES } from '../scripts/generate-localized-copy.mjs';
 import { buildI18nRuntime } from '../scripts/build-i18n-runtime.mjs';
@@ -85,7 +86,7 @@ test('the edge sends the search title, keeps the share title, and opens the tab 
     assert.equal(page.apply('a[data-route]', { href: '/' }).attrs.href, prefix || '/');
     assert.equal(page.apply('a[data-route]', { href: '/design/book/1' }).attrs.href, '/design/book/1');
     assert.equal(page.apply('a[data-lang-href]', { href: '/answers', 'data-lang-href': '/answers' }).attrs.href, prefix + '/answers');
-    assert.equal(page.apply('[data-year]').content, String(new Date().getUTCFullYear()));
+    assert.equal(page.apply('[data-year]').content, String(siteYear()), 'the year in Hewlêr');
   }
 });
 

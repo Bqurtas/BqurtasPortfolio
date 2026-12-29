@@ -487,8 +487,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   document.addEventListener('bq:language', syncRouteHrefs);
   syncRouteHrefs();
-  // The edge writes the year too; this keeps a cached or offline copy current.
-  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
+  // The edge writes the year too; this keeps a cached or offline copy current. It is the year in
+  // Hewlêr (UTC+3), or the visitor's own once their clock is ahead; in the days around the New Year
+  // the edge adds the script that turns it at the second of midnight (functions/_new-year.js).
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = String(Math.max(new Date().getFullYear(), new Date(Date.now() + 108e5).getUTCFullYear())); });
 
   let triggerReveals = () => {};
   let moveUnderline  = () => {};
@@ -5918,7 +5920,7 @@ window.__bqStageWalk = function stageWalk({ stage, count, current, select, line,
         <a class="footer-answers" href="/answers" data-lang-href="/answers" data-i18n="f.answers">${dict['f.answers'] || 'Prices &amp; answers'}</a>
         <a class="footer-answers" href="/website-design" data-lang-href="/website-design" data-i18n="f.websites">${dict['f.websites'] || 'Website design'}</a>
       </div>
-      <span>© <span data-year>${new Date().getFullYear()}</span> <span data-i18n="name.full">${dict['name.full'] || 'Barakat Qurtas'}</span></span>`;
+      <span>© <span data-year>${Math.max(new Date().getFullYear(), new Date(Date.now() + 108e5).getUTCFullYear())}</span> <span data-i18n="name.full">${dict['name.full'] || 'Barakat Qurtas'}</span></span>`;
     footerContent.append(bottom);
   }
 

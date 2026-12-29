@@ -18,11 +18,11 @@
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=f7360f4beb96" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=33f4199d8c2a" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=afb00782fb62" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=36169ae7afd7" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=04ec538ac01b" />
   <link rel="modulepreload" href="js/recent-publications.js?v=d3ac44cb74ab" />
-  <link rel="preload" as="script" href="js/film.min.js?v=19a69b357bb3" />
+  <link rel="preload" as="script" href="js/film.min.js?v=bae87a2df63f" />
   <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
   <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
   <link rel="preload" as="script" href="js/motion.01ac3ac59465.min.js?v=01ac3ac59465" />
@@ -3695,10 +3695,10 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=33f4199d8c2a"></script>
+  <script defer src="js/main.v420.min.js?v=afb00782fb62"></script>
   <script defer src="js/gallery.v420.min.js?v=36169ae7afd7"></script>
   <script type="module" src="js/recent-work.min.js?v=04ec538ac01b"></script>
-  <script defer src="js/film.min.js?v=19a69b357bb3"></script>
+  <script defer src="js/film.min.js?v=bae87a2df63f"></script>
   <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
@@ -3889,7 +3889,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=d3928c26f289', { updateViaCache: 'none' })
+            .register('/sw.js?v=f9685289adcf', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

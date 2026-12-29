@@ -33,6 +33,7 @@ import { noteCover, projectCover } from './_share-covers.js';
 import { PERMISSIONS_POLICY, HSTS } from './_security-headers.js';
 import { KUFI_FACES } from './_font-faces.js';
 import { guardAssetVersion } from './_asset-guard.js';
+import { newYearScript, siteYear } from './_new-year.js';
 
 /* The face that holds every Sorani and Arabic letter. The shell preloads only
    the Latin face; pages in those two languages preload this one as well, or
@@ -930,8 +931,12 @@ export async function onRequest(context) {
         el.setAttribute('href', langPrefix + el.getAttribute('data-lang-href'));
       } });
     }
-    // The copyright year follows the calendar, not the last build.
-    rewriter.on('[data-year]', setText(String(new Date().getUTCFullYear())));
+    // The copyright year follows the calendar, not the last build: the year in Hewlêr (_new-year.js).
+    rewriter.on('[data-year]', setText(String(siteYear())));
+    /* In the week around the New Year the page carries the script that turns that year at the
+       second of midnight and greets the visitor; for the rest of the year it carries nothing. */
+    const newYear = newYearScript(nonce);
+    if (newYear) rewriter.on('body', { element(el) { el.append(newYear, { html: true }); } });
     /* Authoring notes stay in the repository. Cloudflare's email_off markers
        are instructions to the edge and must survive. */
     if (typeof rewriter.onDocument === 'function') {

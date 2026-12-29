@@ -11,6 +11,7 @@ import {
 import { parseWorkPath } from '../functions/_work-page.js';
 import { PAGE_GUARD_JS } from '../functions/_page-guard.js';
 import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS } from '../functions/_back-to-top.js';
+import { NEW_YEAR_JS, newYearSeason } from '../functions/_new-year.js';
 import { ANALYTICS_CLIENT_JS } from '../functions/_analytics-client.js';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { buildImageSitemap } from '../scripts/generate-image-sitemap.mjs';
@@ -145,7 +146,9 @@ test('an image work page is a complete, crawlable, same-origin document', async 
   assert.match(html, /href="\/design\/book\/8"/);
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
     .filter(([, attrs]) => !/type="application\/ld\+json"/.test(attrs));
-  assert.deepEqual(scripts.map(([, attrs, body]) => [attrs, body]), [[` nonce="${nonce}"`, APPEARANCE_JS], [` nonce="${nonce}"`, PAGE_GUARD_JS], [` nonce="${nonce}"`, BACK_TO_TOP_JS], [` nonce="${nonce}"`, ANALYTICS_CLIENT_JS]],
+  // In the week around the New Year the page also carries the script that turns the year and greets.
+  const seasonal = newYearSeason() ? [[` nonce="${nonce}"`, NEW_YEAR_JS]] : [];
+  assert.deepEqual(scripts.map(([, attrs, body]) => [attrs, body]), [[` nonce="${nonce}"`, APPEARANCE_JS], [` nonce="${nonce}"`, PAGE_GUARD_JS], [` nonce="${nonce}"`, BACK_TO_TOP_JS], [` nonce="${nonce}"`, ANALYTICS_CLIENT_JS], ...seasonal],
     'only local appearance, page guard, back-to-top and privacy-aware analytics execute, protected by this response nonce');
   assert.match(csp, /connect-src 'self' https:\/\/gateway\.umami\.is\/api\/send(?:;|$)/);
   assert.ok(html.includes(BACK_TO_TOP_HTML));
