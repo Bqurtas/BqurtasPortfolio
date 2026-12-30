@@ -37,12 +37,12 @@ export const COLLECTIONS = {
   posters:     { folder: 'Poster',        title: 'Poster',        cat: 'posters',     tag: 'Poster',        tab: 'posters',     noun: 'poster design',              rel: 'by',      ku: 'پۆستەر',          ar: 'ملصق' },
   social:      { folder: 'SocialMedia',   title: 'Social Media',  cat: 'social',      tag: 'Social',        tab: 'social',      noun: 'social media design',        rel: 'by',      ku: 'سۆشیال میدیا',    ar: 'وسائل التواصل' },
   logo:        { folder: 'LogoDesign',    title: 'Logo',          cat: 'logo',        tag: 'Logo',          tab: 'logo',        noun: 'logo design',                rel: 'by',      ku: 'لۆگۆ',            ar: 'شعار' },
-  tickerlogo:  { folder: 'TickerLogo',    title: 'Ticker Logo',   cat: 'tickerlogo',  tag: 'Logo',          tab: 'logo',        noun: 'logo design',                rel: 'by',      ku: 'لۆگۆی تیکەر',     ar: 'شعار تيكر' },
+  tickerlogo:  { folder: 'TickerLogo',    title: 'Ticker Logo',   cat: 'tickerlogo',  tag: 'Logo',          tab: 'logo',        noun: 'single-colour logo',         rel: 'by',      ku: 'لۆگۆی تیکەر',     ar: 'شعار تيكر' },
   events:      { folder: 'EventandCon',   title: 'Event',         cat: 'events',      tag: 'Events',        tab: 'events',      noun: 'event design',               rel: 'by',      ku: 'بۆنە',            ar: 'فعالية' },
   business:    { folder: 'Businesscard',  title: 'Business Card', cat: 'stationery',  tag: 'Business Card', tab: 'stationery',  noun: 'business card design',       rel: 'by',      ku: 'کارتی بازرگانی',  ar: 'بطاقة عمل' },
   invoices:    { folder: 'Invoice',       title: 'Invoice',       cat: 'stationery',  tag: 'Invoice',       tab: 'stationery',  noun: 'invoice and stationery design', rel: 'by',   ku: 'پسووڵە',          ar: 'فاتورة' },
   image:       { folder: 'Photos',        title: 'Photo',         cat: 'image',       tag: 'Photo',         tab: 'image',       noun: 'photography',                rel: 'by',      ku: 'وێنە',            ar: 'صورة' },
-  other:       { folder: 'Other',         title: 'Other',         cat: 'other',       tag: 'Other',         tab: 'other',       noun: 'graphic design',             rel: 'by',      ku: 'هیتر',            ar: 'أخرى' },
+  other:       { folder: 'Other',         title: 'Other',         cat: 'other',       tag: 'Other',         tab: 'other',       noun: 'graphic design',             rel: 'by',      ku: 'کاری تر',            ar: 'أخرى' },
   certificate: { folder: 'Certificate',   title: 'Certificate',   cat: 'certificate', tag: 'Certificate',   tab: 'certificate', noun: 'professional certificate',   rel: 'archive', ku: 'بڕوانامە',        ar: 'شهادة' },
   flex:        { folder: 'Flex',          title: 'Flex',          cat: 'other',       tag: 'Other',         tab: 'other',       noun: 'flex banner design',         rel: 'by',      ku: 'فلێکس',           ar: 'فليكس' },
   video:       { folder: 'Videos',        title: 'Video',         cat: 'video',       tag: 'Video',         tab: 'video',       noun: 'motion and video work',      rel: 'by',      ku: 'ڤیدیۆ',           ar: 'فيديو' },
@@ -111,6 +111,42 @@ export function mediaPath(path) {
 }
 export const mediaUrl = (path) => SITE + mediaPath(path);
 
+/* One picture filed twice in two sizes, seen by eye (the hash below finds only copies that are equal
+   byte for byte): the copy, and the better one of the two. Both keep their page, their number and
+   their place in every list. The copy's page names the better one to search engines, and the image
+   sitemap lists the picture once. A pair ends by itself when one of its pictures is replaced. */
+const SAME_PICTURE = new Map([
+  ['16a6f568eebad98f', '915c9dea7d51d39d'],   // general/1 → other/38
+  ['6d6ac390eaac6476', '08831f42523bf986'],   // general/3 → flex/12
+  ['f5e479ce46745c1e', '08831f42523bf986'],   // other/44 → flex/12
+  ['1263ca3de3f1a15c', 'fcf619dff4fa3616'],   // general/4 → flex/13
+  ['879ce4d643405109', 'fcf619dff4fa3616'],   // other/45 → flex/13
+  ['e3293ed49c3736aa', '49d82d9a598fb09c'],   // general/13 → other/3
+  ['f3dc243acbee1915', 'cbce24c311964fc4'],   // general/14 → other/9
+  ['d140ac48fe328538', '389ccc0df2276e50'],   // general/15 → other/12
+  ['e15ce04791441aad', 'cc7be3f65733bd27'],   // general/16 → other/13
+  ['2c8fdd8d43e871c3', '285ff8ff60543a5a'],   // general/17 → other/16
+  ['c37188ba6d091266', 'ca65ee921ed7196b'],   // general/18 → other/17
+  ['3d0abc63ad8b2419', 'b186cc067cfe29a7'],   // general/19 → other/19
+  ['ef79b197c751ee5a', 'cd51ac93ce6a1e37'],   // other/24 → general/20
+  ['495b487ecb120f17', '5fbebd3ea4c607c6'],   // other/26 → general/21
+  ['55c7f8386607b894', '3807a2719d3173a1'],   // other/29 → general/22
+  ['91d2da6fed27abb9', '94498d51ada63fb4'],   // general/23 → events/5
+  ['e2ab308abc7a405d', '4d4c36dd0412912d'],   // general/25 → events/7
+  ['5fc66b682506319d', '9960c450b6e7fb97'],   // general/26 → events/8
+  ['8ecac09bc0f5e6dc', '224932788c8ffb29'],   // general/79 → social/10
+  ['ac0e2b96d4de6c36', 'ccfd0bb3746204dc'],   // other/39 → flex/7
+  ['e6c17fdde22f8663', 'ee50f4f79e793211'],   // other/41 → flex/9
+  ['9453d75a52b67e3c', '0b18b7e639237bcc'],   // flex/11 → other/43
+  ['3c4712fc14d1fbc0', '868fb26ed4c6b87c'],   // other/34 → flex/1
+  ['03954da7b2ee416c', '61fa02593ef1c944'],   // flex/2 → other/35
+  ['59a0d311469ee250', '455b817a4dafb300'],   // flex/3 → other/36
+  ['848d36a5bdde31e2', '27ba5da8ea58033b'],   // flex/4 → other/37
+  ['302279b35b726264', '915c9dea7d51d39d'],   // flex/5 → other/38
+  ['893621d3f1a06aa3', '29d2748076ba7c13'],   // other/40 → flex/8
+  ['772e1aa970375d24', '1c3c609b789c666e']    // flex/10 → other/42
+]);
+
 /* Map manifest records to collections exactly as gallery.js loadManifest()
    does: images then videos, first occurrence wins, invalid geometry, nested
    paths and unknown folders are skipped. Explicit indices preserve URLs when
@@ -142,7 +178,7 @@ export function catalogFromManifest(manifest) {
       names, named: names && /^\d{4}-\d{2}-\d{2}$/.test(record.named) ? record.named : '',
       width: record.width, height: record.height,
       hash: typeof record.hash === 'string' && /^[0-9a-f]{16}$/.test(record.hash) ? record.hash : '',
-      canonical: null,
+      canonical: null, better: null,
       type: isVideoPath(record.path) ? 'video' : 'image',
       date: typeof record.date === 'string' && /^\d{4}-\d{2}-\d{2}T[\d:]+(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(record.date) ? record.date : '',
       duration: Number.isFinite(record.duration) && record.duration > 0 ? record.duration : 0,
@@ -165,6 +201,7 @@ export function catalogFromManifest(manifest) {
       else seen.set(item.hash, item);
     }
   }
+  for (const item of byPath.values()) if (!item.canonical) item.better = seen.get(SAME_PICTURE.get(item.hash)) || null;
   const extra = new Map(EXTRA_MEDIA.map((entry) => [entry.path, entry]));
   return { byColl, byPath, extra };
 }
@@ -195,7 +232,7 @@ export function isoDuration(seconds) {
 
 /* What a named work is, beside its name in a tab, a search result or a shared link. */
 const KINDS = {
-  general: 'Graphic Design', official: 'Official Design', social: 'Social Media Design', tickerlogo: 'Logo',
+  general: 'Graphic Design', official: 'Official Design', social: 'Social Media Design', tickerlogo: 'Single-Colour Logo',
   events: 'Event Design', invoices: 'Stationery', image: 'Photograph', other: 'Graphic Design', flex: 'Banner'
 };
 

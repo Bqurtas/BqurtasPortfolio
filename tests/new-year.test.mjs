@@ -59,6 +59,7 @@ function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null,
   const document = {
     ...listen(listeners.document), hidden, readyState: ready, referrer, body, createElement: element,
     documentElement: { classList: { contains: (name) => gate.has(name) }, getAttribute: (name) => (name === 'data-lang' ? lang : null) },
+    getElementById: () => null,
     querySelectorAll: (selector) => (selector === '[data-year]' ? years : [])
   };
   const window = { ...listen(listeners.window), innerWidth: 1280, innerHeight: 800, devicePixelRatio: 2 };

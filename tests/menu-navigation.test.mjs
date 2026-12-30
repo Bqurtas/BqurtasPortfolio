@@ -133,6 +133,7 @@ function fixture({ clampMenuScroll = true, menuTransition = {}, sheetTransition 
     setTimeout: schedule, clearTimeout: cancel,
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options?.detail; } },
   };
+  vm.runInNewContext(section('window.__bqRing = ', "\ndocument.addEventListener('DOMContentLoaded'"), context);
   vm.runInNewContext(section('  const showRoom = ', '\n  /* The skip link'), context);
   vm.runInNewContext(section('  let roomTransitionTimer = ', '\n  /* Each history entry remembers'), context);
   vm.runInNewContext(section('  let rememberTimer = 0;', '\n  routeLinks.forEach(a => {'), context);
@@ -501,6 +502,22 @@ test('ordinary menu close restores the trigger and reopening retains the origina
   page.advance(1230);
   assert.equal(page.ids.main.inert, false);
   assert.equal(page.ids.bqPageStage.getAttribute('aria-hidden'), 'false');
+});
+
+test('the menu button of a phone gets the focus back although its bar is hidden until the curtain has gone', () => {
+  const page = fixture(), button = page.ids.menuToggle;
+  const hidden = () => ['menu-open', 'menu-closing'].some(name => page.body.classList.contains(name));
+  button.focus = () => { if (!hidden()) page.document.activeElement = button; };
+  page.open();
+  page.ids.mobileMenuClose.fire('click');
+  assert.equal(page.document.activeElement, page.ids.mobileMenuClose);
+  page.advance(1230);
+  assert.equal(page.document.activeElement, button);
+
+  page.open();
+  page.bioLink.fire('click');
+  page.advance(1230);
+  assert.equal(page.document.activeElement, page.ids.bioHeading, 'a room chosen in the menu keeps its own focus');
 });
 
 test('an open menu curtain closes after fifteen seconds when no room is chosen', () => {

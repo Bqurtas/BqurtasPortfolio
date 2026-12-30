@@ -21,7 +21,8 @@ You can expect an acknowledgement within a few business days. Fixes are prioriti
 - Public Journal, project and latest-item APIs intentionally expose published
   content from Cloudflare D1. Enquiries, subscribers and administrative APIs are
   private. Runtime services use Cloudflare and the owner GitHub repository;
-  legacy Supabase and Umami services are not used by the current site.
+  page statistics also go to Umami Cloud, only after a visitor agrees. The
+  legacy Supabase service is not used by the current site.
 - Studio login requires the private PIN plus a real second factor and a signed,
   short-lived server session. Privileged content, analytics and assistant APIs
   additionally require their independent edit/statistics token. Do not attempt

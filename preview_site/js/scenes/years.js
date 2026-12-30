@@ -141,12 +141,22 @@
     if (!stage || !paper || !view || !row || !rule) return null;
 
     const today = new Date();
-    /* the practice runs to this month; the ruler's years end with 2026 */
-    const NOW = clamp((today.getFullYear() - FIRST) + today.getMonth() / 12, N, N + 11 / 12);
+    /* the practice runs to this month */
+    const NOW = Math.max(N, (today.getFullYear() - FIRST) + today.getMonth() / 12);
 
-    const years = Array.prototype.slice.call(row.querySelectorAll('.sx-yr-y'), 0, N + 1)
-      .map((el, i) => ({ el, i }));
-    if (years.length !== N + 1) return null;
+    const spans = Array.prototype.slice.call(row.querySelectorAll('.sx-yr-y'), 0, N + 1);
+    if (spans.length !== N + 1) return null;
+    /* the markup's years, then any year the calendar has added since (as in timeline.js) */
+    const made = [];
+    for (let i = N + 1; i <= Math.floor(NOW); i += 1) {
+      const el = document.createElement('span');
+      el.className = 'sx-yr-y';
+      el.textContent = String(FIRST + i);
+      row.appendChild(el);
+      made.push(el);
+      spans.push(el);
+    }
+    const years = spans.map((el, i) => ({ el, i }));
 
     const roles = Array.prototype.slice.call(rule.querySelectorAll('.sx-yr-role')).map((el) => ({
       el,
@@ -663,6 +673,7 @@
         }
         reset();
         if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+        made.forEach((el) => el.remove());
       }
     };
   });

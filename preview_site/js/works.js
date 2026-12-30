@@ -302,8 +302,14 @@
     const work = resolve(x);
     return work ? { w: work.w, h: work.h } : { w: 0, h: 0 };
   }
-  function title(x) {
+  /* With the element it is printed in: a work's own name is English everywhere but on the Sorani and
+     Arabic pages, and says so there, or Turkish capitals misspell it (TAİRO TRAVEL). */
+  function title(x, el) {
     const work = resolve(x);
+    if (el) {
+      if (work && work.name && !['ku', 'ar'].includes(textLang())) el.setAttribute('lang', 'en');
+      else el.removeAttribute('lang');
+    }
     return work ? titleOf(work) : '';
   }
   function alt(x) {

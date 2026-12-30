@@ -285,6 +285,7 @@
       render,
       reset,
       focusProgress,
+      focusExact: true,
       destroy() { reset(); }
     };
   });

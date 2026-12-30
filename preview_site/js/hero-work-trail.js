@@ -8,9 +8,9 @@
 
   const COPY = {
     en: { based: 'Based in Erbil', since: 'Established 2014', mouse: 'Move to discover', touch: 'Hold to discover', preview: 'Preview a work', note: 'A glimpse of the practice', case: 'Case study', video: 'Film' },
-    ku: { based: 'بنکە لە هەولێر', since: 'دامەزراو لە 2014', mouse: 'ماوس بجوڵێنە، کارەکان ببینە', touch: 'پەنجەت ڕابگرە، کارەکان ببینە', preview: 'پێشبینیی کارێک', note: 'نیگایەک بۆ کارەکان', case: 'کەیس ستەدی', video: 'ڤیدیۆ' },
+    ku: { based: 'بنکە لە هەولێر', since: 'دامەزراو لە ٢٠١٤', mouse: 'ماوس بجووڵێنە، کارەکان ببینە', touch: 'پەنجەت ڕابگرە، کارەکان ببینە', preview: 'پێشبینیی کارێک', note: 'نیگایەک بۆ کارەکان', case: 'کەیس ستەدی', video: 'ڤیدیۆ' },
     kmr: { based: 'Li Hewlêrê', since: 'Ji 2014an ve', mouse: 'Bilivîne, karan bibîne', touch: 'Bipêçîne, karan bibîne', preview: 'Pêşdîtina karekî', note: 'Nêrînek li karan', case: 'Lêkolîna projeyê', video: 'Fîlm' },
-    ar: { based: 'مقرّه أربيل', since: 'تأسس عام 2014', mouse: 'حرّك المؤشر واكتشف الأعمال', touch: 'اضغط مطولاً واكتشف الأعمال', preview: 'معاينة عمل', note: 'لمحة عن الأعمال', case: 'دراسة حالة', video: 'فيلم' },
+    ar: { based: 'مقرّه أربيل', since: 'تأسس عام ٢٠١٤', mouse: 'حرّك المؤشر واكتشف الأعمال', touch: 'اضغط مطولاً واكتشف الأعمال', preview: 'معاينة عمل', note: 'لمحة عن الأعمال', case: 'دراسة حالة', video: 'فيلم' },
     fr: { based: 'Basé à Erbil', since: 'Depuis 2014', mouse: 'Bougez pour découvrir', touch: 'Maintenez pour découvrir', preview: 'Aperçu d’un projet', note: 'Un aperçu de la pratique', case: 'Étude de cas', video: 'Film' },
     tr: { based: 'Erbil merkezli', since: '2014’ten beri', mouse: 'Hareket ettir, keşfet', touch: 'Basılı tut, keşfet', preview: 'Bir çalışmayı önizle', note: 'Çalışmalara kısa bir bakış', case: 'Vaka çalışması', video: 'Film' },
     sv: { based: 'Baserad i Erbil', since: 'Sedan 2014', mouse: 'Rör pekaren och upptäck', touch: 'Håll för att upptäcka', preview: 'Förhandsvisa ett verk', note: 'En glimt av arbetet', case: 'Fallstudie', video: 'Film' },

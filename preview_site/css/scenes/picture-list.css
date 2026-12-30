@@ -360,6 +360,10 @@
   text-transform: none !important;
 }
 
+:root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-total {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+}
+
 :root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-cta i {
   transform: scaleX(-1);
 }

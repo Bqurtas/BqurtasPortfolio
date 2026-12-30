@@ -22,7 +22,7 @@ const ARCHIVES = {
 };
 /* A sent archive link shows the share cover of its room; rooms that were merged show the room they are in now. */
 const COVERS = { general: 'design', tickerlogo: 'logo', business: 'stationery', invoices: 'stationery', flex: 'other' };
-const coverOf = (coll) => `${SITE}/assets/covers/en-${COVERS[coll] || coll}.jpg?v=8`;
+const coverOf = (coll) => `${SITE}/assets/covers/en-${COVERS[coll] || coll}.jpg?v=9`;
 const DISCIPLINES = {
   general: 'Ideas, identities & visual experiments', book: 'Stories, bound & beautifully told',
   official: 'Communication with purpose', posters: 'A message. A moment. A poster.',

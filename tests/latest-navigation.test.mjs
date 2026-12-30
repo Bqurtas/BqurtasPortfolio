@@ -252,6 +252,31 @@ test('a pinned preview of an existing work opens that work instead of only its c
   assert.equal(page.opened[0].pool[page.opened[0].index].full, item.url);
 });
 
+test('a pinned second copy opens the work it repeats, and the view counts what the tab counts', () => {
+  const original = makeWork('official', 114), other = makeWork('official', 116);
+  const copy = makeWork('posters', 15, { copyOf: 'official/114' }), design = makeWork('general', 2);
+  const page = fixture([design, makeWork('general', 1, { copyOf: 'official/114' }), original, makeWork('official', 115, { copyOf: 'official/114' }), other, copy]);
+  let click;
+  page.context.pinItems = [{ image: copy.url, link: 'posters', title: 'A new poster' }];
+  page.context.list.querySelectorAll = () => [{
+    getAttribute: name => ({ 'data-kind': 'pin', 'data-link': 'posters' }[name] || null),
+    querySelector: () => ({ getAttribute: () => copy.url }),
+    addEventListener: (_, callback) => { click = callback; },
+  }];
+  page.api.render(); click(); page.arrive('portfolio'); page.frame();
+  assert.deepEqual(page.selectedTabs, ['official']);
+  assert.deepEqual(Array.from(page.opened[0].pool, work => work.full), [original.url, other.url]);
+  assert.equal(page.opened[0].index, 0);
+  // The catch-all collection has no tab of its own: its works are seen, named and counted under the first tab.
+  page.api.goWork(design); page.arrive('portfolio'); page.frame();
+  assert.equal(page.selectedTabs[1], 'all');
+  assert.deepEqual(Array.from(page.opened[1].pool, work => work.full), [design.url, original.url, other.url]);
+  page.context.dict = () => ({ 'tab.all': 'گشتی' });
+  page.context.workItems = [design];
+  page.api.render();
+  assert.match(page.context.list.innerHTML, /گشتی/);
+});
+
 test('missing lightbox support falls back to the exact work URL', () => {
   const item = makeWork('logo', 29), page = fixture([item]);
   delete page.window.__bqOpenLightboxPool;

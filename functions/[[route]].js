@@ -24,15 +24,17 @@ import { SEARCH_COPY } from './_search-copy.js';
 import { parseAnswersPath, serveAnswersPage } from './_answers-page.js';
 import { parseWebsitePath, serveWebsitePage } from './_website-page.js';
 import { tabWorksList } from './_tab-works.js';
+import { countIn, projectDescription, projectLinks, projectPath } from './_behance-room.js';
+import { notFoundIn } from './_not-found.js';
 import { rewritePageSchema } from './_page-schema.js';
 import { articleContent, rewriteArticleContent } from './_article-content.js';
 import { JOURNAL } from './_journal-index.js';
 import { coverOf, journalArticle, journalLinks, journalNode, loadArticle, shareCoverOf } from './_journal.js';
-import { BEHANCE_SEGMENT, loadBehanceCatalogue, shortDescription } from './_behance-catalog.js';
+import { BEHANCE_SEGMENT, loadBehanceCatalogue } from './_behance-catalog.js';
 import { noteCover, projectCover } from './_share-covers.js';
 import { PERMISSIONS_POLICY, HSTS } from './_security-headers.js';
 import { KUFI_FACES } from './_font-faces.js';
-import { guardAssetVersion } from './_asset-guard.js';
+import { guardAssetVersion, guardCompression } from './_asset-guard.js';
 import { newYearScript, siteYear } from './_new-year.js';
 
 /* The face that holds every Sorani and Arabic letter. The shell preloads only
@@ -53,7 +55,7 @@ const AUTHOR_NAME = { en:'Barakat Qurtas', ku:'بەرەکات قورتاس', kmr
 const BCP47 = { en:'en', ku:'ckb', kmr:'ku', ar:'ar', fr:'fr', tr:'tr', sv:'sv' };
 const LANG_PREFIX = { en:'', ku:'/ku', kmr:'/kmr', ar:'/ar', fr:'/fr', tr:'/tr', sv:'/sv' };
 
-const OG = {"en":{"home":{"t":"Barakat Qurtas | Design • Printing • Advertising • AI","d":"Kurdish graphic & motion designer in Hewlêr — branding, editorial, logos, posters, advertising & video. 1000+ works."},"blog":{"t":"The Journal — Barakat Qurtas","d":"Short notes from the desk — on typography, place, and the slow craft of design."},"bio":{"t":"The Designer — Barakat Qurtas","d":"A decade of practice in Hewlêr — the story, the work, and the people behind it."},"contact":{"t":"Let's talk. — Barakat Qurtas","d":"Pitch a project in one careful letter. I reply to every serious enquiry within 48 hours."},"behance":{"t":"Behance — Barakat Qurtas","d":"Every Behance project by Barakat Qurtas, page by page: brand identity, book covers, official design, posters, photography and websites."},"official":{"t":"Official — Barakat Qurtas","d":"Editorial design for the Presidency of the Kurdistan Region."},"book":{"t":"Book Covers — Barakat Qurtas","d":"Typography, illustration, and print composition."},"image":{"t":"Photography — Barakat Qurtas","d":"Lightroom editing, composites, and editorial retouching."},"logo":{"t":"Logos — Barakat Qurtas","d":"Marks, wordmarks, and visual identities — a decade of drawn signs."},"posters":{"t":"Posters — Barakat Qurtas","d":"Cultural, political, and typographic poster series."},"social":{"t":"Social Media — Barakat Qurtas","d":"Instagram grids, campaigns, and digital storytelling."},"events":{"t":"Events — Barakat Qurtas","d":"Ceremony materials, banners, and event identity design."},"business":{"t":"Business Cards — Barakat Qurtas","d":"Personal and client stationery — both sides of the conversation."},"invoices":{"t":"Invoices — Barakat Qurtas","d":"Stationery systems — letterhead, invoice, and receipt."},"video":{"t":"Video — Barakat Qurtas","d":"Documentary edits, motion reels, and protocol media coverage."},"other":{"t":"Other Works — Barakat Qurtas","d":"Miscellaneous — flex banners, type experiments, and notes."},"stationery":{"t":"Stationery — Barakat Qurtas","d":"Business cards, letterheads, invoices & receipts — the quiet system behind a brand."},"design":{"t":"All Work — Barakat Qurtas","d":"Every discipline in one place — brand identity, editorial, books, logos, posters, advertising & video."}},"ku":{"home":{"t":"بەرەکات قورتاس | دیزاین • چاپ • بانگەشە • زیرەکیی دەستکرد","d":"دیزاینەری گرافیک و جوڵە لە هەولێر — ناسنامەی بازرگانی، ئەدیتۆریاڵ، کتێب، لۆگۆ، پۆستەر، بانگەشە و ڤیدیۆ. زیاتر لە ١٠٠٠ کار. با هی تۆشت بۆ دروست بکەین."},"blog":{"t":"گۆڤارەکە — بەرەکات قورتاس","d":"تێبینی کورت لە مێزی کارەوە — لەسەر تایپۆگرافی، شوێن، و پیشەی نەرمی دیزاین."},"bio":{"t":"دیزاینەرەکە — بەرەکات قورتاس","d":"دەیەیەک پراکتیک لە هەولێر — چیرۆکەکە، کارەکە، و ئەو کەسانەی لە پشتیەوەن."},"contact":{"t":"با قسە بکەین. — بەرەکات قورتاس","d":"پڕۆژەیەک پێشکەش بکە بە نامەیەکی وردبینانە. لە ماوەی ٤٨ کاتژمێردا وەڵامی هەموو داواکارییەکی جددی دەدەمەوە."},"behance":{"t":"Behance — بەرەکات قورتاس","d":"هەموو پڕۆژەکانی Behanceی بەرەکات قورتاس، لاپەڕە بە لاپەڕە: ناسنامەی براند، بەرگی کتێب، دیزاینی فەرمی، پۆستەر، وێنەگری و وێبسایت."},"official":{"t":"فەرمی — بەرەکات قورتاس","d":"دیزاینی ئەدیتۆریاڵ بۆ سەرۆکایەتیی هەرێمی کوردستان."},"book":{"t":"بەرگی کتێب — بەرەکات قورتاس","d":"تایپۆگرافی، وێنەکێشان، و پێکهاتەی چاپ."},"image":{"t":"وێنەگرافی — بەرەکات قورتاس","d":"دەستکاریی وێنە، کۆمپۆزیت، و ڕیتاچی ئەدیتۆریاڵ."},"logo":{"t":"لۆگۆ — بەرەکات قورتاس","d":"مۆر، وشە-مۆر، و ناسنامەی بینراو — دەیەیەک نیشانەی کێشراو."},"posters":{"t":"پۆستەر — بەرەکات قورتاس","d":"زنجیرە پۆستەری کلتووری، سیاسی، و تایپۆگرافی."},"social":{"t":"سۆشیال میدیا — بەرەکات قورتاس","d":"گریدی ئینستاگرام، کەمپەین، و چیرۆکی دیجیتاڵ."},"events":{"t":"بۆنەکان — بەرەکات قورتاس","d":"کەرەستەی ڕێوڕەسم، بانێر، و دیزاینی ناسنامەی بۆنە."},"business":{"t":"کارتی بازرگانی — بەرەکات قورتاس","d":"کارتی کەسی و کڕیار — هەردوو لای گفتوگۆ."},"invoices":{"t":"پسووڵە — بەرەکات قورتاس","d":"سیستەمی نووسراو — سەرپەڕە، پسووڵە، و وەسڵ."},"video":{"t":"ڤیدیۆ — بەرەکات قورتاس","d":"مۆنتاژی دۆکیۆمێنتاری، ڕیلی جوڵە، و ڕووماڵی پرۆتۆکۆڵ."},"other":{"t":"کارەکانی تر — بەرەکات قورتاس","d":"جۆراوجۆر — بانێری فلێکس، تاقیکردنەوەی فۆنت، و تێبینی."},"stationery":{"t":"نووسراو — بەرەکات قورتاس","d":"کارتی بازرگانی، سەرپەڕە، پسووڵە و وەسڵ — سیستەمی بێدەنگی پشت ناسنامەیەک."},"design":{"t":"هەموو کار — بەرەکات قورتاس","d":"هەموو پیشەیەک لە یەک شوێندا — ناسنامەی بازرگانی، ئەدیتۆریاڵ، کتێب، لۆگۆ، پۆستەر، بانگەشە و ڤیدیۆ."}},"kmr":{"home":{"t":"Barakat Qurtas | Sêwiran • Çap • Reklam • Aqilmendiya Çêkirî","d":"Sêwirmendê grafîk û tevger li Hewlêr — nasname, edîtoriyal, pirtûk, logo, poster, reklam û vîdyo. Zêdetirî 1000 kar. Werin em ya te biafirînin."},"blog":{"t":"Kovar — Barakat Qurtas","d":"Notên kurt ji maseyê — li ser tîpografî, cî, û pîşeya hêdî ya sêwirandinê."},"bio":{"t":"Sêwirmend — Barakat Qurtas","d":"Deh sal pratîk li Hewlêr — çîrok, kar, û mirovên li pişt wê."},"contact":{"t":"Em biaxivin. — Barakat Qurtas","d":"Projeyek bi nameyeke baldarane pêşkêş bike. Ez di 48 saetan de bersiva her daxwazeke cidî didim."},"behance":{"t":"Behance — Barakat Qurtas","d":"Hemû projeyên Behance yên Barakat Qurtas, rûpel bi rûpel: nasnameya marqeyê, bergên pirtûkan, sêwirana fermî, poster, wênekêşî û malper."},"official":{"t":"Fermî — Barakat Qurtas","d":"Sêwirana edîtoriyal ji bo Serokatiya Herêma Kurdistanê."},"book":{"t":"Bergên Pirtûkan — Barakat Qurtas","d":"Tîpografî, wênesazî û pêkhateya çapê."},"image":{"t":"Wênekêşî — Barakat Qurtas","d":"Sererastkirina bi Lightroomê, kompozît û retûşa edîtoriyal."},"logo":{"t":"Logo — Barakat Qurtas","d":"Nîşan, peyv-nîşan û nasnameyên dîtbarî — dehsalek nîşanên xêzkirî."},"posters":{"t":"Poster — Barakat Qurtas","d":"Rêze posterên çandî, siyasî û tîpografîk."},"social":{"t":"Medyaya Civakî — Barakat Qurtas","d":"Gridên Instagramê, kampanya û çîrokbêjiya dîjîtal."},"events":{"t":"Bûyer — Barakat Qurtas","d":"Materyalên merasîman, banner û sêwirana nasnameya bûyeran."},"business":{"t":"Kartên Karsaziyê — Barakat Qurtas","d":"Kartên kesane û mişterî — herdu aliyên axaftinê."},"invoices":{"t":"Fatûre — Barakat Qurtas","d":"Sîstemên nivîsgehê — serkaxez, fatûre û meqbûz."},"video":{"t":"Vîdyo — Barakat Qurtas","d":"Montaja dokumenter, reelên tevgerê û pêşkêşkirina protokolê."},"other":{"t":"Karên Din — Barakat Qurtas","d":"Cûrbecûr — bannerên flex, ceribandinên tîpografîk û not."},"stationery":{"t":"Nivîsgeh — Barakat Qurtas","d":"Kartên karsaziyê, serkaxez, fatûre û meqbûz — sîstema bêdeng a li pişt brandê."},"design":{"t":"Hemû Kar — Barakat Qurtas","d":"Her dîsîplîn li yek cî — nasname, edîtoriyal, pirtûk, logo, poster, reklam û vîdyo."}},"ar":{"home":{"t":"بركات قرطاس | تصميم • طباعة • إعلان • ذكاء اصطناعي","d":"مصمم جرافيك وموشن كردي في أربيل — هوية بصرية، تصميم تحريري، أغلفة كتب، شعارات، ملصقات، إعلان وفيديو. أكثر من ١٠٠٠ عمل. لنصمّم مشروعك معاً."},"blog":{"t":"المدونة — بركات قرطاس","d":"ملاحظات قصيرة من المكتب — عن الطباعة، المكان، وحرفة التصميم البطيئة."},"bio":{"t":"المصمم — بركات قرطاس","d":"عقد من الممارسة في أربيل — القصة، والعمل، والأشخاص خلفه."},"contact":{"t":"لنتحدث. — بركات قرطاس","d":"قدّم مشروعك في رسالة واحدة دقيقة. أرد على كل استفسار جدي خلال ٤٨ ساعة."},"behance":{"t":"Behance — بركات قرطاس","d":"جميع مشاريع Behance لبركات قرطاس، صفحةً بعد صفحة: الهوية البصرية، أغلفة الكتب، التصميم الرسمي، الملصقات، التصوير الفوتوغرافي والمواقع الإلكترونية."},"official":{"t":"رسمي — بركات قرطاس","d":"تصميم تحريري لرئاسة إقليم كردستان."},"book":{"t":"أغلفة الكتب — بركات قرطاس","d":"التايبوغرافيا والرسم والتجهيز للطباعة."},"image":{"t":"التصوير — بركات قرطاس","d":"تحرير Lightroom والتركيب والتنقيح التحريري."},"logo":{"t":"الشعارات — بركات قرطاس","d":"علامات وشعارات نصية وهويات بصرية — عقد من العلامات المرسومة."},"posters":{"t":"الملصقات — بركات قرطاس","d":"سلسلة ملصقات ثقافية وسياسية وطباعية."},"social":{"t":"وسائل التواصل — بركات قرطاس","d":"شبكات إنستغرام والحملات والسرد الرقمي."},"events":{"t":"الفعاليات — بركات قرطاس","d":"مواد المراسم واللافتات وتصميم هوية الفعاليات."},"business":{"t":"بطاقات العمل — بركات قرطاس","d":"قرطاسية شخصية وللعملاء — وجها المحادثة."},"invoices":{"t":"الفواتير — بركات قرطاس","d":"أنظمة قرطاسية — ترويسة وفاتورة وإيصال."},"video":{"t":"الفيديو — بركات قرطاس","d":"مونتاج وثائقي ومقاطع موشن وتغطية البروتوكول."},"other":{"t":"أعمال أخرى — بركات قرطاس","d":"متنوعة — لافتات فليكس وتجارب خطية وملاحظات."},"stationery":{"t":"القرطاسية — بركات قرطاس","d":"بطاقات العمل، الترويسات، الفواتير والإيصالات — النظام الهادئ خلف الهوية."},"design":{"t":"كل الأعمال — بركات قرطاس","d":"كل تخصص في مكان واحد — الهوية البصرية، التحرير، الكتب، الشعارات، الملصقات، الإعلان والفيديو."}},"fr":{"home":{"t":"Barakat Qurtas | Design • Impression • Publicité • IA","d":"Designer graphique & motion kurde à Hewlêr — identité de marque, éditorial, livres, logos, affiches, publicité & vidéo. 1000+ travaux. Créons le vôtre."},"blog":{"t":"Le Journal — Barakat Qurtas","d":"De brèves notes du bureau — sur la typographie, le lieu et l'artisanat lent du design."},"bio":{"t":"Le Designer — Barakat Qurtas","d":"Une décennie de pratique à Hewlêr — l'histoire, le travail et les gens derrière."},"contact":{"t":"Parlons. — Barakat Qurtas","d":"Présentez un projet en une lettre soignée. Je réponds à chaque demande sérieuse sous 48 h."},"behance":{"t":"Behance — Barakat Qurtas","d":"Tous les projets Behance de Barakat Qurtas, page par page : identité de marque, couvertures de livres, design officiel, affiches, photographie et sites web."},"official":{"t":"Officiel — Barakat Qurtas","d":"Design éditorial pour la Présidence de la Région du Kurdistan."},"book":{"t":"Couvertures — Barakat Qurtas","d":"Typographie, illustration et composition imprimée."},"image":{"t":"Photographie — Barakat Qurtas","d":"Retouche Lightroom, montages et retouche éditoriale."},"logo":{"t":"Logos — Barakat Qurtas","d":"Marques, logotypes et identités visuelles — une décennie de signes dessinés."},"posters":{"t":"Affiches — Barakat Qurtas","d":"Séries d'affiches culturelles, politiques et typographiques."},"social":{"t":"Réseaux sociaux — Barakat Qurtas","d":"Grilles Instagram, campagnes et narration numérique."},"events":{"t":"Événements — Barakat Qurtas","d":"Matériel de cérémonie, bannières et identité d'événement."},"business":{"t":"Cartes de visite — Barakat Qurtas","d":"Papeterie personnelle et client — les deux côtés de la conversation."},"invoices":{"t":"Factures — Barakat Qurtas","d":"Systèmes de papeterie — en-tête, facture et reçu."},"video":{"t":"Vidéo — Barakat Qurtas","d":"Montages documentaires, reels motion et couverture protocolaire."},"other":{"t":"Autres travaux — Barakat Qurtas","d":"Divers — bâches publicitaires, expériences typographiques et notes."},"stationery":{"t":"Papeterie — Barakat Qurtas","d":"Cartes de visite, en-têtes, factures et reçus — le système discret derrière une marque."},"design":{"t":"Tout le travail — Barakat Qurtas","d":"Chaque discipline en un seul endroit — identité, éditorial, livres, logos, affiches, publicité et vidéo."}},"tr":{"home":{"t":"Barakat Qurtas | Tasarım • Baskı • Reklamcılık • Yapay Zekâ","d":"Hewlêr'deki Kürt grafik ve hareket tasarımcısı — marka kimliği, editoryal, kitaplar, logolar, posterler, reklam ve video. 1000'den fazla çalışma. Haydi sizinkini yaratalım."},"blog":{"t":"Günlük — Barakat Qurtas","d":"Tipografi, mekan ve yavaş tasarım sanatı üzerine masadan kısa notlar."},"bio":{"t":"Tasarımcı — Barakat Qurtas","d":"Hewlêr'de on yıllık pratik; hikaye, çalışma ve arkasındaki insanlar."},"contact":{"t":"Konuşalım. — Barakat Qurtas","d":"Bir projeyi dikkatli bir mektupla anlatın. Her ciddi soruya 48 saat içinde cevap veriyorum."},"behance":{"t":"Behance — Barakat Qurtas","d":"Barakat Qurtas'ın tüm Behance projeleri, sayfa sayfa: marka kimliği, kitap kapakları, resmi tasarım, afişler, fotoğrafçılık ve web siteleri."},"official":{"t":"Resmî işler — Barakat Qurtas","d":"Kürdistan Bölgesi Başkanlığı için editoryal tasarım."},"book":{"t":"Kitap Kapakları — Barakat Qurtas","d":"Tipografi, illüstrasyon ve baskı kompozisyonu."},"image":{"t":"Fotoğraf — Barakat Qurtas","d":"Lightroom düzenlemeleri, kompozitler ve editoryal rötuş."},"logo":{"t":"Logolar — Barakat Qurtas","d":"Amblemler, logotipler ve görsel kimlikler — on yılda çizilmiş işaretler."},"posters":{"t":"Afişler — Barakat Qurtas","d":"Kültürel, siyasi ve tipografik afiş serileri."},"social":{"t":"Sosyal medya — Barakat Qurtas","d":"Instagram grid düzenleri, kampanyalar ve dijital hikâye anlatımı."},"events":{"t":"Etkinlikler — Barakat Qurtas","d":"Tören materyalleri, pankartlar ve etkinlik kimliği tasarımı."},"business":{"t":"Kartvizitler — Barakat Qurtas","d":"Kişisel ve müşteri kırtasiye malzemeleri - konuşmanın her iki tarafı."},"invoices":{"t":"Faturalar — Barakat Qurtas","d":"Kırtasiye sistemleri – antetli kağıt, fatura ve makbuz."},"video":{"t":"Video — Barakat Qurtas","d":"Belgesel kurguları, motion grafik videoları ve protokol çekimleri."},"other":{"t":"Diğer işler — Barakat Qurtas","d":"Çeşitli — branda afişler, tipografi denemeleri ve notlar."},"stationery":{"t":"Kırtasiye — Barakat Qurtas","d":"Kartvizitler, antetli kağıtlar, faturalar ve makbuzlar — markanın arkasındaki sessiz sistem."},"design":{"t":"Tüm İşler — Barakat Qurtas","d":"Her disiplin tek yerde — marka kimliği, editoryal, kitaplar, logolar, posterler, reklam ve video."}},"sv":{"home":{"t":"Barakat Qurtas | Design • Tryck • Reklam • Artificiell intelligens","d":"Kurdisk grafik- och rörelsedesigner i Hewlêr — varumärkesidentitet, redaktionell, böcker, logotyper, affischer, reklam och video. Över 1000 arbeten. Låt oss skapa ditt."},"blog":{"t":"Journalen — Barakat Qurtas","d":"Korta anteckningar från skrivbordet — om typografi, plats och designens långsamma hantverk."},"bio":{"t":"Formgivaren — Barakat Qurtas","d":"Ett decennium av praktik i Hewlêr — historien, verket och människorna bakom det."},"contact":{"t":"Låt oss prata. — Barakat Qurtas","d":"Beskriv ett projekt i ett genomtänkt brev. Jag svarar på alla seriösa förfrågningar inom 48 timmar."},"behance":{"t":"Behance — Barakat Qurtas","d":"Alla Behance-projekt av Barakat Qurtas, sida för sida: varumärkesidentitet, bokomslag, officiell design, affischer, fotografi och webbplatser."},"official":{"t":"Officiellt — Barakat Qurtas","d":"Redaktionell design för Kurdistanregionens presidentämbete."},"book":{"t":"Bokomslag — Barakat Qurtas","d":"Typografi, illustration och komposition för tryck."},"image":{"t":"Fotografi — Barakat Qurtas","d":"Redigering i Lightroom, bildmontage och redaktionell retusch."},"logo":{"t":"Logotyper — Barakat Qurtas","d":"Symboler, ordmärken och visuella identiteter — tio år av tecknade märken."},"posters":{"t":"Affischer — Barakat Qurtas","d":"Kulturella, politiska och typografiska affischserier."},"social":{"t":"Sociala medier — Barakat Qurtas","d":"Instagramflöden, kampanjer och digitalt berättande."},"events":{"t":"Evenemang — Barakat Qurtas","d":"Ceremonimaterial, banderoller och evenemangsidentitet."},"business":{"t":"Visitkort — Barakat Qurtas","d":"Personligt brevpapper och kundbrev - båda sidor av samtalet."},"invoices":{"t":"Fakturor — Barakat Qurtas","d":"Papperssystem — brevhuvud, faktura och kvitto."},"video":{"t":"Video — Barakat Qurtas","d":"Dokumentära klipp, rörlig grafik och officiell mediebevakning."},"other":{"t":"Övriga arbeten — Barakat Qurtas","d":"Blandat — flexbanderoller, typografiska experiment och anteckningar."},"stationery":{"t":"Trycksaker — Barakat Qurtas","d":"Visitkort, brevhuvuden, fakturor och kvitton — det tysta systemet bakom ett varumärke."},"design":{"t":"Allt arbete — Barakat Qurtas","d":"Varje disciplin på ett ställe — varumärke, redaktionellt, böcker, logotyper, affischer, reklam och video."}}};
+const OG = {"en":{"home":{"t":"Barakat Qurtas | Design • Printing • Advertising • AI","d":"Kurdish graphic & motion designer in Hewlêr — branding, editorial, logos, posters, advertising & video. 1000+ works."},"blog":{"t":"The Journal — Barakat Qurtas","d":"Short notes from the desk — on typography, place, and the slow craft of design."},"bio":{"t":"The Designer — Barakat Qurtas","d":"A decade of practice in Hewlêr — the story, the work, and the people behind it."},"contact":{"t":"Let's talk. — Barakat Qurtas","d":"Pitch a project in one careful letter. I reply to every serious enquiry within 48 hours."},"behance":{"t":"Behance — Barakat Qurtas","d":"Every Behance project by Barakat Qurtas, page by page: brand identity, book covers, official design, posters, photography and websites."},"official":{"t":"Official — Barakat Qurtas","d":"Editorial design for the Presidency of the Kurdistan Region."},"book":{"t":"Book Covers — Barakat Qurtas","d":"Typography, illustration, and print composition."},"image":{"t":"Photography — Barakat Qurtas","d":"Lightroom editing, composites, and editorial retouching."},"logo":{"t":"Logos — Barakat Qurtas","d":"Marks, wordmarks, and visual identities — a decade of drawn signs."},"posters":{"t":"Posters — Barakat Qurtas","d":"Cultural, political, and typographic poster series."},"social":{"t":"Social Media — Barakat Qurtas","d":"Instagram grids, campaigns, and digital storytelling."},"events":{"t":"Events — Barakat Qurtas","d":"Ceremony materials, banners, and event identity design."},"business":{"t":"Business Cards — Barakat Qurtas","d":"Personal and client stationery — both sides of the conversation."},"invoices":{"t":"Invoices — Barakat Qurtas","d":"Stationery systems — letterhead, invoice, and receipt."},"video":{"t":"Video — Barakat Qurtas","d":"Documentary edits, motion reels, and protocol media coverage."},"other":{"t":"Other Works — Barakat Qurtas","d":"Miscellaneous — flex banners, type experiments, and notes."},"stationery":{"t":"Stationery — Barakat Qurtas","d":"Business cards, letterheads, invoices & receipts — the quiet system behind a brand."},"design":{"t":"All Work — Barakat Qurtas","d":"Every discipline in one place — brand identity, editorial, books, logos, posters, advertising & video."}},"ku":{"home":{"t":"بەرەکات قورتاس | دیزاین • چاپ • بانگەشە • زیرەکیی دەستکرد","d":"دیزاینەری گرافیک و جووڵە لە هەولێر — ناسنامەی بازرگانی، ئەدیتۆریاڵ، کتێب، لۆگۆ، پۆستەر، بانگەشە و ڤیدیۆ. زیاتر لە ١٠٠٠ کار. با هی تۆشت بۆ دروست بکەین."},"blog":{"t":"گۆڤارەکە — بەرەکات قورتاس","d":"تێبینی کورت لە مێزی کارەوە — لەسەر تایپۆگرافی، شوێن، و پیشەی لەسەرخۆی دیزاین."},"bio":{"t":"دیزاینەرەکە — بەرەکات قورتاس","d":"دەیەیەک پراکتیک لە هەولێر — چیرۆکەکە، کارەکە، و ئەو کەسانەی لە پشتییەوەن."},"contact":{"t":"با قسە بکەین. — بەرەکات قورتاس","d":"پڕۆژەیەک پێشکەش بکە بە نامەیەکی وردبینانە. لە ماوەی ٤٨ کاتژمێردا وەڵامی هەموو داواکارییەکی جددی دەدەمەوە."},"behance":{"t":"Behance — بەرەکات قورتاس","d":"هەموو پڕۆژەکانی Behanceی بەرەکات قورتاس، لاپەڕە بە لاپەڕە: ناسنامەی براند، بەرگی کتێب، دیزاینی فەرمی، پۆستەر، وێنەگری و وێبسایت."},"official":{"t":"فەرمی — بەرەکات قورتاس","d":"دیزاینی ئەدیتۆریاڵ بۆ سەرۆکایەتیی هەرێمی کوردستان."},"book":{"t":"بەرگی کتێب — بەرەکات قورتاس","d":"تایپۆگرافی، وێنەکێشان، و پێکهاتەی چاپ."},"image":{"t":"وێنەگرتن — بەرەکات قورتاس","d":"دەستکاریی وێنە، کۆمپۆزیت، و ڕیتاچی ئەدیتۆریاڵ."},"logo":{"t":"لۆگۆ — بەرەکات قورتاس","d":"مۆر، وشە-مۆر، و ناسنامەی بینراو — دەیەیەک نیشانەی کێشراو."},"posters":{"t":"پۆستەر — بەرەکات قورتاس","d":"زنجیرە پۆستەری کلتووری، سیاسی، و تایپۆگرافی."},"social":{"t":"سۆشیال میدیا — بەرەکات قورتاس","d":"گریدی ئینستاگرام، کەمپەین، و چیرۆکی دیجیتاڵ."},"events":{"t":"بۆنەکان — بەرەکات قورتاس","d":"کەرەستەی ڕێوڕەسم، بانێر، و دیزاینی ناسنامەی بۆنە."},"business":{"t":"کارتی بازرگانی — بەرەکات قورتاس","d":"کارتی کەسی و کڕیار — هەردوو لای گفتوگۆ."},"invoices":{"t":"پسووڵە — بەرەکات قورتاس","d":"سیستەمی نووسراو — سەرپەڕە، پسووڵە، و وەسڵ."},"video":{"t":"ڤیدیۆ — بەرەکات قورتاس","d":"مۆنتاژی دۆکیۆمێنتاری، ڕیلی جووڵە، و ڕووماڵی پرۆتۆکۆڵ."},"other":{"t":"کارەکانی تر — بەرەکات قورتاس","d":"جۆراوجۆر — بانێری فلێکس، تاقیکردنەوەی فۆنت، و تێبینی."},"stationery":{"t":"نووسراو — بەرەکات قورتاس","d":"کارتی بازرگانی، سەرپەڕە، پسووڵە و وەسڵ — سیستەمی بێدەنگی پشت ناسنامەیەک."},"design":{"t":"هەموو کار — بەرەکات قورتاس","d":"هەموو پیشەیەک لە یەک شوێندا — ناسنامەی بازرگانی، ئەدیتۆریاڵ، کتێب، لۆگۆ، پۆستەر، بانگەشە و ڤیدیۆ."}},"kmr":{"home":{"t":"Barakat Qurtas | Sêwiran • Çap • Reklam • Aqilmendiya Çêkirî","d":"Sêwirmendê grafîk û tevger li Hewlêr — nasname, edîtoriyal, pirtûk, logo, poster, reklam û vîdyo. Zêdetirî 1000 kar. Werin em ya te biafirînin."},"blog":{"t":"Kovar — Barakat Qurtas","d":"Notên kurt ji maseyê — li ser tîpografî, cî, û pîşeya hêdî ya sêwirandinê."},"bio":{"t":"Sêwirmend — Barakat Qurtas","d":"Deh sal pratîk li Hewlêr — çîrok, kar, û mirovên li pişt wê."},"contact":{"t":"Em biaxivin. — Barakat Qurtas","d":"Projeyek bi nameyeke baldarane pêşkêş bike. Ez di 48 saetan de bersiva her daxwazeke cidî didim."},"behance":{"t":"Behance — Barakat Qurtas","d":"Hemû projeyên Behance yên Barakat Qurtas, rûpel bi rûpel: nasnameya marqeyê, bergên pirtûkan, sêwirana fermî, poster, wênekêşî û malper."},"official":{"t":"Fermî — Barakat Qurtas","d":"Sêwirana edîtoriyal ji bo Serokatiya Herêma Kurdistanê."},"book":{"t":"Bergên Pirtûkan — Barakat Qurtas","d":"Tîpografî, wênesazî û pêkhateya çapê."},"image":{"t":"Wênekêşî — Barakat Qurtas","d":"Sererastkirina bi Lightroomê, kompozît û retûşa edîtoriyal."},"logo":{"t":"Logo — Barakat Qurtas","d":"Nîşan, peyv-nîşan û nasnameyên dîtbarî — dehsalek nîşanên xêzkirî."},"posters":{"t":"Poster — Barakat Qurtas","d":"Rêze posterên çandî, siyasî û tîpografîk."},"social":{"t":"Medyaya Civakî — Barakat Qurtas","d":"Gridên Instagramê, kampanya û çîrokbêjiya dîjîtal."},"events":{"t":"Bûyer — Barakat Qurtas","d":"Materyalên merasîman, banner û sêwirana nasnameya bûyeran."},"business":{"t":"Kartên Karsaziyê — Barakat Qurtas","d":"Kartên kesane û mişterî — herdu aliyên axaftinê."},"invoices":{"t":"Fatûre — Barakat Qurtas","d":"Sîstemên nivîsgehê — serkaxez, fatûre û meqbûz."},"video":{"t":"Vîdyo — Barakat Qurtas","d":"Montaja dokumenter, reelên tevgerê û pêşkêşkirina protokolê."},"other":{"t":"Karên Din — Barakat Qurtas","d":"Cûrbecûr — bannerên flex, ceribandinên tîpografîk û not."},"stationery":{"t":"Qirtasiye — Barakat Qurtas","d":"Kartên karsaziyê, serkaxez, fatûre û meqbûz — sîstema bêdeng a li pişt brandê."},"design":{"t":"Hemû Kar — Barakat Qurtas","d":"Her dîsîplîn li yek cî — nasname, edîtoriyal, pirtûk, logo, poster, reklam û vîdyo."}},"ar":{"home":{"t":"بركات قرطاس | تصميم • طباعة • إعلان • ذكاء اصطناعي","d":"مصمم جرافيك وموشن كردي في أربيل — هوية بصرية، تصميم تحريري، أغلفة كتب، شعارات، ملصقات، إعلان وفيديو. أكثر من ١٠٠٠ عمل. لنصمّم مشروعك معاً."},"blog":{"t":"المدونة — بركات قرطاس","d":"ملاحظات قصيرة من المكتب — عن التايبوغرافيا والمكان وحرفة التصميم البطيئة."},"bio":{"t":"المصمم — بركات قرطاس","d":"عقد من الممارسة في أربيل — القصة، والعمل، والأشخاص خلفه."},"contact":{"t":"لنتحدث. — بركات قرطاس","d":"قدّم مشروعك في رسالة واحدة دقيقة. أرد على كل استفسار جدي خلال ٤٨ ساعة."},"behance":{"t":"Behance — بركات قرطاس","d":"جميع مشاريع Behance لبركات قرطاس، صفحةً بعد صفحة: الهوية البصرية، أغلفة الكتب، التصميم الرسمي، الملصقات، التصوير الفوتوغرافي والمواقع الإلكترونية."},"official":{"t":"رسمي — بركات قرطاس","d":"تصميم تحريري لرئاسة إقليم كردستان."},"book":{"t":"أغلفة الكتب — بركات قرطاس","d":"التايبوغرافيا والرسم والتجهيز للطباعة."},"image":{"t":"التصوير — بركات قرطاس","d":"تحرير Lightroom والتركيب والتنقيح التحريري."},"logo":{"t":"الشعارات — بركات قرطاس","d":"علامات وشعارات نصية وهويات بصرية — عقد من العلامات المرسومة."},"posters":{"t":"الملصقات — بركات قرطاس","d":"سلسلة ملصقات ثقافية وسياسية وتايبوغرافية."},"social":{"t":"وسائل التواصل — بركات قرطاس","d":"شبكات إنستغرام والحملات والسرد الرقمي."},"events":{"t":"الفعاليات — بركات قرطاس","d":"مواد المراسم واللافتات وتصميم هوية الفعاليات."},"business":{"t":"بطاقات العمل — بركات قرطاس","d":"قرطاسية شخصية وللعملاء — وجها المحادثة."},"invoices":{"t":"الفواتير — بركات قرطاس","d":"أنظمة قرطاسية — ترويسة وفاتورة وإيصال."},"video":{"t":"الفيديو — بركات قرطاس","d":"مونتاج وثائقي ومقاطع موشن وتغطية البروتوكول."},"other":{"t":"أعمال أخرى — بركات قرطاس","d":"متنوعة — لافتات فليكس وتجارب خطية وملاحظات."},"stationery":{"t":"القرطاسية — بركات قرطاس","d":"بطاقات العمل، الترويسات، الفواتير والإيصالات — النظام الهادئ خلف الهوية."},"design":{"t":"كل الأعمال — بركات قرطاس","d":"كل تخصص في مكان واحد — الهوية البصرية، التحرير، الكتب، الشعارات، الملصقات، الإعلان والفيديو."}},"fr":{"home":{"t":"Barakat Qurtas | Design • Impression • Publicité • IA","d":"Designer graphique & motion kurde à Hewlêr — identité de marque, éditorial, livres, logos, affiches, publicité & vidéo. 1000+ travaux. Créons le vôtre."},"blog":{"t":"Le Journal — Barakat Qurtas","d":"De brèves notes du bureau — sur la typographie, le lieu et l'artisanat lent du design."},"bio":{"t":"Le Designer — Barakat Qurtas","d":"Une décennie de pratique à Hewlêr — l'histoire, le travail et les gens derrière."},"contact":{"t":"Parlons. — Barakat Qurtas","d":"Présentez un projet en une lettre soignée. Je réponds à chaque demande sérieuse sous 48 h."},"behance":{"t":"Behance — Barakat Qurtas","d":"Tous les projets Behance de Barakat Qurtas, page par page : identité de marque, couvertures de livres, design officiel, affiches, photographie et sites web."},"official":{"t":"Officiel — Barakat Qurtas","d":"Design éditorial pour la Présidence de la Région du Kurdistan."},"book":{"t":"Couvertures — Barakat Qurtas","d":"Typographie, illustration et composition imprimée."},"image":{"t":"Photographie — Barakat Qurtas","d":"Retouche Lightroom, montages et retouche éditoriale."},"logo":{"t":"Logos — Barakat Qurtas","d":"Marques, logotypes et identités visuelles — une décennie de signes dessinés."},"posters":{"t":"Affiches — Barakat Qurtas","d":"Séries d'affiches culturelles, politiques et typographiques."},"social":{"t":"Réseaux sociaux — Barakat Qurtas","d":"Grilles Instagram, campagnes et narration numérique."},"events":{"t":"Événements — Barakat Qurtas","d":"Matériel de cérémonie, bannières et identité d'événement."},"business":{"t":"Cartes de visite — Barakat Qurtas","d":"Papeterie personnelle et client — les deux côtés de la conversation."},"invoices":{"t":"Factures — Barakat Qurtas","d":"Systèmes de papeterie — en-tête, facture et reçu."},"video":{"t":"Vidéo — Barakat Qurtas","d":"Montages documentaires, reels motion et couverture protocolaire."},"other":{"t":"Autres travaux — Barakat Qurtas","d":"Divers — bâches publicitaires, expériences typographiques et notes."},"stationery":{"t":"Papeterie — Barakat Qurtas","d":"Cartes de visite, en-têtes, factures et reçus — le système discret derrière une marque."},"design":{"t":"Tout le travail — Barakat Qurtas","d":"Chaque discipline en un seul endroit — identité, éditorial, livres, logos, affiches, publicité et vidéo."}},"tr":{"home":{"t":"Barakat Qurtas | Tasarım • Baskı • Reklamcılık • Yapay Zekâ","d":"Hewlêr'deki Kürt grafik ve hareket tasarımcısı — marka kimliği, editoryal, kitaplar, logolar, posterler, reklam ve video. 1000'den fazla çalışma. Haydi sizinkini yaratalım."},"blog":{"t":"Günlük — Barakat Qurtas","d":"Tipografi, mekan ve yavaş tasarım sanatı üzerine masadan kısa notlar."},"bio":{"t":"Tasarımcı — Barakat Qurtas","d":"Hewlêr'de on yıllık pratik; hikaye, çalışma ve arkasındaki insanlar."},"contact":{"t":"Konuşalım. — Barakat Qurtas","d":"Bir projeyi dikkatli bir mektupla anlatın. Her ciddi soruya 48 saat içinde cevap veriyorum."},"behance":{"t":"Behance — Barakat Qurtas","d":"Barakat Qurtas'ın tüm Behance projeleri, sayfa sayfa: marka kimliği, kitap kapakları, resmi tasarım, afişler, fotoğrafçılık ve web siteleri."},"official":{"t":"Resmî işler — Barakat Qurtas","d":"Kürdistan Bölgesi Başkanlığı için editoryal tasarım."},"book":{"t":"Kitap Kapakları — Barakat Qurtas","d":"Tipografi, illüstrasyon ve baskı kompozisyonu."},"image":{"t":"Fotoğraf — Barakat Qurtas","d":"Lightroom düzenlemeleri, kompozitler ve editoryal rötuş."},"logo":{"t":"Logolar — Barakat Qurtas","d":"Amblemler, logotipler ve görsel kimlikler — on yılda çizilmiş işaretler."},"posters":{"t":"Afişler — Barakat Qurtas","d":"Kültürel, siyasi ve tipografik afiş serileri."},"social":{"t":"Sosyal medya — Barakat Qurtas","d":"Instagram grid düzenleri, kampanyalar ve dijital hikâye anlatımı."},"events":{"t":"Etkinlikler — Barakat Qurtas","d":"Tören materyalleri, pankartlar ve etkinlik kimliği tasarımı."},"business":{"t":"Kartvizitler — Barakat Qurtas","d":"Kişisel ve müşteri kırtasiye malzemeleri - konuşmanın her iki tarafı."},"invoices":{"t":"Faturalar — Barakat Qurtas","d":"Kırtasiye sistemleri – antetli kağıt, fatura ve makbuz."},"video":{"t":"Video — Barakat Qurtas","d":"Belgesel kurguları, motion grafik videoları ve protokol çekimleri."},"other":{"t":"Diğer işler — Barakat Qurtas","d":"Çeşitli — branda afişler, tipografi denemeleri ve notlar."},"stationery":{"t":"Kırtasiye — Barakat Qurtas","d":"Kartvizitler, antetli kağıtlar, faturalar ve makbuzlar — markanın arkasındaki sessiz sistem."},"design":{"t":"Tüm İşler — Barakat Qurtas","d":"Her disiplin tek yerde — marka kimliği, editoryal, kitaplar, logolar, posterler, reklam ve video."}},"sv":{"home":{"t":"Barakat Qurtas | Design • Tryck • Reklam • Artificiell intelligens","d":"Kurdisk grafik- och rörelsedesigner i Hewlêr — varumärkesidentitet, redaktionell, böcker, logotyper, affischer, reklam och video. Över 1000 arbeten. Låt oss skapa ditt."},"blog":{"t":"Journalen — Barakat Qurtas","d":"Korta anteckningar från skrivbordet — om typografi, plats och designens långsamma hantverk."},"bio":{"t":"Formgivaren — Barakat Qurtas","d":"Ett decennium av arbete i Hewlêr — historien, verket och människorna bakom det."},"contact":{"t":"Låt oss prata. — Barakat Qurtas","d":"Beskriv ett projekt i ett genomtänkt brev. Jag svarar på alla seriösa förfrågningar inom 48 timmar."},"behance":{"t":"Behance — Barakat Qurtas","d":"Alla Behance-projekt av Barakat Qurtas, sida för sida: varumärkesidentitet, bokomslag, officiell design, affischer, fotografi och webbplatser."},"official":{"t":"Officiellt — Barakat Qurtas","d":"Redaktionell design för Kurdistanregionens presidentämbete."},"book":{"t":"Bokomslag — Barakat Qurtas","d":"Typografi, illustration och komposition för tryck."},"image":{"t":"Fotografi — Barakat Qurtas","d":"Redigering i Lightroom, bildmontage och redaktionell retusch."},"logo":{"t":"Logotyper — Barakat Qurtas","d":"Symboler, ordmärken och visuella identiteter — tio år av tecknade märken."},"posters":{"t":"Affischer — Barakat Qurtas","d":"Kulturella, politiska och typografiska affischserier."},"social":{"t":"Sociala medier — Barakat Qurtas","d":"Instagramflöden, kampanjer och digitalt berättande."},"events":{"t":"Evenemang — Barakat Qurtas","d":"Ceremonimaterial, banderoller och evenemangsidentitet."},"business":{"t":"Visitkort — Barakat Qurtas","d":"Personligt brevpapper och kundbrev - båda sidor av samtalet."},"invoices":{"t":"Fakturor — Barakat Qurtas","d":"Papperssystem — brevhuvud, faktura och kvitto."},"video":{"t":"Video — Barakat Qurtas","d":"Dokumentära klipp, rörlig grafik och officiell mediebevakning."},"other":{"t":"Övriga arbeten — Barakat Qurtas","d":"Blandat — flexbanderoller, typografiska experiment och anteckningar."},"stationery":{"t":"Trycksaker — Barakat Qurtas","d":"Visitkort, brevhuvuden, fakturor och kvitton — det tysta systemet bakom ett varumärke."},"design":{"t":"Allt arbete — Barakat Qurtas","d":"Varje disciplin på ett ställe — varumärke, redaktionellt, böcker, logotyper, affischer, reklam och video."}}};
 
 
 // Search-facing homepage copy is intentionally explicit about service + place.
@@ -61,7 +63,7 @@ const OG = {"en":{"home":{"t":"Barakat Qurtas | Design • Printing • Advertis
 // language homepage useful to both people and search/answer engines before JS.
 const HOME_SEO = {
   en: { t: 'Graphic Designer in Erbil, Kurdistan | Barakat Qurtas', d: 'Barakat Qurtas is a Kurdish graphic designer in Erbil, Kurdistan, Iraq, creating brand identities, logos, posters, books, advertising and motion design.' },
-  ku: { t: 'دیزاینەری گرافیک لە هەولێر و کوردستان | بەرەکات قورتاس', d: 'بەرەکات قورتاس دیزاینەرێکی گرافیکی کوردە لە هەولێری کوردستان، عێراق؛ پسپۆڕ لە براند، لۆگۆ، پۆستەر، بەرگی کتێب، بانگەشە و مووشن گرافیک.' },
+  ku: { t: 'دیزاینەری گرافیک لە هەولێر و کوردستان | بەرەکات قورتاس', d: 'بەرەکات قورتاس دیزاینەرێکی گرافیکی کوردە لە هەولێری کوردستان، عێراق؛ پسپۆڕ لە براند، لۆگۆ، پۆستەر، بەرگی کتێب، بانگەشە و مۆشن گرافیک.' },
   kmr: { t: 'Sêwirmendê Grafîk li Hewlêr û Kurdistanê | Barakat Qurtas', d: 'Barakat Qurtas sêwirmendekî grafîk ê Kurd e li Hewlêr, Kurdistan, Iraq; pisporê nasnameya brandê, logo, poster, pirtûk, reklam û motion design.' },
   ar: { t: 'مصمم جرافيك في أربيل وكردستان | بركات قرطاس', d: 'بركات قرطاس مصمم جرافيك كردي في أربيل، كردستان العراق، متخصص في الهوية البصرية والشعارات والملصقات وأغلفة الكتب والإعلان والموشن جرافيك.' },
   tr: { t: 'Erbil ve Kürdistan Grafik Tasarımcısı | Barakat Qurtas', d: 'Barakat Qurtas; Erbil, Irak Kürdistanı’nda marka kimliği, logo, afiş, kitap kapağı, reklam ve motion tasarım konusunda uzman Kürt grafik tasarımcıdır.' },
@@ -197,7 +199,9 @@ const noStoreDocumentHeaders = (extra = {}) => new Headers({
 });
 
 async function serveNotFound(request, url, env) {
+  const [first] = trimSlashes(url.pathname).split('/'), lang = LANGS.includes(first) ? first : 'en';
   const headers = noStoreDocumentHeaders({
+    'Content-Language': BCP47[lang],
     'Content-Type': 'text/html; charset=UTF-8',
     'Content-Security-Policy': "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:",
     /* no-transform: Cloudflare otherwise injects its challenge loader, which
@@ -209,7 +213,7 @@ async function serveNotFound(request, url, env) {
   if (env && env.ASSETS) {
     try {
       const page = await env.ASSETS.fetch(new URL('/404.html', url.origin));
-      return new Response(page.body, { status: 404, headers });
+      return new Response(notFoundIn(lang, page).body, { status: 404, headers });
     } catch (e) {}
   }
   return new Response('<!doctype html><title>Not found</title><h1>404 — Not found</h1>', { status: 404, headers });
@@ -484,6 +488,20 @@ function serveAutoconfig(request) {
   });
 }
 
+/* The notes published from the Studio, for the list and the data of the journal's page: their words in
+   the page's language and their own picture. Without the database the page is served with its articles. */
+async function studioNotes(env, lang) {
+  try {
+    return (await listPublishedPosts(env.DB)).map((post) => {
+      const { id, title, subtitle, cover } = articleContent(post, lang, LOCALIZED_COPY[lang]);
+      return { slug: id, title, subtitle, created_at: post.created_at, picture: cover, ...cmsContentDates(post) };
+    });
+  } catch (e) {
+    console.warn('journal notes unavailable', String(e));
+    return [];
+  }
+}
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
@@ -578,13 +596,14 @@ export async function onRequest(context) {
       url.pathname = page.redirect;
       return Response.redirect(url.toString(), 301);
     }
-    return untransformedDocument(request, serve(request, page.lang, { securityHeaders: documentSecurityHeaders }));
+    const projects = serve === serveWebsitePage ? await loadBehanceCatalogue(env, url.origin).catch(() => null) : null;
+    return untransformedDocument(request, serve(request, page.lang, { securityHeaders: documentSecurityHeaders, projects }));
   }
   const r = resolve(url.pathname);
   if (!r) {
     if (isPassthroughPath(url.pathname, request)) {
-      /* a versioned file this release does not carry is served, never cached (_asset-guard.js) */
-      const guarded = await guardAssetVersion(url, next);
+      /* a versioned file this release does not carry is served, never cached, and none is kept uncompressed (_asset-guard.js) */
+      const guarded = await guardAssetVersion(url, next) || await guardCompression(url, request, next);
       return guarded || next();
     }
     return serveNotFound(request, url, env);
@@ -628,7 +647,7 @@ export async function onRequest(context) {
       meta = { t: headline + ' — ' + (AUTHOR_NAME[r.lang] || AUTHOR_NAME.en),
                d: article.subtitle.trim() || blogD };
       /* The note's own picture, for its data; a link shows the poster with its title, where one is drawn. */
-      const picture = article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=8';
+      const picture = article.cover || SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=9';
       const poster = own ? shareCoverOf(id, r.lang) + '?v=2' : noteCover(id, r.lang, article.title.trim());
       img = poster ? SITE + poster : picture;
       imgSizeUnknown = Boolean(article.cover) && !poster;
@@ -675,7 +694,7 @@ export async function onRequest(context) {
       postJsonLd = [ld, questions].filter(Boolean).map((node) => '<script type="application/ld+json">' + JSON.stringify(node).replace(/</g, '\\u003c') + '</script>').join('');
     } else {
       meta = (OG[r.lang] && OG[r.lang].blog) || OG.en.blog;
-      img  = SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=8';
+      img  = SITE + '/assets/covers/' + r.lang + '-blog.jpg?v=9';
     }
   } else if (r.key === 'behanceproject') {
     /* Project pages read the same published catalogue as the Behance room.
@@ -697,16 +716,14 @@ export async function onRequest(context) {
     r.segment = project.segment;
     r.canon = SITE + canonicalPath;
     const author = AUTHOR_NAME[r.lang] || AUTHOR_NAME.en;
-    const roomMeta = (OG[r.lang] && OG[r.lang].behance) || OG.en.behance;
     /* Two project titles already open with the owner's name. */
     const named = /Barakat Qurtas/i.test(project.title) || project.title.includes(author);
-    /* A project named like a Design tab ("Social Media") says where it is; a project
-       without its own paragraph still opens its description with its own name, so
-       no two project pages share one title or one description. */
+    /* A project named like a Design tab ("Social Media") says where it is, so no two project
+       pages share one title; its description says what it is, in the page's language. */
     const baseTitle = named ? project.title : project.title + ' — ' + author;
     const sameAsRoom = Object.values(OG[r.lang] || OG.en).some((entry) => entry && entry.t === baseTitle);
     meta = { t: sameAsRoom ? project.title + ' · Behance — ' + author : baseTitle,
-             d: shortDescription(project.about[0] || '') || shortDescription(project.title + ' — ' + roomMeta.d) };
+             d: projectDescription(project, r.lang) };
     const poster = projectCover(project);
     if (poster) img = SITE + poster;
     else if (project.cover) {
@@ -714,7 +731,7 @@ export async function onRequest(context) {
       imgType = project.cover.type;
       imgSize = { w: project.cover.w, h: project.cover.h };
     } else {
-      img = SITE + '/assets/covers/' + r.lang + '-behance.jpg?v=8';
+      img = SITE + '/assets/covers/' + r.lang + '-behance.jpg?v=9';
     }
     const images = [...new Set([project.cover && project.cover.src, ...project.images].filter(Boolean))]
       .map((src) => SITE + src);
@@ -738,7 +755,7 @@ export async function onRequest(context) {
     postJsonLd = '<script type="application/ld+json">' + JSON.stringify(ld).replace(/</g, '\\u003c') + '</script>';
   } else {
     meta = (OG[r.lang] && OG[r.lang][r.key]) || OG.en[r.key] || OG.en.home;
-    img  = SITE + '/assets/covers/' + r.lang + '-' + r.key + '.jpg?v=8';
+    img  = SITE + '/assets/covers/' + r.lang + '-' + r.key + '.jpg?v=9';
     search = (SEARCH_COPY[r.lang] && SEARCH_COPY[r.lang][r.key]) || SEARCH_COPY.en[r.key] || null;
   }
   const page = search || meta;
@@ -801,7 +818,12 @@ export async function onRequest(context) {
   const addNonce = { element(el) { el.setAttribute('nonce', nonce); } };
 
   try {
-    const shell = await env.ASSETS.fetch(new URL('/index.html', url.origin));
+    /* Every page holds the Behance room's number and links to a project; the journal lists its notes. */
+    const [shell, behance, notes] = await Promise.all([
+      env.ASSETS.fetch(new URL('/index.html', url.origin)),
+      loadBehanceCatalogue(env, url.origin).catch((e) => { console.warn('behance catalogue unavailable', String(e)); return null; }),
+      r.key === 'blog' ? studioNotes(env, r.lang) : []
+    ]);
     if (!shell.ok) return serveUnavailable(request);
     const rewriter = new HTMLRewriter()
       .on('script',                           addNonce)
@@ -819,6 +841,9 @@ export async function onRequest(context) {
       .on('meta[property="og:image:alt"]',    setContent(meta.t))
       .on('meta[property="og:url"]',          setContent(r.canon))
       .on('meta[property="og:locale"]',       setContent(LOCALE[r.lang] || 'en_US'))
+      .on('meta[property="og:locale:alternate"]', { element(el) {
+        if (el.getAttribute('content') === LOCALE[r.lang]) el.setAttribute('content', LOCALE.en);
+      } })
       .on('meta[name="twitter:title"]',       setContent(meta.t))
       .on('meta[name="twitter:description"]', setContent(meta.d))
       .on('meta[name="twitter:image"]',       setContent(img))
@@ -885,6 +910,15 @@ export async function onRequest(context) {
               el.setAttribute('class', cls.join(' '));
             } });
     }
+    /* One h1, and it names the page's subject. The shell holds every room and each of them has a title
+       of its own, so all pages went out with the same six h1, none of them the tab's or the project's.
+       Classes carry the look and the scripts, so only the level changes; showRoom (main.js) gives the
+       title of an opened room its level again, and the home's title keeps its own here. */
+    const titled = TABS.includes(r.key) || r.key === 'behanceproject' || r.key === 'blogpost' ? '' : openRoom;
+    for (const room of ALL_ROOMS) if (room !== titled) rewriter.on('#' + room + ' h1', { element(el) {
+      el.tagName = 'h2';
+      if (room === 'design') el.setAttribute('aria-level', '1');
+    } });
     rewriter.on('html', { element(el) {
       el.setAttribute('data-room', openRoom);
       el.setAttribute('data-initial-route', r.key === 'home' ? 'home' : openRoom);
@@ -904,7 +938,10 @@ export async function onRequest(context) {
       } });
       const tabMeta = (LOCALIZED_TAB_META[r.lang] || LOCALIZED_TAB_META.en)[activeTab];
       if (tabMeta) {
-        rewriter.on('#tabHeaderTitle', setText(tabMeta.title));
+        rewriter.on('#tabHeaderTitle', { element(el) {
+          if (!titled) el.tagName = 'h1';
+          el.setInnerContent(tabMeta.title);
+        } });
         rewriter.on('#tabHeaderDesc', setText(tabMeta.desc));
         rewriter.on('#tabHeaderNote', setText(tabMeta.note));
       }
@@ -914,7 +951,24 @@ export async function onRequest(context) {
         if (works) rewriter.on('#grid', { element(el) { el.append(works, { html: true }); } });
       } catch (e) { console.warn('tab works unavailable', String(e)); }
     }
-    if (r.key === 'blog') rewriter.on('#blogList', { element(el) { el.append(journalLinks(r.lang), { html: true }); } });
+    if (r.key === 'blog') rewriter.on('#blogList', { element(el) { el.append(journalLinks(r.lang, notes), { html: true }); } });
+    if (behance) {
+      rewriter.on('#behanceCount', setText(countIn(behance.projects.length, r.lang)));
+      /* The address of a project follows its title on Behance; the browser keeps its language (syncRouteHrefs). */
+      rewriter.on('a[href^="/behance/"]', { element(el) {
+        const path = projectPath(el.getAttribute('href'), behance);
+        el.setAttribute('data-lang-href', path);
+        el.setAttribute('href', LANG_PREFIX[r.lang] + path);
+      } });
+      if (openRoom === 'behance') {
+        const project = behance.byId.get(r.id) || null;
+        rewriter.on('#behanceGrid', { element(el) { el.append(projectLinks(behance.projects, r.lang, project), { html: true }); } });
+        if (project) rewriter.on('#bhvInfoTitle', { element(el) {
+          el.tagName = 'h1';
+          el.setInnerContent(project.title);
+        } });
+      }
+    }
     /* A language's pages link to that language's pages. The browser already
        rewrites these links after it starts (main.js syncRouteHrefs); a crawler
        reading /ku saw only English URLs. Work pages and the archive are
@@ -962,7 +1016,7 @@ export async function onRequest(context) {
       const value = copy[el.getAttribute('data-i18n-opt')];
       if (value !== undefined) el.setInnerContent(value);
     } });
-    rewritePageSchema(rewriter, r, page, LOCALIZED_COPY[r.lang] || LOCALIZED_COPY.en);
+    rewritePageSchema(rewriter, r, page, LOCALIZED_COPY[r.lang] || LOCALIZED_COPY.en, { picture: img, notes });
     if (publishedPost) rewriteArticleContent(rewriter, publishedPost, r.lang, { nonce, dictionary: copy, html: publishedPost.words?.html });
     await rewritePublicPortrait(rewriter, env.DB);
     const out = rewriter.transform(shell);

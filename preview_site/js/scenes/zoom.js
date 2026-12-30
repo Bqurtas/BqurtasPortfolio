@@ -396,6 +396,7 @@
       render,
       reset,
       focusProgress,
+      focusExact: true,
       destroy() {
         if (typeof unLanguage === 'function') unLanguage();
         reset();

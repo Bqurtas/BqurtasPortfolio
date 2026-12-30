@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = '784d283c1b7e'; // generated from this worker and the app shell
+const SW_VERSION = 'f65e2e4c7e9c'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -36,18 +36,18 @@ async function cachedEntry(request) {
    remain network-first, so this copy is only an offline fallback. */
 const PRECACHE_ASSETS = [
   '/index.html',
-  '/css/modern-framer.min.css?v=3db6e4e68671',
-  '/css/style.v417.min.css?v=fce282973c80',
+  '/css/modern-framer.min.css?v=e55f26b45101',
+  '/css/style.v417.min.css?v=1e552f711448',
   '/css/fonts.css?v=ea1924c4a69b',
-  '/css/experience.min.css?v=904b6a5e2342',
-  '/js/main.v420.min.js?v=afb00782fb62',
-  '/js/gallery.v420.min.js?v=36169ae7afd7',
-  '/js/i18n.v420.min.js?v=f7360f4beb96',
-  '/js/motion.01ac3ac59465.min.js?v=01ac3ac59465',
-  '/js/lux.min.js?v=2484ce382503',
-  '/js/recent-work.min.js?v=04ec538ac01b',
-  '/js/recent-publications.js?v=d3ac44cb74ab',
-  '/js/hero-work-trail.min.js?v=21fa4cf951ac',
+  '/css/experience.min.css?v=72581abba88b',
+  '/js/main.v420.min.js?v=1997af5a704d',
+  '/js/gallery.v420.min.js?v=755bfc1b225c',
+  '/js/i18n.v420.min.js?v=942cabba1ee4',
+  '/js/motion.ad00a6a02f30.min.js?v=ad00a6a02f30',
+  '/js/lux.min.js?v=6e65c8cbf054',
+  '/js/recent-work.min.js?v=5660908b334f',
+  '/js/recent-publications.js?v=2d07a9d106cd',
+  '/js/hero-work-trail.min.js?v=ae74bb6951a0',
   '/css/recent-work.min.css?v=4edfd0432833',
   '/css/hero-work-trail.min.css?v=5ed5f94cd1bc',
   '/site.webmanifest?v=f301868b35e4',
@@ -61,7 +61,11 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       const results = await Promise.allSettled(
-        PRECACHE_ASSETS.map((asset) => cache.add(asset))
+        PRECACHE_ASSETS.map(async (asset) => {
+          await cache.add(asset);
+          // An edge still on another release marks its answer (functions/_asset-guard.js): never keep it.
+          if ((await cache.match(asset))?.headers.get('X-Asset-Version') === 'mismatch') await cache.delete(asset);
+        })
       );
       const failed = results
         .map((result, index) => result.status === 'rejected' ? PRECACHE_ASSETS[index] : '')
@@ -134,14 +138,15 @@ self.addEventListener('fetch', (event) => {
             && /\btext\/html\b/i.test(response.headers.get('Content-Type') || '')) {
             try {
               const cache = await caches.open(CACHE_NAME);
-              await cache.put(DOC_FALLBACK, response.clone());
+              // An article or a project is kept under its own address; only a room renews the shared page.
+              await cache.put(/\/(?:blog|behance)\/[^/]+\/?$/.test(url.pathname) ? url.pathname : DOC_FALLBACK, response.clone());
             } catch (cacheError) {
               console.warn('Could not refresh the offline document');
             }
           }
           return response;
         } catch (error) {
-          const offline = await cachedEntry(DOC_FALLBACK);
+          const offline = await cachedEntry(url.pathname) || await cachedEntry(DOC_FALLBACK);
           if (!offline) return Response.error();
           /* The precached /index.html arrives through the host's redirect to /,
              and a redirected response may not answer a navigation: hand over
@@ -184,7 +189,8 @@ self.addEventListener('fetch', (event) => {
       if (cachedResponse && fingerprinted && !networkFirst) return cachedResponse;
 
       const network = fetch(request).then(async (networkResponse) => {
-        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type === 'opaque') {
+        if (!networkResponse || networkResponse.status !== 200 || networkResponse.type === 'opaque'
+          || networkResponse.headers.get('X-Asset-Version') === 'mismatch') {
           return networkResponse;
         }
         try {

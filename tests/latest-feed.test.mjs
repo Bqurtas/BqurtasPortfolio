@@ -68,6 +68,13 @@ test('one same-origin feed includes recent canonical images, films, pins and pos
   assert.equal((await latestFeed(env, 'https://bqurtas.com', NOW + LATEST_WEEK + 1001)).works.length, 0);
 });
 
+test('a new mark of the ticker is announced under Logo, the tab that shows it', async t => {
+  const env = environment(t, { images: [{ path: 'TickerLogo/TickerLogo1.webp', width: 300, height: 300, date: stamp(1000), hash: 'c'.repeat(16) }], videos: [] });
+  await ensureCms(env.DB);
+  const { works } = await latestFeed(env, 'https://bqurtas.com', NOW);
+  assert.deepEqual(works.map(work => [work.coll, work.index, work.cat]), [['tickerlogo', 1, 'logo']]);
+});
+
 test('a whole set of articles on one day gives the panel its first six, with their small covers, for one week', async t => {
   const env = environment(t, { images: [], videos: [] });
   await ensureCms(env.DB);

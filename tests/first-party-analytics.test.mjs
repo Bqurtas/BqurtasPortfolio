@@ -49,6 +49,27 @@ test('opening and closing journal entries through History counts each visible pa
   assert.equal(page.sent.length, 3);
 });
 
+test('an article of the journal counts under its name, in every language; an invented one does not', async () => {
+  for (const pathname of ['/blog/kurdish-font-test', '/ku/blog/golden-hour-in-erbil']) {
+    const page = fixture({ pathname }); page.flush();
+    assert.deepEqual(page.sent.map(hit => hit.data.p), [pathname]);
+  }
+  const { onRequestPost } = await import('../functions/api/hit.js');
+  const store = async (p) => {
+    const rows = [];
+    const statement = (sql) => ({
+      bind: (...values) => ({ run: async () => { if (/INSERT INTO hits/.test(sql)) rows.push(values[1]); return { meta:{ changes:1 } }; }, first: async () => ({ count:1, n:1, total:1 }), all: async () => ({ results:[] }) }),
+      run: async () => ({ meta:{ changes:1 } }), first: async () => ({ count:1, n:1 }), all: async () => ({ results:[] })
+    });
+    const env = { DB:{ prepare:statement, batch: async (list) => list.map(() => ({ results:[], meta:{ changes:1 } })) }, ANALYTICS_SALT:'x'.repeat(40), RATE_LIMITER:{ limit: async () => ({ success:true }) } };
+    await onRequestPost({ env, request: new Request('https://bqurtas.com/api/hit', { method:'POST', body:JSON.stringify({ p, l:'ku' }),
+      headers:{ Origin:'https://bqurtas.com', 'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 20_0 like Mac OS X)', 'CF-Connecting-IP':'203.0.113.7', 'Content-Type':'text/plain' } }) });
+    return rows;
+  };
+  assert.deepEqual(await store('/ku/blog/kurdish-font-test'), ['/ku/blog/kurdish-font-test']);
+  assert.deepEqual(await store('/blog/no-such-article'), []);
+});
+
 test('standalone archive and artwork visits use the identical DNT/GPC-aware client', async () => {
   assert.equal(source, ANALYTICS_CLIENT_JS, 'one authored source drives inline work pages and the public client');
   const { motionScript } = await archiveAssets();

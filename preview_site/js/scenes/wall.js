@@ -100,6 +100,10 @@
     const nameEl = stage.querySelector('.sx-wall-name');
     const nameNode = textOf(nameEl);
     const countNode = textOf(stage.querySelector('.sx-wall-n'));
+    let sumAll = 0;
+    /* Sorani and Arabic count in their own digits, like the words round the sum. */
+    const own = (text) => (/^(ku|ar)$/.test(ctx && typeof ctx.lang === 'function' ? ctx.lang() : '')
+      ? String(text).replace(/[0-9]/g, (n) => '٠١٢٣٤٥٦٧٨٩'[n]) : String(text));
 
     const memo = new WeakMap();
     function put(el, prop, value) {
@@ -179,8 +183,8 @@
       tiles = made;
       live = tiles.length > 0;
       if (countNode && typeof works.counts === 'function') {
-        const all = works.counts().all;
-        if (all > 0) countNode.data = String(all);
+        sumAll = works.counts().all;
+        if (sumAll > 0) countNode.data = own(sumAll);
       }
       if (view.offsetWidth) layout();
       if (ctx && ctx.wake) ctx.wake();
@@ -329,7 +333,7 @@
     function setName(work) {
       if (work === nameWork) return;
       nameWork = work;
-      const label = work && works && typeof works.title === 'function' ? works.title(work) : '';
+      const label = work && works && typeof works.title === 'function' ? works.title(work, nameNode && nameNode.parentElement) : '';
       if (nameNode && label !== nameShown) {
         nameNode.data = label;
         nameShown = label;
@@ -448,6 +452,7 @@
     let unLanguage = null;
     if (ctx && typeof ctx.onLanguage === 'function') {
       unLanguage = ctx.onLanguage(() => {
+        if (countNode && sumAll > 0) countNode.data = own(sumAll);
         const w = nameWork;
         nameWork = null;
         nameShown = '';

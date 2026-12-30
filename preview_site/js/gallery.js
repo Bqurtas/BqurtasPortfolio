@@ -15,6 +15,7 @@ window.BQ_GALLERY = {
 
   /* Each collection: folder, file prefix, extension, count,
      cat = data-cat used for tab filtering (defaults to key),
+     tab = the tab that shows the collection where its cat is no tab of its own,
      tag = display label, icon = FA class, title = card heading */
   COLLECTIONS: {
     general:     { folder: 'GeneralDesign', prefix: 'GDesign',     ext: 'webp', count: 84,  cat: 'general',     tag: 'Design',        icon: 'fa-grip',           title: 'Design' },
@@ -23,7 +24,7 @@ window.BQ_GALLERY = {
     posters:     { folder: 'Poster',        prefix: 'Poster',      ext: 'webp', count: 18,  cat: 'posters',     tag: 'Poster',        icon: 'fa-image',          title: 'Poster' },
     social:      { folder: 'SocialMedia',   prefix: 'SMedia',      ext: 'webp', count: 19,  cat: 'social',      tag: 'Social',        icon: 'fa-hashtag',        title: 'Social Media' },
     logo:        { folder: 'LogoDesign',    prefix: 'Logo',        ext: 'webp', count: 28,  cat: 'logo',        tag: 'Logo',          icon: 'fa-pen-nib',        title: 'Logo' },
-    tickerlogo:  { folder: 'TickerLogo',    prefix: 'TickerLogo',  ext: 'webp', count: 8,   cat: 'tickerlogo',  tag: 'Logo',          icon: 'fa-pen-nib',        title: 'Ticker Logo',
+    tickerlogo:  { folder: 'TickerLogo',    prefix: 'TickerLogo',  ext: 'webp', count: 8,   cat: 'tickerlogo',  tag: 'Logo',          icon: 'fa-pen-nib',        title: 'Ticker Logo', tab: 'logo',
                    files: ['TickerLogo2.webp','TickerLogo3.webp','TickerLogo5.webp','TickerLogo6.webp','TickerLogo9.webp','TickerLogo10.webp','TickerLogo12.webp','TickerLogo13.webp'] },
     events:      { folder: 'EventandCon',   prefix: 'Event',       ext: 'webp', count: 16,  cat: 'events',      tag: 'Events',        icon: 'fa-calendar-day',   title: 'Event' },
     business:    { folder: 'Businesscard',  prefix: 'Bcard',       ext: 'webp', count: 11,  cat: 'stationery',  tag: 'Business Card', icon: 'fa-id-card',        title: 'Business Card' },
@@ -34,6 +35,11 @@ window.BQ_GALLERY = {
     flex:        { folder: 'Flex',          prefix: 'Flex',        ext: 'webp', count: 13,  cat: 'other',       tag: 'Other',         icon: 'fa-ellipsis',       title: 'Flex' },
     video:       { folder: 'Videos',        prefix: 'Videos',      ext: 'mp4',  count: 30,  cat: 'video',       tag: 'Video',         icon: 'fa-video',          title: 'Video' },
   },
+
+  /* A picture filed in two folders is one work with one page. The first collection of this list
+     that holds it owns it, "general" last (the same order as works.js and the server's catalogue). */
+  CANONICAL_ORDER: ['official', 'book', 'image', 'logo', 'posters', 'social', 'events',
+    'business', 'invoices', 'flex', 'video', 'other', 'certificate', 'tickerlogo', 'general'],
 
   /* Original images and films use the same first-party endpoint as their
      work pages. Cloudflare serves the allowlisted GitHub files and byte ranges. */
@@ -84,7 +90,7 @@ window.BQ_GALLERY = {
   items(coll) {
     const c   = this.COLLECTIONS[coll];
     if (!c) return [];
-    const cat = c.cat || coll;
+    const cat = c.tab || c.cat || coll;
     const n   = Array.isArray(c.files) ? c.files.length : c.count;
     const out = [];
     for (let i = 1; i <= n; i++) {
@@ -100,6 +106,7 @@ window.BQ_GALLERY = {
         height: metadata?.height || 0,
         poster: metadata?.poster || '',
         name: metadata?.name || null,
+        copyOf: metadata?.copyOf || '',   // 'coll/index' of the work this second copy repeats
         title:  `${c.title} ${String(index).padStart(2, '0')}`,
         titlePrefix: c.title,
         tag: c.tag, icon: c.icon,
@@ -121,7 +128,7 @@ window.BQ_GALLERY = {
       const timeout = setTimeout(() => controller.abort(), 8000);
       try {
       const response = await fetch('assets/gallery-manifest.json?v=403', {
-        cache: force ? 'reload' : 'no-cache', signal: controller.signal,
+        cache: force ? 'reload' : 'default', signal: controller.signal,
       });
       if (!response.ok) throw new Error('gallery manifest unavailable');
       const manifest = await response.json();
@@ -157,12 +164,19 @@ window.BQ_GALLERY = {
           width: record.width,
           height: record.height,
           name: named(record) || nameByHash.get(record.hash) || null,
+          hash: record.hash,
           // Only the exact first-party frame generated for this film is used.
           poster: record.poster === `/assets/thumbs/${record.path.replace(/\.(mp4|webm|mov)$/i, '.jpg')}`
             ? record.poster : '',
         });
       });
       if (records.length && !seen.size) throw new Error('gallery manifest has no valid media');
+      const owners = new Map();
+      this.CANONICAL_ORDER.forEach(key => (byFolder[this.COLLECTIONS[key].folder] || []).forEach(record => {
+        if (!/^[0-9a-f]{16}$/.test(record.hash)) return;
+        if (owners.has(record.hash)) record.copyOf = owners.get(record.hash);
+        else owners.set(record.hash, `${key}/${record.index}`);
+      }));
       for (const key of Object.keys(this.COLLECTIONS)) {
         const collection = this.COLLECTIONS[key];
         const list = byFolder[collection.folder] || [];
@@ -419,7 +433,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const ORDER = [
     'general','official','book','image','logo',
     'posters','social','events','business','invoices',
-    'flex','video','other','certificate'
+    'flex','video','other','certificate','tickerlogo'
   ];
 
   const videoPreviews = window.BQ_GALLERY.createVideoPreviews({ root: grid.closest('.work-vp') });
@@ -548,7 +562,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const entries = [];
     ORDER.forEach(coll => {
       window.BQ_GALLERY.items(coll).forEach(item => {
-        entries.push({ el: null, item, cat: item.cat, type: item.type, coll: item.coll });
+        // A second copy has no card: its picture stands in its own category, with its name.
+        if (item.copyOf) return;
+        entries.push({ el: null, item, cat: item.cat, type: item.type, coll: item.coll,
+          get title() { return galTitle(item.coll, item.index, item.titlePrefix || item.tag); } });
       });
     });
     return entries;

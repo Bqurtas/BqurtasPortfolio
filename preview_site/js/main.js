@@ -275,6 +275,17 @@ window.__bqPageWidth = () => ((window.visualViewport?.scale || 1) > 1.001
   window.addEventListener('orientationchange', () => { turn(); flush(); }, { passive: true });
 })();
 
+/* The focus a script moves shows its ring only where the visitor's own focus had one: a click or a
+   tap leaves none, but Safari draws it for every focus a script gives, and Chrome after any key. */
+window.__bqRing = (el) => { try { return Boolean(el?.matches?.(':focus-visible')); } catch (e) { return false; } };
+window.__bqFocus = (el, ring, frames = 10) => {
+  el.focus({ preventScroll: true, focusVisible: ring });
+  const on = document.activeElement;
+  if (on === el) { if (!ring && window.__bqRing(el)) el.blur(); return; }   // an engine that does not know focusVisible
+  // What is just opening is hidden for a frame or two and takes no focus yet.
+  if (frames && (!on || on === document.body || on.closest?.('[inert]'))) requestAnimationFrame(() => window.__bqFocus(el, ring, frames - 1));
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- THEME (dark / light) — toggle switch ---------- */
@@ -336,6 +347,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const room = document.body.dataset.room || document.documentElement.dataset.room || 'design';
     /* An open article names the page (writeReader, enhance.js). Its list may come late or not at all. */
     if (room === 'blog' && document.getElementById('reader')?.classList.contains('is-open')) return;
+    /* So does an open Behance project (open, behance.js), and on a project's own address the server has. */
+    if (room === 'behance' && (document.documentElement.classList.contains('bh-viewer-open')
+      || /\/behance\/\d/.test(location.pathname))) return;
     /* An open Design Room tab keeps the title the server sent for
        /design/<tab>; the room's own title belongs to All Work. */
     const tab = room === 'portfolio' ? document.querySelector('#portfolio .tab.is-active[data-filter]') : null;
@@ -887,6 +901,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuPageState = new Map();
   let menuStageHidden = null;
   let lastMenuTrigger = null;
+  let lastMenuRing = false;
   let menuFrame = 0;
 
   const setMenuPageUnavailable = (unavailable) => {
@@ -1004,6 +1019,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (open) {
       clearMenuCloseWait();
       lastMenuTrigger = trigger || document.activeElement;
+      lastMenuRing = window.__bqRing(lastMenuTrigger);
       const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
       /* Keep the native document position and scale its visible slice. The
          origin offset survives closing so returning from scale(.8) to 1 does
@@ -1036,6 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Read the destination at completion: a route selected while this menu
       // is closing must replace the old page's saved reading position.
       const closeCycle = ++menuCloseCycle;
+      let returnTo = null;
       const finishClose = () => {
         if (closeCycle !== menuCloseCycle || !mobileMenu.classList.contains('is-closing')) return;
         clearMenuCloseWait();
@@ -1053,6 +1070,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         menuScrollY = 0;
         document.dispatchEvent(new CustomEvent('bq:menu-closed'));
+        /* The bar of a phone or a tablet was hidden until here and its button took no focus above. */
+        const on = document.activeElement;
+        if (returnTo && (!on || on === document.body || mobileMenu.contains(on))) window.__bqFocus(returnTo, lastMenuRing);
       };
       /* The phone slide and desktop wipe have different durations. Clearing
          their guards at a fixed 840ms measured the desktop page mid-transition
@@ -1073,6 +1093,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // users from a language/chat button back to the menu button as it closes.
       if (focusIsInMenu && lastMenuTrigger && document.contains(lastMenuTrigger)) {
         try { lastMenuTrigger.focus({ preventScroll: true }); } catch (e) { lastMenuTrigger.focus(); }
+        returnTo = lastMenuTrigger;
       }
       lastMenuTrigger = null;
     }
@@ -1553,9 +1574,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const d = window.BQ_DICT || {};
     const infoT = d['lm.info'] || '{shown} / {total} — {rem} remaining';
     const loadT = d['lm.load'] || 'Load {n} more';
-    if (info) info.textContent = infoT.replace('{shown}', currentShown).replace('{total}', total).replace('{rem}', remaining);
+    /* Sorani and Arabic count in their own digits, like the cards above the counter. */
+    const own = (text) => (/^(ku|ar)$/.test(document.documentElement.dataset.lang || '') ? text.replace(/[0-9]/g, (n) => '٠١٢٣٤٥٦٧٨٩'[n]) : text);
+    if (info) info.textContent = own(infoT.replace('{shown}', currentShown).replace('{total}', total).replace('{rem}', remaining));
     if (btn)  btn.style.display = remaining > 0 ? 'inline-flex' : 'none';
-    if (btnT) btnT.textContent  = loadT.replace('{n}', Math.min(remaining, PAGE_SIZE));
+    if (btnT) btnT.textContent  = own(loadT.replace('{n}', Math.min(remaining, PAGE_SIZE)));
     // Show-less / collapse appear once the viewer has loaded past the first batch
     const less = document.getElementById('loadLessBtn');
     const coll = document.getElementById('loadCollapseBtn');
@@ -2428,6 +2451,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const show = (index, focus = false) => {
       if (!pool.length) return;
       const opening = !isOpen();
+      const ring = window.__bqRing(document.activeElement);
       if (opening) {
         lastFocus = document.activeElement;
         savedOverflow = document.body.style.overflow;
@@ -2497,7 +2521,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // A stalled connection leaves a usable retry control instead of an
       // indefinite blank modal. A later successful load still clears it.
       loadTimer = setTimeout(failed, 20000);
-      if (opening || focus) requestAnimationFrame(() => { if (isOpen()) closeBtn.focus({ preventScroll: true }); });
+      if (opening || focus) requestAnimationFrame(() => { if (isOpen()) window.__bqFocus(closeBtn, ring); });
     };
     const openPool = (items, index = 0) => {
       if (!Array.isArray(items) || !items.length) return;
@@ -2564,13 +2588,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       // Masonry columns rearrange the DOM. Follow catalogue order so previous
       // and next remain predictable after filtering or changing screen width.
-      const cards = matchingCards().map(entry => entry.el).filter(element => element?.isConnected);
-      const items = cards.map(element => ({
-        full: element.dataset.full, title: element.dataset.title,
-        raw: element.dataset.raw,
-        type: element.dataset.type || 'image', sourceEl: element,
+      // Works whose cards are not loaded yet count too: the number here is the number of the tab.
+      const entries = matchingCards();
+      const items = entries.map(entry => (entry.el ? {
+        full: entry.el.dataset.full, title: entry.el.dataset.title,
+        raw: entry.el.dataset.raw,
+        type: entry.el.dataset.type || 'image', sourceEl: entry.el,
+      } : {
+        full: entry.item.url, raw: entry.item.rawUrl, type: entry.item.type,
+        named: !!entry.item.name, get title() { return entry.title; },
       }));
-      openPool(items, Math.max(0, cards.indexOf(card)));
+      openPool(items, Math.max(0, entries.findIndex(entry => entry.el === card)));
     });
   };
 
@@ -3807,6 +3835,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         const start = deck.first ? 0 : Math.max(0, anchor);
         const distance = state.length + state.hold;
         const offset = window.scrollY - start;
+        /* A scene whose pieces pass by (focusExact) shows one only round its own point: land exactly there. */
+        if (renderer?.focusExact && at < 1) return Math.round(start + state.length * at);
         if (offset >= state.length * at - 0.5 && offset <= distance + 0.5) return window.scrollY;
         return Math.round(start + distance * at);
       },
@@ -4104,7 +4134,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       });
       return;
     }
-    const paper = target.closest('.paper-scroll.is-window-driven, .paper-scroll.is-scene-driven');
+    const paper = target.closest('.paper-scroll.is-window-driven, .paper-scroll.is-scene-driven, .is-paper-open > .paper-scroll');
     if (!paper) return;
     // A scene moves the page for keyboard focus only: a click or a tap already
     // targets what is on screen, wherever the scene stands.
@@ -4130,6 +4160,15 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     window.visualViewport?.addEventListener?.('resize', () => { frameVh = 0; }, { passive: true });
   }
 
+  /* A covered paper is closed to the keyboard, so Shift+Tab jumped over all of them into the menu
+     bar. For that key they open: the browser finds the control before this one, the page follows the
+     focus in the next frame (above), and one frame later what is covered there closes again. */
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !event.shiftKey || event.defaultPrevented) return;
+    const on = document.activeElement;
+    if (!on || on === document.body || on.closest('.paper-sheet')) paperStacks.forEach((stack) => stack.open());
+  });
+
   const bindStack = (root, sheets, { requireActive, terminalSheet = null } = {}) => {
     if (!root || sheets.length < 1) return;
     /* Scene cards of this deck (data-scene): never the portfolio track, which
@@ -4145,7 +4184,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         }));
       }
     });
-    paperStacks.push({ root, sheets, requireActive });
+    paperStacks.push({ root, sheets, requireActive, open: () => openCovered() });
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let measureFrame = 0;
@@ -4245,6 +4284,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     const DEEP_LEAD = 24;
     const DEEP_AHEAD = 2;
     const DEEP_REST = 300;
+    let opened = false;   // for one Shift+Tab, see openCovered
     let deepBelow = 0;
     let deepReached = 0;
     let deepY = null;
@@ -4261,7 +4301,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         const floor = Math.max(0, reached - DEEP_AHEAD);
         while (ahead > floor && metrics[ahead].naturalTop + lead > pin + 1) ahead -= 1;
       }
-      const below = Math.max(0, ahead - DEEP_KEEP);
+      const below = opened ? 0 : Math.max(0, ahead - DEEP_KEEP);
       const newer = reached > deepReached;
       deepReached = reached;
       if (below === deepBelow) return;
@@ -4372,7 +4412,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       if (sheets.length < 2 && !terminalSheet) return;
 
       const applyCoverage = (curr, nextTop, toned = true) => {
-        const fullyCovered = nextTop <= pin + 0.75;
+        const fullyCovered = !opened && nextTop <= pin + 0.75;
         const raw = coverProgress(nextTop, pin, vh);
         const out = motionOff ? '0' : ease(raw).toFixed(4);
         const fade = motionOff ? '0' : fadeFrom(raw).toFixed(4);
@@ -4422,6 +4462,23 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
 
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    /* .is-paper-open keeps a transition from holding the contents back for a frame. */
+    let closing = 0;
+    const openCovered = () => {
+      if (inactive() || (!opened && !sheets.some((sheet) => sheet.inert))) return;
+      sheets.forEach((sheet) => { if (sheet.inert) sheet.classList.add('is-paper-open'); });
+      opened = true;
+      render();
+      cancelAnimationFrame(closing);
+      closing = requestAnimationFrame(() => {
+        closing = requestAnimationFrame(() => {
+          opened = false;
+          sheets.forEach((sheet) => sheet.classList.remove('is-paper-open'));
+          render();
+        });
+      });
     };
 
     const captureReadingState = () => {

@@ -160,6 +160,12 @@
   font-size: 13px !important;
   line-height: 1.5 !important;
 }
+/* In Sorani and Arabic the dots of the last letters hang onto the hairline under these words: the
+   hairline goes 5px down, the pictures stay where they are. */
+:root[data-scenes][dir="rtl"] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header {
+  margin-bottom: 7px !important;
+  padding-bottom: 5px !important;
+}
 
 /* ── computer = phone (owner, 2026-11-29: "computer and phone the same; what is on the phone
    is nice"): round glass buttons only, at every width. The names stay in each button for

@@ -40,6 +40,7 @@
       transition: background 0.3s ease, gap 0.3s ease;
     }
     a:hover { background: #000; gap: 16px; }
+    [dir="rtl"] :is(.eyebrow, .num, h1, p, a) { letter-spacing: 0; }
     @media (max-width: 280px), (max-height: 320px) {
       body { align-items: flex-start; min-width: 0; padding: 12px 8px; overflow-y: auto; }
       .wrap { width: 100%; min-width: 0; }
@@ -70,7 +71,7 @@
 </head>
 <body>
   <div class="wrap">
-    <span class="mark">Bq.</span>
+    <span class="mark" dir="ltr">Bq.</span>
     <div class="eyebrow">Error · 404</div>
     <div class="num">4<span>0</span>4</div>
     <h1>This page wandered off.</h1>

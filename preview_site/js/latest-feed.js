@@ -59,5 +59,5 @@
   refresh();
   const resume = () => { if (!document.hidden) { publish(); refresh(); } };
   document.addEventListener('visibilitychange', resume);
-  window.addEventListener('pageshow', resume);
+  window.addEventListener('pageshow', (event) => { if (event.persisted) resume(); });
 }());

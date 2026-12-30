@@ -14,9 +14,8 @@ const catalogueReaders = new Set();
 let cataloguePromise = null;
 const loadRecentCatalogue = () => {
   if (cataloguePromise) return cataloguePromise;
-  const galleryScript = document.querySelector('script[src*="gallery.v420.min.js"]');
-  const version = galleryScript ? new URL(galleryScript.src).searchParams.get('v') : '';
-  const manifestURL = '/assets/gallery-manifest.json' + (version ? '?v=' + encodeURIComponent(version) : '');
+  // The address the page names; gallery.js, works.js and film.js ask for the same one: one address, one download.
+  const manifestURL = document.getElementById('archiveChart')?.dataset.filmManifest || '/assets/gallery-manifest.json';
   const behanceURL = document.getElementById('behance')?.dataset.behanceSrc || '/assets/behance/projects.json';
   const announce = (manifest, catalogue, fresh) => {
     const editions = buildRecentPublications(manifest,catalogue);

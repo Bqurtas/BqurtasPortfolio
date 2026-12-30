@@ -233,12 +233,15 @@
   outline-offset: -2px !important;
 }
 
-/* Kufi runs larger and taller than Fraunces: a smaller size in the same 1.2em slot */
+/* Kufi runs larger and taller than Fraunces: a smaller size in the same 1.2em slot, and a
+   little room under it for the lowest dot of «پ» */
 :root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #split .sx-split-name {
+  box-sizing: border-box !important;
   block-size: 1.4634em !important;
+  padding-block-end: .1em !important;
   font-size: .82em !important;
   font-weight: 400 !important;
-  line-height: 1.4634 !important;
+  line-height: 1.3634 !important;
   letter-spacing: 0 !important;
 }
 
@@ -315,6 +318,11 @@
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-roll > * {
   text-align: start !important;
+}
+
+/* the number is written left to right; beside one column it stands above the word all the same */
+:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--i .sx-split-roll > * {
+  text-align: end !important;
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #split .sx-split-stage.is-one .sx-split-win--k .sx-split-roll > * {
@@ -439,6 +447,7 @@
 
 :root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #split .sx-split-stage.is-two .sx-split-name {
   block-size: 2.9268em !important;
+  padding-block-end: .1em !important;
 }
 
 /* a small box of a window (a page enlarged to 400 %): the word, its rule and its line of text

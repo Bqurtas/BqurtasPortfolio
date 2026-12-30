@@ -74,6 +74,10 @@ export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '',
     Object.assign(article, { title: keepWaw(article.title), subtitle: keepWaw(article.subtitle), paragraphs: article.paragraphs.map(keepWaw) });
   }
   const setText = value => ({ element(el) { el.setInnerContent(value); } });
+  /* On its own page the article comes first: it shows as soon as the styles are in (the gate in
+     index.html), and the rooms behind it are not laid out, nor their pictures fetched, until the
+     reader has taken the page over (roomsBehind, enhance.js). */
+  rewriter.on('html', { element(el) { el.setAttribute('data-article', ''); } });
   rewriter.on('#reader', { element(el) {
     const classes = new Set((el.getAttribute('class') || '').split(/\s+/).filter(Boolean));
     classes.add('is-open');
@@ -134,7 +138,7 @@ export function rewriteArticleContent(rewriter, post, lang = 'en', { nonce = '',
   // This follows the reader's existing is-open state, so closing it restores
   // page scrolling even before the client has fetched its copy of the post.
   if (/^[A-Za-z0-9_-]+$/.test(nonce)) rewriter.on('head', { element(el) {
-    el.append('<style nonce="' + nonce + '">body:has(#reader.is-open){overflow:hidden}</style>', { html: true });
+    el.append('<style nonce="' + nonce + '">body:has(#reader.is-open){overflow:hidden}html[data-article] #bqPageStage{display:none}</style>', { html: true });
   } });
   return rewriter;
 }

@@ -7,6 +7,7 @@
    The words are in _website-copy.js, the document around them in _page-shell.js.
    Every picture is the site itself, photographed on a computer and on a phone.
    ========================================================= */
+import { projectPath } from './_behance-room.js';
 import { WEBSITES, WEBSITES_UPDATED } from './_website-copy.js';
 import { ANSWERS } from './_answers-data.js';
 import { ASSET_VERSIONS } from './_asset-versions.js';
@@ -29,12 +30,12 @@ export const SITES = [
   {
     id: 'kosan', shown: 'kosanh.com', picture: 'kosanh-desktop.webp', languages: ['ckb', 'ar', 'en'],
     url: (lang) => 'https://www.kosanh.com/' + ({ ku: 'ku/', ar: 'ar/' }[lang] || ''),
-    project: '/behance/258104193-kosan-holding-brand-identity-print-website'
+    project: '/behance/258104193'
   },
   {
     id: 'bq', shown: 'bqurtas.com', picture: 'bqurtas-books-desktop.webp', languages: Object.values(LANGUAGES).map(({ tag }) => tag),
     url: (lang) => prefixOf(lang) || '/',
-    project: '/behance/258101757-barakat-qurtas-brand-identity-website'
+    project: '/behance/258101757'
   },
   { id: 'sun', shown: 'sunoferbil.com', picture: 'sunoferbil-desktop.webp', languages: ['en'], url: () => 'https://sunoferbil.com/' }
 ];
@@ -124,7 +125,7 @@ function structuredData(lang, page, canon) {
 
 const outside = (href) => (href.startsWith('https://') ? ' rel="noopener"' : '');
 
-function siteArticle(site, lang, page) {
+function siteArticle(site, lang, page, projects) {
   const copy = page.sites[site.id];
   const href = esc(site.url(lang));
   const facts = copy.facts.map(([name, value]) => `<dt class="mono">${esc(name)}</dt><dd>${esc(value)}</dd>`).join('');
@@ -136,12 +137,12 @@ function siteArticle(site, lang, page) {
           <h3>${esc(copy.name)}</h3>
           <p>${esc(copy.text)}</p>
           <dl class="facts">${facts}</dl>
-          <p class="actions mono"><a class="btn btn--ink" href="${href}"${outside(href)}>${esc(copy.open)}</a>${site.project ? `<a class="btn" href="${prefixOf(lang)}${site.project}">${esc(copy.project)}</a>` : ''}</p>
+          <p class="actions mono"><a class="btn btn--ink" href="${href}"${outside(href)}><span>${esc(copy.open).replace(site.shown, `<span lang="en">${site.shown}</span>`)}</span></a>${site.project ? `<a class="btn" href="${prefixOf(lang)}${projectPath(site.project, projects)}">${esc(copy.project)}</a>` : ''}</p>
         </div>
       </article>`;
 }
 
-function content(lang, page) {
+function content(lang, page, projects) {
   const contact = `${prefixOf(lang)}/contact`;
   const { start } = labelsOf(lang);
   const phones = PHONES.map((phone) => {
@@ -174,7 +175,7 @@ function content(lang, page) {
       <ul class="wd-phones">${phones}</ul>
     </header>
     <section class="wd-sites" id="sites" aria-labelledby="heading-sites">
-      <h2 id="heading-sites">${esc(page.sitesTitle)}</h2>${SITES.map((site) => siteArticle(site, lang, page)).join('')}
+      <h2 id="heading-sites">${esc(page.sitesTitle)}</h2>${SITES.map((site) => siteArticle(site, lang, page, projects)).join('')}
     </section>${group('check', page.checksTitle, `<div class="wd-pairs">${checks}
       </div>`)}${group('steps', page.stepsTitle, `<ol class="wd-steps">${steps}
       </ol>`)}${group('questions', page.questionsTitle, `<div>${questions}
@@ -189,6 +190,6 @@ export function serveWebsitePage(request, lang, helpers) {
     title: page.title, description: page.description, h1: page.h1, labels: labelsOf(lang),
     cover: coverOf(lang), style: WEBSITE_STYLE,
     graph: structuredData(lang, page, SITE + websitePath(lang)),
-    content: content(lang, page)
+    content: content(lang, page, helpers.projects)
   }, helpers);
 }

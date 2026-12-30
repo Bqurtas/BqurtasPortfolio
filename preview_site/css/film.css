@@ -522,6 +522,22 @@
   font-style: italic !important;
   font-weight: 400 !important;
 }
+/* Kurdish and Arabic: these titles stay upright and joined, and their lines stand 1.3 apart, for the
+   marks over and under the letters. What a taller line adds above and below the title is taken back,
+   so its neighbours keep their places. */
+:root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle) {
+  letter-spacing: 0 !important;
+  line-height: 1.3 !important;
+}
+:root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle)::before,
+:root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle)::after { content: ''; display: table; }
+:root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle)::before { margin-block-end: -.13em; }
+:root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle)::after { margin-block-start: -.13em; }
+:root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle) :is(em, em *) { font-style: normal !important; }
+/* The footer's quiet word: the tone it had, in one solid colour. In a translucent one the joins
+   between two letters were painted twice. */
+:root[data-film][dir="rtl"] body .footer #footerCtaTitle#footerCtaTitle em { color: #8b8a89 !important; }
+:root[data-film][dir="rtl"][data-theme="dark"] body .footer #footerCtaTitle#footerCtaTitle em { color: #797977 !important; }
 :root[data-film] #archiveChartTitle {
   font-size: clamp(32px, 2.6vw + 14px, 60px) !important;
   margin: 8px auto 0 !important;
@@ -2873,8 +2889,11 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
     row-gap: clamp(14px, 2.2vh, 24px) !important;
   }
   :root[data-film] body #design#design#design#design .sites-sheet .sites-index { gap: clamp(14px, 1.8vw, 30px) !important; }
-  :root[data-film] body #design#design#design#design .sites-sheet .site-name { font-size: clamp(16px, min(1.35vw, 2.15vh), 22px) !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-  /* (the dot before the word breathes: it needs a little room inside the clipped line) */
+  :root[data-film] body #design#design#design#design .sites-sheet .site-name { font-size: clamp(16px, min(1.35vw, 2.15vh), 22px) !important; overflow: hidden !important; overflow: clip visible !important; text-overflow: ellipsis !important; }
+  :root[data-film][dir="rtl"] body #design#design#design#design .sites-sheet .site-name { line-height: 1.3 !important; }
+  /* (the name is clipped across only, so no letter loses its foot or its marks, and in Sorani and
+     Arabic it stands clear of the marks under it. The dot before the word breathes: it needs a
+     little room inside the clipped line) */
   :root[data-film] body #design#design#design#design .sites-sheet .site-meta { overflow: hidden !important; padding-inline-start: 8px !important; margin-inline-start: -8px !important; padding-block: 6px !important; margin-block: -6px !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-host { display: none !important; }
   :root[data-film] body #design#design#design#design .sites-sheet .site-kind::after { content: none !important; }

@@ -10,6 +10,22 @@
    browser keeps it; the next request, answered by the right release, is cached as usual. */
 import { ASSET_VERSIONS } from './_asset-versions.js';
 
+/* The edge also keeps a file the way its first visitor asked for it. One request without
+   compression left main.js, i18n.js and four more scripts uncompressed for every later visitor of
+   that edge, for a year (seen in Erbil on 2026-12-30: 337 KB instead of 116 KB). What goes to such
+   a client is not kept by the edge; its own cache follows the file's usual rule. */
+export async function guardCompression(url, request, next) {
+  if (!url.searchParams.has('v') || !/\.(?:js|css|json|svg)$/i.test(url.pathname)) return null;
+  // Cloudflare writes its own Accept-Encoding into the request. What the client sent stands in cf, and
+  // nothing stands there for a client that sent none.
+  const asked = request.cf ? request.cf.clientAcceptEncoding || '' : request.headers.get('Accept-Encoding') || '';
+  if (/\b(?:br|gzip|zstd)\b/i.test(asked)) return null;
+  const res = await next();
+  const headers = new Headers(res.headers);
+  headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 export function assetVersionMismatch(url, versions = ASSET_VERSIONS) {
   const v = url.searchParams.get('v');
   if (!v) return false;

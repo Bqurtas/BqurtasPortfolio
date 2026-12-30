@@ -2404,6 +2404,7 @@ html[dir="rtl"] body :is(#bio#bio#bio#bio, #contact#contact#contact#contact, #bl
   font-style: normal !important;
   font-weight: 400 !important;
   color: inherit !important;
+  letter-spacing: 0 !important;
 }
 html[dir="rtl"] body :is(#bio#bio#bio#bio, #contact#contact#contact#contact, #blog#blog#blog#blog, #behance#behance#behance#behance) > .paper-sheet :is(.room-hero-title, .section-title, .bio-block-title, .pitch-head h2, .pitch-head h3, .subscribe-text h3, .subscribe-text h2), html[dir="rtl"] body #portfolio#portfolio#portfolio#portfolio > .paper-sheet :is(.room-hero-title, .section-title, .bio-block-title, .pitch-head h2, .pitch-head h3, .subscribe-text h3, .subscribe-text h2):where(:not(.section.work, .section.work *, .film-archive, .film-archive *)) {
   letter-spacing: 0 !important;
@@ -2759,7 +2760,10 @@ html:root[data-theme="dark"] body .footer.footer-v249 :is(.paper-scroll, .footer
 html:root[data-theme="dark"] body .footer.footer-v249 {
   background: #f4f3ef !important;
 }
-html:root[data-theme="dark"] body .footer.footer-v249 :is(.footer-kicker, .footer-kicker span:not(.footer-live-dot), .footer-cta-title em, .footer-bottom, .footer-bottom span) {
+html:root[data-theme="dark"] body .footer.footer-v249 :is(.footer-kicker, .footer-kicker span:not(.footer-live-dot), .footer-bottom, .footer-bottom span) {
+  color: rgba(20, 20, 20, .62) !important;
+}
+html:root[data-theme="dark"] body .footer.footer-v249 .footer-cta-title em {
   color: rgba(20, 20, 20, .55) !important;
 }
 html:root[data-theme="dark"] body .footer.footer-v249 .footer-bottom {
@@ -4139,6 +4143,17 @@ html body:has(> #reader.is-open) #toTop {
   pointer-events: none !important;
 }
 
+/* On a phone the assistant and the list "Latest" fill the width: this button rested on "send" and
+   took the tap, and on one of the links in the bar's little list. It waits until they are closed. */
+@media (max-width: 560px) {
+  html body:has(> :is(#chat, #latestPanel).is-open) #toTop#toTop,
+  html body:has(> .mobilebar > * > .mobilebar-pop.is-open) #toTop#toTop {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
 /* Consent never disables navigation. Reserve its actual height, including
    translated copy; dialogs still keep their existing focus/visibility rules. */
 html body:has(> #cookieCard.is-shown):not(.menu-open):not(.menu-closing) #toTop.is-shown {
@@ -4223,6 +4238,9 @@ html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers {
 }
 html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers:hover {
   color: #fff !important;
+}
+html:root[data-theme="dark"] body .footer.footer-v249 .footer-bottom .footer-answers:hover {
+  color: #141414 !important;
 }
 html:root[data-theme] body .footer.footer-v249 .footer-bottom .footer-answers:focus-visible {
   outline: 2px solid currentColor !important;
@@ -6161,7 +6179,7 @@ html body #reader#reader .reader-share.is-copied :is(i, small) {
   color: var(--ink) !important;
 }
 html body #reader#reader .reader-comment-form {
-  gap: 12px !important;
+  gap: 12px 10px !important;
 }
 html body #reader#reader .reader-comment-form :is(input, textarea) {
   border: 0 !important;
@@ -6331,6 +6349,10 @@ html body #chat#chat #chatText#chatText {
   padding: 12px 16px !important;
   scrollbar-width: none !important;
 }
+/* the words waiting in a field are read too (4.5:1): the muted ink, and on the dark theme's glass the next one */
+html body #chat#chat#chat #chatText::placeholder { color: var(--ink-muted); opacity: 1; }
+html:not([data-theme="dark"]) body :is(#blogGoInput, #subEmail, #rdCommentName, #rdCommentText)::placeholder { color: var(--ink-muted); opacity: 1; }
+html[data-theme="dark"] body :is(#chatText, #rdCommentName, #rdCommentText)::placeholder { color: var(--ink-soft) !important; }
 html body #chat#chat #chatText#chatText::-webkit-scrollbar {
   display: none !important;
 }
@@ -6437,9 +6459,11 @@ html body .index-row-line {
 html[dir="rtl"] body .index-row-line { transform-origin: right center; }
 html body #bio#bio#bio#bio#bio .index-layout--honors .index-row {
   position: relative !important;
-  opacity: .5;
+  opacity: .78;
   transition: opacity .45s var(--ease) !important;
 }
+html[data-theme="dark"] body #bio#bio#bio#bio#bio .index-layout--honors .index-row { opacity: .62; }
+html body #bio#bio#bio#bio#bio .index-layout--honors .index-row:not(.is-active, :hover, :focus-visible) .index-row-num { color: var(--ink-soft) !important; }
 html body #bio#bio#bio#bio#bio .index-layout--honors .index-row:is(.is-active, :hover, :focus-visible) {
   opacity: 1;
 }
@@ -7230,6 +7254,11 @@ html[dir="rtl"] body #design#design#design#design #services#services#services#se
 html[dir="rtl"] body #design#design#design#design#design :is(.section-title em, .bio-teaser-title em, .sites-title em, .site-num, .journal-row-no, .journal-plate-no),
 html[dir="rtl"] body #portfolio#portfolio#portfolio#portfolio#portfolio :is(.section-title em, .bio-teaser-title em, .sites-title em, .site-num, .journal-row-no, .journal-plate-no):where(.section.work, .section.work *, .film-archive, .film-archive *) {
   font-style: normal !important;
+}
+
+/* Their letters are joined: the space that Latin labels have between letters tears them apart. */
+html[dir="rtl"] body :is(#chat#chat#chat .chat-status, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio .section.work :is(.tab-label, .tab-header-title), #reader#reader#reader :is(.reader-tag, .reader-author small, .reader-like, .reader-share, .reader-engage-count, .reader-comment-form button)) {
+  letter-spacing: 0 !important;
 }
 
 /* The keyboard ring on the Websites plate uses the plate's own light ink. */
@@ -8337,7 +8366,7 @@ html body #behance#behance#behance#behance#behance .behance-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: clamp(26px, 3.4vw, 44px) clamp(14px, 2vw, 26px);
 }
-html body #behance#behance#behance#behance#behance .behance-grid[aria-busy="true"]:empty {
+html body #behance#behance#behance#behance#behance .behance-grid[aria-busy="true"] {
   min-height: 40svh;
 }
 
@@ -8856,6 +8885,11 @@ html[data-theme="dark"] body :is(#langFlyout#langFlyout#langFlyout#langFlyout#la
 html[data-theme="dark"] body :is(#chat#chat#chat#chat#chat, #latestPanel#latestPanel#latestPanel#latestPanel#latestPanel, #cookieCard#cookieCard#cookieCard#cookieCard#cookieCard) {
   background-color: color-mix(in srgb, #141414 96%, transparent) !important;
 }
+/* In the light theme the black footer came through the same glass and took the dark words: the
+   light tint of the lists above. Over the paper the panels look as they did. */
+html:not([data-theme="dark"]) body :is(#chat#chat#chat#chat#chat, #latestPanel#latestPanel#latestPanel#latestPanel#latestPanel, #cookieCard#cookieCard#cookieCard#cookieCard#cookieCard) {
+  background-color: color-mix(in srgb, #f4f3ef 97%, transparent) !important;
+}
 /* In the lowest windows the note's two buttons stay in sight while its words slide
    under them (functions/_visitor-privacy.js), on the note's own colour. */
 @media (max-height: 340px), (max-width: 439.98px) and (max-height: 450px) {
@@ -9333,8 +9367,10 @@ html body #reader#reader#reader .reader-panel {
   padding-right: max(0px, calc(env(safe-area-inset-right, 0px) - 16px - max(0px, (100vw - 760px) / 2))) !important;
 }
 @media (max-height: 520px) {
-  html body #lbOverlay#lbOverlay#lbOverlay .lb-prev { left: max(8px, calc(env(safe-area-inset-left, 0px) + 4px)); }
-  html body #lbOverlay#lbOverlay#lbOverlay .lb-next { right: max(8px, calc(env(safe-area-inset-right, 0px) + 4px)); }
+  html body #lbOverlay#lbOverlay#lbOverlay .lb-prev { inset-inline-start: max(8px, calc(env(safe-area-inset-left, 0px) + 4px)); }
+  html body #lbOverlay#lbOverlay#lbOverlay .lb-next { inset-inline-end: max(8px, calc(env(safe-area-inset-right, 0px) + 4px)); }
+  html[dir="rtl"] body #lbOverlay#lbOverlay#lbOverlay .lb-prev { inset-inline-start: max(8px, calc(env(safe-area-inset-right, 0px) + 4px)); }
+  html[dir="rtl"] body #lbOverlay#lbOverlay#lbOverlay .lb-next { inset-inline-end: max(8px, calc(env(safe-area-inset-left, 0px) + 4px)); }
   html body #bhViewer#bhViewer#bhViewer .bhv-side--prev { inset-inline-start: max(10px, calc(env(safe-area-inset-left, 0px) + 4px)); }
   html body #bhViewer#bhViewer#bhViewer .bhv-side--next { inset-inline-end: max(10px, calc(env(safe-area-inset-right, 0px) + 4px)); }
   html body #bhViewer#bhViewer#bhViewer .bhv-bar { padding-inline: max(clamp(14px, 3vw, 28px), calc(env(safe-area-inset-left, 0px) - 8px)); }

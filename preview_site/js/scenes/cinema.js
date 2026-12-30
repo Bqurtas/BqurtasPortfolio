@@ -85,7 +85,9 @@
     const cutEl = stage.querySelector('.sx-cine-cut');
     const cutNode = textOf(cutEl);
     const line = stage.querySelector('.sx-cine-line');
-    const nameNode = textOf(stage.querySelector('.sx-cine-name'));
+    const titleEl = stage.querySelector('.sx-cine-title');
+    const nameEl = stage.querySelector('.sx-cine-name');
+    const nameNode = textOf(nameEl);
 
     const memo = new WeakMap();
     function put(el, prop, value) {
@@ -150,7 +152,7 @@
       captionFor = -1;
       painted = '';
       live = n > 0;
-      if (W && H) irisCentre();
+      if (W && H) { irisCentre(); fitNames(); }
       if (wantFull) loadFull();
       if (!liveClass) rest();   /* the name in the page's language, also where the card never plays */
       if (ctx && ctx.wake) ctx.wake();
@@ -197,6 +199,7 @@
       W = screen.offsetWidth;
       H = screen.offsetHeight;
       irisCentre();
+      fitNames();
       painted = '';
       if (ctx && ctx.wake) ctx.wake();
     }
@@ -251,15 +254,32 @@
     /* ---------- the caption: the cut and the work's name roll in at each cut ---------- */
     let shownCurrent = -1;
     let captionFor = -1;
+    const nameOf = (f) => (f.work && works && typeof works.title === 'function' ? works.title(f.work, nameEl)
+      : ((f.img && f.img.getAttribute('alt')) || '').split(' — ')[0]);
+    /* a name with a word wider than its place is set as much smaller as that word needs: a word is
+       never broken and never cut (f.k: its share of the size, --sx-cine-k in cinema.css) */
+    function fitNames() {
+      if (!titleEl || !nameNode || !n) return;
+      const shown = nameNode.data, at = captionFor;
+      drop(titleEl, '--sx-cine-k');
+      scenes.forEach((f) => {
+        nameNode.data = nameOf(f);
+        const room = titleEl.clientWidth, need = titleEl.scrollWidth;
+        f.k = need > room + 1 ? (room / need * 0.985).toFixed(3) : '';
+      });
+      nameNode.data = shown;
+      captionFor = -1;
+      if (liveClass) caption(at); else rest();
+    }
     function caption(i) {
       if (i === captionFor || !scenes[i]) return;
       captionFor = i;
       const f = scenes[i];
       const label = LABELS[f.cut];
       if (cutNode) cutNode.data = t(label[0], label[1]);
-      const name = f.work && works && typeof works.title === 'function' ? works.title(f.work)
-        : ((f.img && f.img.getAttribute('alt')) || '').split(' — ')[0];
+      const name = nameOf(f);
       if (nameNode && name) nameNode.data = name;
+      if (f.k) put(titleEl, '--sx-cine-k', f.k); else drop(titleEl, '--sx-cine-k');
     }
     /* at rest the last scene fills the screen: its number, its cut, its name, the reel's end */
     function rest() {
@@ -375,6 +395,7 @@
       render,
       reset,
       focusProgress,
+      focusExact: true,
       destroy() {
         if (typeof unLanguage === 'function') unLanguage();
         reset();

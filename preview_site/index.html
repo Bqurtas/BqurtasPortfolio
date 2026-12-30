@@ -9,29 +9,29 @@
   <base href="/" />
   <!-- Discover the existing blocking sheets before the inline startup CSS.
        Their stylesheet links stay below in the original cascade order. -->
-  <link rel="preload" as="style" href="css/modern-framer.min.css?v=3db6e4e68671" />
+  <link rel="preload" as="style" href="css/modern-framer.min.css?v=e55f26b45101" />
   <link rel="preload" as="style" href="css/fonts.css?v=ea1924c4a69b" />
-  <link rel="preload" as="style" href="css/experience.min.css?v=904b6a5e2342" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=7d5d7f3905e0" />
+  <link rel="preload" as="style" href="css/experience.min.css?v=72581abba88b" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=3a1050eda3c7" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=f7360f4beb96" />
-  <link rel="preload" as="script" href="js/latest-feed.min.js?v=76465997249c" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=afb00782fb62" />
-  <link rel="preload" as="script" href="js/gallery.v420.min.js?v=36169ae7afd7" />
-  <link rel="modulepreload" href="js/recent-work.min.js?v=04ec538ac01b" />
-  <link rel="modulepreload" href="js/recent-publications.js?v=d3ac44cb74ab" />
-  <link rel="preload" as="script" href="js/film.min.js?v=bae87a2df63f" />
-  <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=21fa4cf951ac" />
-  <link rel="preload" as="script" href="js/lux.min.js?v=2484ce382503" />
-  <link rel="preload" as="script" href="js/motion.01ac3ac59465.min.js?v=01ac3ac59465" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=942cabba1ee4" />
+  <link rel="preload" as="script" href="js/latest-feed.min.js?v=0ef5939897df" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=1997af5a704d" />
+  <link rel="preload" as="script" href="js/gallery.v420.min.js?v=755bfc1b225c" />
+  <link rel="modulepreload" href="js/recent-work.min.js?v=5660908b334f" />
+  <link rel="modulepreload" href="js/recent-publications.js?v=2d07a9d106cd" />
+  <link rel="preload" as="script" href="js/film.min.js?v=f1392fd79033" />
+  <link rel="preload" as="script" href="js/hero-work-trail.min.js?v=ae74bb6951a0" />
+  <link rel="preload" as="script" href="js/lux.min.js?v=6e65c8cbf054" />
+  <link rel="preload" as="script" href="js/motion.ad00a6a02f30.min.js?v=ad00a6a02f30" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#fbfbfa" />
   <meta name="color-scheme" content="light" />
 
   <!-- Optional Cloudflare and Umami pageviews require current visitor consent. -->
-  <script defer src="js/analytics.js?v=10c2b6784141"></script>
+  <script defer src="js/analytics.js?v=bc9719b60aca"></script>
 
   <!-- Meta (Facebook) Pixel removed 2026-06-14 — it was configured (in Facebook
        Events Manager) to forward visitor data to an unrecognised third-party
@@ -86,7 +86,7 @@
   <meta property="og:site_name" content="Barakat Qurtas" />
   <meta property="og:title" content="Barakat Qurtas — Kurdish Designer &amp; Creative Technologist" />
   <meta property="og:description" content="Identity, editorial, photography, motion, content, AI-assisted production and web experiences — one multidisciplinary practice based in Hewlêr, Kurdistan." />
-  <meta property="og:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=8" />
+  <meta property="og:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=9" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -104,7 +104,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Barakat Qurtas — Kurdish Designer &amp; Creative Technologist" />
   <meta name="twitter:description" content="A multidisciplinary creative practice in Hewlêr spanning identity, print, photography, motion, content, AI and the web." />
-  <meta name="twitter:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=8" />
+  <meta name="twitter:image" content="https://bqurtas.com/assets/covers/en-home.jpg?v=9" />
   <meta name="twitter:creator" content="@bqurtas" />
 
   <!-- Structured data: Person -->
@@ -932,6 +932,9 @@
     [dir=rtl] .skip-link{left:auto;right:16px}
     html.bq-css-pending .hero-eyebrow,html.bq-css-pending .hero-line--1,html.bq-css-pending .hero-line--2,html.bq-css-pending .hero-sign,html.bq-css-pending .hero-lede,html.bq-css-pending .hero-scrolldown{animation:none!important;opacity:1!important;transform:none!important}
     html.bq-css-ready .hero-eyebrow,html.bq-css-ready .hero-line--1,html.bq-css-ready .hero-line--2,html.bq-css-ready .hero-sign,html.bq-css-ready .hero-lede,html.bq-css-ready .hero-scrolldown{animation:none!important;opacity:1!important}
+    /* The rooms this page does not open are out of the layout from the start: until the style sheet
+       came the browser laid out the home as well and fetched its pictures. */
+    html.bq-css-pending .room.is-hidden{display:none!important}
     html.bq-css-error .room,html.bq-css-timeout .room{display:none!important}
     html.bq-css-error[data-room="design"] #design,html.bq-css-timeout[data-room="design"] #design,html.bq-css-error[data-room="blog"] #blog,html.bq-css-timeout[data-room="blog"] #blog,html.bq-css-error[data-room="bio"] #bio,html.bq-css-timeout[data-room="bio"] #bio,html.bq-css-error[data-room="contact"] #contact,html.bq-css-timeout[data-room="contact"] #contact,html.bq-css-error[data-room="behance"] #behance,html.bq-css-timeout[data-room="behance"] #behance,html.bq-css-error[data-room="portfolio"] #portfolio,html.bq-css-timeout[data-room="portfolio"] #portfolio{display:block!important}
     @media (max-width:1024px){.rail{display:none!important}.mobilebar{display:flex!important}.main,[dir=rtl] .main{margin-left:0!important;margin-right:0!important;padding-top:0!important}.design-cta{display:none!important}}
@@ -962,9 +965,9 @@
       html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body .room.paper-stack > :is(.hero,.room-hero).paper-sheet > .paper-scroll,html:is(.bq-shell-timeout,.bq-css-timeout):not([data-bq-shell-ready="1"]) body #design.paper-stack > .section.paper-sheet:first-child > .paper-scroll{overflow-y:auto!important;overscroll-behavior:auto!important}
     }
   </style>
-  <link rel="preload" as="style" href="css/style.v417.min.css?v=fce282973c80" data-href="css/style.v417.min.css?v=fce282973c80" fetchpriority="high" id="bqFullCss">
-  <link rel="stylesheet" href="css/modern-framer.min.css?v=3db6e4e68671">
-  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=fce282973c80"></noscript>
+  <link rel="preload" as="style" href="css/style.v417.min.css?v=1e552f711448" data-href="css/style.v417.min.css?v=1e552f711448" fetchpriority="high" id="bqFullCss">
+  <link rel="stylesheet" href="css/modern-framer.min.css?v=e55f26b45101">
+  <noscript><link rel="stylesheet" href="css/style.v417.min.css?v=1e552f711448"></noscript>
   <script>
     (function () {
       var root = document.documentElement;
@@ -972,6 +975,9 @@
       var applied = false;
       var settled = false;
       var cssReady = false;
+      /* An article on its own page needs no measured room behind it: its styles and its letters are
+         enough. The letters are preloaded; shown before they stood, the text jumped. */
+      var article = 'article' in root.dataset;
       var shellReady = root.dataset.bqShellReady === '1';
       var shellFallback = false;
       var recoveryStarted = false;
@@ -982,8 +988,21 @@
         root.classList.add('bq-css-ready');
         try { window.dispatchEvent(new CustomEvent('bq:css-ready')); } catch (e) {}
       };
+      /* fonts.css stands further down in the head: ask until its faces are known, 1.2 s at the most.
+         A face that is slow to come cannot hold the page: recoverShell below opens it. */
+      var letters = function (tries) {
+        var open = function () { shellReady = true; finish(); };
+        if (!document.fonts || !document.fonts.load) return open();
+        Promise.all(['1em "Noto Kufi Arabic"', '1em Manrope'].map(function (face) {
+          return document.fonts.load(face, root.dir === 'rtl' ? 'a\u06a9' : 'a');
+        })).then(function (found) {
+          if (found[0].length && found[1].length) return open();
+          if (tries) setTimeout(function () { letters(tries - 1); }, 40); else open();
+        }, open);
+      };
       var reveal = function () {
         cssReady = true;
+        if (article) { article = false; letters(30); }
         if (shellReady || root.dataset.bqShellReady === '1' || shellFallback) finish();
       };
       var recoverShell = function () {
@@ -1042,15 +1061,15 @@
     }());
   </script>
   <link rel="stylesheet" href="css/fonts.css?v=ea1924c4a69b">
-  <link rel="stylesheet" href="css/experience.min.css?v=904b6a5e2342">
+  <link rel="stylesheet" href="css/experience.min.css?v=72581abba88b">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=7d5d7f3905e0">
+  <link rel="stylesheet" href="css/polish.min.css?v=3a1050eda3c7">
   <link rel="stylesheet" href="css/recent-work.min.css?v=4edfd0432833">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=6a2eaaaabe28">
+  <link rel="stylesheet" href="css/film.min.css?v=afd62c1a02d0">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=5ed5f94cd1bc">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=6e0c11c373a9">
+  <link rel="stylesheet" href="css/scenes.min.css?v=9bcb39097b6e">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9"></noscript>
 
@@ -1279,7 +1298,7 @@
 
   <!-- ===== LATEST UPDATES panel ===== -->
   <div class="latest-backdrop" id="latestBackdrop" aria-hidden="true"></div>
-  <section class="latest-panel" id="latestPanel" aria-label="Latest updates" aria-hidden="true" inert>
+  <section class="latest-panel" id="latestPanel" aria-label="Latest" data-i18n-aria="tip.latest" aria-hidden="true" inert>
     <header class="latest-panel-head">
       <span class="latest-panel-title"><i class="fa-solid fa-bell"></i> <span data-i18n="tip.latest">Latest</span></span>
       <button class="latest-panel-close" id="latestClose" aria-label="Close" data-i18n-aria="a11y.close"><i class="fa-solid fa-xmark"></i></button>
@@ -1358,7 +1377,7 @@
   <!-- ===== BLOG POST READER =====
        It stands before the rooms: a reader that runs no scripts (most AI assistants, a search
        engine's first pass) then meets the article first on an article's page, not the home page. -->
-  <div class="reader" id="reader" aria-hidden="true" inert>
+  <div class="reader" id="reader" role="region" aria-label="The Journal" data-i18n-aria="nav.blog" aria-hidden="true" inert>
     <article class="reader-panel" role="article">
       <div class="reader-bar">
         <button class="reader-back" id="readerBack" aria-label="Back" data-i18n-aria="rd.back"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="rd.back">Back</span></button>
@@ -1388,7 +1407,7 @@
               <i class="fa-solid fa-heart"></i> <span id="rdLikeCount">0</span> <small data-i18n="rd.likes">likes</small>
             </button>
             <span class="reader-engage-count mono" id="rdCommentCount">0 comments</span>
-            <button class="reader-share" id="rdShare" aria-label="Share" data-i18n-aria="rd.share" title="Share this post">
+            <button class="reader-share" id="rdShare" aria-label="Share" data-i18n-aria="rd.share">
               <i class="fa-solid fa-arrow-up-from-bracket"></i> <small data-i18n="rd.share">Share</small>
             </button>
           </div>
@@ -1396,11 +1415,9 @@
           <div class="reader-comments" id="rdComments"></div>
 
           <form class="reader-comment-form" id="rdCommentForm">
-            <div class="reader-comment-row">
-              <input type="text" id="rdCommentName" aria-label="Your name" data-i18n-aria="a11y.yourName" placeholder="Your name" data-i18n-ph="cf.name.ph" autocomplete="name" />
-              <button type="submit" aria-label="Post comment" data-i18n-aria="a11y.postComment"><span data-i18n="rd.post">Post</span> <i class="fa-solid fa-paper-plane"></i></button>
-            </div>
-            <textarea id="rdCommentText" aria-label="Comment" data-i18n-aria="a11y.comment" placeholder="Share a thought…" data-i18n-ph="rd.cmt" rows="2"></textarea>
+            <input type="text" id="rdCommentName" maxlength="80" aria-label="Your name" data-i18n-aria="a11y.yourName" placeholder="Your name" data-i18n-ph="cf.name.ph" autocomplete="name" />
+            <textarea id="rdCommentText" maxlength="4000" aria-label="Comment" data-i18n-aria="a11y.comment" placeholder="Share a thought…" data-i18n-ph="rd.cmt" rows="2"></textarea>
+            <button type="submit" aria-label="Post comment" data-i18n-aria="a11y.postComment"><span data-i18n="rd.post">Post</span> <i class="fa-solid fa-paper-plane"></i></button>
           </form>
         </div>
 
@@ -1421,7 +1438,7 @@
   <!-- The visible site becomes the moving editorial card while the menu opens. -->
   <div class="bq-page-stage" id="bqPageStage">
   <!-- ===== MAIN ===== -->
-  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=b9ab08c32eb4">
+  <main class="main" id="top" data-scene-common="js/scene-common.min.js?v=9c6cc6a44d15">
 
     <!-- ============================================================
          HOME — the front door (/): the story in cards, "From pencil to Illustrator"
@@ -1429,7 +1446,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=6b7293ba2192">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=848b1845e591">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -1603,36 +1620,36 @@
           <div class="sx-rows-field paper-decor">
             <div class="sx-rows-row sx-rows-row--a paper-decor">
               <div class="sx-rows-track paper-decor">
-                <a class="sx-rows-cover paper-decor" href="/design/book/26" data-work="book/26"><img src="assets/thumbs/Book/BookCover26.webp" width="320" height="500" alt="Book Cover 26 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/34" data-work="book/34"><img src="assets/thumbs/Book/BookCover34.webp" width="320" height="500" alt="Book Cover 34 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/24" data-work="book/24"><img src="assets/thumbs/Book/BookCover24.webp" width="320" height="500" alt="Book Cover 24 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/37" data-work="book/37"><img src="assets/thumbs/Book/BookCover37.webp" width="320" height="500" alt="Book Cover 37 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/32" data-work="book/32"><img src="assets/thumbs/Book/BookCover32.webp" width="320" height="500" alt="Book Cover 32 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/26" data-work="book/26"><img src="assets/thumbs/Book/BookCover26.webp" width="320" height="500" alt="The Diving Bell and the Butterfly — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/34" data-work="book/34"><img src="assets/thumbs/Book/BookCover34.webp" width="320" height="500" alt="A Guide to Reading — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/24" data-work="book/24"><img src="assets/thumbs/Book/BookCover24.webp" width="320" height="500" alt="The Sun and Her Flowers — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/37" data-work="book/37"><img src="assets/thumbs/Book/BookCover37.webp" width="320" height="500" alt="The White Army — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/32" data-work="book/32"><img src="assets/thumbs/Book/BookCover32.webp" width="320" height="500" alt="Dance of the Soul — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
                 <a class="sx-rows-cover paper-decor" href="/design/book/30" data-work="book/30"><img src="assets/thumbs/Book/BookCover30.webp" width="320" height="500" alt="Book Cover 30 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/43" data-work="book/43"><img src="assets/thumbs/Book/BookCover43.webp" width="320" height="500" alt="Book Cover 43 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/22" data-work="book/22"><img src="assets/thumbs/Book/BookCover22.webp" width="320" height="500" alt="Book Cover 22 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/14" data-work="book/14"><img src="assets/thumbs/Book/BookCover14.webp" width="320" height="500" alt="Book Cover 14 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/41" data-work="book/41"><img src="assets/thumbs/Book/BookCover41.webp" width="320" height="500" alt="Book Cover 41 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/43" data-work="book/43"><img src="assets/thumbs/Book/BookCover43.webp" width="320" height="500" alt="The Hammer of Proof and the Glass of Atheism — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/22" data-work="book/22"><img src="assets/thumbs/Book/BookCover22.webp" width="320" height="500" alt="Principles of Sociology — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/14" data-work="book/14"><img src="assets/thumbs/Book/BookCover14.webp" width="320" height="500" alt="Postcolonialism — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/41" data-work="book/41"><img src="assets/thumbs/Book/BookCover41.webp" width="320" height="500" alt="How to Be Happy — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
                 <a class="sx-rows-cover paper-decor" href="/design/book/58" data-work="book/58"><img src="assets/thumbs/Book/BookCover58.webp" width="320" height="500" alt="Book Cover 58 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/47" data-work="book/47"><img src="assets/thumbs/Book/BookCover47.webp" width="320" height="500" alt="Book Cover 47 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/71" data-work="book/71"><img src="assets/thumbs/Book/BookCover71.webp" width="320" height="500" alt="Book Cover 71 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/47" data-work="book/47"><img src="assets/thumbs/Book/BookCover47.webp" width="320" height="500" alt="12 Steps to Positive Thinking — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/71" data-work="book/71"><img src="assets/thumbs/Book/BookCover71.webp" width="320" height="500" alt="Quranic Studies, Volume 1 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
               </div>
             </div>
             <div class="sx-rows-row sx-rows-row--b paper-decor">
               <div class="sx-rows-track paper-decor">
-                <a class="sx-rows-cover paper-decor" href="/design/book/51" data-work="book/51"><img src="assets/thumbs/Book/BookCover51.webp" width="320" height="500" alt="Book Cover 51 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/12" data-work="book/12"><img src="assets/thumbs/Book/BookCover12.webp" width="320" height="500" alt="Book Cover 12 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/23" data-work="book/23"><img src="assets/thumbs/Book/BookCover23.webp" width="320" height="500" alt="Book Cover 23 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/45" data-work="book/45"><img src="assets/thumbs/Book/BookCover45.webp" width="320" height="500" alt="Book Cover 45 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/90" data-work="book/90"><img src="assets/thumbs/Book/BookCover90.webp" width="320" height="500" alt="Book Cover 90 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/33" data-work="book/33"><img src="assets/thumbs/Book/BookCover33.webp" width="320" height="500" alt="Book Cover 33 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/38" data-work="book/38"><img src="assets/thumbs/Book/BookCover38.webp" width="320" height="500" alt="Book Cover 38 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/40" data-work="book/40"><img src="assets/thumbs/Book/BookCover40.webp" width="320" height="500" alt="Book Cover 40 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/87" data-work="book/87"><img src="assets/thumbs/Book/BookCover87.webp" width="320" height="500" alt="Book Cover 87 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/25" data-work="book/25"><img src="assets/thumbs/Book/BookCover25.webp" width="320" height="500" alt="Book Cover 25 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/46" data-work="book/46"><img src="assets/thumbs/Book/BookCover46.webp" width="320" height="500" alt="Book Cover 46 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/36" data-work="book/36"><img src="assets/thumbs/Book/BookCover36.webp" width="320" height="500" alt="Book Cover 36 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-                <a class="sx-rows-cover paper-decor" href="/design/book/31" data-work="book/31"><img src="assets/thumbs/Book/BookCover31.webp" width="320" height="500" alt="Book Cover 31 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/51" data-work="book/51"><img src="assets/thumbs/Book/BookCover51.webp" width="320" height="500" alt="Psycholinguistics: Dyslexia — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/12" data-work="book/12"><img src="assets/thumbs/Book/BookCover12.webp" width="320" height="500" alt="Semantic Network Analysis — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/23" data-work="book/23"><img src="assets/thumbs/Book/BookCover23.webp" width="320" height="500" alt="Symbols of Contemporary Sociological Thought — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/45" data-work="book/45"><img src="assets/thumbs/Book/BookCover45.webp" width="320" height="500" alt="Jurisprudence — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/90" data-work="book/90"><img src="assets/thumbs/Book/BookCover90.webp" width="320" height="500" alt="Islamic Creed — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/33" data-work="book/33"><img src="assets/thumbs/Book/BookCover33.webp" width="320" height="500" alt="The Eye of the Prophet — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/38" data-work="book/38"><img src="assets/thumbs/Book/BookCover38.webp" width="320" height="500" alt="A Statistical Profile of the Bradost Area — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/40" data-work="book/40"><img src="assets/thumbs/Book/BookCover40.webp" width="320" height="500" alt="Pregnancy Guide — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/87" data-work="book/87"><img src="assets/thumbs/Book/BookCover87.webp" width="320" height="500" alt="Social Psychology — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/25" data-work="book/25"><img src="assets/thumbs/Book/BookCover25.webp" width="320" height="500" alt="Principles of Academic Writing — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/46" data-work="book/46"><img src="assets/thumbs/Book/BookCover46.webp" width="320" height="500" alt="Principles of Agriculture and Gardening — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/36" data-work="book/36"><img src="assets/thumbs/Book/BookCover36.webp" width="320" height="500" alt="Mystical Aesthetics in Brifkani's Poems — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+                <a class="sx-rows-cover paper-decor" href="/design/book/31" data-work="book/31"><img src="assets/thumbs/Book/BookCover31.webp" width="320" height="500" alt="The Broken Lantern — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
               </div>
             </div>
           </div>
@@ -1690,24 +1707,24 @@
                 </span>
                 <span class="sx-flip-run sx-flip-imprint" data-i18n="sx.book-flip.imprint">Hewlêr · 2014 — 2027</span>
               </div>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="1" href="/design/book/99" data-work="book/99"><img src="assets/thumbs/Book/BookCover99.webp" width="320" height="500" alt="Book Cover 99 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="2" href="/design/book/13" data-work="book/13"><img src="assets/thumbs/Book/BookCover13.webp" width="320" height="500" alt="Book Cover 13 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="3" href="/design/book/77" data-work="book/77"><img src="assets/thumbs/Book/BookCover77.webp" width="320" height="500" alt="Book Cover 77 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="4" href="/design/book/19" data-work="book/19"><img src="assets/thumbs/Book/BookCover19.webp" width="320" height="500" alt="Book Cover 19 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="5" href="/design/book/20" data-work="book/20"><img src="assets/thumbs/Book/BookCover20.webp" width="320" height="500" alt="Book Cover 20 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="6" href="/design/book/82" data-work="book/82"><img src="assets/thumbs/Book/BookCover82.webp" width="320" height="500" alt="Book Cover 82 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="7" href="/design/book/16" data-work="book/16"><img src="assets/thumbs/Book/BookCover16.webp" width="320" height="500" alt="Book Cover 16 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="8" href="/design/book/78" data-work="book/78"><img src="assets/thumbs/Book/BookCover78.webp" width="320" height="500" alt="Book Cover 78 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="9" href="/design/book/79" data-work="book/79"><img src="assets/thumbs/Book/BookCover79.webp" width="320" height="500" alt="Book Cover 79 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="10" href="/design/book/29" data-work="book/29"><img src="assets/thumbs/Book/BookCover29.webp" width="320" height="500" alt="Book Cover 29 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="11" href="/design/book/44" data-work="book/44"><img src="assets/thumbs/Book/BookCover44.webp" width="320" height="500" alt="Book Cover 44 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="12" href="/design/book/84" data-work="book/84"><img src="assets/thumbs/Book/BookCover84.webp" width="320" height="500" alt="Book Cover 84 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="13" href="/design/book/85" data-work="book/85"><img src="assets/thumbs/Book/BookCover85.webp" width="320" height="500" alt="Book Cover 85 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="14" href="/design/book/97" data-work="book/97"><img src="assets/thumbs/Book/BookCover97.webp" width="320" height="500" alt="Book Cover 97 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="1" href="/design/book/99" data-work="book/99"><img src="assets/thumbs/Book/BookCover99.webp" width="320" height="500" alt="As Strong as the Mountains: A Kurdish Cultural Journey — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="2" href="/design/book/13" data-work="book/13"><img src="assets/thumbs/Book/BookCover13.webp" width="320" height="500" alt="The Sublime Object of Ideology — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="3" href="/design/book/77" data-work="book/77"><img src="assets/thumbs/Book/BookCover77.webp" width="320" height="500" alt="Nelson Mandela — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="4" href="/design/book/19" data-work="book/19"><img src="assets/thumbs/Book/BookCover19.webp" width="320" height="500" alt="Men and Sex — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="5" href="/design/book/20" data-work="book/20"><img src="assets/thumbs/Book/BookCover20.webp" width="320" height="500" alt="Women and Sex — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="6" href="/design/book/82" data-work="book/82"><img src="assets/thumbs/Book/BookCover82.webp" width="320" height="500" alt="Fidel Castro — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="7" href="/design/book/16" data-work="book/16"><img src="assets/thumbs/Book/BookCover16.webp" width="320" height="500" alt="Classical Epistemology — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="8" href="/design/book/78" data-work="book/78"><img src="assets/thumbs/Book/BookCover78.webp" width="320" height="500" alt="Mahatma Gandhi — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="9" href="/design/book/79" data-work="book/79"><img src="assets/thumbs/Book/BookCover79.webp" width="320" height="500" alt="Joseph Stalin — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="10" href="/design/book/29" data-work="book/29"><img src="assets/thumbs/Book/BookCover29.webp" width="320" height="500" alt="How Do I Write a Book? — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="11" href="/design/book/44" data-work="book/44"><img src="assets/thumbs/Book/BookCover44.webp" width="320" height="500" alt="Tafsir of Surah Al-Mulk — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="12" href="/design/book/84" data-work="book/84"><img src="assets/thumbs/Book/BookCover84.webp" width="320" height="500" alt="Napoleon Bonaparte — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="13" href="/design/book/85" data-work="book/85"><img src="assets/thumbs/Book/BookCover85.webp" width="320" height="500" alt="Alexander the Great — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="14" href="/design/book/97" data-work="book/97"><img src="assets/thumbs/Book/BookCover97.webp" width="320" height="500" alt="The Road to Isfahan — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
               <a class="sx-flip-face sx-flip-l paper-decor" data-page="15" href="/design/book/88" data-work="book/88"><img src="assets/thumbs/Book/BookCover88.webp" width="320" height="500" alt="Book Cover 88 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r paper-decor" data-page="16" href="/design/book/95" data-work="book/95"><img src="assets/thumbs/Book/BookCover95.webp" width="320" height="500" alt="Book Cover 95 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-l paper-decor" data-page="17" href="/design/book/41" data-work="book/41"><img src="assets/thumbs/Book/BookCover41.webp" width="320" height="500" alt="Book Cover 41 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
-              <a class="sx-flip-face sx-flip-r sx-flip-last paper-decor" data-page="18" href="/design/book/66" data-work="book/66"><img src="assets/thumbs/Book/BookCover66.webp" width="320" height="500" alt="Book Cover 66 — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r paper-decor" data-page="16" href="/design/book/95" data-work="book/95"><img src="assets/thumbs/Book/BookCover95.webp" width="320" height="500" alt="Men in the Sun — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-l paper-decor" data-page="17" href="/design/book/41" data-work="book/41"><img src="assets/thumbs/Book/BookCover41.webp" width="320" height="500" alt="How to Be Happy — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
+              <a class="sx-flip-face sx-flip-r sx-flip-last paper-decor" data-page="18" href="/design/book/66" data-work="book/66"><img src="assets/thumbs/Book/BookCover66.webp" width="320" height="500" alt="The Philosophy of Freedom — Barakat Qurtas" loading="lazy" decoding="async" draggable="false"></a>
               <div class="sx-flip-plate sx-flip-plate--end sx-flip-l paper-decor" data-page="19">
                 <span class="sx-flip-run sx-flip-mono" translate="no">Barakat Qurtas</span>
                 <span class="sx-flip-mid">
@@ -1747,15 +1764,15 @@
             <p class="sx-orb-name" translate="no" aria-hidden="true">Barakat Qurtas</p>
             <ul class="sx-orb-sats">
               <li class="sx-orb-sat" data-orb-sat="0">
-                <a class="sx-orb-link" href="/design/logo/7" data-work="logo/7"><img src="assets/thumbs/LogoDesign/Logo7.webp" width="800" height="800" alt="Logo 07 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-orb-link" href="/design/logo/7" data-work="logo/7"><img src="assets/thumbs/LogoDesign/Logo7.webp" width="800" height="800" alt="Sirwan Center, Vocational Training Course — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <span class="sx-orb-lab" aria-hidden="true"><b>01</b><span data-i18n="sx.orbit.identity">Identity</span></span>
               </li>
               <li class="sx-orb-sat" data-orb-sat="1">
-                <a class="sx-orb-link" href="/design/book/26" data-work="book/26"><img src="assets/thumbs/Book/BookCover26.webp" width="617" height="964" alt="Book Cover 26 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-orb-link" href="/design/book/26" data-work="book/26"><img src="assets/thumbs/Book/BookCover26.webp" width="617" height="964" alt="The Diving Bell and the Butterfly — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <span class="sx-orb-lab" aria-hidden="true"><b>02</b><span data-i18n="sx.orbit.editorial">Editorial</span></span>
               </li>
               <li class="sx-orb-sat" data-orb-sat="2">
-                <a class="sx-orb-link" href="/design/image/128" data-work="image/128"><img src="assets/thumbs/Photos/Photo128.webp" width="800" height="1200" alt="Photo 128 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-orb-link" href="/design/image/128" data-work="image/128"><img src="assets/thumbs/Photos/Photo128.webp" width="800" height="1200" alt="Old oil lantern in the rain — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <span class="sx-orb-lab" aria-hidden="true"><b>03</b><span data-i18n="sx.orbit.production">Photo &amp; Film</span></span>
               </li>
               <li class="sx-orb-sat" data-orb-sat="3">
@@ -2009,7 +2026,7 @@
                   <p class="sx-yr-o" data-i18n="d.bh.eye">Behance</p>
                   <p class="sx-yr-d" data-i18n="sx.years.m5.d">My portfolio, published on Behance in November 2026.</p>
                 </div>
-                <a class="sx-yr-shot" href="/behance/258156477-barakat-qurtas-selected-works-20142026" aria-labelledby="yearsM5"><img src="assets/behance/258156477/01.webp?v=a09a226f3369" width="1400" height="1040" alt="" loading="lazy" decoding="async"></a>
+                <a class="sx-yr-shot" href="/behance/258156477" aria-labelledby="yearsM5"><img src="assets/behance/258156477/01.webp?v=a09a226f3369" width="1400" height="1040" alt="" loading="lazy" decoding="async"></a>
               </li>
             </ol>
             <p class="sx-yr-idle" aria-hidden="true"><span class="sx-yr-idle-k" data-i18n="sx.years.next">Next</span><b class="sx-yr-idle-y sx-latin">2019</b><span class="sx-yr-idle-t"> </span></p>
@@ -2090,9 +2107,9 @@
               <li class="cp-mark"><img src="assets/clients/WorkLogo6.webp" data-cp-file="WorkLogo6.webp" width="800" height="800" alt="Kurdistan Democratic Youth Union" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo7.webp" data-cp-file="WorkLogo7.webp" width="800" height="800" alt="Ministry of Health — Kurdistan Regional Government" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo8.webp" data-cp-file="WorkLogo8.webp" width="800" height="800" alt="Kurdistan Women’s Union" loading="lazy" decoding="async" draggable="false"></li>
-              <li class="cp-mark"><img src="assets/clients/WorkLogo9.webp" data-cp-file="WorkLogo9.webp" width="800" height="800" alt="Salahaddin University — Erbil" loading="lazy" decoding="async" draggable="false"></li>
+              <li class="cp-mark"><img src="assets/clients/WorkLogo9.webp" data-cp-file="WorkLogo9.webp" width="800" height="800" alt="Salahaddin University — Erbil" data-i18n-aria="ed.title" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo10.webp" data-cp-file="WorkLogo10.webp" width="800" height="800" alt="Kurdistan TV" loading="lazy" decoding="async" draggable="false"></li>
-              <li class="cp-mark"><img src="assets/clients/WorkLogo11.webp" data-cp-file="WorkLogo11.webp" width="800" height="800" alt="Soran University" loading="lazy" decoding="async" draggable="false"></li>
+              <li class="cp-mark"><img src="assets/clients/WorkLogo11.webp" data-cp-file="WorkLogo11.webp" width="800" height="800" alt="Soran University" data-i18n-aria="org.soran" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo12.webp" data-cp-file="WorkLogo12.webp" width="800" height="800" alt="Coordinating Network Organizations" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo13.webp" data-cp-file="WorkLogo13.webp" width="800" height="800" alt="Erbil International Fair" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo14.webp" data-cp-file="WorkLogo14.webp" width="800" height="800" alt="Basir Medical Center" loading="lazy" decoding="async" draggable="false"></li>
@@ -2173,7 +2190,7 @@
               <li class="sg-step"><time class="sg-year" datetime="2014">2014</time><span class="sg-what" data-i18n="sx.signoff.y2014">Practice established</span></li>
               <li class="sg-step"><time class="sg-year" datetime="2019">2019</time><span class="sg-what" data-i18n="ex2.title">Former designer at Protocol Media</span></li>
               <li class="sg-step"><time class="sg-year" datetime="2023">2023</time><span class="sg-what" data-i18n="sx.signoff.y2023">Contributor to a memoir on Amazon</span></li>
-              <li class="sg-step"><time class="sg-year" datetime="2026">2026</time><a class="sg-what" href="/behance/258156477-barakat-qurtas-selected-works-20142026" data-i18n="sx.signoff.y2026">Selected Works 2014–2026</a></li>
+              <li class="sg-step"><time class="sg-year" datetime="2026">2026</time><a class="sg-what" href="/behance/258156477" data-i18n="sx.signoff.y2026">Selected Works 2014–2026</a></li>
             </ol>
           </div>
         </div>
@@ -2186,7 +2203,7 @@
          The portfolio as a room of its own: the room hero, the cards the
          scenes bring, the archive by discipline, and the whole gallery last.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=66b5f9394d94">
+    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=7398bf356bc1">
       <div class="room-hero paper-sheet" data-paper="portfolio-1" data-paper-fit data-scene="dots" data-scene-length="0.4" data-scene-hold="0">
         <div class="paper-scroll">
         <canvas class="sx-bleed sx-dots-sea paper-decor" aria-hidden="true"></canvas>
@@ -2217,16 +2234,16 @@
         </header>
         <div class="sx-stage sx-zoom-stage paper-decor" data-scene-stage>
           <div class="sx-zoom-works paper-decor">
-            <a class="sx-zoom-link paper-decor" href="/design/book/32" data-work="book/32" data-crop="11 9 296 445 320 500"><img src="assets/thumbs/Book/BookCover32.webp" width="320" height="500" alt="Book Cover 32 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/book/32" data-work="book/32" data-crop="11 9 296 445 320 500"><img src="assets/thumbs/Book/BookCover32.webp" width="320" height="500" alt="Dance of the Soul — Barakat Qurtas" loading="lazy" decoding="async"></a>
             <a class="sx-zoom-link paper-decor" href="/design/posters/1" data-work="posters/1"><img src="assets/thumbs/Poster/Poster1.webp" width="320" height="453" alt="Poster 01 — Barakat Qurtas" loading="lazy" decoding="async"></a>
             <a class="sx-zoom-link paper-decor" href="/design/logo/9" data-work="logo/9" data-crop="23 29 273 273 320 320"><img src="assets/thumbs/LogoDesign/Logo9.webp" width="320" height="320" alt="Logo 09 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/image/9" data-work="image/9"><img src="assets/thumbs/Photos/Photo9.webp" width="320" height="320" alt="Photo 09 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/business/1" data-work="business/1"><img src="assets/thumbs/Businesscard/Bcard1.webp" width="320" height="202" alt="Business Card 01 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/social/12" data-work="social/12"><img src="assets/thumbs/SocialMedia/SMedia12.webp" width="320" height="454" alt="Social Media 12 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/events/14" data-work="events/14"><img src="assets/thumbs/EventandCon/Event14.webp" width="320" height="320" alt="Event 14 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/image/34" data-work="image/34"><img src="assets/thumbs/Photos/Photo34.webp" width="320" height="427" alt="Photo 34 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/logo/11" data-work="logo/11" data-crop="23 25 274 273 320 320"><img src="assets/thumbs/LogoDesign/Logo11.webp" width="320" height="320" alt="Logo 11 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-zoom-link paper-decor" href="/design/other/15" data-work="other/15" data-crop="1 0 318 251 320 251"><img src="assets/thumbs/Other/Other15.webp" width="320" height="251" alt="Other 15 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/image/9" data-work="image/9"><img src="assets/thumbs/Photos/Photo9.webp" width="320" height="320" alt="Birds flying around a brick clock tower — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/business/1" data-work="business/1"><img src="assets/thumbs/Businesscard/Bcard1.webp" width="320" height="202" alt="Diamond Land — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/social/12" data-work="social/12"><img src="assets/thumbs/SocialMedia/SMedia12.webp" width="320" height="454" alt="Buy and Win with Danya Nuts, Striped Background — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/events/14" data-work="events/14"><img src="assets/thumbs/EventandCon/Event14.webp" width="320" height="320" alt="Stations of My Life: Book Presentation — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/image/34" data-work="image/34"><img src="assets/thumbs/Photos/Photo34.webp" width="320" height="427" alt="Old wooden door in a brick arch — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/logo/11" data-work="logo/11" data-crop="23 25 274 273 320 320"><img src="assets/thumbs/LogoDesign/Logo11.webp" width="320" height="320" alt="Yusif Harzan Bazar — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-zoom-link paper-decor" href="/design/other/15" data-work="other/15" data-crop="1 0 318 251 320 251"><img src="assets/thumbs/Other/Other15.webp" width="320" height="251" alt="Aloneness — Barakat Qurtas" loading="lazy" decoding="async"></a>
           </div>
           <p class="sx-zoom-hud paper-decor" aria-hidden="true"><span class="sx-zoom-pill sx-zoom-count sx-mono"><b>10</b><span class="sx-zoom-of"> / 10</span></span><span class="sx-zoom-pill sx-zoom-kind" data-i18n="tab.other">Other</span><span class="sx-zoom-bar"><span class="sx-zoom-fill"></span></span><span class="sx-zoom-pill sx-zoom-mag sx-mono">×5,416,169</span></p>
         </div>
@@ -2246,7 +2263,7 @@
               <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/official" data-route="portfolio" data-route-tab="official"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.official">Official</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">168</span></span></a></li>
               <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/image" data-route="portfolio" data-route-tab="image"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.image">Image</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">146</span></span></a></li>
               <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/book" data-route="portfolio" data-route-tab="book"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.book">Book</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">99</span></span></a></li>
-              <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/other" data-route="portfolio" data-route-tab="other"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.other">Other</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">58</span></span></a></li>
+              <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/other" data-route="portfolio" data-route-tab="other"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.other">Other</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">57</span></span></a></li>
               <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/logo" data-route="portfolio" data-route-tab="logo"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.logo">Logo</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">37</span></span></a></li>
               <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/video" data-route="portfolio" data-route-tab="video"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.video">Video</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">30</span></span></a></li>
               <li class="sx-ai-row paper-decor"><a class="sx-ai-link paper-decor" href="/design/stationery" data-route="portfolio" data-route-tab="stationery"><span class="sx-ai-line"><i class="sx-ai-arrow fa-solid fa-arrow-right" aria-hidden="true"></i><span class="sx-ai-name" data-i18n="tab.stationery">Stationery</span><span class="sx-ai-track" aria-hidden="true"><span class="sx-ai-fill"></span></span><span class="sx-ai-count sx-mono" aria-hidden="true">23</span></span></a></li>
@@ -2278,42 +2295,42 @@
             <div class="sx-split-reel paper-decor">
               <div class="sx-split-grp paper-decor">
                 <p class="sx-split-sep"><b>01</b><span data-i18n="tab.posters">Posters</span></p>
-                <a class="sx-split-tile paper-decor" href="/design/posters/6" data-work="posters/6"><img src="assets/thumbs/Poster/Poster6.webp" width="320" height="453" alt="Poster 06 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/posters/12" data-work="posters/12"><img src="assets/thumbs/Poster/Poster12.webp" width="320" height="453" alt="Poster 12 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/posters/2" data-work="posters/2"><img src="assets/thumbs/Poster/Poster2.webp" width="320" height="226" alt="Poster 02 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/posters/6" data-work="posters/6"><img src="assets/thumbs/Poster/Poster6.webp" width="320" height="453" alt="Gulsan Stationery — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/posters/12" data-work="posters/12"><img src="assets/thumbs/Poster/Poster12.webp" width="320" height="453" alt="71st Anniversary of the Kurdistan Democratic Youth Union — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/posters/2" data-work="posters/2"><img src="assets/thumbs/Poster/Poster2.webp" width="320" height="226" alt="An Evening with Writer Sherzad Hassan, Soran, 2 October 2018 — Barakat Qurtas" loading="lazy" decoding="async"></a>
               </div>
               <div class="sx-split-grp paper-decor">
                 <p class="sx-split-sep"><b>02</b><span data-i18n="tab.book">Book</span></p>
-                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/26" data-work="book/26"><img src="assets/thumbs/Book/BookCover26.webp" width="320" height="500" alt="Book Cover 26 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/26" data-work="book/26"><img src="assets/thumbs/Book/BookCover26.webp" width="320" height="500" alt="The Diving Bell and the Butterfly — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/91" data-work="book/91"><img src="assets/thumbs/Book/BookCover91.webp" width="320" height="500" alt="Book Cover 91 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/89" data-work="book/89"><img src="assets/thumbs/Book/BookCover89.webp" width="320" height="500" alt="Book Cover 89 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/89" data-work="book/89"><img src="assets/thumbs/Book/BookCover89.webp" width="320" height="500" alt="The Art of Family Dialogue — Barakat Qurtas" loading="lazy" decoding="async"></a>
               </div>
               <div class="sx-split-grp paper-decor">
                 <p class="sx-split-sep"><b>03</b><span data-i18n="tab.social">Social</span></p>
-                <a class="sx-split-tile paper-decor" href="/design/social/10" data-work="social/10"><img src="assets/thumbs/SocialMedia/SMedia10.webp" width="320" height="400" alt="Social Media 10 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/social/4" data-work="social/4"><img src="assets/thumbs/SocialMedia/SMedia4.webp" width="320" height="320" alt="Social Media 04 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/social/18" data-work="social/18"><img src="assets/thumbs/SocialMedia/SMedia18.webp" width="320" height="213" alt="Social Media 18 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/social/10" data-work="social/10"><img src="assets/thumbs/SocialMedia/SMedia10.webp" width="320" height="400" alt="The Golden Decade of Kurdistan: The Untold Story — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/social/4" data-work="social/4"><img src="assets/thumbs/SocialMedia/SMedia4.webp" width="320" height="320" alt="Barbering Course at Sirwan Center: Scissor Cut — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/social/18" data-work="social/18"><img src="assets/thumbs/SocialMedia/SMedia18.webp" width="320" height="213" alt="Discount on Keune Care Shampoo, Moon and Feathers Design — Barakat Qurtas" loading="lazy" decoding="async"></a>
               </div>
             </div>
           </div>
           <div class="sx-split-col sx-split-col--b paper-decor">
             <div class="sx-split-reel paper-decor">
               <div class="sx-split-grp paper-decor">
-                <a class="sx-split-tile paper-decor" href="/design/social/2" data-work="social/2"><img src="assets/thumbs/SocialMedia/SMedia2.webp" width="320" height="214" alt="Social Media 02 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/social/2" data-work="social/2"><img src="assets/thumbs/SocialMedia/SMedia2.webp" width="320" height="214" alt="Make Your Food Tastier — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <a class="sx-split-tile paper-decor" href="/design/social/9" data-work="social/9"><img src="assets/thumbs/SocialMedia/SMedia9.webp" width="320" height="427" alt="Social Media 09 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/social/16" data-work="social/16"><img src="assets/thumbs/SocialMedia/SMedia16.webp" width="320" height="320" alt="Social Media 16 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/social/16" data-work="social/16"><img src="assets/thumbs/SocialMedia/SMedia16.webp" width="320" height="320" alt="General Computer and IT Course at Karama — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <p class="sx-split-sep"><b>03</b><span data-i18n="tab.social">Social</span></p>
               </div>
               <div class="sx-split-grp paper-decor">
                 <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/86" data-work="book/86"><img src="assets/thumbs/Book/BookCover86.webp" width="320" height="500" alt="Book Cover 86 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/41" data-work="book/41"><img src="assets/thumbs/Book/BookCover41.webp" width="320" height="500" alt="Book Cover 41 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/22" data-work="book/22"><img src="assets/thumbs/Book/BookCover22.webp" width="320" height="500" alt="Book Cover 22 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/41" data-work="book/41"><img src="assets/thumbs/Book/BookCover41.webp" width="320" height="500" alt="How to Be Happy — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile sx-crop-book paper-decor" href="/design/book/22" data-work="book/22"><img src="assets/thumbs/Book/BookCover22.webp" width="320" height="500" alt="Principles of Sociology — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <p class="sx-split-sep"><b>02</b><span data-i18n="tab.book">Book</span></p>
               </div>
               <div class="sx-split-grp paper-decor">
-                <a class="sx-split-tile paper-decor" href="/design/posters/4" data-work="posters/4"><img src="assets/thumbs/Poster/Poster4.webp" width="320" height="226" alt="Poster 04 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/posters/14" data-work="posters/14"><img src="assets/thumbs/Poster/Poster14.webp" width="320" height="502" alt="Poster 14 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-                <a class="sx-split-tile paper-decor" href="/design/posters/18" data-work="posters/18"><img src="assets/thumbs/Poster/Poster18.webp" width="320" height="453" alt="Poster 18 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/posters/4" data-work="posters/4"><img src="assets/thumbs/Poster/Poster4.webp" width="320" height="226" alt="Seminar with Writer Jan Dost, Soran, 21 October 2018 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/posters/14" data-work="posters/14"><img src="assets/thumbs/Poster/Poster14.webp" width="320" height="502" alt="10th Commemoration of the Yazidi Genocide — Barakat Qurtas" loading="lazy" decoding="async"></a>
+                <a class="sx-split-tile paper-decor" href="/design/posters/18" data-work="posters/18"><img src="assets/thumbs/Poster/Poster18.webp" width="320" height="453" alt="70th Anniversary of the Kurdistan Democratic Youth Union — Barakat Qurtas" loading="lazy" decoding="async"></a>
                 <p class="sx-split-sep"><b>01</b><span data-i18n="tab.posters">Posters</span></p>
               </div>
             </div>
@@ -2345,18 +2362,18 @@
         <div class="sx-stage sx-books-stage paper-decor" data-scene-stage>
           <div class="sx-books-ghostwrap paper-decor" aria-hidden="true"><p class="sx-books-ghost" data-i18n="sx.books.ghost">Book <em>covers</em></p></div>
           <div class="sx-books-track paper-decor">
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/50" data-work="book/50"><img src="assets/thumbs/Book/BookCover50.webp" width="320" height="500" alt="Book Cover 50 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/51" data-work="book/51"><img src="assets/thumbs/Book/BookCover51.webp" width="320" height="500" alt="Book Cover 51 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/53" data-work="book/53"><img src="assets/thumbs/Book/BookCover53.webp" width="320" height="500" alt="Book Cover 53 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/55" data-work="book/55"><img src="assets/thumbs/Book/BookCover55.webp" width="320" height="500" alt="Book Cover 55 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/57" data-work="book/57"><img src="assets/thumbs/Book/BookCover57.webp" width="320" height="500" alt="Book Cover 57 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/59" data-work="book/59"><img src="assets/thumbs/Book/BookCover59.webp" width="320" height="500" alt="Book Cover 59 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/62" data-work="book/62"><img src="assets/thumbs/Book/BookCover62.webp" width="320" height="500" alt="Book Cover 62 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/50" data-work="book/50"><img src="assets/thumbs/Book/BookCover50.webp" width="320" height="500" alt="In the Shade of Books — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/51" data-work="book/51"><img src="assets/thumbs/Book/BookCover51.webp" width="320" height="500" alt="Psycholinguistics: Dyslexia — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/53" data-work="book/53"><img src="assets/thumbs/Book/BookCover53.webp" width="320" height="500" alt="Classical Realism — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/55" data-work="book/55"><img src="assets/thumbs/Book/BookCover55.webp" width="320" height="500" alt="Mountaineering Guide — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/57" data-work="book/57"><img src="assets/thumbs/Book/BookCover57.webp" width="320" height="500" alt="The Leg That Was Left Behind — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/59" data-work="book/59"><img src="assets/thumbs/Book/BookCover59.webp" width="320" height="500" alt="Foucault's Archaeology — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/62" data-work="book/62"><img src="assets/thumbs/Book/BookCover62.webp" width="320" height="500" alt="Tafsir of Surah Al-Fatiha and Surah Al-Baqarah — Barakat Qurtas" loading="lazy" decoding="async"></a>
             <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/63" data-work="book/63"><img src="assets/thumbs/Book/BookCover63.webp" width="320" height="500" alt="Book Cover 63 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/66" data-work="book/66"><img src="assets/thumbs/Book/BookCover66.webp" width="320" height="500" alt="Book Cover 66 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/68" data-work="book/68"><img src="assets/thumbs/Book/BookCover68.webp" width="320" height="500" alt="Book Cover 68 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/71" data-work="book/71"><img src="assets/thumbs/Book/BookCover71.webp" width="320" height="500" alt="Book Cover 71 — Barakat Qurtas" loading="lazy" decoding="async"></a>
-            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/74" data-work="book/74"><img src="assets/thumbs/Book/BookCover74.webp" width="320" height="500" alt="Book Cover 74 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/66" data-work="book/66"><img src="assets/thumbs/Book/BookCover66.webp" width="320" height="500" alt="The Philosophy of Freedom — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/68" data-work="book/68"><img src="assets/thumbs/Book/BookCover68.webp" width="320" height="500" alt="The Philosophy of Beauty and Art: Aesthetics — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/71" data-work="book/71"><img src="assets/thumbs/Book/BookCover71.webp" width="320" height="500" alt="Quranic Studies, Volume 1 — Barakat Qurtas" loading="lazy" decoding="async"></a>
+            <a class="sx-books-cover sx-crop-book paper-decor" href="/design/book/74" data-work="book/74"><img src="assets/thumbs/Book/BookCover74.webp" width="320" height="500" alt="Bid'ah (Religious Innovation) and Its Classifications — Barakat Qurtas" loading="lazy" decoding="async"></a>
           </div>
         </div>
       </section>
@@ -2373,11 +2390,11 @@
               <div class="sx-stage sx-pl-stage paper-decor" data-scene-stage>
                 <div class="sx-pl-well">
                   <div class="sx-pl-frame">
-                    <a class="sx-pl-link" href="/design/posters/5" data-work="posters/5" draggable="false"><img src="assets/thumbs/Poster/Poster5.webp" width="800" height="1132" alt="Poster 05 — Barakat Qurtas" data-work="posters/5" loading="lazy" decoding="async" draggable="false"></a>
-                    <a class="sx-pl-link" href="/design/posters/11" data-work="posters/11" draggable="false"><img src="assets/thumbs/Poster/Poster11.webp" width="800" height="1132" alt="Poster 11 — Barakat Qurtas" data-work="posters/11" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-pl-link" href="/design/posters/5" data-work="posters/5" draggable="false"><img src="assets/thumbs/Poster/Poster5.webp" width="800" height="1132" alt="Conference on Forming Kurdistan State, 19–20 September 2018 — Barakat Qurtas" data-work="posters/5" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-pl-link" href="/design/posters/11" data-work="posters/11" draggable="false"><img src="assets/thumbs/Poster/Poster11.webp" width="800" height="1132" alt="Goran Generator — Barakat Qurtas" data-work="posters/11" loading="lazy" decoding="async" draggable="false"></a>
                     <a class="sx-pl-link" href="/design/posters/3" data-work="posters/3" draggable="false"><img src="assets/thumbs/Poster/Poster3.webp" width="800" height="1132" alt="Poster 03 — Barakat Qurtas" data-work="posters/3" loading="lazy" decoding="async" draggable="false"></a>
-                    <a class="sx-pl-link" href="/design/posters/9" data-work="posters/9" draggable="false"><img src="assets/thumbs/Poster/Poster9.webp" width="800" height="1132" alt="Poster 09 — Barakat Qurtas" data-work="posters/9" loading="lazy" decoding="async" draggable="false"></a>
-                    <a class="sx-pl-link" href="/design/posters/10" data-work="posters/10" draggable="false"><img src="assets/thumbs/Poster/Poster10.webp" width="800" height="1132" alt="Poster 10 — Barakat Qurtas" data-work="posters/10" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-pl-link" href="/design/posters/9" data-work="posters/9" draggable="false"><img src="assets/thumbs/Poster/Poster9.webp" width="800" height="1132" alt="Flag Offer — Barakat Qurtas" data-work="posters/9" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-pl-link" href="/design/posters/10" data-work="posters/10" draggable="false"><img src="assets/thumbs/Poster/Poster10.webp" width="800" height="1132" alt="Sirwan Center: Women's Make-up and Beauty Course — Barakat Qurtas" data-work="posters/10" loading="lazy" decoding="async" draggable="false"></a>
                     <a class="sx-pl-link" href="/design/posters/1" data-work="posters/1" draggable="false"><img src="assets/thumbs/Poster/Poster1.webp" width="800" height="1132" alt="Poster 01 — Barakat Qurtas" data-work="posters/1" loading="lazy" decoding="async" draggable="false"></a>
                   </div>
                 </div>
@@ -2410,7 +2427,7 @@
                     <a class="sx-cine-link" href="/design/video/23" data-work="video/23" draggable="false"><img src="assets/thumbs/Videos/Videos23.jpg" width="1184" height="720" alt="Video 23 — Barakat Qurtas" data-work="video/23" loading="lazy" decoding="async" draggable="false"></a>
                   </div>
                   <div class="sx-cine-scene is-print" data-cut="blinds">
-                    <a class="sx-cine-link" href="/design/book/34" data-work="book/34" draggable="false"><img src="assets/thumbs/Book/BookCover34.webp" width="617" height="964" alt="Book Cover 34 — Barakat Qurtas" data-work="book/34" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-cine-link" href="/design/book/34" data-work="book/34" draggable="false"><img src="assets/thumbs/Book/BookCover34.webp" width="617" height="964" alt="A Guide to Reading — Barakat Qurtas" data-work="book/34" loading="lazy" decoding="async" draggable="false"></a>
                   </div>
                   <div class="sx-cine-scene is-film" data-cut="curtain" data-focus="0.64 0.55">
                     <a class="sx-cine-link" href="/design/video/17" data-work="video/17" draggable="false"><img src="assets/thumbs/Videos/Videos17.jpg" width="1280" height="720" alt="Video 17 — Barakat Qurtas" data-work="video/17" loading="lazy" decoding="async" draggable="false"></a>
@@ -2444,22 +2461,22 @@
               <div class="sx-stage sx-ba-stage paper-decor" data-scene-stage>
                 <div class="sx-ba-well">
                   <figure class="sx-ba-pair is-logo" data-crop="59 59 682 682 800 800">
-                    <a class="sx-ba-final" href="/design/logo/27" data-work="logo/27" draggable="false"><img src="assets/thumbs/LogoDesign/Logo27.webp" width="800" height="800" alt="Logo 27 — Barakat Qurtas" data-work="logo/27" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-ba-final" href="/design/logo/27" data-work="logo/27" draggable="false"><img src="assets/thumbs/LogoDesign/Logo27.webp" width="800" height="800" alt="Tairo Travel — Barakat Qurtas" data-work="logo/27" loading="lazy" decoding="async" draggable="false"></a>
                   </figure>
                   <figure class="sx-ba-pair is-book" data-crop="19 14 575 864 617 964">
-                    <a class="sx-ba-final" href="/design/book/24" data-work="book/24" draggable="false"><img src="assets/thumbs/Book/BookCover24.webp" width="617" height="964" alt="Book Cover 24 — Barakat Qurtas" data-work="book/24" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-ba-final" href="/design/book/24" data-work="book/24" draggable="false"><img src="assets/thumbs/Book/BookCover24.webp" width="617" height="964" alt="The Sun and Her Flowers — Barakat Qurtas" data-work="book/24" loading="lazy" decoding="async" draggable="false"></a>
                   </figure>
                   <figure class="sx-ba-pair is-logo" data-crop="59 59 682 682 800 800">
-                    <a class="sx-ba-final" href="/design/logo/5" data-work="logo/5" draggable="false"><img src="assets/thumbs/LogoDesign/Logo5.webp" width="800" height="800" alt="Logo 05 — Barakat Qurtas" data-work="logo/5" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-ba-final" href="/design/logo/5" data-work="logo/5" draggable="false"><img src="assets/thumbs/LogoDesign/Logo5.webp" width="800" height="800" alt="Al-Muhands Advertising and Printing — Barakat Qurtas" data-work="logo/5" loading="lazy" decoding="async" draggable="false"></a>
                   </figure>
                   <figure class="sx-ba-pair is-book" data-crop="19 14 575 864 617 964">
-                    <a class="sx-ba-final" href="/design/book/31" data-work="book/31" draggable="false"><img src="assets/thumbs/Book/BookCover31.webp" width="617" height="964" alt="Book Cover 31 — Barakat Qurtas" data-work="book/31" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-ba-final" href="/design/book/31" data-work="book/31" draggable="false"><img src="assets/thumbs/Book/BookCover31.webp" width="617" height="964" alt="The Broken Lantern — Barakat Qurtas" data-work="book/31" loading="lazy" decoding="async" draggable="false"></a>
                   </figure>
                   <figure class="sx-ba-pair is-logo" data-crop="59 59 682 682 800 800">
-                    <a class="sx-ba-final" href="/design/logo/23" data-work="logo/23" draggable="false"><img src="assets/thumbs/LogoDesign/Logo23.webp" width="800" height="800" alt="Logo 23 — Barakat Qurtas" data-work="logo/23" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-ba-final" href="/design/logo/23" data-work="logo/23" draggable="false"><img src="assets/thumbs/LogoDesign/Logo23.webp" width="800" height="800" alt="Banin Surgical Clinic — Barakat Qurtas" data-work="logo/23" loading="lazy" decoding="async" draggable="false"></a>
                   </figure>
                   <figure class="sx-ba-pair is-book" data-crop="19 14 575 864 617 964">
-                    <a class="sx-ba-final" href="/design/book/35" data-work="book/35" draggable="false"><img src="assets/thumbs/Book/BookCover35.webp" width="617" height="964" alt="Book Cover 35 — Barakat Qurtas" data-work="book/35" loading="lazy" decoding="async" draggable="false"></a>
+                    <a class="sx-ba-final" href="/design/book/35" data-work="book/35" draggable="false"><img src="assets/thumbs/Book/BookCover35.webp" width="617" height="964" alt="The Phenomenology of Man in Nali's Poems — Barakat Qurtas" data-work="book/35" loading="lazy" decoding="async" draggable="false"></a>
                   </figure>
                   <div class="sx-ba-rule" aria-hidden="true"><span class="sx-ba-grip"></span></div>
                   <span class="sx-ba-tag is-sketch sx-label" aria-hidden="true" data-i18n="sx.process.sketch">Sketch</span>
@@ -2565,7 +2582,7 @@
 
         <!-- Tabs — 2 rows of 6, equal circles -->
         <div class="tabs-wrap">
-          <div class="tabs" role="tablist" aria-label="Portfolio categories">
+          <div class="tabs" role="tablist" aria-label="Portfolio categories" data-i18n-aria="a11y.categories">
             <div class="tabs-row" role="presentation">
               <button class="tab is-active" role="tab" aria-selected="true"  data-filter="all">     <i class="fa-solid fa-grip"></i>         <span class="tab-label" data-i18n="tab.all">General</span></button>
               <button class="tab" role="tab" aria-selected="false" data-filter="logo">               <i class="fa-solid fa-pen-nib"></i>      <span class="tab-label" data-i18n="tab.logo">Logo</span></button>
@@ -2648,7 +2665,7 @@
     <!-- ============================================================
          ROOM 02 — BLOG
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="blog" data-room="blog" data-scene-src="js/scene-rooms.min.js?v=8bde2c1a4ddd">
+    <section class="room paper-stack room-paper is-hidden" id="blog" data-room="blog" data-scene-src="js/scene-rooms.min.js?v=2e9dbb2bbb09">
       <div class="room-hero paper-sheet" data-paper="blog-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -2724,7 +2741,7 @@
             <form class="subscribe-form" id="subscribeForm" novalidate>
               <div class="subscribe-field">
                 <i class="fa-solid fa-envelope"></i>
-                <input type="email" id="subEmail" aria-label="Email address" placeholder="you@email.com" data-i18n-ph="sub.ph" autocomplete="email" required />
+                <input type="email" id="subEmail" aria-label="Email" data-i18n-aria="cf.email" placeholder="you@email.com" data-i18n-ph="sub.ph" autocomplete="email" required />
               </div>
               <button type="submit"><span data-i18n="sub.btn">Subscribe</span> <i class="fa-solid fa-arrow-right"></i></button>
               <p class="subscribe-status mono" id="subStatus" aria-live="polite"></p>
@@ -2737,7 +2754,7 @@
     <!-- ============================================================
          ROOM 03 — BIOGRAPHY
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=b86c82406129">
+    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=842a39a89a53">
       <div class="room-hero paper-sheet" data-paper="bio-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -2822,7 +2839,7 @@
           </div>
 
           <div class="tools-group">
-            <span class="mono tools-cat">Microsoft</span>
+            <span class="mono tools-cat" lang="en">Microsoft</span>
             <div class="tools-grid">
               <span class="tool"><span class="tool-ic"><img src="assets/logos/word.svg" alt="Word" loading="lazy" width="32" height="32"></span><span class="tool-name">Word</span></span>
               <span class="tool"><span class="tool-ic"><img src="assets/logos/powerpoint.svg" alt="PowerPoint" loading="lazy" width="32" height="32"></span><span class="tool-name">PowerPoint</span></span>
@@ -3047,7 +3064,7 @@
             <span class="mono bio-social-eyebrow" data-i18n="pr.sun.eye">Press · Masthead</span>
             <h3 class="bio-social-title" data-i18n="pr.sun.title">Art Director at <em>Sun of Erbil</em></h3>
             <p class="bio-social-desc" data-i18n="pr.sun.desc">Listed on the masthead of Sun of Erbil, the Erbil-based news and opinion outlet, as Technical &amp; Art Director.</p>
-            <span class="bio-social-handle mono">sunoferbil.com</span>
+            <span class="bio-social-handle mono" lang="en">sunoferbil.com</span>
           </div>
           <span class="bio-social-go mono"><span data-i18n="soc.open">Open</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -3091,7 +3108,7 @@
             <span class="mono bio-social-eyebrow" data-i18n="pr.krp.eye">Institution · Kurdistan Region Presidency</span>
             <h3 class="bio-social-title" data-i18n="pr.krp.title">Designer to the <em>Presidency</em></h3>
             <p class="bio-social-desc" data-i18n="pr.krp.desc">Designer at the Directorate of Media Affairs of the Kurdistan Region Presidency since 2021, honoured by the Office of the President on Kurdish Journalism Day 2024.</p>
-            <span class="bio-social-handle mono">presidency.gov.krd</span>
+            <span class="bio-social-handle mono" lang="en">presidency.gov.krd</span>
           </div>
           <span class="bio-social-go mono"><span data-i18n="soc.open">Open</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -3141,7 +3158,7 @@
             <span class="mono bio-social-eyebrow" data-i18n="li.eye">Connect · Professional Network</span>
             <h3 class="bio-social-title" data-i18n="li.title">Barakat on <em>LinkedIn</em></h3>
             <p class="bio-social-desc" data-i18n="li.desc">Experience, recommendations, and the professional record — kept current and open for collaboration.</p>
-            <span class="bio-social-handle mono">linkedin.com/in/bqurtas</span>
+            <span class="bio-social-handle mono" lang="en">linkedin.com/in/bqurtas</span>
           </div>
           <span class="bio-social-go mono"><span data-i18n="soc.open">Open</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
         </a>
@@ -3206,7 +3223,7 @@
     <!-- ============================================================
          ROOM 04 — CONTACT
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="contact" data-room="contact" data-scene-src="js/scene-contact.min.js?v=bf0fa0a4669a">
+    <section class="room paper-stack room-paper is-hidden" id="contact" data-room="contact" data-scene-src="js/scene-contact.min.js?v=9d15c4692e76">
       <div class="room-hero paper-sheet" data-paper="contact-1" data-paper-fit data-scene="ink-drops" data-scene-length="1.1" data-scene-hold="0.25">
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3417,7 +3434,7 @@
          The owner's Behance projects, copied to this site. js/behance.js
          lists them from projects.json and opens each in #bhViewer.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="behance" data-room="behance" data-scene-src="js/scene-rooms.min.js?v=8bde2c1a4ddd" data-behance-src="assets/behance/projects.json?v=4e032ca08e47">
+    <section class="room paper-stack room-paper is-hidden" id="behance" data-room="behance" data-scene-src="js/scene-rooms.min.js?v=2e9dbb2bbb09" data-behance-src="assets/behance/projects.json?v=4e032ca08e47">
       <div class="room-hero paper-sheet" data-paper="behance-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -3443,7 +3460,7 @@
                figures come from projects.json; the markup carries the last copy. -->
           <header class="bh-profile" aria-labelledby="bhpName">
             <div class="bhp-banner">
-              <img src="assets/behance/profile/banner-1600.webp?v=961aa1b5c854" srcset="assets/behance/profile/banner-1600.webp?v=1 1600w, assets/behance/profile/banner-3200.webp?v=1 3200w" sizes="(max-width: 1200px) 94vw, 1160px" alt="" width="3200" height="800" decoding="async" />
+              <img src="assets/behance/profile/banner-1600.webp?v=961aa1b5c854" srcset="assets/behance/profile/banner-1600.webp?v=961aa1b5c854 1600w, assets/behance/profile/banner-3200.webp?v=b5c38d0d7240 3200w" sizes="(max-width: 1200px) 94vw, 1160px" alt="" width="3200" height="800" decoding="async" />
             </div>
             <div class="bhp-card">
               <img class="bhp-avatar" src="assets/behance/profile/avatar.webp?v=e27d4d38459a" alt="" width="276" height="276" decoding="async" />
@@ -3520,7 +3537,7 @@
 
   <!-- ===== CHATBOT (opened from the rail button) ===== -->
   <div class="chat-backdrop" id="chatBackdrop" aria-hidden="true"></div>
-  <section class="chat" id="chat" aria-label="Assistant" aria-hidden="true" inert>
+  <section class="chat" id="chat" aria-label="Assistant" data-i18n-aria="tip.chat" aria-hidden="true" inert>
     <header class="chat-head">
       <div class="chat-head-id">
         <span class="chat-ava"><img src="assets/avatar.webp" alt="" width="124" height="124" /></span>
@@ -3659,14 +3676,14 @@
           <a class="bhv-cta" id="bhvCta" href="https://www.behance.net/bqurtas" target="_blank" rel="noopener"><span data-i18n="bh.view">View on Behance</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         </section>
         <nav class="bhv-more-wrap" aria-labelledby="bhvMoreTitle">
-          <h3 class="bhv-more-title mono" id="bhvMoreTitle" data-i18n="bh.more">More projects</h3>
+          <h3 class="bhv-more-title mono" id="bhvMoreTitle" aria-level="2" data-i18n="bh.more">More projects</h3>
           <ol class="bhv-more" id="bhvMore"></ol>
         </nav>
       </article>
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=f7360f4beb96"></script>
+  <script defer src="js/i18n.v420.min.js?v=942cabba1ee4"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3683,7 +3700,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=d27c19a63c50'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=29c04b930228'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -3694,12 +3711,12 @@
       }
     }catch(e){}})();
   </script>
-  <script defer src="js/latest-feed.min.js?v=76465997249c"></script>
-  <script defer src="js/main.v420.min.js?v=afb00782fb62"></script>
-  <script defer src="js/gallery.v420.min.js?v=36169ae7afd7"></script>
-  <script type="module" src="js/recent-work.min.js?v=04ec538ac01b"></script>
-  <script defer src="js/film.min.js?v=bae87a2df63f"></script>
-  <script defer src="js/hero-work-trail.min.js?v=21fa4cf951ac"></script>
+  <script defer src="js/latest-feed.min.js?v=0ef5939897df"></script>
+  <script defer src="js/main.v420.min.js?v=1997af5a704d"></script>
+  <script defer src="js/gallery.v420.min.js?v=755bfc1b225c"></script>
+  <script type="module" src="js/recent-work.min.js?v=5660908b334f"></script>
+  <script defer src="js/film.min.js?v=f1392fd79033"></script>
+  <script defer src="js/hero-work-trail.min.js?v=ae74bb6951a0"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
        still receive them immediately. This removes their database/GitHub work
@@ -3718,7 +3735,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=40eed66cd454';
+        s.src = 'js/enhance.v420.min.js?v=a16c9987777b';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3741,7 +3758,7 @@
         if (behanceLoading) return;
         behanceLoading = true;
         var b = document.createElement('script');
-        b.src = 'js/behance.min.js?v=6147a3792bec';
+        b.src = 'js/behance.min.js?v=4f37871ec5ca';
         b.onerror = function () { behanceLoading = false; b.remove(); };
         document.body.appendChild(b);
       }
@@ -3798,7 +3815,7 @@
         '#railLatest', '#railLatestM', '#railChat', '#railChatM',
         '[data-route="blog"]', '[data-route="bio"]', '[data-route="contact"]', '[data-route="behance"]'
       ].join(',');
-      var blockSelector = '#railLatest, #railLatestM, #railChat, #railChatM';
+      var blockSelector = '#railLatest, #railLatestM, #railChat, #railChatM', pressed = null;
       function warmEnhance(e) {
         if (e.type === 'pointerover' && e.pointerType && e.pointerType !== 'mouse') return;
         if (!loaded && e.target && e.target.closest && e.target.closest(warmSelector)) loadEnhance();
@@ -3810,17 +3827,20 @@
         var b = e.target && e.target.closest && e.target.closest(blockSelector);
         if (!b || loaded) return;
         e.preventDefault(); e.stopImmediatePropagation();
-        loadEnhance(function () { b.click(); });
+        /* Taps pile up while the script is on its way. Only the last one is answered:
+           answering each would open the panel and close it again. */
+        pressed = b;
+        loadEnhance(function () { var last = pressed; pressed = null; if (last) last.click(); });
       }, true);
     }());
   </script>
-  <script defer src="js/lux.min.js?v=2484ce382503"></script>
-  <script defer src="js/motion.01ac3ac59465.min.js?v=01ac3ac59465"></script>
+  <script defer src="js/lux.min.js?v=6e65c8cbf054"></script>
+  <script defer src="js/motion.ad00a6a02f30.min.js?v=ad00a6a02f30"></script>
   <!-- The chatbot knowledge base is loaded only when a visitor shows intent. -->
   <script>
     (function () {
       var modules = {
-        chat: 'js/chat-kb.min.js?v=c0861bb57de2'
+        chat: 'js/chat-kb.min.js?v=d26bab3f3311'
       };
       var loaded = {};
       function load(name) {
@@ -3889,7 +3909,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=784d283c1b7e', { updateViaCache: 'none' })
+            .register('/sw.js?v=f65e2e4c7e9c', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

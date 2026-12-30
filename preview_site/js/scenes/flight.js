@@ -520,6 +520,7 @@
       },
 
       /* keyboard focus lands where its work is near and whole; the way in, at the end */
+      focusExact: true,
       focusProgress(el) {
         const anchor = el && el.closest ? el.closest('.sx-flight-work') : null;
         if (anchor) {

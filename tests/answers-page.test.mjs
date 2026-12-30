@@ -110,7 +110,7 @@ test('all seven answer pages are whole, linked to each other and readable withou
     const faq = graph.find((node) => node['@type'] === 'FAQPage');
     const visible = [...html.matchAll(/<article class="qa" id="([^"]+)">\s*<h3>([\s\S]*?)<\/h3>\s*<div class="answer">([\s\S]*?)<\/div>/g)];
     assert.equal(faq.mainEntity.length, visible.length);
-    assert.ok(visible.length >= 13, `${lang} has ${visible.length} questions`);
+    assert.equal(visible.length, 31, `${lang} has ${visible.length} questions`);
     visible.forEach(([, id, question, answer], index) => {
       const entity = faq.mainEntity[index];
       assert.equal(entity['@id'], `https://bqurtas.com${path}#${id}`);

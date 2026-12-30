@@ -253,7 +253,7 @@ export function renderWorkPage({ item, list, nonce, now = Date.now() }) {
     ['og:locale', 'en_US'],
     ['og:title', pageTitle],
     ['og:description', copy.description],
-    ['og:url', canon],
+    ['og:url', item.better ? workUrl(item.better.coll, item.better.index) : canon],
     ...(shareImage ? [
       ['og:image', shareImage],
       ...(cover ? [['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:type', 'image/jpeg']]
@@ -295,7 +295,7 @@ export function renderWorkPage({ item, list, nonce, now = Date.now() }) {
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="${esc(AUTHOR)}">
 <meta name="theme-color" content="#f5f4f0">
-<link rel="canonical" href="${esc(canon)}">
+<link rel="canonical" href="${esc(item.better ? workUrl(item.better.coll, item.better.index) : canon)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">

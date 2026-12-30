@@ -6,7 +6,7 @@ import { SEARCH_COPY } from '../functions/_search-copy.js';
 import { keepWaw, typeset } from '../functions/_typeset.js';
 import { WEBSITES } from '../functions/_website-copy.js';
 import { LANGUAGES, loadDictionaries } from './generate-localized-copy.mjs';
-import { COPY, GROUPS, KB_INDEX, UPDATED } from './answers-copy.mjs';
+import { COPY, GROUPS, UPDATED } from './answers-copy.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -25,7 +25,7 @@ const escapeText = (value) => value.replace(/&(?!(?:[a-z]+|#\d+);)/gi, '&amp;').
 export function answerHTML(source, lang) {
   // The assistant's Arabic counts in 1, 2, 3; the site's Arabic pages count in ١، ٢، ٣.
   const digits = (value) => (lang === 'ar' && !value.includes('+964')
-    ? value.replace(/\d+(?![\dA-Za-z])/g, (number) => number.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]))
+    ? value.replace(/\d+(?![\dA-Za-z])/g, (number) => number.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d])).replace(/([٠-٩])\.(?=[٠-٩])/g, '$1٫')
     : value);
   const inline = (value) => value.split(/(<[^>]*>)/).map((part) => {
     if (!part.startsWith('<')) return escapeText(typeset(digits(part), lang));
@@ -84,8 +84,7 @@ export async function answersSource(root = projectRoot) {
     const answerOf = (topic) => {
       if (copy.answers && copy.answers[topic.id]) return copy.answers[topic.id];
       if (Number.isInteger(topic.kb)) {
-        const index = KB_INDEX[lang](topic.kb);
-        const entry = index === null ? null : assistant[lang].kb[index];
+        const entry = assistant[lang].kb[topic.kb];
         if (entry) return entry.a;
       }
       return (topic.copy && copy[topic.copy]) || (topic.dict && dict[topic.dict]) || null;

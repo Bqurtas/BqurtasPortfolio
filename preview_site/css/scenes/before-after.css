@@ -10,6 +10,7 @@
   display: flex !important;
   flex-direction: column !important;
   gap: clamp(10px, 1.7vh, 16px) !important;
+  overflow: clip visible !important;  /* across only: the name is the last line in here, and ڕ hangs under it */
   --sx-ba-ink: var(--ink);
 }
 
@@ -225,6 +226,7 @@
   flex: 0 1 auto !important;
   min-inline-size: 0 !important;
   overflow: hidden !important;
+  overflow: clip visible !important;  /* across only: no letter loses its foot or its marks */
   text-overflow: ellipsis !important;
   color: var(--ink) !important;
 }

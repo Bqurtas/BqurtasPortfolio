@@ -116,6 +116,10 @@
     if (!capEl) { capEl = make('span', 'sx-pl-cap'); float.appendChild(capEl); }
     const capNode = textOf(capEl);
     const totalNode = textOf(stage.querySelector('.sx-pl-total'));
+    let sumAll = 0;
+    /* Sorani and Arabic count in their own digits, like the words round the sum. */
+    const own = (text) => (/^(ku|ar)$/.test(ctx && typeof ctx.lang === 'function' ? ctx.lang() : '')
+      ? String(text).replace(/[0-9]/g, (n) => '٠١٢٣٤٥٦٧٨٩'[n]) : String(text));
     const works = (ctx && ctx.works) || window.__bqWorks || null;
     const t = (key, fallback) => (ctx && typeof ctx.t === 'function' ? ctx.t(key, fallback) : fallback);
     const fine = () => !!(ctx && ctx.fine);
@@ -231,13 +235,14 @@
     /* ---------- the catalogue: links, counts, names ---------- */
     const nameOf = (row) => ((row.txt && row.txt.textContent) || '').replace(/\s+/g, ' ').trim();
     function relabel() {
+      if (built && totalNode && totalNode.data !== own(sumAll)) totalNode.data = own(sumAll);
       rows.forEach((row) => {
         if (!built) return;
-        const label = fill(t('sx.picture-list.row', '{name}, {n} works'), { name: nameOf(row), n: row.n });
+        const label = fill(t('sx.picture-list.row', '{name}, {n} works'), { name: nameOf(row), n: own(row.n) });
         if (row.a.getAttribute('aria-label') !== label) row.a.setAttribute('aria-label', label);
       });
       if (current && current.work && works && typeof works.title === 'function') {
-        const v = works.title(current.work);
+        const v = works.title(current.work, capEl);
         if (capNode && capNode.data !== v) capNode.data = v;
       }
     }
@@ -261,7 +266,7 @@
       });
       shown = rows.filter((row) => !row.hidden);
       put(list, '--sx-pl-n', String(Math.max(1, shown.length)));
-      if (totalNode) totalNode.data = String(counts.all | 0);
+      sumAll = counts.all | 0;
       built = true;
       relabel();
       /* The drums take the static count's place at the same width, so the geometry of the
@@ -514,7 +519,7 @@
       current = { img, row, j, w: f.w, h: f.h, work: img.__work };
       row.at = j;
       if (capNode && works && typeof works.title === 'function') {
-        const v = works.title(img.__work);
+        const v = works.title(img.__work, capEl);
         if (capNode.data !== v) capNode.data = v;
       }
       put(capEl, '--sx-pl-cy', ((f.h / 2 + 14) / capZoom).toFixed(1) + 'px');

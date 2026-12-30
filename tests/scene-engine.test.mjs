@@ -739,6 +739,57 @@ test('keyboard focus inside a scene lands at its focus progress; pointer focus n
   assert.equal(page.scrollCalls.length, 1, 'a card already showing that point stays where it is');
 });
 
+test('a scene whose pieces pass by brings each piece back, also from further down the same scene', () => {
+  const page = fixture();
+  let at = 0.75;
+  page.scenes.define('beta', recorder([], { methods: { focusExact: true, focusProgress: () => at } }));
+  page.flush();
+  page.permitScroll();
+  const link = {
+    nodeType: 1,
+    closest(selector) {
+      if (selector === '.section.work > .paper-scroll' || selector === '.service-panel') return null;
+      if (selector.includes('.paper-scroll.is-scene-driven')) return page.byId.beta.scroller;
+      return selector === '.paper-sheet' ? page.byId.beta : null;
+    },
+    matches: (selector) => selector === ':focus-visible',
+  };
+  const focus = (progress) => {
+    at = progress;
+    page.document.dispatchEvent({ type: 'focusin', target: link });
+    page.flush();
+    return page.scrollCalls.at(-1).top - 3830;
+  };
+  const far = focus(0.75), near = focus(0.25);
+  assert.ok(near < far, 'back to the piece that has passed');
+  assert.equal(near * 3, far, 'both on their own point of the scene');
+});
+
+test('Shift+Tab opens the covered cards for its own key press, so the browser can go back into them', () => {
+  const { page } = boundDeck();
+  const { hero, alpha, plain, beta } = page.byId;
+  page.scroll(3830);
+  page.flush();
+  const covered = () => [hero, alpha, plain, beta].map((sheet) => sheet.inert);
+  const press = (event) => page.document.dispatchEvent({ type: 'keydown', key: 'Tab', shiftKey: true, defaultPrevented: false, ...event });
+  assert.deepEqual(covered(), [true, true, true, false]);
+  page.document.activeElement = { closest: () => null };
+  press();
+  assert.deepEqual(covered(), [true, true, true, false], 'a dialog, the bar or the reader has its own order');
+  page.document.activeElement = { closest: (selector) => (selector === '.paper-sheet' ? beta : null) };
+  press({ shiftKey: false });
+  press({ defaultPrevented: true });
+  assert.deepEqual(covered(), [true, true, true, false]);
+  press();
+  assert.deepEqual(covered(), [false, false, false, false]);
+  assert.equal(hero.classList.contains('is-paper-open'), true, 'no transition holds its contents back');
+  assert.equal(beta.classList.contains('is-paper-open'), false, 'the card on screen stays as it is');
+  page.flush();
+  assert.deepEqual(covered(), [true, true, true, false], 'closed again where the page did not follow');
+  assert.equal(hero.classList.contains('is-paper-open'), false);
+  assert.deepEqual(page.scrollCalls, [], 'the key itself never moves the page');
+});
+
 test('without a focus progress, focus lands on the resting look: the hero at p = 0, other cards at p = 1', () => {
   const page = fixture();
   page.flush();

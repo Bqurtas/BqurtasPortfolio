@@ -74,7 +74,7 @@ html body #design#design#design#design#design#design#design.paper-stack > #shelv
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #shelves .sx-rows-head .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
 }
 
 /* On a paper drawn small the button keeps the size an eye and a finger need, reckoned here once

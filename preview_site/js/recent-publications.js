@@ -1,7 +1,8 @@
 /* One publication can contain a whole series. Keep every member, give each
    format an entry of its own, and link back to the existing work/project.
    This module has no DOM or network side effects and shares the portfolio's
-   canonical ownership rules. Dates describe publication, never creation. */
+   canonical ownership rules. Dates describe publication, never creation.
+   It is served as it stands, without a minified copy. */
 
 export const RECENT_COLLECTIONS = Object.freeze({
   general: { folder: 'GeneralDesign', title: 'Design', plural: 'Designs', cat: 'general' },

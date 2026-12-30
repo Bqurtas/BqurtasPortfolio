@@ -260,7 +260,7 @@
 }
 :root[data-scenes][dir="rtl"] #design#design#design#design #figures .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
 }
 
 /* Sorani and Arabic: their own face, joined letters, no capitals */

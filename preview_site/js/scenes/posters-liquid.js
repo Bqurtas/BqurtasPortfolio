@@ -560,7 +560,7 @@
     }
     function relabel() {
       const f = items[current < 0 ? n - 1 : current];
-      const label = !f ? '' : f.work && works && typeof works.title === 'function' ? works.title(f.work)
+      const label = !f ? '' : f.work && works && typeof works.title === 'function' ? works.title(f.work, nameNode && nameNode.parentElement)
         : ((f.img && f.img.getAttribute('alt')) || '').split(' — ')[0];
       if (nameNode && label !== nameShown) {
         nameNode.data = label;
@@ -693,6 +693,7 @@
       render,
       reset,
       focusProgress,
+      focusExact: true,
       destroy() {
         if (typeof unLanguage === 'function') unLanguage();
         frame.removeEventListener('pointerenter', onEnter);

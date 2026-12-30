@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
-import { VISITOR_PRIVACY_JS, PRIVACY_COPY } from '../functions/_visitor-privacy.js';
+import { VISITOR_PRIVACY_JS, PRIVACY_COPY, PRIVACY_STYLE } from '../functions/_visitor-privacy.js';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 
 function events() {
@@ -67,6 +67,11 @@ test('browser privacy overrides permission and no storage still keeps the curren
   page.window.__bqPrivacy.show(); assert.equal(page.browserNote.hidden,false);
   const restricted=fixture({blockedStorage:true}); restricted.window.__bqPrivacy.choose('denied');
   assert.equal(restricted.window.__bqPrivacy.choice(),'denied'); assert.equal(restricted.card.hidden,true);
+});
+test('the card lies over the page and under the lists, the assistant and the panel of the bar',async()=>{
+  const layer=css=>Number(css.match(/\.cookie-card\s*\{[^}]*?z-index:\s*(\d+)/)[1]);
+  const style=await readFile(new URL('../preview_site/css/style.css',import.meta.url),'utf8');
+  for (const css of [PRIVACY_STYLE,style]) assert.ok(layer(css)>700&&layer(css)<830,`layer ${layer(css)}`);
 });
 test('dismissal is not permission and withdrawal in another tab is immediate',()=>{
   const page=fixture(); page.card.dispatchEvent({type:'keydown',key:'Escape'});

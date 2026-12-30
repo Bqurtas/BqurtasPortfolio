@@ -66,7 +66,7 @@ function fixture(kind, { coarse = false } = {}) {
   const context = {
     document, window, panel, backdrop, input, min: dismiss, triggers: [trigger, otherTrigger], bell: trigger, bellM: otherTrigger,
     $: selector => selector === '#latestClose' ? dismiss : backdrop,
-    restore: () => false, add() {}, getGreet: () => 'Hello', buildQuick() {}, chatStatus() {}, pending: false,
+    welcome() {}, chatStatus() {}, pending: false,
     setTimeout: timer.setTimeout, clearTimeout: timer.clearTimeout,
     requestAnimationFrame() {},
   };

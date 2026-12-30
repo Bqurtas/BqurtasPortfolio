@@ -56,7 +56,7 @@ test('identical uncertain delivery retries are idempotent and changed drafts can
 test('contact rejects cross-origin, malformed, oversized and honeypot submissions', async t => {
   const env = database(t);
   assert.equal((await post(contact, env, draft(), { Origin:'https://outside.test' })).status, 403);
-  const invalid = [draft({ email:'not-email' }), draft({ name:' ' }), draft({ website:'https://spam.test' }), draft({ request_id:'guess' }), draft({ message:'x'.repeat(8001) }), draft({ company:{ unsafe:true } })];
+  const invalid = [draft({ email:'not-email' }), draft({ name:' ' }), draft({ website:'https://spam.test' }), draft({ request_id:'guess' }), draft({ message:'x'.repeat(10001) }), draft({ company:{ unsafe:true } })];
   for (let i = 0; i < invalid.length; i++) assert.equal((await post(contact, env, invalid[i], { 'CF-Connecting-IP':`192.0.2.${i + 1}` })).status, 400);
   const large = await post(contact, env, draft({ message:'x'.repeat(66000) }), { 'CF-Connecting-IP':'192.0.2.199' });
   assert.equal(large.status, 413);

@@ -156,5 +156,5 @@ test('real published catalogue members match edge canonical URLs and keep every 
     .map(work => `/design/${work.coll}/${work.index}`);
   assert.deepEqual(actual.slice().sort(), expected.sort());
   assert.equal(new Set(actual).size, actual.length);
-  assert.equal(publications.filter(edition => edition.kind === 'case-study').length, behance.projects.length);
+  assert.equal(publications.filter(edition => edition.kind === 'case-study').length, behance.projects.filter(project => Date.parse(project.date) <= now).length);
 });

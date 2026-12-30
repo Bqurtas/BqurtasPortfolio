@@ -199,7 +199,8 @@ function lightboxFixture() {
   const window = { BQ_GALLERY: gallery, BQ_DICT: {} };
   const timers = new Map(); let nextTimer = 0;
   const entries = [];
-  const source = mainSource.slice(mainSource.indexOf('  window.__bqInitLightbox = () => {'), mainSource.indexOf('  /* ---------- INDEX LAYOUT'));
+  const source = mainSource.slice(mainSource.indexOf('window.__bqRing = '), mainSource.indexOf("document.addEventListener('DOMContentLoaded'"))
+    + mainSource.slice(mainSource.indexOf('  window.__bqInitLightbox = () => {'), mainSource.indexOf('  /* ---------- INDEX LAYOUT'));
   vm.runInNewContext(source, {
     window, document, matchingCards: () => entries, matchMedia: () => ({ matches: false }),
     requestAnimationFrame: callback => callback(), CustomEvent: class { constructor(type) { this.type = type; } },
@@ -230,6 +231,14 @@ test('custom lightbox pools keep buttons and keyboard in the same pool and ignor
   key('ArrowLeft'); assert.equal(media().src, pool[0].full);
   assert.equal(element('lbOverlay').getAttribute('aria-hidden'), 'false');
   assert.equal(element('lbCounter').textContent, '1 / 2');
+});
+
+test('an enlarged picture gets the focus on its close button although that is still hidden in the first frame', () => {
+  const { document, window, element } = lightboxFixture();
+  const close = element('lbClose'); let hidden = 2;
+  close.focus = () => { if (hidden) hidden -= 1; else document.activeElement = close; };
+  window.__bqOpenLightboxPool(pool, 0);
+  assert.equal(document.activeElement, close);
 });
 
 test('closing a lightbox restores focus, scroll state and each background inert state', () => {
@@ -267,6 +276,27 @@ test('a first-party film opened from its gallery card retains the bounded raw fa
   assert.equal(element('lbRetry').hidden, true);
   media().dispatch('error');
   assert.equal(element('lbRetry').hidden, false, 'failure of both sources exposes retry instead of cycling requests');
+});
+
+test('the enlarged view counts the whole tab and reaches the works whose cards are not loaded yet', () => {
+  const { document, element, media, entries } = lightboxFixture();
+  const card = document.createElement('article');
+  card.className = 'card--photo';
+  card.dataset = { full: '/media/Poster/Poster1.webp', title: 'Poster 01' };
+  document.body.appendChild(card);
+  let title = 'Poster 02';
+  const item = { url: '/media/Poster/Poster2.webp', rawUrl: 'https://raw.example/Poster2.webp', type: 'image', name: null };
+  entries.push({ el: null, item, get title() { return title; } }, { el: card }, { el: null, item: { ...item, url: '/media/Poster/Poster3.webp' }, title: 'Poster 03' });
+  document.dispatchEvent({ type: 'click', target: card });
+  assert.equal(media().src, card.dataset.full);
+  assert.equal(element('lbCounter').textContent, '2 / 3');
+  title = 'پۆستەری ٠٢';
+  element('lbPrev').dispatch('click');
+  assert.equal(media().src, item.url);
+  assert.equal(element('lbCounter').textContent, '1 / 3');
+  assert.equal(element('lbCaption').textContent, title, 'named when it is shown');
+  media().dispatch('error');
+  assert.equal(media().src, item.rawUrl);
 });
 
 test('failed full images expose a retry action and RTL keyboard navigation stays consistent', () => {

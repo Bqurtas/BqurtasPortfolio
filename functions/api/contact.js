@@ -3,7 +3,7 @@ import { publicMutation, spendPublicDaily } from './_public-cms.js';
 import { json } from './_session.js';
 
 export async function onRequestPost({ request, env }) {
-  // The brief permits 8,000 Unicode characters. Read at most 64 KiB so full
+  // The brief permits 10,000 Unicode characters. Read at most 64 KiB so full
   // Kurdish/Arabic text is accepted without weakening other public limits.
   const { body, response } = await publicMutation(request, env, 'contact', 6, 64 * 1024);
   if (response) return response;

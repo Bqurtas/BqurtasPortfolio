@@ -156,7 +156,7 @@ html body #design#design#design#design#design#design#design.paper-stack > #xray.
 
 :root[data-scenes][dir="rtl"] #design#design#design #xray .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
 }
 
 /* Sorani and Arabic keep their own script: no capitals, no tracking */

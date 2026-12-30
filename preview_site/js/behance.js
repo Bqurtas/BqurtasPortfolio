@@ -454,7 +454,12 @@
       document.title = projectTitle(projects[current]);
       const p = projects[current];
       const path = p.live ? base() : projectPath(p);
-      if (location.pathname !== path) history.replaceState(history.state, '', path + location.search);
+      /* Going back in the history leads to the room of the former language: there the project
+         closes and keeps no address, and the cross closes it here instead of going back. */
+      if (idFromPath(location.pathname) && location.pathname !== path) {
+        pushed = false;
+        history.replaceState(Object.assign({}, history.state, { bhPushed: false }), '', path + location.search);
+      }
     }
   });
   document.addEventListener('bq:route', (event) => {

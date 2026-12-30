@@ -39,7 +39,7 @@
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #pages .sx-flip-head .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
 }
 
 @media (min-width: 821px) and (min-aspect-ratio: 83334/100000), (min-width: 821px) and (max-aspect-ratio: 33333/100000), (min-width: 440px) and (min-aspect-ratio: 4/3) {

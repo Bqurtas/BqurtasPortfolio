@@ -90,7 +90,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- preview_site
+          git add -A -- preview_site functions/_asset-versions.js
           {
             echo 'Bring new Behance projects into the room.'
             echo

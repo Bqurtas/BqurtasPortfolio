@@ -32,7 +32,7 @@ function breadcrumb(route, meta, copy, prefix) {
 
 // Global entity IDs stay stable across languages; the page itself describes
 // the requested URL, instead of publishing the English homepage on every route.
-export function pageSchema(route, meta, copy = {}) {
+export function pageSchema(route, meta, copy = {}, { picture = '', notes = [] } = {}) {
   const schema = structuredClone(SITE_SCHEMA);
   const graph = schema['@graph'];
   const page = graph.find(node => node['@type'] === 'ProfilePage');
@@ -62,10 +62,12 @@ export function pageSchema(route, meta, copy = {}) {
     const journal = journalNode(route.lang, copy['nav.blog']), by = { '@id': PERSON };
     page.mainEntity = { '@id': journal['@id'] };
     delete page.about;
-    page.primaryImageOfPage = { '@type': 'ImageObject', url: `${SITE}/assets/covers/${route.lang}-blog.jpg?v=8` };
-    graph.push({ ...journal, description: meta.d, inLanguage: LANGUAGES[route.lang] || 'en', author: by, publisher: by, isPartOf: { '@id': SITE + '/#website' }, blogPost: journalPosts(route.lang, by) });
+    page.primaryImageOfPage = { '@type': 'ImageObject', url: `${SITE}/assets/covers/${route.lang}-blog.jpg?v=9` };
+    graph.push({ ...journal, description: meta.d, inLanguage: LANGUAGES[route.lang] || 'en', author: by, publisher: by, isPartOf: { '@id': SITE + '/#website' }, blogPost: journalPosts(route.lang, by, notes) });
   }
   else delete page.mainEntity;
+  // A room, a tab or a project shows the picture its link shows; the portrait stays on the pages about him.
+  if (picture && (type === 'CollectionPage' || type === 'ItemPage')) page.primaryImageOfPage = { '@type': 'ImageObject', url: picture };
   const prefix = route.lang === 'en' ? '' : '/' + route.lang;
   const trail = breadcrumb(route, meta, copy, prefix);
   if (trail) {
@@ -92,7 +94,7 @@ export function pageSchema(route, meta, copy = {}) {
   return schema;
 }
 
-export function rewritePageSchema(rewriter, route, meta, copy) {
-  const json = JSON.stringify(pageSchema(route, meta, copy)).replace(/</g, '\\u003c');
+export function rewritePageSchema(rewriter, route, meta, copy, more) {
+  const json = JSON.stringify(pageSchema(route, meta, copy, more)).replace(/</g, '\\u003c');
   rewriter.on('#site-schema', { element(el) { el.setInnerContent(json, { html: true }); } });
 }

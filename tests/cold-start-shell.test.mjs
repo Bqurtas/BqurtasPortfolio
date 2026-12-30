@@ -11,10 +11,10 @@ const scriptStart = html.lastIndexOf('<script>', loaderStart) + '<script>'.lengt
 const loader = html.slice(scriptStart, html.indexOf('</script>', loaderStart));
 assert.ok(loaderStart > 0);
 
-function startup(route = 'home', shellAlreadyReady = false) {
+function startup(route = 'home', shellAlreadyReady = false, article = false, fonts = null) {
   const classes = new Set(['bq-css-pending', ...(route === 'home' ? [] : ['bq-direct-route'])]);
   const root = {
-    dataset: { initialRoute: route, ...(shellAlreadyReady ? { bqShellReady: '1' } : {}) },
+    dataset: { initialRoute: route, ...(shellAlreadyReady ? { bqShellReady: '1' } : {}), ...(article ? { article: '' } : {}) },
     classList: {
       add: (...names) => names.forEach(name => classes.add(name)),
       remove: (...names) => names.forEach(name => classes.delete(name)),
@@ -34,6 +34,7 @@ function startup(route = 'home', shellAlreadyReady = false) {
     documentElement: root, readyState: 'loading',
     getElementById: id => id === 'bqFullCss' ? link : null,
     addEventListener: (name, fn) => (documentListeners[name] ||= []).push(fn),
+    ...(fonts ? { fonts } : {}),
   };
   const dispatches = [];
   const fire = (listeners, name) => listeners[name]?.forEach(fn => fn());
@@ -95,6 +96,28 @@ test('shell-first and already-ready startup orders still wait for the stylesheet
   }
 });
 
+test('an article on its own page shows as soon as its styles are in, the rooms behind it later', async () => {
+  const page = startup('blog', false, true);
+  assert.ok(page.classes.has('bq-css-pending'), 'never before the styles');
+  page.stylesheetReady();
+  assert.ok(page.classes.has('bq-css-ready'));
+  assert.equal(page.classes.has('bq-css-pending'), false);
+  page.domReady();
+  page.advance(8000);
+  assert.deepEqual(page.dispatches, ['bq:css-ready']);
+  assert.match(html, /html\.bq-css-pending \.room\.is-hidden\{display:none!important\}/, 'a room the page does not open is never laid out');
+  const enhance = await readFile(new URL('../preview_site/js/enhance.js', import.meta.url), 'utf8');
+  const begin = enhance.indexOf('    const roomsBehind = () => {'), end = enhance.indexOf('\n    };', begin) + 7;
+  const dataset = { article: '' }, events = [];
+  const roomsBehind = vm.runInNewContext(`${enhance.slice(begin, end)}\nroomsBehind;`, {
+    document: { documentElement: { dataset }, dispatchEvent: event => events.push([event.type, 'article' in dataset]) },
+    CustomEvent: class { constructor(type) { this.type = type; } },
+  });
+  roomsBehind();
+  roomsBehind();
+  assert.deepEqual(events, [['bq:menu-closed', false]], 'the rooms are back in the layout before they measure themselves, once');
+});
+
 test('the measured paper shell announces readiness once, after DOM setup and its stylesheet', () => {
   const start = main.indexOf('  const signalPaperShellReady = (measuredRevision) => {');
   const end = main.indexOf('\n  /* The portfolio gallery', start);
@@ -146,6 +169,39 @@ test('direct room routes release only after their requested shell is measured', 
     assert.equal(page.classes.has('bq-direct-route'), false, route);
     assert.equal(page.classes.has('bq-css-pending'), false, route);
   }
+});
+
+test('an article waits for its letters as well, and no letter can hold it', async () => {
+  const settle = () => new Promise((done) => setImmediate(done));
+  const waiting = [];
+  let known = false;
+  const page = startup('blog', false, true, { load: () => (known ? new Promise((ok) => waiting.push(() => ok([{}]))) : Promise.resolve([])) });
+  page.stylesheetReady();
+  await settle();
+  assert.ok(page.classes.has('bq-css-pending'), 'the faces are not known yet');
+  known = true;
+  page.advance(40);
+  await settle();
+  assert.equal(waiting.length, 2, 'the Arabic and the Latin face');
+  assert.ok(page.classes.has('bq-css-pending'), 'the letters are on their way');
+  waiting.forEach((come) => come());
+  await settle();
+  assert.ok(page.classes.has('bq-css-ready'));
+
+  const slow = startup('blog', false, true, { load: () => new Promise(() => {}) });
+  slow.stylesheetReady();
+  slow.domReady();
+  await settle();
+  slow.advance(699);
+  assert.ok(slow.classes.has('bq-css-pending'));
+  slow.advance(1);
+  assert.ok(slow.classes.has('bq-css-ready'), 'a letter that never comes');
+
+  const unknown = startup('blog', false, true, { load: () => Promise.resolve([]) });
+  unknown.stylesheetReady();
+  for (let n = 0; n < 30; n += 1) { await settle(); assert.ok(unknown.classes.has('bq-css-pending')); unknown.advance(40); }
+  await settle();
+  assert.ok(unknown.classes.has('bq-css-ready'), 'faces that never become known: 1.2 s');
 });
 
 test('a failed core bundle and a stalled stylesheet both have bounded recovery', () => {

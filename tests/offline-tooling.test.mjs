@@ -69,6 +69,12 @@ test('fingerprinting and static-sitemap cleanup are deterministic', async () => 
     const versioned = await fingerprintVersionedLocalAssets('<script src="js/app.js?v=1"></script>', root);
     assert.equal(versioned, onceBuilt);
 
+    // A srcset holds several addresses between one pair of quotes: each gets the fingerprint of its own file.
+    await writeFile(path.join(root, 'js/wide.js'), 'console.log("wide");\n');
+    const widths = (one, two) => `<img src="js/app.js?v=${one}" srcset="js/app.js?v=${one} 1600w, /js/wide.js?v=${two} 2x, https://example.com/js/app.js?v=1 3x">`;
+    assert.equal(await fingerprintVersionedLocalAssets(widths('1', '1'), root),
+      widths(expected, contentHash(Buffer.from('console.log("wide");\n'))));
+
     const sitemap = '<urlset>\n  <url><loc>https://bqurtas.com/blog/8</loc></url>\n  <url><loc>https://bqurtas.com/ku/blog/000</loc></url>\n  <url><loc>https://bqurtas.com/design</loc></url>\n</urlset>\n';
     const stripped = stripStaticBlogPosts(sitemap);
     assert.doesNotMatch(stripped, /\/blog\/8/);

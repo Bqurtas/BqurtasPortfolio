@@ -25,14 +25,14 @@ export function normalizeContact(input) {
   const payload = {
     name: field(input, 'name', 160, true),
     email: field(input, 'email', 254, true).toLowerCase(),
-    message: field(input, 'message', 8000, true),
+    message: field(input, 'message', 10000, true),
     company: field(input, 'company', 200),
     phone: field(input, 'phone', 80),
     project_type: field(input, 'project_type', 160),
     budget: field(input, 'budget', 160),
     timeline: field(input, 'timeline', 200),
     heard_about: field(input, 'heard_about', 200),
-    references: field(input, 'references', 1200),
+    references: field(input, 'references', 2000),
     nda: input.nda === true || input.nda === 'Yes',
     lang: ['en', 'ku', 'kmr', 'ar', 'fr', 'tr', 'sv'].includes(input.lang) ? input.lang : 'en'
   };

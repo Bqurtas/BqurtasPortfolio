@@ -24,7 +24,7 @@ Install/build/lint/test commands live in `package.json` scripts and
   committed (`git diff --exit-code -- preview_site/js/*.v420.min.js`). After
   editing any `preview_site/js/*.js` or `preview_site/css/style.css`, re-run
   `npm run build` and commit the regenerated bundles.
-- **Running the app locally:** there is no dev-server script in `package.json`.
+- **Running the app locally:** `npm run dev` builds and serves the static pages.
   To exercise the Functions (redirects, mail XML, `/api/*`) run
   `npx --yes wrangler pages dev preview_site --port 8788 --ip 127.0.0.1`.
   Wrangler is intentionally NOT a dependency, so it downloads on first `npx` run

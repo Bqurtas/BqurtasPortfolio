@@ -77,7 +77,7 @@
    speaks in a quieter ink instead */
 :root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
 }
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-lede {
@@ -190,6 +190,11 @@ html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, 
   color: inherit !important;
   font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
   font-style: italic !important;
+}
+
+/* ... and in Sorani and Arabic it stays upright: their fonts have no italic */
+html[dir="rtl"] body #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio .room-hero .room-hero-sub em {
+  font-style: normal !important;
 }
 
 /* Sorani and Arabic keep their letters joined */

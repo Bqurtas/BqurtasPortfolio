@@ -20,7 +20,7 @@ const catalogue = { ASSETS: { fetch: async (input) => {
 } } };
 const visit = (path, method = 'GET') => onRequest({
   request: new Request('https://bqurtas.com' + path, { method, headers: { Accept: 'text/html' } }),
-  env: path.includes('/behance/') ? catalogue : {}, next: () => new Response(null, { status: 204 })
+  env: /\/(?:behance\/|website-design)/.test(path) ? catalogue : {}, next: () => new Response(null, { status: 204 })
 });
 
 /* Every string of a language with its place: [['steps.0.1', 'What the site is for…'], …]. */

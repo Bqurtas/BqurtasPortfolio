@@ -432,6 +432,12 @@ test('every distinct gallery image and film appears exactly once, under its own 
         aliases++;
         continue;
       }
+      if (item.better) {
+        // The same picture in another size: its page stays, the sitemap lists the better one.
+        assert.equal(found, undefined, item.path);
+        aliases++;
+        continue;
+      }
       assert.deepEqual(found, [`https://bqurtas.com${mediaPath(item.path).replace(/&/g, '&amp;')}`], item.path);
       if (item.hash) {
         assert.ok(!hashes.has(item.hash), `image listed twice: ${item.path}`);

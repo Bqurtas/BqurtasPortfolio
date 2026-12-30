@@ -25,7 +25,7 @@ export async function latestFeed(env, origin, now = Date.now()) {
   const works = [...catalog.byPath.values()].filter(work => !work.canonical).map(work => {
     const collection = COLLECTIONS[work.coll];
     return {
-      coll: work.coll, index: work.index, cat: collection.cat,
+      coll: work.coll, index: work.index, cat: collection.tab || collection.cat,
       type: work.type, url: mediaPath(work.path), poster: work.poster,
       width: work.width, height: work.height, titlePrefix: collection.title,
       tag: collection.tag, created_at: work.date,

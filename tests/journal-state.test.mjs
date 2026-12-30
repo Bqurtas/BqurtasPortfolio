@@ -4,6 +4,8 @@ import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
 
 const authored = await readFile(new URL('../preview_site/js/enhance.js', import.meta.url), 'utf8');
+const shared = await readFile(new URL('../preview_site/js/main.js', import.meta.url), 'utf8');
+const focusHelpers = shared.slice(shared.indexOf('window.__bqRing = '), shared.indexOf("document.addEventListener('DOMContentLoaded'"));
 const start = authored.indexOf('  (function blog() {');
 const reader = authored.indexOf('    /* ----- reader (', start);
 const readerState = authored.indexOf('    let curSlug = null, pendingSlug = null;', reader);
@@ -54,6 +56,7 @@ function element(tagName = 'div') {
       child.parentNode = child.parentElement = el.parentNode;
       el.parentNode.children.splice(el.parentNode.children.indexOf(el) + 1, 0, child);
     },
+    contains(node) { return node === el || el.children.some(child => child.contains(node)); },
     remove() {
       if (el.parentNode) el.parentNode.children.splice(el.parentNode.children.indexOf(el), 1);
       el.parentNode = el.parentElement = null;
@@ -139,11 +142,13 @@ function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered =
   }
   const requests = [], timers = new Map(), opened = [];
   let timer = 0;
+  document.activeElement = document.body;
+  vm.runInNewContext(focusHelpers, { window, document });
   vm.runInNewContext(source, {
     $: selector => nodes[selector.slice(1)] || null,
     document, window, location, history, AbortSignal, CDN: '', getComputedStyle: () => ({}),
     blogBase: () => (lang === 'en' ? '' : '/' + lang) + '/blog', scrollTarget() {},
-    openReader: post => opened.push(post), renderLatest() {},
+    openReader: post => opened.push(post), renderLatest() {}, rd: {},
     setTimeout(callback) { timers.set(++timer, callback); return timer; },
     clearTimeout: id => timers.delete(id),
     fetch: (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject }))
@@ -405,6 +410,23 @@ test('an open article keeps its own page title, and the room gets its title back
   document.body.dataset.room = 'bio';
   name();
   assert.equal(document.title, 'The biography');
+});
+
+test('an open Behance project keeps its own page title, also when this script comes late', async () => {
+  const main = await readFile(new URL('../preview_site/js/main.js', import.meta.url), 'utf8');
+  const from = main.indexOf('  const setDocTitle = () => {'), to = main.indexOf('  window.__bqRoomTitle = setDocTitle;', from);
+  const open = new Set(), location = { pathname: '/ku/behance/243843115-a-project' };
+  const document = { title: 'A project', documentElement: { dataset: { room: 'behance' }, classList: { contains: (name) => open.has(name) } }, body: { dataset: {} }, getElementById: () => null, querySelector: () => null };
+  const name = vm.runInNewContext(`${main.slice(from, to)} setDocTitle;`, { document, location, window: { BQ_DICT: { 'meta.title.behance': 'The Behance room' } } });
+  name();
+  assert.equal(document.title, 'A project', 'the title the server gave to the address of the project');
+  location.pathname = '/ku/behance';
+  open.add('bh-viewer-open');
+  name();
+  assert.equal(document.title, 'A project', 'opened in the room, before the address follows');
+  open.clear();
+  name();
+  assert.equal(document.title, 'The Behance room');
 });
 
 test('leaving a pending article cancels it even before its reader is visible', async () => {

@@ -16124,7 +16124,7 @@ html #contact.room.paper-stack > .paper-sheet.room-sheet--one .pitch-form .field
   --ink: #0f0f0f;
   --ink-2: #242424;
   --ink-soft: #4a4a4a;
-  --ink-muted: #6b6b6b;
+  --ink-muted: #686868;
   --line: rgba(0, 0, 0, 0.09);
   --line-soft: rgba(0, 0, 0, 0.045);
 }
@@ -16328,7 +16328,7 @@ html.bq-paused .hero-spark svg {
 
 :root[data-theme="dark"] ::placeholder {
   color: var(--ink-muted) !important;
-  opacity: .78;
+  opacity: .84;
 }
 
 :root[data-theme="dark"] {

@@ -124,6 +124,7 @@
   flex: 0 1 auto !important;
   min-inline-size: 0 !important;
   overflow: hidden !important;
+  overflow: clip visible !important;  /* across only: no letter loses its foot or its marks */
   text-overflow: ellipsis !important;
   color: var(--ink) !important;
 }

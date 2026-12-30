@@ -27,8 +27,8 @@ export function workTitle(item, lang) {
 
 export async function tabWorksList(env, origin, tab, lang) {
   const { byColl } = await loadCatalog(env, origin);
-  // The tab shows the collections its filter names; the homepage's ticker logos belong to none.
-  const collections = ORDER.filter((coll) => (tab === 'all' ? coll !== 'tickerlogo' : COLLECTIONS[coll].cat === tab));
+  // The tab shows the collections its filter names, and Logo also the one-colour marks of the homepage's ticker.
+  const collections = ORDER.filter((coll) => (tab === 'all' ? coll !== 'tickerlogo' : COLLECTIONS[coll].tab === tab));
   // A second copy of a picture has no page of its own: its address leads to the first.
   const works = collections.flatMap((coll) => {
     const own = byColl[coll].filter((item) => !item.canonical);

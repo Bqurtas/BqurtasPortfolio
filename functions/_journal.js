@@ -52,23 +52,25 @@ export function readNext(slug, tag, count = 4) {
 }
 
 const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const said = (article, lang) => article.i18n[lang] || article.i18n.en;
+/* A note from the Studio comes here in the page's language already. */
+const said = (article, lang) => (article.i18n ? article.i18n[lang] || article.i18n.en : article);
 const address = (slug, lang) => `${lang === 'en' ? '' : '/' + lang}/blog/${slug}`;
 export const tagKey = (tag) => 'blog.tag.' + String(tag || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 /* The journal's page leaves the server with its articles as links: the browser draws the list, so a
    reader without JavaScript (most AI crawlers, a search engine's first pass) found it empty. The
    browser takes this list away before it writes its own rows (enhance.js), as on the Design tabs. */
-export const journalLinks = (lang) => '<ul class="journal-links bq-visually-hidden">' + JOURNAL.map((article) =>
+export const journalLinks = (lang, notes = []) => '<ul class="journal-links bq-visually-hidden">' + journalList(notes).map((article) =>
   `<li><a href="${address(article.slug, lang)}" tabindex="-1">${escape(said(article, lang).title)}</a> ${escape(said(article, lang).subtitle)}</li>`).join('') + '</ul>';
 
 /* The journal in the page's data: whose it is and which articles stand in it. */
 const journalId = (lang) => `${SITE}${lang === 'en' ? '' : '/' + lang}/blog`;
 export const journalNode = (lang, name = 'The Journal') => ({ '@type': 'Blog', '@id': journalId(lang) + '#blog', name, url: journalId(lang) });
-export const journalPosts = (lang, author) => JOURNAL.map((article) => {
+export const journalPosts = (lang, author, notes = []) => journalList(notes).map((article) => {
   const url = SITE + address(article.slug, lang), { title, subtitle } = said(article, lang);
+  const { datePublished = article.created_at, dateModified = article.updated_at, picture = SITE + coverOf(article.slug, '.jpg') } = article;
   return { '@type': 'BlogPosting', '@id': url + '#article', headline: title, description: subtitle, url,
-    datePublished: article.created_at, ...(article.updated_at ? { dateModified: article.updated_at } : {}), image: SITE + coverOf(article.slug, '.jpg'), author };
+    datePublished, ...(dateModified ? { dateModified } : {}), ...(picture ? { image: picture } : {}), author };
 });
 
 /* The cards under an article, as the browser writes them (renderMore in enhance.js). */

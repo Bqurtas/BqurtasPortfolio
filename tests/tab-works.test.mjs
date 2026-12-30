@@ -14,6 +14,7 @@ const assets = (manifest = source) => ({
     const { pathname } = new URL(String(input?.url || input));
     if (pathname === '/index.html') return new Response('<!doctype html><title>shell</title>', { headers: { 'Content-Type': 'text/html' } });
     if (pathname === '/assets/gallery-manifest.json' && manifest) return new Response(manifest);
+    if (pathname === '/assets/behance/projects.json') return new Response('{"projects":[]}');
     return new Response('missing', { status: 404 });
   }
 });
@@ -32,14 +33,15 @@ test('each Design tab lists its own works, and only pages that exist', async () 
       const item = pages.get(href);
       assert.ok(item, `${href} has a page of its own`);
       if (tab === 'all') continue;
-      assert.equal(COLLECTIONS[item.coll].cat, tab, href);
+      assert.equal(COLLECTIONS[item.coll].tab, tab, href);
       assert.ok(!seen.has(href), `${href} is listed by ${seen.get(href)} and ${tab}`);
       seen.set(href, tab);
       assert.equal(title.replaceAll('&quot;', '"').replaceAll('&amp;', '&'), workTitle(item, 'en'));
     }
   }
   const overview = links(await tabWorksList(env, 'https://bqurtas.com', 'all', 'en')).map(({ href }) => pages.get(href).coll);
-  assert.ok(!overview.includes('tickerlogo'), 'the homepage ticker is not a collection of the gallery');
+  assert.ok(!overview.includes('tickerlogo'), 'the overview takes its ten logos from the logo collection');
+  assert.equal([...seen].filter(([href, tab]) => tab === 'logo' && href.startsWith('/design/tickerlogo/')).length, 8, 'the one-colour marks stand under Logo');
   for (const coll of new Set(overview)) assert.ok(overview.filter((name) => name === coll).length <= 10, coll);
 });
 
@@ -80,7 +82,7 @@ test('the server puts the list in the grid, and serves the page without it when 
     return appended;
   };
   const logo = await grid('/ku/design/logo'), book = await grid('/ku/design/book');
-  assert.ok(links(logo).every(({ href }) => href.startsWith('/design/logo/')) && links(book).every(({ href }) => href.startsWith('/design/book/')));
+  assert.ok(links(logo).every(({ href }) => /^\/design\/(?:ticker)?logo\//.test(href)) && links(book).every(({ href }) => href.startsWith('/design/book/')));
   assert.equal(await grid('/bio'), '', 'only the Design Room has a gallery');
   assert.equal(warn.mock.callCount(), 0);
   assert.equal(await grid('/design/logo', null), '');

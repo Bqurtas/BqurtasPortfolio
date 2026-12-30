@@ -72,8 +72,8 @@ export function buildImageSitemap(manifest, html = '', articles = []) {
 
   for (const coll of ORDER) {
     for (const item of catalog.byColl[coll] || []) {
-      // A duplicate copy's page redirects to its canonical work.
-      if (item.canonical) continue;
+      // A duplicate copy's page redirects to its canonical work; a copy in another size names the better one.
+      if (item.canonical || item.better) continue;
       const copy = describe(item);
       // Image dates record first publication for Latest, not the most recent
       // meaningful edit to their work page. Do not advertise them as lastmod;

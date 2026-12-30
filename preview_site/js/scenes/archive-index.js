@@ -105,14 +105,20 @@
 
     /* ---------- the chart, from the catalogue ---------- */
     const labelOf = (tab) => (works && typeof works.label === 'function' ? works.label(tab) : t('tab.' + tab, WORDS[tab]));
+    /* Sorani and Arabic count in their own digits. */
+    const own = (text) => (/^(ku|ar)$/.test(ctx && typeof ctx.lang === 'function' ? ctx.lang() : '')
+      ? String(text).replace(/[0-9]/g, (n) => '٠١٢٣٤٥٦٧٨٩'[n]) : text);
     function rowLabel(row) {
-      return fill(t('sx.archive-index.row', '{name}, {n} works'), { name: labelOf(row.tab), n: row.n });
+      return own(fill(t('sx.archive-index.row', '{name}, {n} works'), { name: labelOf(row.tab), n: row.n }));
     }
     function relabel() {
-      rows.forEach((row) => row.a.setAttribute('aria-label', rowLabel(row)));
+      rows.forEach((row) => {
+        row.a.setAttribute('aria-label', rowLabel(row));
+        if (row.countNode) row.countNode.data = own(String(Math.round(row.n * (row.e < 0 ? 1 : row.e))));
+      });
       if (sumNode && built) {
-        sumNode.data = bind(fill(t('sx.archive-index.sum', '{works} works · {images} images · {films} films'),
-          { works: total, images: total - films, films }));
+        sumNode.data = bind(own(fill(t('sx.archive-index.sum', '{works} works · {images} images · {films} films'),
+          { works: total, images: total - films, films })));
       }
     }
 
@@ -144,7 +150,7 @@
         track.appendChild(bar);
         const count = make('span', 'sx-ai-count sx-mono');
         count.setAttribute('aria-hidden', 'true');
-        count.textContent = String(row.n);
+        count.textContent = own(String(row.n));
         line.append(arrow, name, track, count);
         const a = works.tabLink(row.tab, line);
         a.classList.add('paper-decor', 'sx-ai-link');
@@ -443,7 +449,7 @@
           row.e = e;
           put(row.bar, 'transform', 'scaleX(' + e.toFixed(4) + ')');
           put(row.li, '--sx-ai-in', e.toFixed(3));
-          const v = String(Math.round(row.n * e));
+          const v = own(String(Math.round(row.n * e)));
           if (row.countNode && row.countNode.data !== v) row.countNode.data = v;
         });
         if (odo) odo.render({ p, ps: p });
@@ -540,7 +546,7 @@
         drop(row.bar, 'transform');
         drop(row.li, '--sx-ai-in');
         row.e = -1;
-        if (row.countNode) row.countNode.data = String(row.n);
+        if (row.countNode) row.countNode.data = own(String(row.n));
       });
       if (odo && typeof odo.reset === 'function') odo.reset();
       if (totalNode) totalNode.data = String(total);

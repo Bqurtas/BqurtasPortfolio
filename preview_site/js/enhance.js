@@ -725,6 +725,7 @@
     const persist = () => {
       try {
         const msgs = Array.from(body.querySelectorAll('.chat-msg:not(.is-typing)'))
+          .filter((el) => el !== greeting)
           .map((el) => {
             const who = el.classList.contains('chat-msg--me') ? 'me' : 'bot';
             return { who, content: who === 'me' ? el.textContent : safeChatHTML(el.innerHTML) };
@@ -750,14 +751,16 @@
       const fresh = data && Array.isArray(data.msgs) && (Date.now() - (data.ts || 0) < HMAXAGE);
       const msgs = fresh ? data.msgs : null;
       if (!msgs) { try { localStorage.removeItem(HKEY); } catch (e) {} return false; }
-      msgs.forEach((m) => {
+      // A greeting that an earlier version saved stands first, in the language of its own page: it stays out.
+      const said = msgs[0]?.who === 'me' ? msgs : msgs.slice(1);
+      said.forEach((m) => {
         const who = m && m.who === 'me' ? 'me' : 'bot';
         const content = m && Object.prototype.hasOwnProperty.call(m, 'content')
           ? m.content
           : (who === 'me' ? legacyChatText(m && m.html) : (m && m.html));
         add(who, content, true);
       });
-      return msgs.length > 0;
+      return said.length > 0;
     };
     const typing = () => {
       const el = add('bot', '<span class="chat-typing"><i></i><i></i><i></i></span>', true);
@@ -816,7 +819,6 @@
         // The answer has only just appeared: give it its own quiet time to be read.
         if (panel.classList.contains('is-open')) armIdle();
       };
-      const saved = safeChatHTML(reply(msg));
       try {
         const messages = turns.length && turns[turns.length - 1].role === 'user'
           ? turns
@@ -837,7 +839,7 @@
           return;
         }
       } catch (e) {}
-      finish(saved);
+      finish(safeChatHTML(reply(msg)));   // read only now: the page's own words may have come after the question
       chatStatus('saved');
     };
 
@@ -861,6 +863,35 @@
       setPending(true);
       add('me', display || text);
       botReply(text);
+    };
+
+    /* The greeting is said anew on every page, in that page's language, and is never saved: one
+       that was kept came back for an hour, whatever the page spoke. Its words come with the
+       dictionary the first press asks for (chat-kb.js). Until they are here it shows the three
+       dots of an answer and no quick questions; after four seconds the built-in English has to
+       do, and a dictionary that comes later still puts both right. */
+    let greeting = null, late = false;
+    const greet = () => {
+      if (!greeting) body.prepend(greeting = typing());
+      if (!late && !chatTr()) return;
+      const waited = greeting.classList.contains('is-typing');
+      greeting.classList.remove('is-typing');
+      greeting.innerHTML = keepWaw(safeChatHTML(getGreet()));
+      if (waited) body.scrollTop = body.scrollHeight;
+    };
+    const greetAgain = () => { if (greeting) greet(); };
+    window.__bqLangCb.push(greetAgain);
+    window.addEventListener('bq:chat-ready', greetAgain);
+    const welcome = () => {
+      if (restore()) greet();
+      else setTimeout(greet, 250);
+      if (chatTr()) { buildQuick(); return; }
+      setTimeout(() => {
+        if (chatTr()) return;
+        late = true;
+        greet();
+        refreshChatKnowledge();
+      }, 4000);
     };
 
     let greeted = false;
@@ -891,9 +922,7 @@
       requestAnimationFrame(() => fitChatField());
       if (!greeted) {
         greeted = true;
-        const hadHistory = restore();
-        if (!hadHistory) setTimeout(() => add('bot', getGreet()), 250);
-        buildQuick();
+        welcome();
       }
       focusT = setTimeout(() => {
         focusT = null;
@@ -1102,7 +1131,7 @@
         sSplash:'پیشاندانی سپلاشی دەستپێک', sTheme:'ڕووکار', sLight:'ڕووناک', sDark:'تاریک', sReset:'ڕێکخستنە پاشەکەوتکراوەکان بسڕەوە', sResetConfirm:'ڕێکخستنە پاشەکەوتکراوەکان بسڕێتەوە؟', sDone:'تەواوبوو.', sNote:'هەر کاتێک بە ⌘ / Ctrl + B بیکەرەوە، یان ٥ جار کلیک لە لۆگۆکە بکە.',
         vConnect:'ئامارەکانت ببەستەوە', vEnter:'ئەو STATS_TOKENـەی لە Cloudflare دانراوە بنووسە.', vTokenPh:'تۆکنی ئامار', vConnectBtn:'بەستنەوە', vLoading:'بارکردنی زانیاری سەردانکەران…',
         tAi:'AI', tLang:'زمان', tTheme:'ڕووکار', tAddAdmin:'زیادکردنی ئەدمین', tLogout:'چوونەدەرەوە', tClose:'داخستن',
-        admYou:'خاوەن', admName:'ناو', admEmail:'ئیمەیل', admRole:'ڕۆڵ', admAdd:'زیادکردنی ئەدمین', admEmpty:'هێشتا ئەدمینی زیاتر نییە.', admRemove:'لابردن', admNote:'چوونەژوورەوەی هاوبەش لەنێوان ئامێرەکان پێویستی بە سیستەمی سێرڤەرە؛ ئێستا ئەم ئەدمینانە بە تایبەتی لەم وێبگەڕەدا هەڵگیراون.', logoutAsk:'لە کۆنسۆڵ بچیتە دەرەوە؟' },
+        admYou:'خاوەن', admName:'ناو', admEmail:'ئیمەیڵ', admRole:'ڕۆڵ', admAdd:'زیادکردنی ئەدمین', admEmpty:'هێشتا ئەدمینی زیاتر نییە.', admRemove:'لابردن', admNote:'چوونەژوورەوەی هاوبەش لەنێوان ئامێرەکان پێویستی بە سیستەمی سێرڤەرە؛ ئێستا ئەم ئەدمینانە بە تایبەتی لەم وێبگەڕەدا هەڵگیراون.', logoutAsk:'لە کۆنسۆڵ بچیتە دەرەوە؟' },
       ar: { overview:'نظرة عامة', visitors:'الزوار', works:'الأعمال', leads:'الطلبات', profile:'الملف', settings:'الإعدادات', content:'المحتوى', cases:'المشاريع', assistant:'المساعد',
         gateTitle:'أدخل رمز الدخول', gatePrivate:'هذه اللوحة خاصة.', gatePh:'رمز الدخول', unlock:'فتح', wrong:'✗ رمز خاطئ.', twoTitle:'أدخل رمز التحقق', twoNote:'تم إرسال رمز من ٦ أرقام إلى الصندوق المختار. افحص البريد المزعج أيضاً.', twoChoose:'أرسل الرمز إلى', twoPrimary:'الصندوق الأساسي', twoBackup:'الصندوق الاحتياطي', twoPh:'رمز من ٦ أرقام', twoWrong:'✗ رمز خاطئ أو منتهٍ.', twoSending:'جار إرسال الرمز…', twoSetupBtn:'إعداد 2FA (تطبيق المصادقة)', twoSetup1:'١) في Cloudflare اضبط TOTP_SECRET على هذا (ثم Retry deployment):', twoSetup2:'٢) أضف نفس المفتاح إلى Google Authenticator (إدخال يدوي: «Pencemor Studio»). انقر المفتاح للنسخ.', twoSetupLink:'افتح في التطبيق',
         oTotal:'إجمالي الأعمال', oColl:'المجموعات', oLeads:'الطلبات المحفوظة', oLangs:'اللغات', oWelcome:'أهلاً بعودتك — تُحفظ مقالاتك وتفاصيل مشاريعك والطلبات بصورة خاصة في Cloudflare.',
@@ -1197,9 +1226,9 @@
     Object.assign(DASH_I18N.ku, {
       checking:'دەستگەیشتنی پارێزراو دەپشکنرێت…', networkError:'پەیوەندی بە خزمەتگوزاری چوونەژوورەوە نەکرا. ئینتەرنێتەکەت بپشکنە\u00a0و دووبارە هەوڵ بدەوە.',
       liveOnly:'ستۆدیۆ لە وێبسایتی زیندووی HTTPS بکەرەوە. پێشبینینی فایل ناتوانێت بچێتە ژوورەوە یان بڵاو بکاتەوە.', openLive:'ستۆدیۆی پارێزراو بکەرەوە',
-      staticPreview:'ئەم پێشبینینە ناوخۆییە API ـی کارای ستۆدیۆی نییە. بۆ چوونەژوورەوە\u00a0و بڵاوکردنەوە، ستۆدیۆ لە وێبسایتی زیندووی HTTPS بکەرەوە.',
+      staticPreview:'ئەم پێشبینینە ناوخۆییە APIی کارای ستۆدیۆی نییە. بۆ چوونەژوورەوە\u00a0و بڵاوکردنەوە، ستۆدیۆ لە وێبسایتی زیندووی HTTPS بکەرەوە.',
       rateLimited:'ژمارەی هەوڵەکان زۆر بووە. کەمێک چاوەڕێ بکە پاشان هەوڵ بدەوە.', deliveryFailed:'کۆدی پشتڕاستکردنەوە نەنێردرا. سندووقە ڕێکخراوەکەی تر تاقی بکەوە یان پەیوەندی بە خاوەنی سایت بکە.',
-      setupMissing:'ڕێکخستنی Cloudflare تەواو نییە. ئەمانە ڕێک بخە، پاشان دووبارە بڵاوی بکەوە:', factorRequirement:'فاکتۆری دووەم (TOTP_SECRET یان خزمەتگوزاری ڕێکخراوی ئیمەیل/SMS)',
+      setupMissing:'ڕێکخستنی Cloudflare تەواو نییە. ئەمانە ڕێک بخە، پاشان دووبارە بڵاوی بکەوە:', factorRequirement:'فاکتۆری دووەم (TOTP_SECRET یان خزمەتگوزاری ڕێکخراوی ئیمەیڵ/SMS)',
       setupTitle:'ڕێکخستنی پارێزراو تەواو بکە', setupNote:'ڕێکخستنە کەمەکانی سێرڤەر تەواو بکە، دووبارە بڵاوی بکەوە\u00a0و پاشان بپشکنەوە. تا چوونەژوورەوە ڕێکنەخرێت، هیچ کۆدێک کار ناکات.',
       setupPublishNote:'چوونەژوورەوە ئامادەیە. پێش ئەپلۆدکردنی کار، بڵاوکردنەوە ڕێک بخە.', setupLogin:'چوونەژوورەوە', setupPublishing:'بڵاوکردنەوە', setupGuide:'ڕێبەری ڕێکخستن', setupRetry:'دووبارە بپشکنەوە',
       sessionExpired:'ماوەی چوونەژوورەوەی پارێزراوت بەسەرچووە. دووبارە بچۆ ژوورەوە.', studioNotSetup:'بڵاوکردنەوە هێشتا لە Cloudflare ڕێکنەخراوە. EDIT_TOKEN\u00a0و دەستگەیشتنی GitHub\u00a0و بەستنی DB بپشکنە.',
@@ -1660,7 +1689,7 @@
     const WK_VIDEO_FOLDER = 'Videos', WK_VIDEO_MAX = 25_000_000;
     const WK_VIDEO_I18N = {
       en:  { note:'Add a finished video of any size (MP4 or MOV). Over 25 MB, it is compressed here first, keeping the best quality that fits. The cover is the frame showing in the preview — pause it where you like. It appears in the gallery’s Video tab once the website has deployed.', file:'Choose video (any size)', upload:'Publish video', reading:'Reading the video…', ready:'Ready — pause the preview on the cover frame, then click Publish video.', pick:'Choose an MP4 video first.', notVideo:'Choose a video file (MP4 or MOV).', tooBig:'This video is {size}. The limit is 25 MB — export a smaller MP4.', unreadable:'This video cannot be played here. Export it as an MP4 (H.264) and try again.', poster:'Could not take the cover frame from this video. Play it for a moment, then publish again.', sending:'Uploading the video… {p}%', saving:'Saving the video to GitHub…', manageBtn:'Show videos', count:'videos', empty:'No videos yet.', delAsk:'Delete this video permanently?', rejected:'This file is not a usable MP4 video.', mb:'MB', compressing:'Compressing the video to fit 25 MB… {p}%', converted:'Converted to MP4.', compressed:'Compressed from {from} to {to}.', cannotCompress:'This browser cannot compress videos. Open the dashboard in Google Chrome, or export the video as an MP4 under 25 MB.', tooLong:'This video is too long to fit in 25 MB at a watchable quality. Keep it under about {max} minutes.', compressFailed:'Could not compress this video here. Export it as an MP4 (H.264) under 25 MB and try again.' },
-      ku:  { note:'ڤیدیۆیەکی تەواوکراو بە هەر قەبارەیەک زیاد بکە (MP4 یان MOV). ئەگەر لە ٢٥ مێگابایت گەورەتر بێت، لێرە پێش ناردن بچووک دەکرێتەوە بە باشترین کوالیتی کە جێی دەبێتەوە. وێنەی بەرگ ئەو فرەیمەیە کە لە پێشبینینەکەدا دیارە — لە هەر شوێنێک بتەوێت ڕایبگرە. دوای بڵاوبوونەوەی وێبسایتەکە لە تابی ڤیدیۆی گەلەریدا دەردەکەوێت.', file:'ڤیدیۆ هەڵبژێرە (هەر قەبارەیەک)', upload:'بڵاوکردنەوەی ڤیدیۆ', reading:'خوێندنەوەی ڤیدیۆکە…', ready:'ئامادەیە — پێشبینینەکە لەسەر فرەیمی بەرگ ڕابگرە، پاشان کلیکی بڵاوکردنەوەی ڤیدیۆ بکە.', pick:'سەرەتا ڤیدیۆیەکی MP4 هەڵبژێرە.', notVideo:'فایلێکی ڤیدیۆ هەڵبژێرە (MP4 یان MOV).', tooBig:'قەبارەی ئەم ڤیدیۆیە {size}. سنوور ٢٥ مێگابایتە — ڤیدیۆیەکی بچووکتر بە MP4 export بکە.', unreadable:'ئەم ڤیدیۆیە لێرە لێنادرێت. بە MP4 (H.264) export ـی بکە\u00a0و دووبارە هەوڵ بدەوە.', poster:'نەتوانرا وێنەی بەرگ لەم ڤیدیۆیە وەربگیرێت. کەمێک لێی بدە، پاشان دووبارە بڵاوی بکەوە.', sending:'ڤیدیۆکە بار دەکرێت… {p}%', saving:'ڤیدیۆکە لە GitHub پاشەکەوت دەکرێت…', manageBtn:'پیشاندانی ڤیدیۆکان', count:'ڤیدیۆ', empty:'هێشتا هیچ ڤیدیۆیەک نییە.', delAsk:'ئەم ڤیدیۆیە بە یەکجاری بسڕدرێتەوە؟', rejected:'ئەم فایلە ڤیدیۆیەکی MP4 ـی بەکەڵک نییە.', mb:'MB', compressing:'ڤیدیۆکە بچووک دەکرێتەوە بۆ ٢٥ مێگابایت… {p}%', converted:'گۆڕدرا بۆ MP4.', compressed:'قەبارەی ڤیدیۆکە لە {from} ـەوە کرا بە {to}.', cannotCompress:'ئەم وێبگەڕە ناتوانێت ڤیدیۆ بچووک بکاتەوە. داشبۆردەکە لە Google Chrome بکەرەوە، یان ڤیدیۆکە بە MP4 ـی خوار ٢٥ مێگابایت export بکە.', tooLong:'ئەم ڤیدیۆیە زۆر درێژە بۆ ئەوەی بە کوالیتییەکی باش لە ٢٥ مێگابایتدا جێی ببێتەوە. با لە نزیکەی {max} خولەک کەمتر بێت.', compressFailed:'نەتوانرا ئەم ڤیدیۆیە لێرە بچووک بکرێتەوە. بە MP4 (H.264) ـی خوار ٢٥ مێگابایت export ـی بکە\u00a0و دووبارە هەوڵ بدەوە.' },
+      ku:  { note:'ڤیدیۆیەکی تەواوکراو بە هەر قەبارەیەک زیاد بکە (MP4 یان MOV). ئەگەر لە ٢٥ مێگابایت گەورەتر بێت، لێرە پێش ناردن بچووک دەکرێتەوە بە باشترین کوالیتی کە جێی دەبێتەوە. وێنەی بەرگ ئەو فرەیمەیە کە لە پێشبینینەکەدا دیارە — لە هەر شوێنێک بتەوێت ڕایبگرە. دوای بڵاوبوونەوەی وێبسایتەکە لە تابی ڤیدیۆی گەلەریدا دەردەکەوێت.', file:'ڤیدیۆ هەڵبژێرە (هەر قەبارەیەک)', upload:'بڵاوکردنەوەی ڤیدیۆ', reading:'خوێندنەوەی ڤیدیۆکە…', ready:'ئامادەیە — پێشبینینەکە لەسەر فرەیمی بەرگ ڕابگرە، پاشان کلیکی بڵاوکردنەوەی ڤیدیۆ بکە.', pick:'سەرەتا ڤیدیۆیەکی MP4 هەڵبژێرە.', notVideo:'فایلێکی ڤیدیۆ هەڵبژێرە (MP4 یان MOV).', tooBig:'قەبارەی ئەم ڤیدیۆیە {size}. سنوور ٢٥ مێگابایتە — ڤیدیۆیەکی بچووکتر بە MP4 export بکە.', unreadable:'ئەم ڤیدیۆیە لێرە لێنادرێت. بە MP4 (H.264) exportی بکە\u00a0و دووبارە هەوڵ بدەوە.', poster:'نەتوانرا وێنەی بەرگ لەم ڤیدیۆیە وەربگیرێت. کەمێک لێی بدە، پاشان دووبارە بڵاوی بکەوە.', sending:'ڤیدیۆکە بار دەکرێت… {p}%', saving:'ڤیدیۆکە لە GitHub پاشەکەوت دەکرێت…', manageBtn:'پیشاندانی ڤیدیۆکان', count:'ڤیدیۆ', empty:'هێشتا هیچ ڤیدیۆیەک نییە.', delAsk:'ئەم ڤیدیۆیە بە یەکجاری بسڕدرێتەوە؟', rejected:'ئەم فایلە ڤیدیۆیەکی MP4ی بەکەڵک نییە.', mb:'MB', compressing:'ڤیدیۆکە بچووک دەکرێتەوە بۆ ٢٥ مێگابایت… {p}%', converted:'گۆڕدرا بۆ MP4.', compressed:'قەبارەی ڤیدیۆکە لە {from}ـەوە کرا بە {to}.', cannotCompress:'ئەم وێبگەڕە ناتوانێت ڤیدیۆ بچووک بکاتەوە. داشبۆردەکە لە Google Chrome بکەرەوە، یان ڤیدیۆکە بە MP4ی خوار ٢٥ مێگابایت export بکە.', tooLong:'ئەم ڤیدیۆیە زۆر درێژە بۆ ئەوەی بە کوالیتییەکی باش لە ٢٥ مێگابایتدا جێی ببێتەوە. با لە نزیکەی {max} خولەک کەمتر بێت.', compressFailed:'نەتوانرا ئەم ڤیدیۆیە لێرە بچووک بکرێتەوە. بە MP4 (H.264)ی خوار ٢٥ مێگابایت exportی بکە\u00a0و دووبارە هەوڵ بدەوە.' },
       kmr: { note:'Vîdyoyeke temam bi her mezinahiyê zêde bike (MP4 an MOV). Heke ji 25 MB mezintir be, li vir pêşî tê piçûkkirin bi baştirîn kalîteya ku cih digire. Berg ew çarçove ye ku di pêşdîtinê de xuya dibe — li ku bixwazî rawestîne. Piştî ku malper belav bibe, di taba Vîdyoyê ya galerîyê de xuya dibe.', file:'Vîdyo hilbijêre (her mezinahî)', upload:'Vîdyoyê belav bike', reading:'Vîdyo tê xwendin…', ready:'Amade ye — pêşdîtinê li ser çarçoveya bergê rawestîne, paşê Vîdyoyê belav bike bitikîne.', pick:'Pêşî vîdyoyeke MP4 hilbijêre.', notVideo:'Pelekî vîdyoyê hilbijêre (MP4 an MOV).', tooBig:'Ev vîdyo {size} e. Sînor 25 MB e — MP4-eke piçûktir derxe.', unreadable:'Ev vîdyo li vir nayê lîstin. Wê wek MP4 (H.264) derxe û dîsa biceribîne.', poster:'Çarçoveya bergê ji vê vîdyoyê nehat girtin. Kêlîkekê bilîze, paşê dîsa belav bike.', sending:'Vîdyo tê barkirin… {p}%', saving:'Vîdyo li GitHub tê tomarkirin…', manageBtn:'Vîdyoyan nîşan bide', count:'vîdyo', empty:'Hêj vîdyo tune.', delAsk:'Ev vîdyo bi temamî were jêbirin?', rejected:'Ev pel ne vîdyoyeke MP4 ya bikêr e.', mb:'MB', compressing:'Vîdyo ji bo 25 MB tê piçûkkirin… {p}%', converted:'Hat veguhertin bo MP4.', compressed:'Ji {from} hat piçûkkirin bo {to}.', cannotCompress:'Ev gerok nikare vîdyoyan piçûk bike. Panelê di Google Chrome de veke, an vîdyoyê wek MP4-eke di bin 25 MB de derxe.', tooLong:'Ev vîdyo ji bo ku bi kalîteyeke baş di 25 MB de cih bigire pir dirêj e. Wê ji nêzîkî {max} deqeyan kurttir bike.', compressFailed:'Ev vîdyo li vir nehat piçûkkirin. Wê wek MP4 (H.264) di bin 25 MB de derxe û dîsa biceribîne.' },
       ar:  { note:'أضف فيديو منتهياً بأي حجم (MP4 أو MOV). إذا تجاوز 25 ميغابايت يُضغط هنا أولاً بأفضل جودة ممكنة ضمن الحد. الغلاف هو الإطار الظاهر في المعاينة — أوقفها حيث تريد. يظهر في تبويب الفيديو في المعرض بعد نشر الموقع.', file:'اختر فيديو (أي حجم)', upload:'نشر الفيديو', reading:'جارٍ قراءة الفيديو…', ready:'جاهز — أوقف المعاينة على إطار الغلاف ثم اضغط نشر الفيديو.', pick:'اختر فيديو MP4 أولاً.', notVideo:'اختر ملف فيديو (MP4 أو MOV).', tooBig:'حجم هذا الفيديو {size}. الحد 25 ميغابايت — صدّر ملف MP4 أصغر.', unreadable:'لا يمكن تشغيل هذا الفيديو هنا. صدّره بصيغة MP4 (H.264) وحاول مجدداً.', poster:'تعذّر أخذ إطار الغلاف من هذا الفيديو. شغّله لحظة ثم انشر مجدداً.', sending:'جارٍ رفع الفيديو… {p}%', saving:'جارٍ حفظ الفيديو على GitHub…', manageBtn:'عرض الفيديوهات', count:'فيديو', empty:'لا توجد فيديوهات بعد.', delAsk:'حذف هذا الفيديو نهائياً؟', rejected:'هذا الملف ليس فيديو MP4 صالحاً.', mb:'MB', compressing:'جارٍ ضغط الفيديو ليناسب 25 ميغابايت… {p}%', converted:'حُوّل إلى MP4.', compressed:'ضُغط من {from} إلى {to}.', cannotCompress:'هذا المتصفح لا يستطيع ضغط الفيديو. افتح لوحة التحكم في Google Chrome، أو صدّر الفيديو بصيغة MP4 بحجم أقل من 25 ميغابايت.', tooLong:'هذا الفيديو أطول من أن يتسع في 25 ميغابايت بجودة مقبولة. اجعله أقصر من نحو {max} دقيقة.', compressFailed:'تعذّر ضغط هذا الفيديو هنا. صدّره بصيغة MP4 (H.264) بحجم أقل من 25 ميغابايت وحاول مجدداً.' },
       fr:  { note:'Ajoutez une vidéo finie de toute taille (MP4 ou MOV). Au-delà de 25 Mo, elle est d’abord compressée ici, avec la meilleure qualité qui tient dans la limite. La couverture est l’image affichée dans l’aperçu — mettez-le en pause où vous voulez. Elle apparaît dans l’onglet Vidéo de la galerie après le déploiement du site.', file:'Choisir une vidéo (toute taille)', upload:'Publier la vidéo', reading:'Lecture de la vidéo…', ready:'Prêt — mettez l’aperçu en pause sur l’image de couverture, puis cliquez sur Publier la vidéo.', pick:'Choisissez d’abord une vidéo MP4.', notVideo:'Choisissez un fichier vidéo (MP4 ou MOV).', tooBig:'Cette vidéo fait {size}. La limite est de 25 Mo — exportez un MP4 plus léger.', unreadable:'Cette vidéo ne peut pas être lue ici. Exportez-la en MP4 (H.264) et réessayez.', poster:'Impossible de prendre l’image de couverture de cette vidéo. Lisez-la un instant, puis publiez à nouveau.', sending:'Envoi de la vidéo… {p} %', saving:'Enregistrement de la vidéo sur GitHub…', manageBtn:'Afficher les vidéos', count:'vidéos', empty:'Aucune vidéo pour l’instant.', delAsk:'Supprimer définitivement cette vidéo ?', rejected:'Ce fichier n’est pas une vidéo MP4 utilisable.', mb:'Mo', compressing:'Compression de la vidéo pour tenir dans 25 Mo… {p} %', converted:'Convertie en MP4.', compressed:'Compressée de {from} à {to}.', cannotCompress:'Ce navigateur ne peut pas compresser de vidéo. Ouvrez le tableau de bord dans Google Chrome, ou exportez la vidéo en MP4 de moins de 25 Mo.', tooLong:'Cette vidéo est trop longue pour tenir dans 25 Mo avec une qualité correcte. Gardez-la sous environ {max} minutes.', compressFailed:'Impossible de compresser cette vidéo ici. Exportez-la en MP4 (H.264) de moins de 25 Mo et réessayez.' }
@@ -2103,7 +2132,7 @@
     };
     const PORTRAIT_I18N = {
       en:{ title:'Website portrait', note:'Change the portrait on your homepage and in “A short note”. Your English signature stays unchanged.', choose:'Choose a portrait', hint:'PNG, WebP or JPEG · up to 24 MB. A transparent PNG or WebP blends into the page. The website keeps its black-and-white style.', publish:'Publish portrait', reset:'Restore original portrait', connect:'Connect the editor', password:'Editor password', ready:'Preview ready — publish when you are happy with it.', preparing:'Preparing your portrait…', saving:'Publishing your portrait…', saved:'Portrait published ✓ — the website is updated.', restored:'Original portrait restored ✓', fail:'Could not update the portrait. Please try again.', invalid:'Choose a PNG, WebP or JPEG image under 24 MB.', large:'This image is too large after preparation. Please use a smaller image.', gate:'Enter your editor password to change the public website portrait.', wrong:'The editor password is incorrect.', lightPreview:'Light mode', darkPreview:'Dark mode', appearance:'Portrait in dark mode', invert:'Light lines for dark backgrounds', original:'Keep the original colours', saveAppearance:'Save appearance', appearanceReady:'Preview updated — save to apply it to the website.', appearanceSaved:'Portrait appearance saved ✓' },
-      ku:{ title:'وێنەی وێبسایت', note:'وێنەی سەرەتا\u00a0و بەشی «A short note» لێرە بگۆڕە. واژۆی ئینگلیزییەکەت وەک خۆی دەمێنێتەوە.', choose:'وێنەیەک هەڵبژێرە', hint:'PNG، WebP یان JPEG · تا ٢٤ مێگابایت. PNG یان WebP ـی شەفاف لەگەڵ باگراوندەکە دەگونجێت. شێوازی ڕەش\u00a0و سپی دەپارێزرێت.', publish:'بڵاوکردنەوەی وێنە', reset:'گەڕاندنەوەی وێنەی پێشوو', connect:'پەیوەستکردنی ئەدیتەر', password:'پاسۆردی ئەدیتەر', ready:'پێشبینین ئامادەیە — کاتێک بەدڵتە بڵاوی بکەرەوە.', preparing:'وێنەکە ئامادە دەکرێت…', saving:'وێنەکە بڵاو دەکرێتەوە…', saved:'وێنەکە بڵاو کرایەوە ✓ — وێبسایت نوێ کرایەوە.', restored:'وێنەی پێشوو گەڕایەوە ✓', fail:'نەتوانرا وێنەکە نوێ بکرێتەوە. دووبارە هەوڵ بدەوە.', invalid:'وێنەی PNG، WebP یان JPEG هەڵبژێرە، کەمتر لە ٢٤ مێگابایت.', large:'وێنەکە دوای ئامادەکردن هێشتا گەورەیە. وێنەیەکی بچووکتر بەکاربهێنە.', gate:'بۆ گۆڕینی وێنەی وێبسایت پاسۆردی ئەدیتەر بنووسە.', wrong:'پاسۆردی ئەدیتەر هەڵەیە.', lightPreview:'مۆدی ڕووناک', darkPreview:'مۆدی تاریک', appearance:'وێنە لە مۆدی تاریک', invert:'لاینە ڕووناکەکان بۆ باگراوندی تاریک', original:'ڕەنگە ئەسڵییەکان بپارێزە', saveAppearance:'پاشەکەوتکردنی دەرکەوتن', appearanceReady:'پێشبینین نوێ کرایەوە — بۆ وێبسایت پاشەکەوتی بکە.', appearanceSaved:'دەرکەوتنی وێنە پاشەکەوت کرا ✓' },
+      ku:{ title:'وێنەی وێبسایت', note:'وێنەی سەرەتا\u00a0و بەشی «A short note» لێرە بگۆڕە. واژۆی ئینگلیزییەکەت وەک خۆی دەمێنێتەوە.', choose:'وێنەیەک هەڵبژێرە', hint:'PNG، WebP یان JPEG · تا ٢٤ مێگابایت. PNG یان WebPی شەفاف لەگەڵ باگراوندەکە دەگونجێت. شێوازی ڕەش\u00a0و سپی دەپارێزرێت.', publish:'بڵاوکردنەوەی وێنە', reset:'گەڕاندنەوەی وێنەی پێشوو', connect:'پەیوەستکردنی ئەدیتەر', password:'پاسۆردی ئەدیتەر', ready:'پێشبینین ئامادەیە — کاتێک بەدڵتە بڵاوی بکەرەوە.', preparing:'وێنەکە ئامادە دەکرێت…', saving:'وێنەکە بڵاو دەکرێتەوە…', saved:'وێنەکە بڵاو کرایەوە ✓ — وێبسایت نوێ کرایەوە.', restored:'وێنەی پێشوو گەڕایەوە ✓', fail:'نەتوانرا وێنەکە نوێ بکرێتەوە. دووبارە هەوڵ بدەوە.', invalid:'وێنەی PNG، WebP یان JPEG هەڵبژێرە، کەمتر لە ٢٤ مێگابایت.', large:'وێنەکە دوای ئامادەکردن هێشتا گەورەیە. وێنەیەکی بچووکتر بەکاربهێنە.', gate:'بۆ گۆڕینی وێنەی وێبسایت پاسۆردی ئەدیتەر بنووسە.', wrong:'پاسۆردی ئەدیتەر هەڵەیە.', lightPreview:'مۆدی ڕووناک', darkPreview:'مۆدی تاریک', appearance:'وێنە لە مۆدی تاریک', invert:'لاینە ڕووناکەکان بۆ باگراوندی تاریک', original:'ڕەنگە ئەسڵییەکان بپارێزە', saveAppearance:'پاشەکەوتکردنی دەرکەوتن', appearanceReady:'پێشبینین نوێ کرایەوە — بۆ وێبسایت پاشەکەوتی بکە.', appearanceSaved:'دەرکەوتنی وێنە پاشەکەوت کرا ✓' },
       ar:{ title:'صورة الموقع', note:'غيّر صورتك في الصفحة الرئيسية وقسم «A short note». يبقى توقيعك الإنجليزي كما هو.', choose:'اختر صورة', hint:'PNG أو WebP أو JPEG · حتى 24 ميغابايت. تتناغم الصورة الشفافة مع خلفية الموقع. يبقى العرض بالأبيض والأسود.', publish:'نشر الصورة', reset:'استعادة الصورة الأصلية', connect:'ربط المحرر', password:'كلمة مرور المحرر', ready:'المعاينة جاهزة — انشر عندما تعجبك النتيجة.', preparing:'جارٍ تجهيز الصورة…', saving:'جارٍ نشر الصورة…', saved:'نُشرت الصورة ✓ — تم تحديث الموقع.', restored:'استُعيدت الصورة الأصلية ✓', fail:'تعذّر تحديث الصورة. حاول مجدداً.', invalid:'اختر صورة PNG أو WebP أو JPEG أصغر من 24 ميغابايت.', large:'الصورة كبيرة بعد التجهيز. استخدم صورة أصغر.', gate:'أدخل كلمة مرور المحرر لتغيير صورة الموقع العامة.', wrong:'كلمة مرور المحرر غير صحيحة.', lightPreview:'الوضع الفاتح', darkPreview:'الوضع الداكن', appearance:'الصورة في الوضع الداكن', invert:'خطوط فاتحة للخلفية الداكنة', original:'الاحتفاظ بالألوان الأصلية', saveAppearance:'حفظ المظهر', appearanceReady:'تم تحديث المعاينة — احفظ لتطبيقها على الموقع.', appearanceSaved:'تم حفظ مظهر الصورة ✓' }
     };
     const applyWebsitePortrait = (portrait) => {
@@ -3559,7 +3588,7 @@
         a.className = 'index-row' + (i === 0 ? ' is-active' : '');
         a.innerHTML = rowInside(p, from(page - 1) + i + 1, FP.length);
         a.addEventListener('mouseenter', () => { setActive(a); preview(p); });
-        a.addEventListener('focus', () => { setActive(a); preview(p); });
+        a.addEventListener('focus', () => { if (curPost === p && a.classList.contains('is-active')) return; setActive(a); preview(p); });
         a.addEventListener('click', (e) => {
           if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
           e.preventDefault();
@@ -3723,13 +3752,13 @@
     const myToken = () => { const pp = profile(); if (!pp.token) { pp.token = 'bq' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); saveProfile(pp); } return pp.token; };
     let curLikes = 0, curLiked = false;
     const renderLike = () => {
-      if (rd.likeCount) rd.likeCount.textContent = curLikes;
+      if (rd.likeCount) rd.likeCount.textContent = digitsIn(curLikes);
       rd.like.classList.toggle('is-liked', curLiked);
       rd.like.setAttribute('aria-pressed', curLiked ? 'true' : 'false');
     };
     const renderCommentList = (l) => {
       const cTpl = (window.BQ_DICT && window.BQ_DICT['blog.comments']) || '{n} comments';
-      rd.commentCount.textContent = cTpl.replace('{n}', l.length);
+      rd.commentCount.textContent = cTpl.replace('{n}', digitsIn(l.length));
       const empty = (window.BQ_DICT && window.BQ_DICT['blog.noComments']) || 'No comments yet — be the first to write one.';
       rd.comments.innerHTML = l.length ? l.map(c =>
         `<div class="reader-comment"><div class="reader-comment-head"><strong>${esc(c.name)}</strong><span class="mono">${new Date(c.at).toLocaleDateString()}</span></div><p>${esc(c.text)}</p></div>`).join('')
@@ -3754,31 +3783,70 @@
     };
     const blogBase = () => { const lang = document.documentElement.dataset.lang || 'en'; return (lang && lang !== 'en' ? '/' + lang : '') + '/blog'; };
     let curSlug = null, pendingSlug = null;
-    /* An open article covers the rooms: they are closed to keyboards, screen readers and reading
-       modes until it closes. The server does the same on an article's own page. */
+    /* An open article covers the rooms, the menu bar and the skip link: they are closed to keyboards,
+       screen readers and reading modes until it closes. On an article's own page the server has
+       closed the rooms; the rest follows as soon as this runs. */
     const siteBehind = (closed) => {
+      document.querySelectorAll('.skip-link, .rail, .mobilebar').forEach((el) => { el.inert = closed; });
       const stage = $('#bqPageStage');
       if (!stage) return;
       stage.inert = closed;
       if (closed) stage.setAttribute('aria-hidden', 'true'); else stage.removeAttribute('aria-hidden');
     };
+    /* The focus goes with the reader. To the article's title when it opens, as to a room's: a screen
+       reader says it, and Space, Page Down and the arrows read the article, not the page behind it.
+       Back to the link it was opened with when it closes; a list written anew has that link again. */
+    let opener = null;
+    /* On an article's own page this file can run before main.js, which owns the helper: then the
+       focus goes when the page is read, for main.js has run by then. */
+    const giveFocus = (el, ring) => {
+      if (window.__bqFocus) window.__bqFocus(el, ring);
+      else document.addEventListener('DOMContentLoaded', () => window.__bqFocus?.(el, ring), { once: true });
+    };
+    const focusTitle = (ring) => {
+      if (!rd.title) return;
+      rd.title.tabIndex = -1;
+      giveFocus(rd.title, ring);
+    };
+    const focusOpener = () => {
+      const on = document.activeElement, from = opener;
+      opener = null;
+      if (!from || (on !== document.body && !reader.contains(on))) return;
+      const link = from.link.isConnected ? from.link
+        : [...document.querySelectorAll('.index-row')].find((a) => a.getAttribute('href') === blogBase() + '/' + from.slug);
+      if (link) giveFocus(link, from.ring);
+    };
+    if (reader.classList.contains('is-open')) { siteBehind(true); if (!reader.contains(document.activeElement)) focusTitle(false); }
+    /* On an article's own page the rooms behind it are left out of the layout at first
+       (data-article, functions/_article-content.js). Once it stands, or when it closes, they come
+       back and measure themselves as they do after the menu. */
+    const roomsBehind = () => {
+      const page = document.documentElement.dataset;
+      if (!('article' in page)) return;
+      delete page.article;
+      document.dispatchEvent(new CustomEvent('bq:menu-closed'));
+    };
     const findPostBySlug = (slug) => { const id = /^\d+$/.test(slug) ? Number(slug) : null; return POSTS.find((p) => p.slug === slug || (id != null && p.id === id) || String(p.num) === slug) || null; };
     const openReader = (p, fromPop) => {
       pendingSlug = null;
+      const on = document.activeElement, ring = Boolean(window.__bqRing?.(on));   // before the words it stands in are replaced
       const hydratingArticle = reader.dataset.serverPost === String(p.id || p.slug);
       delete reader.dataset.serverPost;
       curNum = p.num;
       curPostObj = p;
       curSlug = p.slug || slugify(p.title);
+      if (!reader.classList.contains('is-open')) opener = on && on !== document.body ? { link: on, ring, slug: curSlug } : null;
       writeReader(p);
       if (rd.cName && !rd.cName.value) { const pn = profile().name; if (pn) rd.cName.value = pn; }   // prefill from the saved profile
       loadEngagement(p);
       renderMore(p);
       reader.inert = false; reader.classList.add('is-open'); reader.setAttribute('aria-hidden', 'false');
       siteBehind(true);
+      if (window.requestIdleCallback) requestIdleCallback(roomsBehind, { timeout: 2500 }); else setTimeout(roomsBehind, 1200);
       document.body.style.overflow = 'hidden';
       if (rd.scroll && !hydratingArticle) rd.scroll.scrollTop = 0;
       if (rd.top) rd.top.classList.remove('is-shown');
+      if (!hydratingArticle) focusTitle(ring);
       if (!fromPop) { try { history.pushState({ bqPost: curSlug }, '', blogBase() + '/' + curSlug); } catch (e) {} }
     };
     /* The open note in the page's language. */
@@ -3848,11 +3916,13 @@
       pendingSlug = null;
       delete reader.dataset.serverPost;
       reader.classList.remove('is-open'); reader.setAttribute('aria-hidden', 'true'); reader.inert = true; document.body.style.overflow = '';
+      roomsBehind();
       siteBehind(false);
       window.__bqRoomTitle?.();
     };
     const closeReader = () => {   // the × exits straight to the blog list
       closeReaderDom();
+      focusOpener();
       if (/\/blog\/[^/]+/.test(location.pathname)) { try { history.replaceState(null, '', blogBase()); } catch (e) {} }
     };
     $('#readerClose')?.addEventListener('click', closeReader);
@@ -3937,12 +4007,12 @@
       try { await navigator.clipboard.writeText(url); const b = $('#rdShare'); if (b) { b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 1600); } } catch (e) {}
     });
     /* deep-link + back/forward: keep the reader in sync with /blog/<slug> */
-    window.__bqOpenPostSlug = (slug) => { if (!slug) return; const p = findPostBySlug(slug); if (p) openReader(p, true); else pendingSlug = slug; };
-    window.__bqCloseReader = () => { pendingSlug = null; if (reader.classList.contains('is-open')) closeReaderDom(); };
+    window.__bqOpenPostSlug = (slug, own) => { if (!slug) return; const p = findPostBySlug(slug); if (p) openReader(p, !own); else pendingSlug = slug; };
+    window.__bqCloseReader = (toList) => { pendingSlug = null; if (!reader.classList.contains('is-open')) return; closeReaderDom(); if (toList === true) focusOpener(); };
     window.addEventListener('popstate', () => {
       const m = location.pathname.match(/\/blog\/([^\/?#]+)/);
       if (m) { const slug = decodeURIComponent(m[1]); if (!(curSlug === slug && reader.classList.contains('is-open'))) window.__bqOpenPostSlug(slug); }
-      else window.__bqCloseReader();
+      else window.__bqCloseReader(true);
     });
     /* opened straight at /blog/<slug> (deep link / refresh) — built-ins open now, DB posts after they load */
     (function () { const m = location.pathname.match(/\/blog\/([^\/?#]+)/); if (m) { const slug = decodeURIComponent(m[1]); const p = findPostBySlug(slug); if (p) openReader(p, true); else pendingSlug = slug; } })();
@@ -4137,6 +4207,10 @@
     const gallery = window.BQ_GALLERY;
     return gallery ? Object.keys(gallery.COLLECTIONS).flatMap(coll => gallery.items(coll)) : [];
   };
+  /* A picture filed twice is one work: its second copy leads to the first. */
+  const ownWork = (item) => (item?.copyOf && galleryWorks().find(work => `${work.coll}/${work.index}` === item.copyOf)) || item;
+  /* The tab a work stands under. The catch-all collection has none of its own: it is seen under "all". */
+  const tabOf = (work) => (work.cat === 'general' ? 'all' : work.cat);
   const workTitle = (item) => {
     const own = window.BQ_GALLERY?.nameIn?.(item.name, lang());
     if (own) return own;
@@ -4256,9 +4330,9 @@
       onReady?.();
     });
   };
-  const goWork = (item) => goTab(item.cat, () => {
+  const goWork = (item) => goTab(tabOf(item), () => {
     // Read from the full catalogue, not the shuffled/partly loaded DOM batch.
-    const works = galleryWorks().filter(work => work.cat === item.cat);
+    const works = galleryWorks().filter(work => !work.copyOf && ['all', work.cat].includes(tabOf(item)));
     const index = works.findIndex(work => work.coll === item.coll && work.index === item.index);
     if (index < 0) {
       // The compact feed can arrive before the full gallery manifest. Its
@@ -4281,7 +4355,7 @@
       return `<button class="latest-item latest-item--pin" data-kind="pin" data-link="${esc(p.link || '')}">${img}<span class="latest-item-body"><span class="latest-item-tag"><span class="latest-item-new"></span>${esc(tg)}</span><span class="latest-item-title">${esc(String(p.title || ''))}</span></span></button>`;
     }).join('');
     const workHtml = workItems.map((w) => {
-      const name = dict()['tab.' + w.cat] || w.cat;
+      const name = dict()['tab.' + tabOf(w)] || w.cat;
       const thumb = w.type === 'video' ? w.poster : (window.BQ_GALLERY?.thumb(w.url) || w.url);
       return `<button class="latest-item" data-kind="work" data-coll="${esc(w.coll)}" data-index="${w.index}">${previewImage(thumb, w)}<span class="latest-item-body"><span class="latest-item-tag"><span class="latest-item-new"></span>${esc(name)}</span><span class="latest-item-title">${esc(workTitle(w))}</span></span></button>`;
     }).join('');
@@ -4302,13 +4376,13 @@
       } else if (kind === 'pin') {
         const link = b.getAttribute('data-link') || '';
         const image = b.querySelector('img')?.getAttribute('src');
-        const item = image ? findImageWork(image, link) : null;
+        const item = image ? ownWork(findImageWork(image, link)) : null;
         if (item) goWork(item);
         else if (link) goTab(link);
         else goTab('all');
       } else {
         const id = b.getAttribute('data-id');
-        afterRoom('blog', () => { if (window.__bqOpenPostSlug) window.__bqOpenPostSlug(id); });
+        afterRoom('blog', () => { if (window.__bqOpenPostSlug) window.__bqOpenPostSlug(id, true); });
       }
     }));
   };

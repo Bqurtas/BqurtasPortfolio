@@ -105,7 +105,8 @@ test('SSR opens the existing reader with semantic heading and no-JavaScript back
   assert.equal(nodes.get('#readerBack').tagName, 'a');
   assert.equal(nodes.get('#readerBack').attributes.href, '/ku/blog');
   assert.equal(nodes.get('#readerBack').attributes['aria-label'], 'گەڕانەوە');
-  assert.equal(nodes.get('head').appended, '<style nonce="abc123">body:has(#reader.is-open){overflow:hidden}</style>');
+  assert.equal(nodes.get('head').appended, '<style nonce="abc123">body:has(#reader.is-open){overflow:hidden}html[data-article] #bqPageStage{display:none}</style>');
+  assert.equal(nodes.get('html').attributes['data-article'], '', 'the start-up gate opens for an article as soon as its styles are in');
   assert.equal(rewrite(post, 'en', { nonce: '"><script>' }).has('head'), false);
 
   const shell = await readFile(new URL('../preview_site/index.html', import.meta.url), 'utf8');

@@ -14,6 +14,7 @@ import { generateSiteSchema } from './generate-site-schema.mjs';
 import { generateFontAssets } from './fingerprint-font-assets.mjs';
 import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mjs';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
+import { catalogFromManifest, titleOf } from '../functions/_gallery-catalog.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
 import { dateSitemap } from './route-dates.mjs';
 import { pruneDeadCss, siteNames } from './css-prune.mjs';
@@ -79,7 +80,13 @@ export const sceneStyleBundle = ['css/scenes', ['_base.css', '_engine.css'], 'cs
    HTML attributes as well as the few lazy-loader strings in index.html, without
    ever rewriting a path embedded in an external URL. */
 const QUOTED_CODE_ASSET = /(["'])(\/?(?:css|js|vendor)\/[A-Za-z0-9_./-]+\.(?:css|js))(?:\?v=[A-Za-z0-9._-]+)?\1/g;
+/* The first line of every script the build writes. A file's address comes from its bytes, so another
+   number gives all of them new addresses once: the way out for copies an edge keeps wrongly for a
+   year (functions/_asset-guard.js). */
+const PREAMBLE = '/* bqurtas.com 2 */';
 const QUOTED_VERSIONED_LOCAL_ASSET = /(["'])(\/?(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+)\?v=[A-Za-z0-9._-]+\1/g;
+/* A srcset holds several addresses between one pair of quotes, each followed by its width or density. */
+const SRCSET_VERSIONED_LOCAL_ASSET = /(?<=["',]\s*)(\/?(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+)\?v=([A-Za-z0-9._-]+)(?=\s+[\d.]+[wx]\s*["',])/g;
 
 export function contentHash(value, length = 12) {
   return createHash('sha256').update(value).digest('hex').slice(0, length);
@@ -91,7 +98,7 @@ export function assetVersionsModule(sources) {
   const found = new Map();
   const reference = /["'(](\/?(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.[A-Za-z0-9]+)\?v=([A-Za-z0-9._-]+)["')]/g;
   for (const source of sources) {
-    for (const match of String(source).matchAll(reference)) {
+    for (const match of [...String(source).matchAll(reference), ...String(source).matchAll(SRCSET_VERSIONED_LOCAL_ASSET)]) {
       const file = match[1].startsWith('/') ? match[1] : `/${match[1]}`;
       if (/^\/\//.test(file) || file === '/sw.js') continue;
       const seen = found.get(file);
@@ -141,8 +148,11 @@ export async function fingerprintQuotedAssets(source, root = siteRoot) {
 
 export async function fingerprintVersionedLocalAssets(source, root = siteRoot) {
   const fingerprints = new Map();
-  for (const match of source.matchAll(QUOTED_VERSIONED_LOCAL_ASSET)) {
-    const reference = match[2];
+  const references = [
+    ...[...source.matchAll(QUOTED_VERSIONED_LOCAL_ASSET)].map((match) => match[2]),
+    ...[...source.matchAll(SRCSET_VERSIONED_LOCAL_ASSET)].map((match) => match[1]),
+  ];
+  for (const reference of references) {
     if (reference === '/sw.js' || reference === 'sw.js' || fingerprints.has(reference)) continue;
     const bytes = await readFile(localAssetFile(reference, root));
     fingerprints.set(reference, contentHash(bytes));
@@ -150,6 +160,23 @@ export async function fingerprintVersionedLocalAssets(source, root = siteRoot) {
   return source.replace(QUOTED_VERSIONED_LOCAL_ASSET, (whole, quote, reference) => {
     const fingerprint = fingerprints.get(reference);
     return fingerprint ? `${quote}${reference}?v=${fingerprint}${quote}` : whole;
+  }).replace(SRCSET_VERSIONED_LOCAL_ASSET, (whole, reference) => {
+    const fingerprint = fingerprints.get(reference);
+    return fingerprint ? `${reference}?v=${fingerprint}` : whole;
+  });
+}
+
+/* The texts of the work pictures in index.html follow the manifest: the name its designer has
+   confirmed, or the collection's title and the work's number. works.js writes the same in the
+   page's language; this is what a crawler and a visitor without scripts read. Decorative
+   pictures (an empty text) and every other picture stay as they are. */
+export function nameWorkPictures(html, manifest) {
+  const works = new Map([...catalogFromManifest(manifest).byPath.values()]
+    .map((work) => [(work.poster || `/assets/thumbs/${work.path}`).slice(1), work]));
+  const escape = (text) => text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]));
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    const work = works.get(tag.match(/\ssrc="\/?([^"?]+)/)?.[1]);
+    return work ? tag.replace(/(\salt=")[^"]+(?= — Barakat Qurtas")/, (_, open) => open + escape(titleOf(work))) : tag;
   });
 }
 
@@ -212,7 +239,7 @@ async function compileJavaScript() {
       // The intent-loaded bundle runs its room set-ups as soon as it arrives.
       // Bracketed IIFEs are compiled with the streamed script, off the main
       // thread, instead of one by one when each is first called.
-      format: { comments: false, wrap_iife: input === 'js/enhance.js' }
+      format: { comments: false, preamble: PREAMBLE, wrap_iife: input === 'js/enhance.js' }
     });
     if (!result.code) throw new Error(`Terser produced no output for ${input}`);
     if (await writeIfChanged(path.join(siteRoot, output), `${result.code}\n`)) {
@@ -263,7 +290,7 @@ async function readPresentSources(files, root) {
   return sources.filter(({ code }) => code.trim());
 }
 
-const sceneTerser = { module: false, ecma: 2020, compress: { passes: 2 }, mangle: true, format: { comments: false } };
+const sceneTerser = { module: false, ecma: 2020, compress: { passes: 2 }, mangle: true, format: { comments: false, preamble: PREAMBLE } };
 
 /* One scene chunk: its present sources in order, minified as one classic script.
    A chunk with no source yet is the empty string. A source that does not parse
@@ -353,7 +380,7 @@ export async function buildAssets() {
   const motionPath = /js\/motion(?:\.[a-f0-9]{12})?\.min\.js/g;
 
   const htmlPath = path.join(siteRoot, 'index.html');
-  let html = await readFile(htmlPath, 'utf8');
+  let html = nameWorkPictures(await readFile(htmlPath, 'utf8'), manifest);
 
   /* The large authored stylesheets ship through deterministic,
      cascade-preserving minified files. Re-running the build is idempotent. */

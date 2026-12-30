@@ -29,13 +29,15 @@ test(':has() tests anchored on <html> or <body> look only at body’s own childr
     'body:has(> #cookieCard.is-shown) #design > .hero .hero-corner--bl',
     'html:has(> body:is(.menu-open, .menu-revealed, .menu-closing))',
     'html body:has(> #reader.is-open) #toTop',
+    'html body:has(> :is(#chat, #latestPanel).is-open) #toTop#toTop',
+    'html body:has(> .mobilebar > * > .mobilebar-pop.is-open) #toTop#toTop',
     'html body:has(> #cookieCard.is-shown):not(.menu-open):not(.menu-closing) #toTop.is-shown',
   ]) assert.ok(css.includes(rule), rule);
   assert.doesNotMatch(css, /(?:^|[\s,])(?:html|body)(?:\[[^\]]*\]|\.[\w-]+)*:has\((?!>)/m,
     'a page-wide :has() on html or body would make every DOM change search the whole page again');
   // the elements those tests look for are direct children of <body> in the page
   const html = await read('index.html');
-  for (const id of ['mobileMenu', 'dash', 'reader']) assert.match(html, new RegExp(`\\n  <(div|section) [^>]*id="${id}"`), id);
+  for (const id of ['mobileMenu', 'dash', 'reader', 'chat', 'latestPanel']) assert.match(html, new RegExp(`\\n  <(div|section) [^>]*id="${id}"`), id);
   assert.match(await read('js/analytics.js'), /document\.body\.appendChild\(card\)/, 'the cookie card is appended to body');
 });
 

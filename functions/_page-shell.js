@@ -10,6 +10,7 @@
 import { SITE, PERSON_ID } from './_gallery-catalog.js';
 import { SITE_SCHEMA } from './_site-schema-data.js';
 import { STYLE } from './_work-page.js';
+import { KUFI_FACES } from './_font-faces.js';
 import { APPEARANCE_JS, THEME_BUTTON } from './_appearance.js';
 import { newYearScript, siteYear } from './_new-year.js';
 import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS } from './_back-to-top.js';
@@ -24,6 +25,11 @@ export const LANGUAGES = {
   tr: { tag: 'tr', name: 'Türkçe', locale: 'tr_TR' },
   sv: { tag: 'sv', name: 'Svenska', locale: 'sv_SE' }
 };
+
+/* Sorani and Arabic text comes with its letters. Asked for only once the text was laid out, the two
+   faces arrived after the first paint and moved the whole page. */
+const FACES = ['arabic', 'latin'].map((part) => (KUFI_FACES.match(new RegExp('url\\((/font-assets/[^)]*noto-kufi-' + part + '[^)]*\\.woff2)\\)')) || [])[1])
+  .filter(Boolean).map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>\n`).join('');
 
 export const esc = (value) => String(value == null ? '' : value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -128,7 +134,7 @@ function renderPage(page, nonce, now = Date.now()) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title)}</title>
+${language.rtl ? FACES : ''}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="${esc(labels.name)}">

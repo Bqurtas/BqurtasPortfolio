@@ -2225,6 +2225,8 @@ html body :is(.chat-backdrop, .latest-backdrop):not(.is-open) { visibility: hidd
   .paper-stack > .paper-sheet.is-paper-deep:not(.is-paper-measuring) *::after {
     visibility: hidden !important;
   }
+  /* open for one Shift+Tab (main.js): at once, or the browser finds nothing in it to focus */
+  .paper-sheet.is-paper-open, .paper-sheet.is-paper-open * { transition: none !important; }
 }
 
 html body #design#design.paper-stack > .paper-sheet.has-paper-natural-overflow:not(.work) > .paper-scroll.is-window-driven,

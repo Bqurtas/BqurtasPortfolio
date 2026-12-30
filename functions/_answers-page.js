@@ -66,7 +66,7 @@ export function serveAnswersPage(request, lang, helpers) {
   return servePage({
     lang, pathOf: answersPath, id: 'answers',
     title: page.title, description: page.description, h1: page.h1, labels: page.labels,
-    cover: `${SITE}/assets/covers/${lang}-answers.jpg?v=8`,
+    cover: `${SITE}/assets/covers/${lang}-answers.jpg?v=9`,
     graph: structuredData(lang, page, SITE + answersPath(lang)),
     content: content(lang, page)
   }, helpers);

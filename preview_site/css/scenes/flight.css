@@ -61,7 +61,7 @@
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #flight .sx-flight-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, transparent) !important;
+  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
 }
 
 :root[data-scenes] #design#design#design#design #flight .sx-flight-head > .sx-eyebrow {

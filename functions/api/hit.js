@@ -5,6 +5,7 @@
 import { clientAddress, isSameOrigin, keyedDigest, noContent, rateKey, readRequestBytes, sessionConfigured, takeRateLimit, takeDailyBudget } from './_session.js';
 import { ensureAnalyticsStore } from './_analytics.js';
 import { COLLECTIONS, TABS } from '../_gallery-catalog.js';
+import { journalArticle } from '../_journal.js';
 import { MEDIA_ARCHIVE_ROUTES } from '../_media-archive-routes.js';
 
 const RETENTION_MS = 400 * 86_400_000;
@@ -15,7 +16,7 @@ function knownRoute(path) {
   const route = path.replace(/^\/(?:ku|kmr|ar|fr|tr|sv)(?=\/|$)/, '').replace(/\/$/, '') || '/';
   if (['/', '/design', '/blog', '/bio', '/contact', '/behance', '/answers', '/website-design'].includes(route)) return true;
   if (MEDIA_ARCHIVE_ROUTES.has(route + '/')) return true;
-  if (/^\/blog\/[1-9]\d{0,17}$/.test(route)) return true;
+  if (/^\/blog\/[1-9]\d{0,17}$/.test(route) || journalArticle(route.replace(/^\/blog\//, ''))) return true;
   // Canonical Behance project pages only; other spellings 301 before a visit.
   if (/^\/behance\/[1-9]\d{5,11}-[a-z0-9-]+$/.test(route)) return true;
   const match = /^\/design\/([a-z]+)(?:\/([1-9]\d{0,17}))?$/.exec(route);

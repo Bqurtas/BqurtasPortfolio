@@ -113,6 +113,11 @@ export const NEW_YEAR_JS = String.raw`(() => {
     card.append(
       line([digits.slice(0, 2), digits.slice(2)], '', { direction: 'ltr', 'font-size': 'min(24vw,34vh,176px)', 'font-weight': '700', 'line-height': rtl ? '.94' : '1.05' }),
       line(WORDS[lang].split(' '), ' ', { 'font-size': 'min(4.64vw,6.57vh,34px)', 'font-weight': '600', 'line-height': '1.7', 'margin-top': rtl ? '.55em' : '.25em' }));
+    /* A first visit opens the privacy card too: the sheet stands in the room above it. */
+    const note = d.getElementById('cookieCard'), box = note && !note.hidden && note.getBoundingClientRect();
+    if (box && box.top > card.offsetHeight) put(wrap, { height: box.top + 'px' });
+    /* No room above it on a phone held sideways: smaller, beside it. */
+    else if (box && box.left > 150) { put(wrap, { width: box.left + 'px', padding: '0' }); put(card, { 'max-width': 'none', zoom: String(Math.min(1, (box.left - 24) / card.offsetWidth)) }); }
     seat();
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(seat, () => {});
     move(card, calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(18px) scale(.94)' }, { opacity: 1, transform: 'none' }], calm ? 400 : 850);

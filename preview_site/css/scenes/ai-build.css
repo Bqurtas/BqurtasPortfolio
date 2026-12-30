@@ -228,6 +228,7 @@
   width: 27em !important;
   max-width: 100% !important;
   overflow: hidden !important;
+  overflow: clip visible !important;  /* across only: no letter loses its foot or its marks */
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
   text-align: center !important;
