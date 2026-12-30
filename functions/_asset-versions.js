@@ -4,7 +4,7 @@ export const ASSET_VERSIONS = {
   "/assets/behance/profile/avatar.webp": "e27d4d38459a",
   "/assets/behance/profile/banner-1600.webp": "961aa1b5c854",
   "/assets/behance/profile/banner-3200.webp": "b5c38d0d7240",
-  "/assets/behance/projects.json": "4e032ca08e47",
+  "/assets/behance/projects.json": "20a509c091ac",
   "/assets/film/logo-draw.bin": "cd97c5522e50",
   "/assets/film/logo-still.webp": "5a358370fa6f",
   "/assets/film/logo-write.mp4": "d04c2b1266c2",
