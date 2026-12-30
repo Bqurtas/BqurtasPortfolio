@@ -132,7 +132,9 @@ test('the World Cup note is shared with its title in the language of the page', 
   await save({ ...stored, published: true });
   for (const lang of LANGS) {
     assert.equal((await page(`${lang === 'en' ? '' : '/' + lang}/blog/27`, { DB })).status, 200, lang);
-    assert.equal(apply('meta[property="og:image"]').attrs.content, `https://bqurtas.com/assets/covers/notes/27-${lang}.jpg?v=2`);
+    const shared = apply('meta[property="og:image"]').attrs.content;
+    assert.match(shared, new RegExp(`^https://bqurtas\\.com/assets/covers/notes/27-${lang}\\.jpg\\?v=[0-9a-f]{8}\\.2$`));
+    assert.equal(new URL(shared).pathname + new URL(shared).search, noteCover(27, lang, NOTE_COVERS[27][lang]));
     assert.equal(apply('meta[property="og:image:type"]').attrs.content, 'image/jpeg');
     assert.equal(apply('meta[property="og:image:width"]', { content: '1200' }).removed, false);
     assert.match(apply('head').appended, picture, 'its data keep its own picture');
@@ -142,4 +144,10 @@ test('the World Cup note is shared with its title in the language of the page', 
   assert.equal((await page('/ku/blog/27', { DB })).status, 200);
   assert.doesNotMatch(apply('meta[property="og:image"]').attrs.content, /covers\/notes/);
   assert.equal(noteCover(28, 'ku', 'x'), '');
+  // The title is part of the address: a corrected title is a new address, so no app keeps the old poster.
+  const address = (title) => noteCover(27, 'ku', title, { 27: { ku: title } });
+  assert.match(address('یەک'), /^\/assets\/covers\/notes\/27-ku\.jpg\?v=[0-9a-f]{8}\.2$/);
+  assert.equal(address('یەک'), address('یەک'));
+  assert.notEqual(address('یەک'), address('یەکەم'));
+  assert.equal(noteCover(27, 'ku', 'یەکەم', { 27: { ku: 'یەک' } }), '');
 });

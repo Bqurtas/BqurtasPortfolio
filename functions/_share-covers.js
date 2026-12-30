@@ -15,15 +15,18 @@ const own = (list, key) => (Object.hasOwn(list, key) ? list[key] : '');
    again in a changed design this number is raised, and with it every address. */
 const DRAWN = 2;
 
+/* A text in eight letters (FNV-1a). */
+function stamp(text) {
+  let hash = 0x811c9dc5;
+  for (const letter of text) hash = Math.imul(hash ^ letter.codePointAt(0), 0x01000193);
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
 /* The picture of a work in eight letters: the hash of its bytes, or for a film, which has none,
-   everything the manifest says about it (FNV-1a). */
+   everything the manifest says about it. */
 export function pictureOf(item) {
   if (item.type !== 'video') return item.hash.slice(0, 8);
-  let hash = 0x811c9dc5;
-  for (const letter of [item.path, item.width, item.height, item.duration, item.date, item.poster].join('|')) {
-    hash = Math.imul(hash ^ letter.codePointAt(0), 0x01000193);
-  }
-  return (hash >>> 0).toString(16).padStart(8, '0');
+  return stamp([item.path, item.width, item.height, item.duration, item.date, item.poster].join('|'));
 }
 /* Behance's own stamp on the cover (…/cover.webp?v=<12 hex>). */
 export const projectPictureOf = (project) => (/\?v=([0-9a-f]{12})$/.exec(project.cover ? project.cover.src : '') || [, ''])[1];
@@ -37,7 +40,9 @@ export function projectCover(project, list = PROJECT_COVERS) {
   const picture = projectPictureOf(project);
   return picture && own(list, project.id) === picture ? `/assets/covers/projects/${project.id}.jpg?v=${picture}.${DRAWN}` : '';
 }
+/* A note's poster says its title, so the title is part of the address: a corrected title is a new address,
+   and no app goes on showing the old poster. */
 export function noteCover(id, lang, title, list = NOTE_COVERS) {
   const titles = own(list, String(id));
-  return titles && title && titles[lang] === title ? `/assets/covers/notes/${id}-${lang}.jpg?v=${DRAWN}` : '';
+  return titles && title && titles[lang] === title ? `/assets/covers/notes/${id}-${lang}.jpg?v=${stamp(title)}.${DRAWN}` : '';
 }

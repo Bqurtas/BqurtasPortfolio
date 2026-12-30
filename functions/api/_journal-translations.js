@@ -22,7 +22,7 @@ export const fingerprint = (post) => {
 
 const WORLD_CUP = {
   ku: {
-    title: 'هەژموونی ژیری دەسکرد لە مۆندیالی ٢٠٢٦ ـدا',
+    title: 'هەژموونی زیرەکیی دەستکرد لە مۆندیالی ٢٠٢٦دا',
     subtitle: 'ئەمجارە تۆپ تەنها لە دوو پێ نییە — لە نێوان گووگڵ، لینۆڤۆ و فیفادایە.',
     body: [
       'ئەمڕۆ، لە یاریگای ئەزتێکای شاری مەکسیکۆ، مۆندیالی ٢٠٢٦ بە یاریی مەکسیک و باشووری ئەفریقا دەستی پێکرد. بەڵام لە پشت ئەم دیمەنە گەورەیەوە، پێشبڕکێیەکی تری بێ‌دەنگ ڕووداوە: کۆمپانیا تەکنەلۆژییەکان مۆندیالیان کردووە بە گەورەترین تاقیکردنەوەی زیندووی ژیری دەسکرد لە مێژووی وەرزشدا. ئەمجارە تۆپ تەنها لە دوو پێ نییە — لە نێوان گووگڵ، لینۆڤۆ و فیفادایە.',
@@ -188,7 +188,7 @@ const written = (article) => Object.fromEntries(Object.entries(article).map(([la
 
 /* By article id: the words these translations are of, and the day they were corrected. */
 export const REVIEWED = {
-  27: { original: '452f28ec', updated: '2026-12-28', i18n: written(WORLD_CUP) }
+  27: { original: '452f28ec', updated: '2026-12-30', i18n: written(WORLD_CUP) }
 };
 
 export function withReviewed(post) {

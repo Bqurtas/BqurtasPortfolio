@@ -85,7 +85,7 @@ test('readers and the Studio get the corrected article, and a Studio save stores
   const [listed] = await listPublishedPosts(env.DB);
   const post = await getPublishedPost(env.DB, 27);
   assert.deepEqual(listed, post);
-  assert.match(String(cmsContentDates(post).dateModified), /^2026-12-28/);
+  assert.match(String(cmsContentDates(post).dateModified), /^2026-12-30/);
   for (const lang of LANGS) {
     const page = articleContent(post, lang);
     assert.equal(page.title, REVIEWED[27].i18n[lang].title);
