@@ -81,6 +81,11 @@
   visibility: visible;
 }
 
+/* a work that is not on show takes no pointer: the keyboard may hold it ready over the one that is */
+:root[data-scenes] #portfolio#portfolio#portfolio #process .sx-ba-stage.is-live .sx-ba-pair:not(.is-current) {
+  pointer-events: none;
+}
+
 /* the finished work: the file, positioned so only its crop shows */
 :root[data-scenes] #portfolio#portfolio#portfolio #process .sx-ba-final {
   position: absolute !important;

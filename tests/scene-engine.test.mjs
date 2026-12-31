@@ -765,6 +765,24 @@ test('a scene whose pieces pass by brings each piece back, also from further dow
   assert.equal(near * 3, far, 'both on their own point of the scene');
 });
 
+test('every scene whose pieces pass by or take turns brings the keyboard to the piece itself', async () => {
+  const { readFile } = await import('node:fs/promises');
+  for (const name of ['before-after', 'book-flip', 'books-strip', 'cinema', 'flight', 'orbit', 'posters-liquid', 'split', 'zoom']) {
+    const source = await readFile(new URL(`../preview_site/js/scenes/${name}.js`, import.meta.url), 'utf8');
+    assert.match(source, /^      focusExact: true,$/m, `${name}: a page already past the piece would stay where it is hidden`);
+  }
+});
+
+test('the sketch-to-finish scene takes the pointer for a drag only, so a click still opens the work', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../preview_site/js/scenes/before-after.js', import.meta.url), 'utf8');
+  const down = source.slice(source.indexOf('function onDown('), source.indexOf('function onMove('));
+  const move = source.slice(source.indexOf('function onMove('), source.indexOf('function onUp('));
+  assert.ok(down.length && move.length);
+  assert.doesNotMatch(down, /setPointerCapture\(/);
+  assert.ok(move.indexOf('< 4) return;') > 0 && move.indexOf('< 4) return;') < move.indexOf('setPointerCapture('));
+});
+
 test('a focus that is taken back before the next frame moves nothing', () => {
   const page = fixture();
   page.scenes.define('beta', recorder([], { methods: { focusProgress: () => 0.75 } }));

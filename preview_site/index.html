@@ -1069,7 +1069,7 @@
   <link rel="stylesheet" href="css/film.min.css?v=afd62c1a02d0">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=5ed5f94cd1bc">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=26f1f05eaa9f">
+  <link rel="stylesheet" href="css/scenes.min.css?v=1c748e64804b">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9"></noscript>
 
@@ -1446,7 +1446,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=848b1845e591">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=10eac8ec76cd">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -2203,7 +2203,7 @@
          The portfolio as a room of its own: the room hero, the cards the
          scenes bring, the archive by discipline, and the whole gallery last.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=46c5437a0e3b">
+    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=c80acd2d2bb8">
       <div class="room-hero paper-sheet" data-paper="portfolio-1" data-paper-fit data-scene="dots" data-scene-length="0.4" data-scene-hold="0">
         <div class="paper-scroll">
         <canvas class="sx-bleed sx-dots-sea paper-decor" aria-hidden="true"></canvas>
@@ -3909,7 +3909,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=decdfb65b00e', { updateViaCache: 'none' })
+            .register('/sw.js?v=5b113e84b7ce', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

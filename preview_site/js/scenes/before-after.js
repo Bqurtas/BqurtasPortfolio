@@ -369,11 +369,16 @@
       if (r === null) return;
       drag = { id: event.pointerId, x: event.clientX, moved: false };
       handR = r;
-      try { well.setPointerCapture(event.pointerId); } catch (error) { /* capture is a nicety */ }
+      suppressClick = false;
     }
     function onMove(event) {
       if (!drag || event.pointerId !== drag.id) return;
-      if (!drag.moved && Math.abs(event.clientX - drag.x) < 4) return;
+      if (!drag.moved) {
+        if (!event.buttons) { onUp(event); return; }   /* let go outside the well */
+        if (Math.abs(event.clientX - drag.x) < 4) return;
+        /* Only now: the click of a captured pointer goes to the well and never reaches the work's link. */
+        try { well.setPointerCapture(event.pointerId); } catch (error) { /* capture is a nicety */ }
+      }
       drag.moved = true;
       const r = handAt(event);
       if (r === null) return;
@@ -413,6 +418,18 @@
     let sceneActive = false;
     let painted = '';
     let dragClass = null;
+    /* While the keyboard stands on a work, the works beside it can be reached: they stay
+       transparent and take no pointer until the page has come to their own point. */
+    let keyed = false;
+    function onKeyed() {
+      const on = !!stage.querySelector('.sx-ba-final:focus-visible');
+      if (on === keyed) return;
+      keyed = on;
+      painted = '';
+      if (ctx && ctx.wake) ctx.wake();
+    }
+    stage.addEventListener('focusin', onKeyed);
+    stage.addEventListener('focusout', onKeyed);
     function setCurrent(i) {
       if (i === current) return;
       if (current >= 0 && pairs[current]) pairs[current].el.classList.remove('is-current');
@@ -492,7 +509,7 @@
 
       pairs.forEach((g, i) => {
         const o = i === k ? c : i === k - 1 ? 1 - c : 0;
-        put(g.el, 'visibility', o > 0 ? 'visible' : 'hidden');
+        put(g.el, 'visibility', o > 0 || (keyed && Math.abs(i - k) === 1) ? 'visible' : 'hidden');
         put(g.el, 'opacity', o >= 1 ? '1' : o.toFixed(3));
         if (i < k) cut(g, 1);
         else if (i > k) cut(g, 0);
@@ -572,8 +589,11 @@
       render,
       reset,
       focusProgress,
+      focusExact: true,
       destroy() {
         if (typeof unLanguage === 'function') unLanguage();
+        stage.removeEventListener('focusin', onKeyed);
+        stage.removeEventListener('focusout', onKeyed);
         well.removeEventListener('pointerenter', onEnter);
         well.removeEventListener('pointerdown', onDown);
         well.removeEventListener('pointermove', onMove);

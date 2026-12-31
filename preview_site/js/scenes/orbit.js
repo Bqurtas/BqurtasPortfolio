@@ -711,10 +711,16 @@
       measure,
       render,
       reset,
-      /* keyboard focus on a picture lands in the middle of its service's quarter */
+      /* keyboard focus on a picture lands where that work is on show, in its own third of its
+         service's quarter: in the quarter's middle the next work stands there, and the focused
+         one, hidden, lost the focus */
+      focusExact: true,
       focusProgress(el) {
         for (let i = 0; i < sats.length; i++) {
-          if (sats[i].el === el || sats[i].el.contains(el)) return (i + 0.5) / COUNT;
+          if (sats[i].el !== el && !sats[i].el.contains(el)) continue;
+          const stack = sats[i].stack || [];
+          const at = stack.findIndex((it) => it.a === el || it.a.contains(el));
+          return (i + (at < 0 ? 0.5 : (at + 0.5) / stack.length)) / COUNT;
         }
         return 1;
       },

@@ -640,6 +640,7 @@
       },
 
       /* keyboard focus lands in the middle of the rest that shows that page */
+      focusExact: true,
       focusProgress(el) {
         const face = el && el.closest ? el.closest('.sx-flip-face, .sx-flip-plate') : null;
         if (!face) return lastP;
