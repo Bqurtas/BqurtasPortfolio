@@ -8752,6 +8752,7 @@ html body #lbOverlay#lbOverlay .lb-caption[data-named] {
   letter-spacing: .01em;
   line-height: 1.45;
   text-wrap: balance;
+  unicode-bidi: plaintext;  /* a name in Latin letters keeps its last mark (! ? .) at its own end in a Sorani or Arabic page */
 }
 html[data-lang="ku"] body #lbOverlay#lbOverlay .lb-caption[data-named],
 html[data-lang="ar"] body #lbOverlay#lbOverlay .lb-caption[data-named] { letter-spacing: 0; line-height: 1.6; }

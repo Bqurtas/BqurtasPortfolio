@@ -12,13 +12,13 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=e55f26b45101" />
   <link rel="preload" as="style" href="css/fonts.css?v=ea1924c4a69b" />
   <link rel="preload" as="style" href="css/experience.min.css?v=72581abba88b" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=3a1050eda3c7" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=a6e67e849d17" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=942cabba1ee4" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=0ef5939897df" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=1997af5a704d" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=5a8b4f6df37a" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=755bfc1b225c" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=5660908b334f" />
   <link rel="modulepreload" href="js/recent-publications.js?v=2d07a9d106cd" />
@@ -1063,13 +1063,13 @@
   <link rel="stylesheet" href="css/fonts.css?v=ea1924c4a69b">
   <link rel="stylesheet" href="css/experience.min.css?v=72581abba88b">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=3a1050eda3c7">
+  <link rel="stylesheet" href="css/polish.min.css?v=a6e67e849d17">
   <link rel="stylesheet" href="css/recent-work.min.css?v=4edfd0432833">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=afd62c1a02d0">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=5ed5f94cd1bc">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=9bcb39097b6e">
+  <link rel="stylesheet" href="css/scenes.min.css?v=26f1f05eaa9f">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9"></noscript>
 
@@ -1776,7 +1776,7 @@
                 <span class="sx-orb-lab" aria-hidden="true"><b>03</b><span data-i18n="sx.orbit.production">Photo &amp; Film</span></span>
               </li>
               <li class="sx-orb-sat" data-orb-sat="3">
-                <a class="sx-orb-link" href="https://sunoferbil.com/" target="_blank" rel="noopener" data-orb-site="sunoferbil.com" aria-label="Sun of Erbil — sunoferbil.com"><img src="assets/sites/sunoferbil-desktop.webp" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
+                <a class="sx-orb-link" href="https://sunoferbil.com/" target="_blank" rel="noopener" data-orb-site="sunoferbil.com" aria-label="Sun of Erbil — sunoferbil.com"><img src="assets/sites/sunoferbil-desktop.webp?v=cfc8f6544598" width="1440" height="900" alt="" loading="lazy" decoding="async"></a>
                 <span class="sx-orb-lab" aria-hidden="true"><b>04</b><span data-i18n="sx.orbit.technology">Web &amp; AI</span></span>
               </li>
             </ul>
@@ -2203,7 +2203,7 @@
          The portfolio as a room of its own: the room hero, the cards the
          scenes bring, the archive by discipline, and the whole gallery last.
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=7398bf356bc1">
+    <section class="room paper-stack room-paper is-hidden" id="portfolio" data-room="portfolio" data-scene-src="js/scene-portfolio.min.js?v=46c5437a0e3b">
       <div class="room-hero paper-sheet" data-paper="portfolio-1" data-paper-fit data-scene="dots" data-scene-length="0.4" data-scene-hold="0">
         <div class="paper-scroll">
         <canvas class="sx-bleed sx-dots-sea paper-decor" aria-hidden="true"></canvas>
@@ -3712,7 +3712,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=0ef5939897df"></script>
-  <script defer src="js/main.v420.min.js?v=1997af5a704d"></script>
+  <script defer src="js/main.v420.min.js?v=5a8b4f6df37a"></script>
   <script defer src="js/gallery.v420.min.js?v=755bfc1b225c"></script>
   <script type="module" src="js/recent-work.min.js?v=5660908b334f"></script>
   <script defer src="js/film.min.js?v=f1392fd79033"></script>
@@ -3909,7 +3909,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=83fd533c94f0', { updateViaCache: 'none' })
+            .register('/sw.js?v=decdfb65b00e', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

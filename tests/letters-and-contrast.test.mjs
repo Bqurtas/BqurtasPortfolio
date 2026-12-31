@@ -157,3 +157,56 @@ test('the scene of films: a name with a word wider than its place is set smaller
   assert.ok(shares[1] * 338 <= 284 && shares[1] > 0.8, `the long word fits at ${shares[1]}`);
   assert.equal(nameNode.data, 'short', 'the name on the page is the one that stood there');
 });
+
+test('the names of the posters keep the room of the longest one: the poster stands still while it pours', async () => {
+  const run = async (flexWrap) => {
+    const style = () => ({ setProperty(k, v) { this[k] = v; }, removeProperty(k) { delete this[k]; } });
+    const classList = { add() {}, remove() {}, toggle() {}, forEach() {} };
+    const words = (data) => ({ nodeType: 3, data });
+    const holder = (data) => { const text = words(data); return { firstChild: text, childNodes: [text], removeAttribute() {}, text }; };
+    const name = holder('One'), count = holder('01'), of = holder(' / 03');
+    const hud = {
+      style: style(),
+      querySelector: (selector) => ({ '.sx-pl-count b': count, '.sx-pl-of': of, '.sx-pl-name': name })[selector] || null,
+      get offsetHeight() { return name.text.data.length > 10 ? 59 : 18; },
+    };
+    const link = (alt) => ({
+      style: style(), classList, contains: () => false, getAttribute: () => null,
+      querySelector: () => ({ style: style(), getAttribute: () => `${alt} — Barakat Qurtas` }),
+    });
+    const links = ['A name that takes three lines', 'Two', 'Three'].map(link);
+    const frame = {
+      style: style(), querySelectorAll: () => links, addEventListener() {}, removeEventListener() {},
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 324, height: 458 }),
+      offsetWidth: 324,
+      get offsetHeight() { read.push(hud.style['--sx-pl-hold']); return 458; },
+    };
+    const read = [];
+    const stage = { classList, querySelector: (selector) => ({ '.sx-pl-frame': frame, '.sx-pl-hud': hud })[selector] || null };
+    let factory;
+    const window = {
+      devicePixelRatio: 2, scrollY: 0, addEventListener() {}, removeEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }),
+      __bqScenes: { get: () => null, define: (_, made) => { factory = made; } },
+    };
+    vm.runInNewContext(await readFile(new URL('../preview_site/js/scenes/posters-liquid.js', import.meta.url), 'utf8'), {
+      window, document: { createElement: () => ({ style: style(), setAttribute() {}, getContext: () => null, remove() {} }) },
+      getComputedStyle: () => ({ flexWrap }), performance, WeakMap, Math, Number, console,
+    });
+    const scene = factory({ querySelector: () => stage }, { stage });
+    scene.measure({ dpr: 2 });
+    return { held: hud.style['--sx-pl-hold'], shown: name.text.data, read };
+  };
+  const phone = await run('wrap');
+  assert.equal(phone.held, '59px');
+  assert.equal(phone.shown, 'Three');   // at rest the last poster fills the frame
+  assert.deepEqual(phone.read, ['59px']);   // the frame is read once its labels have their room
+  assert.equal((await run('nowrap')).held, undefined);
+  assert.match(await read('css/scenes/posters-liquid.css'), /\.sx-pl-hud \{[^}]*min-block-size: var\(--sx-pl-hold, 0\) !important;/);
+});
+
+test('a Latin name keeps its last mark at its own end in the captions of a Sorani or Arabic page', async () => {
+  const named = rulesOf(await read('css/polish.css')).find(([selector]) => selector === 'html body #lbOverlay#lbOverlay .lb-caption[data-named]');
+  assert.match(named?.[1] || '', /unicode-bidi: plaintext;/);
+  const listed = rulesOf(await read('css/scenes/picture-list.css')).find(([selector]) => selector.startsWith(':root[data-scenes][dir="rtl"]') && selector.endsWith('.sx-pl-cap'));
+  assert.match(listed?.[1] || '', /unicode-bidi: plaintext;/);
+});

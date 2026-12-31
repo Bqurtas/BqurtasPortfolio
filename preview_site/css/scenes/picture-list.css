@@ -304,6 +304,7 @@
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-cap {
   direction: rtl;
+  unicode-bidi: plaintext;   /* a Latin name keeps its last mark ("açıldı!") at its own end */
   font-family: 'Noto Kufi Arabic', 'Manrope', sans-serif !important;
   font-size: 11.5px !important;
   line-height: 1.4 !important;

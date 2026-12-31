@@ -2372,7 +2372,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const prevBtn = document.getElementById('lbPrev');
     const nextBtn = document.getElementById('lbNext');
     const retryBtn = document.getElementById('lbRetry');
-    let pool = [], cur = 0, lbMedia = null, lastFocus = null;
+    let pool = [], cur = 0, lbMedia = null, lastFocus = null, lastRing = false;
     let releaseFallback = null, savedOverflow = '', loadTimer = null;
     const backgroundState = new Map();
     const isOpen = () => overlay.classList.contains('is-open');
@@ -2440,7 +2440,9 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = savedOverflow;
       restoreBackground();
       if (lastFocus?.isConnected && typeof lastFocus.focus === 'function') {
-        lastFocus.focus({ preventScroll: true });
+        /* With the ring it had. Escape after a click made the work a keyboard's stop, and the
+           scene it stands in ran to the work's own point: the page jumped under the visitor. */
+        window.__bqFocus(lastFocus, lastRing);
       } else if (overlay.contains(document.activeElement)) {
         document.activeElement.blur();
       }
@@ -2454,6 +2456,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ring = window.__bqRing(document.activeElement);
       if (opening) {
         lastFocus = document.activeElement;
+        lastRing = ring;
         savedOverflow = document.body.style.overflow;
         Array.from(document.body.children).forEach(element => {
           if (element === overlay || /^(SCRIPT|STYLE|LINK)$/.test(element.tagName)) return;
@@ -4124,14 +4127,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
   document.addEventListener('focusin', (event) => {
     const target = event.target;
     if (!target?.closest) return;
+    /* On the next frame, if the focus is still there: an engine without focusVisible has its ring
+       taken away again at once (__bqFocus), and what is taken back moves nothing. */
+    const follow = (go) => requestAnimationFrame(() => {
+      if (!document.activeElement || document.activeElement === target) go()?.(target, { behavior: 'auto', block: 'nearest' });
+    });
     if (target.closest('.section.work > .paper-scroll')) {
       // A tap already targets visible content. If it loads another batch,
       // following that button on the next frame jumps past the new cards.
       // Keep automatic reveal for keyboard focus, where it is needed.
-      if (!target.matches(':focus-visible')) return;
-      requestAnimationFrame(() => {
-        window.__bqScrollWorkTarget?.(target, { behavior: 'auto', block: 'nearest' });
-      });
+      if (target.matches(':focus-visible')) follow(() => window.__bqScrollWorkTarget);
       return;
     }
     const paper = target.closest('.paper-scroll.is-window-driven, .paper-scroll.is-scene-driven, .is-paper-open > .paper-scroll');
@@ -4143,9 +4148,7 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       try { keyboard = target.matches(':focus-visible'); } catch (_) { /* older engines */ }
       if (!keyboard) return;
     }
-    requestAnimationFrame(() => {
-      window.__bqScrollPaperTarget?.(target, { behavior: 'auto', block: 'nearest' });
-    });
+    follow(() => window.__bqScrollPaperTarget);
   });
 
   /* The viewport's height for the frame callbacks, refreshed on resize: read every frame

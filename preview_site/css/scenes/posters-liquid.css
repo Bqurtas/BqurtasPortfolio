@@ -105,8 +105,10 @@
   flex: 0 0 auto !important;
   display: flex !important;
   align-items: baseline !important;
+  align-content: flex-start !important;
   gap: 18px !important;
   min-inline-size: 0 !important;
+  min-block-size: var(--sx-pl-hold, 0) !important;  /* the longest name's room (holdLabels in posters-liquid.js) */
   margin: 0 !important;
   padding: 0 !important;
   white-space: nowrap !important;

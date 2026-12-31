@@ -258,6 +258,24 @@ test('closing a lightbox restores focus, scroll state and each background inert 
   assert.equal(element('lbOverlay').getAttribute('aria-hidden'), 'true');
 });
 
+test('a work opened by a click gets the focus back without a ring, one opened by a key with it', () => {
+  for (const ring of [false, true]) {
+    const { document, window, key } = lightboxFixture();
+    const trigger = document.body.appendChild(document.createElement('a')), given = [];
+    const { focus } = trigger;
+    trigger.focus = function (options) { given.push(options); focus.call(this, options); };
+    trigger.matches = (selector) => selector === ':focus-visible' && ring;
+    trigger.focus();
+    given.length = 0;
+    window.__bqOpenLightboxPool(pool, 0);
+    key('Escape');
+    assert.equal(document.activeElement, trigger);
+    assert.equal(given.length, 1);
+    assert.equal(given[0].preventScroll, true);
+    assert.equal(given[0].focusVisible, ring, 'otherwise its moving scene runs to it and the page jumps');
+  }
+});
+
 test('a first-party film opened from its gallery card retains the bounded raw fallback', () => {
   const { document, element, media, entries } = lightboxFixture();
   const card = document.createElement('article');

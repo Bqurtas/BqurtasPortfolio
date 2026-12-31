@@ -206,6 +206,7 @@
       if (ofNode) ofNode.data = ' / ' + pad2(n);
       rest();
       live = n > 0;
+      if (FW) measure();   /* measured before the names came */
       if (wantFull) loadFull();
       if (ctx && ctx.wake) ctx.wake();
     }
@@ -558,10 +559,12 @@
       if (n && countNode) countNode.data = pad2(n);
       relabel();
     }
-    function relabel() {
-      const f = items[current < 0 ? n - 1 : current];
-      const label = !f ? '' : f.work && works && typeof works.title === 'function' ? works.title(f.work, nameNode && nameNode.parentElement)
+    function labelOf(f, el) {
+      return !f ? '' : f.work && works && typeof works.title === 'function' ? works.title(f.work, el)
         : ((f.img && f.img.getAttribute('alt')) || '').split(' — ')[0];
+    }
+    function relabel() {
+      const label = labelOf(items[current < 0 ? n - 1 : current], nameNode && nameNode.parentElement);
       if (nameNode && label !== nameShown) {
         nameNode.data = label;
         nameShown = label;
@@ -575,9 +578,23 @@
       }
     }
 
+    /* Where the labels may wrap (a phone) a long name takes two or three lines. They keep the
+       room of the longest one, or the poster jumps, and on a small phone shrinks under its own
+       water, in the middle of a pour. */
+    function holdLabels() {
+      if (!hud || !nameNode) return;
+      drop(hud, '--sx-pl-hold');
+      if (n < 2 || getComputedStyle(hud).flexWrap !== 'wrap') return;
+      let room = 0;
+      items.forEach((f) => { nameNode.data = labelOf(f); room = Math.max(room, hud.offsetHeight); });
+      nameNode.data = nameShown;
+      put(hud, '--sx-pl-hold', room + 'px');
+    }
+
     /* ---------- measure ---------- */
     function measure(geom) {
       dpr = Math.min(2, (geom && geom.dpr) || window.devicePixelRatio || 1);
+      holdLabels();
       FW = frame.offsetWidth;
       FH = frame.offsetHeight;
       cacheRect();

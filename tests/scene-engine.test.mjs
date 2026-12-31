@@ -765,6 +765,30 @@ test('a scene whose pieces pass by brings each piece back, also from further dow
   assert.equal(near * 3, far, 'both on their own point of the scene');
 });
 
+test('a focus that is taken back before the next frame moves nothing', () => {
+  const page = fixture();
+  page.scenes.define('beta', recorder([], { methods: { focusProgress: () => 0.75 } }));
+  page.flush();
+  page.permitScroll();
+  const link = {
+    nodeType: 1,
+    closest(selector) {
+      if (selector === '.section.work > .paper-scroll' || selector === '.service-panel') return null;
+      if (selector.includes('.paper-scroll.is-scene-driven')) return page.byId.beta.scroller;
+      return selector === '.paper-sheet' ? page.byId.beta : null;
+    },
+    matches: (selector) => selector === ':focus-visible',
+  };
+  const focus = (then) => {
+    page.document.dispatchEvent({ type: 'focusin', target: link });
+    page.document.activeElement = then;
+    page.flush();
+    return page.scrollCalls.length;
+  };
+  assert.equal(focus({ closest: () => null }), 0);
+  assert.equal(focus(link), 1);
+});
+
 test('Shift+Tab opens the covered cards for its own key press, so the browser can go back into them', () => {
   const { page } = boundDeck();
   const { hero, alpha, plain, beta } = page.byId;
