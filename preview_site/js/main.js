@@ -4141,14 +4141,11 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     }
     const paper = target.closest('.paper-scroll.is-window-driven, .paper-scroll.is-scene-driven, .is-paper-open > .paper-scroll');
     if (!paper) return;
-    // A scene moves the page for keyboard focus only: a click or a tap already
-    // targets what is on screen, wherever the scene stands.
-    if (paper.classList.contains('is-scene-driven')) {
-      let keyboard = true;
-      try { keyboard = target.matches(':focus-visible'); } catch (_) { /* older engines */ }
-      if (!keyboard) return;
-    }
-    follow(() => window.__bqScrollPaperTarget);
+    // The page moves for keyboard focus only: a click or a tap already targets what is
+    // on screen, and a page that moves under a pressed button loses the click.
+    let keyboard = true;
+    try { keyboard = target.matches(':focus-visible'); } catch (_) { /* older engines */ }
+    if (keyboard) follow(() => window.__bqScrollPaperTarget);
   });
 
   /* The viewport's height for the frame callbacks, refreshed on resize: read every frame

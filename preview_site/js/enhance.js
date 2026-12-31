@@ -3788,6 +3788,8 @@
        closed the rooms; the rest follows as soon as this runs. */
     const siteBehind = (closed) => {
       document.querySelectorAll('.skip-link, .rail, .mobilebar').forEach((el) => { el.inert = closed; });
+      const privacy = $('#cookieCard');   // it stands under the article too
+      if (privacy) privacy.inert = closed || privacy.hidden;
       const stage = $('#bqPageStage');
       if (!stage) return;
       stage.inert = closed;

@@ -18,7 +18,7 @@
        They still run in their own order where they stand. -->
   <link rel="preload" as="script" href="js/i18n.v420.min.js?v=942cabba1ee4" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=0ef5939897df" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=5a8b4f6df37a" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=a86f7230c9da" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=755bfc1b225c" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=5660908b334f" />
   <link rel="modulepreload" href="js/recent-publications.js?v=2d07a9d106cd" />
@@ -31,7 +31,7 @@
   <meta name="color-scheme" content="light" />
 
   <!-- Optional Cloudflare and Umami pageviews require current visitor consent. -->
-  <script defer src="js/analytics.js?v=bc9719b60aca"></script>
+  <script defer src="js/analytics.js?v=4f04af85e743"></script>
 
   <!-- Meta (Facebook) Pixel removed 2026-06-14 — it was configured (in Facebook
        Events Manager) to forward visitor data to an unrecognised third-party
@@ -3712,7 +3712,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=0ef5939897df"></script>
-  <script defer src="js/main.v420.min.js?v=5a8b4f6df37a"></script>
+  <script defer src="js/main.v420.min.js?v=a86f7230c9da"></script>
   <script defer src="js/gallery.v420.min.js?v=755bfc1b225c"></script>
   <script type="module" src="js/recent-work.min.js?v=5660908b334f"></script>
   <script defer src="js/film.min.js?v=f1392fd79033"></script>
@@ -3735,7 +3735,7 @@
         if (loading) return;
         loading = true;
         var s = document.createElement('script');
-        s.src = 'js/enhance.v420.min.js?v=a16c9987777b';
+        s.src = 'js/enhance.v420.min.js?v=d6a3f5da9bf6';
         s.onload = function () {
           loaded = true; loading = false;
           document.documentElement.classList.add('bq-enhanced');
@@ -3909,7 +3909,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=5b113e84b7ce', { updateViaCache: 'none' })
+            .register('/sw.js?v=bf95e1f1ab61', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

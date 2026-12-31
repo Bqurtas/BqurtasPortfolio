@@ -41,6 +41,7 @@ function fixture({ path = '/blog', open = false, late = false } = {}) {
   const body = node('body'), window = node('window');
   const [skip, bar, stage, reader] = ['skip', 'bar', 'stage', 'reader'].map((name) => node(name, body));
   const [title, close, back] = ['title', 'close', 'back'].map((name) => node(name, reader));
+  const privacy = Object.assign(node('privacy', body), { hidden: true, inert: true });
   const row = (slug) => Object.assign(node(slug, stage), { attrs: { href: '/blog/' + slug } });
   const rows = [row('one'), row('two')];
   focused = body;
@@ -57,14 +58,14 @@ function fixture({ path = '/blog', open = false, late = false } = {}) {
   if (open) { reader.inert = false; stage.inert = true; reader.classList.add('is-open'); reader.dataset.serverPost = path.split('/').at(-1); }
   const context = {
     window, document, location, history, reader, rd: { title }, POSTS, slugify: String, blogBase: () => '/blog', profile: () => ({}),
-    $: (selector) => ({ '#bqPageStage': stage, '#readerClose': close, '#readerBack': back })[selector] || null,
+    $: (selector) => ({ '#bqPageStage': stage, '#readerClose': close, '#readerBack': back, '#cookieCard': privacy })[selector] || null,
     writeReader() {}, loadEngagement() {}, renderMore() {}, requestAnimationFrame: (callback) => frames.push(callback), setTimeout() {},
   };
   vm.createContext(context);
   if (!late) vm.runInContext(helpers, context);
   vm.runInContext(reading, context);
   return {
-    window, document, location, history, reader, title, close, back, rows, row, frames, POSTS,
+    window, document, location, history, reader, title, close, back, rows, row, frames, POSTS, privacy,
     open: (post) => window.open(post),
     /* the visitor's own focus: a key shows a ring, a click does not */
     visit(target, ring) { focused = target; target.given = { focusVisible: ring }; },
@@ -94,6 +95,19 @@ test('an article on its own page closes the skip link, the bar and the rooms at 
     assert.deepEqual(page.behind(), [false, false, false]);
     assert.equal(page.reader.inert, true);
   }
+});
+
+test('the privacy card under an open article is closed to the keyboard, and open again after it only if it still stands there', () => {
+  const page = fixture();
+  Object.assign(page.privacy, { hidden: false, inert: false });
+  page.open(page.POSTS[0]);
+  assert.equal(page.privacy.inert, true);
+  page.close.fire('click');
+  assert.equal(page.privacy.inert, false);
+  page.open(page.POSTS[0]);
+  page.privacy.hidden = true;   // its fifteen seconds are over
+  page.close.fire('click');
+  assert.equal(page.privacy.inert, true);
 });
 
 test('on an article\u2019s own page the reader can be there before main.js: nothing of it is lost, and the title takes the focus later', () => {

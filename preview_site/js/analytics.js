@@ -30,7 +30,8 @@
   function show(manual) {
     if (!card) return;
     clearTimeout(dismissTimer);
-    localize(); card.hidden = false; card.inert = false;
+    // Under an open article nobody sees it: no keyboard there until the article closes (enhance.js, siteBehind).
+    localize(); card.hidden = false; card.inert = !manual && Boolean(document.querySelector('#reader.is-open'));
     card.classList.add('is-shown'); card.setAttribute('aria-hidden','false');
     if (manual) { returnFocus = document.activeElement; card.querySelector('button').focus(); }
     // The initial notice hides without changing consent. Reopened settings stay available.

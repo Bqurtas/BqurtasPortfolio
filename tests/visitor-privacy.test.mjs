@@ -10,7 +10,7 @@ function events() {
   return { addEventListener(name, fn) { listeners.set(name,[...(listeners.get(name)||[]),fn]); },
     dispatchEvent(event) { for (const fn of listeners.get(event.type)||[]) fn(event); } };
 }
-function fixture({ saved, privateBrowser=false, blockedStorage=false } = {}) {
+function fixture({ saved, privateBrowser=false, blockedStorage=false, article=false } = {}) {
   let now = 0, timerId = 0;
   const timers = new Map();
   const advance = ms => { now += ms; for (const [id, timer] of timers) { if (timer.at <= now) { timers.delete(id); timer.fn(); } } };
@@ -24,7 +24,7 @@ function fixture({ saved, privateBrowser=false, blockedStorage=false } = {}) {
   const opener={textContent:'',isConnected:true,focus(){this.focused=true;}};
   const document={...events(),readyState:'complete',currentScript:{nonce:'test-nonce'},documentElement:{dataset:{lang:'en'}},activeElement:opener,
     createElement:()=>({}),head:{appendChild(s){assert.equal(s.nonce,'test-nonce');}},getElementById:()=>card,
-    querySelector:()=>opener,querySelectorAll:()=>[opener]};
+    querySelector:s=>s==='#reader.is-open'?(article||null):opener,querySelectorAll:()=>[opener]};
   const window={...events()};
   const context={window,document,navigator:{globalPrivacyControl:privateBrowser},localStorage:{getItem:k=>{if(blockedStorage)throw Error();return storage.get(k);},setItem:(k,v)=>{if(blockedStorage)throw Error();storage.set(k,v);}},CustomEvent:class {constructor(type,options){this.type=type;this.detail=options.detail;}},
     setTimeout(fn,ms){const id=++timerId;timers.set(id,{fn,at:now+ms});return id;},clearTimeout:id=>timers.delete(id)};
@@ -40,6 +40,11 @@ test('the initial notice hides after 15 seconds without granting consent; reopen
   page.window.__bqPrivacy.show(); page.advance(30000); assert.equal(page.card.hidden,false);
   const early=fixture(); early.advance(5000); early.window.__bqPrivacy.show(); early.advance(30000);
   assert.equal(early.card.hidden,false,'opening preferences cancels the original timer');
+});
+test('under an open article the notice takes no keyboard focus; opened by hand it always does',()=>{
+  assert.equal(fixture().card.inert,false);
+  const page=fixture({article:true}); assert.equal(page.card.hidden,false); assert.equal(page.card.inert,true);
+  page.window.__bqPrivacy.show(); assert.equal(page.card.inert,false);
 });
 test('the initial notice waits while keyboard focus or the pointer is on it, then hides after a quiet 15 seconds',()=>{
   const focused=fixture(); focused.presence.focus=true;

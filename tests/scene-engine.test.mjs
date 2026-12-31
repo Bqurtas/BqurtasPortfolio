@@ -739,6 +739,34 @@ test('keyboard focus inside a scene lands at its focus progress; pointer focus n
   assert.equal(page.scrollCalls.length, 1, 'a card already showing that point stays where it is');
 });
 
+test('a press of the mouse on a sheet that is still rising never moves the page under the hand', () => {
+  const { page } = boundDeck();
+  const { alpha } = page.byId;
+  page.scroll(700);
+  page.flush();
+  alpha.scroller.content = 900;
+  page.permitScroll();
+  page.win.fire('resize');
+  page.flush();
+  assert.equal(alpha.scroller.classList.contains('is-window-driven'), true, 'an ordinary sheet that reads');
+  const link = {
+    nodeType: 1, keyboard: false,
+    closest(selector) {
+      if (selector === '.section.work > .paper-scroll' || selector === '.service-panel') return null;
+      if (selector.includes('.paper-scroll.is-window-driven')) return alpha.scroller;
+      return selector === '.paper-sheet' ? alpha : null;
+    },
+    matches(selector) { return selector === ':focus-visible' && this.keyboard; },
+    getBoundingClientRect: () => ({ top: 0, bottom: 40, height: 40 }),
+  };
+  alpha.scroller.getBoundingClientRect ||= () => ({ top: 0, bottom: 800, height: 800 });
+  const before = page.scrollCalls.length;
+  const focus = () => { page.document.dispatchEvent({ type: 'focusin', target: link }); page.flush(); return page.scrollCalls.length - before; };
+  assert.equal(focus(), 0, 'the button would leave the pointer before it is let go, and the click is lost');
+  link.keyboard = true;
+  assert.equal(focus(), 1, 'the keyboard still brings the sheet to its place');
+});
+
 test('a scene whose pieces pass by brings each piece back, also from further down the same scene', () => {
   const page = fixture();
   let at = 0.75;
