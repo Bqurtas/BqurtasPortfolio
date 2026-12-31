@@ -46,6 +46,13 @@ test('under an open article the notice takes no keyboard focus; opened by hand i
   const page=fixture({article:true}); assert.equal(page.card.hidden,false); assert.equal(page.card.inert,true);
   page.window.__bqPrivacy.show(); assert.equal(page.card.inert,false);
 });
+test('the fifteen seconds of the notice begin when the article above it has closed',()=>{
+  const page=fixture({article:true});
+  page.advance(15000); page.advance(15000); assert.equal(page.card.hidden,false,'nobody has seen it yet');
+  page.card.inert=false;   // enhance.js, siteBehind(false)
+  page.advance(15000); assert.equal(page.card.hidden,true);
+  assert.equal(page.window.__bqPrivacy.choice(),null);
+});
 test('the initial notice waits while keyboard focus or the pointer is on it, then hides after a quiet 15 seconds',()=>{
   const focused=fixture(); focused.presence.focus=true;
   focused.advance(15000); assert.equal(focused.card.hidden,false,'focus inside the card keeps it');

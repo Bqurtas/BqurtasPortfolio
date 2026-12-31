@@ -25,7 +25,7 @@ export const ASSET_VERSIONS = {
   "/css/recent-work.min.css": "4edfd0432833",
   "/css/scenes.min.css": "1c748e64804b",
   "/css/style.v417.min.css": "1e552f711448",
-  "/js/analytics.js": "4f04af85e743",
+  "/js/analytics.js": "17b404efc9b4",
   "/js/behance.min.js": "4f37871ec5ca",
   "/js/chat-kb.min.js": "d26bab3f3311",
   "/js/enhance.v420.min.js": "d6a3f5da9bf6",

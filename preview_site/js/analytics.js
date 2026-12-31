@@ -36,9 +36,10 @@
     if (manual) { returnFocus = document.activeElement; card.querySelector('button').focus(); }
     // The initial notice hides without changing consent. Reopened settings stay available.
     // Not while someone is on it: a keyboard or screen-reader user inside the card, or a
-    // pointer resting on it, is still deciding; it waits another quiet fifteen seconds.
+    // pointer resting on it, is still deciding; it waits another quiet fifteen seconds. Nor
+    // while it is still under an open article, where nobody has seen it yet.
     else dismissTimer = setTimeout(function quiet() {
-      if (card.contains(document.activeElement) || card.matches(':hover')) dismissTimer = setTimeout(quiet, 15000);
+      if (card.inert || card.contains(document.activeElement) || card.matches(':hover')) dismissTimer = setTimeout(quiet, 15000);
       else hide();
     }, 15000);
   }
