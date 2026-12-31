@@ -95,7 +95,7 @@ export const SITE_SCHEMA = {
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Gullan St. 40M",
+        "streetAddress": "Villa No. 741, Italian Village 2",
         "addressLocality": "Erbil",
         "addressRegion": "Kurdistan Region",
         "postalCode": "44001",
@@ -357,7 +357,7 @@ export const SITE_SCHEMA = {
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Gullan St. 40M",
+        "streetAddress": "Villa No. 741, Italian Village 2",
         "addressLocality": "Erbil",
         "addressRegion": "Kurdistan Region",
         "postalCode": "44001",
