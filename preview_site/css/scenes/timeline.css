@@ -207,9 +207,15 @@
     justify-content: flex-end !important;
   }
 
-  /* the names of the roles end before the button back to the top, which stands there at the end */
-  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) .sx-tl-role {
-    padding-inline-end: calc(46px / var(--bq-paper-fit, 1)) !important;
+  /* the ruler ends before the button back to the top, which stands there at the end of the card
+     (and begins after it on a page read from the right): it lay on the last year */
+  :root[data-scenes] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) {
+    padding-right: calc(46px / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes][dir="rtl"] #bio#bio#bio#bio#bio .bio-record-sheet .sx-tl:not(.is-live) {
+    padding-right: 0 !important;
+    padding-left: calc(46px / var(--bq-paper-fit, 1)) !important;
   }
 
   /* at rest on a phone only the milestones are named, so the thirteen years never crowd */

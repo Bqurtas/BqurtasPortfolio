@@ -16,7 +16,7 @@
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=942cabba1ee4" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=71e7df294337" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=0ef5939897df" />
   <link rel="preload" as="script" href="js/main.v420.min.js?v=a86f7230c9da" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=755bfc1b225c" />
@@ -189,9 +189,11 @@
         "Graphic & Motion Designer",
         "Photographer",
         "Content Producer",
+        "Media Director, Kosan Holding",
+        "Website & Media Director, Sun of Erbil",
         "Technical & Art Director, Sun of Erbil"
       ],
-      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Technical & Art Director on the masthead of Sun of Erbil and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
+      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Media Director of Kosan Holding, the Website & Media Director and the Technical & Art Director of Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
       "url": "https://bqurtas.com/",
       "image": "https://bqurtas.com/assets/portrait.webp",
       "email": "hello@bqurtas.com",
@@ -292,8 +294,9 @@
       ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
-        "name": "Salahaddin University — Erbil",
-        "sameAs": "https://su.edu.krd/"
+        "name": "Erbil Polytechnic University",
+        "url": "https://epu.edu.iq/",
+        "sameAs": "https://www.wikidata.org/wiki/Q25450455"
       },
       "award": [
         "Honorary Medal — President of the Kurdistan Region, 2026",
@@ -310,6 +313,12 @@
           "@type": "Organization",
           "name": "Directorate of Media Affairs, Kurdistan Region Presidency",
           "sameAs": "https://presidency.gov.krd/en/home"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.kosanh.com/#organization",
+          "name": "Kosan Holding",
+          "url": "https://www.kosanh.com/"
         },
         {
           "@id": "https://sunoferbil.com/#organization"
@@ -591,7 +600,10 @@
       },
       "employee": {
         "@type": "Role",
-        "roleName": "Technical & Art Director",
+        "roleName": [
+          "Website & Media Director",
+          "Technical & Art Director"
+        ],
         "employee": {
           "@id": "https://bqurtas.com/#person"
         }
@@ -1069,7 +1081,7 @@
   <link rel="stylesheet" href="css/film.min.css?v=afd62c1a02d0">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=5ed5f94cd1bc">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=1c748e64804b">
+  <link rel="stylesheet" href="css/scenes.min.css?v=f5fdb17c0890">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=e58a282393f9"></noscript>
 
@@ -2107,7 +2119,7 @@
               <li class="cp-mark"><img src="assets/clients/WorkLogo6.webp" data-cp-file="WorkLogo6.webp" width="800" height="800" alt="Kurdistan Democratic Youth Union" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo7.webp" data-cp-file="WorkLogo7.webp" width="800" height="800" alt="Ministry of Health — Kurdistan Regional Government" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo8.webp" data-cp-file="WorkLogo8.webp" width="800" height="800" alt="Kurdistan Women’s Union" loading="lazy" decoding="async" draggable="false"></li>
-              <li class="cp-mark"><img src="assets/clients/WorkLogo9.webp" data-cp-file="WorkLogo9.webp" width="800" height="800" alt="Salahaddin University — Erbil" data-i18n-aria="ed.title" loading="lazy" decoding="async" draggable="false"></li>
+              <li class="cp-mark"><img src="assets/clients/WorkLogo9.webp" data-cp-file="WorkLogo9.webp" width="800" height="800" alt="Salahaddin University — Erbil" data-i18n-aria="org.salahaddin" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo10.webp" data-cp-file="WorkLogo10.webp" width="800" height="800" alt="Kurdistan TV" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo11.webp" data-cp-file="WorkLogo11.webp" width="800" height="800" alt="Soran University" data-i18n-aria="org.soran" loading="lazy" decoding="async" draggable="false"></li>
               <li class="cp-mark"><img src="assets/clients/WorkLogo12.webp" data-cp-file="WorkLogo12.webp" width="800" height="800" alt="Coordinating Network Organizations" loading="lazy" decoding="async" draggable="false"></li>
@@ -2860,6 +2872,30 @@
         <div class="bio-block" data-wm="&#xf0b1;">
           <h3 class="bio-block-title"><span class="bio-chapter-index mono" aria-hidden="true">03</span><i class="fa-solid fa-briefcase"></i> <span data-i18n="bio.experience">Experience</span></h3>
           <ol class="timeline">
+            <li class="tl-item" data-tl-from="2026-10" data-tl-to="now">
+              <span class="tl-dot"></span>
+              <div class="tl-card">
+                <div class="tl-head">
+                  <h4 data-i18n="ex3.title"><span class="tl-keep">Website &amp; Media Director,</span> <span class="tl-keep">Technical &amp; Art Director</span></h4>
+                  <span class="mono tl-date" data-i18n="ex3.date">Oct 2026 — Present</span>
+                </div>
+                <p class="tl-org"><i class="fa-solid fa-newspaper"></i> <span data-i18n="ex3.org">Sun of Erbil</span></p>
+                <p class="tl-desc"><span data-i18n="ex3.desc">Website, design and media of the news outlet, published in English —</span> <a href="https://sunoferbil.com/" target="_blank" rel="noopener">sunoferbil.com</a></p>
+              </div>
+            </li>
+
+            <li class="tl-item" data-tl-from="2026-04" data-tl-to="now">
+              <span class="tl-dot"></span>
+              <div class="tl-card">
+                <div class="tl-head">
+                  <h4 data-i18n="ex4.title">Media Director</h4>
+                  <span class="mono tl-date" data-i18n="ex4.date">Apr 2026 — Present</span>
+                </div>
+                <p class="tl-org"><i class="fa-solid fa-building"></i> <span data-i18n="ex4.org">Kosan Holding</span></p>
+                <p class="tl-desc"><span data-i18n="ex4.desc">Media of all eleven companies of the holding. Designed its identity and print, designed and built its website —</span> <a href="https://www.kosanh.com/" target="_blank" rel="noopener">kosanh.com</a></p>
+              </div>
+            </li>
+
             <li class="tl-item" data-tl-from="2021-12" data-tl-to="now">
               <span class="tl-dot"></span>
               <div class="tl-card">
@@ -2867,7 +2903,7 @@
                   <h4 data-i18n="ex1.title">Designer at Directorate of Media Affairs</h4>
                   <span class="mono tl-date" data-i18n="ex1.date">Dec 2021 — Present · 5 yrs</span>
                 </div>
-                <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex1.org">Kurdistan Region Presidency · Part-time</span></p>
+                <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex1.org">Kurdistan Region Presidency · <span class="tl-keep">Part-time</span></span></p>
                 <p class="tl-loc"><i class="fa-solid fa-location-dot"></i> <span data-i18n="ex1.loc">Erbil Plains District, Erbil Governorate, Iraq</span></p>
                 <p class="tl-desc"><span data-i18n="ex1.desc">Office of the President of the Kurdistan Region. Author at Presidency of the Kurdistan Region of Iraq —</span> <a href="https://presidency.gov.krd/en/home" target="_blank" rel="noopener">presidency.gov.krd</a></p>
                 <div class="tl-skills"><i class="fa-solid fa-palette"></i> <span data-i18n="ex1.skills">Graphic Design, Adobe Lightroom</span> <span data-i18n="ex1.more">+16 skills</span></div>
@@ -2881,7 +2917,7 @@
                   <h4 data-i18n="ex2.title">Former designer at Protocol Media</h4>
                   <span class="mono tl-date" data-i18n="ex2.date">Feb 2019 — Dec 2019 · 11 mos</span>
                 </div>
-                <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex2.org">Kurdistan Regional Government · Part-time</span></p>
+                <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex2.org">Kurdistan Regional Government · <span class="tl-keep">Part-time</span></span></p>
                 <p class="tl-loc"><i class="fa-solid fa-location-dot"></i> <span data-i18n="ex2.loc">Erbil, Erbil Governorate, Iraq</span></p>
                 <p class="tl-desc" data-i18n="ex2.desc">Office of the Prime Minister of the Kurdistan Regional Government.</p>
                 <div class="tl-skills"><i class="fa-solid fa-video"></i> <span data-i18n="ex2.skills">Protocol Officer, Video Camera</span> <span data-i18n="ex2.more">+2 skills</span></div>
@@ -2920,7 +2956,7 @@
         <div class="bio-block" data-wm="&#xf19d;">
           <h3 class="bio-block-title"><span class="bio-chapter-index mono" aria-hidden="true">04</span><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="bio.education">Education</span></h3>
           <div class="bio-card">
-            <h4 data-i18n="ed.title">Salahaddin University — Erbil</h4>
+            <h4 data-i18n="ed.title">Erbil Polytechnic University</h4>
             <p class="bio-sub" data-i18n="ed.sub">Diploma of Law · 2020 — 2022</p>
             <p data-i18n="ed.grade">Grade: Graduate</p>
             <p><span class="mono" data-i18n="ed.act">— Activities:</span> <span data-i18n="ed.actv">Law for a safe community</span></p>
@@ -3125,8 +3161,8 @@
             <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.en">English</h4><p data-i18n="lp.enNote">Elementary proficiency · Duolingo Score 10 (May 2026)</p><div class="lang-bar"><span data-css="width:45%"></span></div></div></div>
             <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.fr">French</h4><p data-i18n="lp.elem">Elementary proficiency</p><div class="lang-bar"><span data-css="width:35%"></span></div></div></div>
             <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.ir">Iranian languages</h4><p data-i18n="lp.elem">Elementary proficiency</p><div class="lang-bar"><span data-css="width:40%"></span></div></div></div>
-            <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.ckb">Kurdish (Soranî)</h4><p data-i18n="lp.prof">Professional working proficiency</p><div class="lang-bar"><span data-css="width:100%"></span></div></div></div>
-            <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.kmr">Kurdish — Kurmancî</h4><p data-i18n="lp.prof">Professional working proficiency</p><div class="lang-bar"><span data-css="width:90%"></span></div></div></div>
+            <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.ckb">Kurdish (Soranî)</h4><p data-i18n="lp.native">Mother tongue</p><div class="lang-bar"><span data-css="width:100%"></span></div></div></div>
+            <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.kmr">Kurdish — Kurmancî</h4><p data-i18n="lp.native">Mother tongue</p><div class="lang-bar"><span data-css="width:100%"></span></div></div></div>
             <div class="lang-item"><i class="fa-solid fa-globe"></i><div><h4 data-i18n="lng.tr">Turkish</h4><p data-i18n="lp.elem">Elementary proficiency</p><div class="lang-bar"><span data-css="width:30%"></span></div></div></div>
           </div>
         </div>
@@ -3194,7 +3230,7 @@
       <div class="section bio-docs-sheet" data-scene="reveal" data-scene-length="0.5" data-scene-items=".bio-social">
         <div class="sheet-mid">
         <div class="bio-connect-links bio-connect-links--docs">
-        <a class="bio-block bio-social bio-doc-card bio-doc-card--cv" data-wm="&#xf15c;" href="/assets/documents/cv.pdf" target="_blank" rel="noopener">
+        <a class="bio-block bio-social bio-doc-card bio-doc-card--cv" data-wm="&#xf15c;" href="/assets/documents/cv.pdf?v=f8bfd12cc000" target="_blank" rel="noopener">
           <span class="bio-social-mark"><i class="fa-solid fa-file-lines"></i></span>
           <div class="bio-social-text">
             <span class="mono bio-social-eyebrow" data-i18n="doc.cv.eye">PDF · Curriculum Vitae</span>
@@ -3683,7 +3719,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=942cabba1ee4"></script>
+  <script defer src="js/i18n.v420.min.js?v=71e7df294337"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3700,7 +3736,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=29c04b930228'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=64e24668c36c'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -3840,7 +3876,7 @@
   <script>
     (function () {
       var modules = {
-        chat: 'js/chat-kb.min.js?v=d26bab3f3311'
+        chat: 'js/chat-kb.min.js?v=feb3ad8370e0'
       };
       var loaded = {};
       function load(name) {
@@ -3909,7 +3945,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=a6f72e20c717', { updateViaCache: 'none' })
+            .register('/sw.js?v=c5f428a080d0', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

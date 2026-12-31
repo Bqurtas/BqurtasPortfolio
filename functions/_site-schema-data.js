@@ -79,9 +79,11 @@ export const SITE_SCHEMA = {
         "Graphic & Motion Designer",
         "Photographer",
         "Content Producer",
+        "Media Director, Kosan Holding",
+        "Website & Media Director, Sun of Erbil",
         "Technical & Art Director, Sun of Erbil"
       ],
-      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Technical & Art Director on the masthead of Sun of Erbil and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
+      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Media Director of Kosan Holding, the Website & Media Director and the Technical & Art Director of Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
       "url": "https://bqurtas.com/",
       "image": "https://bqurtas.com/assets/portrait.webp",
       "email": "hello@bqurtas.com",
@@ -182,8 +184,9 @@ export const SITE_SCHEMA = {
       ],
       "alumniOf": {
         "@type": "CollegeOrUniversity",
-        "name": "Salahaddin University — Erbil",
-        "sameAs": "https://su.edu.krd/"
+        "name": "Erbil Polytechnic University",
+        "url": "https://epu.edu.iq/",
+        "sameAs": "https://www.wikidata.org/wiki/Q25450455"
       },
       "award": [
         "Honorary Medal — President of the Kurdistan Region, 2026",
@@ -200,6 +203,12 @@ export const SITE_SCHEMA = {
           "@type": "Organization",
           "name": "Directorate of Media Affairs, Kurdistan Region Presidency",
           "sameAs": "https://presidency.gov.krd/en/home"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.kosanh.com/#organization",
+          "name": "Kosan Holding",
+          "url": "https://www.kosanh.com/"
         },
         {
           "@id": "https://sunoferbil.com/#organization"
@@ -481,7 +490,10 @@ export const SITE_SCHEMA = {
       },
       "employee": {
         "@type": "Role",
-        "roleName": "Technical & Art Director",
+        "roleName": [
+          "Website & Media Director",
+          "Technical & Art Director"
+        ],
         "employee": {
           "@id": "https://bqurtas.com/#person"
         }
