@@ -767,7 +767,6 @@
     let running = false;
     let onScreen = false;
     let loading = false;
-    let heard = 0;            /* writings heard so far: the first at full voice, the rest softer */
 
     const readInk = () => { ink = getComputedStyle(canvas).color || '#141414'; };
     /* the canvas at the box's size on screen (the deck's own scale included), 2x at most */
@@ -869,14 +868,11 @@
       if (!running) return;
       if (phase === 'write') {
         const p = Math.min(1, (now - t0) / WRITE_MS);
-        const was = done;
+        /* written in silence: it comes back every few seconds, and a pen heard each time tires the
+           ear (owner, 2 January 2027). The splash is where the name is heard (js/film.js). */
         paintTo(p >= 1 ? 1 + SOFT * 2 : p);
         compose();
-        /* the pen is heard as it writes (js/sound.js): by the ink it lays, silent where it lifts */
-        const ink = Math.sqrt((done - was) / Math.max(1, data.n / 150));
-        const sounded = ink > 0 && window.__bqSound?.hold('pen', Math.min(1, ink) * (heard ? .5 : .95));
         if (p >= 1) {
-          if (sounded) heard += 1;
           phase = 'hold';
           timer = setTimeout(next, HOLD_MS);
           return;

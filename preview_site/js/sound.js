@@ -103,7 +103,7 @@
      asks for (ctx.cue, ctx.hold), fetched with the card. */
   const SCORE = {
     // Home
-    aiBuild: { loop: ['pencil', .015, .34], at: [[.37, 'window'], [.475, 'click'], [.528, 'click'], [.765, 'paint'], [.83, 'paint'], [.85, 'click'], [.935, 'pop', { down: true }]], also: ['pen'] },
+    aiBuild: { loop: ['pencil', .015, .34], at: [[.37, 'window'], [.475, 'click'], [.528, 'click'], [.765, 'paint'], [.83, 'paint'], [.85, 'click'], [.935, 'pop', { down: true }]] },
     xray: { loop: ['brush', .05, .9] },
     statement: { pin: 'open' },
     shelves: { loop: ['shelf', .01, .97], pin: 'book' },
@@ -151,7 +151,7 @@
     'behance-sheet': { pin: 'flick' }
   };
   /* A room's first page, heard as the visitor walks in */
-  const ROOMS = { design: 'pencil', portfolio: 'beads', blog: 'newspaper', bio: 'shutter', contact: 'plunge', behance: 'swipe' };
+  const ROOMS = { portfolio: 'beads', blog: 'newspaper', bio: 'shutter', contact: 'plunge', behance: 'swipe' };
   /* The gallery's tabs: each kind of work is heard as the thing it is */
   const TABS = {
     all: 'cards', logo: 'pencil', official: 'stamp', book: 'book', posters: 'unroll', social: 'pop', events: 'lamp',

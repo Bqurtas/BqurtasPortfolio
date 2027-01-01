@@ -44,10 +44,10 @@ export const ASSET_VERSIONS = {
   "/js/scene-bio.min.js": "40a44a6e5e1d",
   "/js/scene-common.min.js": "8e232f568701",
   "/js/scene-contact.min.js": "1e412414d6f2",
-  "/js/scene-home.min.js": "dc9c3dc31a53",
+  "/js/scene-home.min.js": "c5a698655683",
   "/js/scene-portfolio.min.js": "3b24146ede17",
   "/js/scene-rooms.min.js": "2e9dbb2bbb09",
-  "/js/sound.min.js": "0e4558023bb5",
+  "/js/sound.min.js": "f4b4908b69e6",
   "/site.webmanifest": "f301868b35e4",
   "/vendor/fontawesome-v309/css/icons.min.css": "e58a282393f9",
 };

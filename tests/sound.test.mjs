@@ -63,3 +63,11 @@ test('the New Year greeting asks only for sounds that exist', async () => {
   assert.deepEqual([...new Set(asked)].sort(), ['firework', 'newyear', 'rocket']);
   for (const name of asked) assert.ok(TAKES[name], name);
 });
+
+test('his name is heard as the splash writes it, and never in the hero, which writes it again every few seconds', async () => {
+  const splash = (await read('js/film.js')).match(/__bqSound\?\.hold\('pen'/g) || [];
+  assert.equal(splash.length, 2, 'both writers of the splash');
+  assert.doesNotMatch(await read('js/scenes/ai-build.js'), /'pen'[^:;]*\)|__bqSound/);
+  assert.equal(JSON.stringify(SCORE.aiBuild).includes('"pen"'), false);
+  assert.equal(ROOMS.design, undefined, 'nor a pencil as the visitor comes home');
+});
