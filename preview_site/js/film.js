@@ -1334,6 +1334,7 @@
   const draw = (now, meta) => {
     if (writer !== 'clip') { chain = false; return; }
     paint(v);
+    window.__bqSound?.hold('pen', .6);   // heard only where the browser lets a page speak before a click
     if (clipTime(meta) >= WRITTEN || v.ended) { chain = false; written(); return; }
     if (v.paused) { chain = false; return; }
     if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(draw);
@@ -1356,6 +1357,7 @@
         if (opened || writer !== 'map') return;
         const c = (performance.now() - begin) / 1000 * RATE;
         write(Math.min(1, c / WRITTEN), tone());
+        window.__bqSound?.hold('pen', .6);
         if (c >= WRITTEN) { written(); return; }
         requestAnimationFrame(step);
       };

@@ -2419,6 +2419,13 @@ window.I18N_SCROLL = {
     "ex4.org": "Kosan Holding",
     "ex4.desc": "Media of all eleven companies of the holding. Designed its identity and print, designed and built its website —",
     "lp.native": "Mother tongue",
+    /* the sound switch and the article's tools */
+    "tip.sound": "Sound",
+    "rd.listen": "Listen",
+    "rd.pause": "Pause",
+    "rd.smaller": "Smaller text",
+    "rd.larger": "Larger text",
+    "rd.tools": "Article tools",
     /* SX-MERGE: scene strings are merged above this line */
   },
   ku: {
@@ -2579,6 +2586,13 @@ window.I18N_SCROLL = {
     "ex4.org": "کۆسان هۆڵدینگ",
     "ex4.desc": "میدیای هەر یازدە کۆمپانیاکەی سەر بە هۆڵدینگەکە. دیزاینی ناسنامە و چاپەمەنی، دیزاین و دروستکردنی وێبسایتەکەی —",
     "lp.native": "زمانی دایک",
+    /* the sound switch and the article's tools */
+    "tip.sound": "دەنگ",
+    "rd.listen": "گوێ بگرە",
+    "rd.pause": "ڕایبگرە",
+    "rd.smaller": "نووسینی بچووکتر",
+    "rd.larger": "نووسینی گەورەتر",
+    "rd.tools": "ئامرازەکانی وتار",
     /* SX-MERGE: scene strings are merged above this line */
   },
   kmr: {
@@ -2739,6 +2753,13 @@ window.I18N_SCROLL = {
     "ex4.org": "Kosan Holding",
     "ex4.desc": "Medyaya her yazdeh şirketên holdingê. Sêwirana nasname û çapê, sêwiran û çêkirina malpera wê —",
     "lp.native": "Zimanê dayikê",
+    /* the sound switch and the article's tools */
+    "tip.sound": "Deng",
+    "rd.listen": "Guhdarî bike",
+    "rd.pause": "Rawestîne",
+    "rd.smaller": "Nivîsa biçûktir",
+    "rd.larger": "Nivîsa mezintir",
+    "rd.tools": "Amûrên gotarê",
     /* SX-MERGE: scene strings are merged above this line */
   },
   ar: {
@@ -2899,6 +2920,13 @@ window.I18N_SCROLL = {
     "ex4.org": "Kosan Holding",
     "ex4.desc": "إعلام الشركات الإحدى عشرة التابعة للشركة القابضة. تصميم هويتها ومطبوعاتها، وتصميم موقعها وبناؤه —",
     "lp.native": "اللغة الأم",
+    /* the sound switch and the article's tools */
+    "tip.sound": "الصوت",
+    "rd.listen": "استمع",
+    "rd.pause": "إيقاف مؤقت",
+    "rd.smaller": "نص أصغر",
+    "rd.larger": "نص أكبر",
+    "rd.tools": "أدوات المقال",
     /* SX-MERGE: scene strings are merged above this line */
   },
   fr: {
@@ -3059,6 +3087,13 @@ window.I18N_SCROLL = {
     "ex4.org": "Kosan Holding",
     "ex4.desc": "Médias des onze sociétés de la holding. Conception de l’identité et des imprimés, conception et réalisation du site —",
     "lp.native": "Langue maternelle",
+    /* the sound switch and the article's tools */
+    "tip.sound": "Son",
+    "rd.listen": "Écouter",
+    "rd.pause": "Pause",
+    "rd.smaller": "Texte plus petit",
+    "rd.larger": "Texte plus grand",
+    "rd.tools": "Outils de l’article",
     /* SX-MERGE: scene strings are merged above this line */
   },
   tr: {
@@ -3219,6 +3254,13 @@ window.I18N_SCROLL = {
     "ex4.org": "Kosan Holding",
     "ex4.desc": "Holdinge bağlı on bir şirketin tümünün medyası. Kimlik ve baskı tasarımı, web sitesinin tasarımı ve yapımı —",
     "lp.native": "Ana dili",
+    /* the sound switch and the article's tools */
+    "tip.sound": "Ses",
+    "rd.listen": "Dinle",
+    "rd.pause": "Duraklat",
+    "rd.smaller": "Daha küçük yazı",
+    "rd.larger": "Daha büyük yazı",
+    "rd.tools": "Yazı araçları",
     /* SX-MERGE: scene strings are merged above this line */
   },
   sv: {
@@ -3379,6 +3421,13 @@ window.I18N_SCROLL = {
     "ex4.org": "Kosan Holding",
     "ex4.desc": "Media för holdingbolagets alla elva bolag. Formgav identitet och tryck, formgav och byggde webbplatsen —",
     "lp.native": "Modersmål",
+    /* the sound switch and the article's tools */
+    "tip.sound": "Ljud",
+    "rd.listen": "Lyssna",
+    "rd.pause": "Pausa",
+    "rd.smaller": "Mindre text",
+    "rd.larger": "Större text",
+    "rd.tools": "Artikelverktyg",
     /* SX-MERGE: scene strings are merged above this line */
   }
 };

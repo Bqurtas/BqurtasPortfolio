@@ -34,6 +34,7 @@ const jsBundles = [
   ['js/latest-feed.js', 'js/latest-feed.min.js'],
   ['js/recent-work.js', 'js/recent-work.min.js'],
   ['js/hero-work-trail.js', 'js/hero-work-trail.min.js'],
+  ['js/sound.js', 'js/sound.min.js'],
   ['js/motion.js', 'js/motion.min.js'],
   ['js/chat-kb.js', 'js/chat-kb.min.js'],
   ['js/lux.js', 'js/lux.min.js'],
@@ -227,8 +228,9 @@ async function compileJavaScript() {
       source = source.replace("'./recent-publications.js'", `'./recent-publications.js?v=${contentHash(model)}'`);
     }
     // The CDN may retain a stable manifest URL across deployments. Tie the
-    // shipped gallery loader to the exact catalogue used to build this release.
-    const versionedSource = ['js/gallery.js','js/i18n.js'].includes(input)
+    // shipped gallery loader to the exact catalogue used to build this release,
+    // and the sound engine to the exact recordings.
+    const versionedSource = ['js/gallery.js','js/i18n.js','js/sound.js'].includes(input)
       ? await fingerprintVersionedLocalAssets(source)
       : source;
     const result = await minify(versionedSource, {

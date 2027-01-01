@@ -1,0 +1,455 @@
+/* =========================================================
+   Sound (owner, 2 January 2027): the pen is heard as it writes, the Pen tool clicks like the
+   mouse in the hand that draws with it, the drawing is heard as it takes its colour, and every
+   card of every room has a sound of its own that suits what it shows. Always on. One button on
+   the menu bar (#soundToggle on the dock, #soundToggleM on the phone's bar) turns it off, and
+   that choice is kept.
+
+   A browser lets a page be heard only after the visitor's first click, tap or key (scrolling does
+   not count). Until then nothing is fetched and nothing plays; from that moment on everything does.
+   A browser that has played these sounds before is asked at once on the next visit.
+
+   - main.js (createScene) reports every frame of every scene card to scene(); SCORE says what that
+     card sounds like: `loop` is held while its own drawing moves, `at` are the moments of its time
+     (0 to 1) where one thing happens, `pin` is heard as the card settles in its place.
+   - A scene that knows its moments better says so itself: ctx.cue('click'), ctx.hold('pen').
+   - A card that rests (its words fill a small window, so it has no time) is heard once, as it arrives.
+   - An article being read aloud, or a film playing with its own sound, silences all of them.
+   The recordings are in assets/sound: one-shots with a few takes each, and loops without a seam.
+   ========================================================= */
+(function siteSound() {
+  'use strict';
+  const d = document;
+  const root = d.documentElement;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  const KEY = 'bq_sound';          // 'off' only when the visitor turned it off
+  const HEARD = 'bq_sound_heard';  // this browser has played it before
+  const buttons = ['soundToggle', 'soundToggleM'].map((id) => d.getElementById(id)).filter(Boolean);
+  if (!Context || typeof window.fetch !== 'function') {
+    buttons.forEach((button) => { button.hidden = true; });
+    return;
+  }
+
+  /* one-shots: where each take begins in its file and how long it is, in seconds */
+  const TAKES = {
+    click: ['/assets/sound/click.mp3?v=0', [[.03, .14], [.23, .138], [.428, .078], [.566, .132]]],
+    paint: ['/assets/sound/paint.mp3?v=0', [[.03, .86], [.95, .91]]],
+    window: ['/assets/sound/window.mp3?v=0', [[.03, .82], [.91, .76]]],
+    chime: ['/assets/sound/chime.mp3?v=0', [[.03, 1.99]]],
+    open: ['/assets/sound/open.mp3?v=0', [[.03, 1.13]]],
+    book: ['/assets/sound/book.mp3?v=0', [[.03, 1.09]]],
+    page: ['/assets/sound/page.mp3?v=0', [[.03, 1.12], [1.21, 1.28]]],
+    type: ['/assets/sound/type.mp3?v=0', [[.03, .275], [.365, .205], [.63, .215], [.905, .235]]],
+    stamp: ['/assets/sound/stamp.mp3?v=0', [[.03, .23], [.32, .455]]],
+    shutter: ['/assets/sound/shutter.mp3?v=0', [[.03, .125], [.215, .148]]],
+    enter: ['/assets/sound/enter.mp3?v=0', [[.03, .27], [.36, .26], [.68, .32]]],
+    swipe: ['/assets/sound/swipe.mp3?v=0', [[.03, .31], [.4, .34], [.8, .37], [1.23, .36]]],
+    photo: ['/assets/sound/photo.mp3?v=0', [[.03, .27], [.36, .405]]],
+    dial: ['/assets/sound/dial.mp3?v=0', [[.03, .48], [.57, .44], [1.07, .46], [1.59, .46]]],
+    bell: ['/assets/sound/bell.mp3?v=0', [[.03, 2.6]]],
+    lock: ['/assets/sound/lock.mp3?v=0', [[.03, .63]]],
+    lamp: ['/assets/sound/lamp.mp3?v=0', [[.03, 1.16]]],
+    drop: ['/assets/sound/drop.mp3?v=0', [[.03, .46], [.55, .38]]],
+    plunge: ['/assets/sound/plunge.mp3?v=0', [[.03, .42], [.51, .55]]],
+    zoom: ['/assets/sound/zoom.mp3?v=0', [[.03, 1], [1.09, 1.05]]],
+    flap: ['/assets/sound/flap.mp3?v=0', [[.03, .3], [.39, .3], [.75, .31], [1.12, .3]]],
+    clap: ['/assets/sound/clap.mp3?v=0', [[.03, .345], [.435, .335], [.83, .345]]],
+    tile: ['/assets/sound/tile.mp3?v=0', [[.03, .33], [.42, .35]]],
+    newspaper: ['/assets/sound/newspaper.mp3?v=0', [[.03, 1.15], [1.24, 1.2]]],
+    envelope: ['/assets/sound/envelope.mp3?v=0', [[.03, .65], [.74, .65]]],
+    pop: ['/assets/sound/pop.mp3?v=0', [[.03, .215], [.305, .22], [.585, .22]]],
+    sent: ['/assets/sound/sent.mp3?v=0', [[.03, .83], [.92, .92]]],
+    metal: ['/assets/sound/metal.mp3?v=0', [[.03, 1.23]]],
+    tools: ['/assets/sound/tools.mp3?v=0', [[.03, .9]]],
+    watch: ['/assets/sound/watch.mp3?v=0', [[.03, .12], [.21, .12], [.39, .12]]],
+    chalk: ['/assets/sound/chalk.mp3?v=0', [[.03, 1.57], [1.66, 1.57]]],
+    medal: ['/assets/sound/medal.mp3?v=0', [[.03, 1.22]]],
+    presscams: ['/assets/sound/presscams.mp3?v=0', [[.03, .29], [.38, .32]]],
+    kalimba: ['/assets/sound/kalimba.mp3?v=0', [[.03, 1.835]]],
+    seal: ['/assets/sound/seal.mp3?v=0', [[.03, .55], [.64, .6]]],
+    sheets: ['/assets/sound/sheets.mp3?v=0', [[.03, 1.68]]],
+    letter: ['/assets/sound/letter.mp3?v=0', [[.03, 1.58]]],
+    key: ['/assets/sound/key.mp3?v=0', [[.03, .205], [.295, .185], [.54, .17], [.77, .155]]],
+    flick: ['/assets/sound/flick.mp3?v=0', [[.03, .36], [.45, .38], [.89, .4]]],
+    switch: ['/assets/sound/switch.mp3?v=0', [[.03, .235], [.325, .265]]]
+  };
+  /* loops: the seconds of one turn (the file carries a margin of the loop's own other end on both sides) */
+  const LOOPS = {
+    pen: ['/assets/sound/pen.mp3?v=0', 4.97],
+    pencil: ['/assets/sound/pencil.mp3?v=0', 3.97],
+    shade: ['/assets/sound/shade.mp3?v=0', 4.97],
+    brush: ['/assets/sound/brush.mp3?v=0', 2.79],
+    air: ['/assets/sound/air.mp3?v=0', 4.85],
+    press: ['/assets/sound/press.mp3?v=0', 4.94],
+    beads: ['/assets/sound/beads.mp3?v=0', 4.88],
+    projector: ['/assets/sound/projector.mp3?v=0', 3.05],
+    sand: ['/assets/sound/sand.mp3?v=0', 2.01],
+    cards: ['/assets/sound/cards.mp3?v=0', 3.96],
+    shelf: ['/assets/sound/shelf.mp3?v=0', 1.7],
+    pour: ['/assets/sound/pour.mp3?v=0', 4.88],
+    spines: ['/assets/sound/spines.mp3?v=0', 4.95],
+    counter: ['/assets/sound/counter.mp3?v=0', 3.1]
+  };
+
+  /* The cards, by their id, else their own "…-sheet" class, else their scene's name.
+     at: [moment, sound, options]; options.down = only on the way down. also: what the scene itself
+     asks for (ctx.cue, ctx.hold), fetched with the card. */
+  const SCORE = {
+    // Home
+    aiBuild: { loop: ['pencil', .015, .34], at: [[.37, 'window'], [.475, 'click'], [.528, 'click'], [.765, 'paint'], [.83, 'paint'], [.85, 'click'], [.935, 'pop', { down: true }]], also: ['pen'] },
+    xray: { loop: ['brush', .05, .9] },
+    statement: { pin: 'open' },
+    shelves: { loop: ['shelf', .01, .97], pin: 'book' },
+    flight: { loop: ['air', .004, .68], also: ['type'] },
+    pages: { pin: 'page' },
+    orbit: { pin: 'stamp', also: ['book', 'shutter', 'enter'] },
+    sites: { pin: 'swipe' },
+    index: { pin: 'photo' },
+    years: { pin: 'dial', also: ['bell'] },
+    figures: { pin: 'lock', also: ['counter'] },
+    clients: { pin: 'lamp', at: [[.78, 'lamp']] },
+    note: { loop: ['press', .004, .92] },
+    talk: { pin: 'drop' },
+    signoff: { loop: ['pen', .06, .9] },
+    // The Design Room
+    dots: { loop: ['beads', .004, .98] },
+    gateway: { pin: 'zoom' },
+    archiveChart: { loop: ['cards', .004, .88] },
+    split: { pin: 'flap' },
+    books: { loop: ['spines', .004, .98] },
+    posters: { loop: ['pour', 0, 0], rest: 'plunge' },
+    films: { loop: ['projector', .004, .98], pin: 'clap' },
+    process: { pin: 'switch', also: ['shade'] },
+    wall: { pin: 'tile' },
+    // The journal
+    'blog-index-sheet': { pin: 'newspaper', at: [[.45, 'page', { down: true }]] },
+    'blog-subscribe-sheet': { pin: 'envelope' },
+    // Designer
+    'bio-story-sheet': { pin: 'metal', at: [[.5, 'metal']] },
+    'bio-kit-sheet': { pin: 'tools' },
+    'bio-record-sheet': { pin: 'watch' },
+    'bio-education-sheet': { pin: 'chalk' },
+    'bio-honors-sheet': { pin: 'medal' },
+    'bio-press-sheet': { pin: 'presscams', at: [[.18, 'presscams'], [.34, 'presscams'], [.5, 'presscams']] },
+    'bio-world-sheet': { rest: 'kalimba' },
+    'bio-proof-sheet': { rest: 'seal' },
+    'bio-connect-sheet': { pin: 'chime' },
+    'bio-docs-sheet': { pin: 'sheets' },
+    // Contact
+    'ink-drops': { rest: 'plunge' },
+    'contact-reach-sheet': { loop: ['sand', .04, .84] },
+    'contact-pitch-sheet': { pin: 'letter' },
+    sign: { loop: ['pen', .02, .6], rest: 'pen' },
+    // Behance
+    'behance-sheet': { pin: 'flick' }
+  };
+  /* A room's first page, heard as the visitor walks in */
+  const ROOMS = { portfolio: 'beads', blog: 'newspaper', bio: 'shutter', contact: 'plunge', behance: 'swipe' };
+  const WARM = ['switch', 'click', 'page', 'key', 'pop'];
+
+  /* ---------- on and off ---------- */
+  const kept = (key) => { try { return localStorage.getItem(key); } catch (error) { return null; } };
+  const keep = (key, value) => { try { localStorage.setItem(key, value); } catch (error) { /* this visit only */ } };
+  let on = kept(KEY) !== 'off';
+  const show = () => {
+    root.dataset.sound = on ? 'on' : 'off';
+    buttons.forEach((button) => button.setAttribute('aria-checked', String(on)));
+  };
+  show();
+
+  /* ---------- the audio graph, built once the browser may play ---------- */
+  let ac = null;
+  let bus = null;
+  const clips = new Map();    // name -> { buffer, ready }
+  const held = new Map();     // loops sounding now
+  const around = new Set();   // cards on screen or next to it
+  const last = new Map();     // name -> when it was last heard
+  let voices = 0;
+  let quiet = false;          // an article is read aloud, or a film plays with its sound
+  const awake = () => Boolean(on && ac && ac.state === 'running');
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+  const build = () => {
+    ac = new Context({ latencyHint: 'interactive' });
+    bus = ac.createGain();
+    bus.gain.value = quiet ? 0 : 1;
+    /* several sounds at once never grow past a comfortable level */
+    const limiter = ac.createDynamicsCompressor();
+    limiter.threshold.value = -14;
+    limiter.knee.value = 8;
+    limiter.ratio.value = 10;
+    limiter.attack.value = .003;
+    limiter.release.value = .18;
+    bus.connect(limiter);
+    limiter.connect(ac.destination);
+    ac.addEventListener?.('statechange', begun);
+    share();
+  };
+  /* Safari: these sounds stand beside the music the visitor is playing and follow the phone's silent
+     switch; an article being read or a film does neither. */
+  const share = () => {
+    try { if (navigator.audioSession) navigator.audioSession.type = quiet ? 'auto' : 'ambient'; } catch (error) { /* not offered */ }
+  };
+  let warm = false;
+  let waiting = null;   // asked for while the page was still silent: [sound, options, when], no `when` for a card at rest
+  function begun() {
+    if (!awake()) return;
+    if (!warm) {
+      warm = true;
+      keep(HEARD, '1');
+      WARM.forEach(load);
+      around.forEach(prepare);
+    }
+    /* the press that woke it is heard, and so is the card the visitor is standing on */
+    const [name, options, when] = waiting || [];
+    waiting = null;
+    if (name && !(performance.now() - when > 700)) cue(name, { ...options, late: 1500 });
+  }
+  const start = () => {
+    if (!on) return;
+    try {
+      if (!ac) build();
+      if (ac.state === 'running') begun();
+      else ac.resume()?.then(begun, () => {});
+    } catch (error) { /* no audio device: the page stays silent */ }
+  };
+  const load = (name) => {
+    const known = clips.get(name);
+    if (known) return known;
+    const clip = { buffer: null, ready: null };
+    clip.ready = fetch((TAKES[name] || LOOPS[name])[0])
+      .then((response) => { if (!response.ok) throw new Error('sound-unavailable'); return response.arrayBuffer(); })
+      .then((bytes) => new Promise((done, fail) => { ac.decodeAudioData(bytes, done, fail); }))
+      .then((buffer) => { clip.buffer = buffer; });
+    /* offline for a moment: asked again a little later, not on every frame */
+    clip.ready.catch(() => { setTimeout(() => clips.delete(name), 15000); });
+    clips.set(name, clip);
+    return clip;
+  };
+  const prepare = (score) => {
+    [score.pin, score.rest, score.loop?.[0], ...(score.at || []).map((mark) => mark[1]), ...(score.also || [])].forEach((name) => { if (name) load(name); });
+  };
+
+  /* ---------- one sound ---------- */
+  const play = (name, clip, { n, rate = 1, gain = 1, tuned = false } = {}) => {
+    if (!awake() || quiet || voices > 13) return;
+    const takes = TAKES[name][1];
+    /* never the same take twice running, and never quite the same twice */
+    let take = Number.isInteger(n) ? n % takes.length : Math.floor(Math.random() * takes.length);
+    if (!Number.isInteger(n) && takes.length > 1 && take === clip.take) take = (take + 1) % takes.length;
+    clip.take = take;
+    const source = ac.createBufferSource();
+    const level = ac.createGain();
+    source.buffer = clip.buffer;
+    source.playbackRate.value = rate * (tuned ? 1 : 1 + (Math.random() - .5) * .07);
+    level.gain.value = gain * (.86 + Math.random() * .2);
+    source.connect(level);
+    level.connect(bus);
+    voices += 1;
+    source.onended = () => { voices -= 1; level.disconnect(); };
+    source.start(0, takes[take][0], takes[take][1]);
+  };
+  /* options: n (which take), rate, gain, tuned (the exact pitch), gap (seconds before the same
+     sound may be heard again), late (ms a sound still on its way may arrive after its moment) */
+  const cue = (name, options = {}) => {
+    if (!awake()) { if (on) waiting = [name, options, performance.now()]; return; }
+    if (quiet) return;
+    if (LOOPS[name]) {
+      /* a loop told once, as a card comes into its place: a breath of it */
+      const asked = performance.now();
+      if (!hold(name, .7, 0, .7)) load(name).ready.then(() => { if (performance.now() - asked < (options.late ?? 280)) hold(name, .7, 0, .7); }, () => {});
+      return;
+    }
+    if (!TAKES[name]) return;
+    const now = ac.currentTime;
+    if (now - (last.get(name) ?? -9) < (options.gap ?? .06)) return;
+    last.set(name, now);
+    const clip = load(name);
+    if (clip.buffer) { play(name, clip, options); return; }
+    const asked = performance.now();
+    clip.ready.then(() => { if (performance.now() - asked < (options.late ?? 280)) play(name, clip, options); }, () => {});
+  };
+
+  /* ---------- a sound held while something moves ---------- */
+  let sweeper = 0;
+  const release = (voice, name) => {
+    held.delete(name);
+    try { voice.source.stop(); } catch (error) { /* already over */ }
+    voice.level.disconnect();
+  };
+  const sweep = () => {
+    held.forEach((voice, name) => { if (ac.currentTime - voice.until > .6) release(voice, name); });
+    if (held.size) return;
+    clearInterval(sweeper);
+    sweeper = 0;
+  };
+  /* level 0 to 1; without one it follows the pace (card heights a second). It fades by itself a
+     moment after the last call, so whatever moves only has to say so on every frame it moves. */
+  function hold(name, level, pace = 0, tail = .16) {
+    if (!LOOPS[name] || !awake() || quiet) return false;
+    const goal = clamp(level ?? clamp(Math.abs(pace) / 1.15, 0, 1) ** .55, 0, 1);
+    const clip = load(name);
+    if (!clip.buffer || goal < .05) return Boolean(clip.buffer);
+    const now = ac.currentTime;
+    let voice = held.get(name);
+    if (!voice) {
+      const seconds = LOOPS[name][1];
+      const lead = Math.max(0, (clip.buffer.duration - seconds) / 2);
+      const source = ac.createBufferSource();
+      const gain = ac.createGain();
+      source.buffer = clip.buffer;
+      source.loop = true;
+      source.loopStart = lead;
+      source.loopEnd = lead + seconds;
+      gain.gain.value = 0;
+      source.connect(gain);
+      gain.connect(bus);
+      source.start(0, lead + Math.random() * seconds);
+      voice = { source, level: gain, goal: -1, until: 0 };
+      held.set(name, voice);
+      if (!sweeper) sweeper = setInterval(sweep, 400);
+    }
+    /* a frame that changes nothing writes nothing */
+    if (voice.until - now > .09 && Math.abs(goal - voice.goal) < .04 && tail <= .16) return true;
+    voice.goal = goal;
+    voice.until = now + tail;
+    voice.level.gain.cancelScheduledValues(now);
+    voice.level.gain.setTargetAtTime(goal, now, .05);
+    voice.level.gain.setTargetAtTime(0, now + tail, .07);
+    voice.source.playbackRate.setTargetAtTime(.94 + .13 * goal, now, .12);
+    return true;
+  }
+
+  /* ---------- the cards ---------- */
+  const cards = new WeakMap();
+  const cardOf = (sheet, name) => {
+    let card = cards.get(sheet);
+    if (!card) {
+      const own = [...sheet.classList].find((part) => SCORE[part]);
+      card = { score: SCORE[sheet.id] || SCORE[own] || SCORE[name] || {}, p: null, rising: false };
+      cards.set(sheet, card);
+    }
+    return card;
+  };
+  const near = (score, here) => {
+    if (!here) { around.delete(score); return; }
+    if (around.has(score)) return;
+    around.add(score);
+    if (awake()) prepare(score);
+  };
+  /* one frame of a card: { p, pace, active }, or null once it is out of sight */
+  const scene = (sheet, name, frame) => {
+    const card = cardOf(sheet, name);
+    const { score } = card;
+    near(score, Boolean(frame));
+    if (!frame || !frame.active) {
+      card.p = null;
+      card.rising = Boolean(frame);
+      return;
+    }
+    const { p, pace } = frame;
+    const from = card.p;
+    card.p = p;
+    if (from === null) {
+      if (!awake()) waiting = null;
+      if (card.rising && p < .5 && score.pin) cue(score.pin, { gap: .5 });
+      card.rising = false;
+      return;
+    }
+    if (p === from) return;
+    const [loop, begin, end] = score.loop || [];
+    if (loop && p > begin && p < end) hold(loop, undefined, pace);
+    const crossed = (score.at || []).filter(([at, , options]) => (from < at && p >= at) || (!options?.down && from >= at && p < at));
+    /* thrown past half the card (a jump, a fling): only where it lands is heard */
+    (crossed.length > 3 ? crossed.slice(-1) : crossed).forEach(([, sound, options]) => cue(sound, options));
+  };
+  /* a card with no time of its own, as it comes into its place */
+  const arrive = (sheet, name) => {
+    const { score } = cardOf(sheet, name);
+    const sound = score.rest || score.pin || score.at?.[0][1] || score.loop?.[0];
+    if (!sound) return;
+    if (awake()) cue(sound, { gap: .5, late: 900 });
+    else waiting = [sound, { gap: .5 }];
+  };
+  d.addEventListener('bq:route', (event) => {
+    const sound = ROOMS[event.detail?.room];
+    if (sound) cue(sound, { gap: .5, late: 1200 });
+  });
+
+  /* ---------- silence for a voice ---------- */
+  let reading = false;
+  const films = new Set();
+  const settle = () => {
+    const wanted = reading || films.size > 0;
+    if (wanted === quiet) return;
+    quiet = wanted;
+    if (!ac) return;
+    share();
+    bus.gain.setTargetAtTime(quiet || !on ? 0 : 1, ac.currentTime, .06);
+  };
+  const film = (event) => {
+    const media = event.target;
+    if (!(media instanceof HTMLMediaElement)) return;
+    if (!media.paused && !media.ended && !media.muted && media.volume > 0) films.add(media);
+    else films.delete(media);
+    settle();
+  };
+  ['play', 'playing', 'pause', 'ended', 'emptied', 'volumechange'].forEach((type) => d.addEventListener(type, film, true));
+  const hush = (value) => { reading = Boolean(value); settle(); };
+
+  /* ---------- the visitor's hand ---------- */
+  /* The press that wakes the sound may be the button's own: whoever presses it in a silent page
+     wants to hear it, so that press confirms the sound instead of turning it off. */
+  let waking = false;
+  const touched = (event) => {
+    if (event.type === 'pointerdown' || event.type === 'keydown') waking = on && !awake();
+    if (on && !awake()) start();
+  };
+  ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'keydown', 'click'].forEach((type) => d.addEventListener(type, touched, { capture: true, passive: true }));
+  const set = (value) => {
+    on = Boolean(value);
+    keep(KEY, on ? 'on' : 'off');
+    if (on) {
+      start();
+      bus?.gain.cancelScheduledValues(ac.currentTime);
+      bus?.gain.setTargetAtTime(quiet ? 0 : 1, ac.currentTime, .02);
+      cue('switch', { n: 0, late: 1500 });
+    } else if (bus) {
+      bus.gain.setTargetAtTime(0, ac.currentTime, .05);
+      setTimeout(() => { if (!on) { held.forEach(release); ac.suspend?.(); } }, 400);
+    }
+    show();
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    if (on && waking) { waking = false; ac?.resume?.()?.then(() => cue('switch', { n: 0, late: 1500 }), () => {}); return; }
+    set(!on);
+  }));
+  /* small things under the hand, wherever they stand */
+  const TOUCH = [
+    ['#themeToggle, #themeToggleM', 'switch'],
+    ['#menuToggle, #railMenu, #mobileMenuClose', 'swipe'],
+    ['.reader-like', 'pop'],
+    ['[data-reader-size]', 'key']
+  ];
+  d.addEventListener('click', (event) => {
+    const match = TOUCH.find(([selector]) => event.target?.closest?.(selector));
+    if (match) cue(match[1], { late: 600 });
+  });
+  /* letters typed into a letter or a comment */
+  d.addEventListener('input', (event) => {
+    if (event.target?.matches?.('#contact :is(input, textarea), .reader-comment-form :is(input, textarea)')) cue('key', { gap: .035, gain: .7 });
+  });
+
+  /* ---------- away and back ---------- */
+  d.addEventListener('visibilitychange', () => {
+    if (!ac) return;
+    if (d.hidden) { held.forEach(release); ac.suspend?.(); } else if (on) start();
+  });
+  const allowed = () => {
+    try { if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') return true; } catch (error) { /* not offered */ }
+    return kept(HEARD) === '1';
+  };
+  if (on && allowed()) (window.requestIdleCallback || setTimeout)(start);
+
+  window.__bqSound = { cue, hold, scene, arrive, hush, set, awake };
+})();

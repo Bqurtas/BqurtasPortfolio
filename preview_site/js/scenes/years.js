@@ -220,6 +220,7 @@
     let live = false;
     let lastPos = NaN;
     let shownYear = -1;
+    let rung = IDLE;                 /* the milestone last rung for */
     let off = 0;                     /* the needle's offset from p's place while it lands on a year */
 
     function goLive(on) {
@@ -647,6 +648,7 @@
         if (at !== shownYear) {
           shownYear = at;
           markRow(at);
+          ctx?.cue?.('dial', { gap: 0.08 });
         }
         const m = MILES.indexOf(at);
         let want = m >= 0 && Math.abs(pos - at) <= NEAR ? m : IDLE;
@@ -655,6 +657,10 @@
         if (want !== IDLE && want !== LAST && want !== shownItem() && state.active
           && Math.abs(Number(state.v) || 0) > FLY) want = IDLE;
         if (want === IDLE) writeNext(at);
+        if (want !== rung) {
+          rung = want;
+          if (want !== IDLE) ctx?.cue?.('bell', { gap: 1, gain: 0.7 });
+        }
         return fade(want, state) || landing;
       },
       reset,

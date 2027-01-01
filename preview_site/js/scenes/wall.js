@@ -330,6 +330,7 @@
     /* ---------- render ---------- */
     let nameShown = '';
     let nameWork = null;
+    let tapped = null;      /* the tile last heard: under the pointer or in the band, else the column passing */
     function setName(work) {
       if (work === nameWork) return;
       nameWork = work;
@@ -422,6 +423,11 @@
         }
       }
       setName(nearest ? nearest.work : null);
+      const tap = band || at ? nearest : Math.round(pan / pitch);
+      if (tap !== tapped) {
+        tapped = tap;
+        if (tap !== null) ctx.cue?.('tile', { gap: 0.1, gain: 0.7 });
+      }
       if (s.active && !moving) {
         clearTimeout(settle);
         settle = setTimeout(sharpen, SETTLE);

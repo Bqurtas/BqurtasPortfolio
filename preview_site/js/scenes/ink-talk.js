@@ -471,6 +471,7 @@
         if (moveDrop(d, h, dropG[d.i], simSurfaceAt, (hit) => {
           kick(sim.vel, hit.x, hit.vy, hit.r0, KICK_DROP);
           sim.goal -= rise();
+          if (!replaying) ctx.cue?.('drop', { gap: 0.05 });
           crown(sim.bits, hit.x, simSurfaceAt(hit.x), hit.vy, hit.r0, seeded(1009 + hit.i * 7919), view.H / 800);
         })) sim.drops.splice(k, 1);
       }
@@ -482,10 +483,13 @@
       sim.step++;
     };
     /* the state at p: continued forward, replayed from the start when p went back */
+    let replaying = false;    /* drops that fall again on the way back are not heard again */
     const simTo = (p) => {
       const goalStep = Math.round(clamp(p, 0, 1) * STEPS);
-      if (sim.step < 0 || goalStep < sim.step) resetSim();
+      replaying = sim.step < 0 || goalStep < sim.step;
+      if (replaying) resetSim();
       while (sim.step < goalStep) simStep();
+      replaying = false;
     };
 
     /* ---------- the pointer's ink: live, on its own clock ---------- */
@@ -551,6 +555,7 @@
           /* the ink keeps the drop for a moment, then lets it seep back */
           live.lift = Math.max(-rb * 1.2, live.lift - Math.PI * hit.r0 * hit.r0 * 1.1 / Math.max(1, view.W));
           live.lastDrop = live.clock;
+          ctx.cue?.('drop', { gap: 0.07, gain: 0.8 });
           crown(live.bits, hit.x, totalSurfaceAt(hit.x), hit.vy, hit.r0, Math.random, view.H / 800);
         })) live.drops.splice(k, 1);
       }

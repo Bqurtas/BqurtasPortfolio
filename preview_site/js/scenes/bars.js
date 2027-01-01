@@ -22,7 +22,10 @@
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const outCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-  S.define('bars', function bars(sheet) {
+  /* each language has its own note, rising from row to row (js/sound.js) */
+  const NOTES = [1, 1.125, 1.25, 1.5, 1.667, 2];
+
+  S.define('bars', function bars(sheet, ctx) {
     let fills = [];
 
     const clear = (f) => {
@@ -55,6 +58,11 @@
         const n = fills.length;
         const stagger = n > 1 ? (END - SPAN) / (n - 1) : 0;
         fills.forEach((f, i) => {
+          const begun = q > i * stagger;
+          if (begun !== f.begun) {
+            f.begun = begun;
+            if (begun) ctx?.cue?.('kalimba', { early: true, tuned: true, rate: NOTES[i % NOTES.length], gap: 0.04 });
+          }
           const v = outCubic(clamp01((q - i * stagger) / SPAN));
           const value = v >= 0.9995 ? '' : v.toFixed(4);
           if (value === f.v) return;

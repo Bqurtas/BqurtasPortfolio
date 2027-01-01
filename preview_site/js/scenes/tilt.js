@@ -76,6 +76,7 @@
       if (r !== hov) {
         hov = r;
         if (r) {
+          ctx.cue?.('flick', { gap: 0.12, gain: 0.7 });
           hovRect = r.face.getBoundingClientRect();
           const scale = hovRect.width / (r.face.offsetWidth || hovRect.width || 1) || 1;
           hovW = hovRect.width / scale;
@@ -92,6 +93,7 @@
     host.addEventListener('pointerleave', onLeave, { passive: true });
     host.addEventListener('pointercancel', onLeave, { passive: true });
 
+    let dealt = -1;           // cards on the table at the last frame
     const paint = (s) => {
       const n = items.length;
       if (!n) return false;
@@ -106,6 +108,7 @@
       const steps = Math.max(1, Math.ceil(dt / 0.006)), h = dt / steps;
       const follow = 1 - Math.exp(-dt * 18);
       let busy = false;
+      let onTable = 0;
       for (let i = 0; i < n; i += 1) {
         const r = items[i];
         // the deal
@@ -113,6 +116,7 @@
         const t = readLen > 0
           ? clamp((readY + readH - readTops[i] - 0.1 * readH) / (0.3 * readH), 0, 1)
           : clamp((q - start) / DEAL_SPAN, 0, 1);
+        if (t > 0) onTable += 1;
         const e = easeOut(t);
         const deal = t >= 1 ? '' : 'translate3d(0,' + ((1 - e) * 26).toFixed(1) + 'px,0) rotate(' + ((1 - e) * (i % 2 ? 1.6 : -1.6)).toFixed(2) + 'deg) scale(' + (0.95 + 0.05 * e).toFixed(4) + ')';
         const op = t >= 1 ? '' : smooth(clamp(t / 0.6, 0, 1)).toFixed(3);
@@ -156,6 +160,9 @@
         const lt = lo ? 'translate3d(' + r.gx.toFixed(1) + 'px,' + r.gy.toFixed(1) + 'px,0)' : '';
         if (lt !== r.lt) { r.lt = lt; r.light.style.transform = lt; }
       }
+      /* a card is heard as it lands on the table */
+      if (onTable > dealt && dealt >= 0) ctx.cue?.('flick', { gap: 0.1 });
+      dealt = onTable;
       return busy;
     };
 

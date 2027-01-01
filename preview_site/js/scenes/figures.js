@@ -333,6 +333,7 @@
         let busy = false;
         figs.forEach((fig) => {
           const u = local(p, fig.win[0], fig.win[1]);
+          const was = fig.f;
           if (hidden && fig.f >= 0) {
             fig.f = u > 0 ? fig.end : 0;
             fig.v = 0;
@@ -341,6 +342,9 @@
             advance(fig, u, v / (fig.win[1] - fig.win[0]), dt, now);
           }
           paint(fig);
+          /* the drums are heard turning, and each number as it locks */
+          if (fig.v !== 0) ctx?.hold?.('counter', 0.3 + 0.7 * Math.abs(fig.v) / PEAK);
+          else if (fig.f === fig.end && was >= 0 && was !== fig.end) ctx?.cue?.('lock', { gap: 0.09 });
           if (fig.v !== 0 || fig.hover !== 0 || fig.f !== (u > 0 ? fig.end : 0)) busy = true;
         });
         return busy;

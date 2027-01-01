@@ -506,6 +506,8 @@
       const key = k + ' ' + c.toFixed(4) + ' ' + r.toFixed(4) + ' ' + (f && f.level) + ' ' + (f && f.w);
       if (key === painted) return false;
       painted = key;
+      /* the pencil's shading is heard while the line passes, by the scroll or by the hand */
+      if (r > 0 && r < 1) ctx.hold?.('shade', drag && drag.moved ? 0.7 : undefined);
 
       pairs.forEach((g, i) => {
         const o = i === k ? c : i === k - 1 ? 1 - c : 0;

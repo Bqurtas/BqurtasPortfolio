@@ -245,6 +245,7 @@
       if (at !== shown) {
         names.forEach((el, i) => el.classList.toggle('is-on', i === at));
         shown = at;
+        ctx.cue?.('flap', { gap: 0.1 });
       }
       tiles.forEach((t) => {
         if (one && t.side) return;

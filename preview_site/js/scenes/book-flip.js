@@ -410,6 +410,7 @@
     const peek = { leaf: -1, side: 0, amt: 0 };
     const hover = { on: false, xn: 0, yn: 0 };
     let spread = -1;
+    let lifted = -1;      /* leaves off the right-hand side, turned or in the air: each one is heard */
     let edgeKey = '';
     let lastP = 0;
     let pinned = false;
@@ -616,7 +617,15 @@
 
         /* the spread the reader is on: a leaf past upright already counts */
         let now = turned;
-        for (let j = 0; j < K; j += 1) if (T[j] > 0.5 && T[j] < 1) now += 1;
+        let up = turned;
+        for (let j = 0; j < K; j += 1) {
+          if (T[j] > 0.5 && T[j] < 1) now += 1;
+          if (T[j] > 0.12 && T[j] < 1) up += 1;
+        }
+        if (up !== lifted) {
+          lifted = up;
+          ctx.cue?.('page', { gap: 0.16 });
+        }
         if (now !== spread) {
           spread = now;
           const label = pad2(now + 1);

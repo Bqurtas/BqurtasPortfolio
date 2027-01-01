@@ -772,6 +772,7 @@
         const frontOk = front.m === n && front.ready;
         const nextOk = next.m === n + 1 && next.ready;
         if (!nextOk) turn = 0;
+        if (o > 0.35 && !(book.o > 0.35)) ctx.cue?.('open', { gap: 0.25, gain: 0.85 });
         book.o = o;
         book.ok = nextOk;
         if (n !== book.n) {

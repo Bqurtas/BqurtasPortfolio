@@ -6087,7 +6087,7 @@ html body #reader#reader .reader-title {
   max-inline-size: 18ch !important;
   font-family: Fraunces, Georgia, serif !important;
   font-weight: 560 !important;
-  font-size: clamp(36px, 5vw, 58px) !important;
+  font-size: min(calc(clamp(36px, 5vw, 58px) * (1 + (var(--rd-scale, 1) - 1) * .45)), max(36px, calc((100vw - 42px) / 7.3))) !important;
   line-height: 1.05 !important;
   letter-spacing: -.034em !important;
   color: var(--ink) !important;
@@ -6099,13 +6099,13 @@ html body #reader#reader .reader-meta {
 }
 html body #reader#reader .reader-highlight {
   margin-block-end: 22px !important;
-  font-size: clamp(18px, 2vw, 24px) !important;
+  font-size: min(calc(clamp(18px, 2vw, 24px) * var(--rd-scale, 1)), max(18px, calc((100vw - 68px) / 11))) !important;
   line-height: 1.45 !important;
   color: var(--ink) !important;
 }
 html body #reader#reader .reader-text {
   max-inline-size: 62ch !important;
-  font-size: clamp(17px, 1.15vw, 19px) !important;
+  font-size: min(calc(clamp(17px, 1.15vw, 19px) * var(--rd-scale, 1)), max(17px, calc((100vw - 42px) / 12.6))) !important;   /* A− and A+; on a narrow phone the largest steps stop where the longest word still fits */
   line-height: 1.75 !important;
   color: color-mix(in srgb, var(--ink) 84%, transparent) !important;
 }
@@ -6210,7 +6210,7 @@ html body #reader#reader .reader-text strong { font-weight: 650; color: var(--in
 html:not([dir="rtl"]) body #reader#reader .reader-text > :is(h2, blockquote p, .j-faq > h2) { font-family: Fraunces, Georgia, serif !important; }
 html body #reader#reader .reader-text h2 {
   margin: 2em 0 .6em;
-  font-size: clamp(24px, 2.5vw, 31px);
+  font-size: min(calc(clamp(24px, 2.5vw, 31px) * var(--rd-scale, 1)), max(24px, calc((100vw - 42px) / 8.6)));
   font-weight: 560;
   line-height: 1.18;
   letter-spacing: -.02em;
@@ -6218,7 +6218,7 @@ html body #reader#reader .reader-text h2 {
   text-wrap: balance;
 }
 html[dir="rtl"] body #reader#reader .reader-text h2 {
-  font-size: clamp(20px, 2.1vw, 26px);
+  font-size: min(calc(clamp(20px, 2.1vw, 26px) * var(--rd-scale, 1)), max(20px, calc((100vw - 42px) / 8.6)));
   font-weight: 600;
   line-height: 1.55;
   letter-spacing: 0;
@@ -6232,21 +6232,21 @@ html body #reader#reader .reader-text ul { list-style-type: disc; }
 html body #reader#reader .reader-text blockquote { margin: 1.9em 0; padding-block: 1.1em; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
 html body #reader#reader .reader-text blockquote p {
   margin: 0 !important;
-  font-size: clamp(22px, 2.3vw, 28px);
+  font-size: min(calc(clamp(22px, 2.3vw, 28px) * var(--rd-scale, 1)), max(22px, calc((100vw - 68px) / 8.2)));
   font-style: italic;
   line-height: 1.35;
   color: var(--ink);
   text-wrap: balance;
 }
-html[dir="rtl"] body #reader#reader .reader-text blockquote p { font-size: clamp(19px, 2vw, 24px); font-style: normal; font-weight: 500; line-height: 1.8; }
+html[dir="rtl"] body #reader#reader .reader-text blockquote p { font-size: min(calc(clamp(19px, 2vw, 24px) * var(--rd-scale, 1)), max(19px, calc((100vw - 68px) / 8.2))); font-style: normal; font-weight: 500; line-height: 1.8; }
 
 /* a code value, a size, a colour's number: always left to right, never in the text's own figures */
 html body #reader#reader .j-val { font-size: .93em; font-variant-numeric: tabular-nums; color: var(--ink); }
 
 /* the three sentences that hold the whole article */
 html body #reader#reader .j-short { margin: 1.7em 0 2em; padding-block: 1.3em .7em; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); }
-html body #reader#reader .j-short h2 { margin: 0 0 .5em; font-size: 13px; font-weight: 650; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
-html[dir="rtl"] body #reader#reader :is(.j-short, .j-sources) h2 { font-size: 14px; font-weight: 600; }
+html body #reader#reader .j-short h2 { margin: 0 0 .5em; font-size: calc(13px * var(--rd-scale, 1)); font-weight: 650; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
+html[dir="rtl"] body #reader#reader :is(.j-short, .j-sources) h2 { font-size: calc(14px * var(--rd-scale, 1)); font-weight: 600; }
 html body #reader#reader .j-short ul { margin: 0; padding: 0; list-style: none; }
 html body #reader#reader .j-short li { margin: 0; padding: .7em 0; color: var(--ink); }
 html body #reader#reader .j-short li + li { border-block-start: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); }
@@ -6277,13 +6277,13 @@ html body #reader#reader .j-fig figcaption li::before { content: counter(f); pos
 html:is([lang="ckb"], [lang="ar"]) body #reader#reader .j-fig figcaption li::before { content: counter(f, arabic-indic); }
 
 /* colour words: the word itself in Sorani, its meaning, its number */
-html body #reader#reader ul.j-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 128px), 1fr)); gap: 1.3em 1em; margin: 1.8em 0; padding: 0; list-style: none; }
+html body #reader#reader ul.j-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 7.53em), 1fr)); gap: 1.3em 1em; margin: 1.8em 0; padding: 0; list-style: none; }
 html body #reader#reader .j-chips li { display: grid; align-content: start; justify-items: start; gap: .1em; margin: 0; padding: 0; font-size: .84em; line-height: 1.45; }
 html body #reader#reader .j-chips svg { inline-size: 100%; block-size: 78px; margin-block-end: .6em; border-radius: 10px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; }
 html body #reader#reader .j-chips b { font-size: 1.22em; font-weight: 600; line-height: 1.7; color: var(--ink); }
 html body #reader#reader .j-chips .j-val { color: var(--ink-muted); }
 
-html body #reader#reader .j-specimen { margin: 1.7em 0 !important; padding: 1em 0; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-size: clamp(22px, 3vw, 33px); font-weight: 500; line-height: 2; text-align: start; color: var(--ink); text-wrap: pretty; }
+html body #reader#reader .j-specimen { margin: 1.7em 0 !important; padding: 1em 0; border-block: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-size: min(calc(clamp(22px, 3vw, 33px) * var(--rd-scale, 1)), max(22px, calc((100vw - 42px) / 10))); font-weight: 500; line-height: 2; text-align: start; color: var(--ink); text-wrap: pretty; }
 
 /* a prompt in its parts, in English in every language: that is how it is typed */
 html body #reader#reader ol.j-prompt { counter-reset: p; margin: 1.7em 0; padding: .5em 1.25em; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); list-style: none; font-size: .9em; line-height: 1.65; text-align: left; }
@@ -6293,7 +6293,7 @@ html body #reader#reader .j-prompt li::before { content: counter(p); position: a
 
 html body #reader#reader .j-faq h2 { margin-block-start: 2.2em; }
 html body #reader#reader .j-sources { margin-block-start: 2.6em; padding-block-start: 1.3em; border-block-start: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); font-size: .84em; line-height: 1.6; }
-html body #reader#reader .j-sources h2 { margin: 0 0 .5em; font-size: 13px; font-weight: 650; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
+html body #reader#reader .j-sources h2 { margin: 0 0 .5em; font-size: calc(13px * var(--rd-scale, 1)); font-weight: 650; line-height: 1.6; letter-spacing: .02em; color: var(--ink-muted); }
 html body #reader#reader .j-sources ol { margin: 0; }
 html body #reader#reader .j-sources span { display: block; color: var(--ink-muted); }
 html body #reader#reader .j-wait { color: var(--ink-muted); }
@@ -9392,4 +9392,150 @@ html body #reader#reader#reader .reader-panel {
     border-bottom-left-radius: var(--bq-deck-radius, 22px) !important;
     border-bottom-right-radius: var(--bq-deck-radius, 22px) !important;
   }
+}
+
+/* ---- the sound button (owner, 2 January 2027) ------------------------------------------------
+   One switch on each bar: waves while the site is heard, a cross once it is silent. Its drawing
+   stands in an <i>, so it takes the icons' colours and their hover from the rules above. */
+html body .rail-tools #soundToggle { order: 2; }
+html.bq-compact .mobilebar > #soundToggleM { order: 6 !important; }   /* after the theme, as on the dock */
+html body .sound-btn .sound-icon { display: inline-flex; font-style: normal; }
+html body .sound-btn .sound-icon svg { inline-size: 1.24em; block-size: 1.24em; }
+html body .sound-btn .sound-cross,
+html[data-sound="off"] body .sound-btn .sound-waves { display: none; }
+html[data-sound="off"] body .sound-btn .sound-cross { display: inline; }
+
+/* The phone's bar holds eight controls since then. From 416px the row keeps its full size (400px
+   with its air). Below that the circles and the gaps give way together, still in one row, and the
+   smallest screens keep their two rows, now four and four. */
+@media (min-width: 361px) and (max-width: 415px) {
+  html.bq-compact body .mobilebar.mobilebar,
+  html.bq-compact[dir="rtl"] body .mobilebar.mobilebar {
+    --bq-dock-dot: min(40px, calc((100vw - 108px) / 7));
+    padding: 0 7px !important;
+    gap: 4px !important;
+  }
+  html.bq-compact body .mobilebar.mobilebar > .mobilebar-cta.mobilebar-cta { margin-inline: 4px !important; }
+}
+@media (min-width: 281px) and (max-width: 360px) {
+  html.bq-compact body .mobilebar.mobilebar,
+  html.bq-compact[dir="rtl"] body .mobilebar.mobilebar {
+    --bq-dock-dot: clamp(30px, calc((100vw - 37px) / 8), 36px);
+    width: auto !important;
+  }
+  html.bq-compact body .mobilebar.mobilebar > .mobilebar-cta.mobilebar-cta {
+    width: var(--bq-dock-dot) !important;
+    min-width: var(--bq-dock-dot) !important;
+    max-width: var(--bq-dock-dot) !important;
+    height: var(--bq-dock-dot) !important;
+    min-height: var(--bq-dock-dot) !important;
+    flex: 0 0 var(--bq-dock-dot) !important;
+  }
+}
+@media (min-width: 281px) and (max-width: 415px) {
+  html.bq-compact body .mobilebar.mobilebar :is(.mobilebar-pop-wrap, .mobilebar-btn, #menuToggle) {
+    width: var(--bq-dock-dot) !important;
+    min-width: var(--bq-dock-dot) !important;
+    max-width: var(--bq-dock-dot) !important;
+    height: var(--bq-dock-dot) !important;
+    min-height: var(--bq-dock-dot) !important;
+    flex: 0 0 var(--bq-dock-dot) !important;
+  }
+}
+
+/* ---- the article's tools (owner, 2 January 2027) ---------------------------------------------
+   Listen, a smaller and a larger text, like, comments, share. On a wide screen they stand in the
+   bar; on a phone at the foot of the article, under the thumb. The row at the article's end stays. */
+html body #reader#reader .reader-tools { display: flex; align-items: center; gap: 2px; }
+html body #reader#reader .reader-scroll { overflow-anchor: none; }   /* A− and A+ keep the line in view themselves (enhance.js) */
+html body #reader#reader .reader-tool {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  block-size: 40px;
+  min-inline-size: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .18s cubic-bezier(.22, 1, .36, 1);
+}
+html body #reader#reader .reader-tool[hidden],
+html body #reader#reader .reader-tool > span:empty { display: none; }
+html body #reader#reader .reader-tool i { font-size: 15px; color: inherit; }
+html body #reader#reader .reader-tool:active { transform: translateY(1px) scale(.97); }
+html body #reader#reader .reader-tool[aria-disabled="true"] { opacity: .32; cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+  html body #reader#reader .reader-tool:not(.reader-listen, [aria-disabled="true"]):hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+}
+/* the voice: the one filled button, with a line under its words that grows as the article is heard */
+html body #reader#reader .reader-listen { margin-inline-end: 8px; padding: 0 16px 0 14px; background: var(--ink); color: var(--bg); }
+html[dir="rtl"] body #reader#reader .reader-listen { padding: 0 14px 0 16px; }
+html body #reader#reader .reader-listen svg { flex: none; }
+html body #reader#reader .reader-listen .listen-pause,
+html body #reader#reader .reader-listen.is-playing .listen-play { display: none; }
+html body #reader#reader .reader-listen.is-playing .listen-pause { display: inline; }
+html body #reader#reader .reader-listen::after {
+  content: "";
+  position: absolute;
+  inset-inline: 15px;
+  inset-block-end: 6px;
+  block-size: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(var(--rd-heard, 0));
+  transform-origin: left;
+  transition: transform .3s linear;
+}
+html[dir="rtl"] body #reader#reader .reader-listen::after { transform-origin: right; }
+/* the letter A, small and large */
+html body #reader#reader .reader-size { padding: 0 6px; }
+html body #reader#reader .reader-size > span { display: inline-flex; align-items: baseline; direction: ltr; font: 600 15px/1 "Helvetica Neue", Arial, sans-serif; }
+html body #reader#reader .reader-size--up > span { font-size: 20px; }
+html body #reader#reader .reader-size small { margin-inline-start: 1px; font-size: 13px; font-weight: 600; transform: translateY(-.34em); }
+html body #reader#reader .reader-tool.is-liked i { color: #b4233e; }
+html[data-theme="dark"] body #reader#reader .reader-tool.is-liked i { color: #e8607a; }
+html body #reader#reader .reader-tool.is-copied i { visibility: hidden; }
+html body #reader#reader .reader-tool.is-copied::after { content: "\2713"; position: absolute; font-size: 16px; }
+/* the words being read */
+html body #reader#reader .is-read {
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--ink) 8%, transparent);
+  box-shadow: 0 0 0 7px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+/* the large first letter grows with the text it opens */
+html:root:not([dir="rtl"]) body #reader#reader .reader-text > p:first-child::first-letter { font-size: calc(58px * var(--rd-scale, 1)); }
+@media (max-width: 699px) {
+  html body #reader#reader .reader-tools {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 7;
+    justify-content: space-between;
+    gap: 0;
+    padding: 6px clamp(10px, 3.4vw, 18px) calc(6px + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--line);
+    background: var(--bg);
+  }
+  html body #reader#reader .reader-tool { block-size: 44px; min-inline-size: 44px; }
+  html body #reader#reader .reader-listen { margin-inline-end: 0; }
+  html body #reader#reader .reader-scroll { margin-block-end: calc(57px + env(safe-area-inset-bottom, 0px)); }
+  html body #reader#reader .reader-top { bottom: calc(73px + env(safe-area-inset-bottom, 0px)); }
+}
+/* where its word has no room, the voice keeps its sign */
+@media (max-width: 374px) {
+  html body #reader#reader .reader-listen { padding: 0; gap: 0; }
+  html body #reader#reader .reader-listen #rdListenText { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 300px) {
+  html body #reader#reader .reader-tools { padding-inline: 2px; }
+  html body #reader#reader .reader-tool { min-inline-size: 30px; padding-inline: 4px; gap: 4px; }
 }

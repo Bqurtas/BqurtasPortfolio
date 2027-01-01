@@ -324,6 +324,7 @@
       /* the work at rest (or nearest to it) is the one that takes the pointer */
       const current = clamp(Math.round(depth), 0, n - 1);
       if (current !== shown) {
+        ctx.cue?.('zoom', { gap: 0.25 });
         if (shown >= 0 && items[shown]) {
           items[shown].el.classList.remove('is-current');
           drop(items[shown].el, 'transform');

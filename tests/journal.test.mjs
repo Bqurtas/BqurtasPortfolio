@@ -229,7 +229,7 @@ const between = (from, to) => { const start = authored.indexOf(from), end = auth
 function reader({ words = '', lang = 'ku' } = {}) {
   const requests = [], box = { dataset: words ? { words } : {}, innerHTML: words ? 'SERVER' : '' };
   const context = vm.createContext({
-    rd: { text: box }, state: { lang }, AbortSignal, Map, Error, String, Array,
+    rd: { text: box }, voice: { words() {} }, state: { lang }, AbortSignal, Map, Error, String, Array,
     fetch: (url) => new Promise((resolve, reject) => requests.push({ url, resolve, reject })),
     esc: (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   });

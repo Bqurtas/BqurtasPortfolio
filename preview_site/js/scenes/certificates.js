@@ -76,7 +76,7 @@
     if (n > 0) openCertificate(n);
   });
 
-  S.define('certificates', function certificates(sheet) {
+  S.define('certificates', function certificates(sheet, ctx) {
     const grid = sheet.querySelector('#certGrid') || sheet.querySelector('.cert-grid');
     if (!grid) return null;
 
@@ -185,6 +185,10 @@
         const q = clamp01(LEAD * clamp01(Number(state.enter) || 0) + (1 - LEAD) * ps);
         items.forEach((it) => {
           const t = clamp01((q - it.row * stagger) / span);
+          if (t > 0 !== it.begun) {
+            it.begun = t > 0;
+            if (it.begun) ctx?.cue?.('seal', { early: true, gap: 0.12 });
+          }
           if (t >= 1) release(it);
           else hold(it, t);
         });

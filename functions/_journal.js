@@ -16,8 +16,8 @@ export const coverOf = (slug, kind = '.webp') => `/assets/journal/${slug}${kind}
 export const shareCoverOf = (slug, lang) => `/assets/journal/${slug}-${LANGS.includes(lang) ? lang : 'en'}.jpg`;
 
 /* A row of the public list, in the shape of a Studio note. */
-export const listedArticle = ({ id, slug, tag, created_at, updated_at, i18n }) => ({
-  id, slug, article: true, tag, created_at, ...(updated_at ? { updated_at } : {}),
+export const listedArticle = ({ id, slug, tag, created_at, updated_at, voice, i18n }) => ({
+  id, slug, article: true, tag, created_at, ...(updated_at ? { updated_at } : {}), ...(voice ? { voice } : {}),
   title: i18n.en.title, subtitle: i18n.en.subtitle, read_minutes: i18n.en.read_minutes,
   cover: coverOf(slug), i18n
 });

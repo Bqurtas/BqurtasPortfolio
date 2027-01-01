@@ -255,6 +255,8 @@
     const onMove = (e) => {
       if (livePointer === null || e.pointerId !== livePointer || !box) return;
       if (e.pointerType === 'mouse' && !(e.buttons & 1)) { end(e); return; }
+      /* the nib is heard under the hand, louder the faster it goes */
+      window.__bqSound?.hold('pen', Math.min(1, 0.35 + Math.hypot(e.movementX || 0, e.movementY || 0) / 28));
       const pressure = pressureOf(e);
       const list = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
       if (list.length) {

@@ -293,6 +293,8 @@
         const dim = (state.active ? clamp((Number(state.p) || 0) / 0.08, 0, 1) : 0) * (1 - whole);
         goLive(true);
         if (pos !== lastPos) {
+          /* the watch ticks twice a year */
+          if (Math.floor(pos * 2) !== Math.floor(lastPos * 2)) ctx.cue?.('watch', { gap: 0.07 });
           lastPos = pos;
           place(pos);
         }

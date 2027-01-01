@@ -59,7 +59,7 @@ function fixture({ path = '/blog', open = false, late = false } = {}) {
   const context = {
     window, document, location, history, reader, rd: { title }, POSTS, slugify: String, blogBase: () => '/blog', profile: () => ({}),
     $: (selector) => ({ '#bqPageStage': stage, '#readerClose': close, '#readerBack': back, '#cookieCard': privacy })[selector] || null,
-    writeReader() {}, loadEngagement() {}, renderMore() {}, requestAnimationFrame: (callback) => frames.push(callback), setTimeout() {},
+    writeReader() {}, voice: { stop() {} }, loadEngagement() {}, renderMore() {}, requestAnimationFrame: (callback) => frames.push(callback), setTimeout() {},
   };
   vm.createContext(context);
   if (!late) vm.runInContext(helpers, context);
