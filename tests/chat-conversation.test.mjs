@@ -20,7 +20,7 @@ function fixture(messages = []) {
   const typing = { innerHTML: '', isTyping: true, classList: { remove() { typing.isTyping = false; } } };
   let resolveFetch, payload, saves = 0, armed = 0;
   const context = {
-    body, AbortSignal,
+    body, AbortSignal, window: {},
     armIdle: () => { armed++; },
     form: { setAttribute: (name, value) => attributes.set(name, value), querySelector: () => submit },
     quick: { querySelectorAll: () => chips },

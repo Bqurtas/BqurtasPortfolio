@@ -71,7 +71,14 @@
     letter: ['/assets/sound/letter.mp3?v=0', [[.03, 1.58]]],
     key: ['/assets/sound/key.mp3?v=0', [[.03, .205], [.295, .185], [.54, .17], [.77, .155]]],
     flick: ['/assets/sound/flick.mp3?v=0', [[.03, .36], [.45, .38], [.89, .4]]],
-    switch: ['/assets/sound/switch.mp3?v=0', [[.03, .235], [.325, .265]]]
+    switch: ['/assets/sound/switch.mp3?v=0', [[.03, .235], [.325, .265]]],
+    deal: ['/assets/sound/deal.mp3?v=0', [[.03, .719], [.809, .635]]],
+    gather: ['/assets/sound/gather.mp3?v=0', [[.03, .856]]],
+    sleeve: ['/assets/sound/sleeve.mp3?v=0', [[.03, .46], [.55, .49]]],
+    unroll: ['/assets/sound/unroll.mp3?v=0', [[.03, .98], [1.07, .9]]],
+    newyear: ['/assets/sound/newyear.mp3?v=0', [[.03, 2.32]]],
+    rocket: ['/assets/sound/rocket.mp3?v=0', [[.03, .492], [.582, .48]]],
+    firework: ['/assets/sound/firework.mp3?v=0', [[.03, 2.1], [2.19, 2.1], [4.35, 2]]]
   };
   /* loops: the seconds of one turn (the file carries a margin of the loop's own other end on both sides) */
   const LOOPS = {
@@ -144,7 +151,12 @@
     'behance-sheet': { pin: 'flick' }
   };
   /* A room's first page, heard as the visitor walks in */
-  const ROOMS = { portfolio: 'beads', blog: 'newspaper', bio: 'shutter', contact: 'plunge', behance: 'swipe' };
+  const ROOMS = { design: 'pencil', portfolio: 'beads', blog: 'newspaper', bio: 'shutter', contact: 'plunge', behance: 'swipe' };
+  /* The gallery's tabs: each kind of work is heard as the thing it is */
+  const TABS = {
+    all: 'cards', logo: 'pencil', official: 'stamp', book: 'book', posters: 'unroll', social: 'pop', events: 'lamp',
+    stationery: 'envelope', image: 'shutter', video: 'clap', other: 'tools', certificate: 'seal'
+  };
   const WARM = ['switch', 'click', 'page', 'key', 'pop'];
 
   /* ---------- on and off ---------- */
@@ -167,6 +179,7 @@
   let voices = 0;
   let quiet = false;          // an article is read aloud, or a film plays with its sound
   const awake = () => Boolean(on && ac && ac.state === 'running');
+  const asleep = () => on && !awake();   // it waits for the visitor's first press
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
   const build = () => {
@@ -226,12 +239,14 @@
     clips.set(name, clip);
     return clip;
   };
+  /* recordings that a moment close by will need: fetched now, or as soon as the page may be heard */
+  const ready = (names) => { if (awake()) names.forEach(load); else WARM.push(...names); };
   const prepare = (score) => {
     [score.pin, score.rest, score.loop?.[0], ...(score.at || []).map((mark) => mark[1]), ...(score.also || [])].forEach((name) => { if (name) load(name); });
   };
 
   /* ---------- one sound ---------- */
-  const play = (name, clip, { n, rate = 1, gain = 1, tuned = false } = {}) => {
+  const play = (name, clip, { n, rate = 1, gain = 1, tuned = false, pan = 0 } = {}) => {
     if (!awake() || quiet || voices > 13) return;
     const takes = TAKES[name][1];
     /* never the same take twice running, and never quite the same twice */
@@ -244,13 +259,14 @@
     source.playbackRate.value = rate * (tuned ? 1 : 1 + (Math.random() - .5) * .07);
     level.gain.value = gain * (.86 + Math.random() * .2);
     source.connect(level);
-    level.connect(bus);
+    const side = pan && ac.createStereoPanner ? ac.createStereoPanner() : null;
+    if (side) { side.pan.value = clamp(pan, -1, 1); level.connect(side); side.connect(bus); } else level.connect(bus);
     voices += 1;
-    source.onended = () => { voices -= 1; level.disconnect(); };
+    source.onended = () => { voices -= 1; level.disconnect(); side?.disconnect(); };
     source.start(0, takes[take][0], takes[take][1]);
   };
-  /* options: n (which take), rate, gain, tuned (the exact pitch), gap (seconds before the same
-     sound may be heard again), late (ms a sound still on its way may arrive after its moment) */
+  /* options: n (which take), rate, gain, tuned (the exact pitch), pan (-1 left, 1 right), gap (seconds
+     before the same sound may be heard again), late (ms a sound still on its way may arrive after its moment) */
   const cue = (name, options = {}) => {
     if (!awake()) { if (on) waiting = [name, options, performance.now()]; return; }
     if (quiet) return;
@@ -424,20 +440,46 @@
     if (on && waking) { waking = false; ac?.resume?.()?.then(() => cue('switch', { n: 0, late: 1500 }), () => {}); return; }
     set(!on);
   }));
-  /* small things under the hand, wherever they stand */
+  /* Everything under the hand, wherever it stands: the first line that fits is heard at the press.
+     Those of the first line speak for themselves, where the thing they do happens. */
   const TOUCH = [
+    ['#soundToggle, #soundToggleM, #rdListen, [data-film-name], .tab[data-filter], .card--photo, .bh-card-link, #lbOverlay button, .bhv-close, .bhv-side, .reader-back, .reader-close, #dash', ''],
     ['#themeToggle, #themeToggleM', 'switch'],
-    ['#menuToggle, #railMenu, #mobileMenuClose', 'swipe'],
-    ['.reader-like', 'pop'],
-    ['[data-reader-size]', 'key']
+    ['#menuToggle, #railMenu, #mobileMenuClose, #latestClose', 'swipe'],
+    ['#railLatest, #railLatestM', 'bell', { gain: .6 }],
+    ['#railChat, #railChatM, #chatMin, #socialCurrentBtn, #socialPopBtn, .reader-like, #rdLikeBar', 'pop'],
+    ['#langCurrentBtn, #langPopBtn, .lang-opt, .mobile-lang', 'type'],
+    ['.share-page-btn, .reader-share, #rdShareBar', 'sent'],
+    ['#toTop, .reader-top', 'zoom'],
+    ['#loadMoreBtn', 'deal'],
+    ['#loadLessBtn, #loadCollapseBtn', 'gather'],
+    ['#blogPrev, #blogNext', 'page'],
+    ['.reader-more-nav', 'flick'],
+    ['[data-reader-size]', 'key'],
+    ['[data-recent-filter]', 'tile'],
+    ['[data-recent-go], [data-recent-edition], [data-recent-member], [data-recent-step], .film-folio-btn, .index-row', 'photo'],
+    ['a[href], button, [role="button"], summary', 'click', { gain: .7 }]
   ];
+  const meant = (target) => (target?.closest ? TOUCH.find(([selector]) => target.closest(selector)) : null);
+  /* seen on the way down: a control that keeps its press to itself is heard too */
   d.addEventListener('click', (event) => {
-    const match = TOUCH.find(([selector]) => event.target?.closest?.(selector));
-    if (match) cue(match[1], { late: 600 });
-  });
-  /* letters typed into a letter or a comment */
+    /* a press the page repeats by itself, after fetching what it needs, is still the visitor's */
+    const [, sound, options] = ((event.isTrusted || navigator.userActivation?.isActive) && meant(event.target)) || [];
+    if (sound) cue(sound, { late: 900, ...options });
+  }, true);
+  /* a hand coming near fetches what it is about to hear */
+  d.addEventListener('pointerover', (event) => {
+    if (!awake()) return;
+    const sound = TABS[event.target?.closest?.('.tab')?.dataset.filter] || meant(event.target)?.[1];
+    if (sound) load(sound);
+  }, { passive: true });
+  const tab = (kind) => {
+    cue(TABS[kind] || 'tile', { late: 900 });
+    setTimeout(ready, 700, Object.values(TABS));   // whoever opens one tab opens another
+  };
+  /* letters typed into a letter, a comment, a question */
   d.addEventListener('input', (event) => {
-    if (event.target?.matches?.('#contact :is(input, textarea), .reader-comment-form :is(input, textarea)')) cue('key', { gap: .035, gain: .7 });
+    if (event.target?.matches?.(':is(#contact, .reader-comment-form, #chatForm, .blog-subscribe-sheet, .footer) :is(input, textarea)')) cue('key', { gap: .035, gain: .7 });
   });
 
   /* ---------- away and back ---------- */
@@ -451,5 +493,5 @@
   };
   if (on && allowed()) (window.requestIdleCallback || setTimeout)(start);
 
-  window.__bqSound = { cue, hold, scene, arrive, hush, set, awake };
+  window.__bqSound = { cue, hold, scene, arrive, tab, ready, hush, set, awake, asleep };
 })();

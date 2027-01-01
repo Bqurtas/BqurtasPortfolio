@@ -1887,7 +1887,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     setActiveTab(tab);
-    if (push !== false) syncURL(!!push);
+    if (push !== false) {
+      syncURL(!!push);
+      window.__bqSound?.tab(tab.dataset.filter);
+    }
 
     const lockScroll = () => {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -2441,6 +2444,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const close = () => {
       if (!isOpen()) return;
+      window.__bqSound?.cue('sleeve', { rate: .84, gain: .8 });
       overlay.classList.remove('is-open');
       clearMedia();
       document.body.style.overflow = savedOverflow;
@@ -2459,6 +2463,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const show = (index, focus = false) => {
       if (!pool.length) return;
       const opening = !isOpen();
+      window.__bqSound?.cue(opening ? 'sleeve' : 'photo', { late: 900 });
       const ring = window.__bqRing(document.activeElement);
       if (opening) {
         lastFocus = document.activeElement;

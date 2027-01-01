@@ -813,6 +813,7 @@
       const finish = (html) => {
         t.classList.remove('is-typing');
         t.innerHTML = html.replace(/ و (?=\S)/g, '\u00a0و ');   // the lone «و» never starts a line, here as in add()
+        window.__bqSound?.cue('pop', { late: 600 });
         body.scrollTop = body.scrollHeight;
         persist();
         setPending(false);
@@ -861,6 +862,7 @@
     const send = (text, display) => {
       if (pending || !String(text).trim() || String(text).length > 1500) return;
       setPending(true);
+      window.__bqSound?.cue('sent', { late: 600 });
       add('me', display || text);
       botReply(text);
     };

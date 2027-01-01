@@ -13,7 +13,9 @@
    open around it and paper falls over the page. It plays once
    on a page: whole on the first page of a visit and on a page that is open at midnight, short on
    the pages after it. A click, a key or a scroll ends it; out of sight it waits; with reduced
-   motion only the sheet appears. "?newyear" plays it at once, to look at it before the day, and
+   motion only the sheet appears. Where the site is heard (js/sound.js) a chime rises with the
+   sheet, and every rocket and every burst is heard from its own side; in a page the browser still
+   keeps silent, the press that wakes the sound brings a fresh volley instead of ending the show. "?newyear" plays it at once, to look at it before the day, and
    takes nothing from the day itself.
 
    The script is part of a page only in the week around the turn (newYearSeason): for the rest of
@@ -123,7 +125,11 @@ export const NEW_YEAR_JS = String.raw`(() => {
     move(card, calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(18px) scale(.94)' }, { opacity: 1, transform: 'none' }], calm ? 400 : 850);
 
     const began = Date.now();
-    let closed = false, quiet = false, fading = false, sky = null, raf = 0, fit = null, left = full ? 6600 : 3800, since = began, hold = 0;
+    let closed = false, quiet = false, fading = false, sky = null, raf = 0, fit = null, left = full ? 6600 : 3800, since = began, hold = 0, woken = 0, volley = null;
+    const sound = () => window.__bqSound;
+    const heard = (name, o) => { if (!fading && sound() && sound().awake()) sound().cue(name, o); };
+    if (sound()) sound().ready(['newyear', 'rocket', 'firework']);
+    heard('newyear', { tuned: true, late: 900 });
     const listen = (on) => {
       ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach((type) => {
         if (on) window.addEventListener(type, hush, { capture: true, passive: true });
@@ -160,8 +166,24 @@ export const NEW_YEAR_JS = String.raw`(() => {
       const out = move(sky, [{ opacity: 1 }, { opacity: 0 }], 600);
       if (out) out.onfinish = end; else end();
     };
-    const hush = () => {
+    /* The first press in a page that is still silent lets it be heard. Unless it is on a control, the
+       greeting goes on and is heard too; the next press ends it. */
+    const wakes = (e) => e && e.type === 'pointerdown' && !woken && !closed && sound() && sound().asleep()
+      && !(e.target && e.target.closest && e.target.closest('a,button,input,textarea,select,summary,[role="button"]'));
+    const hush = (e) => {
       if (quiet || Date.now() - began < 900) return;
+      if (wakes(e)) {
+        woken = Date.now();
+        sound().cue('newyear', { tuned: true, late: 1500 });
+        left = Math.max(left - (woken - since), 4600);
+        since = woken;
+        clearTimeout(hold);
+        hold = setTimeout(close, left);
+        if (volley) volley();
+        return;
+      }
+      /* a finger that trembles on that press is not a scroll */
+      if (e && e.type === 'touchmove' && Date.now() - woken < 300) return;
       quiet = true;
       close();
       fade();
@@ -202,11 +224,18 @@ export const NEW_YEAR_JS = String.raw`(() => {
     const size = Math.max(.62, Math.min(1.2, Math.min(W, H) / 780)), tall = H > W * 1.15, pen = .9 + size * .45;
     const SPOTS = [[.2, .3], [.8, .26], [.5, .13], [.12, .46], [.88, .44], [.34, .19], [.66, .17], [.25, .37], [.75, .35], [.5, .11], [.17, .22], [.83, .2]];
     const TIMES = full ? [0, .45, .95, 1.6, 2.2, 2.8, 3.45, 4.05, 4.7, 4.82, 4.94, 5.06] : [0, .5, 1.1, 1.75];
-    queue = TIMES.map((at, i) => ({ at, x: (SPOTS[i][0] + rand(-.03, .03)) * W, y: (SPOTS[i][1] * (tall ? .74 : 1) + rand(-.02, .02)) * H, big: i > 8 ? 1.22 : rand(.82, 1.12) }));
+    const aim = (at, i) => ({ at, x: (SPOTS[i][0] + rand(-.03, .03)) * W, y: (SPOTS[i][1] * (tall ? .74 : 1) + rand(-.02, .02)) * H, big: i > 8 ? 1.22 : rand(.82, 1.12) });
+    queue = TIMES.map(aim);
     const count = Math.round(Math.max(36, Math.min(150, W / 10)) * (full ? 1 : .45));
     /* The paper leaves soon after the sheet: the short show lets it go sooner and faster. The show keeps
-       real time down to ten frames a second; slower than that, it fades after LIMIT in sight. */
-    const LIMIT = full ? 12500 : 7000;
+       real time down to ten frames a second; slower than that, it fades after limit in sight. */
+    let limit = full ? 12500 : 7000;
+    volley = () => {
+      limit = Math.max(limit, seen + 8000);
+      const from = Math.max(t + .5, queue.length ? queue[queue.length - 1].at + .5 : 0);
+      if (queue.length < 5) queue.push(...[0, .45, .9, 1.4, 1.52].map((at, i) => aim(from + at, i < 3 ? i : i + 6)));
+    };
+    const side = (x) => (x / W - .5) * 1.3;
     for (let i = 0; i < count; i++) bits.push({ at: rand(.4, full ? 3.8 : 1.1), x: rand(0, W), y: -14, vy: full ? rand(.15, .25) : rand(.2, .3), sway: rand(10, 30), f: rand(1.2, 2.6), p: rand(0, 6.28), rot: rand(0, 6.28), vr: rand(-2.6, 2.6), flip: rand(2, 5), s: rand(5, 9.5), kind: i % 4 });
     const drop = (list, i) => { list[i] = list[list.length - 1]; list.pop(); };
     const rise = (r, u) => { const e = 1 - Math.pow(1 - Math.max(0, u), 3); return [r.x + (r.x1 - r.x) * e, H + 8 + (r.y1 - H - 8) * e]; };
@@ -225,15 +254,19 @@ export const NEW_YEAR_JS = String.raw`(() => {
       const gap = last ? now - last : 16, dt = Math.min(.1, gap / 1000);
       last = now; t += dt;
       seen += Math.min(gap, 250);
-      if (seen > LIMIT) fade();
-      while (queue.length && queue[0].at <= t) { const q = queue.shift(); rockets.push({ x: q.x + rand(-46, 46) * size, x1: q.x, y1: q.y, t: 0, T: rand(.62, .88), big: q.big }); }
+      if (seen > limit) fade();
+      while (queue.length && queue[0].at <= t) {
+        const q = queue.shift(), T = rand(.62, .88);
+        rockets.push({ x: q.x + rand(-46, 46) * size, x1: q.x, y1: q.y, t: 0, T, big: q.big });
+        heard('rocket', { rate: .6 / T, pan: side(q.x), gap: 0, late: 200 });
+      }
       g.clearRect(0, 0, W, H);
 
       g.globalAlpha = .8; g.lineWidth = pen + .3; g.beginPath();
       for (let i = rockets.length; i--;) {
         const r = rockets[i];
         r.t += dt;
-        if (r.t >= r.T) { drop(rockets, i); burst(r.x1, r.y1, r.big); continue; }
+        if (r.t >= r.T) { drop(rockets, i); burst(r.x1, r.y1, r.big); heard('firework', { rate: 1.32 - r.big * .3, gain: .3 + r.big * .55, pan: side(r.x1), gap: 0, late: 200 }); continue; }
         const from = rise(r, r.t / r.T - .05), to = rise(r, r.t / r.T);
         g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]);
       }

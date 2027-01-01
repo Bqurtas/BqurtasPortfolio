@@ -323,6 +323,7 @@
     if (!p) return;
     const wasOpen = isOpen();
     if (!wasOpen) lastTrigger = trigger || document.activeElement;
+    window.__bqSound?.cue(wasOpen ? 'photo' : 'sleeve', { late: 900 });
     current = index;
     renderProject(p, index);
     viewer.hidden = false;
@@ -355,6 +356,7 @@
      the idle reset, which set their own address. */
   const hide = () => {
     if (!isOpen()) return;
+    window.__bqSound?.cue('sleeve', { rate: .84, gain: .8 });
     viewer.classList.remove('is-open');
     viewer.setAttribute('aria-hidden', 'true');
     viewer.hidden = true;

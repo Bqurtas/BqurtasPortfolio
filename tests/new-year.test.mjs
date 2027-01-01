@@ -114,7 +114,7 @@ test('the pages print the year of Hewlêr, and the script travels only in the we
   assert.equal(newYearScript('abc', utc(2026, 11, 31)), '<script nonce="abc">' + NEW_YEAR_JS + '</script>');
   assert.ok(!/<\/script|`|\$\{/.test(NEW_YEAR_JS), 'the script is safe inside an inline element and a template');
   assert.ok(!/setAttribute\(\s*'style'|cssText|createElement\(\s*'style'|innerHTML|insertAdjacentHTML/.test(NEW_YEAR_JS), 'strict CSP: styles through CSSOM only');
-  assert.ok(NEW_YEAR_JS.length < 16000, 'a small script: ' + NEW_YEAR_JS.length);
+  assert.ok(NEW_YEAR_JS.length < 18000, 'a small script: ' + NEW_YEAR_JS.length);
 });
 
 test('a standalone page and a work page carry the year mark, and the script only in season', async () => {
@@ -448,6 +448,58 @@ test('the fireworks follow a turned window and never outstay their time', () => 
     assert.ok(slow.sky(), 'still playing after ' + frames + ' frames');
     slow.draw(1, 500); slow.finish();
     assert.equal(slow.sky(), null, 'faded after ' + (frames + 2) + ' frames');
+  }
+});
+
+test('the greeting is heard: a chime with the sheet, every rocket and every burst; a silent page is woken by the first press', () => {
+  const voice = (state) => ({ state, said: [], ready() {}, awake() { return this.state === 'awake'; }, asleep() { return this.state === 'asleep'; }, cue(name, options) { this.said.push([name, options]); } });
+  const day = (state) => { const page = open({ at: [2027, 0, 1, 10, 0, 0] }); page.voice = page.window.__bqSound = voice(state); page.advance(1); return page; };
+  const count = (page, name) => page.voice.said.filter(([said]) => said === name).length;
+  const press = (page, event = {}) => page.fire('window', 'pointerdown', { type: 'pointerdown', ...event });
+
+  const loud = day('awake');
+  assert.deepEqual(loud.voice.said.map(([name]) => name), ['newyear'], 'the chime rises with the sheet');
+  loud.draw(9);
+  assert.deepEqual([count(loud, 'rocket'), count(loud, 'firework')], [12, 12]);
+  const sides = loud.voice.said.filter(([name]) => name === 'firework').map(([, { pan }]) => pan);
+  assert.ok(Math.min(...sides) < -.3 && Math.max(...sides) > .3 && sides.every((pan) => Math.abs(pan) < 1), 'each from its own side');
+
+  // The browser keeps the page silent: nothing is heard until a press, which does not end the greeting.
+  const silent = day('asleep');
+  silent.draw(6.5);
+  silent.advance(5000);
+  assert.deepEqual(silent.voice.said, []);
+  press(silent);
+  silent.voice.state = 'awake';
+  silent.fire('window', 'touchmove', { type: 'touchmove' });
+  silent.finish();
+  assert.ok(silent.greeting(), 'it goes on');
+  assert.deepEqual(silent.holds(), [4600], 'long enough for the fresh volley');
+  silent.draw(4);
+  assert.deepEqual([count(silent, 'newyear'), count(silent, 'rocket'), count(silent, 'firework')], [1, 5, 5]);
+  silent.advance(1000);
+  press(silent);
+  silent.finish();
+  assert.deepEqual([silent.greeting(), silent.sky(), silent.listening()], [null, null, 0], 'the next press ends it');
+
+  // With most of the show still to come, the press only lets it be heard.
+  const soon = day('asleep');
+  soon.draw(1);
+  soon.advance(1000);
+  press(soon);
+  soon.voice.state = 'awake';
+  soon.draw(9);
+  assert.ok(count(soon, 'rocket') >= 8 && count(soon, 'rocket') <= 10, 'no second show on top of the first');
+
+  // A press on a control is for the page; and where the visitor turned the sound off, a press ends it as ever.
+  for (const [state, event] of [['asleep', { target: { closest: () => ({}) } }], ['off', {}]]) {
+    const page = day(state);
+    page.draw(1);
+    page.advance(1000);
+    press(page, event);
+    page.finish();
+    assert.equal(page.greeting(), null);
+    assert.deepEqual(page.voice.said, []);
   }
 });
 
