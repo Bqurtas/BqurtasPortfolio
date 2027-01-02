@@ -536,8 +536,8 @@ export const SITE_SCHEMA = {
             "Wednesday",
             "Thursday"
           ],
-          "opens": "10:00",
-          "closes": "18:00"
+          "opens": "09:00",
+          "closes": "16:00"
         }
       ],
       "knowsLanguage": [
