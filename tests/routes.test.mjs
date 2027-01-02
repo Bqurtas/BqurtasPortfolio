@@ -35,6 +35,15 @@ test('retired routes redirect to canonical destinations and preserve locale/quer
   assert.equal(studio.headers.get('location'), 'https://bqurtas.com/ar/contact');
 });
 
+test('/links opens the one list of his profiles on the designer\'s page', async () => {
+  for (const [path, target] of [['/links', '/bio#links'], ['/ku/links/', '/ku/bio#links'], ['/links?from=instagram', '/bio?from=instagram#links']]) {
+    const links = await runRoute(path);
+    assert.equal(links.status, 302, path);
+    assert.equal(links.headers.get('location'), 'https://bqurtas.com' + target, path);
+  }
+  assert.equal((await runRoute('/links/more')).status, 404);
+});
+
 test('unknown document routes are real noindex 404 responses', async () => {
   const response = await runRoute('/this-page-does-not-exist');
   assert.equal(response.status, 404);

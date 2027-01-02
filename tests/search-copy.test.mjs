@@ -90,6 +90,20 @@ test('the edge sends the search title, keeps the share title, and opens the tab 
   }
 });
 
+test('the home page begins with his name, his @ and the brand, and says what people search for', async (t) => {
+  const page = recordRewrites(t);
+  const place = { en: /Graphic Designer in Erbil, Kurdistan$/, ku: /دیزاینەری گرافیک لە هەولێر و کوردستان$/, ar: /مصمم جرافيك في أربيل وكردستان$/ };
+  for (const lang of LANGUAGES) {
+    const name = NAMES[lang] || 'Barakat Qurtas';
+    assert.equal((await visit(lang === 'en' ? '/' : '/' + lang)).status, 200);
+    const title = page.apply('title').content, words = page.apply('meta[name="description"]').attrs.content;
+    assert.ok(title.startsWith(`${name} (Bqurtas) | `) && [...title].length <= 68, `${lang}: ${title}`);
+    if (place[lang]) assert.match(title, place[lang]);
+    assert.ok(words.startsWith(name) && [...words].length >= 90 && [...words].length <= 160, `${lang}: description length ${[...words].length}`);
+    assert.ok(!PRESIDENCY.test(title + words), lang);
+  }
+});
+
 test('the current year is written only where it belongs', async () => {
   // The edge and main.js put the year into every [data-year]: whatever such an element holds is
   // replaced. The jobs of the Experience card carried their own dates in it and lost their text.

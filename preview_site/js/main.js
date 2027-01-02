@@ -2191,6 +2191,12 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(restorePortfolio, 80);
   }
   routerReady = true;   // from here on, language switches update the URL prefix
+  /* bqurtas.com/links comes here as /bio#links: the list of his profiles, once the room's papers have their places. */
+  if (startRoom === 'bio' && location.hash === '#links') {
+    window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.body.dataset.room === 'bio') window.__bqScrollPaperTarget?.(document.querySelector('.bio-connect-sheet'), { behavior: 'auto' });
+    })), { once: true });
+  }
 
   /* The figures rise on their own (clip, transform, blur) for most of a
      second. Polling getComputedStyle / getBoundingClientRect every frame, and

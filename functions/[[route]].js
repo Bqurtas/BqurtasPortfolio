@@ -62,13 +62,13 @@ const OG = {"en":{"home":{"t":"Barakat Qurtas | Design • Printing • Advertis
 // Keep the existing route metadata above for portfolio rooms, while making every
 // language homepage useful to both people and search/answer engines before JS.
 const HOME_SEO = {
-  en: { t: 'Graphic Designer in Erbil, Kurdistan | Barakat Qurtas', d: 'Barakat Qurtas is a Kurdish graphic designer in Erbil, Kurdistan, Iraq, creating brand identities, logos, posters, books, advertising and motion design.' },
-  ku: { t: 'دیزاینەری گرافیک لە هەولێر و کوردستان | بەرەکات قورتاس', d: 'بەرەکات قورتاس دیزاینەرێکی گرافیکی کوردە لە هەولێری کوردستان، عێراق؛ پسپۆڕ لە براند، لۆگۆ، پۆستەر، بەرگی کتێب، بانگەشە و مۆشن گرافیک.' },
-  kmr: { t: 'Sêwirmendê Grafîk li Hewlêr û Kurdistanê | Barakat Qurtas', d: 'Barakat Qurtas sêwirmendekî grafîk ê Kurd e li Hewlêr, Kurdistan, Iraq; pisporê nasnameya brandê, logo, poster, pirtûk, reklam û motion design.' },
-  ar: { t: 'مصمم جرافيك في أربيل وكردستان | بركات قرطاس', d: 'بركات قرطاس مصمم جرافيك كردي في أربيل، كردستان العراق، متخصص في الهوية البصرية والشعارات والملصقات وأغلفة الكتب والإعلان والموشن جرافيك.' },
-  tr: { t: 'Erbil ve Kürdistan Grafik Tasarımcısı | Barakat Qurtas', d: 'Barakat Qurtas; Erbil, Irak Kürdistanı’nda marka kimliği, logo, afiş, kitap kapağı, reklam ve motion tasarım konusunda uzman Kürt grafik tasarımcıdır.' },
-  fr: { t: 'Graphiste à Erbil, Kurdistan | Barakat Qurtas', d: 'Barakat Qurtas est un graphiste kurde basé à Erbil, au Kurdistan irakien, spécialisé en identité de marque, logos, affiches, édition, publicité et motion design.' },
-  sv: { t: 'Grafisk designer i Erbil, Kurdistan | Barakat Qurtas', d: 'Barakat Qurtas är en kurdisk grafisk designer i Erbil, irakiska Kurdistan, specialiserad på varumärken, logotyper, affischer, böcker, reklam och motion design.' }
+  en: { t: 'Barakat Qurtas (Bqurtas) | Graphic Designer in Erbil, Kurdistan', d: 'Barakat Qurtas, an international Kurdish design brand. Graphic designer in Erbil, Kurdistan, Iraq: brand identity, logos, posters, books, ads and motion.' },
+  ku: { t: 'بەرەکات قورتاس (Bqurtas) | دیزاینەری گرافیک لە هەولێر و کوردستان', d: 'بەرەکات قورتاس، براندێکی کوردیی نێودەوڵەتی لە بواری دیزایندا. دیزاینەری گرافیک لە هەولێر، کوردستان، عێراق: براند، لۆگۆ، پۆستەر، بەرگی کتێب، بانگەشە و مۆشن.' },
+  kmr: { t: 'Barakat Qurtas (Bqurtas) | Sêwirmendê Grafîk li Hewlêr û Kurdistanê', d: 'Barakat Qurtas, markaya sêwiranê ya kurdî ya navneteweyî. Sêwirmendê grafîk li Hewlêr, Kurdistan, Iraq: nasnameya brandê, logo, poster, pirtûk, reklam û motion.' },
+  ar: { t: 'بركات قرطاس (Bqurtas) | مصمم جرافيك في أربيل وكردستان', d: 'بركات قرطاس، علامة كردية دولية في التصميم. مصمم جرافيك في أربيل، كردستان العراق: الهوية البصرية والشعارات والملصقات وأغلفة الكتب والإعلان والموشن جرافيك.' },
+  tr: { t: 'Barakat Qurtas (Bqurtas) | Erbil ve Kürdistan Grafik Tasarımcısı', d: 'Barakat Qurtas, uluslararası Kürt tasarım markası. Erbil, Irak Kürdistanı’nda grafik tasarımcı: marka kimliği, logo, afiş, kitap kapağı, reklam ve motion.' },
+  fr: { t: 'Barakat Qurtas (Bqurtas) | Graphiste à Erbil, Kurdistan', d: 'Barakat Qurtas, marque kurde internationale de design. Graphiste à Erbil, Kurdistan irakien : identité de marque, logos, affiches, livres, publicité et motion.' },
+  sv: { t: 'Barakat Qurtas (Bqurtas) | Grafisk designer i Erbil, Kurdistan', d: 'Barakat Qurtas, internationellt kurdiskt designvarumärke. Grafisk designer i Erbil, irakiska Kurdistan: varumärke, logotyper, affischer, böcker, reklam, motion.' }
 };
 Object.keys(HOME_SEO).forEach((lang) => { if (OG[lang]) OG[lang].home = HOME_SEO[lang]; });
 
@@ -564,6 +564,13 @@ export async function onRequest(context) {
       return Response.redirect(url.toString(), 301);
     }
     return untransformedDocument(request, await next());
+  }
+  /* /links, a short address to give: the one list of all his profiles, on the designer's page (js/main.js opens it there). */
+  const links = /^(\/(?:ku|kmr|ar|fr|tr|sv))?\/links\/?$/.exec(url.pathname);
+  if (links) {
+    url.pathname = (links[1] || '') + '/bio';
+    url.hash = 'links';
+    return Response.redirect(url.toString(), 302);
   }
   const redirectPath = retiredRedirectPath(url.pathname);
   if (redirectPath) {
