@@ -72,6 +72,8 @@ test('video catalogue keeps its exact dimensions and only its own first-party fr
     { path: 'Videos/Videos1.mp4', width: 406, height: 720, poster: '/assets/thumbs/Videos/Videos1.jpg' },
     { path: 'Videos/Videos2.mp4', width: 720, height: 406, poster: 'https://outside.example/Videos2.jpg' },
     { path: 'Videos/Videos3.mp4', width: 720, height: 720, poster: '/assets/thumbs/Videos/Videos1.jpg' },
+    { path: 'Videos/Videos4.mp4', width: 720, height: 720, poster: '/assets/thumbs/Videos/Videos4.cover.jpg' },
+    { path: 'Videos/Videos5.mp4', width: 720, height: 720, poster: '/assets/thumbs/Videos/Videos4.cover.jpg' },
   ] }));
   await gallery.loadManifest();
   const items = gallery.items('video');
@@ -80,6 +82,8 @@ test('video catalogue keeps its exact dimensions and only its own first-party fr
   assert.equal(items[0].height, 720);
   assert.equal(items[1].poster, '', 'unrelated origins must not introduce card requests');
   assert.equal(items[2].poster, '', 'another film’s frame must not stand in for this film');
+  assert.equal(items[3].poster, '/assets/thumbs/Videos/Videos4.cover.jpg', 'the cover in his brand stands for its film');
+  assert.equal(items[4].poster, '', 'and for no other');
 });
 
 test('images and films use first-party media with local thumbnails and one GitHub fallback', async () => {

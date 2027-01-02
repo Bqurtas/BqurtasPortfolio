@@ -40,6 +40,7 @@ function video(index = 1) {
     dataset: { src: `/media/Videos/Videos${index}.mp4` },
     addEventListener(name, callback) { listeners.set(name, callback); },
     emit(name) { listeners.get(name)?.(); },
+    loads: 0, load() { this.loads++; },
     play() { this.paused = false; this.plays++; return Promise.resolve(); },
     pause() { this.paused = true; this.pauses++; this.emit('pause'); },
   };
@@ -116,6 +117,23 @@ test('late poster success does not pause or stop tracking a preview already play
   assert.equal(media.paused, false);
   assert.equal(playback.targets.has(media), true);
   assert.equal(media.plays, 1);
+});
+
+test('a film that was looked into closes again with its cover', () => {
+  const { controller, instances: [prefetch], posters } = setup();
+  const media = video(), bare = video(2);
+  media.dataset.poster = '/assets/thumbs/Videos/Videos1.cover.jpg';
+  controller.observe(media);
+  prefetch.emit([intersects(media)]);
+  posters[0].emit('load');
+  controller.pause(media);
+  assert.equal(media.loads, 0, 'a film that never played keeps its cover without a request');
+  controller.play(media);
+  controller.pause(media);
+  assert.deepEqual([media.paused, media.loads], [true, 1]);
+  controller.play(bare);
+  controller.pause(bare);
+  assert.equal(bare.loads, 0, 'a film without a picture stays at the frame it shows');
 });
 
 test('video prefetch uses the clipped gallery root and its sized card frame', () => {

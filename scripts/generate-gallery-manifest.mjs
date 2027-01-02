@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { IMAGE_FILE_PREFIXES, withStableImageIndices } from '../functions/_gallery-update.js';
+import { IMAGE_FILE_PREFIXES, videoCoverPath, videoPosterPath, withStableImageIndices } from '../functions/_gallery-update.js';
 export { IMAGE_FILE_PREFIXES } from '../functions/_gallery-update.js';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -174,8 +174,9 @@ export function withImagePublicationDates(manifest, root = projectRoot) {
 }
 
 /* Video records carry what the work pages and the video sitemap need:
-   date (first commit), duration (seconds) and the poster frame stored at
-   assets/thumbs/Videos/<name>.jpg. Gallery cards ignore these fields. */
+   date (first commit), duration (seconds) and the poster: the cover in his
+   brand (assets/thumbs/Videos/<name>.cover.jpg) or, without one, the film's
+   own frame (<name>.jpg). */
 export async function withVideoMetadata(manifest, root = projectRoot) {
   const videos = [];
   for (const record of manifest.videos) {
@@ -186,8 +187,8 @@ export async function withVideoMetadata(manifest, root = projectRoot) {
     // An unreadable file keeps its recorded length rather than losing it.
     let duration = Number.isFinite(knownDuration) && knownDuration > 0 ? knownDuration : 0;
     try { duration = mp4Duration(await readFile(path.join(root, record.path))) || duration; } catch (error) {}
-    const posterPath = `assets/thumbs/${record.path.replace(/\.mp4$/i, '.jpg')}`;
-    const poster = existsSync(path.join(root, 'preview_site', posterPath)) ? `/${posterPath}` : '';
+    const poster = [videoCoverPath(record.path), videoPosterPath(record.path)]
+      .find((file) => existsSync(path.join(root, 'preview_site', file))) || '';
     videos.push({ ...base, ...(date ? { date } : {}), ...(duration ? { duration } : {}), ...(poster ? { poster } : {}) });
   }
   return { ...manifest, videos };

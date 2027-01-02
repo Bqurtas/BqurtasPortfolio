@@ -94,7 +94,7 @@ export function namesOf(record) {
 export const nameIn = (item, lang) => (item.names ? item.names[lang === 'ku' || lang === 'ar' ? 0 : 1] : '');
 export const titleOf = (item) => nameIn(item, 'en') || displayTitle(item.coll, item.index);
 /* The day a visitor last found something new on a work's page: its first day, or its name's. */
-export const changedOn = (item) => [item.date.slice(0, 10), item.named].sort().pop();
+export const changedOn = (item) => [item.date.slice(0, 10), item.named, item.covered].sort().pop();
 export const extensionOf = (path) => (String(path).match(/\.([a-z0-9]+)$/i) || [, ''])[1].toLowerCase();
 export const mediaType = (path) => MEDIA_TYPES[extensionOf(path)] || '';
 export const isVideoPath = (path) => /^video\//.test(mediaType(path));
@@ -176,6 +176,8 @@ export function catalogFromManifest(manifest) {
     const item = {
       coll, index, path: record.path, folder, file,
       names, named: names && /^\d{4}-\d{2}-\d{2}$/.test(record.named) ? record.named : '',
+      // The day a film got the cover in his brand.
+      covered: /^\d{4}-\d{2}-\d{2}$/.test(record.covered) ? record.covered : '',
       width: record.width, height: record.height,
       hash: typeof record.hash === 'string' && /^[0-9a-f]{16}$/.test(record.hash) ? record.hash : '',
       canonical: null, better: null,

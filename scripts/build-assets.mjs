@@ -15,6 +15,7 @@ import { generateFontAssets } from './fingerprint-font-assets.mjs';
 import { generateIconStyles, useSubsetIconStyles } from './subset-icon-styles.mjs';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
 import { catalogFromManifest, titleOf } from '../functions/_gallery-catalog.js';
+import { videoPosterPath } from '../functions/_gallery-update.js';
 import { buildI18nRuntime } from './build-i18n-runtime.mjs';
 import { dateSitemap } from './route-dates.mjs';
 import { pruneDeadCss, siteNames } from './css-prune.mjs';
@@ -172,8 +173,10 @@ export async function fingerprintVersionedLocalAssets(source, root = siteRoot) {
    page's language; this is what a crawler and a visitor without scripts read. Decorative
    pictures (an empty text) and every other picture stay as they are. */
 export function nameWorkPictures(html, manifest) {
+  // A film is known by its cover and by its own frame: the cinema of the design room shows the frames.
   const works = new Map([...catalogFromManifest(manifest).byPath.values()]
-    .map((work) => [(work.poster || `/assets/thumbs/${work.path}`).slice(1), work]));
+    .flatMap((work) => (work.type === 'video' ? [work.poster, videoPosterPath(work.path)] : [`/assets/thumbs/${work.path}`])
+      .map((file) => [file.slice(1), work])));
   const escape = (text) => text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]));
   return html.replace(/<img\b[^>]*>/g, (tag) => {
     const work = works.get(tag.match(/\ssrc="\/?([^"?]+)/)?.[1]);

@@ -269,10 +269,12 @@ test('numbering continues past files on disk and deleted films, and a repeat pub
 
 test('deleting a film removes its MP4, poster and record, and keeps both watermarks', async (t) => {
   const f = gitFixture(t, { videos:[videoRecord(1), videoRecord(2), videoRecord(3)] });
+  for (const n of [2, 3]) f.tree.set(`preview_site/assets/thumbs/Videos/Videos${n}.cover.jpg`, 'c'.repeat(40));
   const result = await handleGithubWork({ action:'delete', path:'Videos/Videos3.mp4', sha:OTHER_SHA }, ENV);
   assert.equal(result.status, 200);
   assert.equal(f.tree.has('Videos/Videos3.mp4'), false);
-  assert.equal(f.tree.has('preview_site/assets/thumbs/Videos/Videos3.jpg'), false);
+  for (const end of ['', '.cover']) assert.equal(f.tree.has(`preview_site/assets/thumbs/Videos/Videos3${end}.jpg`), false, `its picture${end}`);
+  assert.equal(f.tree.has('preview_site/assets/thumbs/Videos/Videos2.cover.jpg'), true, 'the cover of another film stays');
   assert.equal(f.commit.message, 'Remove gallery video Videos/Videos3.mp4');
   assert.deepEqual(f.manifest.videos.map(item => [item.path, item.index]), [['Videos/Videos1.mp4', 1], ['Videos/Videos2.mp4', 2]]);
   assert.equal(f.manifest.videoIndexHighWater, 3);

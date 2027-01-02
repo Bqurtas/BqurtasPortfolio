@@ -3,7 +3,7 @@
 import { json, keyedDigest, readRequestBytes, RequestInputError, secretEqual } from './_session.js';
 import {
   IMAGE_FILE_PREFIXES, updateGalleryManifest, withStableImageIndices,
-  VIDEO_FILE_PREFIX, VIDEO_FOLDER, VIDEO_PATH, updateVideoManifest, withStableVideoIndices
+  VIDEO_FILE_PREFIX, VIDEO_FOLDER, VIDEO_PATH, updateVideoManifest, videoCoverPath, videoPosterPath, withStableVideoIndices
 } from '../_gallery-update.js';
 
 const REPOSITORY = 'Bqurtas/BqurtasPortfolio';
@@ -421,8 +421,9 @@ async function mutateVideo(env, body, action) {
       if (!currentSha) throw new GithubWorkError('studio-github-not-found', 409);
       if (currentSha !== body.sha.toLowerCase()) throw new GithubWorkError('studio-github-conflict', 409);
       changes.push({ path, mode:'100644', type:'blob', sha:null });
-      const poster = `preview_site/assets/thumbs/${path.replace(/\.mp4$/, '.jpg')}`;
-      if (snapshot.entries.has(poster)) changes.push({ path:poster, mode:'100644', type:'blob', sha:null });
+      for (const poster of [videoPosterPath(path), videoCoverPath(path)].map(file => `preview_site${file}`)) {
+        if (snapshot.entries.has(poster)) changes.push({ path:poster, mode:'100644', type:'blob', sha:null });
+      }
     }
     let manifest;
     try {

@@ -165,8 +165,8 @@ window.BQ_GALLERY = {
           height: record.height,
           name: named(record) || nameByHash.get(record.hash) || null,
           hash: record.hash,
-          // Only the exact first-party frame generated for this film is used.
-          poster: record.poster === `/assets/thumbs/${record.path.replace(/\.(mp4|webm|mov)$/i, '.jpg')}`
+          // Only this film's own picture is used: its cover, or the frame generated for it.
+          poster: ['.cover.jpg', '.jpg'].some(end => record.poster === `/assets/thumbs/${record.path.replace(/\.(mp4|webm|mov)$/i, end)}`)
             ? record.poster : '',
         });
       });
@@ -274,7 +274,10 @@ window.BQ_GALLERY = {
     const pause = (video) => {
       if (!video) return;
       stopWatchingPlayback(video);
-      if (!video.paused) video.pause();
+      if (video.paused) return;
+      video.pause();
+      // A film that has been looked into closes again: its cover comes back, not the frame it stopped at.
+      if (posterLoads.get(video) === 'ready') video.load?.();
     };
     const canObserve = typeof IntersectionObserver === 'function';
     const stopWatchingPrefetch = (video) => {

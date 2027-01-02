@@ -31,7 +31,8 @@
    between the head of the sheet and the name.
    functions/_share-cover-list.js says which picture each of these
    covers shows. A work that is newer than its cover is shared with
-   its own picture until this has run again (--works).
+   its own picture until this has run again (--works). A film with the cover of
+   his brand brings its share picture with it: it is listed here, never drawn.
 
    Browsers and apps keep a picture under its address. After a redraw
    raise the number behind it (?v=) where the covers are named:
@@ -330,7 +331,8 @@ function plates() {
   return [
     ...Object.values(byColl).flat().filter((item) => !item.canonical && pictureOf(item) && (item.type === 'image' || item.poster)).map((item) => ({
       list: 'WORK_COVERS', key: `${item.coll}/${item.index}`, seen: pictureOf(item), width: item.width, height: item.height,
-      picture: item.type === 'video' ? path.join(siteRoot, item.poster) : path.join(projectRoot, item.path), file: `covers/works/${item.coll}-${item.index}.jpg`
+      picture: item.type === 'video' ? path.join(siteRoot, item.poster) : path.join(projectRoot, item.path), file: `covers/works/${item.coll}-${item.index}.jpg`,
+      given: Boolean(item.covered)
     })),
     ...behanceCatalogue(read('behance/projects.json')).projects.filter((project) => project.cover && projectPictureOf(project)).map((project) => ({
       list: 'PROJECT_COVERS', key: project.id, seen: projectPictureOf(project), width: project.cover.w, height: project.cover.h,
@@ -711,6 +713,7 @@ async function main() {
     for (const plate of plates()) {
       lists[plate.list][plate.key] = plate.seen;
       const drawn = now[plate.list]?.[plate.key] === plate.seen && existsSync(path.join(siteRoot, 'assets', plate.file));
+      if (plate.given) continue;
       if (someWorks ? someWorks.includes(String(plate.key)) : works === 'all' || !drawn) jobs.push({ ...plate, label: plate.key, html: () => plateHtml(plate), quality: 84 });
     }
   } else {

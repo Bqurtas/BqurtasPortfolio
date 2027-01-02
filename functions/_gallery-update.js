@@ -83,13 +83,16 @@ export function updateGalleryManifest(manifest, change) {
 }
 
 /* Films live in the repository's Videos folder as VideosN.mp4, with a poster
-   frame at assets/thumbs/Videos/VideosN.jpg. Like images, every record gets an
+   frame at assets/thumbs/Videos/VideosN.jpg and, once it is made, the cover in
+   his brand beside it (VideosN.cover.jpg, shown in the frame's place; the record
+   then says the day: "covered"). Like images, every record gets an
    explicit index so /design/video/<n> never moves when another film is
    removed, and both watermarks survive deletion. Image records are untouched. */
 export const VIDEO_FOLDER = 'Videos';
 export const VIDEO_FILE_PREFIX = 'Videos';
 export const VIDEO_PATH = /^Videos\/Videos([1-9][0-9]*)\.mp4$/;
 export const videoPosterPath = path => `/assets/thumbs/${path.replace(/\.mp4$/i, '.jpg')}`;
+export const videoCoverPath = path => `/assets/thumbs/${path.replace(/\.mp4$/i, '.cover.jpg')}`;
 
 export function withStableVideoIndices(manifest) {
   if (!manifest || !Array.isArray(manifest.images) || !Array.isArray(manifest.videos)) throw new Error('Invalid gallery manifest');

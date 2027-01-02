@@ -32,7 +32,7 @@ export const ASSET_VERSIONS = {
   "/js/chat-kb.min.js": "92385b83bf0a",
   "/js/enhance.v420.min.js": "3f2cd151fdec",
   "/js/film.min.js": "f37761ca6836",
-  "/js/gallery.v420.min.js": "755bfc1b225c",
+  "/js/gallery.v420.min.js": "3bb25f0be151",
   "/js/hero-work-trail.min.js": "ae74bb6951a0",
   "/js/i18n-more.min.js": "af585b0bf01e",
   "/js/i18n.v420.min.js": "78879355ab83",

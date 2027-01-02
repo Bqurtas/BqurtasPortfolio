@@ -23,10 +23,10 @@ function stamp(text) {
 }
 
 /* The picture of a work in eight letters: the hash of its bytes, or for a film, which has none,
-   everything the manifest says about it. */
+   everything the manifest says about it (with the day of its cover, once it has one). */
 export function pictureOf(item) {
   if (item.type !== 'video') return item.hash.slice(0, 8);
-  return stamp([item.path, item.width, item.height, item.duration, item.date, item.poster].join('|'));
+  return stamp([item.path, item.width, item.height, item.duration, item.date, item.poster].concat(item.covered || []).join('|'));
 }
 /* Behance's own stamp on the cover (…/cover.webp?v=<12 hex>). */
 export const projectPictureOf = (project) => (/\?v=([0-9a-f]{12})$/.exec(project.cover ? project.cover.src : '') || [, ''])[1];
