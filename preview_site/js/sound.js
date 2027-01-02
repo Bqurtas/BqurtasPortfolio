@@ -234,10 +234,10 @@
   /* The files of the first press are here before it: on a phone's line a sound fetched only when it is
      wanted came too late, and the press that woke the page was not heard at all. */
   const files = new Map();    // name -> its bytes, here or on their way
-  const fetched = (name) => {
+  const fetched = (name, priority = 'auto') => {
     const known = files.get(name);
     if (known) return known;
-    const file = fetch((TAKES[name] || LOOPS[name])[0])
+    const file = fetch((TAKES[name] || LOOPS[name])[0], { priority })
       .then((response) => { if (!response.ok) throw new Error('sound-unavailable'); return response.arrayBuffer(); });
     /* offline for a moment: asked again a little later, not on every frame */
     file.catch(() => { setTimeout(() => files.delete(name), 15000); });
@@ -248,7 +248,7 @@
     const known = clips.get(name);
     if (known) return known;
     const clip = { buffer: null, ready: null };
-    clip.ready = fetched(name)
+    clip.ready = fetched(name, 'high')
       .then((bytes) => new Promise((done, fail) => { ac.decodeAudioData(bytes, done, fail); }))
       .then((buffer) => { clip.buffer = buffer; });
     clip.ready.catch(() => { setTimeout(() => { clips.delete(name); files.delete(name); }, 15000); });
@@ -256,11 +256,11 @@
     return clip;
   };
   /* recordings that a moment close by will need: opened now, or as soon as the page may be heard */
-  let early = false;          // the page has loaded: the first sounds may be fetched
+  let early = false;          // the page is on the screen: the first sounds may be fetched
   const ready = (names) => {
     if (awake()) { names.forEach(load); return; }
     WARM.push(...names);
-    if (early) names.forEach(fetched);
+    if (early) names.forEach((name) => fetched(name, 'low'));
   };
   const needs = (score) => [score.pin, score.rest, score.loop?.[0], ...(score.at || []).map((mark) => mark[1]), ...(score.also || [])].filter(Boolean);
   const prepare = (score) => needs(score).forEach(load);
@@ -534,13 +534,12 @@
   };
   const idle = (work) => (window.requestIdleCallback || setTimeout)(work);
   if (on && allowed()) idle(start);
-  /* what the first press may ask for, once the page itself has come */
-  const foresee = () => {
+  /* What the first press may ask for, as soon as the page is on the screen and behind everything else it
+     fetches: on a phone's line its pictures take ten seconds more, and nobody waits that long to press. */
+  setTimeout(idle, 1200, () => {
     early = on && !navigator.connection?.saveData;
-    if (early) [...WARM, ...[...around].flatMap(needs)].forEach(fetched);
-  };
-  if (d.readyState === 'complete') idle(foresee);
-  else window.addEventListener('load', () => idle(foresee), { once: true });
+    if (early) [...WARM, ...[...around].flatMap(needs)].forEach((name) => fetched(name, 'low'));
+  });
 
   window.__bqSound = { cue, hold, scene, arrive, tab, ready, hush, set, awake, asleep };
 })();

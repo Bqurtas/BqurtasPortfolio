@@ -92,11 +92,11 @@ const visit = async (kept = {}) => {
   }
   const control = (selector) => { const own = []; const it = { own, setAttribute() {}, addEventListener: (type, work) => own.push(work), closest: (wanted) => (wanted.split(', ').includes(selector) ? it : null) }; return it; };
   const button = control('#soundToggleM'), link = control('a[href]');
-  const document = { documentElement: { dataset: {} }, readyState: 'complete', hidden: false, getElementById: (id) => (id === 'soundToggleM' ? button : null), addEventListener: (type, work) => (listeners[type] ||= []).push(work) };
+  const document = { documentElement: { dataset: {} }, readyState: 'interactive', hidden: false, getElementById: (id) => (id === 'soundToggleM' ? button : null), addEventListener: (type, work) => (listeners[type] ||= []).push(work) };
   const navigator = { audioSession: { type: 'auto' } };
   const fetch = async (address) => { const name = address.split('/').pop().split('.')[0]; asked.push(name); return { ok: true, arrayBuffer: async () => ({ name }) }; };
   const later = (work, ms = 0, ...rest) => setTimeout(work, ms / 50, ...rest);
-  const rest = () => new Promise((done) => setTimeout(done, 20));
+  const rest = (ms = 20) => new Promise((done) => setTimeout(done, ms));
   const window = { AudioContext, fetch, addEventListener() {}, matchMedia: () => ({ matches: true }) };
   Function('window', 'document', 'navigator', 'localStorage', 'performance', 'fetch', 'setTimeout', 'HTMLMediaElement', source)(window, document, navigator,
     { getItem: (key) => kept[key] ?? null, setItem: (key, value) => { kept[key] = value; } }, { now: () => now }, fetch, later, class {});
@@ -108,7 +108,7 @@ const visit = async (kept = {}) => {
     await rest();
     now += 1000;
   };
-  await rest();
+  await rest(60);
   return { contexts, asked, heard, kept, button, link, press, session: navigator.audioSession, sound: () => document.documentElement.dataset.sound };
 };
 
