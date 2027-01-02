@@ -9476,41 +9476,33 @@ html body .sound-btn .sound-cross,
 html[data-sound="off"] body .sound-btn .sound-waves { display: none; }
 html[data-sound="off"] body .sound-btn .sound-cross { display: inline; }
 
-/* The phone's bar holds eight controls since then. From 416px the row keeps its full size (400px
-   with its air). Below that the circles and the gaps give way together, still in one row, and the
-   smallest screens keep their two rows, now four and four. */
-@media (min-width: 361px) and (max-width: 415px) {
+/* The phone's bar holds eight controls since then, and they stand close together (owner, the same day):
+   the bar is as long as its icons need, in the middle, with air on both sides. The circles give way only
+   under 344px, and the smallest screens keep their two rows, now four and four. */
+@media (min-width: 281px) and (max-width: 520px) {
   html.bq-compact body .mobilebar.mobilebar,
   html.bq-compact[dir="rtl"] body .mobilebar.mobilebar {
-    --bq-dock-dot: min(40px, calc((100vw - 108px) / 7));
-    padding: 0 7px !important;
-    gap: 4px !important;
-  }
-  html.bq-compact body .mobilebar.mobilebar > .mobilebar-cta.mobilebar-cta { margin-inline: 4px !important; }
-}
-@media (min-width: 281px) and (max-width: 360px) {
-  html.bq-compact body .mobilebar.mobilebar,
-  html.bq-compact[dir="rtl"] body .mobilebar.mobilebar {
-    --bq-dock-dot: clamp(30px, calc((100vw - 37px) / 8), 36px);
+    --bq-dock-dot: clamp(30px, calc((100vw - 72px) / 8), 34px);
     width: auto !important;
+    padding: 0 6px !important;
+    gap: 2px !important;
   }
-  html.bq-compact body .mobilebar.mobilebar > .mobilebar-cta.mobilebar-cta {
-    width: var(--bq-dock-dot) !important;
-    min-width: var(--bq-dock-dot) !important;
-    max-width: var(--bq-dock-dot) !important;
-    height: var(--bq-dock-dot) !important;
-    min-height: var(--bq-dock-dot) !important;
-    flex: 0 0 var(--bq-dock-dot) !important;
-  }
-}
-@media (min-width: 281px) and (max-width: 415px) {
   html.bq-compact body .mobilebar.mobilebar :is(.mobilebar-pop-wrap, .mobilebar-btn, #menuToggle) {
     width: var(--bq-dock-dot) !important;
     min-width: var(--bq-dock-dot) !important;
     max-width: var(--bq-dock-dot) !important;
-    height: var(--bq-dock-dot) !important;
-    min-height: var(--bq-dock-dot) !important;
+    height: 38px !important;
+    min-height: 38px !important;
     flex: 0 0 var(--bq-dock-dot) !important;
+  }
+  html.bq-compact body .mobilebar.mobilebar > .mobilebar-cta.mobilebar-cta {
+    width: calc(var(--bq-dock-dot) + 6px) !important;
+    min-width: calc(var(--bq-dock-dot) + 6px) !important;
+    max-width: calc(var(--bq-dock-dot) + 6px) !important;
+    height: calc(var(--bq-dock-dot) + 6px) !important;
+    min-height: calc(var(--bq-dock-dot) + 6px) !important;
+    flex: 0 0 calc(var(--bq-dock-dot) + 6px) !important;
+    margin-inline: 3px !important;
   }
 }
 

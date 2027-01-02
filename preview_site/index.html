@@ -12,7 +12,7 @@
   <link rel="preload" as="style" href="css/modern-framer.min.css?v=a4108a7b1ed8" />
   <link rel="preload" as="style" href="css/fonts.css?v=71055d00af3a" />
   <link rel="preload" as="style" href="css/experience.min.css?v=f9a272c2fe65" />
-  <link rel="preload" as="style" href="css/polish.min.css?v=3dafe1090d90" />
+  <link rel="preload" as="style" href="css/polish.min.css?v=0db6f299aa13" />
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
@@ -1208,7 +1208,7 @@
   <link rel="stylesheet" href="css/fonts.css?v=71055d00af3a">
   <link rel="stylesheet" href="css/experience.min.css?v=f9a272c2fe65">
   <!-- Polish overlay. Last in the cascade so it can be dropped without touching the sheets. -->
-  <link rel="stylesheet" href="css/polish.min.css?v=3dafe1090d90">
+  <link rel="stylesheet" href="css/polish.min.css?v=0db6f299aa13">
   <link rel="stylesheet" href="css/recent-work.min.css?v=ea26eaaf128c">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
   <link rel="stylesheet" href="css/film.min.css?v=a01d318c5627">
@@ -3994,7 +3994,7 @@
   <script type="module" src="js/recent-work.min.js?v=5660908b334f"></script>
   <script defer src="js/film.min.js?v=f37761ca6836"></script>
   <script defer src="js/hero-work-trail.min.js?v=ae74bb6951a0"></script>
-  <script defer src="js/sound.min.js?v=806f8b9f7715"></script>
+  <script defer src="js/sound.min.js?v=522cb96c44c2"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
        still receive them immediately. This removes their database/GitHub work
@@ -4187,7 +4187,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=b928222b385f', { updateViaCache: 'none' })
+            .register('/sw.js?v=98e1099e0770', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

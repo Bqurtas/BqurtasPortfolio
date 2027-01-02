@@ -5,9 +5,10 @@
    the menu bar (#soundToggle on the dock, #soundToggleM on the phone's bar) turns it off, and
    that choice is kept.
 
-   A browser lets a page be heard only after the visitor's first click, tap or key (scrolling does
-   not count). Until then nothing is fetched and nothing plays; from that moment on everything does.
-   A browser that has played these sounds before is asked at once on the next visit.
+   It begins by itself (owner, the same day, for the iPhone). A browser lets a page be heard only
+   after the visitor's first click, tap or key (scrolling does not count), and no site can change
+   that; so the first sounds are fetched while the page is still silent, that first press is heard
+   at once, and from then on everything is. Where a browser or an app allows more, it begins sooner.
 
    - main.js (createScene) reports every frame of every scene card to scene(); SCORE says what that
      card sounds like: `loop` is held while its own drawing moves, `at` are the moments of its time
@@ -180,6 +181,8 @@
   const last = new Map();     // name -> when it was last heard
   let voices = 0;
   let quiet = false;          // an article is read aloud, or a film plays with its sound
+  /* a phone's small loudspeaker gives back less of every sound */
+  const FULL = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 1.4 : 1;
   const awake = () => Boolean(on && ac && ac.state === 'running');
   const asleep = () => on && !awake();   // it waits for the visitor's first press
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -187,7 +190,7 @@
   const build = () => {
     ac = new Context({ latencyHint: 'interactive' });
     bus = ac.createGain();
-    bus.gain.value = quiet ? 0 : 1;
+    bus.gain.value = quiet ? 0 : FULL;
     /* several sounds at once never grow past a comfortable level */
     const limiter = ac.createDynamicsCompressor();
     limiter.threshold.value = -14;
@@ -200,10 +203,10 @@
     ac.addEventListener?.('statechange', begun);
     share();
   };
-  /* Safari: these sounds stand beside the music the visitor is playing and follow the phone's silent
-     switch; an article being read or a film does neither. */
+  /* Safari: left to itself it keeps sounds like these silent on every iPhone whose silent switch is on.
+     They are always on, so they play as a film does; only the button turns them off. */
   const share = () => {
-    try { if (navigator.audioSession) navigator.audioSession.type = quiet ? 'auto' : 'ambient'; } catch (error) { /* not offered */ }
+    try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (error) { /* not offered */ }
   };
   let warm = false;
   let waiting = null;   // asked for while the page was still silent: [sound, options, when], no `when` for a card at rest
@@ -218,7 +221,7 @@
     /* the press that woke it is heard, and so is the card the visitor is standing on */
     const [name, options, when] = waiting || [];
     waiting = null;
-    if (name && !(performance.now() - when > 700)) cue(name, { ...options, late: 1500 });
+    if (name && !(performance.now() - when > 1500)) cue(name, { ...options, late: 1500 });
   }
   const start = () => {
     if (!on) return;
@@ -228,24 +231,39 @@
       else ac.resume()?.then(begun, () => {});
     } catch (error) { /* no audio device: the page stays silent */ }
   };
+  /* The files of the first press are here before it: on a phone's line a sound fetched only when it is
+     wanted came too late, and the press that woke the page was not heard at all. */
+  const files = new Map();    // name -> its bytes, here or on their way
+  const fetched = (name) => {
+    const known = files.get(name);
+    if (known) return known;
+    const file = fetch((TAKES[name] || LOOPS[name])[0])
+      .then((response) => { if (!response.ok) throw new Error('sound-unavailable'); return response.arrayBuffer(); });
+    /* offline for a moment: asked again a little later, not on every frame */
+    file.catch(() => { setTimeout(() => files.delete(name), 15000); });
+    files.set(name, file);
+    return file;
+  };
   const load = (name) => {
     const known = clips.get(name);
     if (known) return known;
     const clip = { buffer: null, ready: null };
-    clip.ready = fetch((TAKES[name] || LOOPS[name])[0])
-      .then((response) => { if (!response.ok) throw new Error('sound-unavailable'); return response.arrayBuffer(); })
+    clip.ready = fetched(name)
       .then((bytes) => new Promise((done, fail) => { ac.decodeAudioData(bytes, done, fail); }))
       .then((buffer) => { clip.buffer = buffer; });
-    /* offline for a moment: asked again a little later, not on every frame */
-    clip.ready.catch(() => { setTimeout(() => clips.delete(name), 15000); });
+    clip.ready.catch(() => { setTimeout(() => { clips.delete(name); files.delete(name); }, 15000); });
     clips.set(name, clip);
     return clip;
   };
-  /* recordings that a moment close by will need: fetched now, or as soon as the page may be heard */
-  const ready = (names) => { if (awake()) names.forEach(load); else WARM.push(...names); };
-  const prepare = (score) => {
-    [score.pin, score.rest, score.loop?.[0], ...(score.at || []).map((mark) => mark[1]), ...(score.also || [])].forEach((name) => { if (name) load(name); });
+  /* recordings that a moment close by will need: opened now, or as soon as the page may be heard */
+  let early = false;          // the page has loaded: the first sounds may be fetched
+  const ready = (names) => {
+    if (awake()) { names.forEach(load); return; }
+    WARM.push(...names);
+    if (early) names.forEach(fetched);
   };
+  const needs = (score) => [score.pin, score.rest, score.loop?.[0], ...(score.at || []).map((mark) => mark[1]), ...(score.also || [])].filter(Boolean);
+  const prepare = (score) => needs(score).forEach(load);
 
   /* ---------- one sound ---------- */
   const play = (name, clip, { n, rate = 1, gain = 1, tuned = false, pan = 0 } = {}) => {
@@ -401,9 +419,7 @@
     const wanted = reading || films.size > 0;
     if (wanted === quiet) return;
     quiet = wanted;
-    if (!ac) return;
-    share();
-    bus.gain.setTargetAtTime(quiet || !on ? 0 : 1, ac.currentTime, .06);
+    bus?.gain.setTargetAtTime(quiet || !on ? 0 : FULL, ac.currentTime, .06);
   };
   const film = (event) => {
     const media = event.target;
@@ -419,22 +435,43 @@
   /* The press that wakes the sound may be the button's own: whoever presses it in a silent page
      wants to hear it, so that press confirms the sound instead of turning it off. */
   let waking = false;
-  const touched = (event) => {
-    if (event.type === 'pointerdown' || event.type === 'keydown') waking = on && !awake();
-    if (on && !awake()) start();
+  /* Back from a call, Siri or a locked screen, an iPhone may call the sound running while its clock stands
+     still. At the next press a clock that has not moved since the last one is given up, and a new one built. */
+  let clock = null;
+  const stopped = () => {
+    const before = clock;
+    clock = ac?.state === 'running' ? { ac, at: performance.now(), time: ac.currentTime } : null;
+    return Boolean(clock && before?.ac === ac && clock.at - before.at > 500 && clock.time === before.time);
+  };
+  const renew = () => {
+    const old = ac;
+    ac = bus = clock = null;
+    voices = 0;
+    held.clear();
+    last.clear();
+    old.close?.()?.catch?.(() => {});
+  };
+  const touched = ({ type }) => {
+    const down = type === 'pointerdown' || type === 'keydown';
+    if (down && on && stopped()) renew();
+    const silent = on && !awake();
+    if (down || silent) waking = silent;
+    if (silent) start();
+    if (type === 'click') setTimeout(() => { waking = false; });   // once the button itself has heard it
   };
   ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'keydown', 'click'].forEach((type) => d.addEventListener(type, touched, { capture: true, passive: true }));
   const set = (value) => {
     on = Boolean(value);
     keep(KEY, on ? 'on' : 'off');
     if (on) {
+      share();
       start();
       bus?.gain.cancelScheduledValues(ac.currentTime);
-      bus?.gain.setTargetAtTime(quiet ? 0 : 1, ac.currentTime, .02);
+      bus?.gain.setTargetAtTime(quiet ? 0 : FULL, ac.currentTime, .02);
       cue('switch', { n: 0, late: 1500 });
     } else if (bus) {
       bus.gain.setTargetAtTime(0, ac.currentTime, .05);
-      setTimeout(() => { if (!on) { held.forEach(release); ac.suspend?.(); } }, 400);
+      setTimeout(() => { if (!on) { held.forEach(release); ac.suspend?.(); share(); } }, 400);
     }
     show();
   };
@@ -489,11 +526,21 @@
     if (!ac) return;
     if (d.hidden) { held.forEach(release); ac.suspend?.(); } else if (on) start();
   });
+  /* Asked at once, before any press: a browser that says it may, one that has played these before, and
+     Safari, which says nothing but may have been told so by an app or by the visitor's own setting. */
   const allowed = () => {
     try { if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') return true; } catch (error) { /* not offered */ }
-    return kept(HEARD) === '1';
+    return Boolean(navigator.audioSession) || kept(HEARD) === '1';
   };
-  if (on && allowed()) (window.requestIdleCallback || setTimeout)(start);
+  const idle = (work) => (window.requestIdleCallback || setTimeout)(work);
+  if (on && allowed()) idle(start);
+  /* what the first press may ask for, once the page itself has come */
+  const foresee = () => {
+    early = on && !navigator.connection?.saveData;
+    if (early) [...WARM, ...[...around].flatMap(needs)].forEach(fetched);
+  };
+  if (d.readyState === 'complete') idle(foresee);
+  else window.addEventListener('load', () => idle(foresee), { once: true });
 
   window.__bqSound = { cue, hold, scene, arrive, tab, ready, hush, set, awake, asleep };
 })();

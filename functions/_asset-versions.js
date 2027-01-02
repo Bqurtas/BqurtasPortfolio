@@ -23,7 +23,7 @@ export const ASSET_VERSIONS = {
   "/css/fonts.css": "71055d00af3a",
   "/css/hero-work-trail.min.css": "e504bdcc5ffe",
   "/css/modern-framer.min.css": "a4108a7b1ed8",
-  "/css/polish.min.css": "3dafe1090d90",
+  "/css/polish.min.css": "0db6f299aa13",
   "/css/recent-work.min.css": "ea26eaaf128c",
   "/css/scenes.min.css": "ee4649fb06d3",
   "/css/style.v417.min.css": "16c0791c352f",
@@ -48,7 +48,7 @@ export const ASSET_VERSIONS = {
   "/js/scene-home.min.js": "50077f430ddb",
   "/js/scene-portfolio.min.js": "a89d4c419537",
   "/js/scene-rooms.min.js": "2e9dbb2bbb09",
-  "/js/sound.min.js": "806f8b9f7715",
+  "/js/sound.min.js": "522cb96c44c2",
   "/site.webmanifest": "d99f76630cc2",
   "/vendor/fontawesome-v309/css/icons.min.css": "89b6e435927b",
 };

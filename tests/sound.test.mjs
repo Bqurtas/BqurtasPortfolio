@@ -71,3 +71,89 @@ test('his name is heard as the splash writes it, and never in the hero, which wr
   assert.equal(JSON.stringify(SCORE.aiBuild).includes('"pen"'), false);
   assert.equal(ROOMS.design, undefined, 'nor a pencil as the visitor comes home');
 });
+
+/* The engine itself in a small stand-in for an iPhone's Safari: sound begins only inside a press that counts
+   (the finger coming down does not), and a timer runs fifty times as fast. */
+const visit = async (kept = {}) => {
+  const contexts = [], asked = [], heard = [], listeners = {};
+  let now = 1000, counts = false;
+  const param = () => ({ value: 1, setTargetAtTime() {}, cancelScheduledValues() {} });
+  const node = (more) => ({ gain: param(), connect() {}, disconnect() {}, ...more });
+  class AudioContext {
+    constructor() { this.state = 'suspended'; contexts.push(this); }
+    get currentTime() { return this.stuck ?? now / 1000; }
+    createGain() { return node(); }
+    createDynamicsCompressor() { return node({ threshold: param(), knee: param(), ratio: param(), attack: param(), release: param() }); }
+    createBufferSource() { const source = node({ playbackRate: param(), start() { heard.push(source.buffer.name); }, stop() {} }); return source; }
+    decodeAudioData({ name }, done) { done({ name, duration: 1 }); }
+    resume() { return new Promise((done) => { if (this.freed ||= counts) { this.state = 'running'; done(); } }); }
+    async suspend() { this.state = 'suspended'; }
+    async close() { this.state = 'closed'; }
+  }
+  const control = (selector) => { const own = []; const it = { own, setAttribute() {}, addEventListener: (type, work) => own.push(work), closest: (wanted) => (wanted.split(', ').includes(selector) ? it : null) }; return it; };
+  const button = control('#soundToggleM'), link = control('a[href]');
+  const document = { documentElement: { dataset: {} }, readyState: 'complete', hidden: false, getElementById: (id) => (id === 'soundToggleM' ? button : null), addEventListener: (type, work) => (listeners[type] ||= []).push(work) };
+  const navigator = { audioSession: { type: 'auto' } };
+  const fetch = async (address) => { const name = address.split('/').pop().split('.')[0]; asked.push(name); return { ok: true, arrayBuffer: async () => ({ name }) }; };
+  const later = (work, ms = 0, ...rest) => setTimeout(work, ms / 50, ...rest);
+  const rest = () => new Promise((done) => setTimeout(done, 20));
+  const window = { AudioContext, fetch, addEventListener() {}, matchMedia: () => ({ matches: true }) };
+  Function('window', 'document', 'navigator', 'localStorage', 'performance', 'fetch', 'setTimeout', 'HTMLMediaElement', source)(window, document, navigator,
+    { getItem: (key) => kept[key] ?? null, setItem: (key, value) => { kept[key] = value; } }, { now: () => now }, fetch, later, class {});
+  const fire = (type, target) => listeners[type]?.forEach((work) => work({ type, target, isTrusted: true }));
+  const press = async (target, types = ['pointerdown', 'pointerup', 'touchend', 'click']) => {
+    for (const type of types) { counts = type !== 'pointerdown'; fire(type, target); await null; await null; }
+    target.own.forEach((work) => work());
+    counts = false;
+    await rest();
+    now += 1000;
+  };
+  await rest();
+  return { contexts, asked, heard, kept, button, link, press, session: navigator.audioSession, sound: () => document.documentElement.dataset.sound };
+};
+
+test('the sound begins by itself with the first press, whose files are there before it', async () => {
+  const page = await visit();
+  assert.deepEqual([...page.asked].sort(), ['click', 'key', 'page', 'pop', 'switch']);
+  assert.equal(page.contexts.length, 1, 'asked for at once, in case the browser allows it');
+  assert.deepEqual(page.heard, [], 'this one does not');
+  await page.press(page.link);
+  assert.equal(page.contexts[0].state, 'running');
+  assert.deepEqual(page.heard, ['click'], 'the press that wakes the page is heard');
+  assert.equal(page.asked.length, 5, 'and nothing is fetched twice');
+});
+
+test('an iPhone whose silent switch is on lets it be heard, until the visitor turns it off', async () => {
+  const page = await visit();
+  assert.equal(page.session.type, 'playback');
+  await page.press(page.link);
+  await page.press(page.button);
+  assert.deepEqual([page.sound(), page.kept.bq_sound, page.contexts[0].state, page.session.type], ['off', 'off', 'suspended', 'auto']);
+  const next = await visit(page.kept);
+  await next.press(next.link);
+  assert.deepEqual([next.sound(), next.contexts.length, next.asked.length, next.session.type], ['off', 0, 0, 'auto'], 'a visitor who wants silence has it, and fetches nothing');
+  await next.press(next.button);
+  assert.deepEqual([next.sound(), next.contexts[0].state, next.heard.join(), next.session.type], ['on', 'running', 'switch', 'playback']);
+});
+
+test('the sound button pressed in a page that is still silent is heard, and does not turn the sound off', async () => {
+  for (const types of [undefined, ['click']]) {   // a finger; a screen reader, which sends the click alone
+    const page = await visit();
+    await page.press(page.button, types);
+    assert.deepEqual([page.sound(), page.heard.join()], ['on', 'switch']);
+    await page.press(page.button, types);
+    assert.equal(page.sound(), 'off', 'the second press does');
+  }
+});
+
+test('after a call that leaves the phone\'s sound standing still, the next press brings it back', async () => {
+  const page = await visit();
+  await page.press(page.link);
+  page.contexts[0].stuck = page.contexts[0].currentTime;
+  await page.press(page.link);
+  await page.press(page.link);
+  assert.deepEqual(page.contexts.map(({ state }) => state), ['closed', 'running']);
+  const before = page.heard.length;
+  await page.press(page.link);
+  assert.deepEqual([page.contexts.length, page.heard.length], [2, before + 1], 'and it stays');
+});
