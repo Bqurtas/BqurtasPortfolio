@@ -10,7 +10,7 @@ test('edge translations equal the current fully loaded browser dictionaries', as
   assert.equal(generated, await localizedCopySource(), 'run npm run build after changing translation text or markup');
   // The first card names him in Latin in every language (his logo's name), and its own line
   // says what he is: that line is the first translated text of the page.
-  assert.equal(LOCALIZED_COPY.en['sx.ai.role'], 'Graphic designer, Hewlêr');
+  assert.equal(LOCALIZED_COPY.en['sx.ai.role'], 'Graphic Designer &amp; Creative Technologist, Hewlêr');
   assert.notEqual(LOCALIZED_COPY.ku['sx.ai.role'], LOCALIZED_COPY.en['sx.ai.role']);
 });
 

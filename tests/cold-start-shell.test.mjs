@@ -182,7 +182,8 @@ test('an article waits for its letters as well, and no letter can hold it', asyn
   known = true;
   page.advance(40);
   await settle();
-  assert.equal(waiting.length, 2, 'the Arabic and the Latin face');
+  assert.equal(waiting.length, 1, 'the one family of the site');
+  assert.match(html, /document\.fonts\.load\('1em "Noto Kufi Arabic"', root\.dir === 'rtl' \? 'a\\u06a9' : 'a'\)/, 'its Arabic face as well where the page is read from the right');
   assert.ok(page.classes.has('bq-css-pending'), 'the letters are on their way');
   waiting.forEach((come) => come());
   await settle();
@@ -345,7 +346,7 @@ test('the initial phone frame and failure fallback do not depend on external cor
 test('the pending gate retains paper geometry and the mobile gutter is stable before external CSS', () => {
   assert.match(html, /html\.bq-css-pending body\{visibility:hidden!important;opacity:0!important\}/,
     'descendants with explicit visibility:visible cannot escape the first-paint gate');
-  assert.match(html, /html\.bq-css-pending,html\.bq-css-pending body\{background:var\(--bg,#f4f4f4\)!important\}/,
+  assert.match(html, /html\.bq-css-pending,html\.bq-css-pending body\{background:var\(--bg,#F4F3EF\)!important\}/,
     'slow core downloads keep a theme-coloured canvas instead of flashing the dark paper underlay');
   assert.doesNotMatch(html, /html\.bq-css-pending \.main > :not\(#design\)/);
   assert.match(html, /:not\(\.bq-frame\):not\(\.bq-viewport-measure\)\{display:none!important\}/,

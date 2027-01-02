@@ -51,12 +51,12 @@
 
   /* As in the catalogue, a wheel opens to the widest figure while it spins and closes to
      its own figure as it lands, so a wide face never runs into its neighbour. Advance
-     widths of Fraunces 300 figures in em (the site's own font file, large optical size);
+     widths of Noto Kufi Arabic's figures in em (all alike, the site's own font file);
      the wheel's own figure (its strut) takes over exactly once the number has landed. */
-  const ADV = [0.5665, 0.335, 0.503, 0.467, 0.514, 0.49, 0.523, 0.434, 0.4955, 0.5255];
-  const WIDE = 0.5665;
+  const ADV = [0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571];
+  const WIDE = 0.571;
 
-  /* each language's thousands separator (Fraunces has no narrow space: a no-break space) */
+  /* each language's thousands separator (a no-break space where one is used) */
   const SEP = { en: ',', ku: ',', ar: ',', fr: '\u00a0', sv: '\u00a0', tr: '.', kmr: '.' };
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);

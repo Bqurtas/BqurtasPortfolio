@@ -8,7 +8,7 @@ export const APPEARANCE_JS = String.raw`(function () {
     root.style.colorScheme = value;
     if (persist) { try { sessionStorage.setItem('bq_theme3', value); } catch (e) {} }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', value === 'dark' ? '#151713' : '#f5f4f0');
+    if (meta) meta.setAttribute('content', value === 'dark' ? '#141414' : '#F4F3EF');
     document.querySelectorAll('[data-site-theme]').forEach(button => {
       button.setAttribute('aria-pressed', String(value === 'dark'));
       // A page in another language names the control itself (data-label).

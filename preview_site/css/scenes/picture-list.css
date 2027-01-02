@@ -104,7 +104,7 @@
 }
 
 :root[data-scenes] #design#design#design#design #index .sx-pl-no {
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 11px !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -120,7 +120,7 @@
   min-width: 0 !important;
   margin: 0 !important;
   white-space: nowrap !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: var(--sx-pl-fs) !important;
   font-style: normal !important;
   font-weight: 300 !important;
@@ -139,8 +139,8 @@
 /* the one italic accent of a name (U: Book covers, Social media, Photography) */
 :root[data-scenes] #design#design#design#design #index .sx-pl-txt em {
   font-family: inherit !important;
-  font-style: italic !important;
-  font-weight: 400 !important;
+  font-style: normal !important;
+  font-weight: inherit !important;
   letter-spacing: -.015em !important;
 }
 
@@ -194,7 +194,7 @@
   overflow: hidden !important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 13px !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -292,7 +292,7 @@
   white-space: nowrap !important;
   direction: ltr;
   transform: translate(-50%, var(--sx-pl-cy));
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 10px !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -305,7 +305,7 @@
 :root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-cap {
   direction: rtl;
   unicode-bidi: plaintext;   /* a Latin name keeps its last mark ("açıldı!") at its own end */
-  font-family: 'Noto Kufi Arabic', 'Manrope', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 11.5px !important;
   line-height: 1.4 !important;
   letter-spacing: 0 !important;
@@ -331,7 +331,7 @@
   align-items: baseline !important;
   gap: .7em !important;
   margin: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 11px !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -348,14 +348,14 @@
 :root[data-scenes] #design#design#design#design #index .sx-pl-total {
   direction: ltr !important;
   unicode-bidi: isolate !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 600 !important;
   font-variant-numeric: tabular-nums !important;
   color: var(--ink) !important;
 }
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #index .sx-pl-sum {
-  font-family: 'Noto Kufi Arabic', 'Manrope', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 12.5px !important;
   letter-spacing: 0 !important;
   text-transform: none !important;

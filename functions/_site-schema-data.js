@@ -81,7 +81,9 @@ export const SITE_SCHEMA = {
         "Content Producer",
         "Media Director, Kosan Holding",
         "Website & Media Director, Sun of Erbil",
-        "Technical & Art Director, Sun of Erbil"
+        "Technical & Art Director, Sun of Erbil",
+        "General Manager of Media Affairs, Kosan Holding",
+        "General Manager of Website and Media Affairs, Sun of Erbil"
       ],
       "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Media Director of Kosan Holding, the Website & Media Director and the Technical & Art Director of Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
       "url": "https://bqurtas.com/",
@@ -118,8 +120,13 @@ export const SITE_SCHEMA = {
         "https://www.behance.net/bqurtas",
         "https://dribbble.com/bqurtas",
         "https://www.facebook.com/bqurtas",
-        "https://twitter.com/bqurtas",
-        "https://t.me/bqurtas"
+        "https://x.com/bqurtas",
+        "https://t.me/bqurtas",
+        "https://www.youtube.com/@Bqurtas",
+        "https://www.tiktok.com/@bqurtas",
+        "https://www.threads.com/@bqurtas",
+        "https://www.pinterest.com/Bqurtas/",
+        "https://truthsocial.com/@Bqurtas"
       ],
       "knowsAbout": [
         "Graphic design",
@@ -225,11 +232,17 @@ export const SITE_SCHEMA = {
         },
         {
           "@type": "Organization",
-          "name": "CNO Organizations"
+          "name": "Coordination Network of Organizations (CNO)"
         },
         {
           "@type": "Organization",
-          "name": "Justice NGO for Lagan Issues"
+          "name": "Justice NGO for Legal Issues"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Kurdistan Hewlêr",
+          "alternateName": "UKH",
+          "url": "https://www.ukh.edu.krd/"
         }
       ],
       "hasCredential": [
@@ -277,6 +290,114 @@ export const SITE_SCHEMA = {
             "@type": "Organization",
             "name": "Google Cloud on Coursera"
           }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "ChatGPT Masters: Generative AI, Prompt Engineering, Chat GPT (2024)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Udemy"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Introduction to Prompt Engineering for Generative AI (2024)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "What Is Generative AI? (2024)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "AI Productivity Hacks to Reimagine Your Workday and Career (2024)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Writing Content for Twitter (2023)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Al Jazeera Media Institute"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Effective Online Presence (2023)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Al Jazeera Media Institute"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Adobe After Effects Ultimate Guide (2020)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Udemy"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "What is Graphic Design? (2020)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Learning Video Production and Editing (2020)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Graphic Design Tips & Tricks (2020)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Graphic Design Careers: First Steps (2020)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Microsoft Teams Essential Training (2020)",
+          "credentialCategory": "Certificate of Completion",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "LinkedIn Learning"
+          }
         }
       ]
     },
@@ -318,7 +439,10 @@ export const SITE_SCHEMA = {
         "Bqurtas",
         "Barakat Qurtas Creative Practice"
       ],
-      "slogan": "One connected creative practice, rooted in Hewlêr and made for everywhere.",
+      "slogan": [
+        "International Kurdish design brand",
+        "One connected creative practice, rooted in Hewlêr and made for everywhere."
+      ],
       "foundingDate": "2014",
       "description": "A multidisciplinary creative studio led by Barakat Qurtas in Hewlêr (Erbil), Kurdistan Region of Iraq. The practice connects strategy, identity, editorial, print, campaigns, content, photography, motion, AI-assisted production and web experiences.",
       "keywords": "Barakat Qurtas, graphic designer Erbil, Kurdish designer, creative technologist Kurdistan, brand identity Kurdistan, content production, photography, motion graphics, web design",
@@ -336,8 +460,13 @@ export const SITE_SCHEMA = {
         "https://www.behance.net/bqurtas",
         "https://dribbble.com/bqurtas",
         "https://www.facebook.com/bqurtas",
-        "https://twitter.com/bqurtas",
-        "https://t.me/bqurtas"
+        "https://x.com/bqurtas",
+        "https://t.me/bqurtas",
+        "https://www.youtube.com/@Bqurtas",
+        "https://www.tiktok.com/@bqurtas",
+        "https://www.threads.com/@bqurtas",
+        "https://www.pinterest.com/Bqurtas/",
+        "https://truthsocial.com/@Bqurtas"
       ],
       "founder": {
         "@id": "https://bqurtas.com/#person"

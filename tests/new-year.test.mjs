@@ -514,7 +514,7 @@ test('the cut of the sheet lies in a space, and its hairline changes colour with
     assert.deepEqual([year.style.values.left, words.style.values.left], left, path + ': the space nearest the middle stands on the border');
     assert.ok(words.children.every((part) => part.style.values.display === 'inline-block' && !/\s/.test(part.textContent)), 'a word is never cut by a line break');
     const look = page.card().style.values;
-    assert.deepEqual([look.background, look['border-image'], look.outline], ['linear-gradient(90deg,#f5f4f0 50%,#111 50%)', 'linear-gradient(90deg,#111 50%,#f5f4f0 50%) 1', undefined],
+    assert.deepEqual([look.background, look['border-image'], look.outline], ['linear-gradient(90deg,#F4F3EF 50%,#141414 50%)', 'linear-gradient(90deg,#141414 50%,#F4F3EF 50%) 1', undefined],
       'one hairline: ink round the paper half, paper round the ink half');
   }
 });

@@ -13,7 +13,7 @@ import { NOTE_COVERS, PROJECT_COVERS, WORK_COVERS } from './_share-cover-list.js
 const own = (list, key) => (Object.hasOwn(list, key) ? list[key] : '');
 /* Which drawing of the covers this is. An app keeps a picture under its address, so when all of them are drawn
    again in a changed design this number is raised, and with it every address. */
-const DRAWN = 2;
+const DRAWN = 3;
 
 /* A text in eight letters (FNV-1a). */
 function stamp(text) {

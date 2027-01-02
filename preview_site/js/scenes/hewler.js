@@ -21,7 +21,7 @@
    keep every link; the canvas never takes the pointer. Built once:
    one layer (.sx-hewler, paper-decor) holding the canvas and the
    coordinates, placed in measure(); the word is sampled from the
-   page's own Fraunces (Noto Kufi in Sorani and Arabic).
+   page's own Noto Kufi Arabic.
    ========================================================= */
 (function sceneHewler() {
   'use strict';
@@ -116,10 +116,8 @@
     const off = document.createElement('canvas');
     const octx = off.getContext('2d', { willReadFrequently: true });
 
-    /* Arabic script (Sorani, Arabic) in the site's Noto Kufi, Latin in its Fraunces */
-    const fontFor = (size) => (/[\u0600-\u06ff]/.test(word)
-      ? '700 ' + size + 'px "Noto Kufi Arabic", sans-serif'
-      : '560 ' + size + 'px Fraunces, "Times New Roman", serif');
+    /* the site's one face in every script */
+    const fontFor = (size) => (/[\u0600-\u06ff]/.test(word) ? '700 ' : '600 ') + size + 'px "Noto Kufi Arabic", sans-serif';
 
     /* Draw the word once, off screen, and sample it on a jittered grid: even, never mechanical. */
     function shape(text, count) {
@@ -131,9 +129,8 @@
       octx.textBaseline = 'alphabetic';
       if ('direction' in octx) octx.direction = rtl ? 'rtl' : 'ltr';
       octx.textAlign = rtl ? 'right' : 'left';
-      /* Fraunces sets small letters wider than large ones (optical size): measured once at
-         100px and drawn at 60, the word ran past the canvas and lost its last letter. So
-         it is measured again at the size it takes, until that size holds. */
+      /* Measured again at the size it takes, until that size holds: measured once at 100px and
+         drawn at 60, a word could run past the canvas and lose its last letter. */
       let size = 100, m = null;
       for (let i = 0; i < 4; i++) {
         octx.font = fontFor(size.toFixed(1));

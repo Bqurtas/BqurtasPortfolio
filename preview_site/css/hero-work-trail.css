@@ -20,8 +20,8 @@ html body #design#design#design#design .hero-work-print {
   padding: 0;
   border-radius: 10px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--ink, #141414) 6%, var(--bg, #f3f3f1));
-  color: var(--ink-soft, #595953);
+  background: color-mix(in srgb, var(--ink, #141414) 6%, var(--bg, #F4F3EF));
+  color: var(--ink-soft, #5C5C5C);
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--work-rotation));
   transform-origin: 50% 55%;
@@ -55,9 +55,9 @@ html body #design#design#design#design .hero-work-folio {
   padding: 4px 0;
   border: 0;
   border-radius: 0;
-  color: var(--ink-soft, #595953);
+  color: var(--ink-soft, #5C5C5C);
   background: transparent;
-  font-family: 'Manrope', 'Noto Kufi Arabic', sans-serif;
+  font-family: 'Noto Kufi Arabic', sans-serif;
   font-size: 10px;
   font-weight: 500;
   line-height: 1.5;
@@ -118,8 +118,8 @@ html body #design#design#design#design .hero-work-discover:focus-visible {
   display: inline-block;
   min-width: 2.6em;
   padding-inline-start: 12px;
-  border-inline-start: 1px solid var(--line, #0002);
-  font-family: 'JetBrains Mono', monospace;
+  border-inline-start: 1px solid var(--line, rgba(20, 20, 20, .13));
+  font-family: 'Noto Kufi Arabic', sans-serif;
   font-size: 10px;
   font-weight: 400;
   font-variant-numeric: tabular-nums;
@@ -150,7 +150,7 @@ html body #design#design#design#design .hero-work-mark {
   position: absolute;
   z-index: 6;
   top: clamp(20px, 3.6vh, 38px);
-  font-family: 'Manrope', 'Noto Kufi Arabic', sans-serif;
+  font-family: 'Noto Kufi Arabic', sans-serif;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.5;

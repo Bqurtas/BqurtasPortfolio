@@ -22,7 +22,7 @@
   flex: none !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(76px, 14vw, 220px) !important;
   font-weight: 300 !important;
   line-height: 1 !important;
@@ -37,8 +37,8 @@
 /* the site's plain "em" rule filled the second word with solid ink: black pieces of letters
    stood between the covers */
 :root[data-scenes] #portfolio#portfolio#portfolio #books .sx-books-ghost em {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
-  font-style: italic !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal !important;
   font-weight: 400 !important;
   color: inherit !important;
 }

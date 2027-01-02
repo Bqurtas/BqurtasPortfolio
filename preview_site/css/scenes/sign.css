@@ -74,7 +74,7 @@
   top: auto !important;
   bottom: calc(32% + 6px) !important;
   margin: 0 !important;
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 30px !important;
   font-weight: 300 !important;
   font-style: normal !important;
@@ -88,7 +88,7 @@
   inset-inline-end: 9% !important;
   top: calc(68% + 12px) !important;
   margin: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1.5 !important;
@@ -127,7 +127,7 @@
   border-radius: 0 !important;
   background: none !important;
   color: var(--ink) !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   letter-spacing: .14em !important;

@@ -138,7 +138,7 @@ ${language.rtl ? FACES : ''}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="${esc(labels.name)}">
-<meta name="theme-color" content="#f5f4f0">
+<meta name="theme-color" content="#F4F3EF">
 <link rel="canonical" href="${canon}">
 ${alternates.map(([tag, href]) => `<link rel="alternate" hreflang="${tag}" href="${href}">`).join('\n')}
 <link rel="icon" href="/favicon.ico" sizes="any">

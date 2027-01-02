@@ -18,7 +18,7 @@
 
 /* ---- the card's own greys and the window's measures ---- */
 :root[data-scenes] #design#design#design #aiBuild {
-  --sx-ai-sheet: #fff;
+  --sx-ai-sheet: #F4F3EF;
   --sx-ai-ink: var(--ink);
   --sx-ai-bar: color-mix(in srgb, var(--ink) 88%, var(--bq-paper-sheet));
   --sx-ai-side: color-mix(in srgb, var(--ink) 80%, var(--bq-paper-sheet));
@@ -106,7 +106,7 @@
   max-width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 24px !important;
   font-weight: 400 !important;
   font-style: normal !important;
@@ -118,7 +118,7 @@
 }
 
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > span {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 400 !important;
 }
 
@@ -141,7 +141,7 @@
   margin: 0 auto !important;
   padding: 0 !important;
   overflow: visible !important;
-  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Liana', 'Noto Kufi Arabic', sans-serif !important;
   font-size: calc(var(--sx-ai-name-w) * .15) !important;
   font-style: normal !important;
   font-weight: 400 !important;
@@ -193,7 +193,7 @@
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-h1 > .sx-ai-role {
   display: block !important;
   margin: 14px 0 0 !important;
-  font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(12.5px, var(--sx-ai-least)) !important;
   font-weight: 600 !important;
   font-style: normal !important;
@@ -201,13 +201,15 @@
   letter-spacing: .26em !important;
   text-transform: uppercase !important;
   color: color-mix(in srgb, var(--ink) 60%, transparent) !important;
+  /* his two crafts are one line on a computer, two of one length on a phone */
+  text-wrap: balance;
 }
 
 /* mono labels: the step caption (under the name) and the scroll cue (at the foot) */
 :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) {
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(11px, var(--sx-ai-least)) !important;
   font-weight: 500 !important;
   font-style: normal !important;
@@ -309,12 +311,12 @@
 
 :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over),
 :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) * {
-  font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-style: normal !important;
 }
 
 :root[data-scenes] #design#design#design #aiBuild :is(.sx-ai-win, .sx-ai-over) .sx-mono {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 
 /* desktop: the window stops short of the desk's sides (the page's back-to-top button sits in
@@ -624,6 +626,8 @@
   margin: auto;
   padding: 0;
   background: var(--sx-ai-sheet);
+  outline: 1px solid rgba(20, 20, 20, .16);
+  outline-offset: -1px;
   transform-origin: 50% 50%;
   container-type: size;
   pointer-events: none;
@@ -741,7 +745,7 @@
 
 /* once the tile is dark, the paths over it are drawn light, as a selection would show */
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-art.is-filled .sx-ai-paths path {
-  stroke: #fff;
+  stroke: #F4F3EF;
 }
 
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-anchors path {
@@ -776,13 +780,13 @@
 }
 
 /* the pencil: the sheet's ink and white, like the sketch it makes on the white sheet */
-:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-eraser { fill: color-mix(in srgb, var(--sx-ai-ink) 20%, #fff); }
-:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-ferrule { fill: color-mix(in srgb, var(--sx-ai-ink) 46%, #fff); }
-:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-ring { fill: none; stroke: color-mix(in srgb, var(--sx-ai-ink) 64%, #fff); stroke-width: 1.2; }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-eraser { fill: color-mix(in srgb, var(--sx-ai-ink) 20%, #F4F3EF); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-ferrule { fill: color-mix(in srgb, var(--sx-ai-ink) 46%, #F4F3EF); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-ring { fill: none; stroke: color-mix(in srgb, var(--sx-ai-ink) 64%, #F4F3EF); stroke-width: 1.2; }
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-p-body { fill: var(--sx-ai-ink); }
-:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-shine { fill: color-mix(in srgb, #fff 18%, transparent); }
-:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-edge { fill: color-mix(in srgb, #fff 8%, transparent); }
-:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-wood { fill: color-mix(in srgb, var(--sx-ai-ink) 10%, #fff); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-shine { fill: color-mix(in srgb, #F4F3EF 18%, transparent); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-edge { fill: color-mix(in srgb, #F4F3EF 8%, transparent); }
+:root[data-scenes] #design#design#design #aiBuild .sx-ai-p-wood { fill: color-mix(in srgb, var(--sx-ai-ink) 10%, #F4F3EF); }
 :root[data-scenes] #design#design#design #aiBuild .sx-ai-p-lead { fill: var(--sx-ai-ink); }
 
 /* ---- Sorani and Arabic: joined letters are never tracked or slanted; the role keeps the
@@ -805,7 +809,7 @@
    face's .6em space set the words twice as far apart); the digits still come out */
 :root[data-scenes][dir="rtl"] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue),
 :root[data-scenes][dir="rtl"] #design#design#design #aiBuild :is(.sx-ai-step, .sx-ai-cue) * {
-  font-family: 'Noto Kufi Arabic', 'JetBrains Mono', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 
 :root[data-scenes][dir="rtl"] #design#design#design #aiBuild .sx-ai-cue {

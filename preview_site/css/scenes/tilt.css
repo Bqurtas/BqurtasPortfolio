@@ -25,5 +25,5 @@
   margin: 0 !important;
   opacity: 0;
   pointer-events: none !important;
-  background: linear-gradient(112deg, transparent 40%, color-mix(in srgb, #fff 8%, transparent) 45.5%, color-mix(in srgb, #fff 30%, transparent) 50%, color-mix(in srgb, #fff 8%, transparent) 54.5%, transparent 60%) !important;
+  background: linear-gradient(112deg, transparent 40%, color-mix(in srgb, #F4F3EF 8%, transparent) 45.5%, color-mix(in srgb, #F4F3EF 30%, transparent) 50%, color-mix(in srgb, #F4F3EF 8%, transparent) 54.5%, transparent 60%) !important;
 }

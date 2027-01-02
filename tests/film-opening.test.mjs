@@ -49,6 +49,7 @@ function page({ pending = true, visible = true, play = 'ok', theme = 'light', sp
     raf2: fn => frames.push(() => frames.push(fn)),
     beginHero: () => { begun++; }, keyFrame: frame => frame,
     loadDrawMap: () => Promise.resolve({ W: 900, H: 200, n: 0, idx: [], tq: [], al: [] }),
+    PAPER: [244, 243, 239], INK: [20, 20, 20],
     namePainter: () => (p, tone) => painted.push([Math.round(p * 1000) / 1000, tone])
   };
   const context = {
@@ -108,7 +109,7 @@ test('refused autoplay writes the name stroke by stroke from the map, never a st
   assert.equal(Math.max(...progress, ...p.painted.map(([value]) => value)), 1);
   assert.equal(p.el.classList.contains('is-open'), true, 'the window opens once the name is written');
   assert.equal(p.holder.classList.contains('is-still'), false);
-  assert.ok(p.painted.every(([, tone]) => tone === 22), 'ink on paper in light mode');
+  assert.ok(p.painted.every(([, tone]) => tone === p.F.INK), 'ink on paper in light mode');
   await p.advance(100);
   assert.equal(p.begun, 0, 'the home opens on its first card: there is no hero to start');
   await p.advance(800);
@@ -122,7 +123,7 @@ test('a theme change during the opening writes in the new tone', async () => {
   await p.advance(400);
   p.root.dataset.theme = 'dark';
   await p.advance(300);
-  assert.equal(p.painted.at(-1)[1], 243);
+  assert.equal(p.painted.at(-1)[1], p.F.PAPER);
 });
 
 test('the opening never shows a finished still; its markup, its paper and its place in the page', () => {
@@ -130,9 +131,10 @@ test('the opening never shows a finished still; its markup, its paper and its pl
   assert.doesNotMatch(css, /film-splash-write|\.is-still/);
   assert.match(html, /<span class="film-splash-name" data-src="assets\/film\/logo-write\.mp4\?v=[a-f0-9]{12}" data-draw="assets\/film\/logo-draw\.bin\?v=[a-f0-9]{12}">/);
   assert.ok(html.indexOf('id="filmSplash"') > html.indexOf('<body>') && html.indexOf('id="filmSplash"') < html.indexOf('<main'), 'the first thing in the page');
-  // the shutters wear the theme's own sheet: #f3f3f3 light, #161616 dark (never a new tint)
-  assert.match(css, /:root\.film-splashing \.film-splash \{\s*--fs-bg: #f3f3f3;/);
-  assert.match(css, /:root\.film-splashing\[data-theme="dark"\] \.film-splash \{ --fs-bg: #161616; \}/);
+  // the shutters wear the brand's own white and black (Brand Kit 2026), never a new tint
+  assert.match(css, /:root\.film-splashing \.film-splash \{\s*--fs-bg: #F4F3EF;/);
+  assert.match(css, /:root\.film-splashing\[data-theme="dark"\] \.film-splash \{ --fs-bg: #141414; \}/);
+  assert.match(film, /const PAPER = \[244, 243, 239\], INK = \[20, 20, 20\];/);
   assert.match(css, /\.film-splash > b:nth-child\(1\) \{ inset-block: 0 auto; block-size: calc\(var\(--film-splash-cut, var\(--film-cut, 61\.8%\)\) \+ 1px\); \}/);
   // the home has no hero any more: the opening starts none and reads no cut from one
   assert.doesNotMatch(splashPart, /beginHero|F\.hero/);

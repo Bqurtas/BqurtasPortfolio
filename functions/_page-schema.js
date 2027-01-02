@@ -62,7 +62,7 @@ export function pageSchema(route, meta, copy = {}, { picture = '', notes = [] } 
     const journal = journalNode(route.lang, copy['nav.blog']), by = { '@id': PERSON };
     page.mainEntity = { '@id': journal['@id'] };
     delete page.about;
-    page.primaryImageOfPage = { '@type': 'ImageObject', url: `${SITE}/assets/covers/${route.lang}-blog.jpg?v=9` };
+    page.primaryImageOfPage = { '@type': 'ImageObject', url: `${SITE}/assets/covers/${route.lang}-blog.jpg?v=10` };
     graph.push({ ...journal, description: meta.d, inLanguage: LANGUAGES[route.lang] || 'en', author: by, publisher: by, isPartOf: { '@id': SITE + '/#website' }, blogPost: journalPosts(route.lang, by, notes) });
   }
   else delete page.mainEntity;

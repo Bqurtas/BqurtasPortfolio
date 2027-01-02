@@ -97,7 +97,7 @@
   transform: translateX(calc(var(--sg-u, 1) * 75cqw));
   inline-size: 4ch !important;
   margin: 0 !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1 !important;
@@ -165,7 +165,7 @@
 }
 :root[data-scenes] #design#design#design #signoff .sg-year {
   display: block !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;

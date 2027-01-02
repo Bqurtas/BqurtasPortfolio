@@ -50,11 +50,12 @@ test('every site language is drawn from the faces a Latin page already loads', (
   }
 });
 
-test('the page preloads the hero body and UI faces at their exact @font-face URLs', () => {
+test('one family for the whole site: the page preloads its Latin face at the exact @font-face URL', () => {
   const latin = facesOf('Noto Kufi Arabic').find((face) => face.src.includes('-latin.'));
-  const body = facesOf('Manrope').find((face) => face.src.includes('-core.'));
   const preloads = [...html.matchAll(/<link rel="preload" href="([^"]+)" as="font" type="font\/woff2" crossorigin>/g)].map((match) => match[1]);
-  assert.deepEqual(preloads, [body.src, latin.src]);
+  assert.deepEqual(preloads, [latin.src]);
+  const families = new Set([...css.matchAll(/font-family:\s*["']([^"']+)["']/g)].map((match) => match[1]).filter((family) => !family.startsWith('Font Awesome')));
+  assert.deepEqual([...families], ['Noto Kufi Arabic']);
 });
 
 test('work pages inline exactly the Noto Kufi faces of fonts.css', async () => {

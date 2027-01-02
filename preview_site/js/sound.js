@@ -136,10 +136,12 @@
     'bio-kit-sheet': { pin: 'tools' },
     'bio-record-sheet': { pin: 'watch' },
     'bio-education-sheet': { pin: 'chalk' },
+    'bio-service-sheet': { pin: 'gather' },
     'bio-honors-sheet': { pin: 'medal' },
     'bio-press-sheet': { pin: 'presscams', at: [[.18, 'presscams'], [.34, 'presscams'], [.5, 'presscams']] },
     'bio-world-sheet': { rest: 'kalimba' },
     'bio-proof-sheet': { rest: 'seal' },
+    'bio-course-sheet': { pin: 'stamp' },
     'bio-connect-sheet': { pin: 'chime' },
     'bio-docs-sheet': { pin: 'sheets' },
     // Contact

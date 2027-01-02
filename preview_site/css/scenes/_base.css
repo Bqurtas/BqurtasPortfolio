@@ -43,7 +43,7 @@
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title {
   margin: 0 !important;
   max-width: 16em !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(28px, 3.75vw, 54px) !important;
   font-weight: 400 !important;
   font-style: normal !important;
@@ -53,8 +53,8 @@
 }
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
-  font-style: italic !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal !important;
   font-weight: 400 !important;
 }
 
@@ -75,9 +75,9 @@
 
 /* Sorani and Arabic have no italic: the accent keeps its letters upright and joined, and
    speaks in a quieter ink instead */
-:root[data-scenes][dir="rtl"] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
+:root[data-scenes][dir] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
+  color: var(--ink-soft) !important;
 }
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-lede {
@@ -98,7 +98,7 @@
   border: 0 !important;
   border-radius: 999px !important;
   background: var(--ink) !important;
-  color: var(--bq-paper-sheet, #f3f3f3) !important;
+  color: var(--bq-paper-sheet, #F4F3EF) !important;
   font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 600 !important;
   letter-spacing: .12em !important;
@@ -108,7 +108,7 @@
 }
 
 :root[data-scenes] :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .sx-label {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(11px, calc(10.5px / var(--bq-paper-fit, 1))) !important;  /* a card drawn small keeps its labels readable */
   font-weight: 500 !important;
   line-height: 1.5 !important;
@@ -140,12 +140,12 @@
 /* Latin display stays Latin in every language (the site forces Noto Kufi on body * in ku/ar) */
 html body .sx-latin,
 html body .sx-latin * {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 
 html body .sx-liana,
 html body .sx-liana * {
-  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Liana', 'Noto Kufi Arabic', sans-serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
@@ -154,7 +154,7 @@ html body .sx-liana * {
 
 html body .sx-mono,
 html body .sx-mono * {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 
 /* The legacy fit rule centres every direct child of a fitted paper with six repeated ids
@@ -188,8 +188,8 @@ html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, 
    own colour (the Design Room's "printed" would otherwise be ink on ink). */
 html body :is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance):is(#design, #portfolio, #blog, #bio, #contact, #behance) .room-hero .room-hero-sub em {
   color: inherit !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
-  font-style: italic !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal !important;
 }
 
 /* ... and in Sorani and Arabic it stays upright: their fonts have no italic */

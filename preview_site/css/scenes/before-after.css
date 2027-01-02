@@ -185,7 +185,7 @@
   padding: 7px 10px !important;
   border-radius: 999px !important;
   background: var(--sx-ba-ink) !important;
-  color: #fff !important;
+  color: #F4F3EF !important;
   font-size: max(10px, calc(10px / var(--bq-paper-fit, 1))) !important;
   line-height: 1 !important;
   letter-spacing: .14em !important;

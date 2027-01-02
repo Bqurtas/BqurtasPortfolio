@@ -16,7 +16,7 @@ import {
 
 async function ensure(DB) {
   await DB.prepare(
-    "CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, type TEXT DEFAULT 'post', num TEXT DEFAULT '', tag TEXT DEFAULT '', date TEXT DEFAULT '', readmin INTEGER DEFAULT 4, accent TEXT DEFAULT '#1a2740', img TEXT DEFAULT '', title TEXT DEFAULT '', sub TEXT DEFAULT '', body TEXT DEFAULT '[]', ts INTEGER NOT NULL)"
+    "CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, type TEXT DEFAULT 'post', num TEXT DEFAULT '', tag TEXT DEFAULT '', date TEXT DEFAULT '', readmin INTEGER DEFAULT 4, accent TEXT DEFAULT '#141414', img TEXT DEFAULT '', title TEXT DEFAULT '', sub TEXT DEFAULT '', body TEXT DEFAULT '[]', ts INTEGER NOT NULL)"
   ).run();
 }
 
@@ -58,7 +58,7 @@ function normalizePost(input) {
   if (!/^[a-z][a-z-]{0,15}$/.test(type)) throw new Error('type-invalid');
   const num = textField(input.num, 'num', 18);
   if (num && !/^[1-9]\d{0,17}$/.test(num)) throw new Error('num-invalid');
-  const accent = textField(input.accent == null ? '#1a2740' : input.accent, 'accent', 9);
+  const accent = textField(input.accent == null ? '#141414' : input.accent, 'accent', 9);
   if (!/^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i.test(accent)) throw new Error('accent-invalid');
   const image = textField(input.img, 'img', 2_048);
   if (image && !/^(?:https:\/\/|\/|assets\/)/i.test(image)) throw new Error('img-invalid');

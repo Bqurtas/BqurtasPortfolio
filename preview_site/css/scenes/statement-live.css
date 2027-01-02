@@ -28,7 +28,7 @@
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: calc(min(7.4cqw, 13cqh) * var(--sx-sl-k, 1)) !important;
   font-style: normal !important;
   font-weight: 300 !important;
@@ -182,7 +182,7 @@
 
 /* Sorani and Arabic: Noto Kufi, whole words, open leading, no tracking */
 :root[data-scenes][dir="rtl"] #design#design#design #statement :is(.sx-sl-line, .sx-sl-type) {
-  font-family: 'Noto Kufi Arabic', 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: calc(min(5.6cqw, 10cqh) * var(--sx-sl-k, 1)) !important;
   font-weight: 400 !important;
   line-height: 1.7 !important;

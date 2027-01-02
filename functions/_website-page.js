@@ -53,7 +53,7 @@ const WEBSITE_STYLE = `
 .wd-phones li:nth-child(2){margin-top:clamp(18px,3.6vw,56px)}
 .wd-phones li:nth-child(3){margin-top:clamp(9px,1.8vw,28px)}
 .wd-phones span{display:block;margin-top:12px;color:var(--muted);font-size:14px;text-align:center}
-.wd-phone{padding:clamp(3px,.45vw,6px);border:1px solid var(--line);border-radius:clamp(15px,1.95vw,28px);background:#0d0d0d;box-shadow:0 26px 48px -30px rgba(0,0,0,.55)}
+.wd-phone{padding:clamp(3px,.45vw,6px);border:1px solid var(--line);border-radius:clamp(15px,1.95vw,28px);background:#141414;box-shadow:0 26px 48px -30px rgba(0,0,0,.55)}
 .wd-phone img{display:block;width:100%;height:auto;border-radius:clamp(11px,1.5vw,22px)}
 .wd-sites{padding:clamp(28px,3.6vw,52px) 0 0;border-top:1px solid var(--line);scroll-margin-top:12px}
 .wd-sites>h2{margin:0;font-size:clamp(26px,3.2vw,46px);line-height:1.15;font-weight:600;letter-spacing:-.02em}
@@ -88,7 +88,7 @@ const WEBSITE_STYLE = `
 const labelsOf = (lang) => ({ ...ANSWERS[lang].labels, skip: WEBSITES[lang].skip });
 /* What somebody without a logo reads next: its prices on the answers page. */
 const LOGO_PRICES = (lang) => `${prefixOf(lang)}/answers#logo-price`;
-const coverOf = (lang) => `${SITE}/assets/covers/${lang}-websites.jpg?v=3`;
+const coverOf = (lang) => `${SITE}/assets/covers/${lang}-websites.jpg?v=4`;
 
 function structuredData(lang, page, canon) {
   const area = SITE_SCHEMA['@graph'].find((node) => node['@type'] === 'ProfessionalService').areaServed;

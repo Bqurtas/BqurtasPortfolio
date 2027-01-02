@@ -63,7 +63,7 @@
   border-radius: 0 !important;
   background: none !important;
   color: var(--ink) !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: .14em !important;

@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { sessionStorage.setItem('bq_theme3', t); } catch(e){}   // dark lasts for this visit only
     themeBtns.forEach(b => b.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false'));
     const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0f0f10' : '#fbfbfa');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#141414' : '#F4F3EF');
     const apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (apple) apple.setAttribute('content', t === 'dark' ? 'black-translucent' : 'default');
   };
@@ -2199,11 +2199,11 @@ document.addEventListener('DOMContentLoaded', () => {
      The hidden sizer already holds the final width. Climb only after the
      entrance transitions have finished, and only write text from then on. */
   document.querySelectorAll('.practice-note .stat-num').forEach((numEl) => prepareStat(numEl));
-  if (document.fonts && document.fonts.load) document.fonts.load('700 40px Fraunces').catch(() => {});
+  if (document.fonts && document.fonts.load) document.fonts.load('700 40px "Noto Kufi Arabic"').catch(() => {});
   const statFontReady = () => {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.race([
-      document.fonts.load('700 40px Fraunces').catch(() => {}),
+      document.fonts.load('700 40px "Noto Kufi Arabic"').catch(() => {}),
       new Promise((resolve) => { setTimeout(resolve, 600); }),
     ]);
   };
