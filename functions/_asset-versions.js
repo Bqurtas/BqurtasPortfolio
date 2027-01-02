@@ -23,7 +23,7 @@ export const ASSET_VERSIONS = {
   "/css/fonts.css": "71055d00af3a",
   "/css/hero-work-trail.min.css": "e504bdcc5ffe",
   "/css/modern-framer.min.css": "3b8a9100a7f4",
-  "/css/polish.min.css": "2225feea8136",
+  "/css/polish.min.css": "3dafe1090d90",
   "/css/recent-work.min.css": "ea26eaaf128c",
   "/css/scenes.min.css": "ee4649fb06d3",
   "/css/style.v417.min.css": "133cbb6f310d",

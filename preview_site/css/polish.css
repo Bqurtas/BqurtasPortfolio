@@ -4594,10 +4594,11 @@ html body > .bq-deck-foot { display: none !important; }
     content: "";
     position: absolute;
     bottom: calc(var(--bq-deck-gutter, 10px) * 2 + 1px);
-    left: max(var(--bq-deck-gutter, 10px), env(safe-area-inset-left, 0px));
-    right: max(var(--bq-deck-gutter, 10px), env(safe-area-inset-right, 0px));
+    /* One pixel inside the paper, like the frame: the curve leaves the side without a corner. */
+    left: calc(max(var(--bq-deck-gutter, 10px), env(safe-area-inset-left, 0px)) + 1px);
+    right: calc(max(var(--bq-deck-gutter, 10px), env(safe-area-inset-right, 0px)) + 1px);
     height: calc(var(--bq-deck-radius, 22px) + 2px);
-    border-radius: 0 0 var(--bq-deck-radius, 22px) var(--bq-deck-radius, 22px);
+    border-radius: 0 0 max(0px, calc(var(--bq-deck-radius, 22px) - 1px)) max(0px, calc(var(--bq-deck-radius, 22px) - 1px));
     z-index: 170;
     pointer-events: none;
   }
@@ -4612,7 +4613,9 @@ html body > .bq-deck-foot { display: none !important; }
   @media (max-width: 820px), (hover: none) and (pointer: coarse) and (max-height: 540px) {
     html body > .bq-deck-foot,
     html body :is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack::before {
-      box-shadow: 0 64px 0 64px var(--bq-paper-underlay, #141414) !important;
+      /* The shadow starts two pixels below the rim's upper edge: where the two edges met, screens
+         that draw in fractions of a pixel (2.625, 1.25) showed a hairline across the card. */
+      box-shadow: 0 66px 0 64px var(--bq-paper-underlay, #141414) !important;
     }
     html body :is(#design, #blog, #bio, #contact, #behance, #portfolio).paper-stack > .paper-sheet:not(.work, .footer, .paper-sheet--footer),
     html body #portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
