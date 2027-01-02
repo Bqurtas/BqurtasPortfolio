@@ -40,6 +40,13 @@ export const PROFILES = {
   ]
 };
 
+/* The two ways to reach him that are not profiles: no rel="me", and the description does not count them.
+   Same addresses as on the contact page; the third part is what a reader sees, null = the street address in his language. */
+export const CONTACT = [
+  ['WhatsApp', 'https://wa.me/9647517884985', '+964\u00a0751\u00a0788\u00a04985'],
+  ['Google Maps', 'https://www.google.com/maps?cid=14895402126368389505', null]
+];
+
 export const LINKS = {
   en: {
     title: 'Barakat Qurtas (Bqurtas) | Official Profiles and Links',
@@ -47,7 +54,7 @@ export const LINKS = {
     h1: 'All my links',
     lede: 'One name everywhere: @Bqurtas. These are my official profiles, each with its own address.',
     skip: 'Skip to the links',
-    groups: { social: 'Social media', work: 'Work and portfolio', more: 'Blogs, sound and contact card' }
+    groups: { social: 'Social media', work: 'Work and portfolio', more: 'Blogs, sound and contact card', contact: 'Contact and location' }
   },
   ku: {
     title: 'بەرەکات قورتاس (Bqurtas) | هەموو لینک\u00a0و پرۆفایلەکان',
@@ -55,7 +62,7 @@ export const LINKS = {
     h1: 'هەموو لینکەکانم',
     lede: 'لە هەموو شوێنێک یەک ناو: @Bqurtas. ئەمانە پرۆفایلە فەرمییەکانی منن، هەر یەکەیان بە ناونیشانی خۆیەوە.',
     skip: 'بازدان بۆ لینکەکان',
-    groups: { social: 'سۆشیاڵ میدیا', work: 'کار\u00a0و پۆرتفۆلیۆ', more: 'بلۆگ، دەنگ\u00a0و کارتی پەیوەندی' }
+    groups: { social: 'سۆشیاڵ میدیا', work: 'کار\u00a0و پۆرتفۆلیۆ', more: 'بلۆگ، دەنگ\u00a0و کارتی پەیوەندی', contact: 'پەیوەندی\u00a0و شوێن' }
   },
   kmr: {
     title: 'Barakat Qurtas (Bqurtas) | Hemû Girêdan û Profîl',
@@ -63,7 +70,7 @@ export const LINKS = {
     h1: 'Hemû girêdanên min',
     lede: 'Li her derê yek nav: @Bqurtas. Ev profîlên min ên fermî ne, her yek bi navnîşana xwe.',
     skip: 'Here girêdanan',
-    groups: { social: 'Medyaya civakî', work: 'Kar û portfolyo', more: 'Blog, deng û karta têkiliyê' }
+    groups: { social: 'Medyaya civakî', work: 'Kar û portfolyo', more: 'Blog, deng û karta têkiliyê', contact: 'Têkilî û cî' }
   },
   ar: {
     title: 'بركات قرطاس (Bqurtas) | كل الروابط والحسابات الرسمية',
@@ -71,7 +78,7 @@ export const LINKS = {
     h1: 'كل روابطي',
     lede: 'اسم واحد في كل مكان: @Bqurtas. هذه حساباتي الرسمية، كلٌّ منها بعنوانه.',
     skip: 'انتقل إلى الروابط',
-    groups: { social: 'وسائل التواصل الاجتماعي', work: 'الأعمال والمعرض', more: 'المدونات والصوت وبطاقة التواصل' }
+    groups: { social: 'وسائل التواصل الاجتماعي', work: 'الأعمال والمعرض', more: 'المدونات والصوت وبطاقة التواصل', contact: 'التواصل والموقع' }
   },
   fr: {
     title: 'Barakat Qurtas (Bqurtas) | Profils et liens officiels',
@@ -79,7 +86,7 @@ export const LINKS = {
     h1: 'Tous mes liens',
     lede: 'Un seul nom partout\u00a0: @Bqurtas. Voici mes profils officiels, chacun avec son adresse.',
     skip: 'Aller aux liens',
-    groups: { social: 'Réseaux sociaux', work: 'Travaux et portfolio', more: 'Blogs, son et carte de contact' }
+    groups: { social: 'Réseaux sociaux', work: 'Travaux et portfolio', more: 'Blogs, son et carte de contact', contact: 'Contact et adresse' }
   },
   tr: {
     title: 'Barakat Qurtas (Bqurtas) | Resmî Profiller ve Bağlantılar',
@@ -87,7 +94,7 @@ export const LINKS = {
     h1: 'Tüm bağlantılarım',
     lede: 'Her yerde tek isim: @Bqurtas. Bunlar resmî profillerim, her biri kendi adresiyle.',
     skip: 'Bağlantılara geç',
-    groups: { social: 'Sosyal medya', work: 'İşler ve portfolyo', more: 'Bloglar, ses ve kartvizit' }
+    groups: { social: 'Sosyal medya', work: 'İşler ve portfolyo', more: 'Bloglar, ses ve kartvizit', contact: 'İletişim ve konum' }
   },
   sv: {
     title: 'Barakat Qurtas (Bqurtas) | Officiella profiler och länkar',
@@ -95,6 +102,6 @@ export const LINKS = {
     h1: 'Alla mina länkar',
     lede: 'Ett namn överallt: @Bqurtas. Det här är mina officiella profiler, var och en med sin adress.',
     skip: 'Hoppa till länkarna',
-    groups: { social: 'Sociala medier', work: 'Arbeten och portfolio', more: 'Bloggar, ljud och visitkort' }
+    groups: { social: 'Sociala medier', work: 'Arbeten och portfolio', more: 'Bloggar, ljud och visitkort', contact: 'Kontakt och plats' }
   }
 };

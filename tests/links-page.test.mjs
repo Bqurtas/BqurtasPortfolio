@@ -5,7 +5,8 @@ import { onRequest } from '../functions/[[route]].js';
 import { PERSON_ID } from '../functions/_gallery-catalog.js';
 import { LANGUAGES, prefixOf } from '../functions/_page-shell.js';
 import { SITE_SCHEMA } from '../functions/_site-schema-data.js';
-import { LINKS, LINKS_UPDATED, PROFILES } from '../functions/_links-copy.js';
+import { LOCALIZED_COPY } from '../functions/_localized-copy.js';
+import { CONTACT, LINKS, LINKS_UPDATED, PROFILES } from '../functions/_links-copy.js';
 import { linksPath, parseLinksPath, shownAddress } from '../functions/_links-page.js';
 
 const LANGS = Object.keys(LANGUAGES);
@@ -24,7 +25,7 @@ test('the seven versions say the same things, in the form of their language', ()
   for (const lang of LANGS) {
     const copy = LINKS[lang];
     assert.deepEqual(Object.keys(copy), Object.keys(LINKS.en), lang);
-    assert.deepEqual(Object.keys(copy.groups), Object.keys(PROFILES), lang);
+    assert.deepEqual(Object.keys(copy.groups), [...Object.keys(PROFILES), 'contact'], lang);
     assert.ok([...copy.title].length <= 62 && [...copy.description].length <= 160, lang);
     assert.equal(copy.lede.split('@Bqurtas').length, 2, lang);
     // Six platforms are named, the others are counted.
@@ -48,6 +49,24 @@ test('the page and the designer\'s page show the same profiles, and the identity
   const person = SITE_SCHEMA['@graph'].find((node) => node['@id'] === PERSON_ID);
   const known = new Set(person.sameAs.map(plain));
   for (const [name, href] of profiles) if (name !== 'LinkedIn Page') assert.ok(known.has(plain(href)), name);
+});
+
+test('WhatsApp and his place on Google stand below the profiles, as on the contact page', async () => {
+  const html = await read('preview_site/index.html');
+  assert.deepEqual(CONTACT.map(([name]) => name), ['WhatsApp', 'Google Maps']);
+  for (const [name, href] of CONTACT) {
+    assert.match(html, new RegExp(`<a class="qc-card[^"]*" href="${href.replace(/[.?]/g, '\\$&')}"`), name);
+    assert.ok(!profiles.some(([, profile]) => profile === href), name);
+  }
+  for (const lang of LANGS) {
+    const page = await (await visit(linksPath(lang))).text(), address = LOCALIZED_COPY[lang]['id.addr'];
+    const group = page.match(/<section class="group" id="contact"[\s\S]*?<\/section>/)[0];
+    assert.ok(page.indexOf('id="more"') < page.indexOf('id="contact"') && page.indexOf('id="contact"') < page.indexOf('class="actions'), lang);
+    assert.ok(group.includes(`<a href="${CONTACT[0][1]}" rel="noopener"><b lang="en" dir="ltr">WhatsApp</b><span lang="en" dir="ltr">${CONTACT[0][2]}</span></a>`), lang);
+    assert.ok(address.includes(lang === 'ku' || lang === 'ar' ? '٧٤١' : '741') && group.includes(`<a href="${CONTACT[1][1]}" rel="noopener"><b lang="en" dir="ltr">Google Maps</b><span>${address}</span></a>`), lang);
+  }
+  // What he says is his number is the number the link opens.
+  assert.equal(CONTACT[0][2].replace(/\D/g, ''), CONTACT[0][1].split('/').pop());
 });
 
 test('all seven pages are whole, with every profile as a link of his own', async () => {

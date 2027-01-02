@@ -8,8 +8,9 @@
    (Person, sameAs) as on the rest of the site.
    The words and the list are in _links-copy.js, the document around them in _page-shell.js.
    ========================================================= */
-import { LINKS, LINKS_UPDATED, PROFILES } from './_links-copy.js';
+import { CONTACT, LINKS, LINKS_UPDATED, PROFILES } from './_links-copy.js';
 import { ANSWERS } from './_answers-data.js';
+import { LOCALIZED_COPY } from './_localized-copy.js';
 import { SITE, PERSON_ID } from './_gallery-catalog.js';
 import { LANGUAGES, WEBSITE_ID, esc, pageAddress, prefixOf, servePage, siteNodes } from './_page-shell.js';
 
@@ -49,13 +50,16 @@ function structuredData(lang, page, labels, canon, cover) {
 }
 
 function content(lang, page, labels) {
-  const groups = Object.entries(PROFILES).map(([id, profiles]) => `
+  const group = (id, rows) => `
     <section class="group" id="${id}" aria-labelledby="heading-${id}">
       <h2 id="heading-${id}">${esc(page.groups[id])}</h2>
-      <ul class="ln" translate="no">${profiles.map(([name, href]) => `
-        <li><a href="${esc(href)}" rel="me noopener"><b lang="en" dir="ltr">${esc(name)}</b><span lang="en" dir="ltr">${esc(shownAddress(href))}</span></a></li>`).join('')}
+      <ul class="ln" translate="no">${rows.map(([href, rel, name, shown]) => `
+        <li><a href="${esc(href)}" rel="${rel}"><b lang="en" dir="ltr">${esc(name)}</b>${shown}</a></li>`).join('')}
       </ul>
-    </section>`).join('');
+    </section>`;
+  const latin = (text) => `<span lang="en" dir="ltr">${esc(text)}</span>`;
+  const groups = Object.entries(PROFILES).map(([id, profiles]) => group(id, profiles.map(([name, href]) => [href, 'me noopener', name, latin(shownAddress(href))]))).join('')
+    + group('contact', CONTACT.map(([name, href, shown]) => [href, 'noopener', name, shown ? latin(shown) : `<span>${esc(LOCALIZED_COPY[lang]['id.addr'])}</span>`]));
   return `<header class="intro">
       <h1>${esc(page.h1)}</h1>
       <p class="lede">${esc(page.lede).replace('@Bqurtas', '<bdi lang="en" dir="ltr" translate="no">@Bqurtas</bdi>')}</p>
