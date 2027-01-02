@@ -1211,7 +1211,7 @@
   <link rel="stylesheet" href="css/polish.min.css?v=0db6f299aa13">
   <link rel="stylesheet" href="css/recent-work.min.css?v=ea26eaaf128c">
   <!-- The story film's language on the homepage: one sheet, one cut (css/film.css). -->
-  <link rel="stylesheet" href="css/film.min.css?v=a01d318c5627">
+  <link rel="stylesheet" href="css/film.min.css?v=0baee35bda9f">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=e504bdcc5ffe">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
   <link rel="stylesheet" href="css/scenes.min.css?v=ee4649fb06d3">
@@ -3994,7 +3994,7 @@
   <script type="module" src="js/recent-work.min.js?v=5660908b334f"></script>
   <script defer src="js/film.min.js?v=f37761ca6836"></script>
   <script defer src="js/hero-work-trail.min.js?v=ae74bb6951a0"></script>
-  <script defer src="js/sound.min.js?v=b28f45ea1672"></script>
+  <script defer src="js/sound.min.js?v=62ef27d31f66"></script>
   <!-- Heavy blog/dashboard/latest enhancements are not required to paint or
        navigate the landing page. Load them on intent; direct inner-room URLs
        still receive them immediately. This removes their database/GitHub work
@@ -4187,7 +4187,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=cb31befe2e62', { updateViaCache: 'none' })
+            .register('/sw.js?v=a520f95d5a25', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

@@ -2311,6 +2311,9 @@
   display: block;
   overflow: hidden;
   cursor: pointer;
+  /* nothing scrolls here, so a finger that slides is a touch like any other: Android's Chrome then
+     lets the page be heard from it, as it does from a tap (js/sound.js) */
+  touch-action: pinch-zoom;
   animation: film-splash-failsafe .01s linear 6.5s forwards;
 }
 :root.film-splashing[data-theme="dark"] .film-splash { --fs-bg: #141414; }

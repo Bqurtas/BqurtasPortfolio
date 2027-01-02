@@ -19,7 +19,7 @@ export const ASSET_VERSIONS = {
   "/assets/sites/sunoferbil-desktop.webp": "cfc8f6544598",
   "/assets/sites/sunoferbil-mobile.webp": "0fcdab2af5ea",
   "/css/experience.min.css": "f9a272c2fe65",
-  "/css/film.min.css": "a01d318c5627",
+  "/css/film.min.css": "0baee35bda9f",
   "/css/fonts.css": "71055d00af3a",
   "/css/hero-work-trail.min.css": "e504bdcc5ffe",
   "/css/modern-framer.min.css": "a4108a7b1ed8",
@@ -48,7 +48,7 @@ export const ASSET_VERSIONS = {
   "/js/scene-home.min.js": "50077f430ddb",
   "/js/scene-portfolio.min.js": "a89d4c419537",
   "/js/scene-rooms.min.js": "2e9dbb2bbb09",
-  "/js/sound.min.js": "b28f45ea1672",
+  "/js/sound.min.js": "62ef27d31f66",
   "/site.webmanifest": "d99f76630cc2",
   "/vendor/fontawesome-v309/css/icons.min.css": "89b6e435927b",
 };

@@ -5,10 +5,11 @@
    the menu bar (#soundToggle on the dock, #soundToggleM on the phone's bar) turns it off, and
    that choice is kept.
 
-   It begins by itself (owner, the same day, for the iPhone). A browser lets a page be heard only
-   after the visitor's first click, tap or key (scrolling does not count), and no site can change
-   that; so the first sounds are fetched while the page is still silent, that first press is heard
-   at once, and from then on everything is. Where a browser or an app allows more, it begins sooner.
+   It begins by itself (owner, the same day, for phones too). No browser lets a page be heard before
+   the visitor touches it, and no site can change that; so the first sounds are fetched while the page
+   is still silent, and the first touch a browser accepts is heard at once: on an iPhone a finger set
+   down, also to scroll (offer()); elsewhere a click, a tap or a key, and any finger on the opening
+   (css/film.css, touch-action). Where an app allows more, it begins with the page.
 
    - main.js (createScene) reports every frame of every scene card to scene(); SCORE says what that
      card sounds like: `loop` is held while its own drawing moves, `at` are the moments of its time
@@ -182,7 +183,8 @@
   let voices = 0;
   let quiet = false;          // an article is read aloud, or a film plays with its sound
   /* a phone's small loudspeaker gives back less of every sound */
-  const FULL = window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ? 1.4 : 1;
+  const PHONE = Boolean(window.matchMedia?.('(hover: none) and (pointer: coarse)').matches);
+  const FULL = PHONE ? 1.4 : 1;
   const awake = () => Boolean(on && ac && ac.state === 'running');
   const asleep = () => on && !awake();   // it waits for the visitor's first press
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
@@ -212,6 +214,7 @@
   let waiting = null;   // asked for while the page was still silent: [sound, options, when], no `when` for a card at rest
   function begun() {
     if (!awake()) return;
+    retire();
     if (!warm) {
       warm = true;
       keep(HEARD, '1');
@@ -258,7 +261,7 @@
   /* recordings that a moment close by will need: opened now, or as soon as the page may be heard */
   let early = false;          // the page is on the screen: the first sounds may be fetched
   const ready = (names) => {
-    if (awake()) { names.forEach(load); return; }
+    if (awake() || hands) { names.forEach(load); return; }
     WARM.push(...names);
     if (early) names.forEach(fetched);
   };
@@ -267,7 +270,8 @@
 
   /* ---------- one sound ---------- */
   const play = (name, clip, { n, rate = 1, gain = 1, tuned = false, pan = 0 } = {}) => {
-    if (!awake() || quiet || voices > 13) return;
+    if (quiet || voices > 13) return;
+    if (!awake()) { if (hands) give(name, clip.buffer); return; }
     const takes = TAKES[name][1];
     /* never the same take twice running, and never quite the same twice */
     let take = Number.isInteger(n) ? n % takes.length : Math.floor(Math.random() * takes.length);
@@ -285,10 +289,17 @@
     source.onended = () => { voices -= 1; level.disconnect(); side?.disconnect(); };
     source.start(0, takes[take][0], takes[take][1]);
   };
+  const again = (name, { gap = .06 } = {}) => {
+    const now = performance.now();
+    if (now - (last.get(name) ?? -9e3) < gap * 1000) return true;
+    last.set(name, now);
+    return false;
+  };
   /* options: n (which take), rate, gain, tuned (the exact pitch), pan (-1 left, 1 right), gap (seconds
      before the same sound may be heard again), late (ms a sound still on its way may arrive after its moment) */
   const cue = (name, options = {}) => {
-    if (!awake()) { if (on) waiting = [name, options, performance.now()]; return; }
+    if (!awake() && !handy()) { if (on) waiting = [name, options, performance.now()]; return; }
+    if (!awake()) waiting = null;
     if (quiet) return;
     if (LOOPS[name]) {
       /* a loop told once, as a card comes into its place: a breath of it */
@@ -297,9 +308,7 @@
       return;
     }
     if (!TAKES[name]) return;
-    const now = ac.currentTime;
-    if (now - (last.get(name) ?? -9) < (options.gap ?? .06)) return;
-    last.set(name, now);
+    if (again(name, options)) return;
     const clip = load(name);
     if (clip.buffer) { play(name, clip, options); return; }
     const asked = performance.now();
@@ -322,8 +331,9 @@
   /* level 0 to 1; without one it follows the pace (card heights a second). It fades by itself a
      moment after the last call, so whatever moves only has to say so on every frame it moves. */
   function hold(name, level, pace = 0, tail = .16) {
-    if (!LOOPS[name] || !awake() || quiet) return false;
+    if (!LOOPS[name] || quiet || !(awake() || handy())) return false;
     const goal = clamp(level ?? clamp(Math.abs(pace) / 1.15, 0, 1) ** .55, 0, 1);
+    if (!awake()) return grip(name, goal, tail);
     const clip = load(name);
     if (!clip.buffer || goal < .05) return Boolean(clip.buffer);
     const now = ac.currentTime;
@@ -356,6 +366,100 @@
     return true;
   }
 
+  /* ---------- an iPhone before its first tap ----------
+     Safari opens the graph above only for a tap, but lets an <audio> element start the moment a finger
+     is set down, before it knows whether that finger will scroll. So until the tap comes the same
+     recordings are played by a few of those, and the tap hands over to the graph. A browser that
+     refuses them (Android's wait for the tap) is not asked again. */
+  let hands = null;           // the elements a finger has opened; false where they are refused or no longer needed
+  let told = false;           // one of them has been heard
+  let keeper = 0;
+  const busy = new Map();     // an element -> until when it plays
+  const cuts = new Map();     // name -> the address of its first take, or of one turn of a loop
+  /* one piece of a recording as a file of its own: an iPhone gives an element no volume and no exact end */
+  const cut = (channels, rate, from, seconds, gain) => {
+    const first = Math.round(from * rate);
+    const count = Math.max(1, Math.min(Math.round(seconds * rate), channels[0].length - first));
+    const wide = channels.length * 2;
+    const view = new DataView(new ArrayBuffer(44 + count * wide));
+    const word = (at, text) => [...text].forEach((letter, i) => view.setUint8(at + i, letter.charCodeAt(0)));
+    word(0, 'RIFF'); view.setUint32(4, 36 + count * wide, true); word(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, channels.length, true);
+    view.setUint32(24, rate, true); view.setUint32(28, rate * wide, true); view.setUint16(32, wide, true);
+    view.setUint16(34, 16, true); word(36, 'data'); view.setUint32(40, count * wide, true);
+    channels.forEach((data, c) => {
+      for (let i = 0; i < count; i += 1) view.setInt16(44 + i * wide + c * 2, clamp(data[first + i] * gain, -1, 1) * 32767, true);
+    });
+    return URL.createObjectURL(new Blob([view.buffer], { type: 'audio/wav' }));
+  };
+  const piece = (name, buffer) => {
+    if (!cuts.has(name)) {
+      const channels = Array.from({ length: buffer.numberOfChannels }, (_, c) => buffer.getChannelData(c));
+      const turn = LOOPS[name]?.[1];
+      const [from, seconds] = turn ? [Math.max(0, (buffer.duration - turn) / 2), turn] : TAKES[name][1][0];
+      cuts.set(name, cut(channels, buffer.sampleRate, from, seconds, FULL * (turn ? .6 : .9)));
+    }
+    return cuts.get(name);
+  };
+  const give = (name, buffer) => {
+    const now = performance.now();
+    const loop = Boolean(LOOPS[name]);
+    const hand = hands.find((one) => !(busy.get(one) > now));
+    if (!hand) return null;
+    busy.set(hand, loop ? Infinity : now + TAKES[name][1][0][1] * 1000 + 300);
+    hand.loop = loop;
+    hand.src = piece(name, buffer);
+    hand.play()?.catch(() => {});
+    told = true;
+    return hand;
+  };
+  /* Whether this moment is theirs: a real tap opens the graph an instant later, and is heard there. */
+  const handy = () => Boolean(on && hands && !navigator.userActivation?.isActive);
+  const gripped = new Map();  // loops they are holding
+  const loosen = (all) => {
+    gripped.forEach((grasp, name) => { if (all === true || performance.now() > grasp.until) { grasp.hand.pause(); busy.delete(grasp.hand); gripped.delete(name); } });
+    if (gripped.size) return;
+    clearInterval(keeper);
+    keeper = 0;
+  };
+  function grip(name, goal, tail) {
+    const { buffer } = load(name);
+    if (!buffer || goal < .15) return Boolean(buffer);
+    let grasp = gripped.get(name);
+    if (!grasp) {
+      const hand = give(name, buffer);
+      if (!hand) return true;
+      grasp = { hand };
+      gripped.set(name, grasp);
+      keeper = keeper || setInterval(loosen, 60);
+    }
+    grasp.until = performance.now() + Math.max(tail, .2) * 1000;
+    return true;
+  }
+  const offer = () => {
+    if (hands !== null || awake() || typeof window.Audio !== 'function') return;
+    const silence = cut([new Float32Array(480)], 48000, 0, .01, 0);
+    hands = Array.from({ length: 5 }, () => new window.Audio(silence));
+    hands.forEach((hand) => hand.play()?.catch((error) => { if (error.name !== 'AbortError') hands = false; }));
+    setTimeout(() => { if (hands) [...WARM, ...[...around].flatMap(needs)].forEach(load); }, 30);
+    /* a finger that neither taps nor moves a card: what the visitor is standing on is heard */
+    setTimeout(() => {
+      if (!waiting || !handy()) return;
+      const [name, options] = waiting;
+      waiting = null;
+      cue(name, { ...options, late: 1500 });
+    }, 220);
+  };
+  /* The graph is open, or the sound is off: nothing new is given to them. */
+  const retire = () => {
+    if (!hands) return;
+    loosen(true);
+    if (!on) hands.forEach((hand) => hand.pause());
+    hands = false;
+    told = false;
+    setTimeout(() => { cuts.forEach((address) => URL.revokeObjectURL(address)); cuts.clear(); }, 4000);
+  };
+
   /* ---------- the cards ---------- */
   const cards = new WeakMap();
   const cardOf = (sheet, name) => {
@@ -371,7 +475,7 @@
     if (!here) { around.delete(score); return; }
     if (around.has(score)) return;
     around.add(score);
-    if (awake()) prepare(score);
+    if (awake() || hands) prepare(score);
   };
   /* one frame of a card: { p, pace, active }, or null once it is out of sight */
   const scene = (sheet, name, frame) => {
@@ -404,7 +508,7 @@
     const { score } = cardOf(sheet, name);
     const sound = score.rest || score.pin || score.at?.[0][1] || score.loop?.[0];
     if (!sound) return;
-    if (awake()) cue(sound, { gap: .5, late: 900 });
+    if (awake() || hands) cue(sound, { gap: .5, late: 900 });
     else waiting = [sound, { gap: .5 }];
   };
   d.addEventListener('bq:route', (event) => {
@@ -455,11 +559,12 @@
     const down = type === 'pointerdown' || type === 'keydown';
     if (down && on && stopped()) renew();
     const silent = on && !awake();
-    if (down || silent) waking = silent;
+    if (down || silent) waking = silent && !told;
     if (silent) start();
+    if (silent && type === 'touchstart') offer();
     if (type === 'click') setTimeout(() => { waking = false; });   // once the button itself has heard it
   };
-  ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'keydown', 'click'].forEach((type) => d.addEventListener(type, touched, { capture: true, passive: true }));
+  ['pointerdown', 'touchstart', 'pointerup', 'mousedown', 'touchend', 'keydown', 'click'].forEach((type) => d.addEventListener(type, touched, { capture: true, passive: true }));
   const set = (value) => {
     on = Boolean(value);
     keep(KEY, on ? 'on' : 'off');
@@ -470,6 +575,7 @@
       bus?.gain.setTargetAtTime(quiet ? 0 : FULL, ac.currentTime, .02);
       cue('switch', { n: 0, late: 1500 });
     } else if (bus) {
+      retire();
       bus.gain.setTargetAtTime(0, ac.currentTime, .05);
       setTimeout(() => { if (!on) { held.forEach(release); ac.suspend?.(); share(); } }, 400);
     }
@@ -524,13 +630,13 @@
   /* ---------- away and back ---------- */
   d.addEventListener('visibilitychange', () => {
     if (!ac) return;
-    if (d.hidden) { held.forEach(release); ac.suspend?.(); } else if (on) start();
+    if (d.hidden) { held.forEach(release); loosen(true); ac.suspend?.(); } else if (on) start();
   });
-  /* Asked at once, before any press: a browser that says it may, one that has played these before, and
-     Safari, which says nothing but may have been told so by an app or by the visitor's own setting. */
+  /* Asked at once, before any touch: a browser that says it may, one that has played these before, and
+     Safari and every phone, which say nothing but may have been told so by an app or by the visitor. */
   const allowed = () => {
     try { if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') return true; } catch (error) { /* not offered */ }
-    return Boolean(navigator.audioSession) || kept(HEARD) === '1';
+    return PHONE || Boolean(navigator.audioSession) || kept(HEARD) === '1';
   };
   if (on && allowed()) (window.requestIdleCallback || setTimeout)(start);
   /* What the first press may ask for, as soon as the page is on the screen: on a phone's line its pictures
