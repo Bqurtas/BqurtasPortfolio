@@ -3949,7 +3949,7 @@ html body .journal-front .journal-row-title {
   animation: none; transform: none; opacity: 1;
 }
 .rail-chat-dot {
-  background: currentColor; box-shadow: 0 0 0 2px var(--rail-bg);
+  background: #2fbf6b; box-shadow: 0 0 0 2px var(--rail-bg);
 }
 .rail-chat.is-active .rail-chat-dot { display: none; }
 
@@ -4142,7 +4142,7 @@ html body .journal-front .journal-row-title {
 @media (max-width: 820px) { .design-cta, [dir="rtl"] .design-cta { left: 50%; bottom: calc(var(--dock-h) + 16px); font-size: 13px; padding: 12px 19px; } }
 
 /* ===== Latest updates (notification bell + panel) ===== */
-.rail-latest-badge { background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.rail-latest-badge { background: #2fbf6b; box-shadow: 0 0 0 2px var(--bg); }
 .rail-latest-badge[hidden] { display: none; }
 .mobilebar-btn { position: relative; }
 .mobilebar-btn .rail-chat-dot { box-shadow: 0 0 0 2px var(--bg); }

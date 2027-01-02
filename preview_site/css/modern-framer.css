@@ -11231,7 +11231,7 @@ body,
   outline-color: #F4F3EF !important;
 }
 
-/* Green status dots on the menu strip */
+/* Status dots on the menu strip */
 .rail-dot,
 .design-cta-dot,
 .mobilebar-cta .design-cta-dot,
@@ -11241,6 +11241,15 @@ body,
 .mobilebar-btn .rail-latest-badge {
   background: currentColor !important;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--bg, #F4F3EF) 90%, transparent) !important;
+}
+
+/* The dots on the bell and on the message are green (the owner, 2 January 2027): something new,
+   somebody there. They are the one colour of the strip. */
+.rail-chat-dot,
+.rail-latest-badge,
+.mobilebar-btn .rail-chat-dot,
+.mobilebar-btn .rail-latest-badge {
+  background: #2fbf6b !important;
 }
 
 .rail-dot,

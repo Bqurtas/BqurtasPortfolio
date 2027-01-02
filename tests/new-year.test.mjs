@@ -11,7 +11,7 @@ const utc = (...parts) => Date.UTC(...parts);
 const read = (path) => readFile(new URL('../' + path, import.meta.url), 'utf8');
 
 /* A page with a clock that can be set and moved: the script runs in it as it does in a browser. */
-function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null, marks = ['2026'], hidden = false, calm = false, gates = [], seen = null, ready = 'complete', referrer = '', blocked = false, plain = false, blind = false, media = true }) {
+function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null, marks = ['2026'], hidden = false, calm = false, gates = [], seen = null, ready = 'complete', referrer = '', blocked = false, plain = false, blind = false, media = true, theme = null }) {
   process.env.TZ = zone;
   let now = new Date(...at).getTime(), ids = 0, canvases = 0, drawn = 1000;
   const timers = [], animations = [], frames = [], listeners = { window: new Map(), document: new Map() };
@@ -23,7 +23,12 @@ function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null,
     addEventListener(type, fn) { map.set(type, [...(map.get(type) || []), fn]); },
     removeEventListener(type, fn) { map.set(type, (map.get(type) || []).filter((other) => other !== fn)); }
   });
-  const ink = new Proxy({}, { get: (drawn, key) => (key in drawn ? drawn[key] : () => {}), set: (drawn, key, value) => { drawn[key] = value; return true; } });
+  /* A canvas remembers every colour something was drawn in. */
+  const DRAWN = { stroke: 'strokeStyle', strokeRect: 'strokeStyle', fill: 'fillStyle', fillRect: 'fillStyle' };
+  const brush = (used) => new Proxy({ createRadialGradient: () => ({ addColorStop() {} }) }, {
+    get: (drawn, key) => (key in DRAWN ? () => { used.add(drawn[DRAWN[key]]); } : key in drawn ? drawn[key] : () => {}),
+    set: (drawn, key, value) => { drawn[key] = value; return true; }
+  });
   /* A plain layout to measure in: a card 540 wide holds lines 400 wide; a letter is 10 wide and a space 5,
      and the words of a line stand in its middle, from the right in a right-to-left sheet. */
   const wide = (node) => (typeof node === 'string' ? node.length * 5 : node.textContent.length * 10);
@@ -31,7 +36,7 @@ function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null,
   const element = (tag) => {
     if (tag === 'canvas') canvases++;
     const el = {
-      tag, textContent: '', parent: null, children: [], nodes: [], attrs: {},
+      tag, textContent: '', parent: null, children: [], nodes: [], attrs: {}, used: new Set(),
       style: { values: {}, setProperty(name, value) { this.values[name] = value; } },
       setAttribute(name, value) { this.attrs[name] = String(value); },
       getAttribute(name) { return name in this.attrs ? this.attrs[name] : null; },
@@ -41,7 +46,7 @@ function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null,
         this.parent = null;
       },
       animate(keyframes, options) { const animation = { keyframes, options, onfinish: null }; animations.push(animation); return animation; },
-      getContext: () => (blind ? null : ink),
+      getContext() { return blind ? null : this.ink || (this.ink = brush(this.used)); },
       get offsetWidth() { return tag === 'span' ? wide(this) : this.children.some((node) => node.tag === 'span') ? 400 : 540; },
       get offsetLeft() {
         const row = this.parent, rtl = row.style.values.direction !== 'ltr' && row.parent.parent.attrs.dir === 'rtl';
@@ -58,7 +63,7 @@ function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null,
   const years = marks.map((textContent) => ({ textContent }));
   const document = {
     ...listen(listeners.document), hidden, readyState: ready, referrer, body, createElement: element,
-    documentElement: { classList: { contains: (name) => gate.has(name) }, getAttribute: (name) => (name === 'data-lang' ? lang : null) },
+    documentElement: { classList: { contains: (name) => gate.has(name) }, getAttribute: (name) => (name === 'data-lang' ? lang : name === 'data-theme' ? theme : null) },
     getElementById: () => null,
     querySelectorAll: (selector) => (selector === '[data-year]' ? years : [])
   };
@@ -95,6 +100,7 @@ function open({ zone = 'Asia/Baghdad', at, path = '/', search = '', lang = null,
     card: () => sheet().children[0],
     holds: () => timers.filter((timer) => timer.fn.name === 'close').map((timer) => timer.ms),
     sky: () => body.children.find((node) => node.tag === 'canvas') || null,
+    layers: () => body.children.filter((node) => node.tag === 'canvas'),
     canvases: () => canvases
   };
 }
@@ -114,7 +120,7 @@ test('the pages print the year of Hewlêr, and the script travels only in the we
   assert.equal(newYearScript('abc', utc(2026, 11, 31)), '<script nonce="abc">' + NEW_YEAR_JS + '</script>');
   assert.ok(!/<\/script|`|\$\{/.test(NEW_YEAR_JS), 'the script is safe inside an inline element and a template');
   assert.ok(!/setAttribute\(\s*'style'|cssText|createElement\(\s*'style'|innerHTML|insertAdjacentHTML/.test(NEW_YEAR_JS), 'strict CSP: styles through CSSOM only');
-  assert.ok(NEW_YEAR_JS.length < 18000, 'a small script: ' + NEW_YEAR_JS.length);
+  assert.ok(NEW_YEAR_JS.length < 20500, 'a small script: ' + NEW_YEAR_JS.length);
 });
 
 test('a standalone page and a work page carry the year mark, and the script only in season', async () => {
@@ -205,7 +211,7 @@ test('in Hewlêr the year turns and the greeting opens at the second of midnight
   page.fire('document', 'visibilitychange');
   page.advance(2000);
   assert.equal(page.greeting(), null, 'once on a page');
-  assert.equal(page.canvases(), 1);
+  assert.equal(page.canvases(), 3, 'one show: a sky for the fireworks, one for the paper, and the lights they are painted with');
 });
 
 test('every language is greeted in its own words and digits', () => {
@@ -394,7 +400,7 @@ test('"?newyear" shows it before the day, with the coming year, and takes nothin
   assert.deepEqual(eve.greeting(), ['rtl', '٢٠٢٧', 'ساڵی نوێت لێ پیرۆز بێت']);
   assert.deepEqual(eve.holds(), [6600]);
   assert.equal(eve.store.get('bq_ny'), '2027');
-  assert.equal(eve.canvases(), 2);
+  assert.equal(eve.canvases(), 6, 'two shows');
 });
 
 test('out of sight the greeting waits: before it opens, and while it is open', () => {
@@ -410,7 +416,7 @@ test('out of sight the greeting waits: before it opens, and while it is open', (
   away.advance(500);
   assert.ok(away.greeting(), 'it opens when they come back');
   assert.deepEqual(away.holds(), [6600]);
-  assert.equal(away.canvases(), 1);
+  assert.equal(away.canvases(), 3);
 
   // Looked away two seconds into the show: the sheet keeps the time it had left.
   const open2 = open({ at: [2027, 0, 1, 10, 0, 0] });
@@ -449,6 +455,25 @@ test('the fireworks follow a turned window and never outstay their time', () => 
     slow.draw(1, 500); slow.finish();
     assert.equal(slow.sky(), null, 'faded after ' + (frames + 2) + ' frames');
   }
+});
+
+test('the fireworks are in every colour, and they alone: the paper and the sheet stay ink and white', () => {
+  const reds = (hex) => hex.match(/[0-9A-F]{2}/gi).map((part) => parseInt(part, 16));
+  const shown = (theme) => {
+    const page = open({ at: [2027, 0, 1, 10, 0, 0], theme });
+    page.advance(1);
+    const [fire, paper] = page.layers();
+    assert.deepEqual([fire, paper].map((layer) => layer.style.values['mix-blend-mode']), ['normal', 'difference']);
+    page.draw(9);
+    assert.deepEqual([...paper.used], ['#fff'], 'the paper takes the opposite of the page under it');
+    assert.equal(page.card().style.values.background, 'linear-gradient(90deg,#F4F3EF 50%,#141414 50%)');
+    assert.ok([...fire.used].every((hex) => Math.max(...reds(hex)) - Math.min(...reds(hex)) > 100), 'nothing black, white or grey: ' + [...fire.used]);
+    return [...fire.used];
+  };
+  const day = shown(null), night = shown('dark');
+  assert.equal(day.length, 8, 'twelve bursts go through all eight colours: ' + day);
+  assert.equal(night.length, 9, 'over ink their light forms, and the deep gold of the rockets: ' + night);
+  assert.deepEqual(night.filter((hex) => day.includes(hex)), ['#E39A00']);
 });
 
 test('the greeting is heard: a chime with the sheet, every rocket and every burst; a silent page is woken by the first press', () => {

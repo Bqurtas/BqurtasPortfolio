@@ -10,9 +10,10 @@
    is over) a visitor is wished a happy new year in the page's language, on a sheet in the
    brand's cut: paper on the left, ink on the right, the year and the words crossing it and
    changing colour there, the border in a space between two words as on the covers. Fireworks
-   open around it and paper falls over the page. It plays once
-   on a page: whole on the first page of a visit and on a page that is open at midnight, short on
-   the pages after it. A click, a key or a scroll ends it; out of sight it waits; with reduced
+   open around it in every colour (the owner's wish, 2 January 2027: they alone), and paper, ink
+   and white like the rest of the site, falls over the page. It plays once on a page: whole on
+   the first page of a visit and on a page that is open at midnight, short on the pages after
+   it. A click, a key or a scroll ends it; out of sight it waits; with reduced
    motion only the sheet appears. Where the site is heard (js/sound.js) a chime rises with the
    sheet, and every rocket and every burst is heard from its own side; in a page the browser still
    keeps silent, the press that wakes the sound brings a fresh volley instead of ending the show. "?newyear" plays it at once, to look at it before the day, and
@@ -156,14 +157,14 @@ export const NEW_YEAR_JS = String.raw`(() => {
     const end = () => {
       cancelAnimationFrame(raf);
       if (fit) window.removeEventListener('resize', fit);
-      if (sky) sky.remove();
+      if (sky) sky.forEach((layer) => layer.remove());
       sky = null;
       if (closed) listen(false);
     };
     const fade = () => {
       if (fading || !sky) return;
       fading = true;
-      const out = move(sky, [{ opacity: 1 }, { opacity: 0 }], 600);
+      const out = sky.map((layer) => move(layer, [{ opacity: 1 }, { opacity: 0 }], 600))[0];
       if (out) out.onfinish = end; else end();
     };
     /* The first press in a page that is still silent lets it be heard. Unless it is on a control, the
@@ -192,22 +193,47 @@ export const NEW_YEAR_JS = String.raw`(() => {
     listen(true);
     if (calm) return;
 
-    const canvas = make('canvas', Object.assign({ 'z-index': '2147483600', 'mix-blend-mode': 'difference' }, cover));
-    const g = canvas.getContext && canvas.getContext('2d');
-    if (!g) return;
-    canvas.setAttribute('aria-hidden', 'true');
-    d.body.append(canvas);
-    sky = canvas;
+    /* Two canvases: the fireworks (f) keep their own colours, the falling paper (g) takes the opposite
+       of what lies under it. */
+    const layers = ['normal', 'difference'].map((blend) => make('canvas', Object.assign({ 'z-index': '2147483600', 'mix-blend-mode': blend }, cover)));
+    const [f, g] = layers.map((layer) => layer.getContext && layer.getContext('2d'));
+    if (!f || !g) return;
+    layers.forEach((layer) => layer.setAttribute('aria-hidden', 'true'));
+    d.body.append(...layers);
+    sky = layers;
+    /* Each colour twice: light for a burst over ink, deep for one over paper.
+       Red, blue, gold, green, violet, orange, turquoise, pink; MATE is the second colour of a burst. */
+    const HUES = ['#FF5A4F', '#E5261F', '#4FA8FF', '#1668E3', '#FFD04A', '#E39A00', '#42E08A', '#0BA34F', '#B98AFF', '#7D3BE8', '#FF9A3D', '#F26A00', '#35E0E6', '#0096A6', '#FF78BE', '#E0317F'];
+    const MATE = [2, 6, 5, 2, 7, 2, 1, 4];
+    const overInk = (x, y) => {
+      for (const el of d.elementsFromPoint ? d.elementsFromPoint(x, y) : []) {
+        const c = wrap.contains(el) ? [] : (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+        if (c.length > 2 && !(c[3] < .5)) return (c[0] + c[1] + c[2]) * (Math.max(c[0], c[1], c[2]) > 1 ? 1 : 255) < 384;
+      }
+      return root.getAttribute('data-theme') === 'dark';
+    };
+    let shot = Math.random() * 8 | 0;
+    /* A soft spot of light in every colour: the glow round a spark, and the flash in which a burst opens. */
+    const spots = make('canvas', {}), spot = spots.getContext('2d');
+    spots.width = 1024; spots.height = 64;
+    HUES.forEach((hue, i) => {
+      const light = spot.createRadialGradient(i * 64 + 32, 32, 0, i * 64 + 32, 32, 32);
+      ['cc', '59', '1a', '00'].forEach((fade, k) => light.addColorStop(k / 3, hue + fade));
+      spot.fillStyle = light; spot.fillRect(i * 64, 0, 64, 64);
+    });
+    const shine = (c, x, y, r) => f.drawImage(spots, c * 64, 0, 64, 64, x - r, y - r, r * 2, r * 2);
     const rockets = [], sparks = [], rings = [], bits = [];
     let W = 0, H = 0, last = 0, t = 0, seen = 0, queue = [];
     fit = () => {
       const w = W, h = H;
       W = window.innerWidth; H = window.innerHeight;
       const k = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(42e5 / Math.max(1, W * H)));
-      canvas.width = Math.round(W * k); canvas.height = Math.round(H * k);
-      g.setTransform(k, 0, 0, k, 0, 0);
-      g.lineCap = 'round';
-      g.strokeStyle = g.fillStyle = '#fff';
+      [f, g].forEach((c, i) => {
+        layers[i].width = Math.round(W * k); layers[i].height = Math.round(H * k);
+        c.setTransform(k, 0, 0, k, 0, 0);
+        c.lineCap = 'round';
+        c.strokeStyle = c.fillStyle = '#fff';
+      });
       /* A turned or resized window takes the show with it across its width. Only what has not arrived yet
          follows the height: a phone's address bar changes it on a scroll, and falling paper must not jump. */
       if (w && h && (w !== W || h !== H)) {
@@ -240,14 +266,14 @@ export const NEW_YEAR_JS = String.raw`(() => {
     const drop = (list, i) => { list[i] = list[list.length - 1]; list.pop(); };
     const rise = (r, u) => { const e = 1 - Math.pow(1 - Math.max(0, u), 3); return [r.x + (r.x1 - r.x) * e, H + 8 + (r.y1 - H - 8) * e]; };
     const burst = (x, y, big) => {
-      const kind = Math.random(), willow = kind > .72;
+      const kind = Math.random(), willow = kind > .72, two = kind > .38, hue = shot++ % 8, deep = overInk(x, y) ? 0 : 1;
       const n = Math.round(rand(64, 90) * Math.max(.62, Math.min(1, W / 900)) * (willow ? .7 : 1)), v = rand(215, 285) * size * big;
       for (let i = 0; i < n; i++) {
         const a = (i / n) * 6.2832 + rand(-.04, .04);
-        const s = willow ? v * rand(.55, 1) : kind > .38 && i % 2 ? v * rand(.5, .58) : v * rand(.94, 1.04);
-        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, age: 0, life: willow ? rand(1.7, 2.4) : rand(1.15, 1.7), g: willow ? 150 : 95, tail: willow ? .13 : .07, b: 5 });
+        const s = willow ? v * rand(.55, 1) : two && i % 2 ? v * rand(.5, .58) : v * rand(.94, 1.04);
+        sparks.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, age: 0, life: willow ? rand(1.7, 2.4) : rand(1.15, 1.7), g: willow ? 150 : 95, tail: willow ? .15 : .1, b: 5, c: ((two ? i % 2 : i % 4 < 1) ? MATE[hue] : hue) * 2 + deep });
       }
-      rings.push({ x, y, age: 0, r: 34 * size * big });
+      rings.push({ x, y, age: 0, r: 34 * size * big, c: hue * 2 + deep });
     };
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
@@ -260,19 +286,19 @@ export const NEW_YEAR_JS = String.raw`(() => {
         rockets.push({ x: q.x + rand(-46, 46) * size, x1: q.x, y1: q.y, t: 0, T, big: q.big });
         heard('rocket', { rate: .6 / T, pan: side(q.x), gap: 0, late: 200 });
       }
-      g.clearRect(0, 0, W, H);
+      f.clearRect(0, 0, W, H); g.clearRect(0, 0, W, H);
 
-      g.globalAlpha = .8; g.lineWidth = pen + .3; g.beginPath();
+      f.strokeStyle = HUES[5]; f.globalAlpha = .9; f.lineWidth = pen + .5; f.beginPath();
       for (let i = rockets.length; i--;) {
         const r = rockets[i];
         r.t += dt;
         if (r.t >= r.T) { drop(rockets, i); burst(r.x1, r.y1, r.big); heard('firework', { rate: 1.32 - r.big * .3, gain: .3 + r.big * .55, pan: side(r.x1), gap: 0, late: 200 }); continue; }
         const from = rise(r, r.t / r.T - .05), to = rise(r, r.t / r.T);
-        g.moveTo(from[0], from[1]); g.lineTo(to[0], to[1]);
+        f.moveTo(from[0], from[1]); f.lineTo(to[0], to[1]);
       }
-      g.stroke();
+      f.stroke();
 
-      const drag = Math.pow(.2, dt);
+      const drag = Math.pow(.2, dt), sets = [];
       for (let i = sparks.length; i--;) {
         const p = sparks[i];
         p.age += dt;
@@ -281,20 +307,30 @@ export const NEW_YEAR_JS = String.raw`(() => {
         p.x += p.vx * dt; p.y += p.vy * dt;
         const u = p.age / p.life;
         p.b = Math.min(5, (u < .68 ? 1 : (1 - u) / .32 * rand(.35, 1)) * 6 | 0);
+        const set = p.c * 6 + p.b;
+        (sets[set] || (sets[set] = [])).push(p);
       }
-      for (let b = 0; b < 6; b++) {
-        g.globalAlpha = (b + 1) / 6; g.lineWidth = pen + b * .18; g.beginPath();
-        for (const p of sparks) if (p.b === b) { g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * p.tail - .01, p.y - p.vy * p.tail); }
-        g.stroke();
-      }
+      /* Sparks of one colour and one strength are drawn together: the glow, a thin tail, a full head. */
+      sets.forEach((set, k) => {
+        const b = k % 6, c = (k - b) / 6, line = (part, wide, strong) => {
+          f.beginPath();
+          for (const p of set) { f.moveTo(p.x, p.y); f.lineTo(p.x - p.vx * p.tail * part - .01, p.y - p.vy * p.tail * part); }
+          f.globalAlpha = (b + 1) / 6 * strong; f.lineWidth = wide; f.stroke();
+        };
+        f.strokeStyle = HUES[c];
+        f.globalAlpha = (b + 1) / 6 * (c % 2 ? .45 : .75);
+        for (const p of set) shine(c, p.x, p.y, pen * 7);
+        line(1, pen + b * .08, .6);
+        line(.45, pen + .3 + b * .2, 1);
+      });
 
-      g.lineWidth = pen;
       for (let i = rings.length; i--;) {
         const o = rings[i];
         o.age += dt;
         const u = o.age / .34;
         if (u >= 1) { drop(rings, i); continue; }
-        g.globalAlpha = 1 - u; g.beginPath(); g.arc(o.x, o.y, o.r * (1 - Math.pow(1 - u, 3)), 0, 6.2832); g.stroke();
+        f.globalAlpha = 1 - u;
+        shine(o.c, o.x, o.y, o.r * (1.4 + 1.6 * u));
       }
 
       g.globalAlpha = .92; g.lineWidth = pen - .1;

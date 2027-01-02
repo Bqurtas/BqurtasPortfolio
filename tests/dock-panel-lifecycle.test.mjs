@@ -201,3 +201,15 @@ test('height-only phone resizes preserve marquee markup; width, font and languag
   window.__bqLangCb[0]();
   assert.equal(writes, 8);
 });
+
+test('the dots on the bell and on the message are green from the first paint, in every layer that colours them', async () => {
+  const read = (path) => readFile(new URL('../preview_site/' + path, import.meta.url), 'utf8');
+  const [first, base, top] = await Promise.all(['index.html', 'css/style.css', 'css/modern-framer.css'].map(read));
+  for (const [name, css] of [['first styles', first], ['style.css', base], ['modern-framer.css', top]]) {
+    for (const dot of ['.rail-chat-dot', '.rail-latest-badge']) {
+      const rules = css.split('}').map((part) => part.split('{').slice(-2)).filter(([selector, body]) => body && selector.split(',').some((one) => one.trim().endsWith(dot)) && /background\s*:/.test(body));
+      assert.ok(rules.length, name + ' colours ' + dot);
+      assert.match(rules.at(-1)[1], /background\s*:\s*#2fbf6b/, name + ': ' + dot);
+    }
+  }
+});
