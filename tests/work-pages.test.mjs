@@ -175,13 +175,39 @@ test('a video work page leads with the film and publishes VideoObject data', asy
   const response = await route('/design/video/26');
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /<video controls controlslist="nodownload" playsinline preload="metadata" poster="\/assets\/thumbs\/Videos\/Videos26\.jpg"/);
+  const { poster } = manifest.videos.find((film) => film.path === 'Videos/Videos26.mp4');
+  assert.ok(html.includes(`<video controls controlslist="nodownload" playsinline preload="metadata" poster="${poster}"`));
   assert.match(html, /<source src="\/media\/Videos\/Videos26\.mp4" type="video\/mp4">/);
   const video = jsonLd(html)['@graph'].find((node) => node['@type'] === 'VideoObject');
   assert.equal(video.contentUrl, 'https://bqurtas.com/media/Videos/Videos26.mp4');
-  assert.deepEqual(video.thumbnailUrl, ['https://bqurtas.com/assets/thumbs/Videos/Videos26.jpg']);
+  assert.deepEqual(video.thumbnailUrl, [`https://bqurtas.com${poster}`]);
   assert.match(video.uploadDate, /^\d{4}-\d{2}-\d{2}T/);
   assert.match(video.duration, /^PT/);
+});
+
+/* The browser's controls would lie over the signature of a cover and, on an iPhone, over its
+   title: the page's script puts them aside until the film starts. Without it they are there. */
+test('a film with its own cover opens with the cover and one play mark, another with its controls', async () => {
+  const page = async (poster) => {
+    const videos = manifest.videos.map((film) => (film.path === 'Videos/Videos18.mp4' ? { ...film, poster } : film));
+    const response = await route('/design/video/18', { env: { ASSETS: assets(JSON.stringify({ ...manifest, videos })) } });
+    return response.text();
+  };
+  const covered = await page('/assets/thumbs/Videos/Videos18.cover.jpg');
+  assert.match(covered, /<div class="film film--cover"><video controls [^>]*poster="\/assets\/thumbs\/Videos\/Videos18\.cover\.jpg"/);
+  assert.match(covered, /<button class="play" type="button" hidden aria-label="Play [^"]+">/);
+  assert.match(covered, /\.film\{--film:1280\/720;/, 'the film stands in its own proportion');
+  const script = covered.match(/<script nonce="[^"]+">(\(\(\)=>\{const v=document\.querySelector\('\.film--cover video'\)[\s\S]*?)<\/script>/)[1];
+  const part = () => ({ on: {}, addEventListener(type, run) { this.on[type] = run; } });
+  const video = { ...part(), controls: true, plays: 0, focus() {}, play() { this.plays += 1; return Promise.resolve(); } };
+  const mark = { ...part(), hidden: true };
+  vm.runInNewContext(script, { document: { querySelector: (query) => (query === '.play' ? mark : video) } });
+  assert.deepEqual([video.controls, mark.hidden], [false, false]);
+  mark.on.click();
+  video.on.click();
+  assert.deepEqual([video.controls, mark.hidden, video.plays], [true, true, 1], 'the first touch plays the film, a later one is the browser\'s own');
+  const framed = await page('/assets/thumbs/Videos/Videos18.jpg');
+  assert.ok(framed.includes('<div class="film"><video controls ') && !framed.includes('class="play"') && !framed.includes('.film--cover video\')'));
 });
 
 test('work pages fold variants into the canonical URL and 404 what cannot exist', async () => {

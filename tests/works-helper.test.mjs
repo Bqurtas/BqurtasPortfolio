@@ -216,7 +216,8 @@ test('images are sized from the manifest, thumbnail first, with a localized alt'
 
   const film = works.byTab('video')[0];
   const poster = works.img(film);
-  assert.equal(poster.src, `assets/thumbs/Videos/${film.file.replace(/\.mp4$/, '.jpg')}`);
+  assert.equal(`/${poster.src}`, manifest.videos.find((record) => record.path === `Videos/${film.file}`).poster,
+    'a film is shown by the picture the manifest names: its cover, or the frame taken from it');
   assert.equal(poster.srcset, undefined);
 
   const decorative = works.img(wide, { decorative: true });

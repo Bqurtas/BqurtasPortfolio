@@ -2506,6 +2506,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (lbMedia !== media || !isOpen()) return;
         clearTimeout(loadTimer);
         wrap.setAttribute('aria-busy', 'false');
+        media.style.opacity = '0';
         status.textContent = message('error');
         status.hidden = false;
         retryBtn.hidden = false;
@@ -2519,6 +2520,14 @@ document.addEventListener('DOMContentLoaded', () => {
         media.title = item.title || '';
         media.onloadedmetadata = ready;
         media.onloadeddata = ready;
+        // The film's cover stands in its place, at the film's own size, until the film is there.
+        const film = window.BQ_GALLERY?.COLLECTIONS?.video?.dimensions?.[item.full.split('/').pop()];
+        if (film?.poster) {
+          media.poster = film.poster;
+          media.style.setProperty('--film-h', film.height + 'px');
+          media.style.opacity = '1';
+          status.hidden = true;
+        }
       } else {
         media.alt = item.sourceEl?.dataset.title || item.title || '';
         media.decoding = 'async';

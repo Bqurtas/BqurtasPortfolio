@@ -112,6 +112,7 @@
       w: item.w,
       h: item.h,
       type: VIDEO.test(item.file) ? 'video' : 'image',
+      cover: item.cover,
       name: item.name,
       en: item.name ? item.name[1] : c.title + ' ' + pad2(item.index)
     };
@@ -142,6 +143,7 @@
       seenPath.add(record.path);
       list.push({
         coll, index, folder, file, w: record.width, h: record.height, name: namesOf(record),
+        cover: VIDEO.test(file) && record.poster === '/assets/thumbs/' + record.path.replace(VIDEO, '.cover.jpg'),
         hash: typeof record.hash === 'string' && HASH.test(record.hash) ? record.hash : '',
         time: typeof record.date === 'string' && DATE.test(record.date) ? Date.parse(record.date) : NaN,
         owner: null, work: null
@@ -292,7 +294,7 @@
   function thumb(x) {
     const work = resolve(x);
     if (!work) return '';
-    return 'assets/thumbs/' + work.folder + '/' + enc(work.type === 'video' ? work.file.replace(VIDEO, '.jpg') : work.file);
+    return 'assets/thumbs/' + work.folder + '/' + enc(work.type === 'video' ? work.file.replace(VIDEO, work.cover ? '.cover.jpg' : '.jpg') : work.file);
   }
   function full(x) {
     const work = resolve(x);

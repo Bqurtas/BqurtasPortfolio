@@ -63,6 +63,16 @@ test('blog lookup distinguishes a confirmed missing D1 post from a database outa
   });
   assert.equal(missing.status, 404);
 
+  /* The notes that were taken down lead to the journal in the reader's language; one that is published is served. */
+  for (const [path, target] of [['/blog/1', '/blog'], ['/ku/blog/20?ref=old', '/ku/blog?ref=old'], ['/sv/blog/26/', '/sv/blog']]) {
+    const gone = await onRequest({ request: new Request('https://bqurtas.com' + path, { headers: { Accept: 'text/html' } }),
+      env: { ASSETS:assets, DB:emptyDB }, next:() => new Response(null, { status:204 }) });
+    assert.equal(gone.status, 301, path);
+    assert.equal(gone.headers.get('location'), 'https://bqurtas.com' + target, path);
+  }
+  assert.equal((await onRequest({ request: new Request('https://bqurtas.com/blog/27', { headers: { Accept: 'text/html' } }),
+    env: { ASSETS:assets, DB:emptyDB }, next:() => new Response(null, { status:204 }) })).status, 404, 'only the numbers of the notes that were taken down');
+
   const unavailable = await onRequest({
     request: new Request('https://bqurtas.com/blog/42', { headers: { Accept: 'text/html' } }),
     env: { ASSETS:assets, DB:{ prepare() { throw new Error('database unavailable'); } } },

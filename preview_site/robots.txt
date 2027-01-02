@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Two addresses that are not pages: Cloudflare's own and the visit counter
+Disallow: /cdn-cgi/
+Disallow: /api/hit
 
 # Search engines and AI assistants are welcome to read and cite this portfolio.
 # Facts, prices and sources in one place: https://bqurtas.com/llms.txt

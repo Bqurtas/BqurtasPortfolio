@@ -352,6 +352,8 @@ test('all generated outputs are current and robots.txt gives the one index of th
   assert.equal(await readFile(path.join(root, 'functions/_media-archive-routes.js'), 'utf8'), generated.routeModule, 'edge routing matches the generated pages');
   const robots = await readFile(path.join(root, 'preview_site/robots.txt'), 'utf8');
   assert.deepEqual(robots.match(/^Sitemap: .*$/gm), ['Sitemap: https://bqurtas.com/sitemap-index.xml']);
+  // Nothing a page is drawn from is closed: only Cloudflare's own addresses and the visit counter.
+  assert.deepEqual(robots.match(/^Disallow: .*$/gm), ['Disallow: /cdn-cgi/', 'Disallow: /api/hit']);
 });
 
 test('the index names every sitemap once, each with the day of its newest page, and every page says its day in one form', async () => {

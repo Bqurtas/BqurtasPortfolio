@@ -449,7 +449,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const PLATE_CATS = { book: 1, logo: 1, stationery: 1, events: 1, general: 1, other: 1, certificate: 1 };
     const plate = /\.png(\?|$)/i.test(item.url || '') || !!PLATE_CATS[item.cat];
     const own = galName(item.coll, item.index);
-    article.className = 'card card--photo card--pending-media' + (plate ? ' card--plate' : '');
+    article.className = 'card card--photo card--pending-media' + (plate ? ' card--plate' : '')
+      + (item.poster.endsWith('.cover.jpg') ? ' card--cover' : '');
     if (own) article.dataset.named = '';
     const fallbackRatio = item.type === 'video' ? '16 / 9' : '4 / 5';
     const dims = Number.isFinite(item.width) && item.width > 0 && Number.isFinite(item.height) && item.height > 0

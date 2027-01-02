@@ -119,7 +119,8 @@ test('an initial manifest outage can be retried without discarding the fallback 
 class Element {
   constructor(tag, document) {
     this.tagName = tag.toUpperCase(); this.document = document; this.children = [];
-    this.dataset = {}; this.style = {}; this.attributes = {}; this.listeners = {};
+    this.dataset = {}; this.attributes = {}; this.listeners = {};
+    this.style = { setProperty(name, value) { this[name] = value; } };
     this.hidden = false; this.inert = false; this.src = ''; this.currentSrc = '';
     this.classes = new Set();
     this.classList = {
@@ -319,6 +320,20 @@ test('the enlarged view counts the whole tab and reaches the works whose cards a
   assert.equal(element('lbCaption').textContent, title, 'named when it is shown');
   media().dispatch('error');
   assert.equal(media().src, item.rawUrl);
+});
+
+test('an enlarged film shows its cover at the film\'s own size until the film is there', () => {
+  const { window, element, media } = lightboxFixture();
+  const poster = '/assets/thumbs/Videos/Videos26.cover.jpg';
+  window.BQ_GALLERY = { ...window.BQ_GALLERY, MEDIA_BASE: '/media', RAW_BASE: 'https://raw.example',
+    COLLECTIONS: { video: { dimensions: { 'Videos26.mp4': { poster, width: 720, height: 720 } } } } };
+  window.__bqOpenLightboxPool([{ full: '/media/Videos/Videos26.mp4', type: 'video', title: 'Video 26' }], 0);
+  assert.deepEqual([media().poster, media().style['--film-h'], media().style.opacity], [poster, '720px', '1']);
+  assert.equal(element('lbStatus').hidden, true);
+  media().onerror?.();
+  media().dispatch('error');
+  media().dispatch('error');
+  assert.deepEqual([media().style.opacity, element('lbStatus').hidden, element('lbRetry').hidden], ['0', false, false]);
 });
 
 test('failed full images expose a retry action and RTL keyboard navigation stays consistent', () => {

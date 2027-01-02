@@ -1106,7 +1106,7 @@ body.menu-revealed .bq-page-stage {
 .lb-img-wrap > video {
   display: block !important;
   max-width: 100% !important;
-  max-height: calc(min(88dvh, 920px) - 104px) !important;
+  max-height: min(var(--film-h, 100dvh), calc(min(88dvh, 920px) - 104px)) !important;
   object-fit: contain !important;
   border-radius: 10px !important;
   box-shadow: 0 30px 80px rgba(20, 20, 20, .58) !important;
@@ -1157,7 +1157,7 @@ body.menu-revealed .bq-page-stage {
   }
   .lb-img-wrap > img,
   .lb-img-wrap > video {
-    max-height: calc(100dvh - 132px) !important;
+    max-height: min(var(--film-h, 100dvh), calc(100dvh - 132px)) !important;
   }
   .lb-caption {
     left: 38px !important;

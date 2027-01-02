@@ -5756,6 +5756,39 @@ html body :is(
   backdrop-filter: none !important;
 }
 
+/* A film with its own cover: paper above with the title, ink below with the signature. The play
+   mark leaves the title free and stands on the ink, under the title's first letter, in every
+   language (the cover is a picture and does not turn). A hairline closes the paper half, which
+   would otherwise run into the page's own paper. Ink: 38 % of the height; title's margin: 8.9 %
+   of a tall or square cover, 6.8 % of a wide one. */
+html body #portfolio#portfolio #grid .card--cover .card-art { container-type: inline-size; }
+html body #portfolio#portfolio #grid .card--cover.card--media-ready .card-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent) !important;
+  opacity: 1;
+  pointer-events: none;
+}
+html body #portfolio#portfolio#portfolio #grid .card--cover .card-video-badge {
+  --mark: clamp(24px, 14cqw, 46px);
+  --edge: clamp(6.8cqw, 8.9cqw / (var(--card-ratio)), 8.9cqw);
+  inset: auto auto min(var(--edge), (38.2cqw / (var(--card-ratio)) - var(--mark)) / 2) var(--edge);
+  width: var(--mark);
+  height: var(--mark);
+  transform: none;
+  background: #F4F3EF !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body #portfolio#portfolio#portfolio #grid .card--cover .card-video-badge i {
+  margin-left: .16em;
+  color: #141414 !important;
+  font-size: calc(var(--mark) * .3);
+}
+
 /* ============================================================================
    Filter chips are circles on every screen. The control itself is the circle;
    a label that does not fit stays outside it (under it, or hidden where a
@@ -9105,7 +9138,7 @@ html body #dash#dash:not(.is-full) .dash-panel {
   }
   html body #lbOverlay#lbOverlay#lbOverlay #lbWrap > :is(img, video) {
     zoom: min(1.75, var(--bq-grow, 1));
-    max-height: calc((min(88dvh, 920px * var(--bq-grow, 1)) - 104px * var(--bq-grow, 1)) / min(1.75, var(--bq-grow, 1))) !important;
+    max-height: min(var(--film-h, 100dvh), calc((min(88dvh, 920px * var(--bq-grow, 1)) - 104px * var(--bq-grow, 1)) / min(1.75, var(--bq-grow, 1)))) !important;
   }
   html body #lbOverlay#lbOverlay#lbOverlay :is(.lb-close, .lb-prev, .lb-next, .lb-caption, .lb-counter, .sx-loupe-hint) { zoom: var(--bq-grow, 1); }
   html body #bhViewer#bhViewer#bhViewer :is(.bhv-bar, .bhv-side) { zoom: var(--bq-grow, 1); }
@@ -9120,7 +9153,7 @@ html body #dash#dash:not(.is-full) .dash-panel {
     max-height: none !important;
     padding: 28px 62px !important;
   }
-  html body #lbOverlay#lbOverlay#lbOverlay #lbWrap > :is(img, video) { max-height: calc(100dvh - 64px) !important; }
+  html body #lbOverlay#lbOverlay#lbOverlay #lbWrap > :is(img, video) { max-height: min(var(--film-h, 100dvh), calc(100dvh - 64px)) !important; }
   html body #lbOverlay#lbOverlay#lbOverlay :is(.lb-counter, .sx-loupe-hint) { top: 4px; }
   html body #lbOverlay#lbOverlay#lbOverlay .lb-caption { bottom: 4px !important; }
 }

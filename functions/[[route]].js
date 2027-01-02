@@ -162,6 +162,12 @@ function retiredRedirectPath(pathname) {
   return '';
 }
 
+/* The notes numbered below 27 were taken down in June 2026 at his wish, and no other took the place
+   of any one of them. Search engines and old links still ask for them: in the page's own language they
+   lead to the journal. A number that never had a note stays a 404. */
+const LAST_RETIRED_NOTE = 26;
+const isRetiredNote = (id) => /^\d{1,2}$/.test(id) && Number(id) <= LAST_RETIRED_NOTE;
+
 /* The key file that proves an IndexNow notice comes from this site (scripts/indexnow.mjs). */
 const INDEXNOW_KEY_FILE = /^\/[0-9a-f]{32}\.txt$/;
 
@@ -665,6 +671,10 @@ export async function onRequest(context) {
        Google to index an unbounded number of empty URLs. Only a lookup that
        actually failed receives a temporary, noindex 503 — returning a generic
        200 would turn an outage into a soft 404 and teach crawlers bad state. */
+    if (!post && !lookupFailed && isRetiredNote(id)) {
+      url.pathname = (LANG_PREFIX[r.lang] || '') + '/blog';
+      return Response.redirect(url.toString(), 301);
+    }
     if (!post && !lookupFailed) return serveNotFound(request, url, env);
     if (!post && lookupFailed) return serveUnavailable(request);
     if (post) {

@@ -11,7 +11,8 @@
 
    No application JavaScript, no external requests: one inline nonce'd style
    block, nonce'd page-guard, back-to-top and first-party analytics scripts,
-   the locally hosted Noto Kufi Arabic face, and the media itself.
+   the play mark of a film with its own cover, the locally hosted Noto Kufi
+   Arabic face, and the media itself.
    ========================================================= */
 
 import {
@@ -127,6 +128,22 @@ function structuredData(item, copy, canon, list) {
   };
 }
 
+/* A film stands in its own proportion. One with its own cover opens with the cover alone: the
+   browser's controls would lie over the signature, and the iPhone's large button over the title.
+   They come with the first touch, and without JavaScript they are there from the start. The mark
+   stands on the ink under the title's first letter, as in the gallery (css/polish.css). */
+const FILM_STYLE = ({ width, height }) => `
+.film{--film:${Number(width)}/${Number(height)};position:relative;width:min(100%,var(--tall) * var(--film));margin-inline:auto;container-type:inline-size}
+.film video{max-height:none;aspect-ratio:var(--film)}
+.film--cover video:not(:fullscreen){background:none;object-fit:fill;box-shadow:0 0 0 1px var(--line)}
+.play{--mark:clamp(44px,14cqw,76px);--edge:clamp(6.8cqw,8.9cqw / (var(--film)),8.9cqw);position:absolute;left:var(--edge);bottom:min(var(--edge),(38.2cqw / (var(--film)) - var(--mark)) / 2);display:grid;place-items:center;width:var(--mark);height:var(--mark);padding:0;border:0;border-radius:50%;background:#F4F3EF;color:#141414;cursor:pointer}
+.play[hidden]{display:none}.play svg{width:34%;margin-left:8%;fill:currentColor}.play:focus-visible{outline:2px solid #F4F3EF;outline-offset:4px}
+`;
+const FILM_JS = `(()=>{const v=document.querySelector('.film--cover video'),b=document.querySelector('.play');if(!v||!b)return;
+v.controls=false;b.hidden=false;const on=()=>{b.hidden=true;v.controls=true};
+const start=()=>{if(b.hidden)return;on();v.focus({preventScroll:true});const p=v.play();if(p)p.catch(()=>{})};
+b.addEventListener('click',start);v.addEventListener('click',start);v.addEventListener('play',on,{once:true})})()`;
+
 export const STYLE = `
 ${KUFI_FACES}
 :root{--bed:#141414;--paper:#F4F3EF;--plate:#F4F3EF;--ink:#141414;--ink-2:#141414;--muted:#5C5C5C;--line:rgba(20,20,20,.14);--bed-ink:#F4F3EF;--bed-muted:#B6B6B6;--sans:'Noto Kufi Arabic', sans-serif;--mono:'Noto Kufi Arabic', sans-serif;color-scheme:light}
@@ -156,9 +173,9 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:
 .crumbs a:hover{color:var(--ink)}
 .crumbs [aria-current]{color:var(--ink)}
 .work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4.4vw,72px);align-items:start;margin-top:clamp(18px,3vw,40px)}
-.plate{margin:0;min-width:0}
+.plate{--tall:min(calc(78vh / var(--grow)),1180px);margin:0;min-width:0}
 .plate-frame{background:var(--plate);border:1px solid var(--line);border-radius:20px;padding:clamp(10px,2.2vw,28px)}
-.plate img,.plate video{display:block;width:100%;height:auto;max-height:min(calc(78vh / var(--grow)),1180px);object-fit:contain;border-radius:6px;background:var(--plate)}
+.plate img,.plate video{display:block;width:100%;height:auto;max-height:var(--tall);object-fit:contain;border-radius:6px;background:var(--plate)}
 .plate video{background:#141414}
 .plate img,.plate video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .plate figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:14px;padding:0 4px;color:var(--muted)}
@@ -197,7 +214,7 @@ h1.name--long{font-size:clamp(24px,2.7vw,38px);line-height:1.18;letter-spacing:-
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:6px clamp(6px,1.4vw,14px) 10px;color:var(--bed-muted)}
 .foot a:hover{color:var(--bed-ink)}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 16px}
-@media (max-width:900px) and (min-height:561px),(max-width:559px){.work{grid-template-columns:minmax(0,1fr)}.meta{position:static}.plate img,.plate video{max-height:92vh}}
+@media (max-width:900px) and (min-height:561px),(max-width:559px){.work{grid-template-columns:minmax(0,1fr)}.meta{position:static}.plate{--tall:92vh}}
 @media (max-width:480px){.sheet{border-radius:22px}.plate-frame{border-radius:16px}.btn{flex:1 1 100%}.pager{grid-template-columns:1fr}.pager .next{grid-column:auto}.facts{grid-template-columns:minmax(0,1fr);gap:2px 0}.facts dd{margin-bottom:10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 ${BACK_TO_TOP_STYLE}
@@ -240,11 +257,12 @@ export function renderWorkPage({ item, list, nonce, now = Date.now() }) {
     ? `${item.width} × ${item.height} px · MP4${item.duration ? ' · ' + fmtDuration(item.duration) : ''}`
     : `${item.width} × ${item.height} px · ${(item.path.split('.').pop() || '').toUpperCase()}`;
 
+  const covered = isVideo && item.poster.endsWith('.cover.jpg');
   const mediaHtml = isVideo
-    ? `<video controls controlslist="nodownload" playsinline preload="metadata"${item.poster ? ` poster="${esc(item.poster)}"` : ''} width="${item.width}" height="${item.height}" aria-label="${esc(copy.alt)}">
+    ? `<div class="film${covered ? ' film--cover' : ''}"><video controls controlslist="nodownload" playsinline preload="metadata"${item.poster ? ` poster="${esc(item.poster)}"` : ''} width="${item.width}" height="${item.height}" aria-label="${esc(copy.alt)}">
           <source src="${esc(mediaSrc)}" type="video/mp4">
           <a href="${esc(mediaSrc)}">${esc(copy.title)} (MP4)</a>
-        </video>`
+        </video>${covered ? `<button class="play" type="button" hidden aria-label="${esc(`Play ${copy.title}`)}"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.2v13.6L13 8z"/></svg></button>` : ''}</div>`
     : `<img src="${esc(mediaSrc)}" width="${item.width}" height="${item.height}" alt="${esc(copy.alt)}" loading="eager" decoding="async" fetchpriority="high">`;
 
   const og = [
@@ -302,7 +320,7 @@ export function renderWorkPage({ item, list, nonce, now = Date.now() }) {
 ${og}
 ${twitter}
 <script nonce="${esc(nonce)}">${APPEARANCE_JS}</script>
-<style nonce="${esc(nonce)}">${STYLE}</style>
+<style nonce="${esc(nonce)}">${STYLE}${isVideo ? FILM_STYLE(item) : ''}</style>
 <script nonce="${esc(nonce)}">${PAGE_GUARD_JS}</script>
 <script type="application/ld+json">${jsonLd(structuredData(item, copy, canon, list))}</script>
 </head>
@@ -357,7 +375,8 @@ ${twitter}
   </footer>
 </div>
 ${BACK_TO_TOP_HTML}
-<script nonce="${esc(nonce)}">${BACK_TO_TOP_JS}</script>
+${covered ? `<script nonce="${esc(nonce)}">${FILM_JS}</script>
+` : ''}<script nonce="${esc(nonce)}">${BACK_TO_TOP_JS}</script>
 <script nonce="${esc(nonce)}">${ANALYTICS_CLIENT_JS}</script>${newYearScript(esc(nonce), now)}
 </body>
 </html>
