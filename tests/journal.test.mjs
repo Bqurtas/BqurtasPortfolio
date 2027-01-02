@@ -122,7 +122,7 @@ test('an article is a whole page in every language without the database, and an 
     assert.deepEqual([rooms['aria-hidden'], 'inert' in rooms, 'data-nosnippet' in rooms], ['true', true, true], 'the rooms behind the article are closed');
     assert.deepEqual([article.author['@id'], article.author.url], [`${ORIGIN}/#person`, `${ORIGIN}${prefix(lang)}/bio`], 'the author has a page of his own');
     assert.deepEqual(article.image, ['.jpg', '.webp'].map((kind) => ORIGIN + coverOf('kurdish-colour-words', kind)), 'search engines get the drawing without words');
-    for (const name of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) assert.equal(seen.write(name).attributes.content, `${ORIGIN}/assets/journal/kurdish-colour-words-${lang}.jpg?v=2`, 'a sent link shows the poster with its name');
+    for (const name of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) assert.equal(seen.write(name).attributes.content, `${ORIGIN}/assets/journal/kurdish-colour-words-${lang}.jpg?v=3`, 'a sent link shows the poster with its name');
     assert.equal(seen.write('#rdDate').attributes.datetime, article.datePublished.slice(0, 10));
     const kind = seen.write('meta[property="og:type"]');
     assert.equal(kind.attributes.content, 'article');
@@ -229,7 +229,7 @@ const between = (from, to) => { const start = authored.indexOf(from), end = auth
 function reader({ words = '', lang = 'ku' } = {}) {
   const requests = [], box = { dataset: words ? { words } : {}, innerHTML: words ? 'SERVER' : '' };
   const context = vm.createContext({
-    rd: { text: box }, state: { lang }, AbortSignal, Map, Error, String, Array,
+    rd: { text: box }, voice: { words() {} }, state: { lang }, AbortSignal, Map, Error, String, Array,
     fetch: (url) => new Promise((resolve, reject) => requests.push({ url, resolve, reject })),
     esc: (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   });

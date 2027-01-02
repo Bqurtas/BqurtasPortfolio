@@ -14,21 +14,21 @@
      below it the theme's page background, so the field melts into the page around it.
      Light: sheet white #f3f3f3 over page black #0a0a0a. Dark (below): sheet black #161616
      over page white #f4f3ef. */
-  --film-ink: #0a0a0a;
-  --film-paper: #f3f3f3;
+  --film-ink: #141414;
+  --film-paper: #F4F3EF;
   --film-card: var(--film-paper);    /* above the cut */
   --film-field: var(--film-ink);     /* below the cut */
   --film-graphite: #5c5c5c;
   --film-stone: #b6b6b6;
-  --film-on-ink: #eceef0;
-  --film-on-ink-soft: #b0b3b8;
+  --film-on-ink: #F4F3EF;
+  --film-on-ink-soft: #B6B6B6;
   --film-cut: 61.8%;
   --film-ease-curtain: var(--ease-curtain, cubic-bezier(.76, 0, .24, 1));
   --film-ease-out: var(--ease-out, cubic-bezier(.16, 1, .3, 1));
   --film-spring: cubic-bezier(.34, 1.56, .64, 1);
 }
 :root[data-film][data-theme="dark"] {
-  --film-ink: #161616;
+  --film-ink: #141414;
   --film-paper: #f4f3ef;
   --film-card: var(--film-ink);
   --film-field: var(--film-paper);
@@ -79,7 +79,7 @@
   right: 0;
   top: var(--film-cut);
   height: 1px;
-  background: rgba(255, 255, 255, .55);
+  background: rgba(244, 243, 239, .55);
   opacity: 0;
 }
 /* the written name: the official clip (white on Ink #141414); lighten removes any
@@ -235,7 +235,7 @@
   color: var(--film-paper) !important;
 }
 :root[data-film][data-theme="dark"] #design#design#design#design .film-hero .hero-cta:hover {
-  background: #000 !important;
+  background: #141414 !important;
 }
 :root[data-film][data-theme="dark"] #design#design#design#design .film-hero .hero-cta:focus-visible {
   outline-color: var(--film-ink) !important;
@@ -323,7 +323,7 @@
   max-width: 34ch !important;
   margin: 0 !important;
   color: var(--film-on-ink) !important;
-  font-family: 'Manrope', system-ui, sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(14px, 1.1vw + 6px, 17px) !important;
   line-height: 1.45 !important;
   text-align: start !important;
@@ -343,7 +343,7 @@
   background: var(--film-paper) !important;
   color: var(--film-ink) !important;
   border: 0 !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 12px !important;
   letter-spacing: .12em !important;
   text-transform: uppercase !important;
@@ -354,7 +354,7 @@
 }
 :root[data-film] #design#design#design#design .film-hero .hero-cta:hover {
   transform: translateY(-2px) !important;
-  background: #fff !important;
+  background: #F4F3EF !important;
 }
 :root[data-film] #design#design#design#design .film-hero .hero-cta:focus-visible {
   outline: 2px solid var(--film-paper) !important;
@@ -495,15 +495,15 @@
    archive and the film layer's labels. */
 :root[data-film] body #design#design#design#design .film-hero :is(.hero-edition, .hero-edition *, .hero-kicker),
 :root[data-film] body #portfolio#portfolio .film-archive :is(.film-archive-sum, .film-archive-link, .section-num, .section-num *) {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 :root[data-film] body #portfolio#portfolio .film-archive .film-bar-name {
-  font-family: 'Manrope', 'Noto Kufi Arabic', system-ui, sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 :root[data-film] body #design#design#design#design#design :is(.section-title, .recent-heading h2),
 :root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title,
 :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio :is(.section-title, .recent-heading h2):where(.section.work, .section.work *, .film-archive, .film-archive *) {
-  font-family: 'Fraunces', 'Noto Naskh Arabic', 'Noto Kufi Arabic', Georgia, serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 400 !important;
   letter-spacing: -.026em !important;
   line-height: 1.04 !important;
@@ -519,7 +519,7 @@
 :root[data-film] body main .footer.footer-v249.footer-v249.footer-v249 .footer-cta-title em *,
 :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio :is(.section-title, .recent-heading h2) em:where(.section.work, .section.work *, .film-archive, .film-archive *) {
   font-family: inherit !important;
-  font-style: italic !important;
+  font-style: normal !important;
   font-weight: 400 !important;
 }
 /* Kurdish and Arabic: these titles stay upright and joined, and their lines stand 1.3 apart, for the
@@ -536,8 +536,8 @@
 :root[data-film][dir="rtl"] body :is(#design#design#design#design#design .section-title, #portfolio#portfolio#portfolio#portfolio#portfolio#portfolio#portfolio :is(.section.work, .film-archive) .section-title, .footer #footerCtaTitle) :is(em, em *) { font-style: normal !important; }
 /* The footer's quiet word: the tone it had, in one solid colour. In a translucent one the joins
    between two letters were painted twice. */
-:root[data-film][dir="rtl"] body .footer #footerCtaTitle#footerCtaTitle em { color: #8b8a89 !important; }
-:root[data-film][dir="rtl"][data-theme="dark"] body .footer #footerCtaTitle#footerCtaTitle em { color: #797977 !important; }
+:root[data-film][dir] body .footer #footerCtaTitle#footerCtaTitle em { color: #B6B6B6 !important; }
+:root[data-film][dir][data-theme="dark"] body .footer #footerCtaTitle#footerCtaTitle em { color: #5C5C5C !important; }
 :root[data-film] #archiveChartTitle {
   font-size: clamp(32px, 2.6vw + 14px, 60px) !important;
   margin: 8px auto 0 !important;
@@ -636,7 +636,7 @@
 }
 :root[data-film] body #design#design #recent-work .recent-screen {
   border-radius: clamp(18px, 2vw, 28px) !important;
-  box-shadow: 0 40px 80px -46px rgba(0, 0, 0, .75), 0 0 0 1px var(--line) !important;
+  box-shadow: 0 40px 80px -46px rgba(20, 20, 20, .75), 0 0 0 1px var(--line) !important;
 }
 :root[data-film] body #design#design #recent-work :is(.recent-toggle, .recent-more, .recent-all) {
   color: var(--ink) !important;
@@ -662,8 +662,8 @@
   translate: -50% 0;
   overflow: hidden;
   border-radius: clamp(18px, 2vw, 28px);
-  background: var(--bg-2, #1c1d21);
-  box-shadow: 0 36px 70px -40px rgba(0, 0, 0, .85), 0 0 0 1px var(--line, rgba(255, 255, 255, .12));
+  background: var(--bg-2, #1F1F1F);
+  box-shadow: 0 36px 70px -40px rgba(20, 20, 20, .85), 0 0 0 1px var(--line, rgba(244, 243, 239, .12));
   transform-origin: 0% 50%;
   transform: translateX(calc(var(--pos, 0) * 34px)) translateY(calc(var(--pos, 0) * -12px)) scale(calc(1 - var(--pos, 0) * .055));
   z-index: calc(10 - var(--pos, 0));
@@ -677,10 +677,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .55) 100%);
+  background: linear-gradient(90deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, .55) 100%);
   opacity: 0;
 }
-:root[dir="rtl"][data-film] .film-card::after { background: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .55) 100%); }
+:root[dir="rtl"][data-film] .film-card::after { background: linear-gradient(270deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, .55) 100%); }
 /* the front card is never quite still: a slow push-in while it is shown */
 :root[data-film] .film-card[aria-hidden="false"] img { animation: film-push 6s cubic-bezier(.16, 1, .3, 1) both; }
 @keyframes film-push { from { transform: scale(1); } to { transform: scale(1.045); } }
@@ -708,7 +708,7 @@
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(20, 20, 20, .74);
-  color: #eceef0;
+  color: #F4F3EF;
   font-size: 10.5px;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -754,7 +754,7 @@
 }
 :root[data-film] body #design#design .film-folio-index :is(b, small),
 :root[data-film] body #design#design .film-folio-title {
-  font-family: 'Fraunces', 'Noto Naskh Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 :root[data-film] .film-folio-index b {
   font-weight: 300;
@@ -855,7 +855,7 @@
   width: 100%;
   height: auto;
   border-radius: 12px;
-  background: rgba(127, 127, 127, .12);
+  background: rgba(128, 128, 128, .12);
 }
 :root[data-film] .film-archive.is-in .film-wall {
   animation: film-wall 2.4s var(--film-ease-out) both;
@@ -941,7 +941,7 @@
 }
 :root[dir="rtl"][data-film] .film-bar-dot { left: auto; right: calc(var(--v, 0) * 100%); transform: translate(50%, -50%) scale(0); }
 :root[data-film] body #portfolio#portfolio .film-bar-num {
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 300;
   font-size: 1.25em;
   font-variant-numeric: tabular-nums lining-nums;
@@ -957,7 +957,7 @@
   gap: 16px;
 }
 :root[data-film] body #portfolio#portfolio .film-archive-total {
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 300;
   font-size: clamp(44px, 7.4vh, 96px);
   line-height: .9;
@@ -1011,8 +1011,8 @@
 /* ═════ services ═════ */
 /* ── 7. SERVICES — the accordion as a precise mechanism ───────────────── */
 :root[data-film] #services .service-index {
-  font-family: 'Fraunces', serif !important;
-  font-style: italic !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
@@ -1030,7 +1030,7 @@
 /* ── 8. STATS — the figures land like a split-flap board ──────────────── */
 :root[data-film] body #design#design .stats .stat-num,
 :root[data-film] body #design#design .stats .stat-num * {
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 300 !important;
   font-variant-numeric: tabular-nums lining-nums;
   letter-spacing: -.03em !important;
@@ -1045,7 +1045,7 @@
 /* ═════ outro ═════ */
 /* ── 10. THE NAME, AS MUSIC — the footer's optional outro (off until tapped) ── */
 :root[data-film] body main .footer.footer-v249 .film-name {
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 :root[data-film] .film-name {
   display: inline-flex;
@@ -1058,7 +1058,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Noto Kufi Arabic', sans-serif;
   font-size: 11.5px;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -1403,7 +1403,7 @@
 
 /* labels in the film's mono */
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .recent-eyebrow {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: .14em !important;
@@ -1526,7 +1526,7 @@
   text-wrap: balance;
 }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-folio-tag {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
 }
 :root[dir="rtl"][data-film] body #design#design#design#design#design #recent-work#recent-work .film-folio-tag { letter-spacing: 0 !important; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-folio-nav {
@@ -1612,14 +1612,14 @@
   --wk-disc: 40px;
   --wk-icon: 15px;
   --wk-label: clamp(8.5px, 2.67vw, 10.5px);
-  --wk-sheet: var(--bq-paper-sheet, #f3f3f3);
-  --wk-disc-bg: #fff;
+  --wk-sheet: var(--bq-paper-sheet, #F4F3EF);
+  --wk-disc-bg: #F4F3EF;
   --wk-disc-ring: 0 0 0 1px rgba(20, 20, 20, .07), 0 6px 14px -9px rgba(20, 20, 20, .34);
 }
 :root[data-film][data-theme="dark"] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll {
-  --wk-sheet: var(--bq-paper-sheet, #161616);
-  --wk-disc-bg: rgba(255, 255, 255, .07);
-  --wk-disc-ring: 0 0 0 1px rgba(255, 255, 255, .1), 0 8px 16px -10px rgba(0, 0, 0, .8);
+  --wk-sheet: var(--bq-paper-sheet, #141414);
+  --wk-disc-bg: rgba(244, 243, 239, .07);
+  --wk-disc-ring: 0 0 0 1px rgba(244, 243, 239, .1), 0 8px 16px -10px rgba(20, 20, 20, .8);
 }
 
 /* ── the head (phones + tablets: JS adds .work-head-flow up to 1024 px) ── */
@@ -1714,7 +1714,7 @@
 :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab.is-active > i {
   background: var(--ink) !important;
   color: var(--wk-sheet) !important;
-  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .55) !important;
+  box-shadow: 0 8px 18px -10px rgba(20, 20, 20, .55) !important;
 }
 :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab:focus-visible {
   outline: 2px solid var(--ink) !important;
@@ -1742,7 +1742,7 @@
   visibility: visible !important;
   pointer-events: none !important;
   color: var(--ink-muted) !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: var(--wk-label) !important;
   font-weight: 500 !important;
   letter-spacing: .06em !important;
@@ -1764,7 +1764,7 @@
 }
 /* Kurdish & Arabic labels keep their own script: no capitals, no tracking */
 :root[dir="rtl"][data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll.work-head-flow > .work-head .tab .tab-label {
-  font-family: 'Noto Kufi Arabic', system-ui, sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   letter-spacing: 0 !important;
   font-size: calc(var(--wk-label) + 1px) !important;
 }
@@ -1818,7 +1818,7 @@
   :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tab.is-active {
     background: var(--ink) !important;
     color: var(--wk-sheet) !important;
-    box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .6) !important;
+    box-shadow: 0 10px 20px -12px rgba(20, 20, 20, .6) !important;
   }
   /* the tooltip sits beside its own disc (the top-bar nudge does not apply here) */
   :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work.paper-sheet > .paper-scroll:not(.work-head-flow) > .work-head .tabs-row .tab .tab-label {
@@ -1832,7 +1832,7 @@
   padding: clamp(18px, 3vw, 30px) 0 clamp(14px, 1.8vw, 18px) !important;
 }
 :root[data-film] body #portfolio#portfolio#portfolio#portfolio#portfolio.paper-stack > .section.work .tab-header-title {
-  font-family: 'Fraunces', 'Noto Naskh Arabic', 'Noto Kufi Arabic', Georgia, serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 400 !important;
   font-size: clamp(26px, 2.2vw + 16px, 46px) !important;
   letter-spacing: -.025em !important;
@@ -1849,7 +1849,7 @@
 
 :root[data-film] body #portfolio#portfolio #archiveChart#archiveChart {
   --arch-dot: clamp(18px, 2.5vh, 24px);
-  --arch-ring: var(--bq-paper-sheet, #f3f3f3);
+  --arch-ring: var(--bq-paper-sheet, #F4F3EF);
 }
 /* one padding only: the sheet already clears the dock, so the chart is never scaled */
 :root[data-film] body #portfolio#portfolio #archiveChart#archiveChart .film-archive-mid {
@@ -1938,7 +1938,7 @@
 :root[data-film] body #design#design#design#design .sites-sheet .sites-head-copy { display: block !important; }
 :root[data-film] body #design#design#design#design .sites-sheet .sites-title { max-inline-size: 14em !important; }
 :root[data-film] body #design#design#design#design .sites-sheet .site-name {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 400 !important;
   letter-spacing: -.02em !important;
 }
@@ -2014,7 +2014,7 @@
 :root[data-film] body .sites-sheet .sites-stage::before { display: none !important; }
 :root[data-film]:not([data-theme="dark"]) body .sites-sheet .sites-stage {
   --bg: var(--film-ink) !important;
-  --ink: var(--bq-paper-sheet, #f3f3f3) !important;
+  --ink: var(--bq-paper-sheet, #F4F3EF) !important;
 }
 :root[data-film] body .sites-sheet .sites-stage { padding-inline: 0 !important; padding-block-start: 0 !important; }
 :root[data-film] body .sites-sheet .sites-stage .site-note { color: color-mix(in srgb, var(--bg) 72%, transparent) !important; }
@@ -2067,7 +2067,7 @@
 :root[data-film] .film-ev-fig:nth-child(n+3) { border-block-start: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
 :root[data-film] body .film-ev-num,
 :root[data-film] body .film-ev-num * {
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 300 !important;
   font-style: normal !important;
   font-variant-numeric: tabular-nums lining-nums;
@@ -2165,7 +2165,7 @@
 :root[data-film] .film-ev-rule > i:nth-child(2) { --at: 41.6%; --at-n: .416; }
 :root[data-film] .film-ev-rule > i:nth-child(3) { --at: 58.3%; --at-n: .583; }
 :root[data-film] .film-ev-rule > i:nth-child(4) { --at: 96%; --at-n: .96; }
-:root[data-film] .film-ev-rule > b { --at: 100%; --at-n: 1.1; background: #2fbf71; }
+:root[data-film] .film-ev-rule > b { --at: 100%; --at-n: 1.1; background: currentColor; }
 :root[data-film] .film-evidence.is-in .film-ev-rule > :is(i, b) { transform: none; }
 :root[data-film] .film-ev-line {
   display: grid;
@@ -2282,7 +2282,7 @@
   object-fit: cover;
   border-radius: 4px;
   border: 0;
-  background: rgba(127, 127, 127, .16);
+  background: rgba(128, 128, 128, .16);
 }
 :root[data-film] .film-ev-fig[data-ev="designs"] .film-ev-viz { gap: 3px; border-radius: 0; }
 :root[data-film] .film-ev-fig[data-ev="books"] .film-ev-viz > img { aspect-ratio: 3 / 4; border-radius: 3px; }
@@ -2304,7 +2304,7 @@
    if film.js never claims the opening. The name is left-to-right in every language. ── */
 .film-splash { display: none; }
 :root.film-splashing .film-splash {
-  --fs-bg: #f3f3f3;
+  --fs-bg: #F4F3EF;
   position: fixed;
   inset: 0;
   z-index: 2147483000;
@@ -2313,7 +2313,7 @@
   cursor: pointer;
   animation: film-splash-failsafe .01s linear 6.5s forwards;
 }
-:root.film-splashing[data-theme="dark"] .film-splash { --fs-bg: #161616; }
+:root.film-splashing[data-theme="dark"] .film-splash { --fs-bg: #141414; }
 :root.film-splashing body { overflow: hidden; }
 /* the two shutters meet on the brand's cut, the line every room hero is cut on; the upper one
    reaches a pixel into the lower, or a cut between two pixels lets a hairline of the page through */
@@ -2483,7 +2483,7 @@
   display: block !important;
   align-self: start !important;
   margin: clamp(10px, 2vh, 22px) 0 0 !important;
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(72px, min(13vw, 19vh), 190px) !important;
   font-weight: 300 !important;
   font-style: normal !important;
@@ -2598,13 +2598,13 @@
    the page the instant the room changes, parting on the new room's cut.
    Light: Paper shutters; dark: Ink. (The homepage has no opening of its own.) ── */
 .film-window {
-  --fw-bg: #f3f3f3;
+  --fw-bg: #F4F3EF;
   position: fixed;
   inset: 0;
   z-index: 2147482000;
   pointer-events: none;
 }
-:root[data-theme="dark"] .film-window { --fw-bg: #161616; }
+:root[data-theme="dark"] .film-window { --fw-bg: #141414; }
 .film-window > b {
   position: absolute;
   inset-inline: 0;
@@ -2677,8 +2677,8 @@
    things; it never covers the page, the names or the close control. Flat:
    the shapes take the sheet tone, their type the page tone. */
 .film-menu-stage {
-  --mc-shape: var(--film-card, #f3f3f3);
-  --mc-ink: var(--film-field, #0a0a0a);
+  --mc-shape: var(--film-card, #F4F3EF);
+  --mc-ink: var(--film-field, #141414);
   position: fixed;
   left: 0;
   top: 0;
@@ -2708,7 +2708,7 @@
 .film-menu-stage.is-on[data-room="bio"] .film-mc[data-room="bio"] > *,
 .film-menu-stage.is-on[data-room="contact"] .film-mc[data-room="contact"] > *,
 .film-menu-stage.is-on[data-room="behance"] .film-mc[data-room="behance"] > * { opacity: 1; }
-html body .film-menu-stage .mono { font-family: 'JetBrains Mono', ui-monospace, monospace !important; text-transform: uppercase; }
+html body .film-menu-stage .mono { font-family: 'Noto Kufi Arabic', sans-serif !important; text-transform: uppercase; }
 
 /* 1 · The Design Room — a hand of three works, dealt like cards */
 .film-mc[data-room="portfolio"] > img {
@@ -2745,8 +2745,8 @@ html body .film-menu-stage .mono { font-family: 'JetBrains Mono', ui-monospace, 
 }
 .film-mc-no { font-size: 8px; letter-spacing: .16em; opacity: .6; }
 html body .film-menu-stage .film-mc-title {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
-  font-style: italic;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.06;
@@ -2771,7 +2771,7 @@ html body .film-menu-stage .film-mc-title {
   color: var(--mc-shape);
   transform: scale(0);
 }
-html body .film-menu-stage .film-mc-stamp { font-family: 'Fraunces', serif !important; font-weight: 300; font-size: 15px; }
+html body .film-menu-stage .film-mc-stamp { font-family: 'Noto Kufi Arabic', sans-serif !important; font-weight: 300; font-size: 15px; }
 .film-menu-stage.is-on[data-room="blog"] .film-mc-page { transform: rotate(-5deg); }
 .film-menu-stage.is-on[data-room="blog"] .film-mc-stamp { transform: none; transition-delay: .2s; }
 
@@ -2825,7 +2825,7 @@ html body .film-menu-stage .film-mc-stamp { font-family: 'Fraunces', serif !impo
   transform: translateX(48px);
 }
 html body .film-menu-stage .film-mc-letter { text-transform: none; }
-.film-mc-letter > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2fbf71; }
+.film-mc-letter > i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .film-mc-go {
   left: 186px;
   top: 63px;
@@ -2969,9 +2969,9 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
    back. The arrows stand on either side of the plate (under it on narrow sheets).
    Flat: no strokes, rings or shadows; the plate's own tone separates it. */
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-folio {
-  --pl: #161616;            /* the plate: the site's own black */
-  --pl-on: #f3f3f3;         /* its type: the site's own white */
-  --pl-sheet: #f3f3f3;      /* the sheet it waits on */
+  --pl: #141414;            /* the plate: the site's own black */
+  --pl-on: #F4F3EF;         /* its type: the site's own white */
+  --pl-sheet: #F4F3EF;      /* the sheet it waits on */
   --peek: clamp(18px, 3.2vh, 30px);
   --stage-h: clamp(300px, calc(58vh / var(--bq-paper-fit, 1)), 600px);   /* the sheet's fit zooms it: never twice */
   --ph: calc(var(--stage-h) - var(--peek));       /* the front plate's height */
@@ -2990,7 +2990,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   block-size: auto !important;
   min-block-size: 0 !important;
 }
-:root[data-film][data-theme="dark"] body #design#design#design#design#design #recent-work#recent-work .film-folio { --pl: #f3f3f3; --pl-on: #161616; --pl-sheet: #161616; }
+:root[data-film][data-theme="dark"] body #design#design#design#design#design #recent-work#recent-work .film-folio { --pl: #F4F3EF; --pl-on: #141414; --pl-sheet: #141414; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .recent-folio { block-size: auto !important; min-block-size: 0 !important; display: block !important; }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-folio-meta,
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-folio-nav { display: contents !important; }
@@ -3082,7 +3082,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   align-items: baseline !important;
   gap: 12px !important;
   min-inline-size: 0 !important;
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(10px, .72vw, 11.5px) !important;
   letter-spacing: .16em !important;
   text-transform: uppercase !important;
@@ -3127,7 +3127,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   block-size: clamp(38px, 3.4vw, 52px);
   margin: calc(clamp(38px, 3.4vw, 52px) / -2) 0 0 calc(clamp(38px, 3.4vw, 52px) / -2);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--pl) 70%, transparent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z' fill='%23f3f3f3'/></svg>") center / 46% no-repeat;
+  background: color-mix(in srgb, var(--pl) 70%, transparent) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M9 6.5v11l9-5.5z' fill='%23F4F3EF'/></svg>") center / 46% no-repeat;
   pointer-events: none;
 }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-card:focus-visible { outline: 2px solid var(--pl) !important; outline-offset: 4px !important; }
@@ -3147,7 +3147,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   direction: ltr !important;
 }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-plate-no b {
-  font-family: 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 300 !important;
   font-style: normal !important;
   font-size: clamp(30px, 3.1vw, 46px) !important;
@@ -3156,14 +3156,14 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
   font-variant-numeric: lining-nums tabular-nums;
 }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-plate-no small {
-  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(10px, .75vw, 12px) !important;
   letter-spacing: .08em !important;
   color: color-mix(in srgb, var(--pl-on) 60%, transparent) !important;
 }
 :root[data-film] body #design#design#design#design#design #recent-work#recent-work .film-plate-title {
   min-inline-size: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 400 !important;
   font-size: clamp(14px, 1.2vw, 19px) !important;
   line-height: 1.25 !important;
@@ -3225,7 +3225,7 @@ html body .film-menu-stage .film-mc-letter { text-transform: none; }
 /* The rooms menu speaks in the rooms' own face (owner, 2026-11-22): every name is set like the
    room heroes' titles ("The Journal") — Fraunces 500, drawn tight. */
 html body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu .mm-link .mm-link-text {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 500 !important;
   font-style: normal !important;
   letter-spacing: -0.035em !important;
@@ -3237,14 +3237,14 @@ html[dir="rtl"] body #mobileMenu#mobileMenu#mobileMenu#mobileMenu#mobileMenu .mm
 
 /* the room switch: the new room's name on the curtain, in the same face, riding up with the
    upper shutter as the window opens */
-.film-window { --fw-ink: #161616; }
-:root[data-theme="dark"] .film-window { --fw-ink: #f3f3f3; }
+.film-window { --fw-ink: #141414; }
+:root[data-theme="dark"] .film-window { --fw-ink: #F4F3EF; }
 html body .film-window .film-window-name {
   position: absolute;
   inset-inline: 4vw;
   inset-block-end: clamp(18px, 4.5vh, 52px);
   color: var(--fw-ink);
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 500;
   font-style: normal;
   font-size: clamp(44px, 8.6vw, 140px);
@@ -3253,7 +3253,7 @@ html body .film-window .film-window-name {
   text-align: center;
   animation: film-window-name .46s cubic-bezier(.16, 1, .3, 1) both;
 }
-html body .film-window .film-window-name * { font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important; }
+html body .film-window .film-window-name * { font-family: 'Noto Kufi Arabic', sans-serif !important; }
 html[dir="rtl"] body .film-window .film-window-name { letter-spacing: 0; line-height: 1.35; }
 @keyframes film-window-name { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html body .film-window .film-window-name { animation: none; } }

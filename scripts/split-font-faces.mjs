@@ -8,8 +8,7 @@ import { woff2Codepoints } from './woff2-cmap.mjs';
 
 /* A face with no unicode-range is downloaded whole by every page that uses
    the family. Noto Kufi Arabic draws the whole UI, Latin included, but its
-   166 KB file is mostly 1,200 Arabic glyphs; Manrope carries Greek, Cyrillic
-   and Vietnamese no site language uses. Each source file is split (same
+   166 KB file is mostly 1,200 Arabic glyphs. The source file is split (same
    glyphs, metrics, variation axis and layout features, no re-hinting) into
    faces with disjoint unicode-ranges, so a page only fetches the scripts it
    shows. Kurdish/Arabic pages still fetch both Kufi faces.
@@ -27,7 +26,7 @@ export const SPLITS = [
     family: 'Noto Kufi Arabic',
     source: 'noto-kufi-CSRk4ydQnPyaDxEXLFF6LZVLKrodnOEPEWKo.woff2',
     prefix: 'noto-kufi',
-    weight: '400 700',
+    weight: '100 900',
     rest: 'latin',
     // The Latin face paints the first text on every page: it is the preload.
     preload: 'latin',
@@ -40,17 +39,6 @@ export const SPLITS = [
         [0xfb50, 0xfdff], [0xfe70, 0xfe74], [0xfe76, 0xfefc], [0x102e0, 0x102fb], [0x10e60, 0x10e7e],
         [0x10ec2, 0x10ec4], [0x10efc, 0x10eff], [0x1ee00, 0x1eeff]
       ]
-    }
-  },
-  {
-    family: 'Manrope',
-    source: 'manrope-full.woff2',
-    prefix: 'manrope',
-    weight: '300 700',
-    rest: 'core',
-    parts: {
-      // Greek, Cyrillic and Vietnamese: none of the site's seven languages.
-      other: [[0x0370, 0x03ff], [0x0400, 0x052f], [0x1ea0, 0x1ef9]]
     }
   }
 ];

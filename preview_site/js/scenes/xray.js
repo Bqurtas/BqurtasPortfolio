@@ -153,8 +153,8 @@
         }
       } catch (error) { p = ''; }
       if (p) ground = p;
-      if (!ink) ink = '#0f0f0f';
-      if (!ground) ground = '#f3f3f3';
+      if (!ink) ink = '#141414';
+      if (!ground) ground = '#F4F3EF';
       /* the paper as r,g,b for the dark ground's rim (a 1 px probe reads any colour syntax) */
       groundRGB = '';
       try {

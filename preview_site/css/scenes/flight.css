@@ -35,7 +35,7 @@
   max-width: 16em !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(28px, 3.75vw, 54px) !important;
   font-weight: 400 !important;
   font-style: normal !important;
@@ -47,8 +47,8 @@
 }
 
 :root[data-scenes] #design#design#design#design #flight .sx-flight-title em {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
-  font-style: italic !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal !important;
   font-weight: 400 !important;
 }
 
@@ -59,9 +59,9 @@
   letter-spacing: 0 !important;
 }
 
-:root[data-scenes][dir="rtl"] #design#design#design#design #flight .sx-flight-title em {
+:root[data-scenes][dir] #design#design#design#design #flight .sx-flight-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
+  color: var(--ink-soft) !important;
 }
 
 :root[data-scenes] #design#design#design#design #flight .sx-flight-head > .sx-eyebrow {
@@ -259,7 +259,7 @@
 
 :root[data-scenes] #design#design#design#design #flight .sx-flight-name,
 :root[data-scenes] #design#design#design#design #flight .sx-flight-name * {
-  font-family: 'Liana', 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Liana', 'Noto Kufi Arabic', sans-serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;

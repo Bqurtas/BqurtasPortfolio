@@ -602,7 +602,11 @@
       goLive(true);
 
       const ch = Math.min(COUNT - 1, Math.floor(p * COUNT));
-      if (ch !== chapter) chapter = ch;
+      if (ch !== chapter) {
+        chapter = ch;
+        /* a brand's stamp, a book laid down, a shutter, the Enter key: what each service is made with */
+        ctx.cue?.(['stamp', 'book', 'shutter', 'enter'][ch] || 'stamp', { gap: 0.2 });
+      }
       /* inside a quarter the orbit drifts with the scroll; the first quarter starts, and the
          last one ends, with its service exactly in front */
       let sub = clamp(ps * COUNT - ch, 0, 1);

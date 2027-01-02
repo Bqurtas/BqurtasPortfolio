@@ -61,9 +61,9 @@
 
 /* Sorani and Arabic have no italic: the accent stays upright and joined and speaks in a
    quieter ink, as in every scene's title (_base.css); title and label keep their letters joined */
-:root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle em {
+:root[data-scenes][dir] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
+  color: var(--ink-soft) !important;
 }
 
 :root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio#portfolio#portfolio #archiveChart#archiveChart #archiveChartTitle,
@@ -160,7 +160,7 @@
   min-inline-size: 0 !important;
   overflow: hidden !important;
   overflow: clip visible !important;  /* across only: «پ» kept two of its three dots and read «ی» */
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(15px, 2.35vh, 22px) !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;

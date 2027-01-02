@@ -96,7 +96,7 @@
     let failed = false;
     let size = 0;              // the canvas's side in device pixels
     let cols = 0;              // dots on a side
-    let ink = '#0f0f0f';
+    let ink = '#141414';
     let drawnP = -1;
     let drawnLens = '';
     let dirty = true;

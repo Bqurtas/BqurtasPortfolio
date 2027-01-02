@@ -692,6 +692,7 @@
         aimWheels(litRow, 0, at);
         aimWheels(row, 1, at);
         litRow = row;
+        if (row) ctx.cue?.('photo', { gap: 0.09 });
       }
       let moving = stepRows(row, dt);
       if (stepWheels(at)) moving = true;

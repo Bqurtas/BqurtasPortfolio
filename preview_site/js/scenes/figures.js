@@ -51,12 +51,12 @@
 
   /* As in the catalogue, a wheel opens to the widest figure while it spins and closes to
      its own figure as it lands, so a wide face never runs into its neighbour. Advance
-     widths of Fraunces 300 figures in em (the site's own font file, large optical size);
+     widths of Noto Kufi Arabic's figures in em (all alike, the site's own font file);
      the wheel's own figure (its strut) takes over exactly once the number has landed. */
-  const ADV = [0.5665, 0.335, 0.503, 0.467, 0.514, 0.49, 0.523, 0.434, 0.4955, 0.5255];
-  const WIDE = 0.5665;
+  const ADV = [0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571, 0.571];
+  const WIDE = 0.571;
 
-  /* each language's thousands separator (Fraunces has no narrow space: a no-break space) */
+  /* each language's thousands separator (a no-break space where one is used) */
   const SEP = { en: ',', ku: ',', ar: ',', fr: '\u00a0', sv: '\u00a0', tr: '.', kmr: '.' };
 
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -333,6 +333,7 @@
         let busy = false;
         figs.forEach((fig) => {
           const u = local(p, fig.win[0], fig.win[1]);
+          const was = fig.f;
           if (hidden && fig.f >= 0) {
             fig.f = u > 0 ? fig.end : 0;
             fig.v = 0;
@@ -341,6 +342,9 @@
             advance(fig, u, v / (fig.win[1] - fig.win[0]), dt, now);
           }
           paint(fig);
+          /* the drums are heard turning, and each number as it locks */
+          if (fig.v !== 0) ctx?.hold?.('counter', 0.3 + 0.7 * Math.abs(fig.v) / PEAK);
+          else if (fig.f === fig.end && was >= 0 && was !== fig.end) ctx?.cue?.('lock', { gap: 0.09 });
           if (fig.v !== 0 || fig.hover !== 0 || fig.f !== (u > 0 ? fig.end : 0)) busy = true;
         });
         return busy;

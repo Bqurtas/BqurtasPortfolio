@@ -119,9 +119,9 @@
   line-height: 1.3 !important;
 }
 
-:root[data-scenes][dir="rtl"] #design#design#design #note .sx-ht-head .sx-title em {
+:root[data-scenes][dir] #design#design#design #note .sx-ht-head .sx-title em {
   font-style: normal !important;
-  color: color-mix(in srgb, var(--ink) 64%, var(--bq-paper-sheet)) !important;
+  color: var(--ink-soft) !important;
 }
 
 :root[data-scenes] body #design#design#design#design#design#design#design.paper-stack > #note.paper-sheet > .paper-scroll > .sx-ht-copy {

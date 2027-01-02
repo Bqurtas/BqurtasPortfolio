@@ -650,7 +650,7 @@
       { k: ['time','timeline','how long','deadline','fast','urgent'],
         a: "Typical timelines: a logo in <b>3–7 working days</b>, a full identity in <b>3–5 weeks</b>, a book cover in <b>1 week</b>. Rush work is possible — tell me your deadline." },
       { k: ['contact','reach','email','phone','whatsapp','hire','start'],
-        a: "Easiest ways to reach Barakat:<br>• ✉️ <a href='mailto:hello@bqurtas.com'>hello@bqurtas.com</a><br>• 📱 <a href='https://wa.me/9647517884985' target='_blank' rel='noopener'>WhatsApp +964 751 788 4985</a><br>Or open the <b>Contact</b> room and send a pitch." },
+        a: "Easiest ways to reach Barakat:<br>• ✉️ <a href='mailto:hello@bqurtas.com'>hello@bqurtas.com</a><br>• 📱 <a href='https://wa.me/9647517884985' target='_blank' rel='noopener'>WhatsApp +964 751 788 4985</a><br>• 🌐 <b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram<br>• 📍 Villa No. 741, Italian Village 2, Erbil, Kurdistan Region 44001, Iraq<br>Or open the <b>Contact</b> room and send a pitch." },
       { k: ['who','about','experience','barakat','you'],
         a: "Barakat Qurtas is an independent graphic designer in <b>Erbil, Kurdistan</b>, working freelance since <b>2014</b> — 1000+ works across branding, editorial, print & digital." },
       { k: ['language','languages','speak'],
@@ -813,6 +813,7 @@
       const finish = (html) => {
         t.classList.remove('is-typing');
         t.innerHTML = html.replace(/ و (?=\S)/g, '\u00a0و ');   // the lone «و» never starts a line, here as in add()
+        window.__bqSound?.cue('pop', { late: 600 });
         body.scrollTop = body.scrollHeight;
         persist();
         setPending(false);
@@ -861,6 +862,7 @@
     const send = (text, display) => {
       if (pending || !String(text).trim() || String(text).length > 1500) return;
       setPending(true);
+      window.__bqSound?.cue('sent', { late: 600 });
       add('me', display || text);
       botReply(text);
     };
@@ -2689,7 +2691,7 @@
     const cmsEdit = (post) => {
       const t = Object.assign({}, CT_I18N.en, CT_I18N[curLang()] || {}, CT_X.en, CT_X[curLang()] || {});
       const p = post || {};
-      const accent = p.accent || '#1a2740';
+      const accent = p.accent || '#141414';
       view.innerHTML = `
         <div class="cms-head"><button class="dash-btn" id="ctBack"><i class="fa-solid fa-arrow-left"></i> ${t.back}</button>
           <span class="mono cms-status">${p.id ? t.editBtn : t.newBtn}</span></div>
@@ -3083,11 +3085,11 @@
 
     /* ---- Projects / Case studies manager (Cloudflare D1 via projects-admin) ---- */
     const PR_I18N = {
-      en: { gate:'Manage case studies', note:'Enter your edit token to add and edit projects.', conn:'Connect', tokPh:'Edit token', newBtn:'New case study', edit:'Edit', del:'Delete', delAsk:'Delete this project permanently?', back:'All projects', loading:'Loading…', empty:'No case studies yet — add your first.', fTitle:'Project title', fClient:'Client', fYear:'Year', fRole:'Role / scope', fTag:'Category', fAccent:'Accent colour', fCover:'Cover image', fSummary:'The brief (one strong paragraph)', fBody:'The story (separate paragraphs with a blank line)', fPalette:'Palette — one per line, e.g.  Clay #BD4A2C', fGallery:'In-use images', fPub:'Published — visible on the site', save:'Publish', update:'Update', translating:'Translating to all languages…', saving:'Saving…', saved:'Saved ✓', err:'Could not reach the service (works on the live site).', needTitle:'Please add a title.', uploading:'Uploading…', add:'Add', remove:'Remove' },
-      ku: { gate:'بەڕێوەبردنی تاوتوێی پڕۆژە', note:'تۆکنی دەستکاریت بنووسە بۆ زیادکردن\u00a0و دەستکاری.', conn:'بەستنەوە', tokPh:'تۆکنی دەستکاری', newBtn:'تاوتوێی پڕۆژەی نوێ', edit:'دەستکاری', del:'سڕینەوە', delAsk:'ئەم پڕۆژەیە بە تەواوی بسڕێتەوە؟', back:'هەموو پڕۆژەکان', loading:'بارکردن…', empty:'هێشتا هیچ تاوتوێیەک نییە — یەکەمیان زیاد بکە.', fTitle:'ناونیشانی پڕۆژە', fClient:'کڕیار', fYear:'ساڵ', fRole:'ڕۆڵ / مەودا', fTag:'کەتەگۆری', fAccent:'ڕەنگی سەرەکی', fCover:'وێنەی سەرەکی', fSummary:'بریف (یەک پەرەگرافی بەهێز)', fBody:'چیرۆکەکە (پەرەگرافەکان بە دێڕی بەتاڵ جیابکەرەوە)', fPalette:'پاڵێت — هەر دێڕێک، نموونە  Clay #BD4A2C', fGallery:'وێنەکانی بەکارهێنان', fPub:'بڵاوکراوە — لەسەر سایت دیارە', save:'بڵاوکردنەوە', update:'نوێکردنەوە', translating:'وەردەگێڕدرێت بۆ هەموو زمانەکان…', saving:'پاشەکەوت دەکرێت…', saved:'پاشەکەوتکرا ✓', err:'نەگەیشتە خزمەتگوزاری (لەسەر سایتە زیندووەکە کاردەکات).', needTitle:'تکایە ناونیشانێک زیاد بکە.', uploading:'بارکردن…', add:'زیادکردن', remove:'لابردن' },
-      ar: { gate:'إدارة دراسات الحالة', note:'أدخل رمز التحرير للإضافة والتعديل.', conn:'اتصال', tokPh:'رمز التحرير', newBtn:'دراسة حالة جديدة', edit:'تعديل', del:'حذف', delAsk:'حذف هذا المشروع نهائياً؟', back:'كل المشاريع', loading:'جارٍ التحميل…', empty:'لا دراسات حالة بعد — أضف أول واحدة.', fTitle:'عنوان المشروع', fClient:'العميل', fYear:'السنة', fRole:'الدور / النطاق', fTag:'التصنيف', fAccent:'اللون الأساسي', fCover:'صورة الغلاف', fSummary:'الموجز (فقرة قوية واحدة)', fBody:'القصة (افصل الفقرات بسطر فارغ)', fPalette:'الألوان — واحد بكل سطر، مثل  Clay #BD4A2C', fGallery:'صور الاستخدام', fPub:'منشور — ظاهر على الموقع', save:'نشر', update:'تحديث', translating:'جارٍ الترجمة إلى كل اللغات…', saving:'جارٍ الحفظ…', saved:'تم الحفظ ✓', err:'تعذّر الوصول إلى الخدمة (تعمل على الموقع المباشر).', needTitle:'الرجاء إضافة عنوان.', uploading:'جارٍ الرفع…', add:'إضافة', remove:'حذف' },
-      kmr: { gate:'Birêvebirina lêkolînên rewşê', note:'Ji bo zêdekirin û guhertinê tokena xwe binivîse.', conn:'Girêde', tokPh:'Tokena guhertinê', newBtn:'Lêkolîna nû', edit:'Biguhere', del:'Jê bibe', delAsk:'Ev proje bi temamî were jêbirin?', back:'Hemû proje', loading:'Tê barkirin…', empty:'Hêj lêkolîn tune — ya yekem zêde bike.', fTitle:'Sernavê projeyê', fClient:'Mişterî', fYear:'Sal', fRole:'Rol / qad', fTag:'Kategorî', fAccent:'Rengê sereke', fCover:'Wêneyê bergê', fSummary:'Kurte (paragrafek xurt)', fBody:'Çîrok (paragrafan bi rêzeke vala veqetîne)', fPalette:'Palet — her rêz yek, mînak  Clay #BD4A2C', fGallery:'Wêneyên bikaranînê', fPub:'Weşandî — li ser malperê xuya ye', save:'Biweşîne', update:'Nûve bike', translating:'Ji bo hemû zimanan tê wergerandin…', saving:'Tê tomarkirin…', saved:'Hat tomarkirin ✓', err:'Negihîşt xizmetê (li ser malpera zindî dixebite).', needTitle:'Ji kerema xwe sernavekê zêde bike.', uploading:'Tê barkirin…', add:'Zêde bike', remove:'Rake' },
-      fr: { gate:'Gérer les études de cas', note:"Saisissez votre jeton d'édition pour ajouter et modifier.", conn:'Connecter', tokPh:"Jeton d'édition", newBtn:'Nouvelle étude de cas', edit:'Modifier', del:'Supprimer', delAsk:'Supprimer définitivement ce projet ?', back:'Tous les projets', loading:'Chargement…', empty:'Aucune étude de cas — ajoutez la première.', fTitle:'Titre du projet', fClient:'Client', fYear:'Année', fRole:'Rôle / périmètre', fTag:'Catégorie', fAccent:'Couleur d’accent', fCover:'Image de couverture', fSummary:'Le brief (un paragraphe fort)', fBody:'Le récit (séparez les paragraphes par une ligne vide)', fPalette:'Palette — une par ligne, ex.  Clay #BD4A2C', fGallery:'Images en usage', fPub:'Publié — visible sur le site', save:'Publier', update:'Mettre à jour', translating:'Traduction dans toutes les langues…', saving:'Enregistrement…', saved:'Enregistré ✓', err:'Service inaccessible (fonctionne sur le site en ligne).', needTitle:'Veuillez ajouter un titre.', uploading:'Téléversement…', add:'Ajouter', remove:'Retirer' }
+      en: { gate:'Manage case studies', note:'Enter your edit token to add and edit projects.', conn:'Connect', tokPh:'Edit token', newBtn:'New case study', edit:'Edit', del:'Delete', delAsk:'Delete this project permanently?', back:'All projects', loading:'Loading…', empty:'No case studies yet — add your first.', fTitle:'Project title', fClient:'Client', fYear:'Year', fRole:'Role / scope', fTag:'Category', fAccent:'Accent colour', fCover:'Cover image', fSummary:'The brief (one strong paragraph)', fBody:'The story (separate paragraphs with a blank line)', fPalette:'Palette — one per line, e.g.  Ink #141414', fGallery:'In-use images', fPub:'Published — visible on the site', save:'Publish', update:'Update', translating:'Translating to all languages…', saving:'Saving…', saved:'Saved ✓', err:'Could not reach the service (works on the live site).', needTitle:'Please add a title.', uploading:'Uploading…', add:'Add', remove:'Remove' },
+      ku: { gate:'بەڕێوەبردنی تاوتوێی پڕۆژە', note:'تۆکنی دەستکاریت بنووسە بۆ زیادکردن\u00a0و دەستکاری.', conn:'بەستنەوە', tokPh:'تۆکنی دەستکاری', newBtn:'تاوتوێی پڕۆژەی نوێ', edit:'دەستکاری', del:'سڕینەوە', delAsk:'ئەم پڕۆژەیە بە تەواوی بسڕێتەوە؟', back:'هەموو پڕۆژەکان', loading:'بارکردن…', empty:'هێشتا هیچ تاوتوێیەک نییە — یەکەمیان زیاد بکە.', fTitle:'ناونیشانی پڕۆژە', fClient:'کڕیار', fYear:'ساڵ', fRole:'ڕۆڵ / مەودا', fTag:'کەتەگۆری', fAccent:'ڕەنگی سەرەکی', fCover:'وێنەی سەرەکی', fSummary:'بریف (یەک پەرەگرافی بەهێز)', fBody:'چیرۆکەکە (پەرەگرافەکان بە دێڕی بەتاڵ جیابکەرەوە)', fPalette:'پاڵێت — هەر دێڕێک، نموونە  Ink #141414', fGallery:'وێنەکانی بەکارهێنان', fPub:'بڵاوکراوە — لەسەر سایت دیارە', save:'بڵاوکردنەوە', update:'نوێکردنەوە', translating:'وەردەگێڕدرێت بۆ هەموو زمانەکان…', saving:'پاشەکەوت دەکرێت…', saved:'پاشەکەوتکرا ✓', err:'نەگەیشتە خزمەتگوزاری (لەسەر سایتە زیندووەکە کاردەکات).', needTitle:'تکایە ناونیشانێک زیاد بکە.', uploading:'بارکردن…', add:'زیادکردن', remove:'لابردن' },
+      ar: { gate:'إدارة دراسات الحالة', note:'أدخل رمز التحرير للإضافة والتعديل.', conn:'اتصال', tokPh:'رمز التحرير', newBtn:'دراسة حالة جديدة', edit:'تعديل', del:'حذف', delAsk:'حذف هذا المشروع نهائياً؟', back:'كل المشاريع', loading:'جارٍ التحميل…', empty:'لا دراسات حالة بعد — أضف أول واحدة.', fTitle:'عنوان المشروع', fClient:'العميل', fYear:'السنة', fRole:'الدور / النطاق', fTag:'التصنيف', fAccent:'اللون الأساسي', fCover:'صورة الغلاف', fSummary:'الموجز (فقرة قوية واحدة)', fBody:'القصة (افصل الفقرات بسطر فارغ)', fPalette:'الألوان — واحد بكل سطر، مثل  Ink #141414', fGallery:'صور الاستخدام', fPub:'منشور — ظاهر على الموقع', save:'نشر', update:'تحديث', translating:'جارٍ الترجمة إلى كل اللغات…', saving:'جارٍ الحفظ…', saved:'تم الحفظ ✓', err:'تعذّر الوصول إلى الخدمة (تعمل على الموقع المباشر).', needTitle:'الرجاء إضافة عنوان.', uploading:'جارٍ الرفع…', add:'إضافة', remove:'حذف' },
+      kmr: { gate:'Birêvebirina lêkolînên rewşê', note:'Ji bo zêdekirin û guhertinê tokena xwe binivîse.', conn:'Girêde', tokPh:'Tokena guhertinê', newBtn:'Lêkolîna nû', edit:'Biguhere', del:'Jê bibe', delAsk:'Ev proje bi temamî were jêbirin?', back:'Hemû proje', loading:'Tê barkirin…', empty:'Hêj lêkolîn tune — ya yekem zêde bike.', fTitle:'Sernavê projeyê', fClient:'Mişterî', fYear:'Sal', fRole:'Rol / qad', fTag:'Kategorî', fAccent:'Rengê sereke', fCover:'Wêneyê bergê', fSummary:'Kurte (paragrafek xurt)', fBody:'Çîrok (paragrafan bi rêzeke vala veqetîne)', fPalette:'Palet — her rêz yek, mînak  Ink #141414', fGallery:'Wêneyên bikaranînê', fPub:'Weşandî — li ser malperê xuya ye', save:'Biweşîne', update:'Nûve bike', translating:'Ji bo hemû zimanan tê wergerandin…', saving:'Tê tomarkirin…', saved:'Hat tomarkirin ✓', err:'Negihîşt xizmetê (li ser malpera zindî dixebite).', needTitle:'Ji kerema xwe sernavekê zêde bike.', uploading:'Tê barkirin…', add:'Zêde bike', remove:'Rake' },
+      fr: { gate:'Gérer les études de cas', note:"Saisissez votre jeton d'édition pour ajouter et modifier.", conn:'Connecter', tokPh:"Jeton d'édition", newBtn:'Nouvelle étude de cas', edit:'Modifier', del:'Supprimer', delAsk:'Supprimer définitivement ce projet ?', back:'Tous les projets', loading:'Chargement…', empty:'Aucune étude de cas — ajoutez la première.', fTitle:'Titre du projet', fClient:'Client', fYear:'Année', fRole:'Rôle / périmètre', fTag:'Catégorie', fAccent:'Couleur d’accent', fCover:'Image de couverture', fSummary:'Le brief (un paragraphe fort)', fBody:'Le récit (séparez les paragraphes par une ligne vide)', fPalette:'Palette — une par ligne, ex.  Ink #141414', fGallery:'Images en usage', fPub:'Publié — visible sur le site', save:'Publier', update:'Mettre à jour', translating:'Traduction dans toutes les langues…', saving:'Enregistrement…', saved:'Enregistré ✓', err:'Service inaccessible (fonctionne sur le site en ligne).', needTitle:'Veuillez ajouter un titre.', uploading:'Téléversement…', add:'Ajouter', remove:'Retirer' }
     };
     const PR_EXTRA = {
       en:  { fCoverUrl:'Or paste a cover image URL', fGalleryUrl:'Add one image URL', pick:'Pick real images from the portfolio', pickNote:'Choose from the live gallery, then use the image as the cover or add it to this case study.', pickCat:'Gallery category', pickLoad:'Show images', useCover:'Cover', useImage:'Add', galleryCount:'{n} images', noImage:'No image yet', preview:'Preview' },
@@ -3099,7 +3101,7 @@
     Object.keys(PR_EXTRA).forEach(l => Object.assign(PR_I18N[l] || PR_I18N.en, PR_EXTRA[l]));
     const PT = (k) => (PR_I18N[curLang()] || PR_I18N.en)[k] || PR_I18N.en[k] || k;
     const prjApi = (payload) => studioCall('projects-admin', payload);
-    const projectAccent = (value) => /^#[0-9a-f]{6}$/i.test(String(value || '').trim()) ? String(value).trim() : '#bd4a2c';
+    const projectAccent = (value) => /^#[0-9a-f]{6}$/i.test(String(value || '').trim()) ? String(value).trim() : '#141414';
     const parsePalette = (txt) => String(txt || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/(#[0-9a-fA-F]{3,8})\s*$/); const hex = m ? m[1] : ''; const name = (m ? l.slice(0, m.index) : l).replace(/[,:\s]+$/, '').trim(); return hex ? { name: name || hex, hex } : null; }).filter(Boolean);
     const paletteToText = (arr) => (Array.isArray(arr) ? arr : []).map(s => (s.name ? s.name + ' ' : '') + (s.hex || '')).join('\n');
     const projectGallery = (p) => (Array.isArray(p.gallery) ? p.gallery : []).map(x => typeof x === 'string' ? { url:x } : x).filter(x => x && x.url);
@@ -3161,7 +3163,7 @@
         <input type="hidden" id="pf_cover" value="${esc(p.cover || '')}">
         <label class="dash-field"><span class="mono">${esc(PT('fSummary'))}</span><textarea id="pf_summary" rows="3">${esc(p.summary || '')}</textarea></label>
         <label class="dash-field"><span class="mono">${esc(PT('fBody'))}</span><textarea id="pf_body" rows="9">${esc(p.body || '')}</textarea></label>
-        <label class="dash-field"><span class="mono">${esc(PT('fPalette'))}</span><textarea id="pf_palette" rows="4" placeholder="Clay #BD4A2C">${esc(paletteToText(p.palette))}</textarea></label>
+        <label class="dash-field"><span class="mono">${esc(PT('fPalette'))}</span><textarea id="pf_palette" rows="4" placeholder="Ink #141414">${esc(paletteToText(p.palette))}</textarea></label>
         <label class="dash-field"><span class="mono">${esc(PT('fGallery'))}</span><input id="pf_galfile" type="file" accept="image/*" multiple class="cms-file"><span class="dash-note mono" id="pf_galmsg"></span></label>
         <div class="dash-field"><span class="mono">${esc(PT('fGalleryUrl'))}</span><div class="cms-url-row"><input id="pf_galurl" type="url" placeholder="https://…"><button type="button" class="dash-btn" id="pf_addgal">${esc(PT('add'))}</button></div></div>
         <div class="cms-gal-list" id="prjGalList"></div>
@@ -3732,6 +3734,12 @@
       highlight: $('#rdHighlight'), prev: $('#rdPrev'), next: $('#rdNext'),
       scroll: $('#rdScroll'), top: $('#rdTop'), moreGrid: $('#rdMoreGrid'),
     };
+    /* the same actions in the article's bar, within reach while it is read */
+    const bar = {
+      listen: $('#rdListen'), say: $('#rdListenText'), smaller: $('#rdSmaller'), larger: $('#rdLarger'),
+      like: $('#rdLikeBar'), likeCount: $('#rdLikeBarCount'),
+      comment: $('#rdCommentBar'), commentCount: $('#rdCommentBarCount'), share: $('#rdShareBar')
+    };
     let curNum = null;
     let curPostObj = null;
     const lkKey = (n) => `bq_blog_like_${n}`;
@@ -3755,10 +3763,18 @@
       if (rd.likeCount) rd.likeCount.textContent = digitsIn(curLikes);
       rd.like.classList.toggle('is-liked', curLiked);
       rd.like.setAttribute('aria-pressed', curLiked ? 'true' : 'false');
+      if (!bar.like) return;
+      bar.likeCount.textContent = curLikes ? digitsIn(curLikes) : '';
+      bar.like.classList.toggle('is-liked', curLiked);
+      bar.like.setAttribute('aria-pressed', String(curLiked));
     };
     const renderCommentList = (l) => {
       const cTpl = (window.BQ_DICT && window.BQ_DICT['blog.comments']) || '{n} comments';
       rd.commentCount.textContent = cTpl.replace('{n}', digitsIn(l.length));
+      if (bar.comment) {
+        bar.commentCount.textContent = l.length ? digitsIn(l.length) : '';
+        bar.comment.setAttribute('aria-label', rd.commentCount.textContent);
+      }
       const empty = (window.BQ_DICT && window.BQ_DICT['blog.noComments']) || 'No comments yet — be the first to write one.';
       rd.comments.innerHTML = l.length ? l.map(c =>
         `<div class="reader-comment"><div class="reader-comment-head"><strong>${esc(c.name)}</strong><span class="mono">${new Date(c.at).toLocaleDateString()}</span></div><p>${esc(c.text)}</p></div>`).join('')
@@ -3838,6 +3854,7 @@
       curPostObj = p;
       curSlug = p.slug || slugify(p.title);
       if (!reader.classList.contains('is-open')) opener = on && on !== document.body ? { link: on, ring, slug: curSlug } : null;
+      if (!hydratingArticle) window.__bqSound?.cue('page', { late: 600 });
       writeReader(p);
       if (rd.cName && !rd.cName.value) { const pn = profile().name; if (pn) rd.cName.value = pn; }   // prefill from the saved profile
       loadEngagement(p);
@@ -3862,6 +3879,8 @@
       if (rd.highlight) rd.highlight.textContent = q.sub || p.sub || '';
       if (rd.text) writeText(p, q);
       document.title = String(q.title || '').replace(/<[^>]+>/g, '') + ' — ' + ((window.BQ_DICT && window.BQ_DICT['name.full']) || 'Barakat Qurtas');
+      voice.stop();
+      voice.offer(p);
     };
     /* A note from the Studio brings its paragraphs with the list. The journal's own articles keep
        their words in a file for each language, written by the build (scripts/generate-journal.mjs);
@@ -3870,7 +3889,7 @@
     const loadWords = (name) => {
       if (!articleWords.has(name)) articleWords.set(name, fetch(`/journal/${name}.json`, { credentials:'same-origin', signal:AbortSignal.timeout(15_000) })
         .then((r) => { if (!r.ok) throw new Error('journal-words-unavailable'); return r.json(); })
-        .then((file) => { if (typeof file?.html !== 'string' || !file.html) throw new Error('journal-words-invalid'); return file.html; })
+        .then((file) => { if (typeof file?.html !== 'string' || !file.html) throw new Error('journal-words-invalid'); return file; })
         .catch((error) => { articleWords.delete(name); throw error; }));
       return articleWords.get(name);
     };
@@ -3886,7 +3905,11 @@
       const say = feedCopy[blogLang()] || feedCopy.en;
       rd.text.innerHTML = `<p class="j-wait" role="status">${esc(say.loading[0])}</p>`;
       loadWords(name).then(
-        (html) => { if (rd.text.dataset.words === name) rd.text.innerHTML = html; },
+        (file) => {
+          if (rd.text.dataset.words !== name) return;
+          rd.text.innerHTML = file.html;
+          voice.words();
+        },
         () => {
           if (rd.text.dataset.words !== name) return;
           delete rd.text.dataset.words;
@@ -3916,6 +3939,8 @@
     };
     const closeReaderDom = () => {
       pendingSlug = null;
+      voice.stop();
+      window.__bqSound?.cue('page', { late: 600 });
       delete reader.dataset.serverPost;
       reader.classList.remove('is-open'); reader.setAttribute('aria-hidden', 'true'); reader.inert = true; document.body.style.overflow = '';
       roomsBehind();
@@ -3958,6 +3983,173 @@
       document.addEventListener('visibilitychange', () => { if (!document.hidden) queue(); });
       show(startLayout.readerTop);   // the reader's position, read before this bundle's first write
     })();
+    const calmScroll = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const readerZoom = () => rd.scroll.currentCSSZoom || 1;   // the panel grows on the largest screens (--bq-grow)
+    /* ----- the size of the words: one of six steps, kept for the next article (bq_reader_size) ----- */
+    (function wordSize() {
+      const STEPS = [.88, 1, 1.15, 1.32, 1.52, 1.75];
+      if (!bar.smaller || !bar.larger || !rd.scroll) return;
+      let step = 1;
+      try { step = Math.max(0, STEPS.indexOf(Number(localStorage.getItem('bq_reader_size') || 1))); } catch (e) {}
+      const show = () => {
+        reader.style.setProperty('--rd-scale', STEPS[step]);
+        bar.smaller.setAttribute('aria-disabled', String(step === 0));
+        bar.larger.setAttribute('aria-disabled', String(step === STEPS.length - 1));
+      };
+      const turn = (by) => {
+        const next = step + by;
+        if (!STEPS[next]) return;
+        /* the line in view stays where it is while the words above it grow */
+        const top = rd.scroll.getBoundingClientRect().top;
+        const line = [...rd.scroll.querySelectorAll('.reader-body > :not(.reader-text), .reader-text > *')]
+          .find((el) => el.getBoundingClientRect().bottom > top + 4);
+        const from = line ? line.getBoundingClientRect().top : 0;
+        step = next;
+        show();
+        if (line) rd.scroll.scrollTop += (line.getBoundingClientRect().top - from) / readerZoom();
+        try { localStorage.setItem('bq_reader_size', String(STEPS[step])); } catch (e) {}
+      };
+      bar.smaller.addEventListener('click', () => turn(-1));
+      bar.larger.addEventListener('click', () => turn(1));
+      show();
+    })();
+    /* ----- the article read aloud -----
+       By its own recording where it has one (the article's file carries `audio`: the address, and for
+       each passage the second it begins at), otherwise by the browser's voice for the page's language.
+       No browser speaks Kurdish: those pages offer a voice only with a recording. */
+    const voice = (() => {
+      const button = bar.listen, synth = window.speechSynthesis;
+      if (!button || !rd.scroll) return { stop() {}, offer() {}, words() {} };
+      const TONGUES = /^(?:en|ar|fr|tr|sv)$/;
+      /* the better voices of each system first; the novelty voices of the Mac never */
+      const FINE = /premium|enhanced|natural|neural|google|samantha|daniel|karen|moira|thomas|am[ée]lie|audrey|alva|klara|yelda|maged|majed|laila/i;
+      const TOYS = /^(?:albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+      const worth = (v) => (FINE.test(v.name) ? 4 : 0) + (v.default ? 1 : 0) + (/^en[-_](?:us|gb)/i.test(v.lang) ? 1 : 0) - (TOYS.test(v.name) ? 9 : 0);
+      const speaker = () => {
+        const lang = blogLang();
+        if (!synth || !TONGUES.test(lang) || typeof SpeechSynthesisUtterance !== 'function') return null;
+        return synth.getVoices().filter((v) => v.lang.toLowerCase().split(/[-_]/)[0] === lang).sort((a, b) => worth(b) - worth(a))[0] || null;
+      };
+      let record = null, audio = null;            // the article's recording, and its player once it is asked for
+      let passages = [], lines = [], letters = 0;  // what is read; for the browser's voice, sentence by sentence
+      let at = 0, run = 0, playing = false, said = null, marked = null, moved = -1e5;
+
+      /* A long sentence breaks at a comma: a voice that comes over the network stops after some
+         fifteen seconds. */
+      const cut = (text) => (window.Intl?.Segmenter
+        ? Array.from(new Intl.Segmenter(blogLang(), { granularity: 'sentence' }).segment(text), (part) => part.segment)
+        : text.match(/[^.!?؟]+[.!?؟]*\s*/g) || [text])
+        .flatMap((sentence) => (sentence.length < 190 ? [sentence]
+          : (sentence.match(/[^,;:،؛]+[,;:،؛]*\s*/g) || [sentence]).reduce((out, part) => {
+            if (out.length && out[out.length - 1].length + part.length < 190) out[out.length - 1] += part;
+            else out.push(part);
+            return out;
+          }, [])));
+      /* The title, the line under it, then the text; tables, lists of colours, prompts and sources are
+         for the eye. A recording says the passages in this same order (its marks, scripts/generate-journal.mjs). */
+      const gather = () => {
+        passages = [rd.title, rd.highlight, ...rd.text.querySelectorAll('p, h2, h3, li')]
+          .filter((el) => el && !el.querySelector('p, li')
+            && !el.closest('.j-sources, .j-wait, .j-table, .j-chips, .j-prompt, .j-specimen, figcaption ol'))
+          .map((el) => ({ el, text: el.textContent.replace(/\s+/g, ' ').trim() })).filter(({ text }) => text);
+        lines = [];
+        letters = 0;
+        if (!record) passages.forEach(({ el, text }) => cut(text).forEach((part) => { lines.push({ el, text: part, before: letters }); letters += part.length; }));
+      };
+      const heard = (share) => button.style.setProperty('--rd-heard', Math.min(1, share || 0).toFixed(4));
+      const mark = (el) => {
+        if (marked === el) return;
+        marked?.classList.remove('is-read');
+        marked = el || null;
+        if (!el) return;
+        el.classList.add('is-read');
+        /* the page follows the voice, unless the reader has just moved it */
+        if (performance.now() - moved < 4000) return;
+        const view = rd.scroll.getBoundingClientRect(), own = el.getBoundingClientRect(), above = own.top - view.top;
+        if (above >= 0 && own.bottom < view.bottom - view.height * .08) return;
+        rd.scroll.scrollBy({ top: (above - view.height * .18) / readerZoom(), behavior: calmScroll.matches ? 'auto' : 'smooth' });
+      };
+      const show = (now) => {
+        playing = now;
+        button.classList.toggle('is-playing', playing);
+        bar.say.textContent = playing ? dT('rd.pause', 'Pause') : dT('rd.listen', 'Listen');
+        window.__bqSound?.hush(playing);   // the site's own sounds wait
+      };
+      const finish = () => { run += 1; at = 0; mark(null); heard(0); show(false); };
+      const pause = () => {
+        run += 1;
+        if (audio) audio.pause(); else if (playing) synth?.cancel();
+        show(false);
+      };
+      const play = () => {
+        if (!passages.length) gather();
+        if (record) {
+          if (!audio) {
+            const player = audio = new Audio(record.src), own = (fn) => () => { if (audio === player) fn(); };
+            player.addEventListener('timeupdate', own(() => {
+              if (player.ended) return;
+              let i = record.marks.length - 1;
+              while (i > 0 && record.marks[i] > player.currentTime + .1) i -= 1;
+              mark(passages[i]?.el);
+              heard(player.currentTime / (player.duration || record.seconds));
+            }));
+            player.addEventListener('play', own(() => show(true)));
+            player.addEventListener('pause', own(() => show(false)));   // from the lock screen or the headphones too
+            player.addEventListener('ended', own(finish));
+            player.addEventListener('error', own(finish));
+          }
+          window.__bqSound?.hush(true);
+          audio.play().catch(() => show(false));
+          return;
+        }
+        const who = speaker(), turn = (run += 1);
+        if (!who) return;
+        const next = () => {
+          if (turn !== run) return;
+          const line = lines[at];
+          if (!line) { finish(); return; }
+          mark(line.el);
+          heard(line.before / letters);
+          said = new SpeechSynthesisUtterance(line.text);   // held here: a sentence nobody holds can end without saying so
+          said.voice = who;
+          said.lang = who.lang;
+          said.onend = () => { if (turn === run) { at += 1; next(); } };
+          said.onerror = () => { if (turn === run) pause(); };
+          synth.speak(said);
+        };
+        if (synth.speaking || synth.pending) synth.cancel();
+        show(true);
+        next();
+      };
+      button.addEventListener('click', () => { if (playing) pause(); else play(); });
+      ['wheel', 'touchmove', 'keydown'].forEach((type) => rd.scroll.addEventListener(type, () => { moved = performance.now(); }, { passive: true }));
+      const stop = () => {
+        if (playing || audio || marked) { pause(); finish(); }
+        audio = null;
+        passages = [];
+      };
+      window.addEventListener('pagehide', stop);
+      synth?.addEventListener?.('voiceschanged', () => { if (!record) button.hidden = !speaker(); });
+      return {
+        stop,
+        /* the button stands only where something can read this page */
+        offer(p) {
+          const lang = blogLang();
+          record = null;
+          button.hidden = !speaker();
+          bar.say.textContent = dT('rd.listen', 'Listen');
+          if (!p.voice?.includes(lang)) return;
+          loadWords(`${p.slug}.${lang}`).then((file) => {
+            if (curPostObj !== p || blogLang() !== lang || !file.audio) return;
+            stop();
+            record = file.audio;
+            button.hidden = false;
+          }, () => {});
+        },
+        /* the text has come after the title: what is read is counted again, the place in it stays */
+        words() { if (passages.length) gather(); }
+      };
+    })();
     rd.like?.addEventListener('click', () => {
       const p = curPostObj; if (!p) return;
       if (p.id != null) {
@@ -3985,7 +4177,7 @@
         let status = rd.cForm.querySelector('[data-comment-status]');
         if (status) status.textContent = '';
         engagementRequest({ action:'comment', post_id:p.id, name, body:text })
-          .then(() => { if (curPostObj === p) { rd.cText.value = ''; loadEngagement(p); } })
+          .then(() => { window.__bqSound?.cue('sent'); if (curPostObj === p) { rd.cText.value = ''; loadEngagement(p); } })
           .catch(() => {
             if (curPostObj !== p) return;
             if (!status) {
@@ -4002,11 +4194,22 @@
     });
     /* share — open the native share sheet or copy the link; the shared link
        carries the post's own cover (rewritten by the Pages Function). */
-    $('#rdShare')?.addEventListener('click', async () => {
+    const shareArticle = async (event) => {
+      const b = event.currentTarget;
       const url = location.origin + blogBase() + '/' + (curSlug || '');
       const title = String((curPostObj && L(curPostObj).title) || 'Barakat Qurtas').replace(/<[^>]+>/g, '');
       if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-      try { await navigator.clipboard.writeText(url); const b = $('#rdShare'); if (b) { b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 1600); } } catch (e) {}
+      try { await navigator.clipboard.writeText(url); b.classList.add('is-copied'); setTimeout(() => b.classList.remove('is-copied'), 1600); } catch (e) {}
+    };
+    $('#rdShare')?.addEventListener('click', shareArticle);
+    bar.share?.addEventListener('click', shareArticle);
+    /* the bar's heart is the row's own; its comments lead to the list and the field at the end */
+    bar.like?.addEventListener('click', () => { if (!rd.like.disabled) rd.like.click(); });
+    bar.comment?.addEventListener('click', () => {
+      const row = rd.commentCount.parentElement;
+      const away = (row.getBoundingClientRect().top - rd.scroll.getBoundingClientRect().top) / readerZoom() - 12;
+      rd.scroll.scrollBy({ top: away, behavior: calmScroll.matches ? 'auto' : 'smooth' });
+      if (window.matchMedia('(pointer: fine)').matches) rd.cText.focus({ preventScroll: true });
     });
     /* deep-link + back/forward: keep the reader in sync with /blog/<slug> */
     window.__bqOpenPostSlug = (slug, own) => { if (!slug) return; const p = findPostBySlug(slug); if (p) openReader(p, !own); else pendingSlug = slug; };
@@ -4102,11 +4305,12 @@
             slug: p.article ? String(p.slug) : String(p.id),
             article: p.article === true,
             small: p.article ? String(p.cover || '').replace(/\.webp$/, '-800.webp') : '',
+            voice: p.article && Array.isArray(p.voice) ? p.voice : null,   // the languages it is recorded in
             tag: p.tag || 'Note',
             date: p.date || (p.created_at ? new Date(p.created_at).toLocaleDateString('en', { month: 'short', year: 'numeric' }) : ''),
             day: String(p.created_at || '').slice(0, 10),
             read: p.read_minutes || 4,
-            accent: p.accent || '#1a2740',
+            accent: p.accent || '#141414',
             img: p.cover || '',
             title: p.title || '',
             sub: p.subtitle || '',
@@ -4177,7 +4381,7 @@
         headers:{ 'Content-Type':'application/json' },
         body: JSON.stringify({ email: v, lang: (document.documentElement.dataset.lang || 'en') })
       }).then(r => {
-        if (r.ok) { status.style.color = 'var(--ink)'; status.textContent = okMsg; email.value = ''; }
+        if (r.ok) { status.style.color = 'var(--ink)'; status.textContent = okMsg; email.value = ''; window.__bqSound?.cue('sent'); }
         else if (r.status === 409) { status.style.color = 'var(--ink)'; status.textContent = dupMsg; email.value = ''; }
         else { status.style.color = 'var(--ink-soft)'; status.textContent = errMsg; }
       }).catch(() => { status.style.color = 'var(--ink-soft)'; status.textContent = errMsg; });

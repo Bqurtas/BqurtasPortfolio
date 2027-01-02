@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try { sessionStorage.setItem('bq_theme3', t); } catch(e){}   // dark lasts for this visit only
     themeBtns.forEach(b => b.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false'));
     const meta = document.querySelector('meta[name="theme-color"]:not([media])');
-    if (meta) meta.setAttribute('content', t === 'dark' ? '#0f0f10' : '#fbfbfa');
+    if (meta) meta.setAttribute('content', t === 'dark' ? '#141414' : '#F4F3EF');
     const apple = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
     if (apple) apple.setAttribute('content', t === 'dark' ? 'black-translucent' : 'default');
   };
@@ -313,6 +313,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const cur = document.documentElement.dataset.theme;
     applyTheme(cur === 'dark' ? 'light' : 'dark');
   }));
+
+  /* The size a visitor chose for the articles' words (A− and A+ in enhance.js), before one is seen. */
+  try {
+    const size = Number(localStorage.getItem('bq_reader_size'));
+    if (size > 0) document.getElementById('reader')?.style.setProperty('--rd-scale', size);
+  } catch (e) { /* the usual size */ }
 
   /* ---------- LANGUAGE — hover menu in rail + click on mobile ---------- */
   const langCodeMap = { en: 'EN', ku: 'کو', kmr: 'Ku', ar: 'ع', fr: 'FR', tr: 'TR', sv: 'SV' };
@@ -1881,7 +1887,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     setActiveTab(tab);
-    if (push !== false) syncURL(!!push);
+    if (push !== false) {
+      syncURL(!!push);
+      window.__bqSound?.tab(tab.dataset.filter);
+    }
 
     const lockScroll = () => {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -2190,11 +2199,11 @@ document.addEventListener('DOMContentLoaded', () => {
      The hidden sizer already holds the final width. Climb only after the
      entrance transitions have finished, and only write text from then on. */
   document.querySelectorAll('.practice-note .stat-num').forEach((numEl) => prepareStat(numEl));
-  if (document.fonts && document.fonts.load) document.fonts.load('700 40px Fraunces').catch(() => {});
+  if (document.fonts && document.fonts.load) document.fonts.load('700 40px "Noto Kufi Arabic"').catch(() => {});
   const statFontReady = () => {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     return Promise.race([
-      document.fonts.load('700 40px Fraunces').catch(() => {}),
+      document.fonts.load('700 40px "Noto Kufi Arabic"').catch(() => {}),
       new Promise((resolve) => { setTimeout(resolve, 600); }),
     ]);
   };
@@ -2435,6 +2444,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const close = () => {
       if (!isOpen()) return;
+      window.__bqSound?.cue('sleeve', { rate: .84, gain: .8 });
       overlay.classList.remove('is-open');
       clearMedia();
       document.body.style.overflow = savedOverflow;
@@ -2453,6 +2463,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const show = (index, focus = false) => {
       if (!pool.length) return;
       const opening = !isOpen();
+      window.__bqSound?.cue(opening ? 'sleeve' : 'photo', { late: 900 });
       const ring = window.__bqRing(document.activeElement);
       if (opening) {
         lastFocus = document.activeElement;
@@ -2804,6 +2815,7 @@ document.addEventListener('DOMContentLoaded', () => {
         await Promise.race([delivery, deadline]);
         if (pitchRequest && pitchRequest.id === requestId) pitchRequest = null;
         showPitchStatus('success');
+        window.__bqSound?.cue('sent');
         if (snapshot.every(({ el, value, checked }) => el.value === value && el.checked === checked)) form.reset();
       } catch (error) {
         showPitchStatus(timedOut ? 'timeout' : 'failure');
@@ -3688,12 +3700,16 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let full = false;
     let woken = false;
     let more = false;
+    /* what is heard (js/sound.js): nothing a scene sets up or measures, only what then moves */
+    let heard = false;
+    let settled = true;
 
     const report = (error) => {
       window.console?.error?.(`Scene "${name}" stopped; its card keeps the resting layout.`, error);
     };
     /* A renderer that throws is dropped, never the deck frame it runs in. */
     const invoke = (method, arg) => {
+      if (method !== 'render') heard = false;
       const fn = renderer?.[method];
       if (typeof fn !== 'function') return undefined;
       try {
@@ -3724,6 +3740,22 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       lastNow = 0;
       v = 0;
       mark(false);
+      heard = false;
+      window.__bqSound?.scene(sheet, name, null);
+    };
+    /* the scroll's pace over this card, in card heights a second */
+    const pace = () => (cardH > 0 ? Math.abs(v) * state.length / cardH : 0);
+    /* A card that only rests (its words fill a small window, nothing moves it, or it has no time of
+       its own) is heard once, as it comes into its place. */
+    const hearArrival = (input) => {
+      const own = input.metrics[deck.index];
+      if (!own || !Number.isFinite(own.naturalTop)) return;
+      const next = input.metrics[deck.index + 1];
+      const reach = input.pin + input.vh * .35;
+      const here = own.naturalTop <= reach && !(next && next.naturalTop <= reach);
+      if (here && !settled) window.__bqSound?.arrive(sheet, name);
+      settled = here;
+      heard = here;
     };
 
     const card = {
@@ -3845,7 +3877,10 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       },
       /* one deck frame; true asks for another */
       frame(input) {
-        if (mode !== 'scene' && mode !== 'seq' && mode !== 'read') return false;
+        if (mode !== 'scene' && mode !== 'seq' && mode !== 'read') {
+          if (mode === 'off') hearArrival(input);
+          return false;
+        }
         const own = input.metrics[deck.index];
         if (!own || !Number.isFinite(own.naturalTop)) return false;
         const { y, pin, vh } = input;
@@ -3868,13 +3903,18 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         const due = full || woken;
         full = false;
         woken = false;
-        if (!renderer) return false;
+        if (!renderer) {
+          hearArrival(input);
+          return false;
+        }
+        if (due) heard = false;
         if (!inside && !leaving && !due) {
           ps = p;
           v = 0;
           lastP = null;
           lastNow = 0;
           more = false;
+          heard = false;
           return false;
         }
         const gap = lastNow ? input.now - lastNow : 0;
@@ -3905,6 +3945,9 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
           stamp = key;
           more = invoke('render', { p, ps, v, enter, exit, active, dt, now: input.now }) === true && inside;
         }
+        if (state.length > 0) window.__bqSound?.scene(sheet, name, inside ? { p: ps, pace: pace(), active } : null);
+        else hearArrival(input);
+        heard = inside;
         return inside && (more || ps !== p || v !== 0);
       },
     };
@@ -3931,6 +3974,14 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
       },
       get works() { return window.__bqWorks; },
       get film() { return window.__bqFilm; },
+      /* a moment of this card, and a sound held while something in it moves (js/sound.js); only
+         while the card is on show, or from its rise on with { early: true } */
+      cue(id, options) {
+        if (heard && (state.active || mode === 'off' || options?.early)) window.__bqSound?.cue(id, options);
+      },
+      hold(id, level) {
+        if (heard && (state.active || mode === 'off')) window.__bqSound?.hold(id, level, pace());
+      },
     };
 
     sheet.__bqScene = state;
@@ -5210,6 +5261,8 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
     let lastY = 0;
     let holdY = null;
     let pendingAppendOffset = null;
+    const REEL_CLICK = 260;   // px of the reel between two clicks
+    let heardTurn = null;
     let paintedY = null, paintedHeadY = null;
     let headTitle = null, paintedTitleOpacity = null;
     let paintedPinned = null;
@@ -5485,6 +5538,12 @@ document.getElementById('heroPortrait')?.classList.add('is-in');
         paintedEntryClip = entryClip;
       }
       lastY = y;
+      /* the reel is heard turning, a click for every row or so (js/sound.js) */
+      const turn = Math.floor(y / REEL_CLICK);
+      if (turn !== heardTurn) {
+        if (heardTurn !== null && local > 0) window.__bqSound?.cue('dial', { rate: 1.3, gap: .09, gain: .8 });
+        heardTurn = turn;
+      }
       if (y !== paintedY) {
         reel.style.transform = 'translate3d(0,' + (-y) + 'px,0)' + (contentScale === 1 ? '' : ` scale(${contentScale})`);
         paintedY = y;

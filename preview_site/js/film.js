@@ -162,6 +162,8 @@
   let drawMap = null;
   const loadDrawMap = (url) => drawMap || (drawMap = url
     ? loadPortrait(url, 'image/png') : Promise.reject(new Error('no write map')));
+  /* the brand's white and its black, as the canvases take them */
+  const PAPER = [244, 243, 239], INK = [20, 20, 20];
   /* paints written progress p (0..1 of the 3.0 s write) in a flat tone; a new tone repaints */
   function namePainter(data, ctx) {
     const { W, H, n, idx, tq, al } = data;
@@ -178,7 +180,7 @@
         if (dt <= 0) break;
         const i = idx[k], m = i << 2;
         const a = dt >= SOFT ? 1 : dt / SOFT;
-        o[m] = tone; o[m + 1] = tone; o[m + 2] = tone; o[m + 3] = al[k] * a;
+        o[m] = tone[0]; o[m + 1] = tone[1]; o[m + 2] = tone[2]; o[m + 3] = al[k] * a;
         if (a === 1 && k === lo) lo++;
         const x = i % W, y = (i / W) | 0;
         if (x < x0) x0 = x;
@@ -247,18 +249,18 @@
     c.translate(x, y - lift * 12 * s);
     c.rotate(ang); c.scale(s, s);
     const g = c.createLinearGradient(0, -17, 0, 17);
-    g.addColorStop(0, '#2A2C30'); g.addColorStop(0.18, '#8E9299'); g.addColorStop(0.32, '#3B3E43');
-    g.addColorStop(0.75, '#16171A'); g.addColorStop(1, '#0C0D0F');
+    g.addColorStop(0, '#2C2C2C'); g.addColorStop(0.18, '#929292'); g.addColorStop(0.32, '#3E3E3E');
+    g.addColorStop(0.75, '#171717'); g.addColorStop(1, '#0E0E0E');
     c.fillStyle = g; penPath(c); c.fill();
-    c.fillStyle = '#C9CCD1'; c.fillRect(150, -16, 7, 32);
+    c.fillStyle = '#CCCCCC'; c.fillRect(150, -16, 7, 32);
     c.fillStyle = 'rgba(255,255,255,0.16)'; c.fillRect(170, -12, 330, 2.2);
     const nib = c.createLinearGradient(0, -12, 0, 12);
-    nib.addColorStop(0, '#F1F2F4'); nib.addColorStop(0.45, '#A7ABB2'); nib.addColorStop(1, '#5E6268');
+    nib.addColorStop(0, '#F4F3EF'); nib.addColorStop(0.45, '#ACACAC'); nib.addColorStop(1, '#5C5C5C');
     c.beginPath(); c.moveTo(0, 0); c.lineTo(58, -10); c.lineTo(74, -12.5); c.lineTo(74, 12.5); c.lineTo(58, 10); c.closePath();
     c.fillStyle = nib; c.fill();
-    c.strokeStyle = 'rgba(30,30,32,0.75)'; c.lineWidth = 1.3;
+    c.strokeStyle = 'rgba(20,20,20,0.75)'; c.lineWidth = 1.3;
     c.beginPath(); c.moveTo(2, 0); c.lineTo(46, 0); c.stroke();
-    c.beginPath(); c.arc(48, 0, 2.6, 0, Math.PI * 2); c.fillStyle = 'rgba(30,30,32,0.8)'; c.fill();
+    c.beginPath(); c.arc(48, 0, 2.6, 0, Math.PI * 2); c.fillStyle = 'rgba(20,20,20,0.8)'; c.fill();
     c.restore();
   }
 
@@ -281,17 +283,17 @@
     const px = frame.data;
     if (LITTLE) {
       const p32 = new Uint32Array(px.buffer, px.byteOffset, px.length >> 2);
-      const rgb = tone | (tone << 8) | (tone << 16);
+      const rgb = tone[0] | (tone[1] << 8) | (tone[2] << 16);
       for (let i = 0, n = p32.length; i < n; i++) p32[i] = (KEY[p32[i] & 255] << 24) | rgb;
     } else {
-      for (let i = 0; i < px.length; i += 4) { const a = KEY[px[i]]; px[i] = px[i + 1] = px[i + 2] = tone; px[i + 3] = a; }
+      for (let i = 0; i < px.length; i += 4) { const a = KEY[px[i]]; px[i] = tone[0]; px[i + 1] = tone[1]; px[i + 2] = tone[2]; px[i + 3] = a; }
     }
     return frame;
   }
   function keyLogo(c) {
     try {
       const frame = c.getImageData(0, 0, LOGO_W, LOGO_H);
-      c.putImageData(keyFrame(frame, root.dataset.theme === 'dark' ? 22 : 243), 0, 0);
+      c.putImageData(keyFrame(frame, root.dataset.theme === 'dark' ? INK : PAPER), 0, 0);
     } catch (e) { /* nothing drawn yet */ }
   }
   function drawLogo(src, ctx = logoCtx) {
@@ -367,7 +369,7 @@
       const from = Math.min(3, logo.currentTime || 0);
       try { logo.pause(); } catch { /* already stopped */ }
       cancelAnimationFrame(logoFrame);
-      writeFromMap(hero.dataset.filmLogoDraw, logoCtx, from, 1, () => (root.dataset.theme === 'dark' ? 22 : 243)).catch(() => {
+      writeFromMap(hero.dataset.filmLogoDraw, logoCtx, from, 1, () => (root.dataset.theme === 'dark' ? INK : PAPER)).catch(() => {
         const show = () => drawLogo(logoStill);
         if (logoStill && logoStill.complete && logoStill.naturalWidth) show();
         else if (logoStill) logoStill.addEventListener('load', show, { once: true });
@@ -1028,118 +1030,17 @@
     schedule();
   }
 
-  /* ════════════════ 6. THE NAME, AS MUSIC — tap to play (never on its own) ════════════════
-     Barakat = B♭ A D A D A F, Qurtas = C G D F A E, over B♭ → C → F; one note per letter,
-     exactly when the brand's clip writes it (claude-film/audio/src/final_audio.py). */
-  const LETTERS = [['B', 0, 0.09], ['a', 0, 0.6], ['r', 0, 0.682], ['a', 0, 0.805], ['k', 0, 0.937], ['a', 0, 1.253],
-    ['t', 0, 1.385], ['Q', 1, 1.816], ['u', 1, 2.294], ['r', 1, 2.376], ['t', 1, 2.499], ['a', 1, 2.78], ['s', 1, 2.885]];
-  const NOTE = { B: 70, a: 69, r: 74, k: 74, t: 77, Q: 72, u: 79, s: 76 };
-  const DONE = 3.0;
-  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
-
-  function nameScore(ac, base) {
-    const master = ac.createGain();
-    master.gain.value = 0.55;
-    const comp = ac.createDynamicsCompressor();
-    comp.threshold.value = -16; comp.ratio.value = 3;
-    master.connect(comp).connect(ac.destination);
-    /* a small hall: decaying noise as the impulse */
-    const len = Math.round(ac.sampleRate * 2.6), ir = ac.createBuffer(2, len, ac.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const d = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
-    }
-    const verb = ac.createConvolver();
-    verb.buffer = ir;
-    const wet = ac.createGain();
-    wet.gain.value = 0.32;
-    verb.connect(wet).connect(master);
-    const bus = (pan = 0) => {
-      const g = ac.createGain();
-      const p = ac.createStereoPanner ? ac.createStereoPanner() : null;
-      if (p) { p.pan.value = pan; g.connect(p); p.connect(master); p.connect(verb); }
-      else { g.connect(master); g.connect(verb); }
-      return g;
-    };
-    const env = (g, t, peak, attack, decay, endAt) => {
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(peak, t + attack);
-      g.gain.exponentialRampToValueAtTime(0.0001, endAt || t + attack + decay);
-    };
-    const piano = (m, t, vel, pan) => {
-      const out = bus(pan), f = hz(m);
-      [[1, 'sine', 1], [2, 'triangle', 0.35], [3, 'sine', 0.12], [4.01, 'sine', 0.05]].forEach(([mul, type, amp]) => {
-        const o = ac.createOscillator(), g = ac.createGain();
-        o.type = type; o.frequency.value = f * mul;
-        env(g, t, vel * amp, 0.006, 2.6 / mul);
-        o.connect(g).connect(out);
-        o.start(t); o.stop(t + 3.4);
-      });
-    };
-    const bell = (m, t, vel, pan, decay = 1.3) => {
-      const out = bus(pan), f = hz(m);
-      const car = ac.createOscillator(), mod = ac.createOscillator(), mg = ac.createGain(), g = ac.createGain();
-      car.frequency.value = f; mod.frequency.value = f * 2;
-      mg.gain.setValueAtTime(f * 1.5, t);
-      mg.gain.exponentialRampToValueAtTime(f * 0.05, t + decay);
-      mod.connect(mg).connect(car.frequency);
-      env(g, t, vel, 0.004, decay);
-      car.connect(g).connect(out);
-      car.start(t); mod.start(t); car.stop(t + decay + 0.2); mod.stop(t + decay + 0.2);
-    };
-    const pad = (notes, a, b, level = 0.05) => {
-      const out = bus(0);
-      const lp = ac.createBiquadFilter();
-      lp.type = 'lowpass'; lp.frequency.value = 1700; lp.Q.value = 0.7;
-      lp.connect(out);
-      notes.forEach((m) => [-6, 6].forEach((cents) => {
-        const o = ac.createOscillator(), g = ac.createGain();
-        o.type = 'sawtooth'; o.frequency.value = hz(m); o.detune.value = cents;
-        g.gain.setValueAtTime(0.0001, a);
-        g.gain.exponentialRampToValueAtTime(level, a + 0.35);
-        g.gain.setValueAtTime(level, Math.max(a + 0.36, b));
-        g.gain.exponentialRampToValueAtTime(0.0001, b + 1.2);
-        o.connect(g).connect(lp);
-        o.start(a); o.stop(b + 1.3);
-      }));
-    };
-    const bass = (m, a, b) => {
-      const o = ac.createOscillator(), g = ac.createGain(), out = bus(0);
-      o.type = 'sine'; o.frequency.value = hz(m);
-      g.gain.setValueAtTime(0.0001, a);
-      g.gain.exponentialRampToValueAtTime(0.22, a + 0.25);
-      g.gain.setValueAtTime(0.22, Math.max(a + 0.26, b));
-      g.gain.exponentialRampToValueAtTime(0.0001, b + 0.4);
-      o.connect(g).connect(out);
-      o.start(a); o.stop(b + 0.5);
-    };
-    const qt = base + LETTERS[7][2];
-    const end = base + DONE;
-    pad([46, 62, 65, 69], base - 0.15, qt - 0.05);            // B♭maj7 while "Barakat" is written
-    pad([48, 64, 67, 74], qt - 0.05, end);                     // C under "Qurtas"
-    pad([41, 57, 60, 67, 69], end, end + 3.2, 0.045);          // F when the name is complete
-    bass(34, base - 0.15, qt - 0.05); bass(36, qt - 0.05, end); bass(29, end, end + 3);
-    const lines = [LETTERS.filter((l) => l[1] === 0), LETTERS.filter((l) => l[1] === 1)];
-    LETTERS.forEach((l) => {
-      const [ch, line, onset] = l;
-      const m = line === 1 && ch === 'a' ? 81 : NOTE[ch];
-      const k = lines[line].indexOf(l), pan = -0.35 + 0.7 * k / Math.max(1, lines[line].length - 1);
-      const vel = 'BQ'.includes(ch) ? 0.3 : 0.24;
-      piano(m, base + onset, vel, pan);
-      bell(m + 12, base + onset, 0.07, pan, 1.4);
-    });
-    piano(77, end, 0.3, 0);                                   // E5 → F5: the resolution
-    [65, 69, 72, 76, 79].forEach((m, k) => bell(m + 12, end + 0.03 * k, 0.05, -0.3 + 0.15 * k, 2.6));
-    return { master, length: DONE + 3.6 };
-  }
-
+  /* ════════════════ 6. THE NAME, WITH THE BRAND'S OWN MUSIC — tap to play (never on its own) ════════════════
+     The music of the brand's outro (Brand Kit, Motion / With Music, one line): a felt piano that
+     follows the pen. The clip is the same writing, so the two begin together. */
   function nameOutro() {
     const button = doc.querySelector('[data-film-name]');
     const stage = doc.querySelector('[data-film-outro]');
     const video = stage && stage.querySelector('video');
     if (!button || !stage || !video) return;
     const label = button.querySelector('[data-film-name-label]');
-    let ac = null, timer = 0, frame = 0;
+    const LENGTH = 4.5;
+    let ac = null, tune = null, timer = 0, frame = 0;
     /* the same lockup as the hero: the clip copied in two bands, "Qurtas" toward the B */
     const canvas = doc.createElement('canvas');
     canvas.width = LOGO_W;
@@ -1160,8 +1061,19 @@
     video.addEventListener('playing', follow);
     video.addEventListener('ended', () => drawLogo(video, ctx));
     const setLabel = () => { if (label) label.textContent = copy(button.getAttribute('aria-pressed') === 'true' ? 'stop' : 'play'); };
+    /* fetched once, when the hand comes near the button */
+    const music = () => {
+      if (!tune) {
+        tune = fetch(button.dataset.filmMusic).then((answer) => (answer.ok ? answer.arrayBuffer() : Promise.reject(new Error('no music'))));
+        tune.catch(() => { tune = null; });
+      }
+      return tune;
+    };
+    ['pointerenter', 'focus'].forEach((type) => button.addEventListener(type, () => { music().catch(() => {}); }, { once: true }));
+    const within = (promise, ms) => Promise.race([promise, new Promise((done) => setTimeout(done, ms, null))]);
     const stop = () => {
       clearTimeout(timer);
+      if (button.getAttribute('aria-pressed') === 'true') window.__bqSound?.hush?.(false);
       button.setAttribute('aria-pressed', 'false');
       setLabel();
       try { video.pause(); } catch { /* nothing to pause */ }
@@ -1173,20 +1085,37 @@
       setLabel();
       stage.hidden = false;
       raf2(() => stage.classList.add('is-open'));
+      window.__bqSound?.hush?.(true);                          // the room's own sounds make way
+      /* asked for by hand: heard on a phone whose ring switch is off as well, like a film */
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* not offered */ }
       const Ctx = window.AudioContext || window.webkitAudioContext;
+      let own = null, waking = null, sound = null;
       try {
-        ac = Ctx ? new Ctx() : null;
-        if (ac && ac.state === 'suspended') await ac.resume();
-      } catch { ac = null; }
+        own = Ctx ? new Ctx() : null;
+        if (own && own.state === 'suspended') waking = own.resume();
+      } catch { own = null; }
+      ac = own;
       /* the clip gets its address on the first tap: with one in the page, Google took this
          ornament for the video of every page (71 of them) and left them all out */
       if (!video.getAttribute('src')) video.src = video.dataset.src;
+      try {
+        if (waking) await within(waking, 900);
+        const bytes = own && await within(music(), 5000);
+        if (bytes) sound = await own.decodeAudioData(bytes.slice(0));
+      } catch { /* the name is written without it */ }
+      if (button.getAttribute('aria-pressed') !== 'true' || own !== ac) return;
       try { video.currentTime = 0; } catch { /* first play */ }
       const started = () => {
-        if (!ac) return;
-        const base = ac.currentTime - (video.currentTime || 0) + 0.02;
-        const { length } = nameScore(ac, base);
-        timer = setTimeout(stop, (length + 0.4) * 1000);
+        if (own !== ac) return;
+        const at = Math.min(video.currentTime || 0, LENGTH);
+        if (sound) {
+          const source = own.createBufferSource(), level = own.createGain();
+          source.buffer = sound;
+          level.gain.value = 0.85;
+          source.connect(level).connect(own.destination);
+          source.start(own.currentTime, at);
+        }
+        timer = setTimeout(stop, (LENGTH - at + 0.4) * 1000);
       };
       video.addEventListener('playing', started, { once: true });
       const p = video.play();
@@ -1218,7 +1147,7 @@
   const beginHero = () => { if (heroBegun) return; heroBegun = true; startHero(); };
   window.__bqFilm = {
     doc, root, still, clamp, lerp, prog, inOutSine, outCubic, inCubic, outExpo, raf2,
-    lang, copy, onceVisible, rollNumber, beginHero, hero, keyFrame, loadDrawMap, namePainter,
+    lang, copy, onceVisible, rollNumber, beginHero, hero, keyFrame, loadDrawMap, namePainter, PAPER, INK,
     getManifest, thumbOf, groupLabel, GROUPS,
     /* parts add their own strings: addCopy({ en: { key: '…' }, ku: { … } }) */
     addCopy(table) {
@@ -1310,7 +1239,7 @@
   const scratch = doc.createElement('canvas');
   scratch.width = W; scratch.height = H;
   const sx = scratch.getContext('2d', { willReadFrequently: true });
-  const tone = () => (root.dataset.theme === 'dark' ? 243 : 22);   // the site's own white (#f3f3f3) and black (#161616)
+  const tone = () => (root.dataset.theme === 'dark' ? F.PAPER : F.INK);   // the brand's white (#F4F3EF) and black (#141414)
   const paint = (src) => {
     try {
       sx.drawImage(src, 0, 0, W, H);
@@ -1334,6 +1263,7 @@
   const draw = (now, meta) => {
     if (writer !== 'clip') { chain = false; return; }
     paint(v);
+    window.__bqSound?.hold('pen', .6);   // heard only where the browser lets a page speak before a click
     if (clipTime(meta) >= WRITTEN || v.ended) { chain = false; written(); return; }
     if (v.paused) { chain = false; return; }
     if (typeof v.requestVideoFrameCallback === 'function') v.requestVideoFrameCallback(draw);
@@ -1356,6 +1286,7 @@
         if (opened || writer !== 'map') return;
         const c = (performance.now() - begin) / 1000 * RATE;
         write(Math.min(1, c / WRITTEN), tone());
+        window.__bqSound?.hold('pen', .6);
         if (c >= WRITTEN) { written(); return; }
         requestAnimationFrame(step);
       };

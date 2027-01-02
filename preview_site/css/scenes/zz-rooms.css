@@ -278,7 +278,7 @@
     margin-block-start: calc(clamp(2px, .8svh, 12px) / var(--bq-paper-fit, 1)) !important;
   }
 
-  /* ---- 04, the education: one entry, one row over the whole height ---- */
+  /* ---- 04, the education: one row over the whole height ---- */
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-card {
     grid-area: 1 / 2 / -1 / auto !important;
     display: flex !important;
@@ -295,7 +295,7 @@
     font-size: var(--rm-text) !important;
   }
 
-  /* ---- 05, the honours: the award being read under the heading, the eight names beside it
+  /* ---- 06, the honours: the award being read under the heading, the eight names beside it
      in two columns. #honorsIndex lies over both columns (its rows are walked while it is on
      screen, so it keeps a box) and hands them on ---- */
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-honors-sheet .index-layout--honors {
@@ -408,7 +408,7 @@
     font-size: clamp(18px, 1.45cqw, 34px) !important;
   }
 
-  /* ---- 07, the languages: four rows share the height ---- */
+  /* ---- 08, the languages: four rows share the height ---- */
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-world-sheet .langs-grid {
     grid-area: 1 / 2 / -1 / auto !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -432,7 +432,7 @@
     line-height: var(--rm-tight) !important;
   }
 
-  /* ---- 08, the certificates: four by four, each scan as large as a sixteenth of the room ---- */
+  /* ---- 09, the certificates: four by four, each scan as large as a sixteenth of the room ---- */
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-proof-sheet .cert-grid {
     grid-area: 1 / 2 / -1 / auto !important;
     grid-template: none / repeat(4, minmax(0, 1fr)) !important;
@@ -455,7 +455,7 @@
     min-block-size: 0 !important;
   }
 
-  /* ---- 09, the networks: three rows share the height ---- */
+  /* ---- 11, the networks: four rows share the height ---- */
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-connect-links {
     grid-area: 1 / 2 / -1 / auto !important;
     grid-auto-rows: minmax(min-content, 1fr);
@@ -645,8 +645,9 @@
   }
 }
 
-/* 03, the experience: four entries, two beside two wherever the list is wide enough for two
-   columns of words; every column has lines of its own */
+/* 03, the experience: five entries, two beside two wherever the list is wide enough for two
+   columns of words, and where it began in one low row under both; every column has lines of its
+   own */
 @media (min-width: 821px), (min-width: 640px) and (max-width: 820px) and (max-aspect-ratio: 13333/10000) {
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .timeline {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -661,10 +662,174 @@
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-head h4 {
     text-wrap: balance;
   }
+
+  /* three rows and the ruler share one page: a little less air over and under each */
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item {
+    padding-block: calc(clamp(9px, 1.65svh, 24px) / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item--wide {
+    grid-column: 1 / -1 !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item--wide > .tl-card {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: calc(clamp(22px, 3vw, 72px) / var(--bq-paper-fit, 1)) !important;
+    align-items: start !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item--wide > .tl-card > .tl-head {
+    grid-row: 1 / span 2 !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item--wide > .tl-card > :is(.tl-org, .tl-desc) {
+    grid-column: 2 !important;
+  }
 }
 
-/* a title of two roles breaks between them; "part-time" is one word */
-:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-keep {
+/* …and on a laptop's low window less again, with a smaller year at the needle: the page keeps
+   its ruler in motion instead of scrolling inside */
+@media (min-width: 821px) and (min-height: 561px) and (max-height: 800px) and (max-aspect-ratio: 69999/30000) {
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item {
+    padding-block: calc(7px / var(--bq-paper-fit, 1)) !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .sx-tl {
+    --sx-tl-f: 46px;
+    margin-block-start: 2px !important;
+  }
+}
+
+/* 04, the education: two schools on one card, a hairline between them, each name in one line */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-card h4 {
+  font-size: calc(var(--bio-t1) * .8) !important;
+  text-wrap: balance;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-study + .bio-study {
+  margin-block-start: calc(clamp(14px, 2.6svh, 26px) / var(--bq-paper-fit, 1)) !important;
+  padding-block-start: calc(clamp(14px, 2.6svh, 26px) / var(--bq-paper-fit, 1)) !important;
+  border-block-start: 1px solid var(--room-line) !important;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-card .bio-study > p:not(.bio-sub) {
+  color: var(--room-soft) !important;
+}
+
+/* 05, the organisations: what he was there, and when, over what he did */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-service-sheet .lang-item h4 {
+  margin-block-end: 4px !important;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-service-sheet .lang-item .org-role {
+  color: var(--ink) !important;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-service-sheet .lang-item .org-when {
+  display: block;
+  color: var(--room-soft);
+}
+
+/* 10, more certificates: a list of names to look through, set like text */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-course-sheet .lang-item h4 {
+  font-size: calc(var(--bio-body) * 1.06) !important;
+  line-height: 1.35 !important;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-course-sheet .lang-item p {
+  font-size: calc(var(--bio-body) * .88) !important;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-course-sheet .lang-item {
+  padding-block: calc(clamp(7px, 1.35svh, 14px) / var(--bq-paper-fit, 1)) !important;
+}
+
+/* 11, one name on every network */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-social--all :is(.bio-social-text, .bio-accounts) {
+  max-width: none !important;
+  max-inline-size: none !important;
+}
+
+/* …the names in lines of one length */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-accounts {
+  max-inline-size: none !important;
+  text-wrap: balance;
+}
+
+:root[data-scenes][dir="rtl"] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-accounts {
+  text-align: right !important;
+}
+
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-accounts a {
+  display: inline-block;
+  margin-right: calc(14px / var(--bq-paper-fit, 1));
+  padding-block: calc(3px / var(--bq-paper-fit, 1));
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--room-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .34em;
+  transition: text-decoration-color .25s ease;
+}
+
+:root[data-scenes][dir="rtl"] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-accounts a {
+  margin: 0 0 0 calc(14px / var(--bq-paper-fit, 1));
+}
+
+@media (hover: hover) {
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-accounts a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* a finger needs 40 px */
+@media (pointer: coarse) {
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-connect-sheet .bio-accounts a {
+    padding-block: calc(9px / var(--bq-paper-fit, 1));
+  }
+}
+
+/* …in a window much wider than it is tall: the two schools beside each other, the courses in
+   three columns where there is room for them */
+@media (min-width: 440px) and (max-width: 820px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 440px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-card {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: var(--rm-gap) !important;
+    align-content: center !important;
+    align-items: start !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-card h4 {
+    font-size: calc(var(--rm-name) * 1.1) !important;
+    line-height: var(--rm-lh) !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-education-sheet .bio-study + .bio-study {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-course-sheet .lang-item h4 {
+    font-size: var(--rm-text) !important;
+  }
+
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-course-sheet .lang-item p {
+    font-size: max(calc(11px / var(--bq-paper-fit, 1)), calc(var(--rm-text) * .86)) !important;
+  }
+}
+
+@media (min-width: 900px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 900px) and (min-aspect-ratio: 7/3) {
+  :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-course-sheet .langs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* a title of two roles breaks between them; "part-time" is one word, and so is a book's ISBN */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-keep,
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .sheet .bio-social-handle .tl-keep {
   display: inline-block !important;
   font: inherit !important;
   letter-spacing: inherit !important;
@@ -682,7 +847,7 @@
   }
 }
 
-/* …in a low window the two rows share the frame's height, and the first lines of a row stand at
+/* …in a low window the three rows share the frame's height, and the first lines of a row stand at
    one height */
 @media (min-width: 821px) and (max-height: 560px) and (min-aspect-ratio: 4/3), (min-width: 821px) and (min-aspect-ratio: 7/3) {
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet.section.paper-sheet {
@@ -691,7 +856,7 @@
 
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .timeline {
     --rm-air: calc(clamp(6px, 2svh, 28px) / var(--bq-paper-fit, 1));
-    grid-template-rows: repeat(2, minmax(var(--rm-air), 1fr) auto minmax(var(--rm-air), 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(var(--rm-air), 1fr) auto minmax(var(--rm-air), 1fr)) !important;
   }
 
   :root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-item {

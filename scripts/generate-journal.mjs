@@ -11,7 +11,12 @@
    readers that take no WebP. What a sent link shows is <slug>-<lang>.jpg, the same drawing with the
    title under it: scripts/generate-share-covers.mjs draws those, and must run again when a title
    changes. Its number belongs to its likes and comments, far above the numbers the Studio gives,
-   and is never given again. */
+   and is never given again.
+
+   An article may be read aloud by a recording of its own: preview_site/assets/journal/voice/
+   <slug>.<lang>.mp3, with voice.<lang>.json in the article's folder saying how long it is and the
+   second each passage begins at, in the order the reader gathers them (gather, js/enhance.js). */
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -43,14 +48,22 @@ export async function loadJournal(root = projectRoot) {
     if (!TAGS.includes(tag)) problems.push(`index.json: ${slug} has an unknown subject ${tag}`);
     for (const day of [date, ...(updated ? [updated] : [])]) if (!/^\d{4}-\d{2}-\d{2}$/.test(day || '')) problems.push(`index.json: ${slug} needs a date`);
     seen.add(slug).add(id);
-    const words = {};
+    const words = {}, voices = {};
     for (const lang of ['en', ...LANGS.filter((code) => code !== 'en')]) {
       try { words[lang] = JSON.parse(await readFile(path.join(folder, slug, `${lang}.json`), 'utf8')); }
       catch (error) { problems.push(`${slug}/${lang}.json: ${error.code === 'ENOENT' ? 'missing' : error.message}`); continue; }
       problems.push(...validate(words[lang], lang, words.en || null).wrong.map((line) => `${slug}/${lang}.json: ${line}`));
       if (lang === 'en') problems.push(...drawings(words.en).map((line) => `${slug}/en.json: ${line}`));
+      const said = path.join(folder, slug, `voice.${lang}.json`), name = `assets/journal/voice/${slug}.${lang}.mp3`;
+      if (!existsSync(said)) continue;
+      try {
+        const { seconds, marks } = JSON.parse(await readFile(said, 'utf8'));
+        const hash = createHash('sha256').update(await readFile(path.join(root, 'preview_site', name))).digest('hex').slice(0, 12);
+        if (!(seconds > 0) || !Array.isArray(marks) || !marks.length || marks.some((mark, i) => !(mark >= (marks[i - 1] ?? 0) && mark < seconds))) throw new Error('its seconds do not run in order');
+        voices[lang] = { src: `/${name}?v=${hash}`, seconds, marks };
+      } catch (error) { problems.push(`${slug}/voice.${lang}.json: ${error.message}`); }
     }
-    return { slug, id, tag, date, updated, words };
+    return { slug, id, tag, date, updated, words, voices };
   }));
   if (problems.length) throw new Error(`The journal is not ready:\n  ${problems.join('\n  ')}`);
   return articles;
@@ -59,21 +72,23 @@ export async function loadJournal(root = projectRoot) {
 /* The words around an article, set as its page sets them. */
 const line = (value, lang) => typeset(value, lang).replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
 
-export function articleFile({ words }, lang) {
+export function articleFile({ words, voices }, lang) {
   const article = words[lang], sources = words.en.sources;
   return {
     title: line(article.title, lang), subtitle: line(article.subtitle, lang),
     minutes: minutes(article), words: countWords(article),
     faq: article.faq.map((item) => ({ q: line(item.q, lang), a: line(item.a, lang) })),
     sources: sources.map(({ t, by, url }) => ({ '@type': 'CreativeWork', name: t, creditText: by, url })),
+    ...(voices?.[lang] ? { audio: voices[lang] } : {}),
     html: render(article, lang, { sources, figure })
   };
 }
 
 const day = (value) => `${value}T00:00:00.000Z`;
 export function indexModule(articles) {
-  const list = articles.map(({ slug, id, tag, date, updated, words }) => ({
+  const list = articles.map(({ slug, id, tag, date, updated, words, voices }) => ({
     id, slug, tag, created_at: day(date), ...(updated ? { updated_at: day(updated) } : {}),
+    ...(voices && Object.keys(voices).length ? { voice: Object.keys(voices) } : {}),
     i18n: Object.fromEntries(LANGS.map((lang) => [lang, {
       title: line(words[lang].title, lang), subtitle: line(words[lang].subtitle, lang), read_minutes: minutes(words[lang])
     }]))

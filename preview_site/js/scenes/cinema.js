@@ -292,6 +292,7 @@
     }
     function setCurrent(i) {
       if (i === shownCurrent) return;
+      ctx.cue?.('clap', { gap: 0.12 });
       if (shownCurrent >= 0 && scenes[shownCurrent]) scenes[shownCurrent].el.classList.remove('is-current');
       if (scenes[i]) scenes[i].el.classList.add('is-current');
       shownCurrent = i;

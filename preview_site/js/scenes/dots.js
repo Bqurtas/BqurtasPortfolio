@@ -73,7 +73,7 @@
     let W = 0, H = 0, W2 = 0, F = 1, H0 = 0, px = 1;
     let box = null;            // the canvas on screen: left, top, k (screen px per canvas px)
     let zone = null;           // the title's box in canvas px
-    let ink = '#0f0f0f';
+    let ink = '#141414';
 
     /* state */
     let calm = true, acc = 0, chop = 0, amp = AMP_REST, phase = 0;

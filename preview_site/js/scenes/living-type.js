@@ -16,19 +16,12 @@
   const smooth = (t) => t * t * (3 - 2 * t);
   const K = 140, C = 17;
 
-  /* Weight range a unit can travel, from its own face (the site's files:
-     Fraunces 300-700, italic 400-600; Noto Kufi Arabic 400-700; Manrope 300-700). */
-  const rangeOf = (style, joined) => {
-    const fam = style.fontFamily.toLowerCase();
+  /* Weight range a unit can travel in the site's one face, Noto Kufi Arabic; the name's
+     own face (Liana) has a single weight. */
+  const rangeOf = (style) => {
     const rest = parseFloat(style.fontWeight) || 400;
-    if (joined || fam.indexOf('kufi') > -1) return { lo: 400, hi: 700, rest: clamp(rest, 400, 700) };
-    if (fam.indexOf('fraunces') > -1) {
-      return style.fontStyle === 'italic'
-        ? { lo: 400, hi: 600, rest: clamp(rest, 400, 600) }
-        : { lo: 300, hi: 700, rest: clamp(rest, 300, 700) };
-    }
-    if (fam.indexOf('manrope') > -1) return { lo: 300, hi: 700, rest: clamp(rest, 300, 700) };
-    return { lo: rest, hi: rest, rest };
+    if (style.fontFamily.toLowerCase().indexOf('liana') > -1) return { lo: rest, hi: rest, rest };
+    return { lo: 300, hi: 700, rest: clamp(rest, 300, 700) };
   };
 
   S.define('living-type', function livingType(sheet, ctx) {

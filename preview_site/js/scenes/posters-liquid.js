@@ -639,6 +639,8 @@
       }
       const pouring = t > 0 && t < 1;
       const stirring = ripView.length > 0;
+      if (pouring) ctx.hold?.('pour');
+      else if (stirring) ctx.hold?.('pour', 0.3);
 
       if (!pouring && !stirring) {
         /* at rest: the poster is the card's own image */

@@ -75,7 +75,7 @@
 :root[data-scenes] #bio#bio#bio#bio#bio .bio-press-sheet .sx-fig-label {
   display: block !important;
   margin: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace;
+  font-family: 'Noto Kufi Arabic', sans-serif;
   /* a card drawn smaller to fit (its paper fit, down to .82) keeps them at 10.5px on screen */
   font-size: max(10.5px, calc(10.5px / var(--bq-paper-fit, 1))) !important;
   font-weight: 500 !important;

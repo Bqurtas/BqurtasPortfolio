@@ -150,7 +150,8 @@ export function validate(article, lang, master = null) {
 const escape = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const prefix = (lang) => (lang === 'en' ? '' : '/' + lang);
 export const inline = (text, lang) => typeset(text, lang).split(INLINE).map((part) => {
-  if (/^`[^`]+`$/.test(part)) return `<bdi class="j-val" dir="ltr">${escape(part.slice(1, -1))}</bdi>`;
+  /* a long web address may turn at its dots, or a phone cannot hold it in the larger sizes */
+  if (/^`[^`]+`$/.test(part)) return `<bdi class="j-val" dir="ltr">${escape(part.slice(1, -1)).replace(/^[a-z0-9.-]{21,}$/, (host) => host.replaceAll('.', '.<wbr>'))}</bdi>`;
   if (/^\*\*[^*]+\*\*$/.test(part)) return `<strong>${inline(part.slice(2, -2), lang)}</strong>`;
   const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
   if (!link) return escape(part);

@@ -129,8 +129,8 @@ function structuredData(item, copy, canon, list) {
 
 export const STYLE = `
 ${KUFI_FACES}
-:root{--bed:#e8e9e5;--paper:#f3f3f3;--plate:#fff;--ink:#141414;--ink-2:#2c2c2c;--muted:#6a6a6a;--line:rgba(20,20,20,.12);--bed-ink:#232421;--bed-muted:#60625a;--sans:'Noto Kufi Arabic',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SFMono-Regular','SF Mono',Menlo,Consolas,'Liberation Mono',monospace;color-scheme:light}
-:root[data-theme="dark"]{--bed:#0b0b0c;--paper:#181a17;--plate:#20231d;--ink:#eeefe8;--ink-2:#d0d3c8;--muted:#aeb1a6;--line:#383c33;--bed-ink:#eeefe8;--bed-muted:#aeb1a6;color-scheme:dark}
+:root{--bed:#141414;--paper:#F4F3EF;--plate:#F4F3EF;--ink:#141414;--ink-2:#141414;--muted:#5C5C5C;--line:rgba(20,20,20,.14);--bed-ink:#F4F3EF;--bed-muted:#B6B6B6;--sans:'Noto Kufi Arabic', sans-serif;--mono:'Noto Kufi Arabic', sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bed:#F4F3EF;--paper:#141414;--plate:#1F1F1F;--ink:#F4F3EF;--ink-2:#F4F3EF;--muted:#B6B6B6;--line:rgba(244,243,239,.16);--bed-ink:#141414;--bed-muted:#5C5C5C;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);background:var(--bed);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
@@ -141,7 +141,7 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:
 .skip:focus{top:12px}
 :root{--grow:1}@media (min-width:1920px) and (min-height:1000px){:root{--grow:1.2}}@media (min-width:2400px) and (min-height:1300px),(min-width:2100px) and (min-height:2400px){:root{--grow:1.45}}@media (min-width:3400px) and (min-height:1900px){:root{--grow:2.2}}@media (min-width:4800px) and (min-height:2700px){:root{--grow:3}}@media (min-width:7200px) and (min-height:4000px){:root{--grow:4.4}}
 .bed{zoom:var(--grow);min-height:calc(100vh / var(--grow));min-height:calc(100dvh / var(--grow));display:flex;flex-direction:column;gap:clamp(10px,1.6vw,18px);padding:clamp(10px,1.6vw,18px);max-width:1520px;margin:0 auto}@media (min-width:1920px) and (min-height:1000px){.bed{max-width:1800px}}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:6px clamp(6px,1.4vw,14px);color:var(--bed-ink)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:6px clamp(6px,1.4vw,14px);color:var(--bed-ink);--line:color-mix(in srgb,var(--bed-ink) 28%,transparent)}
 .brand{display:flex;flex-direction:column;gap:2px;line-height:1.2}
 .brand b{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .brand span{color:var(--bed-muted)}
@@ -157,9 +157,9 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:
 .crumbs [aria-current]{color:var(--ink)}
 .work{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4.4vw,72px);align-items:start;margin-top:clamp(18px,3vw,40px)}
 .plate{margin:0;min-width:0}
-.plate-frame{background:var(--plate);border-radius:20px;padding:clamp(10px,2.2vw,28px)}
+.plate-frame{background:var(--plate);border:1px solid var(--line);border-radius:20px;padding:clamp(10px,2.2vw,28px)}
 .plate img,.plate video{display:block;width:100%;height:auto;max-height:min(calc(78vh / var(--grow)),1180px);object-fit:contain;border-radius:6px;background:var(--plate)}
-.plate video{background:#000}
+.plate video{background:#141414}
 .plate img,.plate video{-webkit-touch-callout:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 .plate figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-top:14px;padding:0 4px;color:var(--muted)}
 .meta{min-width:0;position:sticky;top:24px}
@@ -182,8 +182,8 @@ h1.name--long{font-size:clamp(24px,2.7vw,38px);line-height:1.18;letter-spacing:-
 .btn--ink:hover{background:transparent;color:var(--ink)}
 .btn:not(.btn--ink):hover{background:var(--ink);color:var(--paper)}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
-.pager a{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:rgba(20,20,20,.04);min-width:0;transition:background .2s}
-.pager a:hover{background:rgba(20,20,20,.09)}
+.pager a{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent);min-width:0;transition:background .2s}
+.pager a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .pager a span{color:var(--muted)}
 .pager a b{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .pager .next{grid-column:2;text-align:end}
@@ -193,7 +193,7 @@ h1.name--long{font-size:clamp(24px,2.7vw,38px);line-height:1.18;letter-spacing:-
 .chips a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:21px;font-size:14px;transition:border-color .2s,background .2s}
 .chips a:hover{border-color:var(--ink);background:var(--plate)}
 .chips .all{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.chips .all:hover{background:var(--ink-2)}
+.chips .all:hover{background:transparent;color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:6px clamp(6px,1.4vw,14px) 10px;color:var(--bed-muted)}
 .foot a:hover{color:var(--bed-ink)}
 .foot nav{display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -294,7 +294,7 @@ export function renderWorkPage({ item, list, nonce, now = Date.now() }) {
 <meta name="description" content="${esc(copy.description)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="${esc(AUTHOR)}">
-<meta name="theme-color" content="#f5f4f0">
+<meta name="theme-color" content="#F4F3EF">
 <link rel="canonical" href="${esc(item.better ? workUrl(item.better.coll, item.better.index) : canon)}">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">

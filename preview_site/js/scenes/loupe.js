@@ -45,7 +45,7 @@
   let source = null;     // what the loupe draws: that image, or its original once loaded
   let probed = null;     // the image whose address was checked for a thumbnail
   let geo = null;        // geometry of the current image, read in a frame
-  let dirty = true, drawn = '', fill = 'rgb(8, 8, 9)';
+  let dirty = true, drawn = '', fill = 'rgb(20, 20, 20)';
   let frame = 0, last = 0, px = 0, py = 0, sample = false;
   let paintedT = '', paintedO = '', paintedD = '';
   const L = { x: 0, y: 0, tx: 0, ty: 0, a: 0, ta: 0 };

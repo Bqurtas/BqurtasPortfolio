@@ -125,10 +125,10 @@ test('cards offer the existing thumbnail at its real width and keep the original
   assert.ok(cards >= manifest.images.length - 5, `${cards} cards carry a thumbnail candidate`);
 });
 
-test('the archive uses the split Manrope faces from fonts.css, not the full file', async () => {
+test('the archive is set in the one family of the site, in its two split faces', async () => {
   const page = generated.files.get('archive/index.html');
-  assert.doesNotMatch(page, /manrope-full/);
-  const faces = [...page.matchAll(/@font-face\{font-family:Manrope;src:url\(([^)]+)\) format\('woff2'\);font-display:swap;unicode-range:[^}]+\}/g)];
+  assert.doesNotMatch(page, /manrope|fraunces/i);
+  const faces = [...page.matchAll(/@font-face\{font-family:'Noto Kufi Arabic';font-weight:100 900;src:url\(([^)]+)\) format\('woff2'\);font-display:swap;unicode-range:[^}]+\}/g)];
   assert.equal(faces.length, 2);
   for (const [, url] of faces) assert.ok((await readFile(path.join(root, 'preview_site', url))).length > 0, url);
 });

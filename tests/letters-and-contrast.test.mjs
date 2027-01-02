@@ -35,7 +35,7 @@ test('a name on one line is clipped across only: no letter loses its foot, its d
 });
 
 test('Kurdish and Arabic titles stand upright and joined, in one solid colour, with room between their lines', async () => {
-  const film = rulesOf(await read('css/film.css')).filter(([selector]) => selector.startsWith(':root[data-film][dir="rtl"]')
+  const film = rulesOf(await read('css/film.css')).filter(([selector]) => selector.startsWith(':root[data-film][dir')
     && selector.includes('#footerCtaTitle'));
   const rule = (end) => film.filter(([selector]) => selector.endsWith(end)).map(([, body]) => body).join('\n');
   const lines = Number(rule('#footerCtaTitle)').match(/line-height: ([\d.]+)/)[1]);
@@ -48,7 +48,7 @@ test('Kurdish and Arabic titles stand upright and joined, in one solid colour, w
   assert.ok(rule('::after').includes(`margin-block-start: ${back}em`), back);
   const tones = rule('#footerCtaTitle em').match(/color: [^;]+/g);
   assert.equal(tones.length, 2, 'one tone for each theme');
-  for (const tone of tones) assert.match(tone, /^color: #[0-9a-f]{6} !important$/, 'a translucent colour shows the joins');
+  for (const tone of tones) assert.match(tone, /^color: #[0-9a-f]{6} !important$/i, 'a translucent colour shows the joins');
 
   for (const name of (await readdir(new URL('../preview_site/css/scenes/', import.meta.url))).filter((file) => file.endsWith('.css'))) {
     for (const [selector, body] of rulesOf(await read(`css/scenes/${name}`))) {
@@ -80,12 +80,12 @@ test('small words reach 4.5:1 on the ground that is really behind them', async (
   const enough = (a, b, what) => assert.ok(contrast(a, b) >= 4.5, `${what}: ${contrast(a, b).toFixed(2)}:1`);
 
   const polish = await read('css/polish.css');
-  const paper = hex('#f4f3ef'), black = hex('#0a0a0a');
+  const paper = hex('#f4f3ef'), black = hex('#141414');
   const small = Number(polish.match(/\.footer-bottom span\) \{\s*color: rgba\(20, 20, 20, ([\d.]+)\)/)[1]);
   enough(over([20, 20, 20], small, paper), paper, 'the small lines of the dark theme’s footer');
 
   const framer = await read('css/modern-framer.css');
-  const muted = hex(framer.match(/--ink-soft: #4a4a4a;\s*--ink-muted: (#[0-9a-f]{6});/)[1]);
+  const muted = hex(framer.match(/--ink-soft: #5C5C5C;\s*--ink-muted: (#[0-9A-F]{6});/)[1]);
   enough(muted, hex('#e8e9eb'), 'an article’s labels');
   const glass = Number(polish.match(/html:not\(\[data-theme="dark"\]\) body :is\(#chat[^{]*#latestPanel[^{]*#cookieCard[^{]*\) \{\s*background-color: color-mix\(in srgb, #f4f3ef (\d+)%/)[1]) / 100;
   enough(muted, over(paper, glass, black), 'the light panels over the black footer');
@@ -94,9 +94,9 @@ test('small words reach 4.5:1 on the ground that is really behind them', async (
   for (const field of ['chatText', 'blogGoInput', 'subEmail', 'rdCommentName', 'rdCommentText']) {
     assert.match(polish, new RegExp(`#${field}[^{]*::placeholder \\{ color: var\\(--ink-muted\\); opacity: 1; \\}`), field);
   }
-  const [, soft, quiet] = framer.match(/--ink-soft: (#c4c4bf);\s*--ink-muted: (#[0-9a-f]{6});/);
+  const [, soft, quiet] = framer.match(/--ink-soft: (#B6B6B6);\s*--ink-muted: (#[0-9A-F]{6});/);
   const thinned = Number(framer.match(/:root\[data-theme="dark"\] ::placeholder \{\s*color: var\(--ink-muted\) !important;\s*opacity: ([\d.]+);/)[1]);
-  const sheet = hex('#1b1b1b'), pane = hex('#474747');
+  const sheet = hex('#1f1f1f'), pane = hex('#474747');
   enough(over(hex(quiet), thinned, sheet), sheet, 'waiting words on the dark theme’s sheets');
   enough(hex(soft), pane, 'waiting words on the dark theme’s glass');
   assert.match(polish, /html\[data-theme="dark"\] body :is\(#chatText, #rdCommentName, #rdCommentText\)::placeholder \{ color: var\(--ink-soft\) !important; \}/);

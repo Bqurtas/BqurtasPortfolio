@@ -13,7 +13,7 @@
       instead of being pinned for the life of the installed worker.
    ========================================================= */
 
-const SW_VERSION = 'c9944f1515f4'; // generated from this worker and the app shell
+const SW_VERSION = 'bdf74e151212'; // generated from this worker and the app shell
 const CACHE_NAME = `bqurtas-cache-${SW_VERSION}`;
 const DOC_FALLBACK = '/index.html';
 
@@ -36,21 +36,21 @@ async function cachedEntry(request) {
    remain network-first, so this copy is only an offline fallback. */
 const PRECACHE_ASSETS = [
   '/index.html',
-  '/css/modern-framer.min.css?v=e55f26b45101',
-  '/css/style.v417.min.css?v=1e552f711448',
-  '/css/fonts.css?v=ea1924c4a69b',
-  '/css/experience.min.css?v=72581abba88b',
-  '/js/main.v420.min.js?v=a86f7230c9da',
+  '/css/modern-framer.min.css?v=3b8a9100a7f4',
+  '/css/style.v417.min.css?v=133cbb6f310d',
+  '/css/fonts.css?v=71055d00af3a',
+  '/css/experience.min.css?v=f9a272c2fe65',
+  '/js/main.v420.min.js?v=03fd6ec096a8',
   '/js/gallery.v420.min.js?v=755bfc1b225c',
-  '/js/i18n.v420.min.js?v=71e7df294337',
+  '/js/i18n.v420.min.js?v=834153b6b4a1',
   '/js/motion.ad00a6a02f30.min.js?v=ad00a6a02f30',
   '/js/lux.min.js?v=6e65c8cbf054',
   '/js/recent-work.min.js?v=5660908b334f',
   '/js/recent-publications.js?v=2d07a9d106cd',
   '/js/hero-work-trail.min.js?v=ae74bb6951a0',
-  '/css/recent-work.min.css?v=4edfd0432833',
-  '/css/hero-work-trail.min.css?v=5ed5f94cd1bc',
-  '/site.webmanifest?v=f301868b35e4',
+  '/css/recent-work.min.css?v=ea26eaaf128c',
+  '/css/hero-work-trail.min.css?v=e504bdcc5ffe',
+  '/site.webmanifest?v=d99f76630cc2',
   '/favicon.ico',
   '/assets/favicon-192.png',
   '/assets/favicon-512.png'

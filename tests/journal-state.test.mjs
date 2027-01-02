@@ -148,7 +148,7 @@ function fixture({ mobile = false, lang = 'en', path = '/blog', serverRendered =
     $: selector => nodes[selector.slice(1)] || null,
     document, window, location, history, AbortSignal, CDN: '', getComputedStyle: () => ({}),
     blogBase: () => (lang === 'en' ? '' : '/' + lang) + '/blog', scrollTarget() {},
-    openReader: post => opened.push(post), renderLatest() {}, rd: {},
+    openReader: post => opened.push(post), renderLatest() {}, rd: {}, voice: { stop() {} },
     setTimeout(callback) { timers.set(++timer, callback); return timer; },
     clearTimeout: id => timers.delete(id),
     fetch: (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject }))

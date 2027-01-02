@@ -120,7 +120,7 @@
 }
 
 :root[data-scenes] #portfolio#portfolio#portfolio #gateway .sx-zoom-kind {
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   flex: 0 1 auto !important;
   min-inline-size: 0 !important;
   overflow: hidden !important;

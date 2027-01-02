@@ -39,6 +39,7 @@ function fixture({ language = 'en', fetchImpl = async () => ({ ok: true, json: a
   const status = { style: {}, text: '', replaceChildren(...nodes) { this.text = nodes.map(node => node.textContent || '').join(''); } };
   const context = {
     currentLang: language,
+    window: {},
     AbortController,
     crypto: webcrypto,
     document: {

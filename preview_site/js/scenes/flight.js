@@ -505,6 +505,7 @@
         const count = Math.min(NAME.length, Math.floor(clamp01((ps - TYPE_FROM) / (TYPE_TO - TYPE_FROM)) * NAME.length + 1e-6));
         if (typedNode && count !== typed) {
           typed = count;
+          ctx.cue?.('type', { gap: 0.045 });
           typedNode.data = NAME.slice(0, count);
         }
 

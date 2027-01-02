@@ -9,7 +9,7 @@
 
    p 0 -> 1 (one p for the type and the books):
    - One wave of weight crosses the sentence in reading order, from its first letter to its last:
-     light ahead of it (Fraunces 300 / Kufi 400), heavy at its crest (700), light again behind it.
+     light ahead of it (300), heavy at its crest (700), light again behind it.
      At p = 0 and at p = 1 (the card's rest and its hold) the whole sentence rests light.
    - Each book opens in the line as the wave reaches it: the words part by the width of a cover
      and the cover swings open on its spine (on the side the line reads from) until it lies flat.
@@ -43,8 +43,8 @@
   if (!S || S.get('statement-live')) return;
 
   const JOINED = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
-  const LATIN = { lo: 300, hi: 700 };   // Fraunces, the site's files
-  const KUFI = { lo: 400, hi: 700 };    // Noto Kufi Arabic, the site's files
+  const LATIN = { lo: 300, hi: 700 };   // Noto Kufi Arabic, the site's one face, in every script
+  const KUFI = LATIN;
   const WAVE_FROM = 0.03;               // p where the crest meets the first letter...
   const WAVE_TO = 0.95;                 // ...and where it has left the last one
   const K = 140;                        // the pointer's spring
@@ -772,6 +772,7 @@
         const frontOk = front.m === n && front.ready;
         const nextOk = next.m === n + 1 && next.ready;
         if (!nextOk) turn = 0;
+        if (o > 0.35 && !(book.o > 0.35)) ctx.cue?.('open', { gap: 0.25, gain: 0.85 });
         book.o = o;
         book.ok = nextOk;
         if (n !== book.n) {

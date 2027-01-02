@@ -25,7 +25,7 @@ function engagementFixture() {
   rd.cForm.querySelector = selector => selector === '[data-comment-status]' ? rd.cForm.children[0] || null : submit;
   rd.cText.value = 'Keep this comment until it is published.';
   rd.cName.value = 'A reader';
-  const context = { rd, AbortSignal, curPostObj:{ id:27 }, curLikes:4, curLiked:false,
+  const context = { rd, window:{}, AbortSignal, curPostObj:{ id:27 }, curLikes:4, curLiked:false,
     dT:(_key, fallback) => fallback, profile:() => ({}), saveProfile() {}, myToken:() => 'visitor-token',
     document:{ createElement:node }, renderLike() {}, loadEngagement:post => refreshed.push(post),
     fetch:(url, options) => new Promise(resolve => calls.push({ url, options, resolve }))

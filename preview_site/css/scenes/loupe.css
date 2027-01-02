@@ -43,11 +43,11 @@
   display: none;
   margin: 0;
   padding: 0;
-  font: 500 11px/20px 'JetBrains Mono', ui-monospace, monospace;
+  font: 500 11px/20px 'Noto Kufi Arabic', sans-serif;
   letter-spacing: .14em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: color-mix(in srgb, #fff 70%, transparent);
+  color: color-mix(in srgb, #F4F3EF 70%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity .3s ease;

@@ -223,7 +223,7 @@
   padding: .06em 0 .14em !important;
   overflow: hidden !important;
   max-inline-size: 100% !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: calc(var(--sx-cine-k, 1) * min(clamp(26px, 3.1cqw, 44px), var(--sx-cine-col) / var(--sx-cine-name, 6.75))) !important;  /* --sx-cine-k: a word wider than the column (cinema.js) */
   font-weight: 300 !important;
   font-style: normal !important;
@@ -237,7 +237,7 @@
 }
 
 :root[data-scenes][dir="rtl"] #portfolio#portfolio#portfolio #films .sx-cine-title {
-  font-family: 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-weight: 500 !important;
   letter-spacing: 0 !important;
   line-height: 1.5 !important;  /* ڕ hangs half its size under the line; the box keeps its place */

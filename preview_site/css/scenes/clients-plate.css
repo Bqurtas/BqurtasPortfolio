@@ -51,14 +51,14 @@
   overflow: clip !important;
   border: 0 !important;
   border-radius: clamp(14px, 1.7cqw, 24px) !important;
-  background: #fff !important;
+  background: #F4F3EF !important;
   color: var(--ink) !important;
   -webkit-user-select: none;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 :root[data-scenes][data-theme="dark"] #design#design#design#design #clients .cp-plate {
-  --cp-dark: #0a0a0a;
+  --cp-dark: #141414;
   background: color-mix(in srgb, var(--ink) 13%, transparent) !important;
 }
 
@@ -129,14 +129,14 @@
   z-index: 2 !important;
   display: none !important;
   margin: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
   letter-spacing: .2em !important;
   text-align: center !important;
   text-transform: uppercase !important;
-  color: color-mix(in srgb, #fff 52%, transparent) !important;
+  color: color-mix(in srgb, #F4F3EF 52%, transparent) !important;
   opacity: 0;
   pointer-events: none !important;
 }
@@ -144,7 +144,7 @@
   font-family: inherit !important;
 }
 :root[data-scenes][dir="rtl"] #design#design#design#design #clients .cp-hint {
-  font-family: 'Noto Kufi Arabic', 'JetBrains Mono', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 12px !important;
   letter-spacing: 0 !important;
 }

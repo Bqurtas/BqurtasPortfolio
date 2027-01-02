@@ -22,7 +22,7 @@ const ARCHIVES = {
 };
 /* A sent archive link shows the share cover of its room; rooms that were merged show the room they are in now. */
 const COVERS = { general: 'design', tickerlogo: 'logo', business: 'stationery', invoices: 'stationery', flex: 'other' };
-const coverOf = (coll) => `${SITE}/assets/covers/en-${COVERS[coll] || coll}.jpg?v=9`;
+const coverOf = (coll) => `${SITE}/assets/covers/en-${COVERS[coll] || coll}.jpg?v=10`;
 const DISCIPLINES = {
   general: 'Ideas, identities & visual experiments', book: 'Stories, bound & beautifully told',
   official: 'Communication with purpose', posters: 'A message. A moment. A poster.',
@@ -46,7 +46,7 @@ const pageURL = (slug, page = 1) => `/archive/${slug}/${page === 1 ? '' : `${pag
 
 // The archive is independent of the animated application: native links and
 // media remain usable without JavaScript, and never load on the main page.
-// Manrope comes from the same split faces as the main site (fonts.css), so a
+// Noto Kufi Arabic comes from the same split faces as the main site (fonts.css), so a
 // page fetches its 34 KB core face, not the 54 KB file with Greek/Cyrillic.
 const STYLE = fontFaces => `${fontFaces}\n${ARCHIVE_STYLE}\n${BACK_TO_TOP_STYLE}`;
 
@@ -213,7 +213,7 @@ function webpWidth(bytes) {
 }
 
 /* Inputs the archive takes from the built site: the gallery thumbnails that
-   exist (with their real widths) and the Manrope faces from fonts.css. The
+   exist (with their real widths) and the Noto Kufi faces from fonts.css. The
    faces keep only src + unicode-range, so the archive renders as before. */
 export async function archiveAssets(siteRoot = path.join(projectRoot, 'preview_site'), analyticsClient = ANALYTICS_CLIENT_JS) {
   const thumbs = new Map();
@@ -230,12 +230,12 @@ export async function archiveAssets(siteRoot = path.join(projectRoot, 'preview_s
     }
   }
   const css = await readFile(path.join(siteRoot, 'css/fonts.css'), 'utf8');
-  const fontFaces = [...css.matchAll(/@font-face \{[^}]*font-family: 'Manrope';[^}]*\}/g)].map(([face]) => {
+  const fontFaces = [...css.matchAll(/@font-face \{[^}]*font-family: 'Noto Kufi Arabic';[^}]*\}/g)].map(([face]) => {
     const src = face.match(/src: (url\([^)]+\) format\('woff2'\))/)[1];
     const range = face.match(/unicode-range: ([^;]+);/)[1];
-    return `@font-face{font-family:Manrope;src:${src};font-display:swap;unicode-range:${range}}`;
+    return `@font-face{font-family:'Noto Kufi Arabic';font-weight:100 900;src:${src};font-display:swap;unicode-range:${range}}`;
   }).join('\n');
-  if (!fontFaces) throw new Error('Manrope faces not found in fonts.css');
+  if (!fontFaces) throw new Error('Noto Kufi faces not found in fonts.css');
   // A content-named file cannot reuse stale bytes from a previous deployment.
   // Compile from the authored source, also when generating a test site root.
   const source = await readFile(path.join(projectRoot, 'preview_site/js/archive.js'), 'utf8');

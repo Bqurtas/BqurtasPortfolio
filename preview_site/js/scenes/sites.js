@@ -91,6 +91,7 @@
       /* the class is read too: the walk or a hover may have moved the selection itself */
       if (index === selected && active.classList.contains('is-active')) return;
       selected = index;
+      ctx.cue?.('swipe', { gap: 0.1 });
       const key = keys[index];
       items.forEach((item) => item.classList.toggle('is-active', item === active));
       parts.forEach((part) => part.classList.toggle('is-active', part.dataset.site === key));

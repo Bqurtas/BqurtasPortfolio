@@ -32,7 +32,7 @@
   --sx-yr-fmax: min(calc((100cqw + var(--sx-yr-bl) + var(--sx-yr-br)) * .137), 210px);
   --sx-yr-rule: clamp(64px, 6.4cqw, 86px);
   --sx-yr-gap: clamp(12px, 1.7cqw, 26px);
-  --sx-yr-card-bg: #fff;
+  --sx-yr-card-bg: rgba(20, 20, 20, .04);
   /* the small labels keep 10.5px on screen when the card is drawn small */
   --sx-yr-label: clamp(11px, calc(10.5px / var(--bq-paper-fit, 1)), 14px);
   container-type: inline-size !important;
@@ -104,7 +104,7 @@
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: var(--sx-yr-f) !important;
   font-style: normal !important;
   font-weight: 300 !important;
@@ -120,7 +120,7 @@
 
 /* the milestone years stand in italic (T); the site's italic starts at 400 */
 :root[data-scenes] #design#design#design#design #years .sx-yr-y.is-mile {
-  font-style: italic !important;
+  font-style: normal !important;
   font-weight: 400 !important;
 }
 
@@ -192,7 +192,7 @@
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: var(--sx-yr-label) !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -269,7 +269,7 @@
   display: block !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: var(--sx-yr-label) !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -380,7 +380,7 @@
 :root[data-scenes] #design#design#design#design #years .sx-yr-t {
   margin: 8px 0 0 !important;
   padding: 0 !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(22px, 2.1cqw, 30px) !important;
   font-style: normal !important;
   font-weight: 400 !important;
@@ -392,8 +392,8 @@
 }
 
 :root[data-scenes] #design#design#design#design #years .sx-yr-t em {
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
-  font-style: italic !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+  font-style: normal !important;
   font-weight: 400 !important;
   color: inherit !important;
 }
@@ -401,7 +401,7 @@
 :root[data-scenes] #design#design#design#design #years .sx-yr-o {
   margin: 8px 0 0 !important;
   padding: 0 !important;
-  font-family: 'Manrope', 'Noto Kufi Arabic', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 15.3px !important;
   font-weight: 500 !important;
   line-height: 1.5 !important;
@@ -415,7 +415,7 @@
   margin: 4px 0 0 !important;
   padding: 0 !important;
   max-width: 62ch !important;
-  font-family: 'Manrope', 'Noto Kufi Arabic', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 15.3px !important;
   font-weight: 400 !important;
   line-height: 1.6 !important;
@@ -495,7 +495,7 @@
 :root[data-scenes] #design#design#design#design #years .sx-yr-idle-k {
   display: block !important;
   margin: 0 !important;
-  font-family: 'JetBrains Mono', 'Noto Kufi Arabic', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: var(--sx-yr-label) !important;
   font-style: normal !important;
   font-weight: 500 !important;
@@ -510,9 +510,9 @@
   display: block !important;
   margin: 0 !important;
   direction: ltr !important;
-  font-family: 'Fraunces', 'Noto Kufi Arabic', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(22px, 2.1cqw, 30px) !important;
-  font-style: italic !important;
+  font-style: normal !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
   letter-spacing: -.01em !important;
@@ -521,7 +521,7 @@
 
 :root[data-scenes] #design#design#design#design #years .sx-yr-idle-t {
   display: block !important;
-  font-family: 'Manrope', 'Noto Kufi Arabic', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: 15.3px !important;
   font-weight: 400 !important;
   line-height: 1.6 !important;
@@ -582,7 +582,7 @@
 
 /* ---- Sorani and Arabic: joined letters, never tracked, never slanted; the kicker and the
    years keep their Latin digits ------------------------------------------------------------ */
-:root[data-scenes][dir="rtl"] #design#design#design#design #years .sx-title em {
+:root[data-scenes][dir] #design#design#design#design #years .sx-title em {
   font-style: normal !important;
   font-weight: 400 !important;
 }
@@ -593,19 +593,19 @@
 
 /* Sorani and Arabic words take their spaces from their own face, not from the Latin one */
 :root[data-scenes][dir="rtl"] #design#design#design#design #years :is(.sx-yr-role, .sx-yr-now, .sx-yr-idle-k) {
-  font-family: 'Noto Kufi Arabic', 'JetBrains Mono', ui-monospace, monospace !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: max(12px, var(--sx-yr-label)) !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
 }
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #years :is(.sx-yr-o, .sx-yr-d, .sx-yr-idle-t) {
-  font-family: 'Noto Kufi Arabic', 'Manrope', sans-serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   line-height: 1.8 !important;
 }
 
 :root[data-scenes][dir="rtl"] #design#design#design#design #years .sx-yr-t {
-  font-family: 'Noto Kufi Arabic', 'Fraunces', serif !important;
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-size: clamp(18px, 1.75cqw, 24px) !important;
   font-weight: 600 !important;
   line-height: 1.6 !important;
@@ -613,8 +613,8 @@
 }
 
 /* the emphasised word steps back in weight, as in the rooms' titles */
-:root[data-scenes][dir="rtl"] #design#design#design#design #years .sx-yr-t em {
-  font-family: 'Noto Kufi Arabic', 'Fraunces', serif !important;
+:root[data-scenes][dir] #design#design#design#design #years .sx-yr-t em {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
 }

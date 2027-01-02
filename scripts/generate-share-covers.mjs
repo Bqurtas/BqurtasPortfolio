@@ -168,7 +168,7 @@ const fileUrl = (relative) => pathToFileURL(path.join(siteRoot, relative)).href;
 const drawingUrl = (name) => pathToFileURL(path.join(drawingRoot, `${name}.png`)).href;
 /* The site's own font rules, with their unicode ranges: without those, "À" is put together in the wrong file. */
 const FONTS = [...readFileSync(path.join(siteRoot, 'css/fonts.css'), 'utf8').matchAll(/@font-face\s*\{[^}]*\}/g)].map(([rule]) => rule)
-  .filter((rule) => /'(?:Fraunces|Manrope|Noto Kufi Arabic)'/.test(rule))
+  .filter((rule) => /'Noto Kufi Arabic'/.test(rule))
   .map((rule) => rule.replace(/url\(\/(font-assets\/[^)]+)\)/, (_, file) => `url('${fileUrl(file)}')`)).join('\n');
 
 /* The signature's still picture has air round it: the writing itself is 807 × 126, from (12, 12),
@@ -214,18 +214,18 @@ ${FONTS}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden;-webkit-font-smoothing:antialiased}
 .side{position:absolute;inset:0;overflow:hidden}
-.paper{background:#fff;color:#111;clip-path:inset(0 ${WIDTH - BORDER}px 0 0)}
-.ink{background:#111;color:#fff;clip-path:inset(0 0 0 ${BORDER}px)}
+.paper{background:#F4F3EF;color:#141414;clip-path:inset(0 ${WIDTH - BORDER}px 0 0)}
+.ink{background:#141414;color:#F4F3EF;clip-path:inset(0 0 0 ${BORDER}px)}
 .art{position:absolute;display:block;-webkit-mask-size:100% 100%}
 .lines{background:currentColor}
 .paper .figure{display:none}
-.ink .figure{background:#fff}
-.ink .upright{background:#111}
+.ink .figure{background:#F4F3EF}
+.ink .upright{background:#141414}
 .name,.fields{position:absolute;left:0;width:${WIDTH}px;text-align:center;white-space:nowrap}
-.name{font-family:'Fraunces','Noto Kufi Arabic',serif;font-weight:500;line-height:1.08;letter-spacing:-.028em}
-.name em{font-weight:400}
+.name{font-family:'Noto Kufi Arabic',sans-serif;font-weight:500;line-height:1.08;letter-spacing:-.028em}
+.name em{font-weight:400;font-style:normal}
 .line{display:block}
-.fields{display:flex;align-items:center;justify-content:center;gap:20px;height:48px;font:500 36px/48px 'Manrope',sans-serif;letter-spacing:-.01em}
+.fields{display:flex;align-items:center;justify-content:center;gap:20px;height:48px;font:500 36px/48px 'Noto Kufi Arabic',sans-serif;letter-spacing:-.01em}
 .fields b{width:8px;height:8px;border-radius:50%;background:currentColor}
 .signature{position:absolute;display:block;background:currentColor;-webkit-mask-repeat:no-repeat;-webkit-mask-image:url('${SIGNATURE.url}')}
 [dir="rtl"] .name{font-family:'Noto Kufi Arabic',sans-serif;font-weight:600;line-height:1.5;letter-spacing:0}
@@ -261,10 +261,10 @@ function plateHtml({ picture, width, height }) {
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:${WIDTH}px;height:${HEIGHT}px;overflow:hidden}
 .side{position:absolute;inset:0}
-.paper{background:#fff;color:#111;clip-path:inset(0 ${WIDTH - BORDER}px 0 0)}
-.ink{background:#111;color:#fff;clip-path:inset(0 0 0 ${BORDER}px)}
+.paper{background:#F4F3EF;color:#141414;clip-path:inset(0 ${WIDTH - BORDER}px 0 0)}
+.ink{background:#141414;color:#F4F3EF;clip-path:inset(0 0 0 ${BORDER}px)}
 .edge{position:absolute;left:${x - line}px;top:${y - line}px;width:${w + 2 * line}px;height:${h + 2 * line}px;background:currentColor}
-.work{position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#fff}
+.work{position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:#F4F3EF}
 .signature{position:absolute;left:${BORDER - sign * SIGNATURE.border}px;top:${foot}px;width:${sign}px;height:${tall}px;background:currentColor;
   -webkit-mask:url('${SIGNATURE.url}') ${-SIGNATURE.x * scale}px ${-SIGNATURE.y * scale}px / ${SIGNATURE.sheet * scale}px auto no-repeat}
 </style>
@@ -287,7 +287,7 @@ async function setWork(address, w, h) {
   const picture = await new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = reject; image.src = address; });
   const { naturalWidth: wide, naturalHeight: high } = picture;
   const source = new OffscreenCanvas(wide, high).getContext('2d', { willReadFrequently: true });
-  source.fillStyle = '#fff';
+  source.fillStyle = '#F4F3EF';
   source.fillRect(0, 0, wide, high);
   source.drawImage(picture, 0, 0);
   const weights = (from, to) => Array.from({ length: to }, (_, i) => {

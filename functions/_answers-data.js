@@ -256,7 +256,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "What are the email address and WhatsApp number?",
-            "html": "<p>Easiest ways to reach Barakat:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul><p>Or open the <b>Contact</b> room and send a short brief.</p>"
+            "html": "<p>Easiest ways to reach Barakat:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>Villa No. 741, Italian Village 2, Erbil, Kurdistan Region 44001, Iraq</li></ul><p>Or open the <b>Contact</b> room and send a short brief.</p>"
           }
         ]
       }
@@ -516,7 +516,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "ئیمەیڵ و ژمارەی واتساپ چییە؟",
-            "html": "<p>ئاسانترین ڕێگا بۆ پەیوەندی بە بەرەکات:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul><p>یان ژووری <b>پەیوەندی</b> بکەرەوە و کورتەیەک بنێرە.</p>"
+            "html": "<p>ئاسانترین ڕێگا بۆ پەیوەندی بە بەرەکات:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>ڤێلای ژمارە ٧٤١، گوندی ئیتاڵی ٢، هەولێر، هەرێمی کوردستان ٤٤٠٠١، عێراق</li></ul><p>یان ژووری <b>پەیوەندی</b> بکەرەوە و کورتەیەک بنێرە.</p>"
           }
         ]
       }
@@ -776,7 +776,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "E-name û hejmara WhatsAppê çi ne?",
-            "html": "<p>Rêya herî hêsan ji bo gihîştina Barakat:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul><p>An odeya <b>Têkilî</b> veke û kurteyek bişîne.</p>"
+            "html": "<p>Rêya herî hêsan ji bo gihîştina Barakat:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>Vîla No. 741, Gundê Îtalî 2, Hewlêr, Herêma Kurdistanê 44001, Iraq</li></ul><p>An odeya <b>Têkilî</b> veke û kurteyek bişîne.</p>"
           }
         ]
       }
@@ -1036,7 +1036,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "ما البريد الإلكتروني ورقم الواتساب؟",
-            "html": "<p>أسهل طرق الوصول إلى بركات:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul><p>أو افتح غرفة <b>التواصل</b> وأرسل موجزًا.</p>"
+            "html": "<p>أسهل طرق الوصول إلى بركات:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>فيلا رقم ٧٤١، القرية الإيطالية ٢، أربيل، إقليم كردستان ٤٤٠٠١، العراق</li></ul><p>أو افتح غرفة <b>التواصل</b> وأرسل موجزًا.</p>"
           }
         ]
       }
@@ -1296,7 +1296,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "Quels sont l’e-mail et le numéro WhatsApp ?",
-            "html": "<p>Le plus simple pour joindre Barakat :</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul><p>Ou ouvrez la salle <b>Contact</b> et envoyez un brief.</p>"
+            "html": "<p>Le plus simple pour joindre Barakat :</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>Villa n° 741, Italian Village 2, Erbil, Région du Kurdistan 44001, Irak</li></ul><p>Ou ouvrez la salle <b>Contact</b> et envoyez un brief.</p>"
           }
         ]
       }
@@ -1556,7 +1556,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "E-posta adresi ve WhatsApp numarası nedir?",
-            "html": "<p>İletişim kanalları:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul>"
+            "html": "<p>İletişim kanalları:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>Villa No. 741, Italian Village 2, Erbil, Kürdistan Bölgesi 44001, Irak</li></ul>"
           }
         ]
       }
@@ -1816,7 +1816,7 @@ export const ANSWERS = {
           {
             "id": "reach",
             "q": "Vilken är e-postadressen och WhatsApp-numret?",
-            "html": "<p>Kontakta Barakat:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li></ul>"
+            "html": "<p>Kontakta Barakat:</p><ul><li><a href=\"mailto:hello@bqurtas.com\">hello@bqurtas.com</a></li><li><a href=\"https://wa.me/9647517884985\" rel=\"noopener\">WhatsApp +964 751 788 4985</a></li><li><b>‎@Bqurtas</b> — Instagram, Facebook, X, LinkedIn, Behance, YouTube, TikTok, Threads, Pinterest, Telegram</li><li>Villa nr 741, Italian Village 2, Erbil, Kurdistanregionen 44001, Irak</li></ul>"
           }
         ]
       }
