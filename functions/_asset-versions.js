@@ -48,7 +48,7 @@ export const ASSET_VERSIONS = {
   "/js/scene-home.min.js": "d68c10b6b427",
   "/js/scene-portfolio.min.js": "a89d4c419537",
   "/js/scene-rooms.min.js": "2e9dbb2bbb09",
-  "/js/sound.min.js": "62ef27d31f66",
+  "/js/sound.min.js": "afa18154595a",
   "/site.webmanifest": "d99f76630cc2",
   "/vendor/fontawesome-v309/css/icons.min.css": "89b6e435927b",
 };

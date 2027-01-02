@@ -2,14 +2,14 @@
    Sound (owner, 2 January 2027): the pen is heard as it writes, the Pen tool clicks like the
    mouse in the hand that draws with it, the drawing is heard as it takes its colour, and every
    card of every room has a sound of its own that suits what it shows. Always on. One button on
-   the menu bar (#soundToggle on the dock, #soundToggleM on the phone's bar) turns it off, and
-   that choice is kept.
+   the menu bar (#soundToggle on the dock, #soundToggleM on the phone's bar) turns it off for the
+   visit; the next visit begins with its sound again.
 
    It begins by itself (owner, the same day, for phones too). No browser lets a page be heard before
    the visitor touches it, and no site can change that; so the first sounds are fetched while the page
    is still silent, and the first touch a browser accepts is heard at once: on an iPhone a finger set
    down, also to scroll (offer()); elsewhere a click, a tap or a key, and any finger on the opening
-   (css/film.css, touch-action). Where an app allows more, it begins with the page.
+   (css/film.css, touch-action). Where the browser or an app allows more, it begins with the page.
 
    - main.js (createScene) reports every frame of every scene card to scene(); SCORE says what that
      card sounds like: `loop` is held while its own drawing moves, `at` are the moments of its time
@@ -24,8 +24,8 @@
   const d = document;
   const root = d.documentElement;
   const Context = window.AudioContext || window.webkitAudioContext;
-  const KEY = 'bq_sound';          // 'off' only when the visitor turned it off
-  const HEARD = 'bq_sound_heard';  // this browser has played it before
+  const KEY = 'bq_sound';   // "off" and when that page was last in sight, once the visitor has turned it off
+  const VISIT = 18e5;       // half an hour away ends a visit
   const buttons = ['soundToggle', 'soundToggleM'].map((id) => d.getElementById(id)).filter(Boolean);
   if (!Context || typeof window.fetch !== 'function') {
     buttons.forEach((button) => { button.hidden = true; });
@@ -164,9 +164,12 @@
   const WARM = ['switch', 'click', 'page', 'key', 'pop'];
 
   /* ---------- on and off ---------- */
-  const kept = (key) => { try { return localStorage.getItem(key); } catch (error) { return null; } };
-  const keep = (key, value) => { try { localStorage.setItem(key, value); } catch (error) { /* this visit only */ } };
-  let on = kept(KEY) !== 'off';
+  /* Turned off, it stays off on every page and in every tab of the visit. Nobody is left in silence for
+     good by one press: the next visit has its sound by itself (owner, 2 January 2027). */
+  const kept = () => { try { return (localStorage.getItem(KEY) || '').split(' '); } catch (error) { return ['']; } };
+  const keep = () => { try { localStorage.setItem(KEY, on ? 'on' : `off ${Date.now()}`); } catch (error) { /* this page only */ } };
+  const [word, seen] = kept();
+  let on = !(word === 'off' && Date.now() - seen < VISIT);
   const show = () => {
     root.dataset.sound = on ? 'on' : 'off';
     buttons.forEach((button) => button.setAttribute('aria-checked', String(on)));
@@ -217,7 +220,6 @@
     retire();
     if (!warm) {
       warm = true;
-      keep(HEARD, '1');
       WARM.forEach(load);
       around.forEach(prepare);
     }
@@ -525,11 +527,14 @@
     quiet = wanted;
     bus?.gain.setTargetAtTime(quiet || !on ? 0 : FULL, ac.currentTime, .06);
   };
-  const film = (event) => {
-    const media = event.target;
+  const film = ({ target: media }) => {
     if (!(media instanceof HTMLMediaElement)) return;
-    if (!media.paused && !media.ended && !media.muted && media.volume > 0) films.add(media);
-    else films.delete(media);
+    if (!media.paused && !media.ended && !media.muted && media.volume > 0) {
+      films.add(media);
+      /* Asked of the film itself too: closing its window takes it out of the page as it plays, where the
+         document no longer hears it stop, and the whole site stayed silent until it was loaded again. */
+      ['pause', 'emptied'].forEach((type) => media.addEventListener(type, film));
+    } else films.delete(media);
     settle();
   };
   ['play', 'playing', 'pause', 'ended', 'emptied', 'volumechange'].forEach((type) => d.addEventListener(type, film, true));
@@ -567,7 +572,7 @@
   ['pointerdown', 'touchstart', 'pointerup', 'mousedown', 'touchend', 'keydown', 'click'].forEach((type) => d.addEventListener(type, touched, { capture: true, passive: true }));
   const set = (value) => {
     on = Boolean(value);
-    keep(KEY, on ? 'on' : 'off');
+    keep();
     if (on) {
       share();
       start();
@@ -629,16 +634,14 @@
 
   /* ---------- away and back ---------- */
   d.addEventListener('visibilitychange', () => {
+    if (d.hidden && !on && kept()[0] === 'off') keep();   // the visit goes on from here
     if (!ac) return;
     if (d.hidden) { held.forEach(release); loosen(true); ac.suspend?.(); } else if (on) start();
   });
-  /* Asked at once, before any touch: a browser that says it may, one that has played these before, and
-     Safari and every phone, which say nothing but may have been told so by an app or by the visitor. */
-  const allowed = () => {
-    try { if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') return true; } catch (error) { /* not offered */ }
-    return PHONE || Boolean(navigator.audioSession) || kept(HEARD) === '1';
-  };
-  if (on && allowed()) (window.requestIdleCallback || setTimeout)(start);
+  /* Asked at once, before any touch, on every phone and computer: only the browser knows whether this page
+     may be heard already (the visitor or an app has allowed it, or a press on another page of the site led
+     here), and it says so by playing. */
+  if (on) (window.requestIdleCallback || setTimeout)(start);
   /* What the first press may ask for, as soon as the page is on the screen: on a phone's line its pictures
      take ten seconds more, and nobody waits that long to press. Not at a low priority: these small files
      would stand behind all those pictures, and a press meanwhile would wait with them. */
