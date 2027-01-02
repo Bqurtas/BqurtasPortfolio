@@ -1061,7 +1061,6 @@
     video.addEventListener('playing', follow);
     video.addEventListener('ended', () => drawLogo(video, ctx));
     const setLabel = () => { if (label) label.textContent = copy(button.getAttribute('aria-pressed') === 'true' ? 'stop' : 'play'); };
-    /* fetched once, when the hand comes near the button */
     const music = () => {
       if (!tune) {
         tune = fetch(button.dataset.filmMusic).then((answer) => (answer.ok ? answer.arrayBuffer() : Promise.reject(new Error('no music'))));
@@ -1069,7 +1068,31 @@
       }
       return tune;
     };
-    ['pointerenter', 'focus'].forEach((type) => button.addEventListener(type, () => { music().catch(() => {}); }, { once: true }));
+    /* The clip has no address until a visitor is there: with one in the page, Google took this
+       ornament for the video of every page (71 of them) and left them all out. */
+    const clip = () => {
+      if (video.getAttribute('src')) return;
+      video.preload = 'auto';
+      video.src = video.dataset.src;
+      try { video.load(); } catch { /* it loads when it plays */ }
+    };
+    /* Both are on their way before the press, so that the name begins with it on a slow line as
+       well: when the hand comes to the button, or when a visitor (a hand, a wheel, a key: never a
+       robot) has the foot of the page near. */
+    const ready = () => { music().catch(() => {}); clip(); };
+    ['pointerenter', 'focus'].forEach((type) => button.addEventListener(type, ready, { once: true }));
+    if (typeof IntersectionObserver === 'function' && !(navigator.connection && navigator.connection.saveData)) {
+      let someone = false, near = false;
+      const come = () => { someone = true; if (near) ready(); };
+      ['pointermove', 'pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((type) => window.addEventListener(type, come, { once: true, passive: true, capture: true }));
+      const foot = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        foot.disconnect();
+        near = true;
+        if (someone) ready();
+      }, { rootMargin: '150% 0px' });
+      foot.observe(button);
+    }
     const within = (promise, ms) => Promise.race([promise, new Promise((done) => setTimeout(done, ms, null))]);
     const stop = () => {
       clearTimeout(timer);
@@ -1095,9 +1118,7 @@
         if (own && own.state === 'suspended') waking = own.resume();
       } catch { own = null; }
       ac = own;
-      /* the clip gets its address on the first tap: with one in the page, Google took this
-         ornament for the video of every page (71 of them) and left them all out */
-      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      clip();                                                  // beside the music, not after it
       try {
         if (waking) await within(waking, 900);
         const bytes = own && await within(music(), 5000);

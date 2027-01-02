@@ -223,6 +223,12 @@ test('the clip at the foot of every page is an ornament, never the page\'s own v
   const outro = html.match(/<div class="film-outro" data-film-outro hidden>\s*<video ([^>]*)>/)[1];
   assert.match(outro, /data-src="assets\/film\/logo-write\.mp4\?v=[a-f0-9]{12}"/);
   assert.doesNotMatch(outro, /(?:^|\s)src=/, 'an address here made Google list 71 pages under a video that is not theirs');
+  // the address is given in one place, and only a visitor can lead there: a tap, a hand on the button, or the foot of the page coming near after a hand, a wheel or a key
+  assert.equal(film.split('video.src = video.dataset.src').length, 2);
   const tap = film.slice(film.indexOf("button.addEventListener('click'"), film.indexOf('const p = video.play();'));
-  assert.match(tap, /if \(!video\.getAttribute\('src'\)\) video\.src = video\.dataset\.src;/);
+  assert.match(tap, /\n\s+clip\(\);[^\n]*\n\s+try \{/, 'the clip and the music are asked for together');
+  const before = film.slice(film.indexOf('const ready = () => { music()'), film.indexOf("button.addEventListener('click'"));
+  assert.match(before, /const come = \(\) => \{ someone = true; if \(near\) ready\(\); \};/);
+  assert.match(before, /near = true;\n\s+if \(someone\) ready\(\);/, 'a robot with a very tall window sees the foot at once, and must not be handed the clip');
+  assert.equal(before.split('ready()').length, 3);
 });
