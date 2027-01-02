@@ -19,7 +19,8 @@ const AGENT = 'bqurtas.com (+https://bqurtas.com)';
 const TIMEOUT_MS = 8000;
 const MAX_NEW = 8;
 
-const GALLERY = /^https?:\/\/(?:www\.)?behance\.net\/gallery\/([1-9]\d{5,11})\/([A-Za-z0-9-]+)\/?$/;
+/* Behance keeps the parentheses of a title in the address, in the feed as %28 and %29. */
+const GALLERY = /^https?:\/\/(?:www\.)?behance\.net\/gallery\/([1-9]\d{5,11})\/([A-Za-z0-9%._~()-]+)\/?$/;
 /* Behance names a cover after its project: six hex digits, the project id,
    then a key. Only such files of the owner's own projects are ever served. */
 export const COVER_FILE = /^([0-9a-f]{6})([1-9]\d{5,11})\.([A-Za-z0-9_=-]{4,96})\.(png|jpe?g|gif|webp)$/;
@@ -32,6 +33,13 @@ const unwrap = (value) => String(value || '')
 const tag = (xml, name) => {
   const match = new RegExp(`<${name}>([\\s\\S]*?)</${name}>`).exec(xml);
   return match ? unwrap(match[1]) : '';
+};
+
+/* Behance's address of a project as the site's own: small letters, digits and single hyphens. */
+export const siteSlug = (slug) => {
+  let plain = String(slug || '');
+  try { plain = decodeURIComponent(plain); } catch (e) {}
+  return plain.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 };
 
 /* The feed's items in order: id, slug, Behance link, ISO date, cover file. */
@@ -47,7 +55,7 @@ export function parseBehanceFeed(xml) {
     if (!cover || COVER_FILE.exec(cover[1])?.[2] !== id) continue;
     items.push({
       id,
-      slug: slug.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, ''),
+      slug: siteSlug(slug),
       url: `https://www.behance.net/gallery/${id}/${slug}`,
       date: Number.isFinite(published) ? new Date(published).toISOString().slice(0, 10) : '',
       title: tag(block, 'title'),

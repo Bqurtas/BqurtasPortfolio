@@ -126,7 +126,16 @@ export const SITE_SCHEMA = {
         "https://www.tiktok.com/@bqurtas",
         "https://www.threads.com/@bqurtas",
         "https://www.pinterest.com/Bqurtas/",
-        "https://truthsocial.com/@Bqurtas"
+        "https://truthsocial.com/@Bqurtas",
+        "https://bsky.app/profile/bqurtas.bsky.social",
+        "https://www.flickr.com/people/bqurtas",
+        "https://issuu.com/bqurtas",
+        "https://soundcloud.com/bqurtas",
+        "https://github.com/Bqurtas",
+        "https://bqurtas.wordpress.com/",
+        "https://bqurtas.blogspot.com/",
+        "https://gravatar.com/bqurtas",
+        "https://hihello.com/p/3f637263-31ed-49a5-af0a-26826198205b"
       ],
       "knowsAbout": [
         "Graphic design",
@@ -466,7 +475,17 @@ export const SITE_SCHEMA = {
         "https://www.tiktok.com/@bqurtas",
         "https://www.threads.com/@bqurtas",
         "https://www.pinterest.com/Bqurtas/",
-        "https://truthsocial.com/@Bqurtas"
+        "https://truthsocial.com/@Bqurtas",
+        "https://www.linkedin.com/company/bqurtas",
+        "https://bsky.app/profile/bqurtas.bsky.social",
+        "https://www.flickr.com/people/bqurtas",
+        "https://issuu.com/bqurtas",
+        "https://soundcloud.com/bqurtas",
+        "https://github.com/Bqurtas",
+        "https://bqurtas.wordpress.com/",
+        "https://bqurtas.blogspot.com/",
+        "https://gravatar.com/bqurtas",
+        "https://hihello.com/p/3f637263-31ed-49a5-af0a-26826198205b"
       ],
       "founder": {
         "@id": "https://bqurtas.com/#person"
@@ -503,9 +522,10 @@ export const SITE_SCHEMA = {
       },
       "geo": {
         "@type": "GeoCoordinates",
-        "latitude": 36.1901,
-        "longitude": 44.0091
+        "latitude": 36.2423855,
+        "longitude": 44.0446922
       },
+      "hasMap": "https://www.google.com/maps?cid=14895402126368389505",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",

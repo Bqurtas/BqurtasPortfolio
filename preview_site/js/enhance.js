@@ -1380,6 +1380,7 @@
       $('#dashSetupPublishingLabel').textContent = DT('setupPublishing');
       $('#dashSetupPublishingMissing').textContent = publishing.join(' · ');
       $('#dashSetupGuide').firstChild.textContent = DT('setupGuide') + ' ';
+      $('#dashSetupGuide').href = 'https://github.com/Bqurtas/BqurtasPortfolio/blob/main/CLOUDFLARE_SETUP.md';
       $('#dashSetupRetry').firstChild.textContent = DT('setupRetry') + ' ';
     };
     const showGate = () => {

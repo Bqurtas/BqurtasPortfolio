@@ -57,7 +57,10 @@ function languageOf(text) {
 function said(project, lang) {
   const own = project.about.filter((text) => languageOf(text) === lang);
   const did = own.find((text) => /^(?:Scope|Role):/.test(text));
-  return own.length && !did ? { text: own.slice(0, 2).join(' ') } : { text: did || sentenceFor(project.title, lang), titled: true };
+  const sentence = sentenceFor(project.title, lang);
+  /* On Behance some projects carry the very sentence the site has for their kind: then the title keeps them apart here too. */
+  const same = own.length && own[0].startsWith(sentence.replace(/[.!?؟]$/, ''));
+  return own.length && !did && !same ? { text: own.slice(0, 2).join(' ') } : { text: did || sentence, titled: true };
 }
 
 /* At most 160 letters, and what is too long ends where a part of its list ends. */

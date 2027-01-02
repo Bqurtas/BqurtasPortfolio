@@ -26,4 +26,23 @@ test('the Barakat Qurtas entity stays consistent across search and AI surfaces',
   assert.match(llms, /^# Barakat Qurtas/m);
   assert.match(llms, /creative technologist/i);
   assert.match(llms, /graphic designer in Erbil/i);
+
+  // His own profiles: the same list for people (the bio page), in the data and in llms.txt.
+  const list = html.match(/<p class="bio-social-desc bio-accounts"[^>]*>([\s\S]*?)<\/p>/)[1];
+  const bare = (url) => url.replace(/^https:\/\/(?:www\.)?/, '').replace(/\/$/, '').toLowerCase();
+  const shown = [...list.matchAll(/href="([^"]+)"/g)].map(([, url]) => bare(url));
+  const page = 'linkedin.com/company/bqurtas';
+  assert.ok(shown.length >= 21 && new Set(shown).size === shown.length);
+  for (const url of shown) {
+    assert.ok(studio.sameAs.map(bare).includes(url), `${url}: the studio's data`);
+    assert.equal(person.sameAs.map(bare).includes(url), url !== page, `${url}: a Page is the studio's, a profile is his too`);
+    assert.ok(llms.toLowerCase().includes(url), `${url}: llms.txt`);
+  }
+
+  // One place: the point in the data, in the two meta tags, and the map the contact page opens.
+  const { latitude, longitude } = studio.geo;
+  assert.ok(html.includes(`<meta name="geo.position" content="${latitude};${longitude}" />`));
+  assert.ok(html.includes(`<meta name="ICBM" content="${latitude}, ${longitude}" />`));
+  assert.ok(html.includes(`<a class="qc-card qc-card--more" href="${studio.hasMap}"`));
+  assert.ok(llms.includes(studio.hasMap));
 });

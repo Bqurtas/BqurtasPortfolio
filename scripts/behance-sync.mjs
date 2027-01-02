@@ -27,6 +27,7 @@
    profile, for the cover image and figures) in an ordinary browser, run the
    snippet from --snippet in its console, collect the printed objects into one
    JSON file { "owner": {...}, "projects": [{...}] } and pass it with --pages.
+   The feed lists the twelve newest projects; an older one comes the same way.
    Then run `npm run build`.
    ========================================================= */
 import { existsSync, readFileSync } from 'node:fs';
@@ -35,7 +36,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { readBehanceFeed, oembedTitle, BEHANCE_OEMBED } from '../functions/api/_behance-feed.js';
+import { readBehanceFeed, oembedTitle, siteSlug, BEHANCE_OEMBED, COVER_FILE } from '../functions/api/_behance-feed.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'preview_site', 'assets', 'behance');
@@ -63,7 +64,8 @@ const SNIPPET = String.raw`(() => {
       if (m.__typename === 'ImageModule') add(m);
       if (m.__typename === 'MediaCollectionModule') (m.components || []).forEach(add);
     }
-    return JSON.stringify({ id: String(p.id), about: p.description || '', tools: (p.tools || []).map((t) => t.title), tags: (p.tags || []).map((t) => t.title), images });
+    return JSON.stringify({ id: String(p.id), title: p.name, slug: p.slug, date: new Date(p.publishedOn * 1000).toISOString().slice(0, 10),
+      cover: String(best(p.covers, [/_webp\//])).split('/').pop(), about: p.description || '', tools: (p.tools || []).map((t) => t.title), tags: (p.tags || []).map((t) => t.title), images });
   }
   const u = st.profile && (st.profile.user || st.profile.owner);
   const a = u.availabilityInfo || {};
@@ -135,8 +137,12 @@ async function downloadWebp(url, folder, stem, { required = false } = {}) {
     await sleep(2000 * attempt);
   }
 }
+/* What a description says about the work. Its first lines repeat the title and the brand, its last
+   ones lead here and give the address: all of that stands on the page already. */
+const AROUND = [/^for more inf/i, /^https?:\/\/(www\.)?bqurtas\.com\/#/, /^Barakat Qurtas(?: \(Bqurtas\))? \| /,
+  /^International Kurdish design brand · /, /^[^:]{1,40}: https?:\/\/\S+$/, /^hello@bqurtas\.com\b/i];
 const cleanAbout = (description) => String(description || '').replace(/\r/g, '').split('\n')
-  .filter((line) => !/^for more inf/i.test(line.trim()) && !/^https?:\/\/(www\.)?bqurtas\.com\/#/.test(line.trim()))
+  .filter((line) => !AROUND.some((words) => words.test(line.trim())))
   .join('\n').trim().split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
 /* ---------- run ---------- */
@@ -165,6 +171,10 @@ if (!feed.length) {
   process.exit(UNREACHABLE);
 }
 console.log(`${feed.length} projects in the Behance feed`);
+for (const [id, page] of pages) {
+  if (feed.some((item) => item.id === id) || COVER_FILE.exec(page.cover || '')?.[2] !== id) continue;
+  feed.push({ id, slug: siteSlug(page.slug), url: `https://www.behance.net/gallery/${id}/${encodeURI(page.slug)}`, date: page.date || '', title: page.title || '', cover: page.cover });
+}
 
 /* Phase 1: gather every new file beside the copy. */
 const staged = new Map();
@@ -216,6 +226,7 @@ try {
 }
 
 /* Phase 2: everything arrived; swap it in and write the list once. */
+const filled = (fresh, kept) => (fresh?.length ? fresh : kept || []);
 const projects = [];
 for (const item of feed) {
   const old = before.get(item.id);
@@ -246,9 +257,10 @@ for (const item of feed) {
   if (entry) console.log(`  ${what}  ${item.id} ${title}${page ? ` (${images.length} pages)` : images.length ? ' (cover)' : ' (cover only)'}`);
   projects.push({
     id: item.id, slug: item.slug, title, url: item.url, date: item.date || old?.date || '',
-    about: page ? cleanAbout(page.about) : (old?.about || []),
-    tools: page ? (page.tools || []).map((t) => String(t).trim()) : (old?.tools || []),
-    tags: page ? (page.tags || []).map((t) => String(t).trim()) : (old?.tags || []),
+    // A field that is empty on Behance keeps what the copy has.
+    about: filled(page && cleanAbout(page.about), old?.about),
+    tools: filled(page?.tools?.map((t) => String(t).trim()), old?.tools),
+    tags: filled(page?.tags?.map((t) => String(t).trim()), old?.tags),
     coverFile: item.cover, cover: entry?.cover || old?.cover, images,
   });
 }

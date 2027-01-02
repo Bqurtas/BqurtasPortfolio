@@ -44,6 +44,10 @@ test('the public feed is read as projects, and only covers of their own project 
     date: '2026-11-08', title: 'New Poster Set ? 2026', cover: 'a1b2c3999000111.Y3JvcCwxNjE2.png',
   });
   assert.deepEqual(parseBehanceFeed('<rss></rss>'), []);
+  // "Barakat Qurtas (Bqurtas) | Brand Kit": the parentheses stay in Behance's address, not in the site's.
+  const [kit] = parseBehanceFeed(item('258173015', 'Barakat-Qurtas-%28Bqurtas%29-Brand-Kit', '46de53258173015.Y3JvcCwyMTYw.png'));
+  assert.equal(kit.slug, 'barakat-qurtas-bqurtas-brand-kit');
+  assert.equal(kit.url, 'https://www.behance.net/gallery/258173015/Barakat-Qurtas-%28Bqurtas%29-Brand-Kit');
 });
 
 test('oEmbed gives the correctly written title without the author', () => {
