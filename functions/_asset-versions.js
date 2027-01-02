@@ -25,7 +25,7 @@ export const ASSET_VERSIONS = {
   "/css/modern-framer.min.css": "3b8a9100a7f4",
   "/css/polish.min.css": "2225feea8136",
   "/css/recent-work.min.css": "ea26eaaf128c",
-  "/css/scenes.min.css": "b39cad3ac6ce",
+  "/css/scenes.min.css": "ee4649fb06d3",
   "/css/style.v417.min.css": "133cbb6f310d",
   "/js/analytics.js": "ea4429c94812",
   "/js/behance.min.js": "045203b9efab",

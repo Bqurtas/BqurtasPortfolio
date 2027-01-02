@@ -827,8 +827,9 @@
   }
 }
 
-/* a title of two roles breaks between them; "part-time" is one word */
-:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-keep {
+/* a title of two roles breaks between them; "part-time" is one word, and so is a book's ISBN */
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .bio-record-sheet .tl-keep,
+:root[data-scenes] body #bio#bio#bio#bio#bio#bio#bio > .sheet .bio-social-handle .tl-keep {
   display: inline-block !important;
   font: inherit !important;
   letter-spacing: inherit !important;
