@@ -125,8 +125,9 @@ test('sitemap and article metadata agree on verified publication and modificatio
   env.ASSETS = { fetch: async () => new Response('<urlset></urlset>') };
   const sitemap = await siteRoute({ env, request: new Request(ORIGIN + '/sitemap.xml'), next: () => new Response('missing') });
   const xml = await sitemap.text();
-  assert.equal((xml.match(/<lastmod>2026-10-23T10:00:00\.000Z<\/lastmod>/g) || []).length, 7);
-  assert.doesNotMatch(xml, /<lastmod>2026-10-22/);
+  // Every date of the sitemaps is a day.
+  assert.equal((xml.match(/<lastmod>2026-10-23<\/lastmod>/g) || []).length, 7);
+  assert.doesNotMatch(xml, /<lastmod>2026-10-22|<lastmod>[^<]{11}/);
 
   let appended = '';
   const originalRewriter = globalThis.HTMLRewriter;

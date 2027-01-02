@@ -2191,12 +2191,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(restorePortfolio, 80);
   }
   routerReady = true;   // from here on, language switches update the URL prefix
-  /* bqurtas.com/links comes here as /bio#links: the list of his profiles, once the room's papers have their places. */
-  if (startRoom === 'bio' && location.hash === '#links') {
-    window.addEventListener('load', () => requestAnimationFrame(() => requestAnimationFrame(() => {
-      if (document.body.dataset.room === 'bio') window.__bqScrollPaperTarget?.(document.querySelector('.bio-connect-sheet'), { behavior: 'auto' });
-    })), { once: true });
-  }
 
   /* The figures rise on their own (clip, transform, blur) for most of a
      second. Polling getComputedStyle / getBoundingClientRect every frame, and
@@ -2700,11 +2694,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const sub   = (tr && tr.sub)   || d.sub;
     const tag   = (tr && tr.tag)   || d.tag;
     const loc   = (s) => (currentLang === 'ku' || currentLang === 'ar') ? String(s).replace(/[0-9]/g, x => '٠١٢٣٤٥٦٧٨٩'[x]) : String(s);
-    const year  = (d.date || '').split(' ').pop();
+    /* "Jan 2026": the month from the journal's own twelve, in the page's language */
+    const [, month, year] = /^(?:([A-Z][a-z]{2}) )?(\d{4})$/.exec(d.date || '') || [];
+    const at    = month ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(month) / 3 : -1;
+    const when  = [(dict['blog.months'] || '').split('|')[at], year].filter(Boolean).join(' ').toLocaleUpperCase(currentLang === 'tr' ? 'tr' : 'en');
     const set = (id, v, html) => { const el = document.getElementById(id); if (el) { if (html) el.innerHTML = v; else el.textContent = v; } };
     /* An honour whose date is not recorded keeps its number and drops the year. */
     const vol = dict['hon.vol'] || 'AWARD №{num} · {year}';
-    set('hcVol',  (year ? vol : vol.replace(/\s*·\s*\{year\}/, '')).replace('{num}', loc(d.num)).replace('{year}', loc(year)));
+    set('hcVol',  (year ? vol : vol.replace(/\s*·\s*\{year\}/, '')).replace('{num}', loc(d.num)).replace('{year}', loc(when)));
     set('hcTitle', highlightTitle(title), true);
     set('hcSub',  sub);
     set('hcMeta', (dict['hon.issued'] || 'ISSUED BY {tag}').replace('{tag}', tag.toLocaleUpperCase(currentLang === 'tr' ? 'tr' : 'en')));

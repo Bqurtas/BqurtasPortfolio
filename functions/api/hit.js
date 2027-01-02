@@ -14,7 +14,7 @@ const pruneTimes = new WeakMap();
 
 function knownRoute(path) {
   const route = path.replace(/^\/(?:ku|kmr|ar|fr|tr|sv)(?=\/|$)/, '').replace(/\/$/, '') || '/';
-  if (['/', '/design', '/blog', '/bio', '/contact', '/behance', '/answers', '/website-design'].includes(route)) return true;
+  if (['/', '/design', '/blog', '/bio', '/contact', '/behance', '/answers', '/website-design', '/links'].includes(route)) return true;
   if (MEDIA_ARCHIVE_ROUTES.has(route + '/')) return true;
   if (/^\/blog\/[1-9]\d{0,17}$/.test(route) || journalArticle(route.replace(/^\/blog\//, ''))) return true;
   // Canonical Behance project pages only; other spellings 301 before a visit.

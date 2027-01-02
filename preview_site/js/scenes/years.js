@@ -7,10 +7,11 @@
    draws the months from one edge of the card to the other
    (faint and fading before 2014 and after this month), the
    practice since 2014, the Protocol Media role to scale and
-   the five milestones: 2014 practice established, 2019
-   Protocol Media, 2020 a cover published in London, 2023 a
-   memoir on Amazon, 2026 Selected Works on Behance (its card
-   carries the project's cover and opens it).
+   the milestones: 2014 practice established, 2019 Protocol
+   Media, 2020 a cover published in London, 2021 the
+   Presidency, 2023 a memoir on Amazon, and three in 2026:
+   Kosan Holding, Sun of Erbil and Selected Works on Behance
+   (its card carries the project's cover and opens it).
    The scroll brings the years to the needle one by one, like
    T's spring that always lands on a whole year: each eases in
    and then stands at full size for a while. It rests on each
@@ -21,19 +22,22 @@
    The practice's line ends at this month with an ink cap and
    the word "Now"; the role's name and its bar leave together
    before the card's edge could cut them. The quiet index of
-   the five milestone years under the deck marks the one the
+   the six milestone years under the deck marks the one the
    needle has reached. A milestone flown past at speed keeps
    its card shut (T), except the last, the resting card.
 
-   p    0 → .07  2014 (the card arrives showing it)
-       .07 → .28 on to 2019, year by year
-       .28 → .37 rest on 2019
-       .37 → .43 on to 2020
-       .43 → .52 rest on 2020
-       .52 → .66 on to 2023, year by year
-       .66 → .75 rest on 2023
-       .75 → .91 on to 2026, year by year
-       .91 → 1   rest on 2026: the resting card
+   p    0 → .05  2014 (the card arrives showing it)
+       .05 → .18 on to 2019, year by year
+       .18 → .27 rest on 2019
+       .27 → .31 on to 2020
+       .31 → .40 rest on 2020
+       .40 → .44 on to 2021
+       .44 → .53 rest on 2021
+       .53 → .59 on to 2023, year by year
+       .59 → .68 rest on 2023
+       .68 → .76 on to 2026, year by year
+       .76 → 1   rest on 2026, whose three cards take turns
+                 (at .845 and .925): the last is the resting card
    The ruler and the lens follow p; when the scroll is still
    between two years, the needle lands on the nearer one on its
    own short easing (T's spring), and leaves it again as soon
@@ -51,9 +55,11 @@
 
   const FIRST = 2014;
   const N = 12;                    /* 2014 .. 2026 */
-  const MILES = [0, 5, 6, 9, 12];  /* years after 2014 that carry a milestone */
+  const MILES = [0, 5, 6, 7, 9, 12, 12, 12];  /* years after 2014 that carry a milestone, one per card */
+  const MARKS = MILES.filter((y, k) => MILES.indexOf(y) === k);  /* each of these years once: the dots, the index */
+  const TURNS = [0.845, 0.925];    /* p at which the next card of the last year takes its turn */
   /* p -> years after 2014 at the needle: a rest on every milestone, a glide between */
-  const KEYS = [[0, 0], [0.07, 0], [0.24, 5], [0.37, 5], [0.42, 6], [0.55, 6], [0.67, 9], [0.8, 9], [0.91, 12], [1, 12]];
+  const KEYS = [[0, 0], [0.05, 0], [0.18, 5], [0.27, 5], [0.31, 6], [0.4, 6], [0.44, 7], [0.53, 7], [0.59, 9], [0.68, 9], [0.76, 12], [1, 12]];
   const NEAR = 0.5;                /* a milestone's card shows while its year is the largest on the ruler */
   const FLY = 1.2;                 /* p per second above which a milestone passed on the way stays shut */
   const IN_MS = 160;               /* a card coming in */
@@ -170,7 +176,7 @@
     let nowW = 0;
     let nowO = 1;
 
-    /* the deck: five cards, then the idle line, each with its own fade */
+    /* the deck: a card per milestone, then the idle line, each with its own fade */
     const cards = Array.prototype.slice.call(stage.querySelectorAll('.sx-yr-card'), 0, MILES.length);
     const idleEl = stage.querySelector('.sx-yr-idle');
     if (cards.length !== MILES.length || !idleEl) return null;
@@ -188,7 +194,7 @@
     };
     readTitles();
     /* the row of milestone years under the deck */
-    const hud = Array.prototype.slice.call(stage.querySelectorAll('.sx-yr-hy'), 0, MILES.length);
+    const hud = Array.prototype.slice.call(stage.querySelectorAll('.sx-yr-hy'), 0, MARKS.length);
 
     const canvas = document.createElement('canvas');
     canvas.className = 'sx-yr-canvas paper-decor';
@@ -360,7 +366,7 @@
     }
 
     /* The ruler (T): months from edge to edge, a line for the practice since 2014 that
-       ends at this month with a cap, the role to scale, the five milestones and the needle.
+       ends at this month with a cap, the role to scale, the milestones and the needle.
        Before 2014 and after this month the ticks and the line go on faintly: they hold for
        the first half of their tail and only then fade, so the instrument reads across the
        whole card in every frame, also at 2014 and at 2026. Ticks are whole device pixels. */
@@ -437,7 +443,7 @@
         pen.fillRect(line(xb), BASE - CAP_UP, px, CAP_UP + CAP * k);
       }
       pen.fillStyle = ink(1);
-      MILES.forEach((i) => {
+      MARKS.forEach((i) => {
         const x = X(i);
         if (x < -12 || x > W + 12) return;
         const near = Math.exp(-Math.pow((i - pos) / 0.35, 2));
@@ -523,7 +529,7 @@
     /* the row under the deck: the milestone at the needle, or the last one it passed */
     function markRow(at) {
       let cur = 0;
-      MILES.forEach((y, k) => { if (y <= at) cur = k; });
+      MARKS.forEach((y, k) => { if (y <= at) cur = k; });
       hud.forEach((el, k) => flag(el, 'is-on', k === cur));
     }
 
@@ -650,7 +656,8 @@
           markRow(at);
           ctx?.cue?.('dial', { gap: 0.08 });
         }
-        const m = MILES.indexOf(at);
+        const first = MILES.indexOf(at);
+        const m = at === N ? first + TURNS.filter((t) => p >= t).length : first;
         let want = m >= 0 && Math.abs(pos - at) <= NEAR ? m : IDLE;
         /* flying past a milestone on the way somewhere else: its card stays shut (T); the
            last one is the resting card and always shows */

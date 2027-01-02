@@ -20,13 +20,14 @@ import { COLLECTIONS, TABS, catalogFromManifest, changedOn } from '../functions/
 import { SEARCH_COPY } from '../functions/_search-copy.js';
 import { UPDATED as ANSWERS_UPDATED } from './answers-copy.mjs';
 import { WEBSITES_UPDATED } from '../functions/_website-copy.js';
+import { LINKS_UPDATED } from '../functions/_links-copy.js';
 import { LANGUAGES, loadDictionaries } from './generate-localized-copy.mjs';
 
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = 'https://bqurtas.com';
 const ROOMS = ['blog', 'bio', 'contact', 'behance'];
 /* Pages with a date written beside their own words. */
-const AUTHORED = { answers: ANSWERS_UPDATED, 'website-design': WEBSITES_UPDATED };
+const AUTHORED = { answers: ANSWERS_UPDATED, 'website-design': WEBSITES_UPDATED, links: LINKS_UPDATED };
 
 /* The owner's day, not the server's: a build in Erbil at one in the morning is still yesterday in UTC. */
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Baghdad' }).format(now);

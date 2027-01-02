@@ -1,6 +1,6 @@
 /* Tells the search engines that share IndexNow (Bing, Yandex, Naver, Seznam, Yep) which pages are
    new or changed, so that they need not wait for their next visit. Google does not take part: it
-   reads the sitemaps named in robots.txt.
+   reads the sitemaps behind the index named in robots.txt.
 
    Run by hand once a release is live; it reads the live sitemaps, never the local ones:
      node scripts/indexnow.mjs --since 2026-12-28   the pages dated that day or later
@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = 'https://bqurtas.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
-const SITEMAPS = ['/sitemap.xml', '/sitemap-gallery.xml', '/sitemap-images.xml'];
+const SITEMAPS = ['/sitemap.xml', '/sitemap-gallery.xml', '/sitemap-images.xml', '/sitemap-videos.xml'];
 const MOST = 10_000;    // addresses one notice may carry
 
 export async function siteKey(root = projectRoot) {

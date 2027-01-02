@@ -3,9 +3,12 @@
    card (bio chunk). A ruler of years runs under a fixed needle,
    2014 → 2026, with the scroll: the years swell as they near the
    needle (a lens), and one canvas draws the months, the practice
-   since 2014, both roles to scale and the four milestones
+   since 2014, every role to scale and the four milestones
    (2014 practice, 2019 Protocol Media, 2021 Media Affairs, 2026
-   the medal — the same marks as the home evidence rule). The
+   the medal — the same marks as the home evidence rule). Posts
+   held side by side (Media Affairs, Kosan Holding, Sun of Erbil)
+   have a row each, one under the other: the first one's name
+   stands under its bar, the others' at the end of theirs. The
    entry of that year in the list above comes to full ink and its
    rule fills; the others wait at a third of their ink. From
    p .88 the whole record comes back to full ink: the resting card.
@@ -79,8 +82,19 @@
       el,
       a: yearsOf(el.getAttribute('data-tl-from'), false, NOW),
       b: yearsOf(el.getAttribute('data-tl-to'), true, NOW),
-      w: 0
+      w: 0,
+      h: 0,
+      top: 0,
+      x: 0,
+      o: 1,
+      row: 0
     })).filter((r) => Number.isFinite(r.a) && Number.isFinite(r.b) && r.b > r.a);
+    /* a role that begins while another still runs stands on the first row that is free */
+    roles.forEach((r, i) => {
+      const taken = roles.slice(0, i).filter((q) => q.b > r.a && q.a < r.b).map((q) => q.row);
+      while (taken.indexOf(r.row) >= 0) r.row += 1;
+    });
+    const lastRow = roles.reduce((n, r) => Math.max(n, r.row), 0);
 
     /* the entries of the list, each with an ink rule of its own over its hairline */
     const entries = Array.from(sheet.querySelectorAll('.tl-item')).map((li) => {
@@ -151,6 +165,8 @@
         S: clamp(W * (narrow ? 0.3 : 0.2), 96, 300),
         barY: phone ? 27 : 34,
         needle: Math.round(28 * k),
+        /* the rows under the first are counted from the foot of the ruler */
+        rowY: (r) => (r.row ? H - 9.5 - (lastRow - r.row) * 16 : geo.barY),
         /* a page read from the right: the button back to the top stands where the ruler begins */
         fromEnd: getComputedStyle(sheet).direction === 'rtl',
         ink: (a) => 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'
@@ -161,8 +177,17 @@
       if (canvas.height !== ch) canvas.height = ch;
       /* a name's own width: at rest its box also holds the way to where its role begins */
       rail.classList.add('is-live');
-      roles.forEach((r) => { r.w = r.el.offsetWidth || 0; });
+      roles.forEach((r) => {
+        r.w = r.el.offsetWidth || 0;
+        r.h = r.el.offsetHeight || 0;
+        r.top = r.el.offsetTop || 0;
+      });
       rail.classList.toggle('is-live', live);
+      /* the button back to the top stands over the ruler's end on a phone read from the left */
+      geo.end = W - 6 - (phone && !geo.fromEnd ? 56 / (Number(g && g.fit) || 1) : 0);
+      /* where the second row stands beside the first one's name, that name ends before it */
+      const one = roles.find((r) => r.row === 0), two = roles.find((r) => r.row === 1);
+      geo.wall = one && two && geo.rowY(two) + 1.5 - two.h / 2 < one.top + one.h - 4 ? two.a : NaN;
     }
 
     function drawRuler(pos) {
@@ -192,14 +217,18 @@
         const h = (mo === 0 ? 14 : mo % 3 === 0 ? 8 : 4) * k * (1 + 1.2 * near);
         pen.fillRect(Math.round(X(t) * dpr - wd / 2) / dpr, base, wd / dpr, h);
       }
-      /* each role to scale */
-      pen.fillStyle = geo.ink(1);
+      /* each role to scale; on the rows under the first a bar leaves room for its own name */
       roles.forEach((r) => {
         const ra = X(r.a);
         const rb = X(r.b);
-        if (rb < -40 || ra > W + 40) return;
-        pen.fillRect(ra, geo.barY, rb - ra, 3);
+        if (rb < -40 || ra > W + 40 || !(r.o > 0)) return;
+        const y = geo.rowY(r);
+        const cut = r.row && r.x - 6 < rb ? r.x - 6 : rb;
+        pen.fillStyle = geo.ink(r.o);
+        pen.fillRect(ra, y, cut - ra, 3);
+        if (cut < rb && rb > r.x + r.w + 6) pen.fillRect(r.x + r.w + 6, y, rb - r.x - r.w - 6, 3);
       });
+      pen.fillStyle = geo.ink(1);
       /* the milestones, a little larger as the needle reaches them */
       MILES.forEach((i) => {
         const x = X(i);
@@ -234,12 +263,22 @@
         const ra = cx + (r.a - pos) * geo.S;
         const rb = cx + (r.b - pos) * geo.S;
         const off = rb < -40 || ra > geo.W + 40;
-        put(r.el, 'opacity', off ? '0' : '1');
         flag(r.el, 'is-on', pos >= r.a - 0.02 && pos <= r.b + 0.02);
+        if (r.row) {
+          /* on its bar's own row, after the bar's end, or on the bar while that end is off the
+             rail; the two come in together, once the bar has a length to be seen */
+          r.x = Math.min(rb + 8, geo.end - r.w);
+          r.o = off ? 0 : clamp((r.x - ra - 4) / 24, 0, 1);
+          put(r.el, 'opacity', r.o >= 1 ? '1' : r.o.toFixed(3));
+          if (r.o > 0) put(r.el, 'transform', 'translate(' + r.x.toFixed(1) + 'px,' + (geo.rowY(r) + 1.5 - r.h / 2 - r.top).toFixed(1) + 'px)');
+          return;
+        }
+        put(r.el, 'opacity', off ? '0' : '1');
         if (off) return;
         /* the name rides along its bar and stays readable while the bar's start (or its end)
            is off the rail */
-        let tx = geo.fromEnd ? Math.min(rb, geo.W - 6) - r.w : Math.max(ra, 6);
+        const wall = geo.fromEnd && r.b > geo.wall ? cx + (geo.wall - pos) * geo.S - 10 : geo.W;
+        let tx = geo.fromEnd ? Math.min(rb, geo.W - 6, wall) - r.w : Math.max(ra, 6);
         if (geo.fromEnd ? tx < ra : tx + r.w > rb) tx = Math[geo.fromEnd ? 'min' : 'max'](ra, rb - r.w);
         put(r.el, 'transform', 'translateX(' + tx.toFixed(1) + 'px)');
       });

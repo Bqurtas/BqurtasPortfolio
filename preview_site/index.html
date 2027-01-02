@@ -16,9 +16,9 @@
   <!-- The page is revealed only after every deferred script at the end of the body has run
        (DOMContentLoaded), so fetch them here, beside the stylesheets, rather than after them.
        They still run in their own order where they stand. -->
-  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=deba38f5f64e" />
+  <link rel="preload" as="script" href="js/i18n.v420.min.js?v=78879355ab83" />
   <link rel="preload" as="script" href="js/latest-feed.min.js?v=0ef5939897df" />
-  <link rel="preload" as="script" href="js/main.v420.min.js?v=5b316656b482" />
+  <link rel="preload" as="script" href="js/main.v420.min.js?v=ccc4427d1151" />
   <link rel="preload" as="script" href="js/gallery.v420.min.js?v=755bfc1b225c" />
   <link rel="modulepreload" href="js/recent-work.min.js?v=5660908b334f" />
   <link rel="modulepreload" href="js/recent-publications.js?v=2d07a9d106cd" />
@@ -31,7 +31,7 @@
   <meta name="color-scheme" content="light" />
 
   <!-- Optional Cloudflare and Umami pageviews require current visitor consent. -->
-  <script defer src="js/analytics.js?v=ea4429c94812"></script>
+  <script defer src="js/analytics.js?v=0da8a5201a3e"></script>
 
   <!-- Meta (Facebook) Pixel removed 2026-06-14 — it was configured (in Facebook
        Events Manager) to forward visitor data to an unrecognised third-party
@@ -196,13 +196,12 @@
         "Graphic & Motion Designer",
         "Photographer",
         "Content Producer",
-        "Media Director, Kosan Holding",
-        "Website & Media Director, Sun of Erbil",
+        "Designer, Directorate of Media Affairs, Kurdistan Region Presidency",
+        "General Manager of Website and Media Affairs, Sun of Erbil",
         "Technical & Art Director, Sun of Erbil",
-        "General Manager of Media Affairs, Kosan Holding",
-        "General Manager of Website and Media Affairs, Sun of Erbil"
+        "General Manager of Media Affairs, Kosan Holding"
       ],
-      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Media Director of Kosan Holding, the Website & Media Director and the Technical & Art Director of Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
+      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is General Manager of Media Affairs at Kosan Holding, General Manager of Website and Media Affairs and Technical & Art Director at Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
       "url": "https://bqurtas.com/",
       "image": "https://bqurtas.com/assets/portrait.webp",
       "email": "hello@bqurtas.com",
@@ -757,7 +756,7 @@
       "employee": {
         "@type": "Role",
         "roleName": [
-          "Website & Media Director",
+          "General Manager of Website and Media Affairs",
           "Technical & Art Director"
         ],
         "employee": {
@@ -1234,7 +1233,7 @@
   <link rel="stylesheet" href="css/film.min.css?v=0baee35bda9f">
   <link rel="stylesheet" href="css/hero-work-trail.min.css?v=e504bdcc5ffe">
   <!-- Rooms in scroll: every scene card's own sheet, last in the cascade (css/scenes/*.css). -->
-  <link rel="stylesheet" href="css/scenes.min.css?v=ee4649fb06d3">
+  <link rel="stylesheet" href="css/scenes.min.css?v=4ad6dd6c16ff">
   <link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=89b6e435927b" media="print" id="faCss">
   <noscript><link rel="stylesheet" href="vendor/fontawesome-v309/css/icons.min.css?v=89b6e435927b"></noscript>
 
@@ -1641,7 +1640,7 @@
          round-2 card goes (_attic/scenes-src/tools/integrate-r2.mjs).
          The portfolio itself is ROOM 01, the Design Room (#portfolio, /design).
          ============================================================ -->
-    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=50077f430ddb">
+    <section class="room paper-stack" id="design" data-room="design" data-scene-src="js/scene-home.min.js?v=d68c10b6b427">
       <!-- From pencil to Illustrator — the first card of the site (catalogue Ai; scene ai-build:
            js/scenes/ai-build.js, css/scenes/ai-build.css). At rest it is the first screen: his
            name as the page's h1, a white sheet on the paper with its faint construction lines, a
@@ -2159,21 +2158,22 @@
            A ruler of years runs under a fixed needle with the scroll, 2014 to 2026: the year at
            the needle stands huge and its neighbours small, and one canvas draws the months from
            one edge of the card to the other, the practice since 2014 up to a cap at this month
-           ("Now"), the Protocol Media role to scale and the five milestones (2014 practice
-           established, 2019 Protocol Media, 2020 a cover published in London, 2023 a memoir on
-           Amazon, 2026 Selected Works on Behance). The scroll brings every year to the needle in
-           turn and rests on each milestone, whose card hangs from the ruler; between them a line
-           names the next milestone, and the quiet index of milestone years under the deck marks
-           the one reached. Without the scene this markup is the rest state: 2026 at the needle,
+           ("Now"), the Protocol Media role to scale and the milestones (2014 practice
+           established, 2019 Protocol Media, 2020 a cover published in London, 2021 the
+           Presidency, 2023 a memoir on Amazon, 2026 Kosan Holding, Sun of Erbil and Selected
+           Works on Behance). The scroll brings every year to the needle in turn and rests on each
+           milestone, whose card hangs from the ruler (the three of 2026 take turns); between them
+           a line names the next milestone, and the quiet index of milestone years under the deck
+           marks the one reached. Without the scene this markup is the rest state: 2026 at the needle,
            with its card and the portfolio's opening page. -->
-      <section class="section sx-card sx-years" id="years" data-paper="years" data-scene="years" data-scene-length="2.6" aria-labelledby="yearsTitle">
+      <section class="section sx-card sx-years" id="years" data-paper="years" data-scene="years" data-scene-length="3.2" aria-labelledby="yearsTitle">
         <header class="sx-head sx-yr-head">
           <span class="sx-eyebrow"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span data-i18n="sx.years.eyebrow">Year by year</span></span>
           <h2 class="sx-title" id="yearsTitle" data-i18n="sx.years.title">Twelve years, <em>one line</em>.</h2>
         </header>
         <div class="sx-stage sx-yr-stage" data-scene-stage>
           <div class="sx-yr-view" aria-hidden="true">
-            <div class="sx-yr-years sx-latin"><span class="sx-yr-y is-mile">2014</span><span class="sx-yr-y">2015</span><span class="sx-yr-y">2016</span><span class="sx-yr-y">2017</span><span class="sx-yr-y">2018</span><span class="sx-yr-y is-mile">2019</span><span class="sx-yr-y is-mile">2020</span><span class="sx-yr-y">2021</span><span class="sx-yr-y">2022</span><span class="sx-yr-y is-mile">2023</span><span class="sx-yr-y">2024</span><span class="sx-yr-y">2025</span><span class="sx-yr-y is-mile">2026</span></div>
+            <div class="sx-yr-years sx-latin"><span class="sx-yr-y is-mile">2014</span><span class="sx-yr-y">2015</span><span class="sx-yr-y">2016</span><span class="sx-yr-y">2017</span><span class="sx-yr-y">2018</span><span class="sx-yr-y is-mile">2019</span><span class="sx-yr-y is-mile">2020</span><span class="sx-yr-y is-mile">2021</span><span class="sx-yr-y">2022</span><span class="sx-yr-y is-mile">2023</span><span class="sx-yr-y">2024</span><span class="sx-yr-y">2025</span><span class="sx-yr-y is-mile">2026</span></div>
             <div class="sx-yr-rule">
               <span class="sx-yr-pin"></span>
               <span class="sx-yr-role" data-yr-from="2019-02" data-yr-to="2019-12" data-i18n="sx.timeline.protocol">Protocol Media</span>
@@ -2184,7 +2184,7 @@
             <ol class="sx-yr-cards" role="list">
               <li class="sx-yr-card sx-yr-card--sig">
                 <div class="sx-yr-txt">
-                  <span class="sx-yr-k sx-mono">01 / 05 · <time datetime="2014">2014</time></span>
+                  <span class="sx-yr-k sx-mono">01 / 08 · <time datetime="2014">2014</time></span>
                   <h3 class="sx-yr-t" data-i18n="sx.years.m1.t">Practice established</h3>
                   <p class="sx-yr-o" data-i18n="sx.years.m1.o">Hewlêr, Kurdistan Region</p>
                 </div>
@@ -2192,7 +2192,7 @@
               </li>
               <li class="sx-yr-card">
                 <div class="sx-yr-txt">
-                  <span class="sx-yr-k sx-mono">02 / 05 · <time datetime="2019">2019</time></span>
+                  <span class="sx-yr-k sx-mono">02 / 08 · <time datetime="2019">2019</time></span>
                   <h3 class="sx-yr-t" data-i18n="sx.years.m2.t">Designer at Protocol Media</h3>
                   <p class="sx-yr-o" data-i18n="sx.years.m2.o">Kurdistan Regional Government</p>
                   <p class="sx-yr-d" data-i18n="sx.years.m2.d">Office of the Prime Minister of the Kurdistan Regional Government, February to December 2019.</p>
@@ -2200,7 +2200,7 @@
               </li>
               <li class="sx-yr-card">
                 <div class="sx-yr-txt">
-                  <span class="sx-yr-k sx-mono">03 / 05 · <time datetime="2020">2020</time></span>
+                  <span class="sx-yr-k sx-mono">03 / 08 · <time datetime="2020">2020</time></span>
                   <h3 class="sx-yr-t" data-i18n="pr.uk.title">Cover designer of a <em>London</em> edition</h3>
                   <p class="sx-yr-o" data-i18n="pr.uk.eye">Print · London</p>
                   <p class="sx-yr-d" data-i18n="pr.uk.desc">Credited as cover designer in Jamal Nebez's The Oppressed Kurds and Their Muslim Brothers, published in London by Kurdname and WKA (electronic edition, 2020).</p>
@@ -2208,15 +2208,39 @@
               </li>
               <li class="sx-yr-card">
                 <div class="sx-yr-txt">
-                  <span class="sx-yr-k sx-mono">04 / 05 · <time datetime="2023">2023</time></span>
+                  <span class="sx-yr-k sx-mono">04 / 08 · <time datetime="2021-12">2021</time></span>
+                  <h3 class="sx-yr-t" data-i18n="ex1.title">Designer, Directorate of Media Affairs</h3>
+                  <p class="sx-yr-o" data-i18n="sx.years.presidency.o">Kurdistan Region Presidency</p>
+                  <p class="sx-yr-d" data-i18n="sx.years.presidency.d">Graphic design for the Office of the President of the Kurdistan Region, since December 2021.</p>
+                </div>
+              </li>
+              <li class="sx-yr-card">
+                <div class="sx-yr-txt">
+                  <span class="sx-yr-k sx-mono">05 / 08 · <time datetime="2023">2023</time></span>
                   <h3 class="sx-yr-t" data-i18n="sx.signoff.y2023">Contributor to a memoir on Amazon</h3>
                   <p class="sx-yr-o" data-i18n="pr.amz.eye">Print · Amazon Kindle</p>
                   <p class="sx-yr-d" data-i18n="pr.amz.desc">Named among the contributors to Stations of My Life: From Shorja to America, Muhammed Qazi's memoir published on Amazon in December 2023.</p>
                 </div>
               </li>
+              <li class="sx-yr-card">
+                <div class="sx-yr-txt">
+                  <span class="sx-yr-k sx-mono">06 / 08 · <time datetime="2026-04">2026</time></span>
+                  <h3 class="sx-yr-t" data-i18n="ex4.title">General Manager of Media Affairs</h3>
+                  <p class="sx-yr-o" data-i18n="sx.timeline.kosan">Kosan Holding</p>
+                  <p class="sx-yr-d" data-i18n="sx.years.kosan.d">Media affairs for all eleven companies of the business group, since April 2026.</p>
+                </div>
+              </li>
+              <li class="sx-yr-card">
+                <div class="sx-yr-txt">
+                  <span class="sx-yr-k sx-mono">07 / 08 · <time datetime="2026-09">2026</time></span>
+                  <h3 class="sx-yr-t" data-i18n="ex3.title">General Manager of Website and Media Affairs</h3>
+                  <p class="sx-yr-o" data-i18n="sx.timeline.sun">Sun of Erbil</p>
+                  <p class="sx-yr-d" data-i18n="sx.years.sun.d">Website and media of the English-language news publication rooted in Erbil, since September 2026.</p>
+                </div>
+              </li>
               <li class="sx-yr-card sx-yr-card--shot">
                 <div class="sx-yr-txt">
-                  <span class="sx-yr-k sx-mono">05 / 05 · <time datetime="2026">2026</time></span>
+                  <span class="sx-yr-k sx-mono">08 / 08 · <time datetime="2026">2026</time></span>
                   <h3 class="sx-yr-t" id="yearsM5" data-i18n="sx.signoff.y2026">Selected Works 2014–2026</h3>
                   <p class="sx-yr-o" data-i18n="d.bh.eye">Behance</p>
                   <p class="sx-yr-d" data-i18n="sx.years.m5.d">My portfolio, published on Behance in November 2026.</p>
@@ -2226,7 +2250,7 @@
             </ol>
             <p class="sx-yr-idle" aria-hidden="true"><span class="sx-yr-idle-k" data-i18n="sx.years.next">Next</span><b class="sx-yr-idle-y sx-latin">2019</b><span class="sx-yr-idle-t"> </span></p>
           </div>
-          <div class="sx-yr-hud sx-mono" aria-hidden="true"><span class="sx-yr-hy">2014</span><span class="sx-yr-hy">2019</span><span class="sx-yr-hy">2020</span><span class="sx-yr-hy">2023</span><span class="sx-yr-hy is-on">2026</span></div>
+          <div class="sx-yr-hud sx-mono" aria-hidden="true"><span class="sx-yr-hy">2014</span><span class="sx-yr-hy">2019</span><span class="sx-yr-hy">2020</span><span class="sx-yr-hy">2021</span><span class="sx-yr-hy">2023</span><span class="sx-yr-hy is-on">2026</span></div>
         </div>
       </section>
       <!-- r2:figures -->
@@ -2949,7 +2973,7 @@
     <!-- ============================================================
          ROOM 03 — BIOGRAPHY
          ============================================================ -->
-    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=40a44a6e5e1d">
+    <section class="room paper-stack room-paper is-hidden" id="bio" data-room="bio" data-scene-src="js/scene-bio.min.js?v=0402745bac29">
       <div class="room-hero paper-sheet" data-paper="bio-1" data-paper-fit>
         <div class="paper-scroll">
         <a class="room-hero-return" href="/" data-route="design" aria-label="Return to start" data-i18n-aria="rh.return"><i class="fa-solid fa-arrow-left-long"></i> <span data-i18n="rh.return">Return to start</span></a>
@@ -2986,7 +3010,7 @@
           <div class="bio-phil-text">
             <p data-i18n="bp.p1">I'm Barakat Qurtas, born in Soran and currently based in Erbil — a city that transformed the way I see the world. I grew up between the stillness of the mountains and the rhythm of city life — two contrasts that continue to define my design language. Erbil now offers glowing nights and endless inspiration.</p>
             <p data-i18n="bp.p2">My passion for design began early. At the age of 12, I started experimenting, and by 17 I was fully immersed in graphic design as a profession. Since then I've continued to develop my skills through practice and real-world experience — letting my work speak for itself.</p>
-            <p data-i18n="bp.p3">I work with Adobe Creative Suite and hold several masterclass certificates. I've collaborated with the Presidency of the Kurdistan Region and the KRG Protocol. My aim is to expand my creative impact and establish a leading advertising and publishing company.</p>
+            <p data-i18n="bp.p3">I work with Adobe Creative Suite and hold several masterclass certificates. I've collaborated with the Presidency of the Kurdistan Region and the KRG Protocol. I am General Manager of Media Affairs at Kosan Holding, and General Manager of Website and Media Affairs at Sun of Erbil. My aim is to expand my creative impact and establish a leading advertising and publishing company.</p>
             <p data-i18n="bp.p4">Bqurtas is an international Kurdish design brand: graphic design and creative technology since 2014, for clients in Kurdistan, Iraq, the Middle East and worldwide.</p>
           </div>
           </div>
@@ -3056,15 +3080,29 @@
         <div class="bio-block" data-wm="&#xf0b1;">
           <h3 class="bio-block-title"><span class="bio-chapter-index mono" aria-hidden="true">03</span><i class="fa-solid fa-briefcase"></i> <span data-i18n="bio.experience">Experience</span></h3>
           <ol class="timeline">
-            <li class="tl-item" data-tl-from="2026-10" data-tl-to="now">
+            <li class="tl-item" data-tl-from="2021-12" data-tl-to="now">
               <span class="tl-dot"></span>
               <div class="tl-card">
                 <div class="tl-head">
-                  <h4 data-i18n="ex3.title"><span class="tl-keep">Website &amp; Media Director,</span> <span class="tl-keep">Technical &amp; Art Director</span></h4>
-                  <span class="mono tl-date" data-i18n="ex3.date">Oct 2026 — Present</span>
+                  <h4 data-i18n="ex1.title">Designer, Directorate of Media Affairs</h4>
+                  <span class="mono tl-date" data-i18n="ex1.date">Dec 2021 — Present · 5 yrs</span>
                 </div>
-                <p class="tl-org"><i class="fa-solid fa-newspaper"></i> <span data-i18n="ex3.org">Sun of Erbil · General Manager of Website and Media Affairs</span></p>
-                <p class="tl-desc"><span data-i18n="ex3.desc">Website, design and media of the English-language news outlet, rooted in Erbil for readers worldwide. Designed its brand identity and website —</span> <a href="https://sunoferbil.com/" target="_blank" rel="noopener">sunoferbil.com</a></p>
+                <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex1.org">Kurdistan Region Presidency · <span class="tl-keep">Part-time</span></span></p>
+                <p class="tl-loc"><i class="fa-solid fa-location-dot"></i> <span data-i18n="ex1.loc">Erbil Plains District, Erbil Governorate, Iraq</span></p>
+                <p class="tl-desc"><span data-i18n="ex1.desc">Graphic design for the Directorate of Media Affairs, Office of the President of the Kurdistan Region. Author at Presidency of the Kurdistan Region of Iraq —</span> <a href="https://presidency.gov.krd/en/home" target="_blank" rel="noopener">presidency.gov.krd</a> <span class="tl-more">· <span data-i18n="ex1.social">Design of its new social media posts since April 2026 —</span> <a href="https://www.instagram.com/kurdistanregionpresidency/" target="_blank" rel="noopener" dir="ltr" translate="no">@kurdistanregionpresidency</a></span></p>
+                <div class="tl-skills"><i class="fa-solid fa-palette"></i> <span data-i18n="ex1.skills">Graphic Design, Adobe Lightroom</span> <span data-i18n="ex1.more">+16 skills</span></div>
+              </div>
+            </li>
+
+            <li class="tl-item" data-tl-from="2026-09" data-tl-to="now">
+              <span class="tl-dot"></span>
+              <div class="tl-card">
+                <div class="tl-head">
+                  <h4 data-i18n="ex3.title">General Manager of Website and Media Affairs</h4>
+                  <span class="mono tl-date" data-i18n="ex3.date">Sep 2026 — Present</span>
+                </div>
+                <p class="tl-org"><i class="fa-solid fa-newspaper"></i> <span data-i18n="ex3.org">Sun of Erbil · <span class="tl-keep">Technical &amp; Art Director</span></span></p>
+                <p class="tl-desc"><span data-i18n="ex3.desc">Leading the website and media affairs of Sun of Erbil, an English-language news publication rooted in Erbil, reporting for readers around the world. Designed its brand identity and its website:</span> <a href="https://sunoferbil.com/" target="_blank" rel="noopener">sunoferbil.com</a></p>
               </div>
             </li>
 
@@ -3072,25 +3110,11 @@
               <span class="tl-dot"></span>
               <div class="tl-card">
                 <div class="tl-head">
-                  <h4 data-i18n="ex4.title">Media Director</h4>
+                  <h4 data-i18n="ex4.title">General Manager of Media Affairs</h4>
                   <span class="mono tl-date" data-i18n="ex4.date">Apr 2026 — Present</span>
                 </div>
-                <p class="tl-org"><i class="fa-solid fa-building"></i> <span data-i18n="ex4.org">Kosan Holding · General Manager of Media Affairs</span></p>
-                <p class="tl-desc"><span data-i18n="ex4.desc">Media of all eleven companies of the holding, headquartered in Erbil. Designed its identity, print, advertising and 32-page profile, designed and built its website —</span> <a href="https://www.kosanh.com/" target="_blank" rel="noopener">kosanh.com</a></p>
-              </div>
-            </li>
-
-            <li class="tl-item" data-tl-from="2021-12" data-tl-to="now">
-              <span class="tl-dot"></span>
-              <div class="tl-card">
-                <div class="tl-head">
-                  <h4 data-i18n="ex1.title">Designer at Directorate of Media Affairs</h4>
-                  <span class="mono tl-date" data-i18n="ex1.date">Dec 2021 — Present · 5 yrs</span>
-                </div>
-                <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex1.org">Kurdistan Region Presidency · <span class="tl-keep">Part-time</span></span></p>
-                <p class="tl-loc"><i class="fa-solid fa-location-dot"></i> <span data-i18n="ex1.loc">Erbil Plains District, Erbil Governorate, Iraq</span></p>
-                <p class="tl-desc"><span data-i18n="ex1.desc">Office of the President of the Kurdistan Region. Author at Presidency of the Kurdistan Region of Iraq —</span> <a href="https://presidency.gov.krd/en/home" target="_blank" rel="noopener">presidency.gov.krd</a> <span class="tl-more">· <span data-i18n="ex1.social">Design of its new social media posts since April 2026 —</span> <a href="https://www.instagram.com/kurdistanregionpresidency/" target="_blank" rel="noopener" dir="ltr" translate="no">@kurdistanregionpresidency</a></span></p>
-                <div class="tl-skills"><i class="fa-solid fa-palette"></i> <span data-i18n="ex1.skills">Graphic Design, Adobe Lightroom</span> <span data-i18n="ex1.more">+16 skills</span></div>
+                <p class="tl-org"><i class="fa-solid fa-building"></i> <span data-i18n="ex4.org">Kosan Holding</span></p>
+                <p class="tl-desc"><span data-i18n="ex4.desc">Leading media affairs for all eleven companies of Kosan Holding, a business group headquartered in Erbil, Kurdistan Region. Designed its brand identity, print, advertising and 32-page profile, and designed and built its website:</span> <a href="https://www.kosanh.com/" target="_blank" rel="noopener">kosanh.com</a></p>
               </div>
             </li>
 
@@ -3098,12 +3122,12 @@
               <span class="tl-dot"></span>
               <div class="tl-card">
                 <div class="tl-head">
-                  <h4 data-i18n="ex2.title">Former designer at Protocol Media</h4>
+                  <h4 data-i18n="ex2.title">Designer, Protocol Media</h4>
                   <span class="mono tl-date" data-i18n="ex2.date">Feb 2019 — Dec 2019 · 11 mos</span>
                 </div>
                 <p class="tl-org"><i class="fa-solid fa-landmark"></i> <span data-i18n="ex2.org">Kurdistan Regional Government · <span class="tl-keep">Part-time</span></span></p>
                 <p class="tl-loc"><i class="fa-solid fa-location-dot"></i> <span data-i18n="ex2.loc">Erbil, Erbil Governorate, Iraq</span></p>
-                <p class="tl-desc" data-i18n="ex2.desc">Office of the Prime Minister of the Kurdistan Regional Government.</p>
+                <p class="tl-desc" data-i18n="ex2.desc">Graphic design for Protocol Media, Office of the Prime Minister of the Kurdistan Regional Government.</p>
                 <div class="tl-skills"><i class="fa-solid fa-video"></i> <span data-i18n="ex2.skills">Protocol Officer, Video Camera</span> <span data-i18n="ex2.more">+2 skills</span></div>
               </div>
             </li>
@@ -3142,6 +3166,8 @@
               <span class="sx-tl-role" data-tl-from="2014-01" data-tl-to="2019-01" data-i18n="sx.timeline.print">Printing shop</span>
               <span class="sx-tl-role" data-tl-from="2019-02" data-tl-to="2019-12" data-i18n="sx.timeline.protocol">Protocol Media</span>
               <span class="sx-tl-role" data-tl-from="2021-12" data-tl-to="now" data-i18n="sx.timeline.media">Media Affairs</span>
+              <span class="sx-tl-role" data-tl-from="2026-04" data-tl-to="now" data-i18n="sx.timeline.kosan">Kosan Holding</span>
+              <span class="sx-tl-role" data-tl-from="2026-09" data-tl-to="now" data-i18n="sx.timeline.sun">Sun of Erbil</span>
             </div>
           </div>
         </div>
@@ -3179,9 +3205,10 @@
           <h3 class="bio-block-title"><span class="bio-chapter-index mono" aria-hidden="true">05</span><i class="fa-solid fa-users"></i> <span data-i18n="og.title">Organisations &amp;&nbsp;Volunteering</span></h3>
           <div class="langs-grid">
             <div class="lang-item"><div><h4 data-i18n="og1.name">Nuche Net Agency</h4><p class="org-role" data-i18n="og1.role">Graphic Designer and Printmaker <span class="org-when">Oct 2024 — Aug 2025</span></p><p data-i18n="og1.desc">Graphic design, print and book publishing, with the organisation of a book launch ceremony.</p></div></div>
-            <div class="lang-item"><div><h4 data-i18n="og2.name">Coordination Network of Organizations (CNO)</h4><p class="org-role" data-i18n="og2.role">Volunteer, Event Organisation <span class="org-when">Jan 2022 — Oct 2024</span></p><p class="org-role" data-i18n="og2.role2">Graphic Designer and Volunteer <span class="org-when">Apr 2019 — Jan 2020</span></p><p data-i18n="og2.desc">Event staff for the network; earlier volunteer work included the World Youth Day conference of 2020.</p></div></div>
-            <div class="lang-item"><div><h4 data-i18n="og3.name">Kurdistan Democratic Youth Union</h4><p class="org-role" data-i18n="og3.role">Graphic Designer and Social Media Manager <span class="org-when">Dec 2022 — Sep 2024</span></p></div></div>
-            <div class="lang-item"><div><h4 data-i18n="og4.name">Justice NGO for Legal Issues</h4><p class="org-role" data-i18n="og4.role">Graphic Designer and Website Developer <span class="org-when">Feb 2014 — Feb 2017</span></p></div></div>
+            <div class="lang-item"><div><h4 data-i18n="og2.name">Coordination Network of Organizations (CNO)</h4><p class="org-role" data-i18n="og2.role">Volunteer, Event Organisation <span class="org-when">Jan 2022 — Oct 2024</span></p><p data-i18n="og2.desc">Event staff for CNO, the Coordination Network of Organizations in Erbil. Earlier volunteer work with the network, including the World Youth Day conference of 2020, was recognised by CNO and, on World Volunteer Day 2020, by the Governor of Erbil.</p><p class="org-role" data-i18n="og2.role2">Graphic Designer and Volunteer <span class="org-when">Apr 2019 — Jan 2020</span></p><p data-i18n="og2.desc2">Design and volunteer work for the network and its events in Erbil.</p></div></div>
+            <div class="lang-item"><div><h4 data-i18n="og3.name">Kurdistan Democratic Youth Union</h4><p class="org-role" data-i18n="og3.role">Graphic Designer and Social Media Manager <span class="org-when">Dec 2022 — Sep 2024</span></p><p data-i18n="og3.desc">Graphic design and social media management for the union.</p></div></div>
+            <div class="lang-item"><div><h4 data-i18n="og4.name">Justice NGO for Legal Issues</h4><p class="org-role" data-i18n="og4.role">Graphic Designer and Website Developer <span class="org-when">Feb 2014 — Feb 2017</span></p><p data-i18n="og4.desc">Graphic design and website development for the organisation.</p></div></div>
+            <div class="lang-item"><div><h4 data-i18n="og.causes">Causes</h4><p data-i18n="og.causes.d">Arts and Culture, Civil Rights and Social Action, Education, Human Rights, Science and Technology, Social Services.</p></div></div>
           </div>
         </div>
         </div>
@@ -3197,7 +3224,7 @@
               <span class="index-ghost" id="honorGhost" aria-hidden="true">01</span>
 
               <button type="button" class="index-row is-active"
-                 data-num="01" data-icon="fa-medal" data-tag="President of the Kurdistan Region" data-date="2026"
+                 data-num="01" data-icon="fa-medal" data-tag="President of the Kurdistan Region" data-date="Jan 2026"
                  data-title="Honorary Medal of the President of the Kurdistan Region"
                  data-sub="Honorary medal presented by the President of the Kurdistan Region."
                  data-accent="#141414">
@@ -3435,7 +3462,7 @@
         <div class="bio-block bio-social bio-social--all">
           <div class="bio-social-text">
             <span class="mono bio-social-eyebrow" data-i18n="id.brand">International Kurdish design brand · Erbil</span>
-            <h3 class="bio-social-title"><bdi dir="ltr" translate="no">@Bqurtas</bdi></h3>
+            <h3 class="bio-social-title"><a href="/links" data-lang-href="/links"><bdi dir="ltr" translate="no">@Bqurtas</bdi></a></h3>
             <p class="bio-social-desc bio-accounts" dir="ltr" translate="no"><a href="https://instagram.com/bqurtas" target="_blank" rel="noopener me">Instagram</a> <a href="https://facebook.com/bqurtas" target="_blank" rel="noopener me">Facebook</a> <a href="https://x.com/bqurtas" target="_blank" rel="noopener me">X</a> <a href="https://www.linkedin.com/in/bqurtas/" target="_blank" rel="noopener me">LinkedIn</a> <a href="https://www.behance.net/bqurtas" target="_blank" rel="noopener me">Behance</a> <a href="https://www.youtube.com/@Bqurtas" target="_blank" rel="noopener me">YouTube</a> <a href="https://www.tiktok.com/@bqurtas" target="_blank" rel="noopener me">TikTok</a> <a href="https://www.threads.com/@bqurtas" target="_blank" rel="noopener me">Threads</a> <a href="https://www.pinterest.com/Bqurtas/" target="_blank" rel="noopener me">Pinterest</a> <a href="https://t.me/bqurtas" target="_blank" rel="noopener me">Telegram</a> <a href="https://truthsocial.com/@Bqurtas" target="_blank" rel="noopener me">Truth Social</a> <a href="https://www.linkedin.com/company/bqurtas" target="_blank" rel="noopener me">LinkedIn Page</a> <a href="https://bsky.app/profile/bqurtas.bsky.social" target="_blank" rel="noopener me">Bluesky</a> <a href="https://www.flickr.com/people/bqurtas" target="_blank" rel="noopener me">Flickr</a> <a href="https://issuu.com/bqurtas" target="_blank" rel="noopener me">Issuu</a> <a href="https://soundcloud.com/bqurtas" target="_blank" rel="noopener me">SoundCloud</a> <a href="https://github.com/Bqurtas" target="_blank" rel="noopener me">GitHub</a> <a href="https://bqurtas.wordpress.com/" target="_blank" rel="noopener me">WordPress</a> <a href="https://bqurtas.blogspot.com/" target="_blank" rel="noopener me">Blogger</a> <a href="https://gravatar.com/bqurtas" target="_blank" rel="noopener me">Gravatar</a> <a href="https://hihello.com/p/3f637263-31ed-49a5-af0a-26826198205b" target="_blank" rel="noopener me">HiHello</a></p>
           </div>
         </div>
@@ -3482,7 +3509,7 @@
       <div class="section bio-docs-sheet" data-scene="reveal" data-scene-length="0.5" data-scene-items=".bio-social">
         <div class="sheet-mid">
         <div class="bio-connect-links bio-connect-links--docs">
-        <a class="bio-block bio-social bio-doc-card bio-doc-card--cv" data-wm="&#xf15c;" href="/assets/documents/cv.pdf?v=f8bfd12cc000" target="_blank" rel="noopener">
+        <a class="bio-block bio-social bio-doc-card bio-doc-card--cv" data-wm="&#xf15c;" href="/assets/documents/cv.pdf?v=65fe3dcd4696" target="_blank" rel="noopener">
           <span class="bio-social-mark"><i class="fa-solid fa-file-lines"></i></span>
           <div class="bio-social-text">
             <span class="mono bio-social-eyebrow" data-i18n="doc.cv.eye">PDF · Curriculum Vitae</span>
@@ -3980,7 +4007,7 @@
     </div>
   </div>
 
-  <script defer src="js/i18n.v420.min.js?v=deba38f5f64e"></script>
+  <script defer src="js/i18n.v420.min.js?v=78879355ab83"></script>
   <!-- Non-English visitors need the extra dictionaries before first render;
        English (the default + PSI) never loads them, keeping the parse light.
        applyLang() can also fetch this on its own, but starting it here — in
@@ -3997,7 +4024,7 @@
       var lang=u;
       if(lang && lang!=='en'){
         window.__i18nMoreLoading=true; window.__i18nMoreCbs=window.__i18nMoreCbs||[];
-        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=84c2f91a698e'; s.async=false;
+        var s=document.createElement('script'); s.src='js/i18n-more.min.js?v=af585b0bf01e'; s.async=false;
         s.onload=function(){
           window.__i18nMoreLoaded=true; window.__i18nMoreLoading=false;
           var cbs=(window.__i18nMoreCbs||[]).slice(); window.__i18nMoreCbs=[];
@@ -4009,7 +4036,7 @@
     }catch(e){}})();
   </script>
   <script defer src="js/latest-feed.min.js?v=0ef5939897df"></script>
-  <script defer src="js/main.v420.min.js?v=5b316656b482"></script>
+  <script defer src="js/main.v420.min.js?v=ccc4427d1151"></script>
   <script defer src="js/gallery.v420.min.js?v=755bfc1b225c"></script>
   <script type="module" src="js/recent-work.min.js?v=5660908b334f"></script>
   <script defer src="js/film.min.js?v=f37761ca6836"></script>
@@ -4138,7 +4165,7 @@
   <script>
     (function () {
       var modules = {
-        chat: 'js/chat-kb.min.js?v=2e33cec722d2'
+        chat: 'js/chat-kb.min.js?v=92385b83bf0a'
       };
       var loaded = {};
       function load(name) {
@@ -4207,7 +4234,7 @@
              serving the worker script from its own HTTP cache too.
              Bump this with SW_VERSION in sw.js. */
           navigator.serviceWorker
-            .register('/sw.js?v=65d0c7826cb1', { updateViaCache: 'none' })
+            .register('/sw.js?v=1736deeff623', { updateViaCache: 'none' })
             .catch(function () {});
         }
       });

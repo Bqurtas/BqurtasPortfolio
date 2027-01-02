@@ -79,13 +79,12 @@ export const SITE_SCHEMA = {
         "Graphic & Motion Designer",
         "Photographer",
         "Content Producer",
-        "Media Director, Kosan Holding",
-        "Website & Media Director, Sun of Erbil",
+        "Designer, Directorate of Media Affairs, Kurdistan Region Presidency",
+        "General Manager of Website and Media Affairs, Sun of Erbil",
         "Technical & Art Director, Sun of Erbil",
-        "General Manager of Media Affairs, Kosan Holding",
-        "General Manager of Website and Media Affairs, Sun of Erbil"
+        "General Manager of Media Affairs, Kosan Holding"
       ],
-      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is the Media Director of Kosan Holding, the Website & Media Director and the Technical & Art Director of Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
+      "description": "Barakat Qurtas is a Kurdish graphic designer, creative technologist, photographer and producer in Erbil (Hewlêr), Kurdistan Region of Iraq. Since 2014, his practice has connected brand identity, editorial and print, campaigns, social content, photography, motion, AI-assisted production and web experiences. His work has been honoured by the Kurdistan Region Presidency; he is General Manager of Media Affairs at Kosan Holding, General Manager of Website and Media Affairs and Technical & Art Director at Sun of Erbil, and is credited in books published on Amazon and in London. He has finished more than 1,000 works for about 25 organisations; the archive on this site shows a selection of more than 600 images and films.",
       "url": "https://bqurtas.com/",
       "image": "https://bqurtas.com/assets/portrait.webp",
       "email": "hello@bqurtas.com",
@@ -640,7 +639,7 @@ export const SITE_SCHEMA = {
       "employee": {
         "@type": "Role",
         "roleName": [
-          "Website & Media Director",
+          "General Manager of Website and Media Affairs",
           "Technical & Art Director"
         ],
         "employee": {

@@ -155,7 +155,7 @@ test('the sitemap names every article in every language, also while the database
   for (const { slug, date, updated } of articles) for (const lang of LANGS) {
     const entry = xml.split('<url>').find((part) => part.includes(`<loc>${ORIGIN}${prefix(lang)}/blog/${slug}</loc>`));
     assert.ok(entry, `${lang} ${slug}`);
-    assert.ok(entry.includes(`<lastmod>${updated || date}`), slug);
+    assert.ok(entry.includes(`<lastmod>${updated || date}</lastmod>`), slug);
     assert.equal((entry.match(/hreflang=/g) || []).length, LANGS.length + 2);
     assert.ok(entry.includes(`hreflang="ku-Arab" href="${ORIGIN}/ku/blog/${slug}"`), 'Google reads no ckb');
   }

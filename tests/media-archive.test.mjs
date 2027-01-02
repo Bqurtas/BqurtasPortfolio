@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat, mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { archiveAssets, buildMediaArchive, generateMediaArchive } from '../scripts/generate-media-archive.mjs';
@@ -310,8 +311,8 @@ test('unknown archive URLs are real 404s even when a downstream fallback would r
   }
 });
 
-test('the retired watch pages and video sitemap are not served', async () => {
-  for (const route of ['/watch/', '/watch/videos1/', '/sitemap-videos.xml']) {
+test('the retired watch pages are not served', async () => {
+  for (const route of ['/watch/', '/watch/videos1/']) {
     const response = await onRequest({ request: new Request(`https://bqurtas.com${route}`, { headers: { Accept: 'text/html' } }), env: {}, next: () => new Response('<html>SPA shell</html>') });
     assert.equal(response.status, 404, route);
   }
@@ -328,9 +329,10 @@ test('known archive aliases redirect to their exact canonical URL and retain the
 test('each edge media sitemap returns its own generated XML for GET and HEAD', async () => {
   const bodies = {
     '/sitemap-images.xml': await readFile(path.join(root, 'preview_site/sitemap-images.xml'), 'utf8'),
-    '/sitemap-gallery.xml': generated.files.get('sitemap-gallery.xml')
+    '/sitemap-gallery.xml': generated.files.get('sitemap-gallery.xml'),
+    '/sitemap-videos.xml': await readFile(path.join(root, 'preview_site/sitemap-videos.xml'), 'utf8')
   };
-  for (const [route, source] of [['/sitemap-images.xml', '/sitemap-images.xml'], ['/sitemap-gallery.xml', '/sitemap-gallery.xml'], ['/sitemap-media.xml', '/sitemap-images.xml']]) {
+  for (const [route, source] of [['/sitemap-images.xml', '/sitemap-images.xml'], ['/sitemap-gallery.xml', '/sitemap-gallery.xml'], ['/sitemap-videos.xml', '/sitemap-videos.xml'], ['/sitemap-media.xml', '/sitemap-images.xml']]) {
     for (const method of ['GET', 'HEAD']) {
       const response = await onRequest({ request: new Request(`https://bqurtas.com${route}`, { method }), env: { ASSETS: { fetch: async url => {
         assert.equal(url.pathname, source);
@@ -345,10 +347,33 @@ test('each edge media sitemap returns its own generated XML for GET and HEAD', a
   }
 });
 
-test('all generated outputs are current and every sitemap is advertised in robots.txt', async () => {
+test('all generated outputs are current and robots.txt gives the one index of the sitemaps', async () => {
   for (const [name, contents] of generated.files) assert.equal(await readFile(path.join(root, 'preview_site', name), 'utf8'), contents, `${name}: run npm run build`);
   assert.equal(await readFile(path.join(root, 'functions/_media-archive-routes.js'), 'utf8'), generated.routeModule, 'edge routing matches the generated pages');
   const robots = await readFile(path.join(root, 'preview_site/robots.txt'), 'utf8');
-  for (const name of ['sitemap.xml', 'sitemap-images.xml', 'sitemap-gallery.xml']) assert.ok(robots.includes(`Sitemap: https://bqurtas.com/${name}`));
-  assert.ok(!robots.includes('sitemap-videos.xml'));
+  assert.deepEqual(robots.match(/^Sitemap: .*$/gm), ['Sitemap: https://bqurtas.com/sitemap-index.xml']);
+});
+
+test('the index names every sitemap once, each with the day of its newest page, and every page says its day in one form', async () => {
+  const names = ['sitemap.xml', 'sitemap-images.xml', 'sitemap-gallery.xml', 'sitemap-videos.xml'];
+  const assets = { fetch: async (url) => {
+    const file = path.join(root, 'preview_site', new URL(url).pathname);
+    return existsSync(file) ? new Response(await readFile(file)) : new Response('missing', { status: 404 });
+  } };
+  const get = async (name) => {
+    const response = await onRequest({ request: new Request(`https://bqurtas.com/${name}`), env: { ASSETS: assets }, next: () => new Response('incorrect fallback') });
+    assert.equal(response.status, 200, name);
+    assert.match(response.headers.get('content-type'), /application\/xml/);
+    return response.text();
+  };
+  const index = await get('sitemap-index.xml');
+  assert.match(index, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
+  const entries = [...index.matchAll(/<sitemap>\s*<loc>https:\/\/bqurtas\.com\/([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/sitemap>/g)];
+  assert.deepEqual(entries.map(([, name]) => name), names);
+  for (const [, name, newest] of entries) {
+    const pages = [...(await get(name)).matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, page]) => page);
+    assert.ok(pages.length, name);
+    for (const page of pages) assert.match(page, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/, `${name}: ${page.match(/<loc>([^<]+)/)[1]}`);
+    assert.equal(newest, pages.map((page) => page.match(/<lastmod>([^<]+)/)[1]).sort().pop(), name);
+  }
 });

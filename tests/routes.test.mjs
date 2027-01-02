@@ -35,15 +35,6 @@ test('retired routes redirect to canonical destinations and preserve locale/quer
   assert.equal(studio.headers.get('location'), 'https://bqurtas.com/ar/contact');
 });
 
-test('/links opens the one list of his profiles on the designer\'s page', async () => {
-  for (const [path, target] of [['/links', '/bio#links'], ['/ku/links/', '/ku/bio#links'], ['/links?from=instagram', '/bio?from=instagram#links']]) {
-    const links = await runRoute(path);
-    assert.equal(links.status, 302, path);
-    assert.equal(links.headers.get('location'), 'https://bqurtas.com' + target, path);
-  }
-  assert.equal((await runRoute('/links/more')).status, 404);
-});
-
 test('unknown document routes are real noindex 404 responses', async () => {
   const response = await runRoute('/this-page-does-not-exist');
   assert.equal(response.status, 404);
@@ -257,7 +248,7 @@ test('a missing D1 binding is a temporary blog failure, never a confirmed missin
 });
 
 test('sitemaps and ownership verification obey HEAD and reject missing source assets', async (t) => {
-  for (const path of ['/sitemap.xml', '/sitemap-images.xml', '/googlece435b444cb43243.html']) {
+  for (const path of ['/sitemap.xml', '/sitemap-index.xml', '/sitemap-images.xml', '/googlece435b444cb43243.html']) {
     const response = await onRequest({
       request: new Request(`https://bqurtas.com${path}`, { method: 'HEAD' }),
       env: { ASSETS: { fetch: async () => new Response('<urlset></urlset>') } },
@@ -266,7 +257,7 @@ test('sitemaps and ownership verification obey HEAD and reject missing source as
     assert.equal(response.status, 200);
     assert.equal(await response.text(), '');
   }
-  for (const path of ['/bio', '/sitemap.xml', '/sitemap-images.xml']) {
+  for (const path of ['/bio', '/sitemap.xml', '/sitemap-index.xml', '/sitemap-images.xml']) {
     const response = await onRequest({
       request: new Request(`https://bqurtas.com${path}`),
       env: { ASSETS: { fetch: async () => new Response('Missing asset', { status: 404 }) } },

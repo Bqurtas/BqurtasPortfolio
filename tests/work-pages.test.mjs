@@ -14,7 +14,7 @@ import { BACK_TO_TOP_HTML, BACK_TO_TOP_JS } from '../functions/_back-to-top.js';
 import { NEW_YEAR_JS, newYearSeason } from '../functions/_new-year.js';
 import { ANALYTICS_CLIENT_JS } from '../functions/_analytics-client.js';
 import { APPEARANCE_JS } from '../functions/_appearance.js';
-import { buildImageSitemap } from '../scripts/generate-image-sitemap.mjs';
+import { buildImageSitemap, buildVideoSitemap } from '../scripts/generate-image-sitemap.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const manifestText = await read('preview_site/assets/gallery-manifest.json');
@@ -365,7 +365,7 @@ test('upstream failures are uncached, noindex errors', async (t) => {
   assert.equal(noManifest.status, 503);
 });
 
-/* ---------- sitemap-images.xml ---------- */
+/* ---------- sitemap-images.xml and sitemap-videos.xml ---------- */
 
 function assertWellFormed(xml) {
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset /);
@@ -379,21 +379,24 @@ function assertWellFormed(xml) {
   assert.deepEqual(stack, []);
 }
 
-test('the committed image sitemap is exactly what the build generates', async () => {
+test('the committed image and video sitemaps are exactly what the build generates', async () => {
   const html = await read('preview_site/index.html');
   const articles = JSON.parse(await read('content/journal/index.json'));
-  const xml = buildImageSitemap(manifest, html, articles);
+  const xml = buildImageSitemap(manifest, html, articles, JSON.parse(await read('scripts/route-dates.json'))['/'].date);
   assert.equal(await read('preview_site/sitemap-images.xml'), xml, 'run npm run build');
+  assert.equal(await read('preview_site/sitemap-videos.xml'), buildVideoSitemap(manifest), 'run npm run build');
   assertWellFormed(xml);
-  for (const { slug } of articles) assert.ok(xml.includes(`<loc>https://bqurtas.com/ku/blog/${slug}</loc>\n    <image:image>\n      <image:loc>https://bqurtas.com/assets/journal/${slug}.webp</image:loc>`), slug);
+  for (const { slug, date, updated } of articles) assert.ok(xml.includes(`<loc>https://bqurtas.com/ku/blog/${slug}</loc>\n    <lastmod>${updated || date}</lastmod>\n    <image:image>\n      <image:loc>https://bqurtas.com/assets/journal/${slug}.webp</image:loc>`), slug);
 });
 
 test('every distinct gallery image and film appears exactly once, under its own work page, on bqurtas.com', async () => {
   const html = await read('preview_site/index.html');
-  const xml = buildImageSitemap(manifest, html);
-  assertWellFormed(xml);
-  assert.match(xml, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
-  assert.match(xml, /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/);
+  const pictures = buildImageSitemap(manifest, html, [], '2027-01-02'), films = buildVideoSitemap(manifest);
+  for (const file of [pictures, films]) assertWellFormed(file);
+  assert.match(pictures, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/);
+  assert.match(films, /xmlns:video="http:\/\/www\.google\.com\/schemas\/sitemap-video\/1\.1"/);
+  assert.ok(!pictures.includes('<video:') && !films.includes('<image:'), 'each file holds its own kind');
+  const xml = pictures + films;
   assert.doesNotMatch(xml, /<image:(?:title|caption)>/, 'deprecated image tags');
   assert.doesNotMatch(xml, /githubusercontent|jsdelivr/);
 
@@ -408,7 +411,7 @@ test('every distinct gallery image and film appears exactly once, under its own 
     assert.ok(homepage.includes(`<image:loc>https://bqurtas.com/${src}</image:loc>`), `the displayed ${src} is discoverable under its exact URL`);
   }
   assert.doesNotMatch(html, /id="heroPortrait"/);
-  assert.doesNotMatch(homepage, /<lastmod>/, 'the homepage has no verified modification date');
+  assert.match(homepage, /<lastmod>2027-01-02<\/lastmod>/, 'the home says the day its words last changed');
   const locs = [];
   const mediaByPage = new Map();
   for (const block of urls) {
@@ -462,7 +465,7 @@ test('every distinct gallery image and film appears exactly once, under its own 
 });
 
 test('every page and poster the sitemap names exists', async () => {
-  const xml = buildImageSitemap(manifest, await read('preview_site/index.html'));
+  const xml = buildImageSitemap(manifest, await read('preview_site/index.html')) + buildVideoSitemap(manifest);
   for (const [, loc] of xml.matchAll(/<video:thumbnail_loc>https:\/\/bqurtas\.com([^<]+)</g)) {
     assert.ok(existsSync(new URL(`../preview_site${loc}`, import.meta.url)), loc);
   }

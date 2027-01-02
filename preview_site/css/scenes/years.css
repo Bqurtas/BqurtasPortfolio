@@ -3,7 +3,7 @@
    years (.sx-yr-view: the years over the rule), the deck (one card per milestone and the line
    between them, all in one grid cell, so the deck keeps the height of its tallest card and
    nothing below the ruler ever moves; every card hangs from its top) and the quiet index of
-   the five milestone years (.sx-yr-hud: digits, the one reached in ink under a dot).
+   the six milestone years (.sx-yr-hud: digits, the one reached in ink under a dot).
    Sizes come from the card, never from the window: the stage is an inline-size container,
    and the years' row is a size container that takes whatever height the deck leaves, up to
    the catalogue's size, so the year is as large as the card allows, the card always fits its
@@ -17,7 +17,7 @@
    Live (.is-live, set by the renderer): the renderer writes the paper's exact padding into
    --sx-yr-bl / --sx-yr-br; the years are placed and scaled by CSSOM transforms on one
    baseline; the canvas draws the months, the practice and its cap, the Protocol Media bar,
-   the five milestones and the needle; the role's name rides its bar and "Now" its cap; the
+   the milestones and the needle; the role's name rides its bar and "Now" its cap; the
    cards and the idle line get their opacity, rise and pointer-events, the idle line its words
    (the next milestone), and the index its marked year, from the renderer.
    Nothing here animates the scroll state, so Reduce Motion takes nothing away. Opacity,

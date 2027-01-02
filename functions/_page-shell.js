@@ -1,7 +1,7 @@
 /* =========================================================
    Barakat Qurtas — the document around a standalone page
 
-   /answers and /website-design (and their /ku /kmr /ar /fr /tr /sv versions) are
+   /answers, /website-design and /links (and their /ku /kmr /ar /fr /tr /sv versions) are
    one family: the same head, header, list of languages and footer, the style of the
    work pages, and one strict policy. Each is a small document rendered at the edge:
    inline nonce'd style and scripts, the local Kufi face, no external request.
@@ -73,7 +73,8 @@ export function siteNodes(lang, labels, canon, heading) {
     { '@type': 'WebSite', '@id': site['@id'], name: site.name, url: site.url },
     {
       '@type': 'Person', '@id': PERSON_ID, name: labels.name, alternateName: person.alternateName,
-      jobTitle: person.jobTitle, url: person.url, image: person.image, sameAs: person.sameAs
+      // Prices and freelance work do not name his employer.
+      jobTitle: person.jobTitle.filter((title) => !title.includes('Presidency')), url: person.url, image: person.image, sameAs: person.sameAs
     }
   ];
 }

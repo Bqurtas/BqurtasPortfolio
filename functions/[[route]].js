@@ -23,6 +23,7 @@ import { LOCALIZED_COPY, LOCALIZED_TAB_META } from './_localized-copy.js';
 import { SEARCH_COPY } from './_search-copy.js';
 import { parseAnswersPath, serveAnswersPage } from './_answers-page.js';
 import { parseWebsitePath, serveWebsitePage } from './_website-page.js';
+import { parseLinksPath, serveLinksPage } from './_links-page.js';
 import { tabWorksList } from './_tab-works.js';
 import { countIn, projectDescription, projectLinks, projectPath } from './_behance-room.js';
 import { notFoundIn } from './_not-found.js';
@@ -168,7 +169,7 @@ function isPassthroughPath(pathname, request) {
   if (/^\/(?:api|assets|font-assets|uploads|css|js|vendor|\.well-known|mail|autodiscover)(?:\/|$)/i.test(pathname)) return true;
   /* Real files at the root, whatever the reader says it accepts: Googlebot asks for everything as
      text/html, and /sw.js, left out of this list, answered it with the 404 page. */
-  if (['/index.html', '/404.html', '/favicon.ico', '/llms.txt', '/robots.txt', '/security.txt', '/site.webmanifest', '/sw.js', '/sitemap-images.xml', '/sitemap-gallery.xml', '/sitemap-media.xml'].includes(pathname)
+  if (['/index.html', '/404.html', '/favicon.ico', '/llms.txt', '/robots.txt', '/security.txt', '/site.webmanifest', '/sw.js', '/sitemap-images.xml', '/sitemap-gallery.xml', '/sitemap-videos.xml', '/sitemap-media.xml'].includes(pathname)
     || INDEXNOW_KEY_FILE.test(pathname)) return true;
   const acceptsHtml = /(?:^|,)\s*text\/html(?:\s*;|\s*,|$)/i.test(request.headers.get('Accept') || '');
   return !acceptsHtml && /\.[a-z0-9]{2,10}$/i.test(pathname);
@@ -260,7 +261,8 @@ function blogPostSitemapBlocks(posts) {
     const id = p && p.i18n && journalArticle(p.slug) === p ? p.slug : String(p && p.id != null ? p.id : '').trim();
     if ((!/^[1-9]\d{0,17}$/.test(id) && !journalArticle(id)) || seen.has(id)) return '';
     seen.add(id);
-    const lastmod = cmsContentDates(p).dateModified;
+    /* a day, like every other date of the sitemaps */
+    const lastmod = (cmsContentDates(p).dateModified || '').slice(0, 10);
     return langs.map((lang) => {
       const loc = localizedUrl(lang, { key: 'blogpost', slug: id });
       return [
@@ -305,10 +307,10 @@ const sitemapHeaders = () => new Headers({
   'X-Content-Type-Options': 'nosniff'
 });
 
-async function serveSitemap(request, url, env, next) {
-  if (!env || !env.ASSETS) return next();
+/* The pages: the static file with the journal and the Behance projects added; null when the file is missing. */
+async function pagesSitemap(url, env) {
   const base = await env.ASSETS.fetch(new URL('/sitemap.xml', url.origin));
-  if (!base.ok) return serveUnavailable(request);
+  if (!base.ok) return null;
   let body = await base.text();
   // Never expose the old generated numeric entries if the live lookup fails.
   // Omitting a post briefly is safer than advertising known soft-404 URLs.
@@ -331,11 +333,36 @@ async function serveSitemap(request, url, env, next) {
     const blocks = behanceSitemapBlocks(catalogue.projects);
     if (blocks) body = body.replace(/\s*<\/urlset>\s*$/i, '\n' + blocks + '\n</urlset>\n');
   } catch (e) { console.warn('sitemap behance catalogue unavailable', String(e)); }
+  return body;
+}
+
+async function serveSitemap(request, url, env, next) {
+  if (!env || !env.ASSETS) return next();
+  const body = await pagesSitemap(url, env);
+  if (body === null) return serveUnavailable(request);
   /* Build the headers rather than inheriting the static asset's. The body
      leaving here is not the body that came out of ASSETS — blog posts and
      Behance projects get appended — so the asset's ETag and Content-Length
      describe something else, and its Age / CF-Cache-Status describe a fetch
      the client never made. */
+  return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers: sitemapHeaders() });
+}
+
+/* The one address robots.txt gives: every sitemap of the site, each with the day of its newest page. */
+const SITEMAPS = ['/sitemap.xml', '/sitemap-images.xml', '/sitemap-gallery.xml', '/sitemap-videos.xml'];
+async function serveSitemapIndex(request, url, env, next) {
+  if (!env || !env.ASSETS) return next();
+  const bodies = await Promise.all(SITEMAPS.map(async (file) => {
+    if (file === '/sitemap.xml') return pagesSitemap(url, env);
+    const response = await env.ASSETS.fetch(new URL(file, url.origin));
+    return response.ok ? response.text() : null;
+  }));
+  if (bodies.includes(null)) return serveUnavailable(request);
+  const entries = bodies.map((xml, index) => {
+    const newest = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, day]) => day).sort().pop();
+    return '  <sitemap>\n    <loc>' + SITE + SITEMAPS[index] + '</loc>\n' + (newest ? '    <lastmod>' + newest + '</lastmod>\n' : '') + '  </sitemap>';
+  });
+  const body = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries.join('\n') + '\n</sitemapindex>\n';
   return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers: sitemapHeaders() });
 }
 
@@ -538,10 +565,11 @@ export async function onRequest(context) {
     });
   }
   if (url.pathname === '/sitemap.xml') return serveSitemap(request, url, env, next);
+  if (url.pathname === '/sitemap-index.xml') return serveSitemapIndex(request, url, env, next);
   // The image sitemap is a static file, but the CDN edge kept serving stale
   // HITs after deploys (Google would read an old copy). Serve it through the
   // function with no-store — freshness over speed, same policy as sitemap.xml.
-  if (['/sitemap-images.xml', '/sitemap-media.xml', '/sitemap-gallery.xml'].includes(url.pathname) && env && env.ASSETS) {
+  if (['/sitemap-images.xml', '/sitemap-media.xml', '/sitemap-gallery.xml', '/sitemap-videos.xml'].includes(url.pathname) && env && env.ASSETS) {
     // Retain the old media alias, but each generated sitemap has its own body.
     const sitemapPath = url.pathname === '/sitemap-media.xml' ? '/sitemap-images.xml' : url.pathname;
     const r = await env.ASSETS.fetch(new URL(sitemapPath, url.origin));
@@ -564,13 +592,6 @@ export async function onRequest(context) {
       return Response.redirect(url.toString(), 301);
     }
     return untransformedDocument(request, await next());
-  }
-  /* /links, a short address to give: the one list of all his profiles, on the designer's page (js/main.js opens it there). */
-  const links = /^(\/(?:ku|kmr|ar|fr|tr|sv))?\/links\/?$/.exec(url.pathname);
-  if (links) {
-    url.pathname = (links[1] || '') + '/bio';
-    url.hash = 'links';
-    return Response.redirect(url.toString(), 302);
   }
   const redirectPath = retiredRedirectPath(url.pathname);
   if (redirectPath) {
@@ -595,8 +616,9 @@ export async function onRequest(context) {
   }
   /* The standalone pages, each in seven languages as plain HTML with its own data:
      /answers, prices, process and the questions people ask (functions/_answers-page.js);
-     /website-design, the websites he makes in Erbil (functions/_website-page.js). */
-  for (const [parse, serve] of [[parseAnswersPath, serveAnswersPage], [parseWebsitePath, serveWebsitePage]]) {
+     /website-design, the websites he makes in Erbil (functions/_website-page.js);
+     /links, all his profiles (functions/_links-page.js). */
+  for (const [parse, serve] of [[parseAnswersPath, serveAnswersPage], [parseWebsitePath, serveWebsitePage], [parseLinksPath, serveLinksPage]]) {
     const page = parse(url.pathname);
     if (!page) continue;
     if (page.redirect) {

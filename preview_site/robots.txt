@@ -46,6 +46,5 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-Sitemap: https://bqurtas.com/sitemap.xml
-Sitemap: https://bqurtas.com/sitemap-images.xml
-Sitemap: https://bqurtas.com/sitemap-gallery.xml
+# One index of the pages, the pictures, the archive and the films
+Sitemap: https://bqurtas.com/sitemap-index.xml

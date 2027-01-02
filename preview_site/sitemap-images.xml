@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bqurtas.com/</loc>
+    <lastmod>2027-01-02</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/avatar.webp</image:loc>
     </image:image>
@@ -13,6 +13,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/general/2</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/GeneralDesign/GDesign2.webp</image:loc>
     </image:image>
@@ -82,6 +83,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/general/24</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/GeneralDesign/GDesign24.webp</image:loc>
     </image:image>
@@ -340,6 +342,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/28</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official28.webp</image:loc>
     </image:image>
@@ -451,6 +454,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/44</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official44.webp</image:loc>
     </image:image>
@@ -569,6 +573,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/61</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official61.webp</image:loc>
     </image:image>
@@ -610,6 +615,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/67</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official67.webp</image:loc>
     </image:image>
@@ -623,6 +629,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/69</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official69.webp</image:loc>
     </image:image>
@@ -692,6 +699,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/79</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official79.webp</image:loc>
     </image:image>
@@ -719,6 +727,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/83</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official83.webp</image:loc>
     </image:image>
@@ -1229,6 +1238,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/156</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official156.webp</image:loc>
     </image:image>
@@ -1249,6 +1259,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/official/159</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Official/Official159.webp</image:loc>
     </image:image>
@@ -1360,6 +1371,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/7</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover7.webp</image:loc>
     </image:image>
@@ -1415,6 +1427,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/15</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover15.webp</image:loc>
     </image:image>
@@ -1519,6 +1532,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/30</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover30.webp</image:loc>
     </image:image>
@@ -1686,6 +1700,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/54</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover54.webp</image:loc>
     </image:image>
@@ -1713,6 +1728,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/58</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover58.webp</image:loc>
     </image:image>
@@ -1747,6 +1763,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/63</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover63.webp</image:loc>
     </image:image>
@@ -1886,6 +1903,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/83</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover83.webp</image:loc>
     </image:image>
@@ -1906,6 +1924,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/86</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover86.webp</image:loc>
     </image:image>
@@ -1919,6 +1938,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/88</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover88.webp</image:loc>
     </image:image>
@@ -1939,6 +1959,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/91</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover91.webp</image:loc>
     </image:image>
@@ -1959,6 +1980,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/book/94</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Book/BookCover94.webp</image:loc>
     </image:image>
@@ -3078,6 +3100,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/logo/9</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/LogoDesign/Logo9.webp</image:loc>
     </image:image>
@@ -3154,6 +3177,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/logo/20</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/LogoDesign/Logo20.webp</image:loc>
     </image:image>
@@ -3181,6 +3205,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/logo/24</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/LogoDesign/Logo24.webp</image:loc>
     </image:image>
@@ -3215,12 +3240,14 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/logo/29</loc>
+    <lastmod>2026-10-24</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/LogoDesign/Logo29.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/design/posters/1</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Poster/Poster1.webp</image:loc>
     </image:image>
@@ -3234,6 +3261,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/posters/3</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Poster/Poster3.webp</image:loc>
     </image:image>
@@ -3380,6 +3408,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/social/7</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/SocialMedia/SMedia7.webp</image:loc>
     </image:image>
@@ -3393,6 +3422,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/social/9</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/SocialMedia/SMedia9.webp</image:loc>
     </image:image>
@@ -3476,6 +3506,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/events/2</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/EventandCon/Event2.webp</image:loc>
     </image:image>
@@ -3615,18 +3646,21 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/business/6</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Businesscard/Bcard6.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/design/business/7</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Businesscard/Bcard7.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/design/business/8</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Businesscard/Bcard8.webp</image:loc>
     </image:image>
@@ -3647,6 +3681,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/business/11</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Businesscard/Bcard11.webp</image:loc>
     </image:image>
@@ -3681,6 +3716,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/invoices/5</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Invoice/Invoice5.webp</image:loc>
     </image:image>
@@ -3775,426 +3811,6 @@
     <image:image>
       <image:loc>https://bqurtas.com/media/Flex/Flex13.webp</image:loc>
     </image:image>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/1</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos1.jpg</video:thumbnail_loc>
-      <video:title>President Nechirvan Barzani&apos;s proposals and solutions at MEPS23 — Barakat Qurtas</video:title>
-      <video:description>“President Nechirvan Barzani&apos;s proposals and solutions at MEPS23” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos1.mp4</video:content_loc>
-      <video:duration>50</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/2</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos2.jpg</video:thumbnail_loc>
-      <video:title>Nechirvan Barzani to attend the Munich Security Conference — Barakat Qurtas</video:title>
-      <video:description>“Nechirvan Barzani to attend the Munich Security Conference” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos2.mp4</video:content_loc>
-      <video:duration>20</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/3</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos3.jpg</video:thumbnail_loc>
-      <video:title>Video 03 — Barakat Qurtas</video:title>
-      <video:description>Video 03 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos3.mp4</video:content_loc>
-      <video:duration>28</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/4</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos4.jpg</video:thumbnail_loc>
-      <video:title>Happy Flag Day — Barakat Qurtas</video:title>
-      <video:description>“Happy Flag Day” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos4.mp4</video:content_loc>
-      <video:duration>20</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/5</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos5.jpg</video:thumbnail_loc>
-      <video:title>President Nechirvan Barzani is in Baghdad — Barakat Qurtas</video:title>
-      <video:description>“President Nechirvan Barzani is in Baghdad” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos5.mp4</video:content_loc>
-      <video:duration>40</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/6</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos6.jpg</video:thumbnail_loc>
-      <video:title>Video 06 — Barakat Qurtas</video:title>
-      <video:description>Video 06 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos6.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/7</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos7.jpg</video:thumbnail_loc>
-      <video:title>Azad Akbar Yar Karam, Faili Kurds list, election number 212 — Barakat Qurtas</video:title>
-      <video:description>“Azad Akbar Yar Karam, Faili Kurds list, election number 212” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos7.mp4</video:content_loc>
-      <video:duration>23</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/8</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos8.jpg</video:thumbnail_loc>
-      <video:title>Rûdaw Türkçe WhatsApp channel launch — Barakat Qurtas</video:title>
-      <video:description>“Rûdaw Türkçe WhatsApp channel launch” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos8.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/9</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos9.jpg</video:thumbnail_loc>
-      <video:title>Video 09 — Barakat Qurtas</video:title>
-      <video:description>Video 09 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos9.mp4</video:content_loc>
-      <video:duration>17</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/10</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos10.jpg</video:thumbnail_loc>
-      <video:title>Video 10 — Barakat Qurtas</video:title>
-      <video:description>Video 10 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos10.mp4</video:content_loc>
-      <video:duration>46</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/11</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos11.jpg</video:thumbnail_loc>
-      <video:title>International support for setting the election date — Barakat Qurtas</video:title>
-      <video:description>“International support for setting the election date” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos11.mp4</video:content_loc>
-      <video:duration>70</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/12</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos12.jpg</video:thumbnail_loc>
-      <video:title>Video 12 — Barakat Qurtas</video:title>
-      <video:description>Video 12 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos12.mp4</video:content_loc>
-      <video:duration>40</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/13</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos13.jpg</video:thumbnail_loc>
-      <video:title>Austria&apos;s official invitation to President Nechirvan Barzani, MSC 2024 — Barakat Qurtas</video:title>
-      <video:description>“Austria&apos;s official invitation to President Nechirvan Barzani, MSC 2024” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos13.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/14</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos14.jpg</video:thumbnail_loc>
-      <video:title>Video 14 — Barakat Qurtas</video:title>
-      <video:description>Video 14 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos14.mp4</video:content_loc>
-      <video:duration>58</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/15</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos15.jpg</video:thumbnail_loc>
-      <video:title>Why does the Munich Security Conference matter? — Barakat Qurtas</video:title>
-      <video:description>“Why does the Munich Security Conference matter?” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos15.mp4</video:content_loc>
-      <video:duration>42</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/16</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos16.jpg</video:thumbnail_loc>
-      <video:title>President Nechirvan Barzani, Munich Security Conference 2024 — Barakat Qurtas</video:title>
-      <video:description>“President Nechirvan Barzani, Munich Security Conference 2024” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos16.mp4</video:content_loc>
-      <video:duration>15</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/17</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos17.jpg</video:thumbnail_loc>
-      <video:title>Video 17 — Barakat Qurtas</video:title>
-      <video:description>Video 17 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos17.mp4</video:content_loc>
-      <video:duration>36</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/18</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos18.jpg</video:thumbnail_loc>
-      <video:title>The Roadmap to Peace, Collection of Essays 2023 — Barakat Qurtas</video:title>
-      <video:description>“The Roadmap to Peace, Collection of Essays 2023” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos18.mp4</video:content_loc>
-      <video:duration>45</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/19</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos19.jpg</video:thumbnail_loc>
-      <video:title>Nechirvan Barzani&apos;s UAE visit in the Emirati press — Barakat Qurtas</video:title>
-      <video:description>“Nechirvan Barzani&apos;s UAE visit in the Emirati press” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos19.mp4</video:content_loc>
-      <video:duration>25</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/20</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos20.jpg</video:thumbnail_loc>
-      <video:title>Assessment of Failed Federalism in Iraq — Barakat Qurtas</video:title>
-      <video:description>“Assessment of Failed Federalism in Iraq” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos20.mp4</video:content_loc>
-      <video:duration>50</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/21</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos21.jpg</video:thumbnail_loc>
-      <video:title>The Roadmap to Peace, Coming Soon — Barakat Qurtas</video:title>
-      <video:description>“The Roadmap to Peace, Coming Soon” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos21.mp4</video:content_loc>
-      <video:duration>25</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/22</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos22.jpg</video:thumbnail_loc>
-      <video:title>Video 22 — Barakat Qurtas</video:title>
-      <video:description>Video 22 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos22.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/23</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos23.jpg</video:thumbnail_loc>
-      <video:title>Video 23 — Barakat Qurtas</video:title>
-      <video:description>Video 23 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos23.mp4</video:content_loc>
-      <video:duration>7</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/24</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos24.jpg</video:thumbnail_loc>
-      <video:title>President Nechirvan Barzani&apos;s diplomatic week — Barakat Qurtas</video:title>
-      <video:description>“President Nechirvan Barzani&apos;s diplomatic week” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos24.mp4</video:content_loc>
-      <video:duration>60</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/25</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos25.jpg</video:thumbnail_loc>
-      <video:title>President Nechirvan Barzani&apos;s tweet on the Moscow attack — Barakat Qurtas</video:title>
-      <video:description>“President Nechirvan Barzani&apos;s tweet on the Moscow attack” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos25.mp4</video:content_loc>
-      <video:duration>38</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/26</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos26.jpg</video:thumbnail_loc>
-      <video:title>Video 26 — Barakat Qurtas</video:title>
-      <video:description>Video 26 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos26.mp4</video:content_loc>
-      <video:duration>48</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/27</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos27.jpg</video:thumbnail_loc>
-      <video:title>Official website of KDP List 275 — Barakat Qurtas</video:title>
-      <video:description>“Official website of KDP List 275” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos27.mp4</video:content_loc>
-      <video:duration>59</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/28</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos28.jpg</video:thumbnail_loc>
-      <video:title>Video 28 — Barakat Qurtas</video:title>
-      <video:description>Video 28 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos28.mp4</video:content_loc>
-      <video:duration>55</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/29</loc>
-    <lastmod>2026-12-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos29.jpg</video:thumbnail_loc>
-      <video:title>Directorate of Media Affairs, Kurdistan Region Presidency — Barakat Qurtas</video:title>
-      <video:description>“Directorate of Media Affairs, Kurdistan Region Presidency” is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos29.mp4</video:content_loc>
-      <video:duration>10</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://bqurtas.com/design/video/30</loc>
-    <lastmod>2026-01-29</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://bqurtas.com/assets/thumbs/Videos/Videos30.jpg</video:thumbnail_loc>
-      <video:title>Video 30 — Barakat Qurtas</video:title>
-      <video:description>Video 30 is a motion and video work by Barakat Qurtas, a Kurdish graphic designer based in Erbil (Hewlêr), Kurdistan Region of Iraq.</video:description>
-      <video:content_loc>https://bqurtas.com/media/Videos/Videos30.mp4</video:content_loc>
-      <video:duration>34</video:duration>
-      <video:publication_date>2026-01-29T02:27:16+03:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:uploader info="https://bqurtas.com/bio">Barakat Qurtas</video:uploader>
-    </video:video>
   </url>
   <url>
     <loc>https://bqurtas.com/design/other/1</loc>
@@ -4401,6 +4017,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/other/33</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/Other/Other33.webp</image:loc>
     </image:image>
@@ -4589,6 +4206,7 @@
   </url>
   <url>
     <loc>https://bqurtas.com/design/tickerlogo/5</loc>
+    <lastmod>2026-01-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/media/TickerLogo/TickerLogo9.webp</image:loc>
     </image:image>
@@ -4616,1008 +4234,1176 @@
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/kurdish-colour-words</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-colour-words.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/golden-hour-in-erbil</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/golden-hour-in-erbil.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/moving-kurdish-letters</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/moving-kurdish-letters.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/the-handshake-photo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/the-handshake-photo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/spine-of-a-kurdish-book</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/spine-of-a-kurdish-book.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/ask-ai-for-the-picture</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/ask-ai-for-the-picture.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/loom-before-the-pixel</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/loom-before-the-pixel.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/kurdish-font-test</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-font-test.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/black-is-not-one-colour</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/black-is-not-one-colour.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/one-window-portrait</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/one-window-portrait.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/is-this-photo-real</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/is-this-photo-real.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/does-time-run-left</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/does-time-run-left.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/contrast-is-a-number</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/contrast-is-a-number.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/frames-per-second</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/frames-per-second.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/which-numerals-for-kurdish</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/which-numerals-for-kurdish.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/what-you-may-not-move</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/what-you-may-not-move.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/letter-height-and-distance</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/letter-height-and-distance.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/first-kurdish-newspaper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/first-kurdish-newspaper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/a-prompt-is-a-brief</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/a-prompt-is-a-brief.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/neon-green-on-paper</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/neon-green-on-paper.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/sound-of-a-silent-video</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/sound-of-a-silent-video.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/kurdish-and-latin-on-one-page</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/kurdish-and-latin-on-one-page.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/seven-ways-to-break-a-logo</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/seven-ways-to-break-a-logo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ku/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/kmr/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/ar/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/fr/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/tr/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bqurtas.com/sv/blog/three-millimetres</loc>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://bqurtas.com/assets/journal/three-millimetres.webp</image:loc>
     </image:image>

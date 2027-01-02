@@ -58,6 +58,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LOCALIZED_COPY } from '../functions/_localized-copy.js';
 import { WEBSITES } from '../functions/_website-copy.js';
+import { LINKS } from '../functions/_links-copy.js';
 import { ANSWERS } from '../functions/_answers-data.js';
 import { REVIEWED } from '../functions/api/_journal-translations.js';
 import { catalogFromManifest } from '../functions/_gallery-catalog.js';
@@ -79,9 +80,9 @@ const CLEAR = 72;
 const RTL = new Set(['ku', 'ar']);
 const LANGS = ['en', 'ku', 'kmr', 'ar', 'fr', 'tr', 'sv'];
 /* Every key a page can ask for (functions/[[route]].js: home, design, the
-   portfolio tabs and the four rooms; _website-page.js; _answers-page.js). */
+   portfolio tabs and the four rooms; _website-page.js; _answers-page.js; _links-page.js). */
 const PAGES = [
-  'home', 'design', 'blog', 'bio', 'contact', 'behance', 'websites', 'answers',
+  'home', 'design', 'blog', 'bio', 'contact', 'behance', 'websites', 'answers', 'links',
   'logo', 'official', 'book', 'posters', 'social', 'events',
   'stationery', 'image', 'video', 'other', 'certificate'
 ];
@@ -127,6 +128,7 @@ function shareCopy() {
     table[lang].certificate = certificateCopy[lang];
     table[lang].websites = { t: WEBSITES[lang].h1 };
     table[lang].answers = { t: ANSWERS[lang].h1 };
+    table[lang].links = { t: LINKS[lang].h1 };
   }
   return table;
 }
@@ -160,7 +162,7 @@ function poster(table, lang, key) {
   const room = LOCALIZED_COPY[lang][`rh.${key}.title`];
   // Only the site's existing emphasis tag is allowed through into a name.
   const name = room ? escapeHtml(room).replace(/&lt;(\/?)em&gt;/g, '<$1em>') : pageName(meta.t, rtl);
-  return { name, drawing: key === 'bio' ? 'portrait' : key, file };
+  return { name, drawing: key === 'bio' || key === 'links' ? 'portrait' : key, file };
 }
 
 /* ---------- the poster ---------- */

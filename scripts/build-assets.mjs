@@ -6,7 +6,7 @@ import { minify } from 'terser';
 import { minify as minifyCss } from 'csso';
 import { generateGalleryManifest } from './generate-gallery-manifest.mjs';
 import { generateMediaArchive } from './generate-media-archive.mjs';
-import { generateImageSitemap } from './generate-image-sitemap.mjs';
+import { generateMediaSitemaps } from './generate-image-sitemap.mjs';
 import { generateJournal } from './generate-journal.mjs';
 import { generateLocalizedCopy } from './generate-localized-copy.mjs';
 import { generateAnswers } from './generate-answers.mjs';
@@ -415,15 +415,15 @@ export async function buildAssets() {
     console.log('functions/_asset-versions.js -> release fingerprints');
   }
 
-  // Homepage image URLs include fingerprints; generate only after index.html
-  // carries the release's final values, so a single build is self-consistent.
-  if ((await generateImageSitemap()).changed) console.log('sitemap-images.xml -> regenerated from the gallery manifest');
-
   const sitemapPath = path.join(siteRoot, 'sitemap.xml');
   const sitemap = await readFile(sitemapPath, 'utf8');
   const dated = await dateSitemap(stripUnverifiedStaticDates(stripStaticBlogPosts(sitemap)));
   if (dated.changed) console.log('scripts/route-dates.json -> the pages whose words changed');
   if (await writeIfChanged(sitemapPath, dated.xml)) console.log('sitemap.xml -> static pages with the day their words last changed');
+
+  // Homepage image URLs include fingerprints, and its date is the one just stored: generate these two
+  // last, when index.html carries the release's final values, so a single build is self-consistent.
+  for (const name of (await generateMediaSitemaps()).changed) console.log(`${name} -> regenerated from the gallery manifest`);
 
   return { serviceWorkerVersion: stamp };
 }

@@ -16,7 +16,7 @@ for (const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)) {
   let ref = match[1];
   if (!ref || /^(?:https?:|mailto:|tel:|#|data:|blob:)/i.test(ref)) continue;
   ref = ref.split(/[?#]/, 1)[0];
-  if (!ref || ref === '/' || ref.startsWith('/design') || ref.startsWith('/blog') || ref.startsWith('/bio') || ref.startsWith('/contact') || ref.startsWith('/behance') || ref === '/answers' || ref === '/website-design') continue;
+  if (!ref || ref === '/' || ref.startsWith('/design') || ref.startsWith('/blog') || ref.startsWith('/bio') || ref.startsWith('/contact') || ref.startsWith('/behance') || ref === '/answers' || ref === '/website-design' || ref === '/links') continue;
   localRefs.add(ref.replace(/^\//, ''));
 }
 for (const ref of localRefs) {
@@ -40,28 +40,24 @@ for (const [index, match] of [...html.matchAll(/<script\b[^>]*type="application\
   catch (error) { failures.push(`structured data block ${index + 1} is not valid JSON: ${error.message}`); }
 }
 
-for (const file of ['sitemap.xml', 'sitemap-images.xml', 'sitemap-gallery.xml']) {
+for (const file of ['sitemap.xml', 'sitemap-images.xml', 'sitemap-gallery.xml', 'sitemap-videos.xml']) {
   const xml = readFileSync(resolve(root, file), 'utf8');
   if (!/^<\?xml[\s\S]*<urlset\b[\s\S]*<\/urlset>\s*$/i.test(xml)) failures.push(`${file} is not a complete urlset`);
 }
 
-/* The image/video sitemap is generated (scripts/generate-image-sitemap.mjs).
-   Google credits images to a host it can verify, so every URL in it must be
+/* The image and video sitemaps are generated (scripts/generate-image-sitemap.mjs).
+   Google credits media to a host it can verify, so every URL in them must be
    on bqurtas.com, and a single raw '&' makes the whole file unreadable. */
-{
-  const xml = readFileSync(resolve(root, 'sitemap-images.xml'), 'utf8');
-  if (!xml.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')
-      || !xml.includes('xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"')) {
-    failures.push('sitemap-images.xml must declare the image and video namespaces');
-  }
+for (const kind of ['image', 'video']) {
+  const file = `sitemap-${kind}s.xml`;
+  const xml = readFileSync(resolve(root, file), 'utf8');
+  if (!xml.includes(`xmlns:${kind}="http://www.google.com/schemas/sitemap-${kind}/1.1"`)) failures.push(`${file} must declare the ${kind} namespace`);
   for (const match of xml.matchAll(/<(loc|image:loc|video:content_loc|video:thumbnail_loc)>([^<]*)</g)) {
-    if (!match[2].startsWith('https://bqurtas.com/') && match[2] !== 'https://bqurtas.com') {
-      failures.push(`sitemap-images.xml lists an off-site URL: ${match[2]}`);
-    }
+    if (!match[2].startsWith('https://bqurtas.com/')) failures.push(`${file} lists an off-site URL: ${match[2]}`);
   }
-  if (/<image:(?:title|caption)>/.test(xml)) failures.push('sitemap-images.xml uses deprecated image:title/image:caption');
-  if (/&(?!(?:amp|lt|gt|quot|apos);)/.test(xml)) failures.push('sitemap-images.xml contains an unescaped ampersand');
-  for (const match of xml.matchAll(/<video:thumbnail_loc>https:\/\/bqurtas\.com\/([^<]+)</g)) {
+  if (/<image:(?:title|caption)>/.test(xml)) failures.push(`${file} uses deprecated image:title/image:caption`);
+  if (/&(?!(?:amp|lt|gt|quot|apos);)/.test(xml)) failures.push(`${file} contains an unescaped ampersand`);
+  for (const match of xml.matchAll(/<video:thumbnail_loc>https:\/\/bqurtas\.com\/([^<?]+)[^<]*</g)) {
     if (!existsSync(resolve(root, match[1]))) failures.push(`missing video poster: ${match[1]}`);
   }
 }
